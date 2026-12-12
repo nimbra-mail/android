@@ -1,0 +1,96 @@
+package com.riangle.nimbra.design
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.riangle.nimbra.R
+import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.model.MailDate
+
+/** A pill a list puts on its rows (Drafts' "Draft"), in place of the thread's label. */
+data class RowPill(val name: String, val dot: Color)
+
+/**
+ * The kit's Thread Row: avatar, sender, count and label, time, then the subject and two
+ * lines. [labels] are the thread's own labels by name (the first one shows); [pill] takes
+ * their place; [time] replaces the date (when a snoozed thread comes back). One element for
+ * TalkBack, unread as its state.
+ */
+@Composable
+fun ThreadRowView(
+    row: ThreadRow,
+    onClick: () -> Unit,
+    labels: List<String> = emptyList(),
+    pill: RowPill? = null,
+    time: String? = null,
+) {
+    val colors = NimbraTheme.colors
+    val unreadText = stringResource(R.string.unread)
+    val sender = row.sender.ifEmpty { row.senderAddress ?: stringResource(R.string.unknown_sender) }
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .background(colors.bgList)
+            .clickable(onClick = onClick)
+            .semantics(mergeDescendants = true) { if (row.unread) stateDescription = unreadText },
+    ) {
+        if (row.unread) {
+            Box(Modifier.offset(x = 7.dp, y = 29.dp).size(7.dp).background(colors.accent, CircleShape))
+        }
+        Row(Modifier.padding(horizontal = 20.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Avatar(name = sender, address = row.senderAddress.orEmpty())
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    // The sender, the count and the pill take what the time leaves.
+                    Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(sender, style = NimbraTextStyle.Sender.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                        if (row.messageCount > 1u) {
+                            Text("${row.messageCount}", style = NimbraTextStyle.Caption.style, color = colors.textTertiary)
+                        }
+                        when {
+                            pill != null -> LabelPill(pill.name, dot = pill.dot)
+                            labels.isNotEmpty() -> LabelPill(labels.first())
+                        }
+                    }
+                    Text(
+                        time ?: MailDate.short(row.timestampMs, stringResource(R.string.yesterday)),
+                        style = NimbraTextStyle.Footnote.style,
+                        color = colors.textTertiary,
+                    )
+                }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        row.subject.ifEmpty { stringResource(R.string.no_subject) },
+                        style = NimbraTextStyle.SubheadMedium.style,
+                        color = colors.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                    if (row.hasAttachments == true) {
+                        Icon(NimbraIcon.Clip, size = 14.dp, tint = colors.textTertiary)
+                    }
+                }
+                Text(row.snippet, style = NimbraTextStyle.Subhead.style, color = colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
+}

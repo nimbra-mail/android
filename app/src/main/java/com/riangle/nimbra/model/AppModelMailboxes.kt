@@ -1,82 +1,188 @@
 package com.riangle.nimbra.model
 
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import com.riangle.nimbra.core.Account
-import com.riangle.nimbra.core.AccountKind
-import com.riangle.nimbra.core.MailThread
+import com.riangle.nimbra.core.LabelCount
 import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.MailboxEntry
+import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.SplitCategory
+import com.riangle.nimbra.core.ThreadPage
 import com.riangle.nimbra.core.ThreadRow
-import com.riangle.nimbra.engine.EngineHost
-import com.riangle.nimbra.engine.MailError
-import com.riangle.nimbra.engine.MailEngine
-import com.riangle.nimbra.engine.OAuthProvider
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-// Listings, the split inbox and counts (iOS: AppModel+Mailboxes.swift).
+// Mailboxes and the inbox (iOS: AppModel+Mailboxes.swift): what the device keeps comes
+// first, at once and offline, then the server's changes (`refresh`), then more pages as the
+// list is scrolled (`loadMore`). Any mailbox of any account goes the same way, by its
+// ListingKey; every account's merged goes through AppModelAllInboxes.kt.
 
-/** The Inbox: what the device keeps at once, then brought up to date. */
+/** The Inbox tab's listing (merged, every account's): from the device, then up to date. */
 fun AppModel.showInbox() {
+    work.launch { loadInbox() }
+}
+
+internal suspend fun AppModel.loadInbox() {
     val key = _state.value.inboxKey ?: return
-    work.launch {
-        engine(key.accountId) { it.cachedThreads(key.accountId, key.mailbox) }?.let { rows ->
-            _state.update { state ->
-                val listing = state.listings[key] ?: Listing()
-                state.copy(listings = state.listings + (key to listing.copy(threads = rows)))
-            }
-        }
-        loadCounts(key.accountId)
-        refresh(key)
+    if (key.isEveryAccount) {
+        showEvery(key.mailbox)
+    } else {
+        show(key)
     }
 }
 
+/** Shows a split inbox category, or (null) the whole inbox. */
 fun AppModel.selectSplit(category: SplitCategory?) {
+    if (category == _state.value.split) return
     _state.update { it.copy(split = category) }
     showInbox()
 }
 
-/** Pull to refresh, or the app back in front. */
+/** The Inbox tab's listing up to date (pull to refresh, or the app back in front). Network. */
 fun AppModel.refreshInbox() {
     val key = _state.value.inboxKey ?: return
-    work.launch { refresh(key) }
+    work.launch { refreshListing(key) }
 }
 
-internal suspend fun AppModel.refresh(key: ListingKey) {
-    val page = engine(key.accountId) { it.refreshMailbox(key.accountId, key.mailbox) } ?: return
-    reached(key.accountId)
-    _state.update { state ->
-        state.copy(listings = state.listings + (key to Listing(page.threads, page.nextPage, isFresh = true)))
-    }
-    loadCounts(key.accountId)
-}
-
-/** The next page of the Inbox, as the list reaches its end. */
+/** The Inbox's next page, as the list reaches its end. */
 fun AppModel.loadMoreInbox() {
     val key = _state.value.inboxKey ?: return
-    val next = _state.value.listings[key]?.nextPage ?: return
-    work.launch {
-        val page = engine(key.accountId) { it.loadMore(key.accountId, key.mailbox, next) } ?: return@launch
-        _state.update { state ->
-            val listing = state.listings[key] ?: Listing()
-            if (listing.nextPage != next) return@update state
-            val seen = listing.threads.map { it.id }.toSet()
-            val more = listing.copy(threads = listing.threads + page.threads.filter { it.id !in seen }, nextPage = page.nextPage)
-            state.copy(listings = state.listings + (key to more))
-        }
+    work.launch { loadMoreListing(key) }
+}
+
+/** What the Inbox shows: every thread, or only the unread ones. */
+fun AppModel.setInboxFilter(filter: InboxFilter) = _state.update { it.copy(inboxFilter = filter) }
+
+/** A mailbox: what the device keeps at once, then brought up to date. */
+internal suspend fun AppModel.show(key: ListingKey) {
+    if (_state.value.listings[key] == null) loadCached(key)
+    refresh(key)
+}
+
+/** A mailbox as kept on the device. Disk. */
+internal suspend fun AppModel.loadCached(key: ListingKey) {
+    val rows = engine(key.accountId) { it.cachedThreads(key.accountId, key.mailbox) } ?: return
+    _state.update { state ->
+        val listing = state.listings[key] ?: Listing()
+        state.copy(listings = state.listings + (key to listing.copy(threads = rows)))
     }
 }
 
-internal suspend fun AppModel.loadCounts(accountId: String) {
-    val counts = engine(accountId) { it.cachedCounts(accountId) } ?: return
+/**
+ * Brings a mailbox up to date with the server and lists it from the device again, with the
+ * account's mailboxes and counts. One refresh of a listing at a time. Network.
+ */
+internal suspend fun AppModel.refresh(key: ListingKey) {
+    if (_state.value.listings[key]?.isRefreshing == true) return
+    updateListing(key) { it.copy(isRefreshing = true) }
+    val labelIds = countedLabels(key.accountId)
+    val fetched = engine(key.accountId) { engine ->
+        val page = try {
+            engine.refreshMailbox(key.accountId, key.mailbox)
+        } catch (expired: NimbraException.HistoryExpired) {
+            // The change feed was too old: the engine lists it afresh on the next try.
+            engine.refreshMailbox(key.accountId, key.mailbox)
+        }
+        val rows = engine.cachedThreads(key.accountId, key.mailbox)
+        val boxes = engine.mailboxes(key.accountId)
+        // The server's counts; what was kept when they cannot be fetched.
+        val counts = try {
+            engine.counts(key.accountId, labelIds)
+        } catch (error: NimbraException) {
+            engine.cachedCounts(key.accountId)
+        }
+        Refreshed(page, rows, boxes, counts)
+    }
+    if (fetched == null) {
+        updateListing(key) { it.copy(isRefreshing = false) }
+        return
+    }
+    reached(key.accountId)
     _state.update { state ->
-        state.copy(unread = state.unread + (accountId to counts.associate { it.labelId to it.unread.toInt() }))
+        val listing = state.listings[key] ?: Listing()
+        val fresh = listing.copy(
+            threads = fetched.rows,
+            nextPage = if (!listing.isFresh || listing.nextPage == null) fetched.page.nextPage else listing.nextPage,
+            isFresh = true,
+            isRefreshing = false,
+        )
+        state.withCounts(key.accountId, fetched.counts).copy(
+            mailboxes = state.mailboxes + (key.accountId to fetched.boxes),
+            listings = state.listings + (key to fresh),
+        )
     }
 }
+
+private class Refreshed(val page: ThreadPage, val rows: List<ThreadRow>, val boxes: List<MailboxEntry>, val counts: List<LabelCount>)
+
+/** The next page of a mailbox, kept after what is listed. Network. */
+internal suspend fun AppModel.loadMore(key: ListingKey) {
+    val listing = _state.value.listings[key] ?: return
+    val next = listing.nextPage ?: return
+    if (listing.isLoadingMore) return
+    updateListing(key) { it.copy(isLoadingMore = true) }
+    val more = engine(key.accountId) { it.loadMore(key.accountId, key.mailbox, next) }
+    if (more == null) {
+        updateListing(key) { it.copy(isLoadingMore = false) }
+        return
+    }
+    reached(key.accountId)
+    updateListing(key) { current ->
+        val known = current.threads.map { it.id }.toSet()
+        current.copy(
+            threads = current.threads + more.threads.filter { it.id !in known },
+            nextPage = more.nextPage,
+            isLoadingMore = false,
+        )
+    }
+}
+
+/** An account's mailboxes as last fetched. Disk. */
+internal suspend fun AppModel.loadMailboxes(accountId: String) {
+    val boxes = engine(accountId) { it.mailboxes(accountId) } ?: return
+    _state.update { it.copy(mailboxes = it.mailboxes + (accountId to boxes)) }
+}
+
+/** An account's counts as last fetched. Disk. */
+internal suspend fun AppModel.loadCachedCounts(accountId: String) {
+    val counts = engine(accountId) { it.cachedCounts(accountId) } ?: return
+    _state.update { it.withCounts(accountId, counts) }
+}
+
+/** The account's labels' names, by id. */
+fun AppState.labelNames(accountId: String): Map<String, String> =
+    mailboxes[accountId].orEmpty().mapNotNull { entry ->
+        val label = entry.mailbox as? Mailbox.Label ?: return@mapNotNull null
+        entry.name?.let { label.id to it }
+    }.toMap()
+
+/** A row's labels the person made, by name, in the row's order (Inbox and the categories left out). */
+fun AppState.labelNames(row: ThreadRow, listingAccount: String): List<String> {
+    val names = labelNames(row.accountId ?: listingAccount)
+    return row.labels.mapNotNull { names[it] }
+}
+
+/**
+ * The labels whose counts the app shows: the inbox, the split inbox, Important's and Spam's
+ * unread and Drafts' total, as 06 · Mailboxes shows them, and every one of the account's
+ * labels, as the Mac counts them.
+ */
+internal fun AppModel.countedLabels(accountId: String): List<String> {
+    val state = _state.value
+    val split = state.hasSplitInbox(accountId)
+    val labels = state.mailboxes[accountId].orEmpty().mapNotNull { (it.mailbox as? Mailbox.Label)?.id }
+    return listOf("INBOX") +
+        (if (split) SplitCategory.entries.map { it.labelId } else emptyList()) +
+        (if (split) listOf("IMPORTANT") else emptyList()) +
+        listOf("DRAFT", "SPAM") +
+        labels
+}
+
+/** The state with an account's counts set: unread and totals, by label id. */
+internal fun AppState.withCounts(accountId: String, counts: List<LabelCount>): AppState {
+    val unreadNow = unread[accountId].orEmpty() + counts.associate { it.labelId to it.unread.toInt() }
+    val totalNow = totals[accountId].orEmpty() + counts.associate { it.labelId to it.total.toInt() }
+    return copy(unread = unread + (accountId to unreadNow), totals = totals + (accountId to totalNow))
+}
+
+/** Changes the listing at [key] (an empty one when there is none yet). */
+internal fun AppModel.updateListing(key: ListingKey, change: (Listing) -> Listing) =
+    _state.update { state -> state.copy(listings = state.listings + (key to change(state.listings[key] ?: Listing()))) }

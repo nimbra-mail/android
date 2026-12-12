@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 02 · Inbox: the top bar (iOS: InboxToolbar) -->
+    <string name="accounts">Accounts</string>
+    <string name="all_inboxes">All inboxes</string>
+    <string name="add_account">Add account</string>
+    <string name="settings">Settings</string>
+    <string name="more">More</string>
+    <string name="show">Show</string>
+    <string name="filter_all">All</string>
+    <string name="filter_unread">Unread</string>
+    <string name="offline_overline">OFFLINE</string>
+    <string name="no_unread_mail">No unread mail</string>
+    <string name="loading_mail">Loading mail</string>
+</resources>

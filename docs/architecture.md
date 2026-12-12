@@ -46,7 +46,7 @@ nimbra-core's `scripts/build-android-core.sh` builds `nimbra-ffi` with cargo-ndk
 
 One `AppModel` per activity, holding an immutable `AppState` in a `StateFlow`. Screens read the state and call the model; strings stay in the screens (a `Notice` is worded by the screen from resources). As on iOS, `AppModel.kt` holds the state, `start` and the error handling, and each area is a file of extension functions: `AppModelAccounts.kt`, `AppModelMailboxes.kt`, `AppModelReading.kt`, one per iOS `AppModel+<Area>.swift`.
 
-**Listings.** `listings[ListingKey(account, mailbox)]` holds a mailbox's threads as far as they are listed. `showInbox()` loads what the device keeps (`cachedThreads`), then `refresh` brings it up to date (`refreshMailbox`, then the counts). `loadMoreInbox()` adds the next page.
+**Listings.** `listings[ListingKey(account, mailbox)]` holds any mailbox's threads as far as they are listed; `ListingKey.every(mailbox)` (an empty account) is every account's merged, and `ListingKey.allInboxes` is All inboxes. `showListing(key)` loads what the device keeps (`cachedThreads`, or `cachedAllInboxes`/`cachedEveryMailbox`), then `refresh` brings it up to date with the account's mailboxes and counts; `loadMoreMailbox(key)` adds the next page (a merged list asks each account for a page more). The Inbox tab lists every account's inbox merged on the phone (`inboxMergesAccounts`), or the account picked in its menu.
 
 **Split inbox.** A Gmail account has chips: Inbox (the whole inbox, `split == null`), then Primary, Updates, Promotions and Social, each with its unread count from `cachedCounts`.
 

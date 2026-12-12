@@ -21,8 +21,6 @@
     <string name="split_updates">Updates</string>
     <string name="split_promotions">Promotions</string>
     <string name="split_social">Social</string>
-    <string name="today">Today</string>
-    <string name="earlier">Earlier</string>
     <string name="yesterday">Yesterday</string>
     <string name="unread">Unread</string>
     <string name="unknown_sender">Unknown sender</string>

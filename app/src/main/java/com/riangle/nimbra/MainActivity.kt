@@ -3,7 +3,15 @@ package com.riangle.nimbra
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.graphics.Color
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.riangle.nimbra.model.Appearance
+import kotlinx.coroutines.flow.map
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -38,7 +46,18 @@ class MainActivity : ComponentActivity() {
         }
         intent?.data?.let { model.finishSignIn(it.toString()) }
         setContent {
-            NimbraTheme { NimbraApp(model) }
+            val appearance by model.state.map { it.appearance }.collectAsStateWithLifecycle(Appearance.System)
+            val dark = when (appearance) {
+                Appearance.System -> isSystemInDarkTheme()
+                Appearance.Light -> false
+                Appearance.Dark -> true
+            }
+            // The system bars' icons follow the app's appearance, not only the system's.
+            LaunchedEffect(dark) {
+                val bars = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
+            }
+            NimbraTheme(dark = dark) { NimbraApp(model) }
         }
     }
 

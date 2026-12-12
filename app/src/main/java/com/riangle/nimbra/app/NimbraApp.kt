@@ -3,6 +3,8 @@ package com.riangle.nimbra.app
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -13,35 +15,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
 import com.riangle.nimbra.R
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.TabBarMeasures
 import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.engine.OAuthProvider
-import com.riangle.nimbra.features.inbox.InboxScreen
-import com.riangle.nimbra.features.thread.ThreadScreen
 import com.riangle.nimbra.features.welcome.WelcomeScreen
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.Notice
 import com.riangle.nimbra.model.Phase
-import com.riangle.nimbra.model.ThreadKey
-import com.riangle.nimbra.model.loadMoreInbox
-import com.riangle.nimbra.model.open
-import com.riangle.nimbra.model.refreshInbox
-import com.riangle.nimbra.model.selectSplit
 import com.riangle.nimbra.model.signIn
 import com.riangle.nimbra.model.useOtherAddress
-import kotlinx.serialization.Serializable
 
-@Serializable private data object InboxRoute
-@Serializable private data class ThreadRoute(val accountId: String, val threadId: String)
-
-/** The root: Welcome until there is an account, then the Inbox and its threads. */
+/** The root: Welcome until there is an account, then the tabs (iOS: RootView). */
 @Composable
 fun NimbraApp(model: AppModel) {
     val state by model.state.collectAsStateWithLifecycle()
@@ -64,32 +52,11 @@ fun NimbraApp(model: AppModel) {
                 onSignIn = { model.signIn(it) },
                 onOtherAddress = { model.useOtherAddress() },
             )
-            Phase.SignedIn -> {
-                val nav = rememberNavController()
-                NavHost(nav, startDestination = InboxRoute) {
-                    composable<InboxRoute> {
-                        InboxScreen(
-                            state = state,
-                            onSplit = { model.selectSplit(it) },
-                            onRefresh = { model.refreshInbox() },
-                            onLoadMore = { model.loadMoreInbox() },
-                            onOpen = { row -> nav.navigate(ThreadRoute(state.accountId.orEmpty(), row.id)) },
-                        )
-                    }
-                    composable<ThreadRoute> { entry ->
-                        val route = entry.toRoute<ThreadRoute>()
-                        val key = ThreadKey(route.accountId, route.threadId)
-                        LaunchedEffect(key) { model.open(key) }
-                        ThreadScreen(
-                            row = state.row(key),
-                            thread = state.threads[key],
-                            onBack = { nav.popBackStack() },
-                        )
-                    }
-                }
-            }
+            Phase.SignedIn -> MainTabs(model, state)
         }
-        SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
+        // Notices sit just above the tab bar.
+        val aboveTabs = if (state.phase == Phase.SignedIn) TabBarMeasures.height + TabBarMeasures.bottomGap else 0.dp
+        SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = aboveTabs))
     }
 }
 

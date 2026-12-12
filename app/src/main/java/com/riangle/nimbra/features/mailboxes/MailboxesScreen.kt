@@ -1,0 +1,290 @@
+package com.riangle.nimbra.features.mailboxes
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.riangle.nimbra.R
+import com.riangle.nimbra.core.Account
+import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.MailboxSection
+import com.riangle.nimbra.design.FloatingChrome
+import com.riangle.nimbra.design.GroupCard
+import com.riangle.nimbra.design.NavTitle
+import com.riangle.nimbra.design.NimbraIcon
+import com.riangle.nimbra.design.NimbraTextStyle
+import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.SectionHeader
+import com.riangle.nimbra.design.glass
+import com.riangle.nimbra.features.inbox.AccountActions
+import com.riangle.nimbra.features.inbox.AccountGlyph
+import com.riangle.nimbra.features.inbox.ChromeRow
+import com.riangle.nimbra.model.Appearance
+import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.ListingKey
+import com.riangle.nimbra.model.allInboxesUnread
+import com.riangle.nimbra.model.count
+import com.riangle.nimbra.model.displayName
+import com.riangle.nimbra.model.everyAccountMailboxes
+import com.riangle.nimbra.model.everyCount
+import com.riangle.nimbra.model.labelNames
+import com.riangle.nimbra.model.mailboxes
+
+/** What Mailboxes asks of the model. */
+class MailboxesActions(
+    /** Mailboxes shows what [AppState.showsEveryAccount] says: its counts and snoozes, as kept then fetched. */
+    val showMailboxes: (everyAccount: Boolean) -> Unit,
+    /** All inboxes selected: every account's mailboxes listed here. */
+    val selectEveryAccount: () -> Unit,
+    /** An account selected: its mailboxes listed here, and its inbox in the Inbox. */
+    val selectAccount: (String) -> Unit,
+    val open: (ListingKey) -> Unit,
+    val moveAccount: (from: Int, to: Int) -> Unit,
+    val setAppearance: (Appearance) -> Unit,
+    val addAccount: (() -> Unit)? = null,
+    val settings: (() -> Unit)? = null,
+)
+
+/**
+ * 06 · Mailboxes: All inboxes and the accounts, then the selected account's Split Inbox,
+ * mailboxes and labels, in the engine's order as the Mac's sidebar lists them; with All
+ * inboxes selected, every account's mailboxes. Each opens its list. Edit puts the accounts
+ * in order (06 · Mailboxes · Edit accounts).
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MailboxesScreen(
+    state: AppState,
+    actions: MailboxesActions,
+    bottomInset: Dp,
+    reselections: Int,
+    list: LazyListState = rememberLazyListState(),
+) {
+    val colors = NimbraTheme.colors
+    var isEditing by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(state.accountId, state.showsEveryAccount) { actions.showMailboxes(state.showsEveryAccount) }
+    LaunchedEffect(reselections) { if (reselections > 0) list.animateScrollToItem(0) }
+    LaunchedEffect(state.accounts.size) { if (state.accounts.size < 2) isEditing = false }
+
+    Column(Modifier.fillMaxSize().background(colors.bgList).statusBarsPadding()) {
+        ChromeRow(
+            modifier = Modifier.padding(top = 6.dp),
+            leading = { AccountActionsMenu(state, actions) },
+            title = { NavTitle(stringResource(R.string.mailboxes)) },
+            trailing = {
+                if (isEditing) {
+                    DoneButton { isEditing = false }
+                } else {
+                    AppearanceButton(state.appearance, actions.setAppearance)
+                }
+            },
+        )
+        AnimatedContent(isEditing, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "editing", modifier = Modifier.weight(1f)) { editing ->
+            if (editing) {
+                AccountOrderList(
+                    accounts = state.accounts,
+                    onMove = actions.moveAccount,
+                    onAddAccount = actions.addAccount,
+                    contentPadding = PaddingValues(top = 4.dp, bottom = bottomInset),
+                )
+            } else {
+                PullToRefreshBox(isRefreshing = false, onRefresh = { actions.showMailboxes(state.showsEveryAccount) }) {
+                    LazyColumn(
+                        Modifier.fillMaxSize(),
+                        state = list,
+                        contentPadding = PaddingValues(start = FloatingChrome.margin, end = FloatingChrome.margin, top = 4.dp, bottom = bottomInset),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        item(key = "accounts") { AccountsSection(state, actions, onEdit = { isEditing = true }) }
+                        if (state.showsEveryAccount) {
+                            item(key = "every") { EveryAccountSection(state, actions) }
+                        } else {
+                            state.account?.let { account -> item(key = "account-${account.id}") { AccountSections(state, account, actions) } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** ACCOUNTS, with Edit for more than one, then All inboxes and each account with its unread inbox. */
+@Composable
+private fun AccountsSection(state: AppState, actions: MailboxesActions, onEdit: () -> Unit) {
+    val colors = NimbraTheme.colors
+    val editHint = stringResource(R.string.edit_accounts_hint)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.Bottom) {
+            SectionHeader(stringResource(R.string.accounts_header), Modifier.weight(1f).padding(start = 4.dp, top = 10.dp))
+            if (state.accounts.size > 1) {
+                Text(
+                    stringResource(R.string.edit),
+                    style = NimbraTextStyle.SubheadMedium.style,
+                    color = colors.accent,
+                    modifier = Modifier
+                        .padding(end = 4.dp)
+                        .clickable(role = Role.Button, onClick = onEdit)
+                        .semantics { onClick(label = editHint) { onEdit(); true } },
+                )
+            }
+        }
+        GroupCard {
+            if (state.accounts.size > 1) {
+                MailboxRow(
+                    icon = NimbraIcon.Mail,
+                    title = stringResource(R.string.all_inboxes),
+                    onClick = {
+                        actions.selectEveryAccount()
+                        actions.open(ListingKey.allInboxes)
+                    },
+                    count = state.allInboxesUnread,
+                    divider = false,
+                    iconColor = colors.accent,
+                    iconSlot = 28.dp,
+                    isSelected = state.showsEveryAccount,
+                )
+            }
+            for (account in state.accounts) {
+                AccountRow(
+                    account = account,
+                    unread = state.inboxUnread(account.id),
+                    isSelected = !state.showsEveryAccount && account.id == state.accountId,
+                    onSelect = { actions.selectAccount(account.id) },
+                )
+            }
+        }
+    }
+}
+
+/**
+ * With All inboxes selected: every account's Starred, Important, Snoozed, Reminders, Drafts,
+ * Sent, Spam and Trash, each one list of them all.
+ */
+@Composable
+private fun EveryAccountSection(state: AppState, actions: MailboxesActions) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SectionHeader(stringResource(R.string.mailbox_every_account), Modifier.padding(start = 4.dp, top = 10.dp))
+        GroupCard {
+            state.everyAccountMailboxes.forEachIndexed { index, mailbox ->
+                MailboxRow(
+                    icon = mailbox.icon,
+                    title = mailbox.title(),
+                    onClick = { actions.open(ListingKey.every(mailbox)) },
+                    count = state.everyCount(mailbox),
+                    divider = index > 0,
+                )
+            }
+        }
+    }
+}
+
+/** The selected account's Split Inbox, mailboxes, and labels (folders on IMAP and Microsoft). */
+@Composable
+private fun AccountSections(state: AppState, account: Account, actions: MailboxesActions) {
+    val name = account.displayName.uppercase()
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        val split = state.mailboxes(account.id, MailboxSection.SPLIT)
+        if (split.isNotEmpty()) {
+            SectionHeader(stringResource(R.string.split_inbox_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
+            MailboxCard(state, account, split.map { it.mailbox }, actions)
+        }
+        SectionHeader(stringResource(R.string.mailbox_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
+        MailboxCard(state, account, state.mailboxes(account.id, MailboxSection.MAILBOXES).map { it.mailbox }, actions)
+        // Gmail and JMAP have labels; an IMAP or Microsoft account folders, as the Mac calls them.
+        val hasLabels = account.kind == AccountKind.GMAIL || account.kind == AccountKind.JMAP
+        val labels = state.mailboxes(account.id, MailboxSection.LABELS).map { it.mailbox }
+        if (labels.isNotEmpty()) {
+            SectionHeader(stringResource(if (hasLabels) R.string.labels_of else R.string.folders_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
+            MailboxCard(state, account, labels, actions)
+        }
+    }
+}
+
+@Composable
+private fun MailboxCard(state: AppState, account: Account, mailboxes: List<Mailbox>, actions: MailboxesActions) {
+    val names = state.labelNames(account.id)
+    GroupCard {
+        mailboxes.forEachIndexed { index, mailbox ->
+            MailboxRow(
+                icon = mailbox.icon,
+                title = mailbox.title((mailbox as? Mailbox.Label)?.let { names[it.id] }),
+                onClick = { actions.open(ListingKey(account.id, mailbox)) },
+                count = state.count(mailbox, account.id),
+                divider = index > 0,
+            )
+        }
+    }
+}
+
+/**
+ * The account's picture in the Inbox's place: its menu has Add account and Settings (the
+ * accounts themselves are listed under it). Not there while neither is in the app, as the
+ * 06 · Mailboxes frame draws the row.
+ */
+@Composable
+private fun AccountActionsMenu(state: AppState, actions: MailboxesActions) {
+    var open by remember { mutableStateOf(false) }
+    val hasMenu = actions.addAccount != null || actions.settings != null
+    if (!hasMenu) return
+    val label = stringResource(R.string.account_and_settings)
+    Box {
+        AccountGlyph(state, Modifier.clickable(role = Role.Button) { open = true }.semantics { contentDescription = label })
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            AccountActions(actions.addAccount, actions.settings, divider = false) { open = false }
+        }
+    }
+}
+
+/** Done, on the accent's glass, while the accounts are put in order. */
+@Composable
+private fun DoneButton(onClick: () -> Unit) {
+    val colors = NimbraTheme.colors
+    Box(
+        Modifier
+            .height(FloatingChrome.itemSize)
+            .glass(CircleShape)
+            .background(colors.accent.copy(alpha = 0.22f), CircleShape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 18.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(stringResource(R.string.done), style = NimbraTextStyle.BodyMedium.style, color = colors.textPrimary)
+    }
+}

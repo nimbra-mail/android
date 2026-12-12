@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 06 · Mailboxes (iOS: MailboxesView) -->
+    <string name="mailboxes">Mailboxes</string>
+    <string name="account_and_settings">Account and settings</string>
+    <string name="accounts_header">ACCOUNTS</string>
+    <string name="edit">Edit</string>
+    <string name="edit_accounts_hint">Puts the accounts in order</string>
+    <string name="done">Done</string>
+    <string name="mailbox_every_account">MAILBOX · EVERY ACCOUNT</string>
+    <string name="split_inbox_of">SPLIT INBOX · %1$s</string>
+    <string name="mailbox_of">MAILBOX · %1$s</string>
+    <string name="labels_of">LABELS · %1$s</string>
+    <string name="folders_of">FOLDERS · %1$s</string>
+
+    <!-- 06 · Mailboxes · Edit accounts (iOS: AccountOrderList) -->
+    <string name="drag_accounts_footnote">Drag an account to change its place here, in All inboxes and in Compose.</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+
+    <!-- Appearance (iOS: AppearanceButton) -->
+    <string name="appearance">Appearance</string>
+    <string name="appearance_system">System</string>
+    <string name="appearance_light">Light</string>
+    <string name="appearance_dark">Dark</string>
+
+    <!-- Mailbox names (iOS: Mailbox+Display) -->
+    <string name="mailbox_starred">Starred</string>
+    <string name="mailbox_important">Important</string>
+    <string name="mailbox_snoozed">Snoozed</string>
+    <string name="mailbox_reminders">Reminders</string>
+    <string name="mailbox_drafts">Drafts</string>
+    <string name="mailbox_sent">Sent</string>
+    <string name="mailbox_done">Done</string>
+    <string name="mailbox_all_mail">All Mail</string>
+    <string name="mailbox_spam">Spam</string>
+    <string name="mailbox_trash">Trash</string>
+
+    <!-- 11 · a mailbox's list (iOS: MailboxListView, ThreadGroup, EmptyMailboxView) -->
+    <string name="all_accounts">All accounts</string>
+    <string name="if_nobody_replies">If nobody replies</string>
+    <string name="draft">Draft</string>
+    <string name="group_today">TODAY</string>
+    <string name="group_tomorrow">TOMORROW</string>
+    <string name="group_this_week">THIS WEEK</string>
+    <string name="group_next_week">NEXT WEEK</string>
+    <string name="group_this_month">THIS MONTH</string>
+    <string name="group_earlier">EARLIER</string>
+    <string name="group_later">LATER</string>
+    <string name="nothing_in">Nothing in %1$s</string>
+    <string name="empty_snoozed">Snooze a thread to put it away until later.</string>
+    <string name="empty_reminders">Snooze a thread and pick “Remind me if no reply” to be told when nobody answers.</string>
+    <string name="empty_mailbox">Threads will show up here.</string>
+</resources>

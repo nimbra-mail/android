@@ -1,0 +1,162 @@
+package com.riangle.nimbra.features.mailboxes
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.riangle.nimbra.R
+import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.design.GlassIconButton
+import com.riangle.nimbra.design.LoadingRows
+import com.riangle.nimbra.design.NavTitle
+import com.riangle.nimbra.design.NimbraIcon
+import com.riangle.nimbra.design.NimbraTextStyle
+import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.RowPill
+import com.riangle.nimbra.features.inbox.ChromeRow
+import com.riangle.nimbra.features.inbox.threadSections
+import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.ListingKey
+import com.riangle.nimbra.model.MailDate
+import com.riangle.nimbra.model.ThreadGroup
+import com.riangle.nimbra.model.ThreadKey
+import com.riangle.nimbra.model.displayName
+import com.riangle.nimbra.model.isInboxLike
+import com.riangle.nimbra.model.labelNames
+import com.riangle.nimbra.model.wakeTime
+
+/**
+ * 11 · a mailbox's list: All inboxes or another mailbox of every account, a Split Inbox
+ * category, Starred, Snoozed and Reminders (by when they come back), Drafts and Sent (who
+ * they are to), Done, All Mail, Spam, Trash or a label. What the device keeps at once, then
+ * up to date; more as it scrolls; pull to refresh.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MailboxListScreen(
+    state: AppState,
+    key: ListingKey,
+    bottomInset: Dp,
+    onShow: () -> Unit,
+    onRefresh: () -> Unit,
+    onLoadMore: () -> Unit,
+    onOpen: (ThreadRow) -> Unit,
+    onSearch: () -> Unit,
+    onBack: () -> Unit,
+) {
+    val colors = NimbraTheme.colors
+    val listing = state.listings[key]
+    val threads = listing?.threads.orEmpty()
+    val title = listTitle(state, key)
+    val pill = pill(key.mailbox)
+    LaunchedEffect(key) { onShow() }
+    Column(Modifier.fillMaxSize().background(colors.bgList).statusBarsPadding()) {
+        ChromeRow(
+            modifier = Modifier.padding(top = 6.dp),
+            leading = { GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
+            title = { NavTitle(title, subtitle = subtitle(state, key)) },
+            trailing = { GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch) },
+        )
+        PullToRefreshBox(isRefreshing = false, onRefresh = onRefresh, modifier = Modifier.weight(1f)) {
+            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 8.dp, bottom = bottomInset)) {
+                when {
+                    threads.isNotEmpty() -> {
+                        threadSections(
+                            groups = groups(state, key, threads),
+                            onOpen = onOpen,
+                            labels = { row -> state.labelNames(row, key.accountId) },
+                            pill = pill,
+                            time = wake(state, key),
+                        )
+                        if (listing?.nextPage != null) {
+                            item(key = "more") {
+                                LaunchedEffect(listing.nextPage) { onLoadMore() }
+                                Box(Modifier.fillMaxWidth().padding(vertical = 16.dp), contentAlignment = Alignment.Center) {
+                                    CircularProgressIndicator(color = colors.accent)
+                                }
+                            }
+                        }
+                    }
+                    listing?.isFresh == true -> item(key = "empty") {
+                        if (key.mailbox == Mailbox.Inbox) {
+                            // All inboxes, or an account's Inbox, empty: Inbox zero, as the Inbox tab shows it.
+                            Text(
+                                stringResource(R.string.inbox_zero),
+                                style = NimbraTextStyle.Quote.style,
+                                color = colors.textSecondary,
+                                modifier = Modifier.fillMaxWidth().padding(top = 120.dp),
+                                textAlign = TextAlign.Center,
+                            )
+                        } else {
+                            EmptyMailboxView(key.mailbox, title, Modifier.padding(top = 200.dp))
+                        }
+                    }
+                    else -> item(key = "loading") { LoadingRows(stringResource(R.string.loading_mail)) }
+                }
+            }
+        }
+    }
+}
+
+/** The mailbox's name: its own, a label's, or All inboxes. */
+@Composable
+private fun listTitle(state: AppState, key: ListingKey): String {
+    if (key == ListingKey.allInboxes) return stringResource(R.string.all_inboxes)
+    val label = (key.mailbox as? Mailbox.Label)?.let { state.labelNames(key.accountId)[it.id] }
+    return key.mailbox.title(label)
+}
+
+/**
+ * Under the title: the date (All inboxes, as the Inbox), every account (another mailbox of
+ * them all), what a reminder is, else the account.
+ */
+@Composable
+private fun subtitle(state: AppState, key: ListingKey): String? = when {
+    key == ListingKey.allInboxes -> MailDate.today()
+    key.isEveryAccount -> stringResource(R.string.all_accounts)
+    key.mailbox == Mailbox.Reminders -> stringResource(R.string.if_nobody_replies)
+    else -> state.account(key.accountId)?.displayName
+}
+
+/** Inboxes by today and earlier, Snoozed and Reminders by when they come back, the rest by how long ago. */
+private fun groups(state: AppState, key: ListingKey, threads: List<ThreadRow>): List<ThreadGroup> {
+    fun woken(row: ThreadRow) = state.wakeTime(ThreadKey(row.accountId ?: key.accountId, row.id)) ?: row.timestampMs
+    return when {
+        key.mailbox == Mailbox.Snoozed || key.mailbox == Mailbox.Reminders ->
+            ThreadGroup.group(threads.sortedBy(::woken), ThreadGroup.Kind.Upcoming, date = ::woken)
+        key.mailbox.isInboxLike -> ThreadGroup.group(threads, ThreadGroup.Kind.Inbox)
+        else -> ThreadGroup.group(threads, ThreadGroup.Kind.Past)
+    }
+}
+
+/** Drafts marks each row a draft. */
+@Composable
+private fun pill(mailbox: Mailbox): ((ThreadRow) -> RowPill?)? {
+    if (mailbox != Mailbox.Drafts) return null
+    val pill = RowPill(stringResource(R.string.draft), NimbraTheme.colors.accentRose)
+    return { pill }
+}
+
+/** When a snoozed thread or reminder comes back ("Fri 8:00 AM"), in place of its date. */
+private fun wake(state: AppState, key: ListingKey): ((ThreadRow) -> String?)? {
+    if (key.mailbox != Mailbox.Snoozed && key.mailbox != Mailbox.Reminders) return null
+    return { row -> state.wakeTime(ThreadKey(row.accountId ?: key.accountId, row.id))?.let { MailDate.wake(it) } }
+}

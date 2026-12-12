@@ -19,9 +19,10 @@ import com.riangle.nimbra.model.initials
 /**
  * A person's initials on their tone's gradient, as the desktop and iOS draw them, with the
  * kit's hairline ring (white at 18%). Decorative: the name beside it is what is read.
+ * [initialsSize] keeps the initials at a size of their own (the header's account).
  */
 @Composable
-fun Avatar(name: String, address: String, modifier: Modifier = Modifier, size: Dp = 40.dp) {
+fun Avatar(name: String, address: String, modifier: Modifier = Modifier, size: Dp = 40.dp, initialsSize: Float? = null) {
     val colors = NimbraTheme.colors
     val key = address.ifEmpty { name }
     Box(
@@ -35,7 +36,7 @@ fun Avatar(name: String, address: String, modifier: Modifier = Modifier, size: D
         Text(
             text = initials(name, address),
             style = NimbraTextStyle.Sender.style.merge(
-                TextStyle(fontSize = (size.value * 0.36f).sp, letterSpacing = 0.sp, lineHeight = (size.value * 0.36f).sp),
+                (initialsSize ?: (size.value * 0.36f)).let { TextStyle(fontSize = it.sp, letterSpacing = 0.sp, lineHeight = it.sp) },
             ),
             color = colors.onAccent,
         )

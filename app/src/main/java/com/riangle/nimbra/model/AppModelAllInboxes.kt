@@ -1,0 +1,104 @@
+package com.riangle.nimbra.model
+
+import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.Mailbox
+import kotlinx.coroutines.flow.update
+
+// All inboxes (11 · All inboxes) and every account's other mailboxes (06 · Mailboxes ·
+// Every account) (iOS: AppModel+AllInboxes.swift): what the device keeps of each account's
+// mailbox at once, then each account's newest threads fetched side by side, a page more as
+// the list is scrolled.
+
+/** One page of each account's mailbox. */
+internal const val ALL_INBOXES_PAGE: UInt = 30u
+
+/**
+ * The mailboxes Mailboxes lists for every account at once, as the Mac's sidebar does under
+ * All inboxes.
+ */
+private val EveryAccountMailboxes: List<Mailbox> = listOf(
+    Mailbox.Starred, Mailbox.Important, Mailbox.Snoozed, Mailbox.Reminders,
+    Mailbox.Drafts, Mailbox.Sent, Mailbox.Spam, Mailbox.Trash,
+)
+
+/** Unread threads in every inbox. */
+val AppState.allInboxesUnread: Int get() = accounts.sumOf { inboxUnread(it.id) }
+
+/** What an every-account mailbox's row counts: each account's count added up. */
+fun AppState.everyCount(mailbox: Mailbox): Int = accounts.sumOf { count(mailbox, it.id) }
+
+/** The every-account mailboxes Mailboxes lists: Important only while some account has it (Gmail's own). */
+val AppState.everyAccountMailboxes: List<Mailbox>
+    get() {
+        val hasImportant = accounts.any { it.kind == AccountKind.GMAIL }
+        return EveryAccountMailboxes.filter { it != Mailbox.Important || hasImportant }
+    }
+
+/** Mailboxes lists every account's mailboxes (All inboxes selected), or the account shown's. */
+fun AppModel.setShowsEveryAccount(shows: Boolean) = _state.update { it.copy(showsEveryAccount = shows) }
+
+/** Every account's [mailbox], from the device at once, then up to date. */
+internal suspend fun AppModel.showEvery(mailbox: Mailbox) {
+    val key = ListingKey.every(mailbox)
+    if (_state.value.listings[key] == null) {
+        // All inboxes is the engine's every inbox; its own call says so.
+        val rows = engine(null) { if (mailbox == Mailbox.Inbox) it.cachedAllInboxes() else it.cachedEveryMailbox(mailbox) }
+        if (rows != null) updateListing(key) { it.copy(threads = rows) }
+    }
+    if (mailbox == Mailbox.Snoozed || mailbox == Mailbox.Reminders) {
+        for (account in _state.value.accounts) loadSnoozes(account.id)
+    }
+    refreshEvery(mailbox)
+}
+
+/**
+ * Every account's newest threads of [mailbox], as far as the list was scrolled. An account
+ * that cannot be reached is left out; all of them failing is the error. Network.
+ */
+internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
+    val key = ListingKey.every(mailbox)
+    if (_state.value.listings[key]?.isRefreshing == true) return
+    updateListing(key) { it.copy(isRefreshing = true) }
+    val perAccount = everyPerAccount[mailbox] ?: ALL_INBOXES_PAGE
+    val page = engine(null) {
+        if (mailbox == Mailbox.Inbox) it.allInboxes(perAccount) else it.everyMailbox(mailbox, perAccount)
+    }
+    if (page == null) {
+        updateListing(key) { it.copy(isRefreshing = false) }
+        return
+    }
+    // A full page from some account means it may have more.
+    val mayHaveMore = page.threads.groupBy { it.accountId.orEmpty() }.values.any { it.size >= perAccount.toInt() }
+    _state.update { state ->
+        val listing = (state.listings[key] ?: Listing()).copy(
+            threads = page.threads,
+            nextPage = if (mayHaveMore) perAccount.toString() else null,
+            isFresh = true,
+            isRefreshing = false,
+        )
+        // `labelId` is the account here: each account's count of the inbox.
+        val unread = if (mailbox == Mailbox.Inbox) {
+            page.unread.fold(state.unread) { all, count ->
+                all + (count.labelId to (all[count.labelId].orEmpty() + ("INBOX" to count.unread.toInt())))
+            }
+        } else {
+            state.unread
+        }
+        state.copy(
+            listings = state.listings + (key to listing),
+            unread = unread,
+            isOffline = if (page.failedAccounts == 0u) false else state.isOffline,
+        )
+    }
+}
+
+/** The next page of every account's [mailbox]: a page more of each account. Network. */
+internal suspend fun AppModel.loadMoreEvery(mailbox: Mailbox) {
+    val key = ListingKey.every(mailbox)
+    val listing = _state.value.listings[key] ?: return
+    if (listing.nextPage == null || listing.isLoadingMore) return
+    updateListing(key) { it.copy(isLoadingMore = true) }
+    everyPerAccount[mailbox] = (everyPerAccount[mailbox] ?: ALL_INBOXES_PAGE) + ALL_INBOXES_PAGE
+    refreshEvery(mailbox)
+    updateListing(key) { it.copy(isLoadingMore = false) }
+}

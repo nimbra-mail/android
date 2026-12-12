@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The tab bar (iOS: MainTabView, AppTab) -->
+    <string name="tab_mailboxes">Mailboxes</string>
+    <string name="compose">Compose</string>
+
+    <!-- Search, until it has its own screen -->
+    <string name="search">Search</string>
+    <string name="search_coming">Search is coming to Nimbra for Android soon.</string>
+</resources>

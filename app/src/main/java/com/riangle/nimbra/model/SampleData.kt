@@ -5,6 +5,8 @@ import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.core.MailThread
+import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadRow
@@ -32,7 +34,14 @@ object SampleData {
     val accounts = listOf(work, personal)
 
     /** A sample thread: its row, its messages, its account and its Gmail category. */
-    data class Item(val account: Account, val row: ThreadRow, val thread: MailThread, val category: SplitCategory?)
+    data class Item(
+        val account: Account,
+        val row: ThreadRow,
+        val thread: MailThread,
+        val category: SplitCategory?,
+        /** Its labels, by name (the row has their ids). */
+        val labels: List<String> = emptyList(),
+    )
 
     /** Times are today's (9:41 and earlier) or this week's. */
     fun mail(today: LocalDate = LocalDate.now(), zone: ZoneId = ZoneId.systemDefault()): List<Item> {
@@ -80,6 +89,81 @@ object SampleData {
         )
     }
 
+    // Mailboxes (iOS: SampleData+Mailboxes.swift): the mail outside the inboxes, as the
+    // 06 · Mailboxes and 11 · mailbox frames show it.
+
+    val tap = Person("TAP Air Portugal", "booking@flytap.com")
+    val airbnb = Person("Airbnb", "automated@airbnb.com")
+
+    /** Each account's labels, in Gmail's order (by name) as 15 · Labels lists them. */
+    val labels: Map<String, List<String>> = mapOf(
+        work.id to listOf("Product", "Needs reply", "Due Fri", "Design", "Finance", "Finance/Investing", "Finance/Investing/Bonds", "Finance/Taxes", "Travel"),
+        personal.id to listOf("Travel"),
+    )
+
+    /** A label's id, as the sample engine names it (Gmail's are opaque, `Label_…`). */
+    fun labelId(name: String) = "Label_$name"
+
+    /** A sample thread kept in one mailbox other than the inbox: Drafts, Sent or Done. */
+    data class Filed(val item: Item, val mailbox: Mailbox)
+
+    /**
+     * Drafts, sent mail with reminders on it, and Done. In Sent and Drafts the row names who
+     * it is to, as the engine's rows do.
+     */
+    fun filed(today: LocalDate = LocalDate.now(), zone: ZoneId = ZoneId.systemDefault()): List<Filed> {
+        fun at(days: Long, hour: Int, minute: Int = 0) =
+            today.minusDays(days).atTime(LocalTime.of(hour, minute)).atZone(zone).toInstant().toEpochMilli()
+        fun filed(
+            account: Account, id: String, subject: String, who: Person?, snippet: String, timestampMs: Long,
+            mailbox: Mailbox, labels: List<String> = emptyList(),
+        ): Filed {
+            val own = mailbox == Mailbox.Drafts || mailbox == Mailbox.Sent
+            val from = if (own) me else who ?: me
+            val text = snippet.removePrefix("You: ")
+            val base = item(account, id, subject, null, listOf(message(from, listOfNotNull(if (own) who else me), timestampMs, text)), labels)
+            val row = base.row.copy(
+                sender = who?.name.orEmpty(),
+                senderAddress = who?.address,
+                snippet = snippet,
+                labels = labels.map(::labelId),
+            )
+            return Filed(base.copy(row = row), mailbox)
+        }
+        return listOf(
+            filed(work, "draft-launch", "Re: Q4 launch plan", mira,
+                "Looks great, signing off now. One note on slide 14: let\u2019s keep the annual discount at 20%.", at(0, 9, 52), Mailbox.Drafts),
+            filed(work, "draft-audit", "Re: Component audit", jonah,
+                "Both fixed. The focus ring now follows the accent in dark mode.", at(1, 17, 20), Mailbox.Drafts),
+            filed(work, "draft-holiday", "Holiday plans", null,
+                "Thinking about the last week of December, somewhere warm.", at(2, 21, 5), Mailbox.Drafts),
+            filed(work, "sent-launch", "Q4 launch plan", mira,
+                "You: Signing off now. One note on slide 14 about the annual discount.", at(0, 9, 58), Mailbox.Sent),
+            filed(work, "sent-audit", "Component audit", jonah,
+                "You: Sending the two dark mode fixes tomorrow morning.", at(0, 8, 55), Mailbox.Sent),
+            filed(work, "sent-offsite", "Lisbon offsite", ana,
+                "You: Can you book the dinner for eight? I will send the list.", at(1, 18, 10), Mailbox.Sent, listOf("Travel")),
+            filed(work, "kickoff", "Kickoff notes", elena,
+                "Notes from Monday are in the doc. Owners next to every item.", at(5, 11), Mailbox.Done),
+            filed(personal, "tap", "Your booking TP1351", tap,
+                "Lisbon, December 3. Check-in opens 36 hours before you fly.", at(3, 10), Mailbox.Done, listOf("Travel")),
+            filed(personal, "airbnb", "Reservation confirmed", airbnb,
+                "Alfama loft, December 3 to 6. Your host is In\u00eas.", at(8, 10), Mailbox.Done, listOf("Travel")),
+        )
+    }
+
+    /** The reminders on sent mail (11 · Reminders): back at 8:00 if nobody replies by then. */
+    fun reminders(today: LocalDate = LocalDate.now(), zone: ZoneId = ZoneId.systemDefault()): List<SnoozedThread> {
+        fun morning(days: Long) = today.plusDays(days).atTime(LocalTime.of(8, 0)).atZone(zone).toInstant().toEpochMilli()
+        return filed(today, zone).filter { it.mailbox == Mailbox.Sent }.mapIndexed { index, filed ->
+            val row = filed.item.row
+            SnoozedThread(
+                threadId = row.id, accountId = filed.item.account.id, untilMs = morning(if (index < 2) 1 else 5),
+                onlyIfNoReply = true, subject = row.subject, sender = row.sender, snippet = row.snippet,
+            )
+        }
+    }
+
     private fun item(
         account: Account,
         id: String,
@@ -102,14 +186,14 @@ object SampleData {
             messageCount = messages.size.toUInt(),
             unread = unread,
             starred = false,
-            labels = labels,
+            labels = listOf("INBOX") + listOfNotNull(category?.labelId) + labels.map(::labelId),
             participants = messages.map { it.from.name.substringBefore(' ') }.distinct().joinToString(", "),
             loaded = true,
             brandDomain = null,
             authenticity = Authenticity.PASS,
             hasAttachments = attachments,
         )
-        return Item(account, row, MailThread(id, messages), category)
+        return Item(account, row, MailThread(id, messages), category, labels)
     }
 
     private fun message(from: Person, to: List<Person>, timestampMs: Long, body: String) = MailMessage(

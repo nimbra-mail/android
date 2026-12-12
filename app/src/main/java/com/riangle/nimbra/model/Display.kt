@@ -1,5 +1,6 @@
 package com.riangle.nimbra.model
 
+import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.SplitCategory
 import java.time.Instant
@@ -18,6 +19,14 @@ fun initials(name: String, address: String): String {
     if (letters.isNotEmpty()) return letters.joinToString("").uppercase()
     return address.take(1).uppercase()
 }
+
+/** An account's name in lists: its address's domain ("riangle.com"), as on iOS. */
+val Account.displayName: String get() = email.substringAfterLast('@')
+
+/** Who the account belongs to, for its avatar: the address before the @, in words ("Luan"). */
+val Account.ownerName: String
+    get() = email.substringBefore('@').split('.', '-', '_').filter { it.isNotEmpty() }
+        .joinToString(" ") { word -> word.lowercase().replaceFirstChar { it.titlecase() } }
 
 /** Gmail's label for the category, whose unread count the chip shows. */
 val SplitCategory.labelId: String
@@ -56,11 +65,27 @@ object MailDate {
         }
     }
 
+    /** Today's date under the Inbox's title: the weekday, the month and the day. */
+    fun today(now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault(), locale: Locale = Locale.getDefault()): String =
+        DateTimeFormatter.ofPattern(skeleton("EEEEMMMd", locale), locale).format(now.atZone(zone))
+
+    /** When a snoozed thread or reminder comes back: the time today, else the weekday and time ("Fri 8:00 AM"). */
+    fun wake(timestampMs: Long, now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault(), locale: Locale = Locale.getDefault()): String {
+        val date = Instant.ofEpochMilli(timestampMs).atZone(zone)
+        val time = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale).format(date)
+        if (date.toLocalDate() == now.atZone(zone).toLocalDate()) return time
+        return DateTimeFormatter.ofPattern("EEE", locale).format(date) + " " + time
+    }
+
     /** Whether the message came today, for the TODAY and EARLIER sections. */
     fun isToday(timestampMs: Long, now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault()): Boolean =
         Instant.ofEpochMilli(timestampMs).atZone(zone).toLocalDate() == LocalDate.ofInstant(now, zone)
 
     private fun skeleton(skeleton: String, locale: Locale): String =
         android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton)
-            ?: if (skeleton.endsWith("y")) "d MMM y" else "d MMM"
+            ?: when (skeleton) {
+                "dMMMy" -> "d MMM y"
+                "EEEEMMMd" -> "EEEE, MMM d"
+                else -> "d MMM"
+            }
 }
