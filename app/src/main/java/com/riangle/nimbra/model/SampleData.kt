@@ -101,6 +101,12 @@ object SampleData {
         personal.id to listOf("Travel"),
     )
 
+    /** Each account's blocked senders (12 · Blocked senders). */
+    val blocked: Map<String, List<String>> = mapOf(
+        work.id to listOf("hello@dealsdaily.co", "news@growthweekly.io"),
+        personal.id to listOf("kai@brenner.io"),
+    )
+
     /** A label's id, as the sample engine names it (Gmail's are opaque, `Label_…`). */
     fun labelId(name: String) = "Label_$name"
 

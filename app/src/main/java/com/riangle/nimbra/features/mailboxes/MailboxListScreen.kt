@@ -15,6 +15,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -41,6 +47,10 @@ import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.displayName
 import com.riangle.nimbra.model.isInboxLike
 import com.riangle.nimbra.model.labelNames
+import com.riangle.nimbra.model.labels
+import com.riangle.nimbra.model.hasLabels
+import com.riangle.nimbra.model.LabelEdit
+import com.riangle.nimbra.model.MailLabel
 import com.riangle.nimbra.model.wakeTime
 
 /**
@@ -61,19 +71,33 @@ fun MailboxListScreen(
     onOpen: (ThreadRow) -> Unit,
     onSearch: () -> Unit,
     onBack: () -> Unit,
+    /** Asks for a label's name and place, or to confirm deleting it, while the edit is set (`LabelEditing`). */
+    editLabels: (@Composable (edit: LabelEdit?, done: () -> Unit) -> Unit)? = null,
 ) {
     val colors = NimbraTheme.colors
     val listing = state.listings[key]
     val threads = listing?.threads.orEmpty()
     val title = listTitle(state, key)
     val pill = pill(key.mailbox)
+    var labelEdit by remember { mutableStateOf<LabelEdit?>(null) }
+    // A label's own list: every row has it, so the pill shows the row's next label instead, as Gmail does.
+    val ownLabel = (key.mailbox as? Mailbox.Label)?.let { state.labelNames(key.accountId)[it.id] }
+    val label = (key.mailbox as? Mailbox.Label)?.let { box -> state.labels(key.accountId).firstOrNull { it.id == box.id } }
     LaunchedEffect(key) { onShow() }
+    // A label deleted from its own list: back to where it was opened from.
+    var hadLabel by remember { mutableStateOf(false) }
+    LaunchedEffect(label != null) {
+        if (label != null) hadLabel = true else if (hadLabel) onBack()
+    }
     Column(Modifier.fillMaxSize().background(colors.bgList).statusBarsPadding()) {
         ChromeRow(
             modifier = Modifier.padding(top = 6.dp),
             leading = { GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
             title = { NavTitle(title, subtitle = subtitle(state, key)) },
-            trailing = { GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch) },
+            trailing = {
+                GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch)
+                if (label != null && editLabels != null) LabelMoreMenu(state, key, label) { labelEdit = it }
+            },
         )
         PullToRefreshBox(isRefreshing = false, onRefresh = onRefresh, modifier = Modifier.weight(1f)) {
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 8.dp, bottom = bottomInset)) {
@@ -82,7 +106,7 @@ fun MailboxListScreen(
                         threadSections(
                             groups = groups(state, key, threads),
                             onOpen = onOpen,
-                            labels = { row -> state.labelNames(row, key.accountId) },
+                            labels = { row -> state.labelNames(row, key.accountId).filter { it != ownLabel } },
                             pill = pill,
                             time = wake(state, key),
                         )
@@ -112,6 +136,40 @@ fun MailboxListScreen(
                     else -> item(key = "loading") { LoadingRows(stringResource(R.string.loading_mail)) }
                 }
             }
+        }
+    }
+    editLabels?.invoke(labelEdit) { labelEdit = null }
+}
+
+/** A label's list's More menu: Edit… and Delete label… (folder, on IMAP and Microsoft accounts). */
+@Composable
+private fun LabelMoreMenu(state: AppState, key: ListingKey, label: MailLabel, edit: (LabelEdit) -> Unit) {
+    val colors = NimbraTheme.colors
+    var open by remember { mutableStateOf(false) }
+    Box {
+        GlassIconButton(NimbraIcon.More, stringResource(R.string.more), { open = true })
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.label_edit_ellipsis), style = NimbraTextStyle.Body.style, color = colors.textPrimary) },
+                onClick = {
+                    open = false
+                    edit(LabelEdit.Rename(label, key.accountId))
+                },
+            )
+            val folder = state.account(key.accountId)?.kind?.hasLabels == false
+            DropdownMenuItem(
+                text = {
+                    Text(
+                        stringResource(if (folder) R.string.delete_folder_ellipsis else R.string.delete_label_ellipsis),
+                        style = NimbraTextStyle.Body.style,
+                        color = colors.accentRose,
+                    )
+                },
+                onClick = {
+                    open = false
+                    edit(LabelEdit.Delete(label, key.accountId))
+                },
+            )
         }
     }
 }

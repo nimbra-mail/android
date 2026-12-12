@@ -26,6 +26,8 @@ class EngineHost(
     val engine: MailEngine,
     val oauth: OAuthConfig,
     private val dispatcher: CoroutineDispatcher = engineThreads,
+    /** The engine's free functions: its own, or a test's (the JVM has no native engine). */
+    val functions: EngineFunctions = EngineFunctions.Live,
     private val sleep: suspend (Duration) -> Unit = { delay(it) },
 ) {
     /**

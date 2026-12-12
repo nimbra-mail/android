@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Search (iOS: SearchView, SearchPeople, SearchTip) -->
+    <string name="search_mail">Search mail</string>
+    <string name="search_clear">Clear</string>
+    <string name="search_people_header">PEOPLE</string>
+    <string name="search_conversations_header">CONVERSATIONS</string>
+    <string name="search_tips_header">SEARCH TIPS</string>
+    <string name="searching_gmail">Searching Gmail</string>
+    <string name="searching">Searching</string>
+    <string name="no_results">No results</string>
+    <string name="nothing_matches">Nothing matches “%1$s”.</string>
+    <string name="search_person_hint">All mail exchanged with them</string>
+    <string name="search_tip_from">From someone</string>
+    <string name="search_tip_cc">Copied to someone</string>
+    <string name="search_tip_bcc">Sent to someone unseen</string>
+    <string name="search_tip_attachment">With attachments</string>
+    <string name="search_tip_unread">Unread only</string>
+    <string name="search_tip_week">From the last week</string>
+</resources>

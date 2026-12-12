@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 12 · Blocked senders (iOS: BlockedSendersView, BlockedSenderRow) -->
+    <string name="blocked_senders">Blocked senders</string>
+    <string name="blocked_footnote">Their mail goes straight to the Blocked label, marked read, and never notifies.</string>
+    <string name="blocked_how">To block someone, open their message and choose Block sender in the ⋯ menu.</string>
+    <string name="unblock">Unblock</string>
+    <string name="unblock_address">Unblock %1$s</string>
+    <string name="unblock_title">Unblock this sender?</string>
+    <string name="unblock_message">Mail from %1$s comes to your inbox again and notifies. Mail already blocked stays in the Blocked label.</string>
+
+    <!-- Blocking (iOS: AppModel+Blocking) -->
+    <string name="no_address_to_block">That sender has no address to block.</string>
+    <string name="sender_blocked">%1$s is blocked.</string>
+    <string name="sender_unblocked">%1$s is unblocked.</string>
+</resources>

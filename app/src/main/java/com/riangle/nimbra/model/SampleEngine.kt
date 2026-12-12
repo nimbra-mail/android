@@ -5,7 +5,9 @@ import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.AllInboxesPage
 import com.riangle.nimbra.core.AppPasswordProvider
 import com.riangle.nimbra.core.Discovery
+import com.riangle.nimbra.core.FoundPerson
 import com.riangle.nimbra.core.JmapDiscovery
+import com.riangle.nimbra.core.Label
 import com.riangle.nimbra.core.LabelCount
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
@@ -39,7 +41,12 @@ class SampleEngine(
     /** Threads outside the inboxes (Drafts, Sent, Done), each in its mailbox. */
     private val filed = SampleData.filed().filter { it.item.account.id in ids }
     private val snoozed: List<SnoozedThread> = SampleData.reminders().filter { it.accountId in ids }
-    private val labels = SampleData.labels.filterKeys { it in ids }
+    /** Labels, the threads they are on, and blocked senders, as they change. */
+    private val labelling = SampleLabelling(
+        items + filed.map { it.item },
+        SampleData.labels.filterKeys { it in ids },
+        SampleData.blocked.filterKeys { it in ids },
+    )
 
     // Accounts
 
@@ -114,10 +121,7 @@ class SampleEngine(
         // no Important.
         val boxes = (if (gmail) listOf(Mailbox.Starred, Mailbox.Important) else listOf(Mailbox.Inbox, Mailbox.Starred)) +
             listOf(Mailbox.Snoozed, Mailbox.Reminders, Mailbox.Drafts, Mailbox.Sent, Mailbox.Done, Mailbox.AllMail, Mailbox.Spam, Mailbox.Trash)
-        val names = labels[accountId].orEmpty().toMutableList()
-        val used = (items.filter { it.account.id == accountId } + filed.map { it.item }.filter { it.account.id == accountId })
-            .flatMap { it.labels }
-        for (name in used) if (name !in names) names += name
+        val names = labelling.names(accountId)
         return split +
             boxes.map { MailboxEntry(it, MailboxSection.MAILBOXES, null) } +
             names.map { MailboxEntry(Mailbox.Label(SampleData.labelId(it)), MailboxSection.LABELS, it) }
@@ -126,9 +130,11 @@ class SampleEngine(
     override fun cachedThreads(accountId: String, mailbox: Mailbox): List<ThreadRow> {
         account(accountId)
         val away = snoozed.map { it.threadId }.toSet()
-        val inboxes = items.filter { it.account.id == accountId && it.row.id !in away }
+        val inboxes = items.filter { it.account.id == accountId && it.row.id !in away && !labelling.isOutOfInbox(accountId, it.row.id) }
+        // Moved out of the inbox (Move to, Block sender): in its label and All Mail only.
+        val moved = items.filter { it.account.id == accountId && it.row.id !in away && labelling.isOutOfInbox(accountId, it.row.id) }
         val others = filed.filter { it.item.account.id == accountId }
-        val everything = inboxes + others.map { it.item }
+        val everything = inboxes + moved + others.map { it.item }
         val threads: List<SampleData.Item> = when (mailbox) {
             Mailbox.Inbox -> inboxes
             is Mailbox.Split -> inboxes.filter { it.category == mailbox.category }
@@ -137,11 +143,13 @@ class SampleEngine(
             Mailbox.Snoozed, Mailbox.Reminders -> snoozed
                 .filter { it.accountId == accountId && it.onlyIfNoReply == (mailbox == Mailbox.Reminders) }
                 .mapNotNull { snooze -> everything.firstOrNull { it.row.id == snooze.threadId } }
-            Mailbox.AllMail -> inboxes + others.filter { it.mailbox != Mailbox.Drafts }.map { it.item }
-            is Mailbox.Label -> everything.filter { item -> item.labels.any { SampleData.labelId(it) == mailbox.id } }
+            Mailbox.AllMail -> inboxes + moved + others.filter { it.mailbox != Mailbox.Drafts }.map { it.item }
+            is Mailbox.Label -> everything.filter { item ->
+                labelling.labelsOf(accountId, item.row.id).any { SampleData.labelId(it) == mailbox.id }
+            }
             else -> others.filter { it.mailbox == mailbox }.map { it.item }
         }
-        return threads.map { it.row }.sortedByDescending { it.timestampMs }
+        return threads.map { labelling.row(accountId, it.row) }.sortedByDescending { it.timestampMs }
     }
 
     override fun refreshMailbox(accountId: String, mailbox: Mailbox) = ThreadPage(cachedThreads(accountId, mailbox), null)
@@ -153,11 +161,15 @@ class SampleEngine(
         val unread = items.filter { it.account.id == accountId && it.row.unread }
         fun count(label: String, n: Int, total: Int = n) = LabelCount(label, n.toUInt(), total.toUInt())
         val drafts = filed.count { it.item.account.id == accountId && it.mailbox == Mailbox.Drafts }
-        val important = unread.count { it.category == SplitCategory.PRIMARY }
-        return listOf(count("INBOX", unread.size)) +
-            SplitCategory.entries.map { category -> count(category.labelId, unread.count { it.category == category }) } +
+        // Moved out of the inbox (Move to, Block sender): counted in its labels only.
+        val inbox = unread.filter { !labelling.isOutOfInbox(accountId, it.row.id) }
+        val important = inbox.count { it.category == SplitCategory.PRIMARY }
+        return listOf(count("INBOX", inbox.size)) +
+            SplitCategory.entries.map { category -> count(category.labelId, inbox.count { it.category == category }) } +
             listOf(count("DRAFT", 0, drafts), count("IMPORTANT", important)) +
-            labels[accountId].orEmpty().map { name -> count(SampleData.labelId(name), unread.count { name in it.labels }) }
+            labelling.names(accountId).map { name ->
+                count(SampleData.labelId(name), unread.count { name in labelling.labelsOf(accountId, it.row.id) })
+            }
     }
 
     override fun counts(accountId: String, labelIds: List<String>): List<LabelCount> =
@@ -191,6 +203,54 @@ class SampleEngine(
 
     override fun readThread(accountId: String, threadId: String): MailThread =
         cachedThread(accountId, threadId) ?: throw MailError.NotFound
+
+    // Search and People (iOS: SampleEngine.swift's search, SampleEngine+People.swift)
+
+    override fun search(accountId: String, query: String, page: String?, limit: UInt): ThreadPage {
+        account(accountId)
+        val rows = items
+            .filter { it.account.id == accountId && SampleLabelling.matches(it.thread, it.row.subject, query) }
+            .sortedByDescending { it.row.timestampMs }
+            .map { labelling.row(accountId, it.row) }
+        return ThreadPage(rows, null)
+    }
+
+    override fun searchPeople(query: String, limit: UInt): List<FoundPerson> = SampleLabelling.people(query, limit)
+
+    // Labels and blocking (iOS: SampleEngine.swift)
+
+    override fun labels(accountId: String): List<Label> = mailboxes(accountId).mapNotNull { entry ->
+        val label = entry.mailbox as? Mailbox.Label ?: return@mapNotNull null
+        entry.name?.let { Label(label.id, it) }
+    }
+
+    override fun createLabel(accountId: String, name: String): Label {
+        account(accountId)
+        val made = labelling.create(accountId, name)
+        return Label(SampleData.labelId(made), made)
+    }
+
+    override fun renameLabel(accountId: String, labelId: String, name: String) = labelling.rename(accountId, labelId, name)
+
+    override fun deleteLabel(accountId: String, labelId: String) = labelling.delete(accountId, labelId)
+
+    override fun relabel(accountId: String, threadId: String, add: List<String>, remove: List<String>) =
+        labelling.relabel(accountId, threadId, add, remove)
+
+    override fun moveToLabel(accountId: String, threadId: String, labelId: String, from: Mailbox) =
+        labelling.move(accountId, threadId, labelId, fromInbox = from.isInboxLike)
+
+    override fun blockSender(accountId: String, address: String, threadId: String?, from: Mailbox) {
+        account(accountId)
+        labelling.block(accountId, address, threadId, fromInbox = from.isInboxLike)
+    }
+
+    override fun unblockSender(accountId: String, address: String, threadId: String?) = labelling.unblock(accountId, address, threadId)
+
+    override fun blockedSenders(accountId: String): List<String> {
+        account(accountId)
+        return labelling.blocked(accountId)
+    }
 
     private fun page(rows: List<ThreadRow>): AllInboxesPage {
         val unread = rows.filter { it.unread }.groupBy { it.accountId.orEmpty() }

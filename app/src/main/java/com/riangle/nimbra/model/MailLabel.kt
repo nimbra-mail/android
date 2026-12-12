@@ -1,0 +1,40 @@
+package com.riangle.nimbra.model
+
+import com.riangle.nimbra.core.AccountKind
+
+/**
+ * One of an account's own labels (IMAP: a folder), in the engine's order. [index], its place
+ * in the list, picks its tint (`labelTint`).
+ */
+data class MailLabel(val id: String, val name: String, val index: Int)
+
+/** Gmail and JMAP have labels; an IMAP or Microsoft account folders, as the Mac calls them. */
+val AccountKind.hasLabels: Boolean
+    get() = this == AccountKind.GMAIL || this == AccountKind.JMAP
+
+/** The Labels sheet for a thread (15 · Labels): pick its labels, or move it to one. */
+data class LabelRequest(val thread: ThreadKey, val mode: Mode) {
+    enum class Mode {
+        /** Labels added and taken off, each with a tap. */
+        Label,
+
+        /** Move to: the label added and, from an inbox, out of it. */
+        Move,
+    }
+}
+
+/**
+ * A change to an account's labels waiting on the person: a name and a place (the Edit label
+ * and New label sheet), or a delete to confirm.
+ */
+sealed interface LabelEdit {
+    val accountId: String
+
+    /** A new label, put on [thread] when there is one, inside the label named [inside] when there is one. */
+    data class New(override val accountId: String, val thread: ThreadKey? = null, val inside: String? = null) : LabelEdit
+
+    /** Its name and the label it is inside. */
+    data class Rename(val label: MailLabel, override val accountId: String) : LabelEdit
+
+    data class Delete(val label: MailLabel, override val accountId: String) : LabelEdit
+}

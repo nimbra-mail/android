@@ -44,6 +44,11 @@ import com.riangle.nimbra.features.mailboxes.MailboxListScreen
 import com.riangle.nimbra.features.mailboxes.MailboxesActions
 import com.riangle.nimbra.features.mailboxes.MailboxesScreen
 import com.riangle.nimbra.features.search.SearchScreen
+import com.riangle.nimbra.features.blocking.BlockedSendersScreen
+import com.riangle.nimbra.features.labels.LabelEditing
+import com.riangle.nimbra.model.showBlocked
+import com.riangle.nimbra.model.unblockAddress
+import com.riangle.nimbra.model.undoToast
 import com.riangle.nimbra.features.thread.ThreadScreen
 import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
@@ -82,6 +87,7 @@ import kotlinx.serialization.Serializable
 @Serializable private data class MailboxRoute(val accountId: String, val mailbox: String)
 @Serializable private data class MailboxThreadRoute(val accountId: String, val threadId: String)
 @Serializable private data object MailboxesSearchRoute
+@Serializable private data object BlockedSendersRoute
 
 /**
  * Inbox and Mailboxes in the floating tab bar, and Compose beside it (iOS: MainTabView).
@@ -124,7 +130,9 @@ fun MainTabs(model: AppModel, state: AppState) {
                     val route = back.toRoute<InboxThreadRoute>()
                     Thread(model, state, ThreadKey(route.accountId, route.threadId)) { nav.popBackStack() }
                 }
-                composable<InboxSearchRoute> { SearchScreen(onBack = { nav.popBackStack() }) }
+                composable<InboxSearchRoute> {
+                    SearchScreen(model, state, onOpen = { nav.navigate(InboxThreadRoute(it.accountId, it.threadId)) }, onBack = { nav.popBackStack() })
+                }
             }
             navigation<MailboxesTab>(startDestination = MailboxesRoute) {
                 composable<MailboxesRoute> {
@@ -145,6 +153,8 @@ fun MainTabs(model: AppModel, state: AppState) {
                             moveAccount = { from, to -> model.moveAccount(from, to) },
                             setAppearance = { model.setAppearance(it) },
                             addAccount = { model.addAccount(AddAccountStart.Providers) },
+                            editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
+                            blockedSenders = { nav.navigate(BlockedSendersRoute) },
                         ),
                     )
                 }
@@ -162,14 +172,36 @@ fun MainTabs(model: AppModel, state: AppState) {
                         onOpen = { row -> nav.navigate(MailboxThreadRoute(row.accountOf(key), row.id)) },
                         onSearch = { nav.navigate(MailboxesSearchRoute) },
                         onBack = { nav.popBackStack() },
+                        editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
                     )
                 }
                 composable<MailboxThreadRoute> { back ->
                     val route = back.toRoute<MailboxThreadRoute>()
                     Thread(model, state, ThreadKey(route.accountId, route.threadId)) { nav.popBackStack() }
                 }
-                composable<MailboxesSearchRoute> { SearchScreen(onBack = { nav.popBackStack() }) }
+                composable<MailboxesSearchRoute> {
+                    SearchScreen(model, state, onOpen = { nav.navigate(MailboxThreadRoute(it.accountId, it.threadId)) }, onBack = { nav.popBackStack() })
+                }
+                composable<BlockedSendersRoute> {
+                    BlockedSendersScreen(
+                        state = state,
+                        onShow = { model.showBlocked() },
+                        onUnblock = { address, account -> model.unblockAddress(address, account) },
+                        onBack = { nav.popBackStack() },
+                    )
+                }
             }
+        }
+
+        state.toast?.let { toast ->
+            ToastHost(
+                toast = toast,
+                onUndo = { model.undoToast() },
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .navigationBarsPadding()
+                    .padding(bottom = if (showsBar) TabBarMeasures.height + TabBarMeasures.bottomGap + ToastGap else ToastGap),
+            )
         }
 
         AnimatedVisibility(
@@ -217,10 +249,13 @@ private fun select(nav: NavHostController, chosen: AppTab, open: AppTab, reselec
     }
 }
 
+/** The toast's gap above the tab bar (or the screen's foot), as iOS floats it. */
+private val ToastGap = 21.dp
+
 /** A thread or Search: the tab bar slides away under them. */
 private fun NavDestination.coversTabBar(): Boolean =
     hasRoute(InboxThreadRoute::class) || hasRoute(MailboxThreadRoute::class) ||
-        hasRoute(InboxSearchRoute::class) || hasRoute(MailboxesSearchRoute::class)
+        hasRoute(InboxSearchRoute::class) || hasRoute(MailboxesSearchRoute::class) || hasRoute(BlockedSendersRoute::class)
 
 /** The account a listed row is in: its own in a merged list, else the listing's. */
 private fun ThreadRow.accountOf(key: ListingKey?): String = accountId ?: key?.accountId.orEmpty()

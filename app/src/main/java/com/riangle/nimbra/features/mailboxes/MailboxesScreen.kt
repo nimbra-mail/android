@@ -21,11 +21,15 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.animation.animateContentSize
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,11 +46,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Account
-import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.design.FloatingChrome
 import com.riangle.nimbra.design.GroupCard
+import com.riangle.nimbra.design.GroupFootnote
+import com.riangle.nimbra.design.Icon
+import com.riangle.nimbra.design.LabelTreeRow
 import com.riangle.nimbra.design.NavTitle
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
@@ -65,6 +71,13 @@ import com.riangle.nimbra.model.displayName
 import com.riangle.nimbra.model.everyAccountMailboxes
 import com.riangle.nimbra.model.everyCount
 import com.riangle.nimbra.model.labelNames
+import com.riangle.nimbra.model.labels
+import com.riangle.nimbra.model.hasLabels
+import com.riangle.nimbra.model.LabelEdit
+import com.riangle.nimbra.model.LabelFolds
+import com.riangle.nimbra.model.LabelTree
+import com.riangle.nimbra.model.MailLabel
+import com.riangle.nimbra.features.labels.rememberLabelFolds
 import com.riangle.nimbra.model.mailboxes
 
 /** What Mailboxes asks of the model. */
@@ -80,6 +93,10 @@ class MailboxesActions(
     val setAppearance: (Appearance) -> Unit,
     val addAccount: (() -> Unit)? = null,
     val settings: (() -> Unit)? = null,
+    /** Asks for a label's name and place, or to confirm deleting it, while the edit is set (`LabelEditing`). */
+    val editLabels: (@Composable (edit: LabelEdit?, done: () -> Unit) -> Unit)? = null,
+    /** 12 · Blocked senders (Settings opens it on iOS; Mailboxes does until Android has Settings). */
+    val blockedSenders: (() -> Unit)? = null,
 )
 
 /**
@@ -99,6 +116,9 @@ fun MailboxesScreen(
 ) {
     val colors = NimbraTheme.colors
     var isEditing by rememberSaveable { mutableStateOf(false) }
+    var labelEdit by remember { mutableStateOf<LabelEdit?>(null) }
+    /** The labels folded, the labels inside them hidden ([LabelFolds]). */
+    val folds = rememberLabelFolds()
     LaunchedEffect(state.accountId, state.showsEveryAccount) { actions.showMailboxes(state.showsEveryAccount) }
     LaunchedEffect(reselections) { if (reselections > 0) list.animateScrollToItem(0) }
     LaunchedEffect(state.accounts.size) { if (state.accounts.size < 2) isEditing = false }
@@ -136,13 +156,23 @@ fun MailboxesScreen(
                         if (state.showsEveryAccount) {
                             item(key = "every") { EveryAccountSection(state, actions) }
                         } else {
-                            state.account?.let { account -> item(key = "account-${account.id}") { AccountSections(state, account, actions) } }
+                            state.account?.let { account ->
+                                item(key = "account-${account.id}") { AccountSections(state, account, actions, folds) { labelEdit = it } }
+                            }
+                        }
+                        actions.blockedSenders?.let { open ->
+                            item(key = "blocked") {
+                                GroupCard(Modifier.padding(top = 12.dp)) {
+                                    MailboxRow(icon = NimbraIcon.Ban, title = stringResource(R.string.blocked_senders), onClick = open, divider = false)
+                                }
+                            }
                         }
                     }
                 }
             }
         }
     }
+    actions.editLabels?.invoke(labelEdit) { labelEdit = null }
 }
 
 /** ACCOUNTS, with Edit for more than one, then All inboxes and each account with its unread inbox. */
@@ -217,7 +247,7 @@ private fun EveryAccountSection(state: AppState, actions: MailboxesActions) {
 
 /** The selected account's Split Inbox, mailboxes, and labels (folders on IMAP and Microsoft). */
 @Composable
-private fun AccountSections(state: AppState, account: Account, actions: MailboxesActions) {
+private fun AccountSections(state: AppState, account: Account, actions: MailboxesActions, folds: MutableState<String>, edit: (LabelEdit) -> Unit) {
     val name = account.displayName.uppercase()
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val split = state.mailboxes(account.id, MailboxSection.SPLIT)
@@ -228,13 +258,87 @@ private fun AccountSections(state: AppState, account: Account, actions: Mailboxe
         SectionHeader(stringResource(R.string.mailbox_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
         MailboxCard(state, account, state.mailboxes(account.id, MailboxSection.MAILBOXES).map { it.mailbox }, actions)
         // Gmail and JMAP have labels; an IMAP or Microsoft account folders, as the Mac calls them.
-        val hasLabels = account.kind == AccountKind.GMAIL || account.kind == AccountKind.JMAP
-        val labels = state.mailboxes(account.id, MailboxSection.LABELS).map { it.mailbox }
-        if (labels.isNotEmpty()) {
-            SectionHeader(stringResource(if (hasLabels) R.string.labels_of else R.string.folders_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
-            MailboxCard(state, account, labels, actions)
+        val hasLabels = account.kind.hasLabels
+        SectionHeader(stringResource(if (hasLabels) R.string.labels_of else R.string.folders_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
+        LabelsCard(state, account, actions, folds, edit)
+        val names = state.labels(account.id).map { it.name }
+        when {
+            names.any { '/' in it } ->
+                GroupFootnote(stringResource(if (hasLabels) R.string.labels_fold_footnote else R.string.folders_fold_footnote))
+            names.isNotEmpty() ->
+                GroupFootnote(stringResource(if (hasLabels) R.string.labels_hold_footnote else R.string.folders_hold_footnote))
         }
     }
+}
+
+/**
+ * The account's labels as a tree with their folds, each with its menu when held (Edit…, New
+ * label inside…, Delete label…), then New label.
+ */
+@Composable
+private fun LabelsCard(state: AppState, account: Account, actions: MailboxesActions, folds: MutableState<String>, edit: (LabelEdit) -> Unit) {
+    val colors = NimbraTheme.colors
+    val labels = state.labels(account.id)
+    val names = labels.map { it.name }.toSet()
+    val shown = LabelTree.nodes(labels).filter { !LabelFolds.isHidden(it, account.id, names, folds.value) }
+    GroupCard(Modifier.animateContentSize()) {
+        shown.forEachIndexed { index, node ->
+            key(node.id) {
+                var menu by remember { mutableStateOf(false) }
+                Box {
+                    LabelTreeRow(
+                        node = node,
+                        onClick = { actions.open(ListingKey(account.id, Mailbox.Label(node.label.id))) },
+                        onLongClick = { menu = true },
+                        fold = { folds.value = LabelFolds.toggled(node.label.name, account.id, folds.value) },
+                        count = state.count(Mailbox.Label(node.label.id), account.id),
+                        isFolded = LabelFolds.isFolded(node.label.name, account.id, folds.value),
+                        divider = index > 0,
+                    )
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        LabelMenu(node.label, account) {
+                            menu = false
+                            edit(it)
+                        }
+                    }
+                }
+            }
+        }
+        MailboxRow(
+            icon = NimbraIcon.Plus,
+            title = stringResource(if (account.kind.hasLabels) R.string.new_label else R.string.new_folder),
+            onClick = { edit(LabelEdit.New(account.id)) },
+            divider = shown.isNotEmpty(),
+            iconColor = colors.accent,
+            titleColor = colors.accent,
+        )
+    }
+}
+
+/** A label's menu: Edit…, New label inside… and Delete label… (folder, on IMAP and Microsoft accounts). */
+@Composable
+private fun LabelMenu(label: MailLabel, account: Account, pick: (LabelEdit) -> Unit) {
+    val colors = NimbraTheme.colors
+    val hasLabels = account.kind.hasLabels
+    DropdownMenuItem(
+        text = { Text(stringResource(R.string.label_edit_ellipsis), style = NimbraTextStyle.Body.style, color = colors.textPrimary) },
+        leadingIcon = { Icon(NimbraIcon.Pen) },
+        onClick = { pick(LabelEdit.Rename(label, account.id)) },
+    )
+    DropdownMenuItem(
+        text = {
+            Text(stringResource(if (hasLabels) R.string.new_label_inside else R.string.new_folder_inside), style = NimbraTextStyle.Body.style, color = colors.textPrimary)
+        },
+        leadingIcon = { Icon(NimbraIcon.Plus) },
+        onClick = { pick(LabelEdit.New(account.id, inside = label.name)) },
+    )
+    DropdownMenuItem(
+        text = {
+            Text(stringResource(if (hasLabels) R.string.delete_label_ellipsis else R.string.delete_folder_ellipsis), style = NimbraTextStyle.Body.style, color = colors.accentRose)
+        },
+        leadingIcon = { Icon(NimbraIcon.Trash, tint = colors.accentRose) },
+        onClick = { pick(LabelEdit.Delete(label, account.id)) },
+    )
 }
 
 @Composable

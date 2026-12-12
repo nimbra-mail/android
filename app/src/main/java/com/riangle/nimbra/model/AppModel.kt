@@ -16,6 +16,7 @@ import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.engine.OAuthProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -96,6 +97,12 @@ data class AppState(
     val alert: MailError? = null,
     /** The add-account sheet, while it is up, and where it starts. */
     val addingAccount: AddAccountStart? = null,
+    /** Search's results and People for what is typed (iOS: `searchResults`, `people`). */
+    val search: SearchState = SearchState(),
+    /** Each account's blocked addresses, as last read (12 · Blocked senders). */
+    val blockedSenders: Map<String, List<String>> = emptyMap(),
+    /** The toast over the tab bar (Undo). */
+    val toast: Toast? = null,
 ) {
     val account: Account? get() = accounts.firstOrNull { it.id == accountId }
 
@@ -141,11 +148,11 @@ data class AppState(
     /** Unread threads in an account's inbox. */
     fun inboxUnread(accountId: String): Int = unread[accountId]?.get("INBOX") ?: 0
 
-    /** The row of a thread in whatever listing has it. */
+    /** The row of a thread in whatever listing has it, else among Search's results. */
     fun row(key: ThreadKey): ThreadRow? =
         listings.entries.firstNotNullOfOrNull { (listing, value) ->
             value.threads.firstOrNull { it.id == key.threadId && (it.accountId ?: listing.accountId) == key.accountId }
-        }
+        } ?: search.results.firstOrNull { it.id == key.threadId && it.accountId == key.accountId }
 }
 
 /** The app's appearance (Settings › Appearance, and 06 · Mailboxes' sun button). */
@@ -169,6 +176,11 @@ class AppModel(
     /** Sign-in pages to open (in a Custom Tab), one at a time. */
     internal val _pages = Channel<String>(Channel.BUFFERED)
     val pages = _pages.receiveAsFlow()
+
+    /** The undo each toast offers, by its id (`show`). Read and written on the main thread. */
+    internal val toastUndos = mutableMapOf<Long, suspend () -> Unit>()
+    /** How long a toast's own wait sleeps; a test's own. */
+    internal var toastSleep: suspend (Long) -> Unit = { delay(it) }
 
     internal var host: EngineHost? = null
     /** The sign-in waiting for its page to come back. */
