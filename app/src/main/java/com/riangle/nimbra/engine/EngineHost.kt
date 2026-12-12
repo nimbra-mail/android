@@ -74,7 +74,7 @@ class EngineHost(
                     secrets = KeystoreSecretStore(folders.secrets),
                 )
                 useDnsResolver(SystemDnsResolver())
-                return EngineHost(LiveEngine(engine), oauth)
+                return EngineHost(engine, oauth)
             } catch (error: Throwable) {
                 throw MailError.from(error)
             }

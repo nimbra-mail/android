@@ -6,18 +6,18 @@ import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailboxSection
-import com.riangle.nimbra.core.SignInRequest
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadPage
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.engine.MailError
+import com.riangle.nimbra.engine.unsupportedEngine
 
 /**
  * [SampleData] served as the engine would, for previews, tests and the demo launch. No
- * network, no disk; sign-in is refused.
+ * network, no disk. Calls it does not override throw `NotConfigured` ([unsupportedEngine]).
  */
-class SampleEngine(private val items: List<SampleData.Item> = SampleData.mail()) : MailEngine {
+class SampleEngine(private val items: List<SampleData.Item> = SampleData.mail()) : MailEngine by unsupportedEngine() {
     override fun accounts(): List<Account> = SampleData.accounts
 
     override fun mailboxes(accountId: String): List<MailboxEntry> {
@@ -53,17 +53,6 @@ class SampleEngine(private val items: List<SampleData.Item> = SampleData.mail())
     override fun readThread(accountId: String, threadId: String): MailThread =
         cachedThread(accountId, threadId) ?: throw MailError.NotFound
 
-    override fun beginGoogleSignIn(redirectUri: String, accountId: String?, fullAccess: Boolean): SignInRequest =
-        throw MailError.NotConfigured
-
-    override fun finishGoogleSignIn(requestId: String, callbackUrl: String): Account = throw MailError.NotConfigured
-
-    override fun beginMicrosoftSignIn(redirectUri: String, accountId: String?, hint: String?): SignInRequest =
-        throw MailError.NotConfigured
-
-    override fun finishMicrosoftSignIn(requestId: String, callbackUrl: String): Account = throw MailError.NotConfigured
-
-    override fun cancelSignIn(requestId: String) = Unit
 
     private fun account(id: String) = SampleData.accounts.first { it.id == id }
 

@@ -29,7 +29,7 @@ com.riangle.nimbra.core.Engine       (Rust, UniFFI + JNA) + KeystoreSecretStore,
 
 - **`EngineHost`** owns the engine for the app's lifetime. `EngineHost.live(context)` opens it off the main thread in the app's own folders, with the Keystore secret store and the system's DNS resolver; the engine keeps its folders for the process's life, so there is one per process. Every call goes through `call { engine -> … }`, which runs it on an engine thread, tries a busy call again after 2, 4, 8, 16 and 30 seconds, and maps what it throws to a `MailError`.
 - **Engine threads.** Every engine method blocks, some for as long as a server takes. They run on a cached thread pool of their own, never the main thread or `Dispatchers.Default`, side by side: the engine guards its own state, and a quick read of the store must not wait behind a slow refresh.
-- **`MailEngine`** is the list of engine calls the app makes, with `Engine`'s exact signatures; `LiveEngine` passes them on. The app never names `Engine` elsewhere, so previews, the demo and tests run on `SampleEngine`.
+- **`MailEngine`** is `EngineInterface`, the engine's whole generated interface, which `Engine` implements. The app never names `Engine` elsewhere, so previews, the demo and tests run on `SampleEngine`, which delegates to `unsupportedEngine()` (every call throws `NotConfigured`) and overrides only what it serves.
 - **`KeystoreSecretStore`**: each secret sealed with AES-256-GCM under a non-exportable Keystore key, its service and account bound in as associated data, in a file named by their SHA-256 under `noBackupFiles/secrets`. `NotFound` and real errors stay apart; errors name only the step, and nothing is logged.
 - **`SystemDnsResolver`**: MX and TXT lookups through `android.net.DnsResolver.rawQuery`, five seconds at most, answers read by `DnsMessage`.
 - **`EngineFolders`**: `noBackupFiles/nimbra` for the store and settings, `cache/nimbra` for what can be fetched again. Backups and device transfers exclude everything (`data_extraction_rules.xml`).
@@ -44,7 +44,7 @@ nimbra-core's `scripts/build-android-core.sh` builds `nimbra-ffi` with cargo-ndk
 
 ## AppModel (`model/`)
 
-One `AppModel` per activity, holding an immutable `AppState` in a `StateFlow`. Screens read the state and call the model; strings stay in the screens (a `Notice` is worded by the screen from resources).
+One `AppModel` per activity, holding an immutable `AppState` in a `StateFlow`. Screens read the state and call the model; strings stay in the screens (a `Notice` is worded by the screen from resources). As on iOS, `AppModel.kt` holds the state, `start` and the error handling, and each area is a file of extension functions: `AppModelAccounts.kt`, `AppModelMailboxes.kt`, `AppModelReading.kt`, one per iOS `AppModel+<Area>.swift`.
 
 **Listings.** `listings[ListingKey(account, mailbox)]` holds a mailbox's threads as far as they are listed. `showInbox()` loads what the device keeps (`cachedThreads`), then `refresh` brings it up to date (`refreshMailbox`, then the counts). `loadMoreInbox()` adds the next page.
 
@@ -56,7 +56,7 @@ One `AppModel` per activity, holding an immutable `AppState` in a `StateFlow`. S
 
 ## Adding a feature
 
-1. **An engine call.** Add its exact signature from the generated bindings to `MailEngine`, pass it on in `LiveEngine`, and give `SampleEngine` an answer. The compiler lists what is missing.
-2. **Model.** Add the state to `AppState` and the methods to `AppModel` (or a file of its own for a big area, as iOS splits `AppModel+<Area>.swift`). Call the engine through `engine(accountId)`; use `reached` after a call that proved the server answers.
+1. **An engine call.** Every engine method is already on `MailEngine`. Give `SampleEngine` an answer for the ones the demo and tests need.
+2. **Model.** Add the state to `AppState` and the methods to `AppModel<Area>.kt` as extension functions on `AppModel`. Call the engine through `engine(accountId)`; use `reached` after a call that proved the server answers.
 3. **Screen.** `features/<screen>/`, built from its Figma frame with the components in `design/`, as the iOS screen does it.
 4. **Tests.** JUnit in `app/src/test`, on `SampleEngine`.

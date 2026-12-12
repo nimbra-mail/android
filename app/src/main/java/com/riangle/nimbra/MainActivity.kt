@@ -18,6 +18,7 @@ import com.riangle.nimbra.engine.EngineHost
 import com.riangle.nimbra.engine.OAuthConfig
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.SampleEngine
+import com.riangle.nimbra.model.finishSignIn
 import kotlinx.coroutines.launch
 
 /**

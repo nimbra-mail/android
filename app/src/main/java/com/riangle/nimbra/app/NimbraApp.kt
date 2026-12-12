@@ -30,6 +30,12 @@ import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.Notice
 import com.riangle.nimbra.model.Phase
 import com.riangle.nimbra.model.ThreadKey
+import com.riangle.nimbra.model.loadMoreInbox
+import com.riangle.nimbra.model.open
+import com.riangle.nimbra.model.refreshInbox
+import com.riangle.nimbra.model.selectSplit
+import com.riangle.nimbra.model.signIn
+import com.riangle.nimbra.model.useOtherAddress
 import kotlinx.serialization.Serializable
 
 @Serializable private data object InboxRoute
@@ -55,8 +61,8 @@ fun NimbraApp(model: AppModel) {
             }
             Phase.Welcome -> WelcomeScreen(
                 isSigningIn = state.isSigningIn,
-                onSignIn = model::signIn,
-                onOtherAddress = model::useOtherAddress,
+                onSignIn = { model.signIn(it) },
+                onOtherAddress = { model.useOtherAddress() },
             )
             Phase.SignedIn -> {
                 val nav = rememberNavController()
@@ -64,9 +70,9 @@ fun NimbraApp(model: AppModel) {
                     composable<InboxRoute> {
                         InboxScreen(
                             state = state,
-                            onSplit = model::selectSplit,
-                            onRefresh = model::refreshInbox,
-                            onLoadMore = model::loadMoreInbox,
+                            onSplit = { model.selectSplit(it) },
+                            onRefresh = { model.refreshInbox() },
+                            onLoadMore = { model.loadMoreInbox() },
                             onOpen = { row -> nav.navigate(ThreadRoute(state.accountId.orEmpty(), row.id)) },
                         )
                     }
