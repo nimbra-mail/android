@@ -11,6 +11,11 @@ import kotlinx.coroutines.launch
  * its duration unless another took its place.
  */
 fun AppModel.show(toast: Toast, undo: (suspend () -> Unit)? = null) {
+    // Away from the front: kept, without its Undo, for when the app is back (`enteredForeground`).
+    if (inBackground) {
+        heldToast = toast.copy(undo = null, undoSend = null, countdown = null)
+        return
+    }
     toastUndos.clear()
     val shown = if (undo != null) {
         val id = undoIds.incrementAndGet()
@@ -27,8 +32,12 @@ fun AppModel.show(toast: Toast, undo: (suspend () -> Unit)? = null) {
     }
 }
 
-/** Undo, from the toast: the toast goes, and what it offered runs. */
+/** Undo, from the toast: the toast goes, and what it offered runs (Undo send takes the message back). */
 fun AppModel.undoToast() {
+    _state.value.toast?.undoSend?.let { item ->
+        work.launch { undoSend(item) }
+        return
+    }
     val id = _state.value.toast?.undo ?: return
     val undo = toastUndos.remove(id) ?: return
     dismissToast()

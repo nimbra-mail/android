@@ -23,6 +23,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.model.DraftPreview
 import com.riangle.nimbra.model.MailDate
 
 /** A pill a list puts on its rows (Drafts' "Draft"), in place of the thread's label. */
@@ -31,8 +32,9 @@ data class RowPill(val name: String, val dot: Color)
 /**
  * The kit's Thread Row: avatar, sender, count and label, time, then the subject and two
  * lines. [labels] are the thread's own labels by name (the first one shows); [pill] takes
- * their place; [time] replaces the date (when a snoozed thread comes back). One element for
- * TalkBack, unread as its state.
+ * their place; [time] replaces the date (when a snoozed thread comes back). In Drafts
+ * ([inDrafts]) the lines show only what was written, without the message it quotes. One element
+ * for TalkBack, unread as its state.
  */
 @Composable
 fun ThreadRowView(
@@ -41,10 +43,13 @@ fun ThreadRowView(
     labels: List<String> = emptyList(),
     pill: RowPill? = null,
     time: String? = null,
+    inDrafts: Boolean = false,
 ) {
     val colors = NimbraTheme.colors
     val unreadText = stringResource(R.string.unread)
-    val sender = row.sender.ifEmpty { row.senderAddress ?: stringResource(R.string.unknown_sender) }
+    // In Drafts, a draft that names no one yet says "Draft", without the pill that says it again.
+    val unnamedDraft = inDrafts && row.sender.isEmpty() && row.senderAddress.isNullOrEmpty()
+    val sender = row.sender.ifEmpty { row.senderAddress ?: stringResource(if (inDrafts) R.string.draft else R.string.unknown_sender) }
     Box(
         Modifier
             .fillMaxWidth()
@@ -66,7 +71,7 @@ fun ThreadRowView(
                             Text("${row.messageCount}", style = NimbraTextStyle.Caption.style, color = colors.textTertiary)
                         }
                         when {
-                            pill != null -> LabelPill(pill.name, dot = pill.dot)
+                            pill != null -> if (!unnamedDraft) LabelPill(pill.name, dot = pill.dot)
                             labels.isNotEmpty() -> LabelPill(labels.first())
                         }
                     }
@@ -89,7 +94,7 @@ fun ThreadRowView(
                         Icon(NimbraIcon.Clip, size = 14.dp, tint = colors.textTertiary)
                     }
                 }
-                Text(row.snippet, style = NimbraTextStyle.Subhead.style, color = colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(if (inDrafts) DraftPreview.ownPart(row.snippet) else row.snippet, style = NimbraTextStyle.Subhead.style, color = colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }

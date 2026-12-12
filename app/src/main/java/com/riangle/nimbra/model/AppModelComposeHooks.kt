@@ -1,0 +1,204 @@
+package com.riangle.nimbra.model
+
+import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.engine.MailError
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+// What other areas call to write and send (iOS: AppModel+ComposeHooks.swift): the Thread
+// screen (`startAnswer`, `startUnsubscribe`), Drafts (`openDraft`), the tab bar
+// (`startCompose`), links (`openMailto`), and the background work (`catchUpOutbox`,
+// `outboxDeadline`). The rest is in AppModelCompose and AppModelSending.
+
+// Opening the composer
+
+/**
+ * A new, empty message from the account shown, from Gmail's default address (as in Gmail),
+ * with that address's signature. From the Compose button beside the tab bar.
+ */
+fun AppModel.startCompose() {
+    val from = _state.value.defaultFrom ?: return
+    work.launch {
+        val composer = Composer(Composer.Kind.New, from, functions)
+        composer.alias = _state.value.account(from)?.newMessageAlias
+        composer.signature = startingSignature(from, composer.alias)
+        present(composer)
+    }
+}
+
+/**
+ * Answers a thread's latest message (Reply, Reply all, Forward, Forward as attachment, from
+ * 03 · Thread): who it goes to, the subject, the quote, a forward's files and the account's
+ * default signature come from the engine. The composer opens once they are there; a failure
+ * shows in an alert.
+ */
+fun AppModel.startAnswer(answer: Answer, to: ThreadKey) {
+    work.launch {
+        val state = _state.value
+        val date = state.opened[to]?.latest?.timestampMs ?: state.thread(to)?.timestampMs ?: now()
+        val dateText = answerDate.format(Instant.ofEpochMilli(date).atZone(ZoneId.systemDefault()))
+        val started = engine(to.accountId, report = true) {
+            it.startAnswer(to.accountId, to.threadId, answer.kind, dateText)
+        } ?: return@launch
+        val composer = Composer(answer.composerKind, to.accountId, functions)
+        composer.answers = to
+        composer.to = started.to
+        // Reply-all keeps who was on Cc, and on the account's own message who was on Bcc.
+        composer.cc = started.cc
+        composer.bcc = started.bcc
+        composer.showsCcBcc = started.cc.isNotEmpty() || started.bcc.isNotEmpty()
+        composer.subject = started.subject
+        composer.quoted = started.quoted
+        composer.kept = started.kept
+        composer.reply = started.reply
+        composer.signature = started.signature?.let { Composer.Signature(it.id, it.html) }
+        // From the alias the answered message was sent to, as on the Mac.
+        composer.alias = _state.value.account(to.accountId)?.alias(started.from)
+        present(composer)
+    }
+}
+
+/** The answered message's date, as the quote's "On … wrote:" line says it. */
+private val answerDate: DateTimeFormatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
+
+/**
+ * Opens the draft in a Drafts thread to go on writing it, from the server (never a kept copy,
+ * so it is what was last saved). One saved here is asked for by its draft id, as its thread
+ * may have just changed ([followDraft]). A draft that is gone (sent, discarded or trashed
+ * elsewhere) takes its row out of Drafts, which is listed again, rather than leaving a row that
+ * opens nothing.
+ */
+fun AppModel.openDraft(thread: ThreadKey) {
+    val host = host ?: return
+    work.launch {
+        val byId = savedDrafts[thread]
+        val draft = try {
+            host.call { engine ->
+                if (byId != null) engine.draft(thread.accountId, byId) else engine.draftForThread(thread.accountId, thread.threadId)
+            }
+        } catch (error: MailError) {
+            if (!isDraftGone(error)) {
+                handle(error, thread.accountId, report = true)
+                return@launch
+            }
+            reached(thread.accountId)
+            if (byId != null) forgetDraft(byId)
+            _state.update { state ->
+                state.copy(
+                    listings = state.listings.mapValues { (key, listing) ->
+                        if (key.accountId == thread.accountId && key.mailbox == Mailbox.Drafts) {
+                            listing.copy(threads = listing.threads.filter { it.id != thread.threadId })
+                        } else {
+                            listing
+                        }
+                    },
+                )
+            }
+            show(Toast(Toast.What.DraftGone))
+            refreshDrafts(thread.accountId)
+            return@launch
+        }
+        reached(thread.accountId)
+        val composer = Composer.draft(draft, thread.accountId, functions)
+        composer.alias = _state.value.account(thread.accountId)?.alias(draft.from?.address)
+        composer.isKeptDraft = true
+        composer.listedAs = thread
+        composer.signature?.let { signature ->
+            // Its id, when it is one of the account's signatures as they are now.
+            val known = signatures(thread.accountId)
+            composer.signature = signature.copy(id = known.firstOrNull { it.html == signature.html }?.id)
+        }
+        present(composer)
+    }
+}
+
+/** The engine found no draft for the thread: core's `DraftGone`, which arrives as `NotFound` or as its own words. */
+fun isDraftGone(error: MailError): Boolean = when (error) {
+    MailError.NotFound -> true
+    is MailError.Failed -> error.reason.contains("That draft is no longer in Gmail.")
+    else -> false
+}
+
+/**
+ * A `mailto:` link (tapped in a message, or another app's) as a new message. False when it is
+ * not one, or there is no account to write from yet.
+ */
+fun AppModel.openMailto(link: String): Boolean {
+    val state = _state.value
+    if (state.phase != Phase.SignedIn) return false
+    val from = state.defaultFrom ?: return false
+    val mailto = functions.parseMailto(link) ?: return false
+    val composer = Composer.mailto(mailto, from, functions)
+    val alias = state.account(from)?.newMessageAlias
+    composer.alias = alias
+    present(composer)
+    work.launch {
+        val signature = startingSignature(from, alias)
+        if (composer.signature == null && composer.from == from && composer.alias == alias) composer.signature = signature
+    }
+    return true
+}
+
+/**
+ * Leaving a mailing list by mail, as the Mac does: a prepared message to the list's address,
+ * from the account the mail came to, with exactly the subject and text the list asked for and
+ * no signature (a program reads it). It opens in the composer for the person to send; never
+ * into a message being written, which would gain the list as a recipient.
+ */
+fun AppModel.startUnsubscribe(to: String, subject: String, body: String, accountId: String) {
+    if (_state.value.composer != null) {
+        show(Toast(Toast.What.FinishWriting, durationMs = Toast.TELLING_MS))
+        return
+    }
+    val composer = Composer(Composer.Kind.New, accountId, functions)
+    composer.to = Recipients.chips(to, functions::isEmailAddress)
+    composer.subject = subject
+    composer.text = body
+    composer.written = if (body.isEmpty()) "<div><br></div>" else functions.textToHtml(body)
+    composer.signature = null
+    present(composer)
+}
+
+// The outbox, for the background work
+
+/**
+ * Catches every account up: what an earlier run left (`unsent`), Send later that is due
+ * (`sendDue`), then what waited for the connection (`catchUp`). Safe to call often: from the
+ * front (`stayOnTime`) and from a background refresh (`runBackgroundRefresh`).
+ */
+suspend fun AppModel.catchUpOutbox() {
+    // Signed in, or a background refresh's model, which lists the accounts without starting.
+    if (_state.value.accounts.isEmpty()) return
+    for (account in _state.value.accounts.map { it.id }) {
+        pickUpUnsent(account)
+        val sent = engine(account) { it.sendDue(account) } ?: emptyList()
+        if (sent.isNotEmpty()) show(Toast(Toast.What.ScheduledSent(sent.size)))
+        loadPendingWork(account)
+        loadScheduled(account)
+        val state = _state.value
+        if ((state.waitingMessages[account] ?: 0) <= 0 && (state.queuedChanges[account] ?: 0) <= 0) continue
+        val done = engine(account) { it.catchUp(account) } ?: continue
+        reached(account)
+        loadPendingWork(account)
+        if (done.done || done.sent > 0u || done.movedToDrafts.isNotEmpty()) {
+            show(Toast(Toast.What.BackOnline(done), durationMs = Toast.TELLING_MS))
+        }
+    }
+}
+
+/**
+ * The soonest time anything waits for (ms since 1970): a send later, or the next retry while a
+ * message waits for the connection. For background work's earliest start.
+ */
+suspend fun AppModel.outboxDeadline(): Long? {
+    var soonest: Long? = null
+    for (account in _state.value.accounts.map { it.id }) {
+        val next = engine(account) { it.pendingWork(account) }?.nextDeadlineMs ?: continue
+        soonest = minOf(soonest ?: next, next)
+    }
+    return soonest
+}

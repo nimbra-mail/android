@@ -1,5 +1,10 @@
 package com.riangle.nimbra.app
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -31,6 +36,7 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.features.addaccount.AddAccountSheet
+import com.riangle.nimbra.features.compose.ComposeScreen
 import com.riangle.nimbra.features.notifications.NotificationAskSheet
 import com.riangle.nimbra.features.welcome.WelcomeScreen
 import com.riangle.nimbra.model.AddAccountStart
@@ -40,6 +46,7 @@ import com.riangle.nimbra.model.signIn
 import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.closeAddAccount
 import com.riangle.nimbra.model.dismissAlert
+import com.riangle.nimbra.model.learnContacts
 import com.riangle.nimbra.model.notNowNotifications
 import com.riangle.nimbra.model.stayCurrent
 import com.riangle.nimbra.model.stayOnTime
@@ -66,6 +73,15 @@ fun NimbraApp(model: AppModel) {
             )
             Phase.SignedIn -> MainTabs(model, state)
         }
+        // 04 · Compose, over the tabs as iOS's sheet: up from the bottom, and back down.
+        AnimatedContent(
+            targetState = state.composer.takeIf { state.phase == Phase.SignedIn },
+            contentKey = { it?.id },
+            transitionSpec = { slideInVertically(tween(350)) { it } togetherWith slideOutVertically(tween(300)) { it } },
+            label = "composer",
+        ) { composer ->
+            if (composer != null) ComposeScreen(model, state, composer)
+        }
     }
     state.addingAccount?.let { start -> AddAccount(model, start, state.isSigningIn) }
     if (state.notifications.isAsking) {
@@ -77,8 +93,9 @@ fun NimbraApp(model: AppModel) {
 
 /**
  * While the app is in front: everything brought up to date and kept so (`stayCurrent`,
- * started over when another account is shown), and snoozes and send later on time
- * (`stayOnTime`). Both end when the app leaves the front.
+ * started over when another account is shown), snoozes, the outbox and send later on time
+ * (`stayOnTime`), and address suggestions learnt from mail a page at a time
+ * (`learnContacts`). All end when the app leaves the front.
  */
 @Composable
 private fun StayCurrent(model: AppModel, phase: Phase, accountId: String?) {
@@ -90,6 +107,10 @@ private fun StayCurrent(model: AppModel, phase: Phase, accountId: String?) {
     LaunchedEffect(phase) {
         if (phase != Phase.SignedIn) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { model.stayOnTime() }
+    }
+    LaunchedEffect(phase) {
+        if (phase != Phase.SignedIn) return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { model.learnContacts() }
     }
 }
 

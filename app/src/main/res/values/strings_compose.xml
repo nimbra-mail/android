@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 04 · Compose, the 13 · Compose frames, and sending -->
+<resources>
+    <string name="compose_new_message">New message</string>
+    <string name="compose_title_reply">Reply</string>
+    <string name="compose_title_forward">Forward</string>
+    <string name="compose_title_draft">Draft</string>
+    <string name="send">Send</string>
+    <string name="compose_from">From</string>
+    <string name="compose_from_hint">Picks the address it is sent from</string>
+    <string name="compose_to">To</string>
+    <string name="compose_cc">Cc</string>
+    <string name="compose_bcc">Bcc</string>
+    <string name="compose_subject">Subject</string>
+    <string name="compose_cc_bcc">Cc Bcc</string>
+    <string name="show_cc_and_bcc">Show Cc and Bcc</string>
+    <string name="hide_cc_and_bcc">Hide Cc and Bcc</string>
+    <string name="remove_named">Remove %1$s</string>
+    <string name="remove">Remove</string>
+    <string name="suggestions">Suggestions</string>
+
+    <!-- The editor's page -->
+    <string name="add_signature">Add signature</string>
+    <string name="show_the_quoted_message">Show the quoted message</string>
+    <string name="signature">Signature</string>
+
+    <!-- Closing -->
+    <string name="save_this_draft">Save this draft?</string>
+    <string name="save_draft">Save draft</string>
+    <string name="delete_draft">Delete draft</string>
+    <string name="keep_writing">Keep writing</string>
+
+    <!-- The formatting bar -->
+    <string name="attach">Attach</string>
+    <string name="photos">Photos</string>
+    <string name="files">Files</string>
+    <string name="bold">Bold</string>
+    <string name="italic">Italic</string>
+    <string name="underline">Underline</string>
+    <string name="bulleted_list">Bulleted list</string>
+    <string name="link">Link</string>
+    <string name="send_later">Send later</string>
+    <string name="link_hint">Paste or type a link. An address becomes a mail link.</string>
+    <string name="remove_link">Remove link</string>
+    <string name="add">Add</string>
+
+    <!-- Attachments -->
+    <string name="photo">Photo</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d file · %2$s of 25 MB</item>
+        <item quantity="other">%1$d files · %2$s of 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">Attachments can be 25 MB in total.</string>
+
+    <!-- The signature menu -->
+    <string name="no_signature">No signature</string>
+
+    <!-- 13 · Compose · Send later -->
+    <string name="send_later_in_an_hour">In an hour</string>
+    <string name="send_later_this_evening">This evening</string>
+    <string name="send_later_tomorrow_morning">Tomorrow morning</string>
+    <string name="send_later_monday_morning">Monday morning</string>
+    <string name="send_at">Send at</string>
+    <string name="send_later_note">Nimbra sends it from this phone at that time, or as soon as it can run after. Until then it waits in Drafts.</string>
+
+    <!-- Sending: the composer's notice and the toasts -->
+    <string name="not_sent_because">Not sent: %1$s</string>
+    <string name="sending">Sending…</string>
+    <string name="message_sent">Message sent.</string>
+    <string name="offline_sent_when_back">You’re offline. It’s sent when you’re back.</string>
+    <string name="offline_keep_open">You’re offline. Keep Nimbra open until it’s sent: it can’t be kept on this phone.</string>
+    <string name="may_already_be_sent">%1$s may already be sent: check Sent before sending it again.</string>
+    <string name="was_not_sent">%1$s was not sent.</string>
+    <string name="not_sent_signed_out">%1$s was not sent: its account was signed out. Sign in again to send it.</string>
+    <string name="sent_which_was_waiting">Sent %1$s, which was waiting.</string>
+    <string name="still_being_written">%1$s was still being written when Nimbra quit.</string>
+    <string name="quit_before_keeping">%1$s was to be sent later, and Nimbra quit before keeping it.</string>
+    <string name="it_is_in_drafts">It is in Drafts.</string>
+    <string name="it_is_kept_here">It is kept on this phone.</string>
+    <string name="back_online_may_be_sent">Back online. %1$s may already be sent: check Sent.</string>
+    <string name="back_online_not_sent">Back online. %1$s could not be sent.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Back online. The waiting message was sent.</item>
+        <item quantity="other">Back online. %d waiting messages were sent.</item>
+    </plurals>
+    <string name="back_online">Back online.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">A scheduled message was sent.</item>
+        <item quantity="other">%d scheduled messages were sent.</item>
+    </plurals>
+    <string name="scheduled_for">Scheduled for %1$s.</string>
+    <string name="draft_gone">That draft is no longer in Gmail.</string>
+    <string name="finish_writing_first">Finish or close what you are writing, then tap Unsubscribe again.</string>
+    <string name="a_message">A message</string>
+    <string name="quoted_subject">“%1$s”</string>
+    <!-- The Inbox title's overline while messages wait for the connection -->
+    <plurals name="waiting_overline">
+        <item quantity="one">%d WAITING</item>
+        <item quantity="other">%d WAITING</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">OFFLINE · %d WAITING</item>
+        <item quantity="other">OFFLINE · %d WAITING</item>
+    </plurals>
+    <string name="time_to_undo">Time to undo</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+</resources>

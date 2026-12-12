@@ -14,6 +14,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riangle.nimbra.model.Appearance
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -39,8 +40,13 @@ import com.riangle.nimbra.engine.OAuthConfig
 import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AttachmentFiles
+import com.riangle.nimbra.model.ComposeDemo
+import com.riangle.nimbra.model.Phase
 import com.riangle.nimbra.model.SampleEngine
 import com.riangle.nimbra.model.addAccount
+import com.riangle.nimbra.model.enteredForeground
+import com.riangle.nimbra.model.openMailto
+import com.riangle.nimbra.model.startComposeDemo
 import com.riangle.nimbra.model.finishSignIn
 import com.riangle.nimbra.model.signInPageClosed
 import com.riangle.nimbra.model.signInPageFailed
@@ -52,7 +58,7 @@ import kotlinx.coroutines.launch
  * The app's one activity. Opens the engine (or, in a debug build launched with
  * `--ez signedIn true`, the sample mail for screenshots), shows [NimbraApp], opens sign-in
  * pages in a Custom Tab and takes their answers back (the redirect's intent filters), or
- * their closing without one.
+ * their closing without one. A `mailto:` link from another app opens a new message.
  */
 class MainActivity : ComponentActivity() {
     private val demo get() = BuildConfig.DEBUG && intent.getBooleanExtra(DEMO, false)
@@ -76,11 +82,12 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             model.pages.collect { url -> openSignInPage(Uri.parse(url)) }
         }
-        intent?.data?.let { model.finishSignIn(it.toString()) }
         if (savedInstanceState == null) {
+            intent?.let(::take)
             presentAtLaunch()?.let { model.addAccount(it) }
             NotificationResponder.opened(intent)?.let { model.openNotification(it.id, it.subject) }
             if (demo) model.notificationsDemo(intent.getStringExtra(PRESENT))
+            composeAtLaunch()
         }
         setContent {
             val appearance by model.state.map { it.appearance }.collectAsStateWithLifecycle(Appearance.System)
@@ -100,8 +107,31 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        intent.data?.let { model.finishSignIn(it.toString()) }
+        take(intent)
         NotificationResponder.opened(intent)?.let { model.openNotification(it.id, it.subject) }
+    }
+
+    /**
+     * A link the app was opened with: a `mailto:` link writes a new message once an account is
+     * there to write from; anything else is a sign-in page's answer.
+     */
+    private fun take(intent: Intent) {
+        val data = intent.data ?: return
+        if (data.scheme.equals("mailto", ignoreCase = true)) {
+            val link = data.toString()
+            lifecycleScope.launch {
+                model.state.first { it.phase == Phase.SignedIn || it.phase == Phase.Welcome || it.phase == Phase.Failed }
+                model.openMailto(link)
+            }
+        } else {
+            model.finishSignIn(data.toString())
+        }
+    }
+
+    /** Back in front: what the outbox said while Nimbra was away. */
+    override fun onStart() {
+        super.onStart()
+        model.enteredForeground()
     }
 
     /** Leaving the front: the badge, what waits written, and the next background refresh asked for. */
@@ -161,6 +191,22 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * Debug builds open the composer or a toast straight away, for screenshots of the 04, 13 and
+     * 14 frames: `--es compose new|reply|attachments|suggestions|from|from-alias|send-later`,
+     * `--es toast undo|offline` (`--ez offline true`: the sample engine is offline).
+     */
+    private fun composeAtLaunch() {
+        if (!BuildConfig.DEBUG) return
+        ComposeDemo.launch = ComposeDemo.named(intent.getStringExtra(COMPOSE))
+        val toast = intent.getStringExtra(TOAST)
+        if (ComposeDemo.launch == null && toast == null) return
+        lifecycleScope.launch {
+            model.state.first { it.phase == Phase.SignedIn }
+            model.startComposeDemo(toast)
+        }
+    }
+
     private fun factory(demo: Boolean): ViewModelProvider.Factory {
         val context = applicationContext
         // `--es present inbox-zero`: the sample with nothing in the inbox (07 · Inbox zero).
@@ -170,7 +216,12 @@ class MainActivity : ComponentActivity() {
                 AppModel(
                     open = {
                         if (demo) {
-                            EngineHost(if (zero) SampleEngine(items = emptyList()) else SampleEngine(), OAuthConfig.bundled, functions = SampleEngine.functions)
+                            val offline = intent.getBooleanExtra(OFFLINE, false)
+                            EngineHost(
+                                if (zero) SampleEngine(items = emptyList(), offline = offline) else SampleEngine(offline = offline),
+                                OAuthConfig.bundled,
+                                functions = SampleEngine.functions,
+                            )
                         } else {
                             SharedEngine.host(context)
                         }
@@ -188,5 +239,14 @@ class MainActivity : ComponentActivity() {
 
         /** `--es present add-account`, `other-address`, `notifications-ask`, `notify` or `inbox-zero` (debug builds). */
         const val PRESENT = "present"
+
+        /** `--es compose new|reply|…` (debug builds). */
+        const val COMPOSE = "compose"
+
+        /** `--es toast undo|offline` (debug builds). */
+        const val TOAST = "toast"
+
+        /** `--ez offline true`: the sample engine is offline (debug builds). */
+        const val OFFLINE = "offline"
     }
 }

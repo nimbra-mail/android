@@ -37,6 +37,7 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.TabBar
@@ -78,6 +79,7 @@ import com.riangle.nimbra.model.showEveryAccountsMailboxes
 import com.riangle.nimbra.model.showInboxOf
 import com.riangle.nimbra.model.showListing
 import com.riangle.nimbra.model.showMailboxes
+import com.riangle.nimbra.model.openDraft
 import com.riangle.nimbra.model.startCompose
 import kotlinx.serialization.Serializable
 
@@ -183,7 +185,14 @@ fun MainTabs(model: AppModel, state: AppState) {
                         onShow = { model.showListing(key) },
                         onRefresh = { model.refreshMailbox(key) },
                         onLoadMore = { model.loadMoreMailbox(key) },
-                        onOpen = { row -> nav.navigate(MailboxThreadRoute(row.accountOf(key), row.id)) },
+                        onOpen = { row ->
+                            // A draft opens in the composer (Compose's `openDraft`).
+                            if (key.mailbox == Mailbox.Drafts) {
+                                model.openDraft(ThreadKey(row.accountOf(key), row.id))
+                            } else {
+                                nav.navigate(MailboxThreadRoute(row.accountOf(key), row.id))
+                            }
+                        },
                         onSearch = { nav.navigate(MailboxesSearchRoute) },
                         onBack = { nav.popBackStack() },
                         editLabels = { edit, done -> LabelEditing(model, state, edit, done) },

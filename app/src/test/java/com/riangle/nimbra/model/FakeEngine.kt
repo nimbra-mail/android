@@ -7,6 +7,8 @@ import com.riangle.nimbra.core.AllInboxesPage
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.Discovery
+import com.riangle.nimbra.core.DraftParts
+import com.riangle.nimbra.core.DraftQuote
 import com.riangle.nimbra.core.JmapDiscovery
 import com.riangle.nimbra.core.LabelCount
 import com.riangle.nimbra.core.MailMessage
@@ -15,10 +17,12 @@ import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailServers
 import com.riangle.nimbra.core.MailboxSection
+import com.riangle.nimbra.core.MailtoDraft
 import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.SignInRequest
 import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.Preferences
+import com.riangle.nimbra.core.SendLaterTime
 import com.riangle.nimbra.core.SnoozeTime
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.SplitCategory
@@ -32,6 +36,7 @@ import com.riangle.nimbra.engine.EngineHost
 import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.engine.OAuthConfig
 import com.riangle.nimbra.engine.unsupportedEngine
+import java.net.URLDecoder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
@@ -391,5 +396,69 @@ class FakeFunctions : EngineFunctions {
     override fun fetchRemoteImage(url: String): ByteArray {
         fetched += url
         return byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47)
+    }
+
+    // Writing: the engine's HTML, made the same simple way every time, so a draft taken apart
+    // again comes back as it was saved; and a `mailto:` link, read as the engine reads one.
+
+    var sendLaterTimes = listOf<SendLaterTime>()
+
+    override fun isEmailAddress(text: String): Boolean = Fixture.isAddress(text)
+
+    override fun messageHtml(written: String, signature: String?, quoted: String?): String =
+        "<div dir=\"ltr\">$written</div>" + signature.orEmpty().let { if (it.isEmpty()) "" else "$SIGNATURE$it</div>" } +
+            quoted.orEmpty().let { if (it.isEmpty()) "" else "<br>$QUOTE\">${textToHtml(it)}</div>" }
+
+    override fun messageHtmlQuoting(written: String, signature: String?, quote: String): String =
+        "<div dir=\"ltr\">$written</div>" + signature.orEmpty().let { if (it.isEmpty()) "" else "$SIGNATURE$it</div>" } + "<br>$quote"
+
+    /** What was written, without the wrapper and line break around it, and the quote block as it is. */
+    override fun draftParts(html: String): DraftQuote? {
+        val at = html.indexOf(QUOTE).takeIf { it >= 0 } ?: return null
+        var written = html.substring(0, at).removeSuffix("<br>")
+        val wrapper = "<div dir=\"ltr\">"
+        if (written.startsWith(wrapper)) {
+            written = written.removePrefix(wrapper)
+            val signature = written.indexOf(SIGNATURE)
+            written = if (signature >= 0) {
+                written.substring(0, signature).removeSuffix("</div>") + written.substring(signature)
+            } else {
+                written.removeSuffix("</div>")
+            }
+        }
+        return DraftQuote(written, html.substring(at))
+    }
+
+    override fun splitDraftHtml(html: String): DraftParts {
+        val at = html.indexOf(SIGNATURE)
+        if (at < 0) return DraftParts(html, null)
+        val written = html.substring(0, at)
+        val signature = html.substring(at + SIGNATURE.length).removeSuffix("</div>")
+        // What message_html put around what was written stays, as the engine's does.
+        return DraftParts(written, signature)
+    }
+
+    override fun textToHtml(text: String): String = text.split("\n").joinToString("") { line ->
+        val escaped = line.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        if (escaped.isEmpty()) "<div><br></div>" else "<div>$escaped</div>"
+    }
+
+    override fun parseMailto(link: String): MailtoDraft? {
+        if (!link.startsWith("mailto:", ignoreCase = true)) return null
+        val rest = link.substring("mailto:".length)
+        val to = rest.substringBefore('?')
+        val query = rest.substringAfter('?', "").split('&').filter { it.contains('=') }
+            .associate { it.substringBefore('=').lowercase() to URLDecoder.decode(it.substringAfter('='), "UTF-8") }
+        fun list(value: String?) = value.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }
+        return MailtoDraft(list(URLDecoder.decode(to, "UTF-8")), list(query["cc"]), list(query["bcc"]), query["subject"].orEmpty(), query["body"].orEmpty())
+    }
+
+    override fun sendLaterTimes(): List<SendLaterTime> = sendLaterTimes
+
+    override fun contactScanPauseSeconds(): UInt = 30u
+
+    companion object {
+        const val SIGNATURE = "<div class=\"signature\">"
+        const val QUOTE = "<div class=\"gmail_quote"
     }
 }

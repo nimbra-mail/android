@@ -1,0 +1,297 @@
+package com.riangle.nimbra.model
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.riangle.nimbra.core.Alias
+import com.riangle.nimbra.core.AttachmentInfo
+import com.riangle.nimbra.core.DraftMessage
+import com.riangle.nimbra.core.MailtoDraft
+import com.riangle.nimbra.core.OutgoingFile
+import com.riangle.nimbra.core.OutgoingMessage
+import com.riangle.nimbra.core.Person
+import com.riangle.nimbra.core.ReplyRef
+import com.riangle.nimbra.engine.EngineFunctions
+import java.util.concurrent.atomic.AtomicLong
+
+/**
+ * A message being written: new, an answer, a saved draft or a `mailto:` link. Held by
+ * `AppState.composer` while the composer is up, and by an [OutboxItem] while it is held for
+ * Undo send, so Undo brings back exactly what was written. (iOS: Composer.swift.)
+ *
+ * Its fields are Compose state, so the screen follows them as they change; the model changes
+ * them on the main thread. [functions] are the engine's (the HTML it is saved and sent as,
+ * the address check); the tests pass their own, as the engine's library is not loaded on the JVM.
+ */
+class Composer(kind: Kind, from: String, internal val functions: EngineFunctions) {
+    /** How it started, for the title. */
+    enum class Kind { New, Reply, ReplyAll, Forward, Draft }
+
+    /** The signature under what is written, kept apart from it as on the Mac. */
+    data class Signature(
+        /** The account's signature it is, when known (a reopened draft's may not be). */
+        val id: String?,
+        /** Already cleaned by the engine: safe to show and send. */
+        val html: String,
+    )
+
+    /** A file attached from this phone. Each is its own, even with the same name and bytes. */
+    class File(val name: String, val mime: String, val bytes: ByteArray) {
+        val id: Long = ids.incrementAndGet()
+    }
+
+    enum class Field { To, Cc, Bcc }
+
+    val id: Long = ids.incrementAndGet()
+    var kind by mutableStateOf(kind)
+    /** The account it is sent from: picked in From, never the account the inbox shows. */
+    var from by mutableStateOf(from)
+    /** The account's alias it is from (From shows its address); null for the account's own address. */
+    var alias by mutableStateOf<Alias?>(null)
+    var to by mutableStateOf(listOf<String>())
+    var cc by mutableStateOf(listOf<String>())
+    var bcc by mutableStateOf(listOf<String>())
+    /** What is typed in To, Cc and Bcc and is not a chip yet. */
+    var typingTo by mutableStateOf("")
+    var typingCc by mutableStateOf("")
+    var typingBcc by mutableStateOf("")
+    var showsCcBcc by mutableStateOf(false)
+    var subject by mutableStateOf("")
+    /** What was written, as the editor's HTML (a `<div>` per line, as on the Mac). */
+    var written by mutableStateOf("")
+    /** What was written, as text. */
+    var text by mutableStateOf("")
+    var signature by mutableStateOf<Signature?>(null)
+    /** The signature as text, as the editor shows it (for the text part). */
+    var signatureText by mutableStateOf("")
+    /** The earlier message, as text, folded under what is written; added when sent. */
+    var quoted by mutableStateOf<String?>(null)
+    /**
+     * A saved draft's own quote block, exactly as it was in its HTML (`draftParts`): saved and
+     * sent as it is under what was written, so it is never rebuilt from [quoted], and goes out
+     * once however many times the draft is saved. Null for a new message.
+     */
+    var quoteHtml by mutableStateOf<String?>(null)
+    /** Files already on the message (a forward's, a draft's). */
+    var kept by mutableStateOf(listOf<AttachmentInfo>())
+    var files by mutableStateOf(listOf<File>())
+    var reply by mutableStateOf<ReplyRef?>(null)
+    /**
+     * The conversation a reply or forward answers: marked done once it is sent when Preferences
+     * say so (`doneAfterAnswer`).
+     */
+    var answers: ThreadKey? = null
+    /**
+     * A reply's own account and its thread there, once From changed: from another account it
+     * goes without the thread (its reply headers still thread it for whoever gets it), and back
+     * home it has it again, as on the Mac.
+     */
+    var replyHome: Pair<String, String>? = null
+    /** Its draft in the account's Drafts, once saved. */
+    var draftId: String? = null
+    /** The Drafts thread it was opened from, and then the one its last save put it in. */
+    var listedAs: ThreadKey? = null
+    /**
+     * The user chose to keep it as a draft: opened from Drafts, or saved with Save draft.
+     * Closing it then saves it without asking again, as on the Mac.
+     */
+    var isKeptDraft by mutableStateOf(false)
+    /** Something to say under the fields: why it was not sent, a file too large. */
+    var notice by mutableStateOf<Words?>(null)
+    var isSending by mutableStateOf(false)
+    /** A draft save is out; [resave] asks for another once it is back. */
+    var isSaving = false
+    var resave = false
+
+    /** Edits since it opened, and the last that was saved. */
+    var edits by mutableIntStateOf(0)
+        private set
+    var savedEdits by mutableIntStateOf(0)
+
+    /** Something changed: it is saved once typing pauses. */
+    fun changed() {
+        edits += 1
+    }
+
+    val isDirty: Boolean get() = edits != savedEdits
+
+    /** Anything typed or attached. */
+    val hasContent: Boolean
+        get() = text.isNotBlank() ||
+            (to + cc + bcc).isNotEmpty() ||
+            listOf(typingTo, typingCc, typingBcc).any { it.isNotBlank() } ||
+            subject.isNotBlank() ||
+            files.isNotEmpty() || kept.isNotEmpty()
+
+    fun chips(field: Field): List<String> = when (field) {
+        Field.To -> to
+        Field.Cc -> cc
+        Field.Bcc -> bcc
+    }
+
+    fun setChips(chips: List<String>, field: Field) {
+        when (field) {
+            Field.To -> to = chips
+            Field.Cc -> cc = chips
+            Field.Bcc -> bcc = chips
+        }
+    }
+
+    /** What is typed in a field and is not a chip yet. */
+    fun typing(field: Field): String = when (field) {
+        Field.To -> typingTo
+        Field.Cc -> typingCc
+        Field.Bcc -> typingBcc
+    }
+
+    fun setTyping(text: String, field: Field) {
+        when (field) {
+            Field.To -> typingTo = text
+            Field.Cc -> typingCc = text
+            Field.Bcc -> typingBcc = text
+        }
+    }
+
+    /** Cc and Bcc have nothing in them, typed or as chips: hiding them again hides no one. */
+    val ccAndBccAreEmpty: Boolean
+        get() = listOf(Field.Cc, Field.Bcc).all { chips(it).isEmpty() && typing(it).isBlank() }
+
+    /** Makes chips of the finished addresses typed in a field ([all]: the last one too). */
+    fun chipify(field: Field, all: Boolean) {
+        val typed = typing(field)
+        val found = Recipients.chipify(typed, chips(field), all, functions::isEmailAddress)
+        if (found.chips != chips(field)) setChips(found.chips, field)
+        if (found.rest != typed) setTyping(found.rest, field)
+    }
+
+    /** Adds an address picked from the suggestions, in place of what was typed. */
+    fun add(address: String, field: Field) {
+        if (chips(field).none { it.equals(address, ignoreCase = true) }) setChips(chips(field) + address, field)
+        setTyping("", field)
+    }
+
+    /**
+     * From changed from [old] to [from]: a reply keeps its thread only from its own account
+     * (the engine sends one with an empty thread id as a new thread there).
+     */
+    fun followReplyHome(old: String) {
+        val reply = reply ?: return
+        if (replyHome == null && reply.threadId.isNotEmpty()) replyHome = old to reply.threadId
+        val home = replyHome ?: return
+        this.reply = reply.copy(threadId = if (home.first == from) home.second else "")
+    }
+
+    /** Every address in the fields, for suggestions to leave out. */
+    val present: List<String> get() = to + cc + bcc
+
+    /** Total size of what is attached, in bytes. */
+    val attachmentBytes: Long get() = files.sumOf { it.bytes.size.toLong() } + kept.sumOf { it.size.toLong() }
+
+    /**
+     * The message as it is saved or sent: the text part (what was written, the signature after
+     * "-- ", the quote) and the HTML part the engine builds.
+     */
+    val outgoing: OutgoingMessage
+        get() {
+            var body = text.trim()
+            val signatureText = signatureText.trim()
+            if (signature != null && signatureText.isNotEmpty()) body += "\n\n-- \n$signatureText"
+            quoted?.let { body += "\n\n$it" }
+            val quote = quoteHtml
+            return OutgoingMessage(
+                to = Recipients.field(to, typingTo),
+                cc = Recipients.field(cc, typingCc),
+                bcc = Recipients.field(bcc, typingBcc),
+                subject = subject,
+                body = body,
+                html = if (quote != null) {
+                    functions.messageHtmlQuoting(written, signature?.html, quote)
+                } else {
+                    functions.messageHtml(written, signature?.html, quoted)
+                },
+                files = files.map { OutgoingFile(it.name, it.mime, it.bytes) },
+                kept = kept,
+                reply = reply,
+                from = alias?.let { Person(it.name, it.address) },
+            )
+        }
+
+    companion object {
+        private val ids = AtomicLong()
+
+        /**
+         * A draft's parts back in a composer: its fields, what was written without the quote,
+         * and the signature it was saved with, kept apart. A draft with a quote keeps that
+         * quote's HTML as it was (`draftParts`), as the Mac does.
+         */
+        fun draft(draft: DraftMessage, from: String, functions: EngineFunctions): Composer {
+            val composer = Composer(Kind.Draft, from, functions)
+            val isAddress = functions::isEmailAddress
+            composer.to = Recipients.chips(draft.to, isAddress)
+            composer.cc = Recipients.chips(draft.cc, isAddress)
+            composer.bcc = Recipients.chips(draft.bcc, isAddress)
+            composer.showsCcBcc = composer.cc.isNotEmpty() || composer.bcc.isNotEmpty()
+            composer.subject = draft.subject
+            val html = draft.html ?: functions.textToHtml(draft.body)
+            val quote = if (draft.quoted != null) functions.draftParts(html) else null
+            val parts = if (quote != null) {
+                // `written` comes without the wrapper and line breaks around it.
+                composer.quoteHtml = quote.quote
+                functions.splitDraftHtml(quote.written).also { composer.written = it.written }
+            } else {
+                functions.splitDraftHtml(html).also { composer.written = unwrapped(it.written) }
+            }
+            composer.signature = parts.signature?.let { Signature(null, it) }
+            composer.quoted = draft.quoted
+            composer.kept = draft.attachments
+            composer.reply = draft.reply
+            composer.draftId = draft.id
+            return composer
+        }
+
+        /** A `mailto:` link's message. */
+        fun mailto(mailto: MailtoDraft, from: String, functions: EngineFunctions): Composer {
+            val composer = Composer(Kind.New, from, functions)
+            composer.to = mailto.to
+            composer.cc = mailto.cc
+            composer.bcc = mailto.bcc
+            composer.showsCcBcc = mailto.cc.isNotEmpty() || mailto.bcc.isNotEmpty()
+            composer.subject = mailto.subject
+            composer.written = if (mailto.body.isEmpty()) "" else functions.textToHtml(mailto.body)
+            composer.text = mailto.body
+            return composer
+        }
+
+        /**
+         * What was written without what `message_html` put around it: its `<div dir="ltr">` and
+         * a trailing line break. For a draft with no quote, where `draftParts` has nothing to
+         * split: `split_draft_html` leaves the wrapper, so each save would nest another.
+         */
+        fun unwrapped(html: String): String {
+            var trimmed = html
+            if (trimmed.endsWith("</div><br>")) trimmed = trimmed.dropLast("<br>".length)
+            val open = "<div dir=\"ltr\">"
+            val close = "</div>"
+            if (!trimmed.startsWith(open) || !trimmed.endsWith(close)) return trimmed
+            val inner = trimmed.substring(open.length, trimmed.length - close.length)
+            // Only when that outer div is one element: its own close is the last one.
+            var depth = 0
+            for (tag in divTag.findAll(inner)) {
+                depth += if (tag.value.startsWith("</")) -1 else 1
+                if (depth < 0) return trimmed
+            }
+            return if (depth == 0) inner else trimmed
+        }
+
+        private val divTag = Regex("""</?div\b""")
+    }
+}
+
+/** How an answer is composed: a forward of either kind only differs in what it starts with. */
+val Answer.composerKind: Composer.Kind
+    get() = when (this) {
+        Answer.Reply -> Composer.Kind.Reply
+        Answer.ReplyAll -> Composer.Kind.ReplyAll
+        Answer.Forward, Answer.ForwardAsAttachment -> Composer.Kind.Forward
+    }

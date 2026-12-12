@@ -3,12 +3,27 @@ package com.riangle.nimbra.design
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.stateDescription
+import com.riangle.nimbra.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -19,24 +34,46 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
 /**
- * The kit's Toast, floating over the tab bar (iOS: ToastView): a glyph, a sentence in Subhead
- * Medium and at most one action ([action], Undo), a 44 dp target in the accent. TalkBack
- * reads it as it comes.
+ * The kit's Toast, floating over the tab bar (iOS: ToastView): a glyph ([iconTint]: amber for
+ * offline), a sentence in Subhead Medium and at most one action ([action], Undo), a 44 dp target
+ * in the accent. While its action has a time ([countdown], Undo send's window in ms since 1970),
+ * a bar along its foot runs out with it. TalkBack reads it as it comes.
  */
 @Composable
-fun ToastView(icon: NimbraIcon, text: String, modifier: Modifier = Modifier, action: String? = null, onAction: () -> Unit = {}) {
-    val colors = NimbraTheme.colors
-    Row(
+fun ToastView(
+    icon: NimbraIcon,
+    text: String,
+    modifier: Modifier = Modifier,
+    iconTint: Color = NimbraTheme.colors.textSecondary,
+    action: String? = null,
+    onAction: () -> Unit = {},
+    countdown: LongRange? = null,
+) {
+    Box(
         modifier
             .padding(horizontal = 20.dp)
-            .heightIn(min = 56.dp)
             .glass(CircleShape)
-            .semantics { liveRegion = LiveRegionMode.Polite }
+            .semantics { liveRegion = LiveRegionMode.Polite },
+    ) {
+        ToastRow(icon, text, iconTint, action, onAction)
+        // As wide as the toast, never widening it.
+        if (countdown != null) {
+            Box(Modifier.matchParentSize(), contentAlignment = Alignment.BottomStart) { CountdownBar(countdown) }
+        }
+    }
+}
+
+@Composable
+private fun ToastRow(icon: NimbraIcon, text: String, iconTint: Color, action: String?, onAction: () -> Unit) {
+    val colors = NimbraTheme.colors
+    Row(
+        Modifier
+            .heightIn(min = 56.dp)
             .padding(start = 18.dp, end = if (action == null) 18.dp else 6.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Icon(icon, size = 18.dp, tint = colors.textSecondary)
+        Icon(icon, size = 18.dp, tint = iconTint)
         Text(
             text,
             style = NimbraTextStyle.SubheadMedium.style,
@@ -58,4 +95,32 @@ fun ToastView(icon: NimbraIcon, text: String, modifier: Modifier = Modifier, act
             )
         }
     }
+}
+
+/**
+ * The time left, as a bar in the accent along the toast's foot that shortens to nothing when the
+ * time is up. TalkBack reads the seconds left.
+ */
+@Composable
+private fun CountdownBar(window: LongRange, modifier: Modifier = Modifier) {
+    val total = (window.last - window.first).coerceAtLeast(1)
+    var left by remember(window) { mutableLongStateOf((window.last - System.currentTimeMillis()).coerceIn(0, total)) }
+    LaunchedEffect(window) {
+        while (left > 0) {
+            withFrameMillis { left = (window.last - System.currentTimeMillis()).coerceIn(0, total) }
+        }
+    }
+    val label = stringResource(R.string.time_to_undo)
+    val seconds = ((left + 999) / 1000).toInt()
+    val value = pluralStringResource(R.plurals.seconds_left, seconds, seconds)
+    Box(
+        modifier
+            .fillMaxWidth(left.toFloat() / total)
+            .height(3.dp)
+            .background(NimbraTheme.colors.accent)
+            .semantics {
+                contentDescription = label
+                stateDescription = value
+            },
+    )
 }

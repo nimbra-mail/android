@@ -2,12 +2,15 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.Alias
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.BlockKind
+import com.riangle.nimbra.core.DraftMessage
 import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.SignatureInfo
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.SplitCategory
@@ -32,10 +35,40 @@ object SampleData {
     val linear = Person("Linear", "notifications@linear.app")
     val elena = Person("Elena Brooks", "elena@northwind.studio")
 
+    /** People the address suggestions offer (13 · Compose · Suggestions). */
+    val joana = Person("Joana Silva", "joana@riangle.com")
+    val jordan = Person("Jordan Pike", "jordan@pike.dev")
+
+    /**
+     * The work account's verified "Send mail as" addresses in Gmail: one Gmail sends, one on
+     * another domain it sends too (so it may be treated as spam), and one it sends through that
+     * domain's own server.
+     */
+    val gmailAliases = listOf(
+        Alias("info@riangle.com", "Luan Gjokaj", fromGmail = true),
+        Alias("luan@gjokaj.dev", "Luan Gjokaj", fromGmail = true, replyTo = "desk@gjokaj.dev", gmailSignature = true, unaligned = true),
+        Alias("studio@gjokaj.dev", "Gjokaj Studio", fromGmail = true, relay = "smtp.gjokaj.dev"),
+    )
+
     /** A Gmail account (with the split inbox) and one with its own servers. */
-    val work = Account(id = "sample-work", email = "luan@riangle.com", kind = AccountKind.GMAIL, isDefault = true, aliases = emptyList())
-    val personal = Account(id = "sample-personal", email = "luan@example.com", kind = AccountKind.IMAP, isDefault = false, aliases = emptyList())
+    val work = Account(
+        id = "sample-work", email = "luan@riangle.com", kind = AccountKind.GMAIL, isDefault = true, aliases = gmailAliases,
+        replyTo = "hello@riangle.com", gmailSignature = true,
+    )
+    val personal = Account(
+        id = "sample-personal", email = "luan@example.com", kind = AccountKind.IMAP, isDefault = false,
+        aliases = listOf(Alias("hello@example.com", "Luan Gjokaj", fromGmail = false)),
+    )
     val accounts = listOf(work, personal)
+
+    /** The signatures Settings starts with: two for the work account. */
+    val signatures = listOf(
+        SignatureInfo(
+            "sample-signature-work", work.id, "Work",
+            "<div>Luan Gjokaj</div><div>UX Engineer &amp; Designer</div><div><a href=\"https://nimbra.me\">nimbra.me</a></div>", true,
+        ),
+        SignatureInfo("sample-signature-short", work.id, "Short", "<div>Luan</div>", false),
+    )
 
     /** A sample thread: its row, its messages, its account and its Gmail category. */
     data class Item(
@@ -205,6 +238,33 @@ object SampleData {
                 "Alfama loft, December 3 to 6. Your host is In\u00eas.", at(8, 10), Mailbox.Done, listOf("Travel")),
         )
     }
+
+    /**
+     * The demo's drafts as Drafts opens them: the reply to Mira as Gmail's web app saves one (its
+     * own wrapper, then the quote with its "On … wrote:" line), the others plain.
+     */
+    fun draft(threadId: String): DraftMessage? = when (threadId) {
+        "draft-launch" -> {
+            val quoted = "On Thu, 26 Nov 2026 at 09:41, Mira Kova\u010d <${mira.address}> wrote:\n> Final deck is attached with the updated timeline."
+            val quote = "<div class=\"gmail_quote gmail_quote_container\"><div dir=\"ltr\" class=\"gmail_attr\">On Thu, 26 Nov 2026 at 09:41, " +
+                "Mira Kova\u010d &lt;${mira.address}&gt; wrote:<br></div><blockquote class=\"gmail_quote\"><div>Final deck is attached " +
+                "with the <b>updated timeline</b>.</div></blockquote></div>"
+            val written = "Looks great, signing off now. One note on slide 14: let\u2019s keep the annual discount at 20%."
+            DraftMessage(
+                id = threadId, threadId = threadId, to = mira.address, cc = "", bcc = "", subject = "Re: Q4 launch plan",
+                body = "$written\n\n$quoted", quoted = quoted, html = "<div dir=\"ltr\"><div>$written</div></div><br>$quote",
+                attachments = emptyList(), reply = null, from = null,
+            )
+        }
+        "draft-audit" -> plainDraft(threadId, jonah.address, "Re: Component audit", "Both fixed. The focus ring now follows the accent in dark mode.")
+        "draft-holiday" -> plainDraft(threadId, "", "Holiday plans", "Thinking about the last week of December, somewhere warm.")
+        else -> null
+    }
+
+    private fun plainDraft(id: String, to: String, subject: String, written: String) = DraftMessage(
+        id = id, threadId = id, to = to, cc = "", bcc = "", subject = subject, body = written, quoted = null,
+        html = "<div dir=\"ltr\"><div>$written</div></div>", attachments = emptyList(), reply = null, from = null,
+    )
 
     /** The reminders on sent mail (11 · Reminders): back at 8:00 if nobody replies by then. */
     fun reminders(today: LocalDate = LocalDate.now(), zone: ZoneId = ZoneId.systemDefault()): List<SnoozedThread> {

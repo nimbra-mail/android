@@ -1,0 +1,134 @@
+package com.riangle.nimbra.model
+
+import com.riangle.nimbra.core.AnswerKind
+import com.riangle.nimbra.core.CatchUpResult
+import com.riangle.nimbra.core.DraftMessage
+import com.riangle.nimbra.core.DraftStart
+import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.OutgoingMessage
+import com.riangle.nimbra.core.OutgoingSend
+import com.riangle.nimbra.core.PendingWork
+import com.riangle.nimbra.core.Person
+import com.riangle.nimbra.core.SavedDraft
+import com.riangle.nimbra.core.ScheduledSend
+import com.riangle.nimbra.core.SendOutcome
+import com.riangle.nimbra.core.SignatureInfo
+import com.riangle.nimbra.core.UnsentReport
+import com.riangle.nimbra.engine.MailEngine
+
+/**
+ * [FakeEngine] with writing and sending, as iOS's FakeEngine answers them: signatures, an answer's
+ * start, drafts (the n-th save lands in thread `t<n>`, as Gmail moves a draft that is not a reply),
+ * address suggestions, sends held for the undo time with the outcomes a test gives, waiting for
+ * the connection, and Send later. What is asked goes to the base's `calls`.
+ */
+class ComposeEngine(val base: FakeEngine, private val now: () -> Long) : MailEngine by base {
+    val signatureLists = mutableMapOf<String, List<SignatureInfo>>()
+    var start: DraftStart? = null
+    var draft: DraftMessage? = null
+    val savedDrafts = mutableListOf<OutgoingMessage>()
+    /** The thread every save answers with, instead of `t<n>` ("" when not known). */
+    var savedThread: String? = null
+    var contacts = listOf<Person>()
+    /** What `deliver` answers, one by one; `Sent` once they run out. */
+    val outcomes = mutableListOf<SendOutcome>()
+    val sends = mutableListOf<SampleSend>()
+    var unsent = UnsentReport(emptyList(), emptyList())
+    var catchUp = CatchUpResult(0u, 0u, emptyList(), true)
+    val waiting = mutableMapOf<String, Int>()
+    val scheduled = mutableListOf<ScheduledSend>()
+    private val failing = mutableMapOf<String, NimbraException>()
+
+    /** The next call to [method] throws [error]. */
+    fun fail(method: String, error: NimbraException) {
+        failing[method] = error
+    }
+
+    private fun record(call: String, method: String) {
+        base.calls += call
+        failing.remove(method)?.let { throw it }
+    }
+
+    override fun signatures(accountId: String): List<SignatureInfo> = signatureLists[accountId].orEmpty()
+
+    override fun signatureFor(accountId: String, from: String?): SignatureInfo? = signatures(accountId).firstOrNull { it.isDefault }
+
+    override fun startAnswer(accountId: String, threadId: String, kind: AnswerKind, dateText: String): DraftStart {
+        record("startAnswer $threadId $kind", "startAnswer")
+        return start ?: throw NimbraException.NotFound()
+    }
+
+    override fun saveDraft(accountId: String, draftId: String?, message: OutgoingMessage): SavedDraft {
+        record("saveDraft $accountId ${draftId ?: "new"}", "saveDraft")
+        savedDrafts += message
+        val id = draftId ?: "d${savedDrafts.size}"
+        return SavedDraft(id, "m${savedDrafts.size}", savedThread ?: "t${savedDrafts.size}")
+    }
+
+    override fun deleteDraft(accountId: String, draftId: String) = record("deleteDraft $accountId $draftId", "deleteDraft")
+
+    override fun draftForThread(accountId: String, threadId: String): DraftMessage {
+        record("draft $threadId", "draftForThread")
+        return draft ?: throw NimbraException.NotFound()
+    }
+
+    override fun draft(accountId: String, draftId: String): DraftMessage {
+        record("draftByID $draftId", "draft")
+        return draft ?: throw NimbraException.NotFound()
+    }
+
+    override fun suggestContacts(accountId: String, query: String, present: List<String>): List<Person> {
+        record("suggest $query", "suggestContacts")
+        return contacts.filter { it.address !in present }
+    }
+
+    override fun queueSend(accountId: String, message: OutgoingMessage, draftId: String?): OutgoingSend {
+        record("queueSend $accountId ${draftId ?: "none"}", "queueSend")
+        if (message.to.isEmpty() && message.cc.isEmpty() && message.bcc.isEmpty()) {
+            throw NimbraException.Invalid("Add someone to send it to.")
+        }
+        val at = now() + base.prefs.undoSendSeconds.toLong() * 1000
+        val send = SampleSend(accountId, message, at) { if (outcomes.isEmpty()) SendOutcome.Sent else outcomes.removeAt(0) }
+        sends += send
+        return send
+    }
+
+    override fun unsent(accountId: String): UnsentReport {
+        record("unsent $accountId", "unsent")
+        return unsent.also { unsent = UnsentReport(emptyList(), emptyList()) }
+    }
+
+    override fun waitForConnection(send: OutgoingSend) {
+        base.calls += "wait ${send.subject()}"
+        waiting[send.accountId()] = (waiting[send.accountId()] ?: 0) + 1
+    }
+
+    override fun catchUp(accountId: String): CatchUpResult {
+        record("catchUp $accountId", "catchUp")
+        waiting[accountId] = 0
+        return catchUp
+    }
+
+    override fun pendingWork(accountId: String): PendingWork {
+        val count = waiting[accountId] ?: 0
+        val next = if (count > 0) now() + 15_000 else scheduled.minOfOrNull { it.atMs }
+        return PendingWork(0u, count.toUInt(), next)
+    }
+
+    override fun scheduleSend(accountId: String, message: OutgoingMessage, draftId: String?, atMs: Long): ScheduledSend {
+        record("schedule $atMs", "scheduleSend")
+        return ScheduledSend(draftId ?: "d-later", atMs, message.subject).also { scheduled += it }
+    }
+
+    override fun scheduledSends(accountId: String): List<ScheduledSend> = scheduled.toList()
+
+    override fun cancelScheduled(accountId: String, draftId: String) {
+        record("cancelScheduled $draftId", "cancelScheduled")
+        scheduled.removeAll { it.draftId == draftId }
+    }
+
+    override fun sendDue(accountId: String): List<String> {
+        record("sendDue $accountId", "sendDue")
+        return emptyList()
+    }
+}

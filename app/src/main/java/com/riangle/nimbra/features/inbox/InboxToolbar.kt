@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -29,6 +30,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
+import com.riangle.nimbra.model.waitingCount
 import com.riangle.nimbra.design.AccountAvatar
 import com.riangle.nimbra.design.FloatingChrome
 import com.riangle.nimbra.design.GlassIconButton
@@ -61,8 +63,15 @@ fun InboxToolbar(
         modifier = modifier,
         leading = { AccountMenu(state, onShowInbox, onAddAccount, onSettings) },
         title = {
-            if (state.isOffline) {
-                NavTitle(stringResource(R.string.inbox), subtitle = stringResource(R.string.offline_overline), subtitleColor = colors.accentAmber)
+            // Offline, or with messages waiting for the connection: "OFFLINE · 2 WAITING".
+            val waiting = state.waitingCount
+            if (state.isOffline || waiting > 0) {
+                val subtitle = when {
+                    !state.isOffline -> pluralStringResource(R.plurals.waiting_overline, waiting, waiting)
+                    waiting > 0 -> pluralStringResource(R.plurals.offline_waiting_overline, waiting, waiting)
+                    else -> stringResource(R.string.offline_overline)
+                }
+                NavTitle(stringResource(R.string.inbox), subtitle = subtitle, subtitleColor = colors.accentAmber)
             } else {
                 NavTitle(stringResource(R.string.inbox), subtitle = MailDate.today())
             }

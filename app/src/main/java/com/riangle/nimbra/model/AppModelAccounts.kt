@@ -76,6 +76,8 @@ fun AppModel.sendNewMessagesFrom(id: String) {
 fun AppModel.removeAccount(id: String) {
     work.launch {
         engine(id, report = true) { it.removeAccount(id) } ?: return@launch
+        // Its drafts saved here are gone with it.
+        savedDrafts.keys.removeAll { it.accountId == id }
         _state.update { state ->
             state.copy(
                 listings = state.listings.filterKeys { it.accountId != id },

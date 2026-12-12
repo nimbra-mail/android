@@ -7,6 +7,7 @@ import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.Preferences
+import com.riangle.nimbra.core.ScheduledSend
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadRow
@@ -117,6 +118,16 @@ data class AppState(
     val blockedSenders: Map<String, List<String>> = emptyMap(),
     /** Whether Nimbra may notify, 16 · Ask, and the thread a tapped notification opens. */
     val notifications: NotificationsState = NotificationsState(),
+    /** The message being written, while 04 · Compose is up (iOS: `composer`). */
+    val composer: Composer? = null,
+    /** Messages sent from the composer and on their way (held for Undo, then handed over). */
+    val outbox: List<OutboxItem> = emptyList(),
+    /** Messages waiting for the connection, by account. */
+    val waitingMessages: Map<String, Int> = emptyMap(),
+    /** Changes waiting for the connection, by account. */
+    val queuedChanges: Map<String, Int> = emptyMap(),
+    /** Each account's Send later messages, soonest first. */
+    val scheduledSends: Map<String, List<ScheduledSend>> = emptyMap(),
 ) {
     val account: Account? get() = accounts.firstOrNull { it.id == accountId }
 
@@ -214,6 +225,28 @@ class AppModel(
     internal var toastSleep: suspend (Long) -> Unit = { delay(it) }
     /** Whether TalkBack (or another screen reader) is on: toasts with Undo stay longer. */
     var screenReaderOn: () -> Boolean = { false }
+
+    // Writing and sending (AppModelCompose, AppModelSending); read and written on the main thread.
+
+    /** Each composer's draft save, waiting for typing to pause. */
+    internal val draftSaves = mutableMapOf<Long, Job>()
+    /**
+     * Drafts saved here, by the Drafts threads they were listed under: Gmail moves a draft that
+     * is not a reply to a new thread at every save, so its rows open it by its draft id.
+     */
+    internal val savedDrafts = mutableMapOf<ThreadKey, String>()
+    /** Accounts whose unsent mail from an earlier run was picked up (`pickUpUnsent`). */
+    internal val pickedUp = mutableSetOf<String>()
+    /** Accounts whose contacts were learnt this run (`learnContacts`), or that stopped. */
+    internal val contactsLearnt = mutableSetOf<String>()
+    /** Nimbra left the front (`enteredBackground`): toasts wait for it to come back. */
+    internal var inBackground = false
+    /** The toast shown while Nimbra was away, for when it is back. */
+    internal var heldToast: Toast? = null
+    /** How the composer's waits sleep (a draft save, the undo time); a test's own. */
+    internal var composeSleep: suspend (Long) -> Unit = { delay(it) }
+    /** The time now, in ms since 1970; a test's own. */
+    internal var now: () -> Long = { System.currentTimeMillis() }
 
     internal var host: EngineHost? = null
     /** The sign-in waiting for its page to come back. */

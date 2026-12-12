@@ -2,12 +2,21 @@ package com.riangle.nimbra.app
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.CatchUpResult
+import com.riangle.nimbra.core.LeftBehind
+import com.riangle.nimbra.core.MovedToDrafts
 import com.riangle.nimbra.design.NimbraIcon
+import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.ToastView
 import com.riangle.nimbra.model.SnoozeTimeText
 import com.riangle.nimbra.model.Toast
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 /** The toast the model shows, in words and with its glyph, and Undo when it offers one. */
 @Composable
@@ -27,6 +36,81 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier) {
             if (what.onlyIfNoReply) R.string.reminder_if_nobody_replies else R.string.snoozed_until,
             SnoozeTimeText.hint(what.untilMs),
         )
+        Toast.What.Sending -> NimbraIcon.Send to stringResource(R.string.sending)
+        Toast.What.MessageSent -> NimbraIcon.Send to stringResource(R.string.message_sent)
+        is Toast.What.WaitingForConnection -> NimbraIcon.WifiOff to stringResource(
+            if (what.kept) R.string.offline_sent_when_back else R.string.offline_keep_open,
+        )
+        is Toast.What.MaybeSent -> NimbraIcon.Alert to
+            stringResource(R.string.may_already_be_sent, quoted(what.subject)) + " " + whereNow(what.inDrafts)
+        is Toast.What.NotSent -> NimbraIcon.Alert to
+            stringResource(R.string.was_not_sent, quoted(what.subject)) + " " + whereNow(what.inDrafts)
+        is Toast.What.SignedOutNotSent -> NimbraIcon.Alert to stringResource(R.string.not_sent_signed_out, quoted(what.subject))
+        is Toast.What.SentWaiting -> NimbraIcon.Send to stringResource(R.string.sent_which_was_waiting, quoted(what.subject))
+        is Toast.What.LeftBehind -> NimbraIcon.Alert to leftBehind(what.moved)
+        is Toast.What.BackOnline -> NimbraIcon.Send to backOnline(what.done)
+        is Toast.What.ScheduledSent -> NimbraIcon.Send to pluralStringResource(R.plurals.scheduled_sent, what.count, what.count)
+        is Toast.What.Scheduled -> NimbraIcon.Clock to stringResource(R.string.scheduled_for, scheduledTime(what.atMs))
+        Toast.What.DraftGone -> NimbraIcon.Alert to stringResource(R.string.draft_gone)
+        Toast.What.FinishWriting -> NimbraIcon.Alert to stringResource(R.string.finish_writing_first)
     }
-    ToastView(icon, text, modifier, action = toast.undo?.let { stringResource(R.string.undo) }, onAction = onUndo)
+    ToastView(
+        icon,
+        text,
+        modifier,
+        iconTint = if (icon == NimbraIcon.WifiOff) NimbraTheme.colors.accentAmber else NimbraTheme.colors.textSecondary,
+        action = if (toast.hasUndo) stringResource(R.string.undo) else null,
+        onAction = onUndo,
+        countdown = toast.countdown,
+    )
 }
+
+/** A subject in quotes, shortened as the Mac shortens it; "A message" without one. */
+@Composable
+private fun quoted(subject: String): String {
+    val trimmed = subject.trim()
+    if (trimmed.isEmpty()) return stringResource(R.string.a_message)
+    val short = if (trimmed.codePointCount(0, trimmed.length) > 40) {
+        trimmed.substring(0, trimmed.offsetByCodePoints(0, 39)) + "…"
+    } else {
+        trimmed
+    }
+    return stringResource(R.string.quoted_subject, short)
+}
+
+/** Where a message that was not sent is now. */
+@Composable
+private fun whereNow(inDrafts: Boolean): String = stringResource(if (inDrafts) R.string.it_is_in_drafts else R.string.it_is_kept_here)
+
+/** What an earlier run left, and where it is now. */
+@Composable
+private fun leftBehind(moved: MovedToDrafts): String {
+    val subject = quoted(moved.subject)
+    val why = when (moved.why) {
+        LeftBehind.MAYBE_SENT -> stringResource(R.string.may_already_be_sent, subject)
+        LeftBehind.REFUSED -> stringResource(R.string.was_not_sent, subject)
+        LeftBehind.WRITING -> stringResource(R.string.still_being_written, subject)
+        LeftBehind.UNSCHEDULED -> stringResource(R.string.quit_before_keeping, subject)
+    }
+    return why + " " + whereNow(moved.inDrafts)
+}
+
+/** Back online: what waited went, or what went to Drafts instead. */
+@Composable
+private fun backOnline(done: CatchUpResult): String {
+    done.movedToDrafts.firstOrNull()?.let { first ->
+        val subject = quoted(first.subject)
+        val what = if (first.why == LeftBehind.MAYBE_SENT) {
+            stringResource(R.string.back_online_may_be_sent, subject)
+        } else {
+            stringResource(R.string.back_online_not_sent, subject)
+        }
+        return what + " " + whereNow(first.inDrafts)
+    }
+    val sent = done.sent.toInt()
+    return if (sent > 0) pluralStringResource(R.plurals.back_online_sent, sent, sent) else stringResource(R.string.back_online)
+}
+
+/** When Send later sends it: "Nov 30, 2026, 8:00 AM". */
+private fun scheduledTime(atMs: Long): String =
+    DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).format(Instant.ofEpochMilli(atMs).atZone(ZoneId.systemDefault()))

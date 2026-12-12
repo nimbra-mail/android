@@ -3,31 +3,48 @@ package com.riangle.nimbra.model
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.ActionOutcome
+import com.riangle.nimbra.core.Alias
+import com.riangle.nimbra.core.AliasSignatureChoice
 import com.riangle.nimbra.core.AllInboxesPage
+import com.riangle.nimbra.core.AnswerKind
 import com.riangle.nimbra.core.AppPasswordProvider
 import com.riangle.nimbra.core.ChangeWatch
 import com.riangle.nimbra.core.NoHandle
 import com.riangle.nimbra.core.PendingWork
 import com.riangle.nimbra.core.SyncResult
 import com.riangle.nimbra.core.WatchOutcome
+import com.riangle.nimbra.core.AttachmentInfo
+import com.riangle.nimbra.core.CatchUpResult
+import com.riangle.nimbra.core.DraftMessage
+import com.riangle.nimbra.core.DraftStart
 import com.riangle.nimbra.core.Discovery
 import com.riangle.nimbra.core.FoundPerson
 import com.riangle.nimbra.core.JmapDiscovery
 import com.riangle.nimbra.core.Label
 import com.riangle.nimbra.core.LabelCount
+import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailServers
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.OutgoingMessage
+import com.riangle.nimbra.core.OutgoingSend
+import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.Preferences
+import com.riangle.nimbra.core.ReplyRef
+import com.riangle.nimbra.core.SavedDraft
+import com.riangle.nimbra.core.ScheduledSend
+import com.riangle.nimbra.core.SendOutcome
+import com.riangle.nimbra.core.SignatureInfo
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.SignInRequest
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadAction
 import com.riangle.nimbra.core.ThreadPage
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.core.UnsentReport
 import com.riangle.nimbra.core.knownServers
 import com.riangle.nimbra.engine.EngineFunctions
 import com.riangle.nimbra.engine.MailEngine
@@ -45,6 +62,8 @@ import com.riangle.nimbra.engine.unsupportedEngine
 class SampleEngine(
     items: List<SampleData.Item> = SampleData.mail(),
     accounts: List<Account> = SampleData.accounts,
+    /** The demo's offline state (`--ez offline true`): sends wait for the connection. */
+    private val offline: Boolean = false,
 ) : MailEngine by unsupportedEngine() {
     private val lock = Any()
     private var accounts: List<Account> = accounts
@@ -61,6 +80,16 @@ class SampleEngine(
         SampleData.blocked.filterKeys { it in ids },
     )
     private var preferences = standardPreferences
+    /** Signatures, as Settings keeps them: two for the work account. */
+    private val signatureList = SampleData.signatures.toMutableList()
+    /** What each alias's signature follows, by account then lowercased address; none there follows the account's default. */
+    private val aliasSignatures = mutableMapOf<String, MutableMap<String, AliasSignatureChoice>>()
+    /** Drafts saved here, by id (a demo draft's id is its thread's). */
+    private val drafts = mutableMapOf<String, OutgoingMessage>()
+    /** Messages waiting for the connection, by account. */
+    private val waiting = mutableMapOf<String, MutableList<OutgoingSend>>()
+    /** Send later, by account. */
+    private val scheduled = mutableMapOf<String, MutableList<ScheduledSend>>()
 
     // Accounts
 
@@ -340,6 +369,187 @@ class SampleEngine(
         Unit
     }
 
+    // Compose (iOS: SampleEngine.swift's Compose, SampleEngine+Settings.swift's signatures)
+
+    override fun signatures(accountId: String): List<SignatureInfo> = synchronized(lock) {
+        signatureList.filter { it.accountId == accountId }
+    }
+
+    override fun signatureFor(accountId: String, from: String?): SignatureInfo? {
+        val list = signatures(accountId)
+        val choice = from?.let { aliasSignature(accountId, it) }
+        if (choice == null || choice.followsAccount) return list.firstOrNull { it.isDefault }
+        return choice.signatureId?.let { id -> list.firstOrNull { it.id == id } }
+    }
+
+    override fun aliasSignature(accountId: String, address: String): AliasSignatureChoice {
+        val follows = AliasSignatureChoice(true, null)
+        val choice = synchronized(lock) { aliasSignatures[accountId]?.get(address.lowercase()) } ?: follows
+        // A chosen signature that is gone follows the account again, as the engine does.
+        val id = choice.signatureId
+        if (id != null && signatures(accountId).none { it.id == id }) return follows
+        return choice
+    }
+
+    /** The sample accounts list their aliases again, as Gmail would. */
+    override fun refreshAliases(accountId: String): List<Alias> = account(accountId).aliases
+
+    override fun startAnswer(accountId: String, threadId: String, kind: AnswerKind, dateText: String): DraftStart {
+        val item = synchronized(lock) { (items + filed.map { it.item }).firstOrNull { it.account.id == accountId && it.row.id == threadId } }
+            ?: throw MailError.NotFound
+        val latest = item.thread.messages.lastOrNull()
+        val answering = account(accountId)
+        val own = answering.email
+        // As the engine answers: reply-all keeps Cc, and on the account's own message (where the
+        // To is who it went to) its Bcc.
+        val isOwn = latest?.from?.address == own
+        val to = when (kind) {
+            AnswerKind.REPLY -> listOfNotNull(latest?.from?.address)
+            AnswerKind.REPLY_ALL -> ((if (isOwn) emptyList() else listOfNotNull(latest?.from)) + latest?.to.orEmpty())
+                .map { it.address }.filter { it != own }
+            AnswerKind.FORWARD, AnswerKind.FORWARD_AS_ATTACHMENT -> emptyList()
+        }.distinct()
+        val isForward = kind == AnswerKind.FORWARD || kind == AnswerKind.FORWARD_AS_ATTACHMENT
+        val cc = if (kind == AnswerKind.REPLY_ALL) latest?.cc.orEmpty().map { it.address }.filter { it != own && it !in to } else emptyList()
+        val bcc = if (kind == AnswerKind.REPLY_ALL && isOwn) latest.bcc.map { it.address } else emptyList()
+        val prefix = if (isForward) "Fwd: " else "Re: "
+        val subject = item.row.subject.let { if (it.startsWith(prefix)) it else prefix + it }
+        // As the engine does: as an attachment, the message itself (its files inside it) and nothing quoted.
+        val asAttachment = if (kind == AnswerKind.FORWARD_AS_ATTACHMENT) latest?.let { original(it, item.row.subject) } else null
+        val quoted = if (asAttachment != null) null else latest?.let { "On $dateText, ${it.from.name} wrote:\n\n${it.text}" }
+        val kept = asAttachment?.let { listOf(it) } ?: if (isForward) latest?.attachments.orEmpty() else emptyList()
+        return DraftStart(
+            subject = subject, to = to, cc = cc, bcc = bcc, quoted = quoted, kept = kept,
+            reply = if (isForward) null else latest?.let { ReplyRef(threadId, it.messageId) },
+            signature = signatures(accountId).firstOrNull { it.isDefault },
+            from = sentTo(latest, answering),
+        )
+    }
+
+    /** A demo draft saved again updates its row in Drafts, as Gmail's preview does: the text with its quote on one line. */
+    override fun saveDraft(accountId: String, draftId: String?, message: OutgoingMessage): SavedDraft = synchronized(lock) {
+        val id = draftId ?: "sample-draft-${java.util.UUID.randomUUID()}"
+        drafts[id] = message
+        val index = filed.indexOfFirst { it.mailbox == Mailbox.Drafts && it.item.row.id == id }
+        if (index >= 0) {
+            val one = filed[index]
+            val row = one.item.row.copy(
+                snippet = message.body.lines().filter { it.isNotEmpty() }.joinToString(" "),
+                subject = message.subject,
+                timestampMs = System.currentTimeMillis(),
+            )
+            filed[index] = one.copy(item = one.item.copy(row = row))
+        }
+        // A demo draft's thread is its id, and stays so across saves.
+        SavedDraft(id, id, id)
+    }
+
+    override fun deleteDraft(accountId: String, draftId: String) = synchronized(lock) {
+        drafts.remove(draftId)
+        Unit
+    }
+
+    /** A demo draft as saved here, or as the demo starts it ([SampleData.draft]); its quote as text stays the demo's. */
+    override fun draftForThread(accountId: String, threadId: String): DraftMessage {
+        val start = SampleData.draft(threadId)
+        val message = synchronized(lock) { drafts[threadId] } ?: return start ?: throw MailError.NotFound
+        return DraftMessage(
+            id = threadId, threadId = threadId, to = message.to, cc = message.cc, bcc = message.bcc, subject = message.subject,
+            body = message.body, quoted = start?.quoted, html = message.html, attachments = message.kept, reply = message.reply,
+            from = message.from,
+        )
+    }
+
+    /** A demo draft's id is its thread's. */
+    override fun draft(accountId: String, draftId: String): DraftMessage = draftForThread(accountId, draftId)
+
+    override fun suggestContacts(accountId: String, query: String, present: List<String>): List<Person> {
+        val people = listOf(SampleData.jonah, SampleData.joana, SampleData.jordan, SampleData.mira, SampleData.ana, SampleData.elena)
+        val own = accounts().map { it.email }.toSet()
+        return people.filter { it.address !in own && it.address !in present && matches(it.name, it.address, query) }
+    }
+
+    /** The demo learns no more contacts: the suggestions above are what it knows. */
+    override fun learnContacts(accountId: String): Boolean = false
+
+    // Sending
+
+    override fun queueSend(accountId: String, message: OutgoingMessage, draftId: String?): OutgoingSend {
+        account(accountId)
+        if ((message.to + message.cc + message.bcc).isBlank()) throw NimbraException.Invalid(NO_RECIPIENT)
+        val offline = offline
+        val at = System.currentTimeMillis() + preferences().undoSendSeconds.toLong() * 1000
+        return SampleSend(accountId, message, at) {
+            Thread.sleep(600)
+            if (offline) SendOutcome.WaitingForConnection else SendOutcome.Sent
+        }
+    }
+
+    override fun unsent(accountId: String): UnsentReport = UnsentReport(emptyList(), emptyList())
+
+    override fun waitForConnection(send: OutgoingSend) = synchronized(lock) {
+        waiting.getOrPut(send.accountId()) { mutableListOf() } += send
+    }
+
+    override fun catchUp(accountId: String): CatchUpResult {
+        if (offline) throw NimbraException.Offline()
+        val sent = synchronized(lock) { waiting.remove(accountId)?.size ?: 0 }
+        return CatchUpResult(0u, sent.toUInt(), emptyList(), true)
+    }
+
+    override fun pendingWork(accountId: String): PendingWork = synchronized(lock) {
+        val waitingNow = waiting[accountId]?.size ?: 0
+        val snoozedNext = snoozed.filter { it.accountId == accountId }.minOfOrNull { it.untilMs }
+        val next = listOfNotNull(
+            scheduled[accountId]?.minOfOrNull { it.atMs },
+            if (waitingNow > 0) System.currentTimeMillis() + 15_000 else null,
+            snoozedNext,
+        ).minOrNull()
+        PendingWork(0u, waitingNow.toUInt(), next)
+    }
+
+    override fun scheduleSend(accountId: String, message: OutgoingMessage, draftId: String?, atMs: Long): ScheduledSend {
+        val id = saveDraft(accountId, draftId, message).id
+        val item = ScheduledSend(id, atMs, message.subject)
+        synchronized(lock) { scheduled.getOrPut(accountId) { mutableListOf() } += item }
+        return item
+    }
+
+    override fun scheduledSends(accountId: String): List<ScheduledSend> = synchronized(lock) {
+        scheduled[accountId].orEmpty().sortedBy { it.atMs }
+    }
+
+    override fun cancelScheduled(accountId: String, draftId: String) = synchronized(lock) {
+        scheduled[accountId]?.removeAll { it.draftId == draftId }
+        Unit
+    }
+
+    override fun sendDue(accountId: String): List<String> = synchronized(lock) {
+        val now = System.currentTimeMillis()
+        val due = scheduled[accountId].orEmpty().filter { it.atMs <= now }.map { it.draftId }
+        scheduled[accountId]?.removeAll { it.draftId in due }
+        due
+    }
+
+    /** A message forwarded as an attachment: itself, as an `.eml`. */
+    private fun original(message: MailMessage, subject: String): AttachmentInfo {
+        val name = subject.trim()
+        return AttachmentInfo(message.messageId, ORIGINAL_ATTACHMENT, "${name.ifEmpty { "Message" }}.eml", "message/rfc822", 0u)
+    }
+
+    /** The account's address the message was sent to: one of its aliases, else its own. */
+    private fun sentTo(message: MailMessage?, account: Account): String {
+        val addresses = message?.let { listOf(it.from) + it.to + it.cc }.orEmpty().map { it.address }
+        for (address in addresses) account.alias(address)?.let { return it.address }
+        return account.email
+    }
+
+    private fun matches(name: String, address: String, query: String): Boolean {
+        val typed = query.trim().lowercase()
+        if (typed.isEmpty()) return false
+        return address.lowercase().startsWith(typed) || name.split(' ').any { it.lowercase().startsWith(typed) }
+    }
+
     private fun ThreadRow.changed(action: ThreadAction) = when (action) {
         ThreadAction.MARK_READ -> copy(unread = false)
         ThreadAction.MARK_UNREAD -> copy(unread = true)
@@ -371,16 +581,6 @@ class SampleEngine(
         val due = snoozed.filter { it.accountId == accountId && it.untilMs <= now }
         snoozed.removeAll(due)
         due
-    }
-
-    override fun pendingWork(accountId: String): PendingWork = synchronized(lock) {
-        PendingWork(0u, 0u, snoozed.filter { it.accountId == accountId }.minOfOrNull { it.untilMs })
-    }
-
-    /** Nothing is scheduled to send in the sample mail. */
-    override fun sendDue(accountId: String): List<String> {
-        account(accountId)
-        return emptyList()
     }
 
     override fun badgeCount(): UInt = synchronized(lock) { items.count { it.row.unread }.toUInt() }
@@ -418,6 +618,9 @@ class SampleEngine(
         private const val UNKNOWN_ACCOUNT = "There is no such account here."
         private const val NO_SIGN_IN = "The sample mail has no sign-in."
         private const val FASTMAIL_SESSION = "https://api.fastmail.com/jmap/session"
+        private const val NO_RECIPIENT = "Add someone to send it to."
+        /** The attachment id a message forwarded as an attachment has, as the engine names it. */
+        const val ORIGINAL_ATTACHMENT = "nimbra-original"
 
         private fun noSignIn() = NimbraException.Failed(NO_SIGN_IN)
 

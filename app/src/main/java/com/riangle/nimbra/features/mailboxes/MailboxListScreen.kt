@@ -120,6 +120,7 @@ fun MailboxListScreen(
                             time = wake(state, key),
                             swipes = swipes,
                             accountOf = { row -> row.accountId ?: key.accountId },
+                            inDrafts = key.mailbox == Mailbox.Drafts,
                         )
                         if (listing?.nextPage != null) {
                             item(key = "more") {

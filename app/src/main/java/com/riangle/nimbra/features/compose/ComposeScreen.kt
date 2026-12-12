@@ -1,0 +1,658 @@
+package com.riangle.nimbra.features.compose
+
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.boundsInParent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import com.riangle.nimbra.R
+import com.riangle.nimbra.core.Person
+import com.riangle.nimbra.core.SignatureInfo
+import com.riangle.nimbra.design.Brand
+import com.riangle.nimbra.design.GlassIconButton
+import com.riangle.nimbra.design.Icon
+import com.riangle.nimbra.design.NimbraIcon
+import com.riangle.nimbra.design.NimbraTextStyle
+import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.NoticeRow
+import com.riangle.nimbra.design.RowDivider
+import com.riangle.nimbra.design.text
+import com.riangle.nimbra.features.inbox.CheckedItem
+import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.ComposeDemo
+import com.riangle.nimbra.model.Composer
+import com.riangle.nimbra.model.attach
+import com.riangle.nimbra.model.close
+import com.riangle.nimbra.model.composerChanged
+import com.riangle.nimbra.model.discard
+import com.riangle.nimbra.model.refreshListedAliases
+import com.riangle.nimbra.model.removeFile
+import com.riangle.nimbra.model.removeKept
+import com.riangle.nimbra.model.scheduleSend
+import com.riangle.nimbra.model.send
+import com.riangle.nimbra.model.sendLaterTimes
+import com.riangle.nimbra.model.setFrom
+import com.riangle.nimbra.model.setSignature
+import com.riangle.nimbra.model.signatures
+import com.riangle.nimbra.model.suggestions
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+/**
+ * 04 · Compose: From, To (Cc and Bcc on demand), Subject, the files, and the message with its
+ * signature, with the formatting bar floating at the bottom. The 13 frames add the address
+ * suggestions, the From menu, the files and Send later. (iOS: ComposeView.)
+ *
+ * Shown over the tabs, as iOS's sheet. Back (predictive) is the sheet's swipe down: it closes,
+ * and what was written is saved to Drafts. Only Close asks, for a new message with something
+ * in it, whether to keep it as a draft.
+ */
+@Composable
+fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
+    val colors = NimbraTheme.colors
+    val context = LocalContext.current
+    val density = LocalDensity.current
+    val focusManager = LocalFocusManager.current
+    val scope = rememberCoroutineScope()
+    val editor = remember(composer.id) { ComposeEditorModel() }
+    val requesters = remember { Composer.Field.entries.associateWith { FocusRequester() } }
+    val subjectFocus = remember { FocusRequester() }
+    var focused by remember { mutableStateOf<Composer.Field?>(null) }
+    var suggestions by remember { mutableStateOf(emptyList<Person>()) }
+    var isPickingFrom by remember { mutableStateOf(false) }
+    var isClosing by remember { mutableStateOf(false) }
+    var isPickingSignature by remember { mutableStateOf(false) }
+    var signatures by remember { mutableStateOf(emptyList<SignatureInfo>()) }
+    var isLinking by remember { mutableStateOf(false) }
+    var linkText by remember { mutableStateOf("") }
+    var isSchedulingLater by remember { mutableStateOf(false) }
+    var backProgress by remember { mutableFloatStateOf(0f) }
+    // Where the fields are (the suggestions float under the one being typed in, the From menu
+    // under From) and where in the editor the signature was tapped (its menu comes up there).
+    var fromFrame by remember { mutableStateOf(Rect.Zero) }
+    var editorFrame by remember { mutableStateOf(Rect.Zero) }
+    var signatureSpot by remember { mutableStateOf(Rect.Zero) }
+    val fieldFrames = remember { mutableStateMapOf<Composer.Field, Rect>() }
+
+    /** Work that outlives the screen (sending, scheduling, a change of From). */
+    fun later(block: suspend () -> Unit) {
+        model.work.launch { block() }
+    }
+
+    fun close() {
+        if (composer.hasContent && !composer.isKeptDraft) isClosing = true else model.close(composer)
+    }
+
+    val photos = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { uris ->
+        if (uris.isEmpty()) return@rememberLauncherForActivityResult
+        val photo = context.getString(R.string.photo)
+        scope.launch { model.attach(Attachments.photos(context.contentResolver, uris, photo), composer) }
+    }
+    val documents = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        if (uris.isEmpty()) return@rememberLauncherForActivityResult
+        scope.launch { model.attach(Attachments.files(context.contentResolver, uris), composer) }
+    }
+
+    LaunchedEffect(composer.id) {
+        editor.changed = { html, text ->
+            composer.written = html
+            composer.text = text
+            model.composerChanged(composer)
+        }
+        editor.signatureText = { composer.signatureText = it }
+        editor.signatureMenu = { spot ->
+            signatureSpot = spot
+            scope.launch {
+                signatures = model.signatures(composer.from)
+                isPickingSignature = true
+            }
+        }
+        editor.focused = { isPickingFrom = false }
+        editor.ready = {
+            editor.load(composer.written, composer.quoted, focus = false)
+            editor.showSignature(composer.signature?.html)
+        }
+        if (composer.to.isEmpty() && composer.kind != Composer.Kind.Draft) requesters.getValue(Composer.Field.To).requestFocus()
+        when (ComposeDemo.launch) {
+            ComposeDemo.From, ComposeDemo.FromAlias -> isPickingFrom = true
+            ComposeDemo.Suggestions -> requesters.getValue(Composer.Field.To).requestFocus()
+            ComposeDemo.SendLater -> isSchedulingLater = true
+            else -> Unit
+        }
+    }
+    LaunchedEffect(composer.signature) { editor.showSignature(composer.signature?.html) }
+    // What is typed in the field with the focus, for the suggestions; while typing goes on, a pause first.
+    val query = focused?.let { composer.typing(it) }.orEmpty()
+    LaunchedEffect(query, focused) {
+        if (query.isBlank()) {
+            suggestions = emptyList()
+            return@LaunchedEffect
+        }
+        delay(120)
+        suggestions = model.suggestions(query, composer)
+    }
+    LaunchedEffect(isPickingFrom) { if (isPickingFrom) model.refreshListedAliases() }
+
+    PredictiveBackHandler(enabled = !isClosing) { progress ->
+        try {
+            progress.collect { backProgress = it.progress }
+            // As iOS's swipe down: closed, and what was written is saved to Drafts.
+            model.close(composer)
+        } catch (cancelled: CancellationException) {
+            backProgress = 0f
+            throw cancelled
+        }
+    }
+    // The From menu closes first.
+    BackHandler(enabled = isPickingFrom) { isPickingFrom = false }
+
+    Box(
+        Modifier
+            .fillMaxSize()
+            .graphicsLayer {
+                val scale = 1f - 0.1f * backProgress
+                scaleX = scale
+                scaleY = scale
+                shape = RoundedCornerShape(28.dp * backProgress)
+                clip = backProgress > 0f
+            }
+            .background(colors.surfaceRaised)
+            .windowInsetsPadding(WindowInsets.ime.union(WindowInsets.navigationBars)),
+    ) {
+        Column(Modifier.fillMaxSize().statusBarsPadding()) {
+            Header(composer, onClose = ::close) {
+                focusManager.clearFocus()
+                later { model.send(composer) }
+            }
+            FromField(
+                account = state.account(composer.from),
+                alias = composer.alias,
+                isPicking = isPickingFrom,
+                pick = {
+                    focusManager.clearFocus()
+                    isPickingFrom = !isPickingFrom
+                },
+                modifier = Modifier.onGloballyPositioned { fromFrame = it.boundsInParent() },
+            )
+            for (field in Composer.Field.entries) {
+                if (field != Composer.Field.To && !composer.showsCcBcc) continue
+                Box(Modifier.onGloballyPositioned { fieldFrames[field] = it.boundsInParent() }) {
+                    RecipientField(
+                        composer = composer,
+                        field = field,
+                        focus = requesters.getValue(field),
+                        onFocused = { isFocused ->
+                            if (isFocused) focused = field else if (focused == field) focused = null
+                        },
+                        changed = { model.composerChanged(composer) },
+                        submit = {
+                            composer.chipify(field, all = true)
+                            when (field) {
+                                Composer.Field.To -> if (composer.showsCcBcc) requesters.getValue(Composer.Field.Cc).requestFocus() else subjectFocus.requestFocus()
+                                Composer.Field.Cc -> requesters.getValue(Composer.Field.Bcc).requestFocus()
+                                Composer.Field.Bcc -> subjectFocus.requestFocus()
+                            }
+                        },
+                        showCcBcc = if (field == Composer.Field.To && !composer.showsCcBcc) {
+                            {
+                                composer.showsCcBcc = true
+                                scope.launch {
+                                    // Once Cc is laid out.
+                                    delay(16)
+                                    requesters.getValue(Composer.Field.Cc).requestFocus()
+                                }
+                            }
+                        } else {
+                            null
+                        },
+                    )
+                    // An arrow on the line between Cc and Bcc hides the two again, as on the
+                    // Mac; only while both are empty, so no recipient is ever hidden.
+                    if (field == Composer.Field.Bcc && composer.ccAndBccAreEmpty) {
+                        HideCcBcc(Modifier.align(Alignment.TopEnd)) {
+                            composer.showsCcBcc = false
+                            requesters.getValue(Composer.Field.To).requestFocus()
+                        }
+                    }
+                }
+            }
+            SubjectField(composer, subjectFocus, onChange = { model.composerChanged(composer) }) {
+                focusManager.clearFocus()
+                editor.focus()
+            }
+            if (composer.files.isNotEmpty() || composer.kept.isNotEmpty()) {
+                AttachmentStrip(
+                    composer = composer,
+                    removeFile = { model.removeFile(it, composer) },
+                    removeKept = { model.removeKept(it, composer) },
+                )
+            }
+            composer.notice?.let { notice ->
+                Box {
+                    NoticeRow(NimbraIcon.Alert, colors.accentRose, notice.text(), textColor = colors.textSecondary, modifier = Modifier.padding(horizontal = 4.dp))
+                    RowDivider(Modifier.align(Alignment.TopStart))
+                }
+            }
+            Box(Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { editorFrame = it.boundsInParent() }) {
+                ComposeEditor(editor, Modifier.fillMaxSize())
+                RowDivider(Modifier.align(Alignment.TopStart))
+            }
+        }
+
+        // Over the fields under it, so nothing below moves while they come and go.
+        val suggestingIn = focused
+        val frame = suggestingIn?.let { fieldFrames[it] }
+        if (suggestingIn != null && frame != null && suggestions.isNotEmpty()) {
+            Box(
+                Modifier
+                    .statusBarsPadding()
+                    .offset { IntOffset(0, frame.bottom.toInt()) }
+                    .background(colors.surfaceRaised),
+            ) {
+                SuggestionList(suggestions, composer.typing(suggestingIn), pick = { person ->
+                    composer.add(person.address, suggestingIn)
+                    suggestions = emptyList()
+                    model.composerChanged(composer)
+                })
+                RowDivider(Modifier.align(Alignment.BottomStart))
+            }
+        }
+
+        // An empty spot over the tapped signature, for its menu to come up from.
+        SignatureAnchor(
+            spot = signatureSpot,
+            editorTop = editorFrame.top,
+            expanded = isPickingSignature,
+            signatures = signatures,
+            selected = composer.signature?.id,
+            onDismiss = { isPickingSignature = false },
+            pick = { signature ->
+                isPickingSignature = false
+                model.setSignature(signature, composer)
+            },
+        )
+
+        AnimatedVisibility(isPickingFrom, enter = fadeIn(tween(200)), exit = fadeOut(tween(200))) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .clickable(remember { MutableInteractionSource() }, indication = null) { isPickingFrom = false },
+            )
+        }
+        AnimatedVisibility(
+            isPickingFrom,
+            enter = fadeIn(tween(200)) + scaleIn(tween(200), initialScale = 0.96f, transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0f)),
+            exit = fadeOut(tween(200)) + scaleOut(tween(200), targetScale = 0.96f, transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0f)),
+            modifier = Modifier
+                .statusBarsPadding()
+                .offset { IntOffset(0, fromFrame.bottom.toInt() + with(density) { 2.dp.roundToPx() }) }
+                .padding(start = maxOf(with(density) { fromFrame.left.toDp() } + 89.dp, 16.dp), end = 12.dp),
+        ) {
+            FromMenu(
+                accounts = state.accounts,
+                selected = composer.from,
+                selectedAlias = composer.alias,
+                pick = { account, alias ->
+                    isPickingFrom = false
+                    later { model.setFrom(account, alias, composer) }
+                },
+                modifier = Modifier.widthIn(max = 320.dp),
+            )
+        }
+
+        FormattingBar(
+            editor = editor,
+            hasAttachments = composer.files.isNotEmpty() || composer.kept.isNotEmpty(),
+            isSchedulingLater = isSchedulingLater,
+            attachPhotos = { photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+            attachFiles = { documents.launch(arrayOf("*/*")) },
+            link = {
+                linkText = editor.link?.replace("mailto:", "").orEmpty()
+                isLinking = true
+            },
+            sendLater = {
+                focusManager.clearFocus()
+                editor.blur()
+                isSchedulingLater = true
+            },
+            modifier = Modifier.align(Alignment.BottomCenter),
+        )
+    }
+
+    if (isClosing) {
+        SaveDraftDialog(
+            save = {
+                isClosing = false
+                composer.isKeptDraft = true
+                model.close(composer)
+            },
+            delete = {
+                isClosing = false
+                model.discard(composer)
+            },
+            keepWriting = { isClosing = false },
+        )
+    }
+    if (isLinking) {
+        LinkDialog(
+            text = linkText,
+            onText = { linkText = it },
+            hasLink = editor.link != null,
+            add = {
+                isLinking = false
+                editor.applyLink(linkText)
+            },
+            remove = {
+                isLinking = false
+                editor.applyLink("")
+            },
+            cancel = {
+                isLinking = false
+                editor.focus()
+            },
+        )
+    }
+    if (isSchedulingLater) {
+        SendLaterSheet(
+            subject = composer.subject,
+            times = remember { model.sendLaterTimes },
+            onDismiss = { isSchedulingLater = false },
+            schedule = { at -> later { model.scheduleSend(composer, at) } },
+        )
+    }
+}
+
+/** Close, the title, and Send (a spinner while it is being sent). */
+@Composable
+private fun Header(composer: Composer, onClose: () -> Unit, onSend: () -> Unit) {
+    val colors = NimbraTheme.colors
+    val sendLabel = stringResource(R.string.send)
+    Row(
+        Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        GlassIconButton(NimbraIcon.X, stringResource(R.string.close), onClose)
+        Text(
+            stringResource(composer.kind.title),
+            style = NimbraTextStyle.Headline.style,
+            color = colors.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.weight(1f).semantics { heading() },
+        )
+        Box(
+            Modifier
+                .size(44.dp)
+                .clip(CircleShape)
+                .background(Brand.button, CircleShape)
+                .clickable(enabled = !composer.isSending, onClick = onSend)
+                .semantics {
+                    contentDescription = sendLabel
+                    role = Role.Button
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            if (composer.isSending) {
+                CircularProgressIndicator(Modifier.size(20.dp), color = colors.onAccent, strokeWidth = 2.dp)
+            } else {
+                // The plane's weight sits up and right of its box: centred by eye.
+                Icon(NimbraIcon.Send, Modifier.offset(x = (-1.5).dp, y = 1.5.dp), tint = colors.onAccent)
+            }
+        }
+    }
+}
+
+/** The title: how it started. */
+private val Composer.Kind.title: Int
+    get() = when (this) {
+        Composer.Kind.Reply, Composer.Kind.ReplyAll -> R.string.compose_title_reply
+        Composer.Kind.Forward -> R.string.compose_title_forward
+        Composer.Kind.Draft -> R.string.compose_title_draft
+        Composer.Kind.New -> R.string.compose_new_message
+    }
+
+/** Subject, in Subhead Medium; Next goes on to the message. */
+@Composable
+private fun SubjectField(composer: Composer, focus: FocusRequester, onChange: () -> Unit, next: () -> Unit) {
+    val colors = NimbraTheme.colors
+    val label = stringResource(R.string.compose_subject)
+    ComposeField(label, tap = { focus.requestFocus() }) {
+        BasicTextField(
+            value = composer.subject,
+            onValueChange = {
+                composer.subject = it
+                onChange()
+            },
+            textStyle = NimbraTextStyle.SubheadMedium.style.copy(color = colors.textPrimary),
+            cursorBrush = SolidColor(colors.accent),
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Next),
+            keyboardActions = KeyboardActions(onNext = { next() }),
+            modifier = Modifier.weight(1f).focusRequester(focus).semantics { contentDescription = label },
+        )
+    }
+}
+
+/** The arrow on the line between Cc and Bcc that hides them again. */
+@Composable
+private fun HideCcBcc(modifier: Modifier = Modifier, hide: () -> Unit) {
+    val colors = NimbraTheme.colors
+    val label = stringResource(R.string.hide_cc_and_bcc)
+    Box(
+        // Centered on the line, in line with the fields' trailing edge.
+        modifier
+            .offset(x = (-8).dp, y = (-22).dp)
+            .size(44.dp)
+            .clip(CircleShape)
+            .clickable(onClick = hide)
+            .semantics {
+                contentDescription = label
+                role = Role.Button
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            // Solid, so the line under it does not show through.
+            Modifier.size(24.dp).background(colors.surfaceRaised, CircleShape).border(1.dp, colors.borderSubtle, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(NimbraIcon.Up, size = 12.dp, tint = colors.textTertiary)
+        }
+    }
+}
+
+/**
+ * The account's signatures to sign this message with, and No signature, in a menu under the
+ * signature that was tapped. The one in use has a check. (iOS: SignatureMenu.)
+ */
+@Composable
+private fun SignatureAnchor(
+    spot: Rect,
+    editorTop: Float,
+    expanded: Boolean,
+    signatures: List<SignatureInfo>,
+    selected: String?,
+    onDismiss: () -> Unit,
+    pick: (SignatureInfo?) -> Unit,
+) {
+    val density = LocalDensity.current
+    val top: Dp = with(density) { editorTop.toDp() } + spot.top.dp
+    Box(
+        Modifier
+            .statusBarsPadding()
+            .offset(x = spot.left.dp, y = top)
+            .size(width = maxOf(spot.width, 1f).dp, height = maxOf(spot.height, 1f).dp),
+    ) {
+        DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
+            val unnamed = stringResource(R.string.signature)
+            for (signature in signatures) {
+                CheckedItem(signature.name.ifEmpty { unnamed }, checked = signature.id == selected) { pick(signature) }
+            }
+            CheckedItem(stringResource(R.string.no_signature), checked = selected == null) { pick(null) }
+        }
+    }
+}
+
+/** Closing a new message with something in it: keep it as a draft, delete it, or go on writing. */
+@Composable
+private fun SaveDraftDialog(save: () -> Unit, delete: () -> Unit, keepWriting: () -> Unit) {
+    val colors = NimbraTheme.colors
+    AlertDialog(
+        onDismissRequest = keepWriting,
+        containerColor = colors.surfaceRaised,
+        titleContentColor = colors.textPrimary,
+        title = { Text(stringResource(R.string.save_this_draft), style = NimbraTextStyle.Headline.style) },
+        // As iOS's action sheet: Save draft, Delete draft, then Keep writing, one under another.
+        confirmButton = {
+            Column(horizontalAlignment = Alignment.End) {
+                TextButton(onClick = save) {
+                    Text(stringResource(R.string.save_draft), style = NimbraTextStyle.BodyMedium.style, color = colors.accent)
+                }
+                TextButton(onClick = delete) {
+                    Text(stringResource(R.string.delete_draft), style = NimbraTextStyle.Body.style, color = colors.accentRose)
+                }
+                TextButton(onClick = keepWriting) {
+                    Text(stringResource(R.string.keep_writing), style = NimbraTextStyle.Body.style, color = colors.accent)
+                }
+            }
+        },
+    )
+}
+
+/** Link: paste or type one; an address becomes a mail link. Remove link while the caret is in one. */
+@Composable
+private fun LinkDialog(text: String, onText: (String) -> Unit, hasLink: Boolean, add: () -> Unit, remove: () -> Unit, cancel: () -> Unit) {
+    val colors = NimbraTheme.colors
+    val focus = remember { FocusRequester() }
+    AlertDialog(
+        onDismissRequest = cancel,
+        containerColor = colors.surfaceRaised,
+        titleContentColor = colors.textPrimary,
+        textContentColor = colors.textSecondary,
+        title = { Text(stringResource(R.string.link), style = NimbraTextStyle.Headline.style) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(R.string.link_hint), style = NimbraTextStyle.Subhead.style)
+                TextField(
+                    value = text,
+                    onValueChange = onText,
+                    placeholder = { Text("https://", style = NimbraTextStyle.Body.style, color = colors.textFaint) },
+                    singleLine = true,
+                    textStyle = NimbraTextStyle.Body.style.copy(color = colors.textPrimary),
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.None,
+                        autoCorrectEnabled = false,
+                        keyboardType = KeyboardType.Uri,
+                        imeAction = ImeAction.Done,
+                    ),
+                    keyboardActions = KeyboardActions(onDone = { add() }),
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = colors.surfaceHover,
+                        unfocusedContainerColor = colors.surfaceHover,
+                        cursorColor = colors.accent,
+                        focusedIndicatorColor = colors.accent,
+                        unfocusedIndicatorColor = colors.borderStrong,
+                    ),
+                    modifier = Modifier.fillMaxWidth().focusRequester(focus),
+                )
+            }
+        },
+        confirmButton = {
+            Row {
+                if (hasLink) {
+                    TextButton(onClick = remove) {
+                        Text(stringResource(R.string.remove_link), style = NimbraTextStyle.Body.style, color = colors.accentRose)
+                    }
+                }
+                TextButton(onClick = add) {
+                    Text(stringResource(R.string.add), style = NimbraTextStyle.BodyMedium.style, color = colors.accent)
+                }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = cancel) {
+                Text(stringResource(R.string.cancel), style = NimbraTextStyle.Body.style, color = colors.accent)
+            }
+        },
+    )
+    LaunchedEffect(Unit) { focus.requestFocus() }
+}

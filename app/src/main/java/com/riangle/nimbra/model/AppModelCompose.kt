@@ -1,32 +1,242 @@
 package com.riangle.nimbra.model
 
-// Writing mail (iOS: AppModel+Compose.swift).
+import com.riangle.nimbra.R
+import com.riangle.nimbra.core.Alias
+import com.riangle.nimbra.core.AttachmentInfo
+import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.Person
+import com.riangle.nimbra.core.SavedDraft
+import com.riangle.nimbra.core.SignatureInfo
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+// Writing (iOS: AppModel+Compose.swift): a new message, an answer (Reply, Reply all, Forward),
+// a saved draft or a `mailto:` link opens the composer (`AppState.composer`, shown over the
+// tabs by the root). Drafts save themselves once typing pauses, as on the Mac. Sending is
+// AppModelSending; what other areas call is in AppModelComposeHooks.
+
+/** The account a new message is from: the one the inbox shows, else the default. */
+val AppState.defaultFrom: String?
+    get() = accountId ?: accounts.firstOrNull { it.isDefault }?.id ?: accounts.firstOrNull()?.id
+
+// Opening
+
+/** Shows a composer; one that was open is kept as a draft. */
+fun AppModel.present(composer: Composer) {
+    val open = _state.value.composer
+    // One composer at a time: what was open is kept as a draft.
+    if (open != null && open.id != composer.id) close(open)
+    _state.update { it.copy(composer = composer) }
+}
+
+// Closing
 
 /**
- * Opens a new message, from the Compose button beside the tab bar. Compose arrives with its
- * own screen; until then the button stays where the design has it and opens nothing.
+ * Closes the composer; what was written is still saved to Drafts, and Drafts shows it at once
+ * (also when it was saved in the background while typing).
  */
-@Suppress("UnusedReceiverParameter")
-fun AppModel.startCompose() = Unit
+fun AppModel.close(composer: Composer) {
+    if (_state.value.composer?.id == composer.id) _state.update { it.copy(composer = null) }
+    draftSaves.remove(composer.id)?.cancel()
+    if (composer.isSending) return
+    work.launch {
+        if (composer.isDirty && composer.hasContent) saveDraft(composer)
+        // A save still out finishes first, so Drafts lists what it saved.
+        while (composer.isSaving) composeSleep(200)
+        if (composer.draftId == null) return@launch
+        refreshDrafts(composer.from)
+    }
+}
+
+/** Lists the account's Drafts again where it is shown, so a draft's row has what was last saved. Network. */
+internal suspend fun AppModel.refreshDrafts(accountId: String) {
+    for (key in _state.value.listings.keys.filter { it.accountId == accountId && it.mailbox == Mailbox.Drafts }) {
+        refresh(key)
+    }
+}
+
+/** Closes the composer and deletes its draft. */
+fun AppModel.discard(composer: Composer) {
+    if (_state.value.composer?.id == composer.id) _state.update { it.copy(composer = null) }
+    draftSaves.remove(composer.id)?.cancel()
+    composer.resave = false
+    work.launch {
+        // A save that is out finishes first, so its draft is the one deleted.
+        while (composer.isSaving) composeSleep(200)
+        val draft = composer.draftId ?: return@launch
+        forgetDraft(draft)
+        val account = composer.from
+        engine(account) { it.deleteDraft(account, draft) }
+    }
+}
+
+/** Forgets a draft saved here ([followDraft]) once it is sent or discarded: no row opens it by its id any more. */
+fun AppModel.forgetDraft(draft: String) {
+    savedDrafts.entries.removeAll { it.value == draft }
+}
+
+// Drafts that save themselves
 
 /**
- * Answers a thread (Reply, Reply all, Forward, Forward as attachment), from 03 · Thread.
- * Compose arrives with its own screen; until then the buttons stay where the design has them
- * and open nothing.
+ * Something in the composer changed: its draft is saved once typing pauses (longer with
+ * attachments, which make every save an upload), as on the Mac.
  */
-@Suppress("UnusedReceiverParameter", "UNUSED_PARAMETER")
-fun AppModel.startAnswer(answer: Answer, to: ThreadKey) = Unit
+fun AppModel.composerChanged(composer: Composer) {
+    composer.changed()
+    composer.notice = null
+    val pause = if (composer.files.isEmpty() && composer.kept.isEmpty()) 2_500L else 10_000L
+    draftSaves.remove(composer.id)?.cancel()
+    draftSaves[composer.id] = work.launch {
+        composeSleep(pause)
+        // Once begun, a save finishes: the engine's call cannot be taken back halfway.
+        withContext(NonCancellable) { saveDraft(composer) }
+    }
+}
 
 /**
- * A mail link tapped in a message (`mailto:`): a new message to it from the thread's account,
- * once Compose arrives. Nothing until then.
+ * Saves the composer's message to its account's Drafts, new or over its draft. [explicit]
+ * saves even what has not changed.
  */
-@Suppress("UnusedReceiverParameter", "UNUSED_PARAMETER")
-fun AppModel.openMailto(link: String) = Unit
+suspend fun AppModel.saveDraft(composer: Composer, explicit: Boolean = false) {
+    if (composer.isSending) return
+    if (composer.isSaving) {
+        composer.resave = true
+        return
+    }
+    if (!explicit && !(composer.isDirty && composer.hasContent)) return
+    composer.isSaving = true
+    composer.resave = false
+    val account = composer.from
+    val message = composer.outgoing
+    val draftId = composer.draftId
+    val edits = composer.edits
+    val saved = engine(account) { it.saveDraft(account, draftId, message) }
+    composer.isSaving = false
+    if (saved != null) {
+        reached(account)
+        if (composer.from != account) {
+            // From changed while it was saving: that draft is in the other account's Drafts.
+            // Delete it there; the next save is from the account picked.
+            work.launch { engine(account) { it.deleteDraft(account, saved.id) } }
+            composer.draftId = null
+            composer.resave = true
+        } else {
+            composer.draftId = saved.id
+            composer.savedEdits = maxOf(composer.savedEdits, edits)
+            followDraft(saved, composer)
+        }
+    }
+    if (composer.resave && !composer.isSending) saveDraft(composer)
+}
 
 /**
- * A list's unsubscribe message, sent exactly as the list asks from the thread's account
- * without a signature, once Compose arrives. Nothing until then.
+ * Where a save put the draft: Gmail gives a draft that is not a reply a new thread at every
+ * save, so its row in Drafts (the one listed now, and the one listed once Drafts is listed
+ * again) opens it by its draft id, as on the Mac.
  */
-@Suppress("UnusedReceiverParameter", "UNUSED_PARAMETER")
-fun AppModel.startUnsubscribe(to: String, subject: String, body: String, accountId: String) = Unit
+fun AppModel.followDraft(saved: SavedDraft, composer: Composer) {
+    if (saved.threadId.isEmpty()) return
+    val thread = ThreadKey(composer.from, saved.threadId)
+    composer.listedAs?.let { listed -> if (listed.accountId == composer.from) savedDrafts[listed] = saved.id }
+    savedDrafts[thread] = saved.id
+    composer.listedAs = thread
+}
+
+// From and the signature
+
+/**
+ * Sends the message from another account or one of its aliases (From), with the signature the
+ * new address starts with when it had the one the old address starts with (or none). Another
+ * address of the same account keeps the draft where it is.
+ */
+suspend fun AppModel.setFrom(accountId: String, alias: Alias? = null, composer: Composer) {
+    val old = composer.from
+    val oldAlias = composer.alias
+    if (old == accountId && oldAlias == alias) return
+    val oldStart = startingSignature(old, oldAlias)
+    composer.alias = alias
+    composer.from = accountId
+    if (composer.signature == null || composer.signature?.id == oldStart?.id) {
+        composer.signature = startingSignature(accountId, alias)
+    }
+    if (old == accountId) {
+        composerChanged(composer)
+        return
+    }
+    composer.followReplyHome(old)
+    val draft = composer.draftId
+    if (draft != null && !composer.isSaving) {
+        // Its draft moves with it: out of the old account's Drafts.
+        composer.draftId = null
+        composer.listedAs = null
+        forgetDraft(draft)
+        work.launch { engine(old) { it.deleteDraft(old, draft) } }
+    }
+    composerChanged(composer)
+}
+
+/** The account's signatures (Settings makes them). Disk. */
+suspend fun AppModel.signatures(accountId: String): List<SignatureInfo> =
+    engine(accountId) { it.signatures(accountId) } ?: emptyList()
+
+/** Signs the message with [signature], or with none. */
+fun AppModel.setSignature(signature: SignatureInfo?, composer: Composer) {
+    composer.signature = signature?.let { Composer.Signature(it.id, it.html) }
+    if (signature == null) composer.signatureText = ""
+    composerChanged(composer)
+}
+
+/**
+ * The signature a message from the account, or from its alias, starts with: the alias's own
+ * when one was chosen, else the account's default. Memory.
+ */
+suspend fun AppModel.startingSignature(accountId: String, alias: Alias?): Composer.Signature? {
+    val from = alias?.address
+    return engine(accountId) { it.signatureFor(accountId, from) }?.let { Composer.Signature(it.id, it.html) }
+}
+
+// Addresses
+
+/**
+ * Who to suggest for what is typed in a field, best first: never the user's own addresses nor
+ * anyone already in the message. Disk.
+ */
+suspend fun AppModel.suggestions(query: String, composer: Composer): List<Person> {
+    val typed = query.trim()
+    if (typed.isEmpty()) return emptyList()
+    val account = composer.from
+    val present = composer.present
+    val found = engine(account) { it.suggestContacts(account, typed, present) } ?: emptyList()
+    return found.take(5)
+}
+
+// Attachments
+
+/**
+ * Attachments can be 25 MB in total (the engine refuses more when sending: its
+ * `ATTACHMENT_LIMIT`, which the FFI does not export).
+ */
+const val ATTACHMENT_LIMIT: Long = 25L * 1024 * 1024
+
+/** Attaches files, unless they would go over the limit: then nothing is attached and the composer says so. */
+fun AppModel.attach(files: List<Composer.File>, composer: Composer) {
+    val adding = files.sumOf { it.bytes.size.toLong() }
+    if (composer.attachmentBytes + adding > ATTACHMENT_LIMIT) {
+        composer.notice = Words.Resource(R.string.attachments_limit)
+        return
+    }
+    composer.files += files
+    composerChanged(composer)
+}
+
+fun AppModel.removeFile(id: Long, composer: Composer) {
+    composer.files = composer.files.filter { it.id != id }
+    composerChanged(composer)
+}
+
+fun AppModel.removeKept(attachment: AttachmentInfo, composer: Composer) {
+    composer.kept = composer.kept.filter { it != attachment }
+    composerChanged(composer)
+}

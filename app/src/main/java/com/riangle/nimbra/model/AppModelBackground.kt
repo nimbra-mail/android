@@ -24,13 +24,16 @@ internal suspend fun AppModel.afterRefresh() {
 }
 
 /**
- * While Nimbra is in front: brings snoozes back and sends what is due at their time, looking
- * again at the soonest deadline (at most a minute apart, so a snooze set meanwhile is not
- * missed). The root runs it while the app is started; it ends when cancelled.
+ * While Nimbra is in front: brings snoozes back, and catches the outbox up (what waited for the
+ * connection, send later, an earlier run's unsent mail) at their time, looking again at the
+ * soonest deadline (at most a minute apart, so a snooze set meanwhile is not missed). The
+ * outbox is caught up once on coming to the front too. The root runs it while the app is
+ * started; it ends when cancelled. It is the app's one loop for the outbox.
  */
 suspend fun AppModel.stayOnTime() {
     if (_state.value.phase != Phase.SignedIn) return
     loadNotificationSettings()
+    catchUpOutbox()
     while (currentCoroutineContext().isActive) {
         val deadline = nextDeadline()
         val wait = ((deadline ?: (upkeep.now() + 60_000)) - upkeep.now()).coerceIn(1_000, 60_000)
@@ -38,14 +41,19 @@ suspend fun AppModel.stayOnTime() {
         if (!currentCoroutineContext().isActive) break
         if (deadline != null && deadline <= upkeep.now()) {
             wakeDueSnoozes()
-            sendDueMail()
+            catchUpOutbox()
             updateBadge()
         }
     }
 }
 
-/** Going to the background: the badge, what waits written, and the next refresh asked for. */
+/**
+ * Going to the background: the badge, what waits written, and the next refresh asked for. What
+ * the outbox says meanwhile (sent, waiting, gone to Drafts) is kept for the toast until the app
+ * is back ([enteredForeground]); nothing is posted for it.
+ */
 fun AppModel.enteredBackground() {
+    inBackground = true
     work.launch {
         updateBadge()
         flush()
@@ -53,8 +61,17 @@ fun AppModel.enteredBackground() {
     }
 }
 
+/** Back in front: the toast the outbox kept while Nimbra was away, if any. */
+fun AppModel.enteredForeground() {
+    inBackground = false
+    heldToast?.let { held ->
+        heldToast = null
+        show(held)
+    }
+}
+
 /**
- * A background refresh: snoozes due, new mail, send later, within [budget], then what
+ * A background refresh: snoozes due, new mail, the outbox and send later, within [budget], then what
  * changed written and the next one asked for. Whether the work finished in time; it is not
  * stopped when it does not: engine calls cannot be interrupted, and what they finish is kept.
  */
@@ -67,7 +84,7 @@ suspend fun AppModel.runBackgroundRefresh(budget: Duration = BackgroundRefresh.b
         wakeDueSnoozes()
         checkForNewMail(canAsk = false)
         withdrawReadNotificationsInBackground()
-        sendDueMail()
+        catchUpOutbox()
     }
     val finished = withTimeoutOrNull(budget) { running.join() } != null
     updateBadge()
@@ -98,10 +115,13 @@ internal suspend fun AppModel.scheduleBackgroundRefresh() {
     upkeep.scheduler.schedule(BackgroundRefresh.earliest(upkeep.now(), listOfNotNull(deadline), interval.toLong() * 1000))
 }
 
-/** The soonest snooze, send later or retry of every account, in ms since 1970. Disk. */
+/**
+ * The soonest snooze, send later or retry of every account, and the outbox's
+ * (Compose's `outboxDeadline`), in ms since 1970. Disk.
+ */
 internal suspend fun AppModel.nextDeadline(): Long? {
     val ids = _state.value.accounts.map { it.id }
-    return engine(null) { engine ->
+    val pending = engine(null) { engine ->
         ids.mapNotNull { id ->
             try {
                 engine.pendingWork(id).nextDeadlineMs
@@ -110,15 +130,5 @@ internal suspend fun AppModel.nextDeadline(): Long? {
             }
         }.minOrNull()
     }
-}
-
-/**
- * Sends the send-later messages due, in every account. Sending arrives with Compose; until
- * then what was scheduled elsewhere (the Mac, iOS) still goes from here. Network.
- */
-internal suspend fun AppModel.sendDueMail() {
-    for (account in _state.value.accounts.map { it.id }) {
-        val sent = engine(account) { it.sendDue(account) } ?: continue
-        if (sent.isNotEmpty()) reached(account)
-    }
+    return listOfNotNull(pending, outboxDeadline()).minOrNull()
 }

@@ -32,6 +32,14 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="${googleRedirectScheme}" android:path="/oauth2redirect" />
             </intent-filter>
+            <!-- A mail link from another app: a new message to it. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.SENDTO" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="mailto" />
+            </intent-filter>
             <!-- Microsoft's, to the redirect the iOS app registers too. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

@@ -19,7 +19,8 @@ import com.riangle.nimbra.model.ThreadKey
  * Threads under their overlines (TODAY and EARLIER in an inbox, and as [groups] has them in
  * the other mailboxes), each row opening its thread. [labels] names a row's own labels,
  * [pill] and [time] are what a list puts on its rows instead. With [swipes], each row swipes
- * to Done, Snooze and Trash; [accountOf] says which account a row's thread is in.
+ * to Done, Snooze and Trash; [accountOf] says which account a row's thread is in. [inDrafts]
+ * shows only what drafts say, without their quotes.
  */
 fun LazyListScope.threadSections(
     groups: List<ThreadGroup>,
@@ -29,6 +30,7 @@ fun LazyListScope.threadSections(
     time: ((ThreadRow) -> String?)? = null,
     swipes: ThreadSwipes? = null,
     accountOf: (ThreadRow) -> String = { it.accountId.orEmpty() },
+    inDrafts: Boolean = false,
 ) {
     for (group in groups) {
         item(key = "header-${group.title}", contentType = "header") {
@@ -42,6 +44,7 @@ fun LazyListScope.threadSections(
                     labels = labels(row),
                     pill = pill?.invoke(row),
                     time = time?.invoke(row),
+                    inDrafts = inDrafts,
                 )
             }
             if (swipes == null) {
