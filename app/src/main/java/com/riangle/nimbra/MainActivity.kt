@@ -27,6 +27,7 @@ import com.riangle.nimbra.engine.EngineHost
 import com.riangle.nimbra.engine.OAuthConfig
 import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.AttachmentFiles
 import com.riangle.nimbra.model.SampleEngine
 import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.finishSignIn
@@ -47,6 +48,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val accessibility = getSystemService(android.view.accessibility.AccessibilityManager::class.java)
+        model.screenReaderOn = { accessibility?.isTouchExplorationEnabled == true }
         model.start()
         lifecycleScope.launch {
             model.pages.collect { url -> openSignInPage(Uri.parse(url)) }
@@ -111,13 +114,16 @@ class MainActivity : ComponentActivity() {
         val context = applicationContext
         return viewModelFactory {
             initializer {
-                AppModel(open = {
-                    if (demo) {
-                        EngineHost(SampleEngine(), OAuthConfig.bundled)
-                    } else {
-                        kotlinx.coroutines.withContext(EngineHost.engineThreads) { EngineHost.live(context) }
-                    }
-                })
+                AppModel(
+                    open = {
+                        if (demo) {
+                            EngineHost(SampleEngine(), OAuthConfig.bundled, functions = SampleEngine.functions)
+                        } else {
+                            kotlinx.coroutines.withContext(EngineHost.engineThreads) { EngineHost.live(context) }
+                        }
+                    },
+                    files = AttachmentFiles(java.io.File(context.cacheDir, "attachments"), context.getString(R.string.attachment)),
+                )
             }
         }
     }

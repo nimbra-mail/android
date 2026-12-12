@@ -94,3 +94,31 @@ fun LoadingBar(height: Dp, modifier: Modifier = Modifier, width: Dp? = null) {
 private val senders = listOf(118.dp, 92.dp, 140.dp, 104.dp, 126.dp, 86.dp, 132.dp)
 private val subjects = listOf(190.dp, 230.dp, 160.dp, 210.dp, 176.dp, 240.dp, 150.dp)
 private val lastLines = listOf(48.dp, 96.dp, 24.dp, 72.dp, 120.dp, 40.dp, 88.dp)
+
+/**
+ * Three lines standing in for a message's text while it loads (iOS: LoadingLines): they come
+ * in after a moment and breathe, as [LoadingRows] do. [label] is what TalkBack reads.
+ */
+@Composable
+fun LoadingLines(label: String, modifier: Modifier = Modifier) {
+    val shown = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        delay(250)
+        shown.animateTo(1f, tween(350))
+    }
+    val animates = remember { ValueAnimator.areAnimatorsEnabled() }
+    val breath by rememberInfiniteTransition(label = "loading").animateFloat(
+        initialValue = 1f,
+        targetValue = if (animates) 0.45f else 1f,
+        animationSpec = infiniteRepeatable(tween(1100), RepeatMode.Reverse),
+        label = "breath",
+    )
+    Column(
+        modifier.fillMaxWidth().alpha(shown.value * breath).clearAndSetSemantics { contentDescription = label },
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        LoadingBar(height = 11.dp)
+        LoadingBar(height = 11.dp)
+        LoadingBar(height = 11.dp, modifier = Modifier.padding(end = 90.dp))
+    }
+}

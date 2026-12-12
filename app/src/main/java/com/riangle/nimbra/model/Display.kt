@@ -77,6 +77,27 @@ object MailDate {
         return DateTimeFormatter.ofPattern("EEE", locale).format(date) + " " + time
     }
 
+    /**
+     * When a message of a thread came, as the Mac's reader shows it: "9:41 PM" today, "Fri,
+     * Nov 21, 9:41 PM" this year, "Fri, Nov 21, 2025, 9:41 PM" before. Every message of a
+     * conversation shows its time, so two from one day never look alike.
+     */
+    fun sent(timestampMs: Long, now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault(), locale: Locale = Locale.getDefault()): String {
+        val date = Instant.ofEpochMilli(timestampMs).atZone(zone)
+        val today = now.atZone(zone).toLocalDate()
+        val time = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale).format(date)
+        if (date.toLocalDate() == today) return time
+        val day = if (date.year == today.year) skeleton("EEEMMMd", locale) else skeleton("EEEMMMdy", locale)
+        return DateTimeFormatter.ofPattern(day, locale).format(date) + ", " + time
+    }
+
+    /** A message's whole date, in its details card: "Friday, Nov 21, 2025, 9:41 PM". */
+    fun details(timestampMs: Long, zone: ZoneId = ZoneId.systemDefault(), locale: Locale = Locale.getDefault()): String {
+        val date = Instant.ofEpochMilli(timestampMs).atZone(zone)
+        val time = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale).format(date)
+        return DateTimeFormatter.ofPattern(skeleton("EEEEMMMdy", locale), locale).format(date) + ", " + time
+    }
+
     /** Whether the message came today, for the TODAY and EARLIER sections. */
     fun isToday(timestampMs: Long, now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault()): Boolean =
         Instant.ofEpochMilli(timestampMs).atZone(zone).toLocalDate() == LocalDate.ofInstant(now, zone)
@@ -86,6 +107,9 @@ object MailDate {
             ?: when (skeleton) {
                 "dMMMy" -> "d MMM y"
                 "EEEEMMMd" -> "EEEE, MMM d"
+                "EEEMMMd" -> "EEE, MMM d"
+                "EEEMMMdy" -> "EEE, MMM d, y"
+                "EEEEMMMdy" -> "EEEE, MMM d, y"
                 else -> "d MMM"
             }
 }

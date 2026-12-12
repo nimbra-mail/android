@@ -10,9 +10,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
@@ -50,19 +52,30 @@ fun Modifier.glass(shape: Shape = CircleShape): Modifier {
 private const val GlassOpacity = 0.97f
 
 /**
- * A kit glyph on a 44 dp glass circle: the top bar's buttons (Search, More, Appearance).
- * [label] is what TalkBack reads.
+ * A kit glyph on a 44 dp glass circle: the top bar's buttons (Search, More, Appearance, a
+ * thread's Star). [label] is what TalkBack reads; [tint] colours the glyph (Star's amber),
+ * and [selected], when given, is its state.
  */
 @Composable
-fun GlassIconButton(icon: NimbraIcon, label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun GlassIconButton(
+    icon: NimbraIcon,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color = NimbraTheme.colors.textPrimary,
+    selected: Boolean? = null,
+) {
     Box(
         modifier
             .size(FloatingChrome.itemSize)
             .glass()
             .clickable(role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = label },
+            .semantics {
+                contentDescription = label
+                if (selected != null) this.selected = selected
+            },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, size = FloatingChrome.glyphSize)
+        Icon(icon, size = FloatingChrome.glyphSize, tint = tint)
     }
 }

@@ -10,13 +10,16 @@ import com.riangle.nimbra.R
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.design.RowPill
 import com.riangle.nimbra.design.SectionHeader
+import com.riangle.nimbra.design.SwipeActionsRow
 import com.riangle.nimbra.design.ThreadRowView
 import com.riangle.nimbra.model.ThreadGroup
+import com.riangle.nimbra.model.ThreadKey
 
 /**
  * Threads under their overlines (TODAY and EARLIER in an inbox, and as [groups] has them in
  * the other mailboxes), each row opening its thread. [labels] names a row's own labels,
- * [pill] and [time] are what a list puts on its rows instead.
+ * [pill] and [time] are what a list puts on its rows instead. With [swipes], each row swipes
+ * to Done, Snooze and Trash; [accountOf] says which account a row's thread is in.
  */
 fun LazyListScope.threadSections(
     groups: List<ThreadGroup>,
@@ -24,19 +27,38 @@ fun LazyListScope.threadSections(
     labels: (ThreadRow) -> List<String>,
     pill: ((ThreadRow) -> RowPill?)? = null,
     time: ((ThreadRow) -> String?)? = null,
+    swipes: ThreadSwipes? = null,
+    accountOf: (ThreadRow) -> String = { it.accountId.orEmpty() },
 ) {
     for (group in groups) {
         item(key = "header-${group.title}", contentType = "header") {
             SectionHeaderRow(group.title)
         }
         items(group.threads, key = { "${it.accountId}/${it.id}" }, contentType = { "row" }) { row ->
-            ThreadRowView(
-                row = row,
-                onClick = { onOpen(row) },
-                labels = labels(row),
-                pill = pill?.invoke(row),
-                time = time?.invoke(row),
-            )
+            val view = @androidx.compose.runtime.Composable {
+                ThreadRowView(
+                    row = row,
+                    onClick = { onOpen(row) },
+                    labels = labels(row),
+                    pill = pill?.invoke(row),
+                    time = time?.invoke(row),
+                )
+            }
+            if (swipes == null) {
+                view()
+            } else {
+                val key = ThreadKey(accountOf(row), row.id)
+                SwipeActionsRow(
+                    id = ThreadSwipes.key(key),
+                    openRow = swipes.openRow,
+                    leading = swipes.leading(key),
+                    trailing = swipes.trailing(key),
+                    fullSwipeLeading = true,
+                    fullSwipeTrailing = true,
+                    modifier = Modifier.animateItem(),
+                    content = view,
+                )
+            }
         }
     }
 }

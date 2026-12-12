@@ -2,13 +2,17 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.Authenticity
+import com.riangle.nimbra.core.BlockKind
 import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.SplitCategory
+import com.riangle.nimbra.core.TextBlock
+import com.riangle.nimbra.core.TextSpan
 import com.riangle.nimbra.core.ThreadRow
 import java.time.LocalDate
 import java.time.LocalTime
@@ -60,12 +64,20 @@ object SampleData {
                         "Hi Luan,\n\nFinal deck is attached with the updated timeline. We pushed the public launch to " +
                             "December 9, so the new onboarding flow gets one more round of testing.\n\nTwo things before " +
                             "Friday: the pricing tiers on slide 14, and a date for the press embargo.",
+                        cc = listOf(ana),
+                        replyTo = Person("", "launch@northwind.studio"),
+                        files = listOf(SampleFile("Q4-Launch-Plan.pdf", "application/pdf", 4_200_000u)),
                     ),
                 ),
             ),
             item(
                 work, "payout", "November payout", SplitCategory.UPDATES, unread = true,
-                messages = listOf(message(stripe, listOf(me), at(9, 12), "€24,180.00 arrives Nov 22 in your account ending 4421.")),
+                messages = listOf(
+                    message(
+                        stripe, listOf(me), at(9, 12), "€24,180.00 arrives Nov 22 in your account ending 4421.",
+                        html = payoutHtml, blocks = payoutBlocks, unsubscribe = "https://example.com/unsubscribe",
+                    ),
+                ),
             ),
             item(
                 work, "audit", "Component audit", SplitCategory.PRIMARY, unread = true,
@@ -76,7 +88,12 @@ object SampleData {
             ),
             item(
                 work, "offsite", "Lisbon offsite", SplitCategory.PRIMARY, labels = listOf("Travel"), attachments = true,
-                messages = listOf(message(ana, listOf(me), at(7, 38), "Flights booked. Everyone lands Thursday afternoon, dinner at eight.")),
+                messages = listOf(
+                    message(
+                        ana, listOf(me), at(7, 38), "Flights booked. Everyone lands Thursday afternoon, dinner at eight.",
+                        files = listOf(SampleFile("Lisbon-Itinerary.pdf", "application/pdf", 320_000u)),
+                    ),
+                ),
             ),
             item(
                 work, "issues", "3 issues assigned", SplitCategory.UPDATES,
@@ -88,6 +105,37 @@ object SampleData {
             ),
         )
     }
+
+    // Reading
+
+    /**
+     * The payout notice as HTML (a light, table-laid email with a remote picture and a link):
+     * what the Thread screen shows in the mail view.
+     */
+    val payoutHtml = """
+        <html><body style="background:#f6f9fc;margin:0">
+        <table width="600" cellpadding="0" cellspacing="0" style="margin:0 auto;background:#ffffff;border:1px solid #e3e8ee;border-radius:8px">
+        <tr><td style="padding:32px 40px 8px"><img src="https://images.example.com/payout.png" width="520" height="120" alt="Payout"></td></tr>
+        <tr><td style="padding:16px 40px;font:16px/24px -apple-system,Helvetica,Arial,sans-serif;color:#414552">
+        <h1 style="font-size:24px;color:#1a1b25;margin:0 0 12px">Your payout is on its way</h1>
+        <p>€24,180.00 arrives <b>Nov 22</b> in your account ending 4421.</p>
+        <p><a href="https://example.com/payouts/po_1" style="display:inline-block;background:#635bff;color:#ffffff;padding:10px 18px;border-radius:6px;text-decoration:none">View payout</a></p>
+        <p style="color:#8792a2;font-size:13px">You get this because payout notices are on for your account.</p>
+        </td></tr></table></body></html>
+    """.trimIndent()
+
+    /** The payout notice as the engine's reader blocks: what the reader view shows of it. */
+    val payoutBlocks: List<TextBlock> = listOf(
+        TextBlock(BlockKind.Image("https://images.example.com/payout.png", "Payout"), 0u, "", emptyList()),
+        TextBlock(BlockKind.Heading(1u), 0u, "Your payout is on its way", emptyList()),
+        // "Nov 22" starts at byte 21: "€" is three bytes.
+        TextBlock(BlockKind.Paragraph, 0u, "€24,180.00 arrives Nov 22 in your account ending 4421.", listOf(TextSpan(21u, 27u, true, false, false, null))),
+        TextBlock(BlockKind.Paragraph, 0u, "View payout", listOf(TextSpan(0u, 11u, false, false, false, "https://example.com/payouts/po_1"))),
+        TextBlock(BlockKind.Paragraph, 0u, "You get this because payout notices are on for your account.", emptyList()),
+    )
+
+    /** A file on a sample message: its name, type and size. */
+    data class SampleFile(val name: String, val mime: String, val size: ULong)
 
     // Mailboxes (iOS: SampleData+Mailboxes.swift): the mail outside the inboxes, as the
     // 06 · Mailboxes and 11 · mailbox frames show it.
@@ -202,25 +250,41 @@ object SampleData {
         return Item(account, row, MailThread(id, messages), category, labels)
     }
 
-    private fun message(from: Person, to: List<Person>, timestampMs: Long, body: String) = MailMessage(
-        key = "$timestampMs",
-        from = from,
-        to = to,
-        cc = emptyList(),
-        bcc = emptyList(),
-        replyTo = null,
-        sender = from.name,
-        address = from.address,
-        others = emptyList(),
-        messageId = "<$timestampMs@sample.nimbra>",
-        timestampMs = timestampMs,
-        snippet = body.replace('\n', ' ').replace(Regex(" +"), " ").take(140),
-        blocks = emptyList(),
-        text = body,
-        html = null,
-        attachments = emptyList(),
-        unsubscribe = null,
-        authenticity = Authenticity.PASS,
-        ownCopy = false,
-    )
+    private fun message(
+        from: Person,
+        to: List<Person>,
+        timestampMs: Long,
+        body: String,
+        cc: List<Person> = emptyList(),
+        replyTo: Person? = null,
+        html: String? = null,
+        blocks: List<TextBlock> = emptyList(),
+        unsubscribe: String? = null,
+        files: List<SampleFile> = emptyList(),
+    ): MailMessage {
+        val id = "<$timestampMs@sample.nimbra>"
+        // What the user wrote is the account's own copy (its Sent or Drafts), with no check.
+        val own = accounts.any { it.email.equals(from.address, ignoreCase = true) }
+        return MailMessage(
+            key = "$timestampMs",
+            from = from,
+            to = to,
+            cc = cc,
+            bcc = emptyList(),
+            replyTo = replyTo,
+            sender = from.name,
+            address = from.address,
+            others = (to + cc).map { it.address },
+            messageId = id,
+            timestampMs = timestampMs,
+            snippet = body.replace('\n', ' ').replace(Regex(" +"), " ").take(140),
+            blocks = blocks,
+            text = body,
+            html = html,
+            attachments = files.map { AttachmentInfo(messageId = id, attachmentId = it.name, name = it.name, mime = it.mime, size = it.size) },
+            unsubscribe = unsubscribe,
+            authenticity = if (own) Authenticity.UNKNOWN else Authenticity.PASS,
+            ownCopy = own,
+        )
+    }
 }

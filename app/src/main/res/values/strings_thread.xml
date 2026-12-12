@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 03 · Thread: the messages, the mail view, files, the thread's actions and their toasts. -->
+<resources>
+    <string name="message">Message</string>
+    <string name="untitled">Untitled</string>
+    <string name="sender_me">Me</string>
+    <string name="you">you</string>
+    <plurals name="message_count">
+        <item quantity="one">%1$d message</item>
+        <item quantity="other">%1$d messages</item>
+    </plurals>
+    <string name="names_and_count">%1$s · %2$s</string>
+    <string name="to_recipients">to %1$s</string>
+    <string name="to_recipients_and_more">to %1$s and %2$d more</string>
+    <string name="shows_whole_message">Shows the whole message</string>
+    <string name="fold">Fold</string>
+    <string name="open">Open</string>
+    <string name="shows_details">Shows the details</string>
+    <string name="hides_details">Hides the details</string>
+    <string name="no_content">No content</string>
+    <string name="could_not_load_message">This message could not be loaded.</string>
+    <string name="try_again">Try again</string>
+    <string name="loading_message">Loading message</string>
+    <string name="hide">Hide</string>
+    <plurals name="aside_not_in_trash">
+        <item quantity="one">%1$d message not in Trash</item>
+        <item quantity="other">%1$d messages not in Trash</item>
+    </plurals>
+    <plurals name="aside_not_in_spam">
+        <item quantity="one">%1$d message not in Spam</item>
+        <item quantity="other">%1$d messages not in Spam</item>
+    </plurals>
+    <plurals name="aside_deleted">
+        <item quantity="one">%1$d deleted message</item>
+        <item quantity="other">%1$d deleted messages</item>
+    </plurals>
+    <plurals name="aside_in_spam">
+        <item quantity="one">%1$d message in Spam</item>
+        <item quantity="other">%1$d messages in Spam</item>
+    </plurals>
+    <plurals name="aside_in_trash_or_spam">
+        <item quantity="one">%1$d message in Trash or Spam</item>
+        <item quantity="other">%1$d messages in Trash or Spam</item>
+    </plurals>
+
+    <!-- The details card -->
+    <string name="detail_from">From</string>
+    <string name="detail_to">To</string>
+    <string name="detail_cc">Cc</string>
+    <string name="detail_bcc">Bcc</string>
+    <string name="detail_reply_to">Reply-To</string>
+    <string name="detail_date">Date</string>
+    <string name="detail_you">(you)</string>
+    <string name="copy_address">Copy address</string>
+
+    <!-- The reader -->
+    <string name="image">Image</string>
+    <string name="image_alt">Image: %1$s</string>
+    <string name="remote_images_hidden">Remote images are hidden to protect your privacy.</string>
+    <string name="load_images">Load images</string>
+    <string name="this_message_only">This message only</string>
+    <string name="always_from">Always from %1$s</string>
+
+    <!-- Files -->
+    <string name="has_attachments">Has attachments</string>
+    <string name="opens_the_file">Opens the file</string>
+    <string name="open_file">Open</string>
+    <string name="share">Share</string>
+    <string name="attachment">Attachment</string>
+    <string name="attachment_not_opened">The attachment could not be opened.</string>
+    <string name="no_app_for_file">No app on this phone opens this file.</string>
+
+    <!-- The top bar, More and the action bar -->
+    <string name="star">Star</string>
+    <string name="unstar">Unstar</string>
+    <string name="reply">Reply</string>
+    <string name="reply_all">Reply all</string>
+    <string name="forward">Forward</string>
+    <string name="forward_as_attachment">Forward as attachment</string>
+    <string name="mark_as_unread">Mark as unread</string>
+    <string name="label_action">Label</string>
+    <string name="remove_star">Remove star</string>
+    <string name="block_sender">Block sender</string>
+    <string name="unblock_sender">Unblock sender</string>
+    <string name="switch_to_reader">Switch to reader view</string>
+    <string name="switch_to_original">Switch to original</string>
+    <string name="unsubscribe">Unsubscribe</string>
+    <string name="move_to_inbox">Move to Inbox</string>
+    <string name="open_in_gmail">Open in Gmail</string>
+    <string name="move_to_trash">Move to trash</string>
+    <string name="delete_forever">Delete forever</string>
+    <string name="snooze">Snooze</string>
+
+    <!-- Leaving the thread -->
+    <string name="open_in_browser">Open in browser</string>
+    <string name="copy_link">Copy Link</string>
+    <string name="open_host">Open %1$s</string>
+    <string name="opens_host_to_unsubscribe">Opens %1$s in your browser to unsubscribe.</string>
+    <string name="invalid_unsubscribe">This list’s unsubscribe address is not valid.</string>
+
+    <!-- Delete forever -->
+    <string name="delete_forever_title">Delete forever?</string>
+    <string name="delete_forever_message">It is deleted from the server for good. This can’t be undone.</string>
+    <string name="continue_word">Continue</string>
+    <string name="one_more_permission">One more permission</string>
+    <string name="full_access_message">Deleting for good needs Google’s full mail access, which Nimbra does not ask for until it is needed. Nothing is deleted until you allow it.</string>
+
+    <!-- Toasts -->
+    <string name="marked_done">Marked done</string>
+    <string name="moved_to_trash">Moved to trash</string>
+    <string name="restored">Restored</string>
+    <string name="moved_to_inbox">Moved to inbox</string>
+    <string name="deleted_forever">Deleted forever</string>
+    <string name="snoozed_until">Snoozed until %1$s</string>
+    <string name="reminder_if_nobody_replies">Reminder for %1$s if nobody replies</string>
+
+    <!-- Swipes on a row -->
+    <string name="swipe_done">Done</string>
+    <string name="swipe_mark_done">Mark done</string>
+    <string name="swipe_snooze">Snooze</string>
+    <string name="swipe_snooze_more">Snooze…</string>
+    <string name="swipe_trash">Trash</string>
+</resources>

@@ -80,6 +80,9 @@ internal class SampleLabelling(
         if (fromInbox) synchronized(lock) { outOfInbox += ThreadKey(accountId, threadId) }
     }
 
+    /** A thread moved out of its inbox back in it (Move to Inbox). */
+    fun backToInbox(accountId: String, threadId: String) = synchronized(lock) { outOfInbox -= ThreadKey(accountId, threadId) }
+
     /** The address on the account's list, and its thread, when there is one, to Blocked (made when there is none). */
     fun block(accountId: String, address: String, threadId: String?, fromInbox: Boolean) {
         synchronized(lock) {

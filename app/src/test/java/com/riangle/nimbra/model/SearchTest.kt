@@ -110,8 +110,9 @@ class SearchTest {
     @Test fun theSampleFindsMailFromToOrCopiedToAPerson() {
         val engine = SampleEngine()
         fun found(query: String) = engine.search(SampleData.work.id, query, null, 20u).threads.map { it.id }.toSet()
-        // Ana wrote the offsite; Mira the launch plan, the deck in its text.
-        assertEquals(setOf("offsite"), found("with:${SampleData.ana.address}"))
+        // Ana wrote the offsite, and is copied on the launch plan's latest; Mira wrote the
+        // launch plan, the deck in its text.
+        assertEquals(setOf("launch", "offsite"), found("with:${SampleData.ana.address}"))
         assertEquals(setOf("launch"), found("WITH:\"Mira@Northwind.studio\" deck"))
         // Elena's mail to Jonah, and not hers on the other account.
         assertEquals(setOf("audit"), found("with:${SampleData.elena.address}"))

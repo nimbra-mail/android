@@ -8,14 +8,16 @@ import com.riangle.nimbra.engine.OAuthProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class AppModelTest {
     private fun model(scope: TestScope) = AppModel(
-        open = { EngineHost(SampleEngine(), OAuthConfig.make("", "", "x"), Dispatchers.Unconfined) },
+        open = { EngineHost(SampleEngine(), OAuthConfig.make("", "", "x"), Dispatchers.Unconfined, functions = FakeFunctions()) },
         scope = TestScope(UnconfinedTestDispatcher(scope.testScheduler)),
     )
 
@@ -46,7 +48,9 @@ class AppModelTest {
         model.start()
         val key = ThreadKey(SampleData.work.id, "launch")
         model.open(key)
-        assertEquals(3, model.state.value.threads[key]?.messages?.size)
+        assertEquals(3, model.state.value.opened[key]?.messages?.size)
+        // Opened, it counts as read (Preferences: at once).
+        assertEquals(false, model.state.value.thread(key)?.unread)
         assertEquals("Q4 launch plan, final review", model.state.value.row(key)?.subject)
     }
 

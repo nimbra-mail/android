@@ -2,21 +2,32 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.ActionOutcome
 import com.riangle.nimbra.core.AllInboxesPage
+import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.Discovery
 import com.riangle.nimbra.core.JmapDiscovery
 import com.riangle.nimbra.core.LabelCount
+import com.riangle.nimbra.core.MailMessage
+import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailServers
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.SignInRequest
+import com.riangle.nimbra.core.Person
+import com.riangle.nimbra.core.Preferences
+import com.riangle.nimbra.core.SnoozeTime
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.SplitCategory
+import com.riangle.nimbra.core.ThreadAction
 import com.riangle.nimbra.core.ThreadPage
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.core.TimeOfDay
+import com.riangle.nimbra.core.Unsubscribe
+import com.riangle.nimbra.engine.EngineFunctions
 import com.riangle.nimbra.engine.EngineHost
 import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.engine.OAuthConfig
@@ -66,9 +77,28 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
         failing[method]?.let { throw it }
     }
 
+    /** Calls that throw for as many calls as given, by name. */
+    val failingTimes = mutableMapOf<String, Pair<NimbraException, Int>>()
+
+    // Reading
+    /** What `readThread` brings, by thread id; else one plain message. */
+    val threads = mutableMapOf<String, MailThread>()
+    /** What `cachedThread` has, by thread id. */
+    val kept = mutableMapOf<String, MailThread>()
+    var markReadAfter: UInt? = 0u
+    /** What `apply` answers when it does not fail. */
+    var outcome = ActionOutcome.DONE
+    /** Attachments' bytes, by attachment id. */
+    val files = mutableMapOf<String, ByteArray>()
+    var prefs: Preferences = standardPreferences
+
     private fun called(name: String, vararg args: Any?) {
         calls += (listOf(name) + args.map { it.toString() }).joinToString(" ")
         failingOnce.remove(name)?.let { throw it }
+        failingTimes[name]?.let { (error, times) ->
+            if (times <= 1) failingTimes.remove(name) else failingTimes[name] = error to times - 1
+            throw error
+        }
         failing[name]?.let { throw it }
     }
 
@@ -221,6 +251,49 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
         return account
     }
 
+    // Reading and actions
+
+    override fun cachedThread(accountId: String, threadId: String): MailThread? {
+        called("cachedThread", threadId)
+        return kept[threadId]
+    }
+
+    override fun readThread(accountId: String, threadId: String): MailThread {
+        called("read", threadId)
+        return threads[threadId] ?: MailThread(threadId, listOf(message("m-$threadId")))
+    }
+
+    override fun preferences(): Preferences = prefs
+
+    override fun setPreferences(preferences: Preferences) {
+        called("setPreferences")
+        prefs = preferences
+    }
+
+    override fun markReadAfterMs(): UInt? = markReadAfter
+
+    override fun apply(accountId: String, threadId: String, action: ThreadAction): ActionOutcome {
+        called("apply", threadId, action)
+        return outcome
+    }
+
+    override fun moveToInbox(accountId: String, threadId: String, from: Mailbox): ActionOutcome {
+        called("moveToInbox", threadId, from.routeId)
+        return outcome
+    }
+
+    override fun deleteThread(accountId: String, threadId: String) = called("delete", threadId)
+
+    override fun snooze(accountId: String, threadId: String, untilMs: Long, onlyIfNoReply: Boolean) =
+        called("snooze", threadId, onlyIfNoReply)
+
+    override fun unsnooze(accountId: String, threadId: String) = called("unsnooze", threadId)
+
+    override fun downloadAttachment(accountId: String, messageId: String, attachmentId: String): ByteArray {
+        called("download", messageId, attachmentId)
+        return files[attachmentId] ?: throw NimbraException.NotFound()
+    }
+
     private fun page(rows: List<ThreadRow>): AllInboxesPage {
         val unread = rows.filter { it.unread }.groupBy { it.accountId.orEmpty() }
         return AllInboxesPage(rows, accountList.map { LabelCount(it.id, (unread[it.id]?.size ?: 0).toUInt(), 0u) }, 0u)
@@ -242,9 +315,81 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
 
         /** A model over [engine], its work run at once on the test's scheduler. */
         @OptIn(ExperimentalCoroutinesApi::class)
-        fun model(engine: MailEngine, scope: TestScope) = AppModel(
-            open = { EngineHost(engine, OAuthConfig.make("", "", "x"), Dispatchers.Unconfined) },
+        fun model(engine: MailEngine, scope: TestScope, functions: EngineFunctions = FakeFunctions(), files: AttachmentFiles? = null) = AppModel(
+            open = { EngineHost(engine, OAuthConfig.make("", "", "x"), Dispatchers.Unconfined, functions = functions) },
             scope = TestScope(UnconfinedTestDispatcher(scope.testScheduler)),
+            files = files,
         )
+
+        /** One message from Ana, with [html] and a file when asked. */
+        fun message(
+            id: String,
+            html: String? = null,
+            attachments: List<AttachmentInfo> = emptyList(),
+            unsubscribe: String? = null,
+            authenticity: Authenticity = Authenticity.UNKNOWN,
+            from: Person = Person("Ana Lima", "ana@example.com"),
+        ) = MailMessage(
+            key = "", from = from, to = emptyList(), cc = emptyList(), bcc = emptyList(), replyTo = null,
+            sender = from.name, address = from.address, others = emptyList(), messageId = id,
+            timestampMs = 1_800_000_000_000, snippet = "Hi", blocks = emptyList(), text = "Hi", html = html,
+            attachments = attachments, unsubscribe = unsubscribe, authenticity = authenticity, ownCopy = false,
+        )
+    }
+}
+
+/**
+ * The engine's free functions as the tests need them, without the native engine: what undoes
+ * an action, whose images load (by Preferences' plain switch, or a listed address or domain),
+ * the snooze times and typed times, and a fetched image (recorded).
+ */
+class FakeFunctions : EngineFunctions {
+    val fetched = mutableListOf<String>()
+    var snoozeTimes = listOf<SnoozeTime>()
+
+    override fun undoAction(action: ThreadAction): ThreadAction? = when (action) {
+        ThreadAction.DONE, ThreadAction.SPAM -> ThreadAction.MOVE_TO_INBOX
+        ThreadAction.MOVE_TO_INBOX -> ThreadAction.DONE
+        ThreadAction.TRASH -> ThreadAction.UNTRASH
+        ThreadAction.UNTRASH -> ThreadAction.TRASH
+        ThreadAction.STAR -> ThreadAction.UNSTAR
+        ThreadAction.UNSTAR -> ThreadAction.STAR
+        ThreadAction.MARK_READ -> ThreadAction.MARK_UNREAD
+        ThreadAction.MARK_UNREAD -> ThreadAction.MARK_READ
+        ThreadAction.NOT_SPAM -> ThreadAction.SPAM
+    }
+
+    override fun imagesLoad(preferences: Preferences, address: String, authenticity: Authenticity): Boolean =
+        preferences.loadImages || (authenticity != Authenticity.FAIL && imagesListed(preferences.imagesFrom, address))
+
+    override fun imagesEntry(address: String, wholeDomain: Boolean): String? {
+        if (!address.contains('@')) return null
+        return if (wholeDomain) address.substringAfter('@').lowercase() else address.lowercase()
+    }
+
+    override fun imagesListed(imagesFrom: List<String>, address: String): Boolean {
+        val lower = address.lowercase()
+        return lower in imagesFrom || lower.substringAfter('@') in imagesFrom
+    }
+
+    override fun snoozeTimes(): List<SnoozeTime> = snoozeTimes
+
+    override fun parseTime(text: String): TimeOfDay? =
+        Regex("^(\\d{1,2}):(\\d{2})$").find(text.trim())?.destructured?.let { (h, m) -> TimeOfDay(h.toUInt(), m.toUInt()) }
+
+    override fun dayTime(year: Int, month: UInt, day: UInt, time: TimeOfDay): Long? = null
+
+    override fun unsubscribeAction(link: String): Unsubscribe? = null
+
+    /** The engine's `people_search_query`, roughly. */
+    override fun peopleSearchQuery(address: String): String? {
+        val trimmed = address.trim()
+        val plain = Regex("^[^@\\s{}()\"]+@[^@\\s{}()\"]+\\.[^@\\s{}()\".]+$")
+        return if (plain.matches(trimmed)) "with:$trimmed" else null
+    }
+
+    override fun fetchRemoteImage(url: String): ByteArray {
+        fetched += url
+        return byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47)
     }
 }

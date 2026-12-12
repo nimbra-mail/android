@@ -50,11 +50,8 @@ suspend fun AppModel.sender(key: ThreadKey): Person? {
         val address = row.senderAddress.orEmpty()
         if (address.isNotEmpty() && address.lowercase() !in own) return Person(row.sender, address)
     }
-    if (_state.value.threads[key]?.messages.isNullOrEmpty()) {
-        val read = engine(key.accountId) { it.cachedThread(key.accountId, key.threadId) ?: it.readThread(key.accountId, key.threadId) }
-        if (read != null) _state.update { it.copy(threads = it.threads + (key to read)) }
-    }
-    val messages = _state.value.threads[key]?.messages.orEmpty()
+    val messages = _state.value.opened[key]?.messages?.takeIf { it.isNotEmpty() }
+        ?: engine(key.accountId) { it.cachedThread(key.accountId, key.threadId) ?: it.readThread(key.accountId, key.threadId) }?.messages.orEmpty()
     return messages.lastOrNull { it.from.address.isNotEmpty() && it.from.address.lowercase() !in own }?.from
 }
 

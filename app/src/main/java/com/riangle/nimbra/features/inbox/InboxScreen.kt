@@ -58,6 +58,7 @@ fun InboxScreen(
     onAddAccount: (() -> Unit)? = null,
     onSettings: (() -> Unit)? = null,
     list: LazyListState = rememberLazyListState(),
+    swipes: ThreadSwipes? = null,
 ) {
     val colors = NimbraTheme.colors
     val key = state.inboxKey
@@ -98,6 +99,8 @@ fun InboxScreen(
                             groups = ThreadGroup.group(shown, ThreadGroup.Kind.Inbox),
                             onOpen = onOpen,
                             labels = { row -> state.labelNames(row, key?.accountId.orEmpty()) },
+                            swipes = swipes,
+                            accountOf = { row -> row.accountId ?: key?.accountId.orEmpty() },
                         )
                         if (listing?.nextPage != null) {
                             item(key = "more") {

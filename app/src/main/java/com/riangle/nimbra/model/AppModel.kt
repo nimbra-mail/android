@@ -3,10 +3,10 @@ package com.riangle.nimbra.model
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.riangle.nimbra.core.Account
-import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailboxSection
+import com.riangle.nimbra.core.Preferences
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadRow
@@ -15,6 +15,7 @@ import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.engine.OAuthProvider
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -87,7 +88,20 @@ data class AppState(
     val inboxFilter: InboxFilter = InboxFilter.All,
     /** The app's appearance: the system's, or always light or dark. */
     val appearance: Appearance = Appearance.System,
-    val threads: Map<ThreadKey, MailThread> = emptyMap(),
+    /** Threads open in 03 · Thread: their row and, once read, their messages (iOS: `opened`). */
+    val opened: Map<ThreadKey, OpenedThread> = emptyMap(),
+    /** Opened threads whose messages could not be loaded: the thread says so, with Try again. */
+    val unreadable: Set<ThreadKey> = emptySet(),
+    /** The engine's preferences as last read; null until they are. */
+    val preferences: Preferences? = null,
+    /** The preferences reading follows (the original view, images, when a thread is read). */
+    val readingOptions: ReadingOptions = ReadingOptions(),
+    /** Messages shown in the other view than Preferences say, by message id. */
+    val otherView: Set<String> = emptySet(),
+    /** Messages whose remote images were allowed for the session ("Load images"). */
+    val imagesAllowed: Set<String> = emptySet(),
+    /** The toast over the tab bar or the thread's action bar (Undo). */
+    val toast: Toast? = null,
     val isOffline: Boolean = false,
     /** Accounts whose sign-in is gone. */
     val signedOut: Set<String> = emptySet(),
@@ -101,8 +115,6 @@ data class AppState(
     val search: SearchState = SearchState(),
     /** Each account's blocked addresses, as last read (12 · Blocked senders). */
     val blockedSenders: Map<String, List<String>> = emptyMap(),
-    /** The toast over the tab bar (Undo). */
-    val toast: Toast? = null,
 ) {
     val account: Account? get() = accounts.firstOrNull { it.id == accountId }
 
@@ -148,6 +160,9 @@ data class AppState(
     /** Unread threads in an account's inbox. */
     fun inboxUnread(accountId: String): Int = unread[accountId]?.get("INBOX") ?: 0
 
+    /** A thread wherever it is shown: opened, else listed or found (iOS: `thread(_:)`). */
+    fun thread(key: ThreadKey): ThreadRow? = opened[key]?.row ?: row(key)
+
     /** The row of a thread in whatever listing has it, else among Search's results. */
     fun row(key: ThreadKey): ThreadRow? =
         listings.entries.firstNotNullOfOrNull { (listing, value) ->
@@ -169,6 +184,8 @@ enum class Appearance { System, Light, Dark }
 class AppModel(
     private val open: suspend () -> EngineHost,
     private val scope: CoroutineScope? = null,
+    /** Where downloaded attachments are written for opening and sharing; none in the tests that do not open them. */
+    internal val files: AttachmentFiles? = null,
 ) : ViewModel() {
     internal val _state = MutableStateFlow(AppState())
     val state: StateFlow<AppState> = _state.asStateFlow()
@@ -177,10 +194,22 @@ class AppModel(
     internal val _pages = Channel<String>(Channel.BUFFERED)
     val pages = _pages.receiveAsFlow()
 
-    /** The undo each toast offers, by its id (`show`). Read and written on the main thread. */
+    // Reading (AppModelReading, AppModelActions, AppModelToast); read and written on the main thread.
+
+    /** Threads marked unread from the open thread: they stay unread while open. */
+    internal val keptUnread = mutableSetOf<ThreadKey>()
+    /** The undo each toast offers, by its id (`show`). */
     internal val toastUndos = mutableMapOf<Long, suspend () -> Unit>()
+    /** Remote images fetched this session, by address (a session's worth). */
+    internal val remoteImages = LinkedHashMap<String, ByteArray>()
+    /** Reading ahead an opened thread's neighbours. */
+    internal var preparing: Job? = null
+    /** How long the marking-read wait sleeps; a test's own. */
+    internal var readingSleep: suspend (Long) -> Unit = { delay(it) }
     /** How long a toast's own wait sleeps; a test's own. */
     internal var toastSleep: suspend (Long) -> Unit = { delay(it) }
+    /** Whether TalkBack (or another screen reader) is on: toasts with Undo stay longer. */
+    var screenReaderOn: () -> Boolean = { false }
 
     internal var host: EngineHost? = null
     /** The sign-in waiting for its page to come back. */

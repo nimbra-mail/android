@@ -38,5 +38,16 @@
                 <data android:scheme="msauth.com.riangle.nimbra" android:host="auth" />
             </intent-filter>
         </activity>
+
+        <!-- Attachments handed to another app to open or share: one file at a time, by grant. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.attachments"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/attachment_paths" />
+        </provider>
     </application>
 </manifest>

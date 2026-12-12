@@ -1,107 +1,607 @@
 package com.riangle.nimbra.features.thread
 
+import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
+import com.riangle.nimbra.BuildConfig
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.MailMessage
-import com.riangle.nimbra.core.MailThread
-import com.riangle.nimbra.core.ThreadRow
-import com.riangle.nimbra.design.Avatar
+import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.MessageBin
+import com.riangle.nimbra.core.Unsubscribe
+import com.riangle.nimbra.design.BarAction
+import com.riangle.nimbra.design.FloatingChrome
+import com.riangle.nimbra.design.GlassIconButton
 import com.riangle.nimbra.design.Icon
+import com.riangle.nimbra.design.LabelPill
+import com.riangle.nimbra.design.LoadingLines
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
-import com.riangle.nimbra.model.MailDate
+import com.riangle.nimbra.design.TabBarMeasures
+import com.riangle.nimbra.design.ThreadActionBar
+import com.riangle.nimbra.design.ThreadActionBarMeasures
+import com.riangle.nimbra.features.snooze.SnoozeSheet
+import com.riangle.nimbra.features.thread.web.MailNavigation
+import com.riangle.nimbra.model.Answer
+import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.DeleteOutcome
+import com.riangle.nimbra.model.OpenedThread
+import com.riangle.nimbra.model.SenderWords
+import com.riangle.nimbra.model.ThreadKey
+import com.riangle.nimbra.model.allowImages
+import com.riangle.nimbra.model.alwaysLoadChoices
+import com.riangle.nimbra.model.alwaysLoadImages
+import com.riangle.nimbra.model.attachmentFile
+import com.riangle.nimbra.model.bin
+import com.riangle.nimbra.model.deleteForever
+import com.riangle.nimbra.model.functions
+import com.riangle.nimbra.model.gmailUrl
+import com.riangle.nimbra.model.id
+import com.riangle.nimbra.model.isInDrafts
+import com.riangle.nimbra.model.isOwnAddress
+import com.riangle.nimbra.model.keepUnread
+import com.riangle.nimbra.model.LabelRequest
+import com.riangle.nimbra.model.hasLabels
+import com.riangle.nimbra.model.isBlocked
+import com.riangle.nimbra.model.blockSenderOf
+import com.riangle.nimbra.model.unblockSenderOf
+import com.riangle.nimbra.features.labels.LabelsSheet
+import com.riangle.nimbra.model.labelNames
+import com.riangle.nimbra.model.loadMessages
+import com.riangle.nimbra.model.loadsImages
+import com.riangle.nimbra.model.markDoneFromThread
+import com.riangle.nimbra.model.moveToInbox
+import com.riangle.nimbra.model.grantFullAccessThenDelete
+import com.riangle.nimbra.model.showAlert
+import com.riangle.nimbra.engine.MailError
+import com.riangle.nimbra.model.open
+import com.riangle.nimbra.model.openMailto
+import com.riangle.nimbra.model.outsideInbox
+import com.riangle.nimbra.model.ownAddresses
+import com.riangle.nimbra.model.remoteImage
+import com.riangle.nimbra.model.removeAttachmentFiles
+import com.riangle.nimbra.model.showsOriginal
+import com.riangle.nimbra.model.shownFrom
+import com.riangle.nimbra.model.shownSubject
+import com.riangle.nimbra.model.snooze
+import com.riangle.nimbra.model.startAnswer
+import com.riangle.nimbra.model.startUnsubscribe
+import com.riangle.nimbra.model.switchView
+import com.riangle.nimbra.model.toggleStar
+import com.riangle.nimbra.model.trash
+import java.io.File
+import kotlinx.coroutines.launch
 
-/** 03 · Thread: the subject in the header, then each message with its sender and time, the text as read. */
+/**
+ * 03 · Thread: the subject beside Back in the header with Star and More, then the labels, who
+ * is on it, earlier messages folded and the latest in full (it folds too), and the actions in a
+ * floating glass bar. Opening it reads its messages and marks it read as Preferences say; links
+ * show their address before they leave the app. Done, trashed or snoozed from here, it closes.
+ * (iOS: ThreadView.)
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ThreadScreen(row: ThreadRow?, thread: MailThread?, onBack: () -> Unit) {
+fun ThreadScreen(model: AppModel, state: AppState, key: ThreadKey, onBack: () -> Unit) {
     val colors = NimbraTheme.colors
-    Column(Modifier.fillMaxSize().background(colors.bgList).statusBarsPadding()) {
-        // The header: Back, then the subject on one line.
-        Row(
-            Modifier.fillMaxWidth().padding(start = 8.dp, end = 20.dp, top = 4.dp, bottom = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(
-                Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .clickable(role = Role.Button, onClick = onBack),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(NimbraIcon.Back, size = 22.dp, contentDescription = stringResource(R.string.back))
-            }
-            Text(
-                row?.subject?.ifEmpty { null } ?: stringResource(R.string.no_subject),
-                style = NimbraTextStyle.Headline.style,
-                color = colors.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f).padding(start = 4.dp).semantics { heading() },
-            )
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val row = state.thread(key)
+    val opened = state.opened[key]
+    val untitled = stringResource(R.string.untitled)
+    val subject = shownSubject(row?.subject.orEmpty(), untitled)
+    var wasShown by remember { mutableStateOf(false) }
+    var left by remember { mutableStateOf(false) }
+    var snoozing by remember { mutableStateOf(false) }
+    var link by remember { mutableStateOf<String?>(null) }
+    var unsubscribePage by remember { mutableStateOf<String?>(null) }
+    var deleting by remember { mutableStateOf(false) }
+    var needsAccess by remember { mutableStateOf(false) }
+    var showingAside by remember { mutableStateOf(false) }
+    var expanded by remember { mutableStateOf(setOf<String>()) }
+    var latestFolded by remember { mutableStateOf(false) }
+    var downloading by remember { mutableStateOf(setOf<String>()) }
+    var labelling by remember { mutableStateOf<LabelRequest?>(null) }
+
+    LaunchedEffect(key) { model.open(key) }
+    DisposableEffect(key) { onDispose { model.removeAttachmentFiles(key) } }
+    // Done, trashed or snoozed from here: the thread has left the mailbox. (Before it was
+    // shown, it is still being listed.)
+    LaunchedEffect(row == null) {
+        if (row != null) wasShown = true
+        else if (wasShown && !left) {
+            left = true
+            onBack()
         }
-        LazyColumn(
-            Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 24.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()),
-        ) {
-            if (thread == null) {
-                item {
-                    Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(color = colors.accent)
+    }
+
+    fun follow(url: String) {
+        if (!MailNavigation.leavesApp(url)) return
+        if (url.startsWith("mailto:", ignoreCase = true)) model.openMailto(url) else link = url
+    }
+    fun file(attachment: AttachmentInfo, use: (File) -> Unit) {
+        if (attachment.attachmentId in downloading) return
+        downloading = downloading + attachment.attachmentId
+        scope.launch {
+            val written = model.attachmentFile(attachment, key)
+            downloading = downloading - attachment.attachmentId
+            written?.let(use)
+        }
+    }
+    val inTrash = state.outsideInbox(key) == Mailbox.Trash
+    fun trashOrDelete() {
+        // In Trash it is for good, so it asks first, as the menu does.
+        if (inTrash) deleting = true else scope.launch { model.trash(key) }
+    }
+
+    Box(Modifier.fillMaxSize().background(colors.bgList)) {
+        Column(Modifier.fillMaxSize().statusBarsPadding()) {
+            Header(
+                subject = if (row != null) subject else "",
+                starred = row?.starred == true,
+                onBack = onBack,
+                onStar = { scope.launch { model.toggleStar(key) } },
+                more = { close ->
+                    More(
+                        model = model, state = state, key = key, thread = opened, close = close,
+                        unsubscribe = { unsubscribe(it, model, key, ::follow) { page -> unsubscribePage = page } },
+                        openInBrowser = { browse(context, it) },
+                        delete = { deleting = true },
+                        trash = { scope.launch { model.trash(key) } },
+                        label = { labelling = LabelRequest(key, it) },
+                    )
+                },
+            )
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = ThreadLayout.margin)
+                    .padding(
+                        top = ThreadLayout.top,
+                        bottom = 24.dp + ThreadActionBarMeasures.height + TabBarMeasures.bottomGap,
+                    )
+                    .navigationBarsPadding(),
+                verticalArrangement = Arrangement.spacedBy(ThreadLayout.spacing),
+            ) {
+                if (row == null) return@Column
+                val labels = state.labelNames(row, key.accountId)
+                if (labels.isNotEmpty()) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        for (name in labels) LabelPill(name)
                     }
                 }
-            } else {
-                items(thread.messages, key = { it.key + it.timestampMs }) { message ->
-                    MessageView(message)
-                    HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = colors.borderSubtle)
-                }
+                val thread = (opened ?: OpenedThread(row)).let { if (showingAside) it.withAside else it }
+                val mine = state.ownAddresses.map { it.lowercase() }.toSet()
+                Participants(thread.participants, maxOf(row.messageCount.toInt(), thread.messages.size), mine)
+                AsideLine(opened, state.bin(openedIn = key), showingAside) { showingAside = !showingAside }
+                Messages(
+                    model = model, state = state, key = key, thread = thread,
+                    expanded = expanded, latestFolded = latestFolded, downloading = downloading,
+                    setOpen = { message, open ->
+                        if (message.id == thread.latest?.id) latestFolded = !open
+                        else expanded = if (open) expanded + message.id else expanded - message.id
+                    },
+                    follow = ::follow,
+                    openFile = { attachment -> file(attachment) { openFile(context, it, attachment.mime) } },
+                    shareFile = { attachment -> file(attachment) { shareFile(context, it, attachment.mime) } },
+                )
+            }
+        }
+        if (row != null) {
+            ThreadActionBar(
+                actions = listOf(
+                    BarAction(NimbraIcon.Done, stringResource(R.string.done)) { scope.launch { model.markDoneFromThread(key) } },
+                    BarAction(NimbraIcon.Clock, stringResource(R.string.snooze)) { snoozing = true },
+                    BarAction(NimbraIcon.Trash, stringResource(if (inTrash) R.string.delete_forever else R.string.move_to_trash), ::trashOrDelete),
+                    BarAction(NimbraIcon.Reply, stringResource(R.string.reply)) { model.startAnswer(Answer.Reply, key) },
+                    BarAction(NimbraIcon.Forward, stringResource(R.string.forward)) { model.startAnswer(Answer.Forward, key) },
+                ),
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .navigationBarsPadding()
+                    .padding(bottom = TabBarMeasures.bottomGap + (TabBarMeasures.height - ThreadActionBarMeasures.height) / 2),
+            )
+        }
+    }
+
+    if (snoozing) {
+        SnoozeSheet(subject = subject, functions = model.functions, onDismiss = { snoozing = false }) { untilMs, onlyIfNoReply ->
+            scope.launch { model.snooze(key, untilMs, onlyIfNoReply) }
+        }
+    }
+    link?.let { url -> LinkDialog(url, open = { browse(context, url) }, copyLink = { copy(context, url) }, dismiss = { link = null }) }
+    unsubscribePage?.let { url ->
+        UnsubscribeDialog(MailNavigation.shownHost(url), open = { browse(context, url) }, dismiss = { unsubscribePage = null })
+    }
+    if (deleting) {
+        DeleteForeverDialog(
+            confirm = { scope.launch { if (model.deleteForever(key) == DeleteOutcome.NeedsFullAccess) needsAccess = true } },
+            dismiss = { deleting = false },
+        )
+    }
+    labelling?.let { request ->
+        LabelsSheet(
+            model = model,
+            state = state,
+            request = request,
+            onDismiss = { labelling = null },
+            onMoveToInbox = { scope.launch { model.moveToInbox(key) } },
+        )
+    }
+    if (needsAccess) FullAccessDialog(grant = { model.grantFullAccessThenDelete(key) }, dismiss = { needsAccess = false })
+}
+
+/** Back, the subject on one line, Star and More: the header row, as the owner asked for it. */
+@Composable
+private fun Header(subject: String, starred: Boolean, onBack: () -> Unit, onStar: () -> Unit, more: @Composable (close: () -> Unit) -> Unit) {
+    val colors = NimbraTheme.colors
+    var menu by remember { mutableStateOf(false) }
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = FloatingChrome.margin, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(FloatingChrome.itemGap),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack)
+        Text(
+            subject,
+            style = NimbraTextStyle.Headline.style,
+            color = colors.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).semantics { heading() },
+        )
+        GlassIconButton(
+            NimbraIcon.Star,
+            stringResource(if (starred) R.string.unstar else R.string.star),
+            onStar,
+            tint = if (starred) colors.accentAmber else colors.textPrimary,
+            selected = starred,
+        )
+        Box {
+            GlassIconButton(NimbraIcon.More, stringResource(R.string.more), { menu = true })
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = colors.surfaceRaised) {
+                more { menu = false }
             }
         }
     }
 }
 
+/** The More menu, as the iOS app's: answers, Mark as unread, the view, Unsubscribe, then where it goes. */
 @Composable
-private fun MessageView(message: MailMessage) {
+private fun More(
+    model: AppModel,
+    state: AppState,
+    key: ThreadKey,
+    thread: OpenedThread?,
+    close: () -> Unit,
+    unsubscribe: (String) -> Unit,
+    openInBrowser: (String) -> Unit,
+    delete: () -> Unit,
+    trash: () -> Unit,
+    label: (LabelRequest.Mode) -> Unit,
+) {
     val colors = NimbraTheme.colors
-    Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(Modifier.semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Avatar(name = message.from.name, address = message.from.address, size = 36.dp)
-            Column(Modifier.weight(1f)) {
-                Text(message.sender.ifEmpty { message.from.address }, style = NimbraTextStyle.Sender.style, color = colors.textPrimary, maxLines = 1)
-                Text(message.from.address, style = NimbraTextStyle.Footnote.style, color = colors.textTertiary, maxLines = 1)
-            }
-            Text(MailDate.short(message.timestampMs, stringResource(R.string.yesterday)), style = NimbraTextStyle.Footnote.style, color = colors.textTertiary)
+    val scope = rememberCoroutineScope()
+    @Composable
+    fun item(title: Int, icon: NimbraIcon, destructive: Boolean = false, run: () -> Unit) {
+        val tint = if (destructive) colors.accentRose else colors.textPrimary
+        DropdownMenuItem(
+            text = { Text(stringResource(title), style = NimbraTextStyle.Body.style, color = tint) },
+            leadingIcon = { Icon(icon, size = 18.dp, tint = tint) },
+            onClick = {
+                close()
+                run()
+            },
+        )
+    }
+    item(R.string.reply_all, NimbraIcon.ReplyAll) { model.startAnswer(Answer.ReplyAll, key) }
+    // The latest message as it arrived, an .eml; Forward itself is in the action bar.
+    item(R.string.forward_as_attachment, NimbraIcon.Clip) { model.startAnswer(Answer.ForwardAsAttachment, key) }
+    item(R.string.mark_as_unread, NimbraIcon.Mail) { model.keepUnread(key) }
+    // Mailboxes: Label (where labels are not folders), Move to, Star, Block sender.
+    if (state.account(key.accountId)?.kind?.hasLabels != false) {
+        item(R.string.label_action, NimbraIcon.Tag) { label(LabelRequest.Mode.Label) }
+    }
+    item(R.string.move_to, NimbraIcon.Folder) { label(LabelRequest.Mode.Move) }
+    val starred = state.thread(key)?.starred == true
+    item(if (starred) R.string.remove_star else R.string.star, NimbraIcon.Star) { scope.launch { model.toggleStar(key) } }
+    HorizontalDivider(color = colors.borderSubtle)
+    if (state.isBlocked(key)) {
+        item(R.string.unblock_sender, NimbraIcon.Ban) { model.unblockSenderOf(key) }
+    } else {
+        item(R.string.block_sender, NimbraIcon.Ban, destructive = true) { model.blockSenderOf(key) }
+    }
+    val latest = thread?.latest
+    if (latest?.html != null) {
+        if (state.showsOriginal(latest)) {
+            item(R.string.switch_to_reader, NimbraIcon.List) { model.switchView(latest) }
+        } else {
+            item(R.string.switch_to_original, NimbraIcon.News) { model.switchView(latest) }
         }
-        Text(message.text.ifEmpty { message.snippet }, style = NimbraTextStyle.Reading.style, color = colors.textPrimary)
+    }
+    thread?.messages?.lastOrNull { it.unsubscribe != null }?.unsubscribe?.let { link ->
+        item(R.string.unsubscribe, NimbraIcon.Ban) { unsubscribe(link) }
+    }
+    HorizontalDivider(color = colors.borderSubtle)
+    val outside = state.outsideInbox(key)
+    if (outside != null) item(R.string.move_to_inbox, NimbraIcon.Inbox) { scope.launch { model.moveToInbox(key) } }
+    state.gmailUrl(key)?.let { url -> item(R.string.open_in_gmail, NimbraIcon.Link) { openInBrowser(url) } }
+    if (outside == Mailbox.Trash) {
+        item(R.string.delete_forever, NimbraIcon.Trash, destructive = true, run = delete)
+    } else {
+        item(R.string.move_to_trash, NimbraIcon.Trash, destructive = true, run = trash)
     }
 }
+
+/** The conversation: each message one view, folded to a line or open, between hairlines. */
+@Composable
+private fun Messages(
+    model: AppModel,
+    state: AppState,
+    key: ThreadKey,
+    thread: OpenedThread,
+    expanded: Set<String>,
+    latestFolded: Boolean,
+    downloading: Set<String>,
+    setOpen: (MailMessage, Boolean) -> Unit,
+    follow: (String) -> Unit,
+    openFile: (AttachmentInfo) -> Unit,
+    shareFile: (AttachmentInfo) -> Unit,
+) {
+    val colors = NimbraTheme.colors
+    if (thread.latest == null) {
+        if (key in state.unreadable) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(R.string.could_not_load_message), style = NimbraTextStyle.Reading.style, color = colors.textSecondary)
+                val scope = rememberCoroutineScope()
+                OutlinedButton(
+                    onClick = { scope.launch { model.loadMessages(key) } },
+                    border = BorderStroke(1.dp, colors.borderStrong),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.accent),
+                ) {
+                    Text(stringResource(R.string.try_again), style = NimbraTextStyle.SubheadMedium.style)
+                }
+            }
+        } else {
+            // The messages are coming: a few lines in their place.
+            LoadingLines(stringResource(R.string.loading_message))
+        }
+        return
+    }
+    val words = SenderWords(
+        me = stringResource(R.string.sender_me),
+        draft = stringResource(R.string.draft),
+        unknownSender = stringResource(R.string.unknown_sender),
+    )
+    val functions = model.functions
+    val actions = remember(model, key) {
+        MessageActions(
+            fetch = { model.remoteImage(it) },
+            open = follow,
+            loadImages = { model.allowImages(it) },
+            alwaysLoad = { source, message -> model.alwaysLoadImages(source, message) },
+            openFile = openFile,
+            shareFile = shareFile,
+            isOwn = { model.state.value.isOwnAddress(it) },
+        )
+    }
+    val open = Folding.open(thread.messages, expanded, latestFolded)
+    val shown = Folding.ordered(thread.messages, state.readingOptions.newestFirst)
+    val drafts = state.isInDrafts(key)
+    Column {
+        shown.forEachIndexed { index, message ->
+            val isOpen = message.id in open
+            val afterOpen = index > 0 && shown[index - 1].id in open
+            val beforeLine = index + 1 < shown.size && shown[index + 1].id !in open
+            if (index > 0 && (isOpen || afterOpen)) Spacer(Modifier.height(18.dp))
+            if (!isOpen) HorizontalDivider(color = colors.borderSubtle)
+            MessageView(
+                message = message,
+                sender = shownFrom(message.from, state.ownAddresses, drafts, words),
+                reading = MessageReading(
+                    showsOriginal = state.showsOriginal(message),
+                    loadsImages = state.loadsImages(message, functions),
+                    imageChoices = state.alwaysLoadChoices(message, functions),
+                    textScale = state.readingOptions.textScale,
+                    darkEmails = state.readingOptions.darkEmails,
+                ),
+                actions = actions,
+                downloading = downloading,
+                isOpen = isOpen,
+                toggle = if (Folding.folds(thread.messages)) ({ setOpen(message, !isOpen) }) else null,
+                // A short conversation's folded messages are laid out ahead, so they open at
+                // once; a long one's as they are opened.
+                preloads = shown.size <= PRELOADED_MESSAGES,
+            )
+            // The line after the last of a run closes it.
+            if (!isOpen && !beforeLine) HorizontalDivider(color = colors.borderSubtle)
+        }
+    }
+}
+
+/** The most messages a conversation lays out while folded (each mail view is a web view). */
+private const val PRELOADED_MESSAGES = 8
+
+/**
+ * What the thread sets aside here, in a line with Show (or Hide), as Gmail does: "1 deleted
+ * message", "2 messages in Spam", or in Trash "1 message not in Trash".
+ */
+@Composable
+private fun AsideLine(thread: OpenedThread?, bin: MessageBin?, showing: Boolean, toggle: () -> Unit) {
+    val aside = thread?.aside.orEmpty()
+    if (aside.isEmpty()) return
+    val colors = NimbraTheme.colors
+    val count = aside.size
+    val text = when {
+        bin == MessageBin.TRASH -> pluralStringResource(R.plurals.aside_not_in_trash, count, count)
+        bin == MessageBin.SPAM -> pluralStringResource(R.plurals.aside_not_in_spam, count, count)
+        aside.all { it.bin == MessageBin.TRASH } -> pluralStringResource(R.plurals.aside_deleted, count, count)
+        aside.all { it.bin == MessageBin.SPAM } -> pluralStringResource(R.plurals.aside_in_spam, count, count)
+        else -> pluralStringResource(R.plurals.aside_in_trash_or_spam, count, count)
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(if (bin == null) NimbraIcon.Trash else NimbraIcon.Inbox, tint = colors.textSecondary)
+        Text(text, style = NimbraTextStyle.Subhead.style, color = colors.textSecondary, modifier = Modifier.weight(1f))
+        OutlinedButton(
+            onClick = toggle,
+            border = BorderStroke(1.dp, colors.borderStrong),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.accent),
+        ) {
+            Text(stringResource(if (showing) R.string.hide else R.string.show), style = NimbraTextStyle.SubheadMedium.style)
+        }
+    }
+}
+
+/** A tapped web link: its real host and address first, then the browser or the clipboard. */
+@Composable
+private fun LinkDialog(url: String, open: () -> Unit, copyLink: () -> Unit, dismiss: () -> Unit) {
+    val colors = NimbraTheme.colors
+    AlertDialog(
+        onDismissRequest = dismiss,
+        containerColor = colors.surfaceRaised,
+        titleContentColor = colors.textPrimary,
+        textContentColor = colors.textSecondary,
+        title = { Text(MailNavigation.shownHost(url), style = NimbraTextStyle.Headline.style) },
+        text = { Text(url, style = NimbraTextStyle.Footnote.style, maxLines = 6, overflow = TextOverflow.Ellipsis) },
+        confirmButton = {
+            Column(horizontalAlignment = Alignment.End) {
+                TextButton(onClick = { dismiss(); open() }) {
+                    Text(stringResource(R.string.open_in_browser), style = NimbraTextStyle.BodyMedium.style, color = colors.accent)
+                }
+                TextButton(onClick = { dismiss(); copyLink() }) {
+                    Text(stringResource(R.string.copy_link), style = NimbraTextStyle.Body.style, color = colors.accent)
+                }
+                TextButton(onClick = dismiss) {
+                    Text(stringResource(R.string.cancel), style = NimbraTextStyle.Body.style, color = colors.accent)
+                }
+            }
+        },
+    )
+}
+
+/** A list's unsubscribe page: it opens in the browser after the person confirms (the page asks again). */
+@Composable
+private fun UnsubscribeDialog(host: String, open: () -> Unit, dismiss: () -> Unit) {
+    val colors = NimbraTheme.colors
+    AlertDialog(
+        onDismissRequest = dismiss,
+        containerColor = colors.surfaceRaised,
+        titleContentColor = colors.textPrimary,
+        textContentColor = colors.textSecondary,
+        title = { Text(stringResource(R.string.unsubscribe), style = NimbraTextStyle.Headline.style) },
+        text = { Text(stringResource(R.string.opens_host_to_unsubscribe, host), style = NimbraTextStyle.Subhead.style) },
+        confirmButton = {
+            TextButton(onClick = { dismiss(); open() }) {
+                Text(stringResource(R.string.open_host, host), style = NimbraTextStyle.BodyMedium.style, color = colors.accent)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = dismiss) {
+                Text(stringResource(R.string.cancel), style = NimbraTextStyle.Body.style, color = colors.accent)
+            }
+        },
+    )
+}
+
+/**
+ * Unsubscribe: the list's page waits for the person to confirm; a mail one prepares the exact
+ * message the list asks for; an address that is not valid says so.
+ */
+private fun unsubscribe(link: String, model: AppModel, key: ThreadKey, follow: (String) -> Unit, page: (String) -> Unit) {
+    when (val action = model.functions.unsubscribeAction(link)) {
+        is Unsubscribe.Web -> if (MailNavigation.leavesApp(action.url) && !action.url.startsWith("mailto:", true)) page(action.url)
+        is Unsubscribe.Mail -> model.startUnsubscribe(action.to, action.subject, action.body, key.accountId)
+        null -> model.showAlert(MailError.Worded(R.string.invalid_unsubscribe))
+    }
+}
+
+/** Opens a web link in the browser: only http and https ones, checked again. */
+private fun browse(context: Context, url: String) {
+    if (!MailNavigation.leavesApp(url) || url.startsWith("mailto:", ignoreCase = true)) return
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE)
+    try {
+        context.startActivity(intent)
+    } catch (none: ActivityNotFoundException) {
+        // No browser on this phone: nothing to open it in.
+    }
+}
+
+/** The FileProvider's address for a written attachment: readable only by the app it is handed to. */
+private fun shared(context: Context, file: File): Uri =
+    FileProvider.getUriForFile(context, "${BuildConfig.APPLICATION_ID}.attachments", file)
+
+/** Opens a downloaded attachment in the app the phone has for it. */
+private fun openFile(context: Context, file: File, mime: String) {
+    val uri = shared(context, file)
+    val intent = Intent(Intent.ACTION_VIEW)
+        .setDataAndType(uri, safeMime(mime))
+        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    try {
+        context.startActivity(Intent.createChooser(intent, file.name))
+    } catch (none: ActivityNotFoundException) {
+        android.widget.Toast.makeText(context, R.string.no_app_for_file, android.widget.Toast.LENGTH_SHORT).show()
+    }
+}
+
+/** Shares a downloaded attachment through the system's share sheet. */
+private fun shareFile(context: Context, file: File, mime: String) {
+    val uri = shared(context, file)
+    val intent = Intent(Intent.ACTION_SEND)
+        .setType(safeMime(mime))
+        .putExtra(Intent.EXTRA_STREAM, uri)
+        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    intent.clipData = ClipData.newRawUri(file.name, uri)
+    context.startActivity(Intent.createChooser(intent, file.name))
+}
+
+/** A file's type as the mail said it, when it is one; else plain bytes. */
+private fun safeMime(mime: String): String =
+    mime.lowercase().takeIf { Regex("^[a-z0-9.+-]+/[a-z0-9.+-]+$").matches(it) } ?: "application/octet-stream"

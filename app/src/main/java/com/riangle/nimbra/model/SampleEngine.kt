@@ -2,6 +2,7 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.ActionOutcome
 import com.riangle.nimbra.core.AllInboxesPage
 import com.riangle.nimbra.core.AppPasswordProvider
 import com.riangle.nimbra.core.Discovery
@@ -15,38 +16,46 @@ import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailServers
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.Preferences
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.SignInRequest
 import com.riangle.nimbra.core.SplitCategory
+import com.riangle.nimbra.core.ThreadAction
 import com.riangle.nimbra.core.ThreadPage
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.core.knownServers
+import com.riangle.nimbra.engine.EngineFunctions
 import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.engine.unsupportedEngine
 
 /**
  * [SampleData] served as the engine would, for previews, tests and the demo launch. No
- * network, no disk: what changes (the accounts' order, the default, a removed account) is kept
- * in memory. Calls it does not override throw `Unsupported` ([unsupportedEngine]). Signing in
- * is not possible on it: adding an account says so, as the real engine would refuse a password.
+ * network, no disk: what changes (the accounts' order, the default, a removed account, what is
+ * read, starred, done, snoozed, trashed, deleted, labelled, moved or blocked, Preferences) is
+ * kept in memory, in one place, so every list agrees. Calls it does not override throw
+ * `Unsupported` ([unsupportedEngine]). Signing in is not possible on it: adding an account says
+ * so, as the real engine would refuse a password.
  */
 class SampleEngine(
-    private val items: List<SampleData.Item> = SampleData.mail(),
+    items: List<SampleData.Item> = SampleData.mail(),
     accounts: List<Account> = SampleData.accounts,
 ) : MailEngine by unsupportedEngine() {
     private val lock = Any()
     private var accounts: List<Account> = accounts
     private val ids = accounts.map { it.id }.toSet()
-    /** Threads outside the inboxes (Drafts, Sent, Done), each in its mailbox. */
-    private val filed = SampleData.filed().filter { it.item.account.id in ids }
-    private val snoozed: List<SnoozedThread> = SampleData.reminders().filter { it.accountId in ids }
+    /** The inboxes' threads. */
+    private val items = items.toMutableList()
+    /** Threads outside the inboxes (Drafts, Sent, Done, Trash, Spam), each in its mailbox. */
+    private val filed = SampleData.filed().filter { it.item.account.id in ids }.toMutableList()
+    private val snoozed = SampleData.reminders().filter { it.accountId in ids }.toMutableList()
     /** Labels, the threads they are on, and blocked senders, as they change. */
     private val labelling = SampleLabelling(
         items + filed.map { it.item },
         SampleData.labels.filterKeys { it in ids },
         SampleData.blocked.filterKeys { it in ids },
     )
+    private var preferences = standardPreferences
 
     // Accounts
 
@@ -109,7 +118,7 @@ class SampleEngine(
 
     // Mailboxes
 
-    override fun mailboxes(accountId: String): List<MailboxEntry> {
+    override fun mailboxes(accountId: String): List<MailboxEntry> = synchronized(lock) {
         val gmail = account(accountId).kind == AccountKind.GMAIL
         val split = if (gmail) {
             listOf(MailboxEntry(Mailbox.Inbox, MailboxSection.SPLIT, null)) +
@@ -122,12 +131,12 @@ class SampleEngine(
         val boxes = (if (gmail) listOf(Mailbox.Starred, Mailbox.Important) else listOf(Mailbox.Inbox, Mailbox.Starred)) +
             listOf(Mailbox.Snoozed, Mailbox.Reminders, Mailbox.Drafts, Mailbox.Sent, Mailbox.Done, Mailbox.AllMail, Mailbox.Spam, Mailbox.Trash)
         val names = labelling.names(accountId)
-        return split +
+        split +
             boxes.map { MailboxEntry(it, MailboxSection.MAILBOXES, null) } +
             names.map { MailboxEntry(Mailbox.Label(SampleData.labelId(it)), MailboxSection.LABELS, it) }
     }
 
-    override fun cachedThreads(accountId: String, mailbox: Mailbox): List<ThreadRow> {
+    override fun cachedThreads(accountId: String, mailbox: Mailbox): List<ThreadRow> = synchronized(lock) {
         account(accountId)
         val away = snoozed.map { it.threadId }.toSet()
         val inboxes = items.filter { it.account.id == accountId && it.row.id !in away && !labelling.isOutOfInbox(accountId, it.row.id) }
@@ -149,14 +158,14 @@ class SampleEngine(
             }
             else -> others.filter { it.mailbox == mailbox }.map { it.item }
         }
-        return threads.map { labelling.row(accountId, it.row) }.sortedByDescending { it.timestampMs }
+        threads.map { labelling.row(accountId, it.row) }.sortedByDescending { it.timestampMs }
     }
 
     override fun refreshMailbox(accountId: String, mailbox: Mailbox) = ThreadPage(cachedThreads(accountId, mailbox), null)
 
     override fun loadMore(accountId: String, mailbox: Mailbox, page: String) = ThreadPage(emptyList(), null)
 
-    override fun cachedCounts(accountId: String): List<LabelCount> {
+    override fun cachedCounts(accountId: String): List<LabelCount> = synchronized(lock) {
         account(accountId)
         val unread = items.filter { it.account.id == accountId && it.row.unread }
         fun count(label: String, n: Int, total: Int = n) = LabelCount(label, n.toUInt(), total.toUInt())
@@ -164,7 +173,7 @@ class SampleEngine(
         // Moved out of the inbox (Move to, Block sender): counted in its labels only.
         val inbox = unread.filter { !labelling.isOutOfInbox(accountId, it.row.id) }
         val important = inbox.count { it.category == SplitCategory.PRIMARY }
-        return listOf(count("INBOX", inbox.size)) +
+        listOf(count("INBOX", inbox.size)) +
             SplitCategory.entries.map { category -> count(category.labelId, inbox.count { it.category == category }) } +
             listOf(count("DRAFT", 0, drafts), count("IMPORTANT", important)) +
             labelling.names(accountId).map { name ->
@@ -175,7 +184,7 @@ class SampleEngine(
     override fun counts(accountId: String, labelIds: List<String>): List<LabelCount> =
         cachedCounts(accountId).filter { it.labelId in labelIds }
 
-    override fun snoozed(accountId: String): List<SnoozedThread> = snoozed.filter { it.accountId == accountId }
+    override fun snoozed(accountId: String): List<SnoozedThread> = synchronized(lock) { snoozed.filter { it.accountId == accountId } }
 
     // All inboxes and every account's mailboxes
 
@@ -198,8 +207,9 @@ class SampleEngine(
 
     // Reading
 
-    override fun cachedThread(accountId: String, threadId: String): MailThread? =
+    override fun cachedThread(accountId: String, threadId: String): MailThread? = synchronized(lock) {
         (items + filed.map { it.item }).firstOrNull { it.account.id == accountId && it.row.id == threadId }?.thread
+    }
 
     override fun readThread(accountId: String, threadId: String): MailThread =
         cachedThread(accountId, threadId) ?: throw MailError.NotFound
@@ -252,6 +262,87 @@ class SampleEngine(
         return labelling.blocked(accountId)
     }
 
+    // Reading (files, Preferences)
+
+    /** A small PDF that says what it stands for, for any attachment. */
+    override fun downloadAttachment(accountId: String, messageId: String, attachmentId: String): ByteArray =
+        SampleFiles.pdf(attachmentId)
+
+    override fun preferences(): Preferences = synchronized(lock) { preferences }
+
+    override fun setPreferences(preferences: Preferences) = synchronized(lock) { this.preferences = preferences }
+
+    override fun markReadAfterMs(): UInt? = 0u
+
+    // Actions
+
+    override fun apply(accountId: String, threadId: String, action: ThreadAction): ActionOutcome = synchronized(lock) {
+        val index = items.indexOfFirst { it.account.id == accountId && it.row.id == threadId }
+        if (index >= 0) {
+            val item = items[index]
+            when (action) {
+                ThreadAction.MARK_READ, ThreadAction.MARK_UNREAD, ThreadAction.STAR, ThreadAction.UNSTAR ->
+                    items[index] = item.copy(row = item.row.changed(action))
+                ThreadAction.DONE -> filed += SampleData.Filed(items.removeAt(index), Mailbox.Done)
+                ThreadAction.TRASH -> filed += SampleData.Filed(items.removeAt(index), Mailbox.Trash)
+                ThreadAction.SPAM -> filed += SampleData.Filed(items.removeAt(index), Mailbox.Spam)
+                // Moved to a label or blocked: back in the inbox.
+                ThreadAction.MOVE_TO_INBOX, ThreadAction.UNTRASH, ThreadAction.NOT_SPAM -> labelling.backToInbox(accountId, threadId)
+            }
+            return ActionOutcome.DONE
+        }
+        val at = filed.indexOfFirst { it.item.account.id == accountId && it.item.row.id == threadId }
+        if (at < 0) throw MailError.NotFound
+        val one = filed[at]
+        when (action) {
+            ThreadAction.MARK_READ, ThreadAction.MARK_UNREAD, ThreadAction.STAR, ThreadAction.UNSTAR ->
+                filed[at] = one.copy(item = one.item.copy(row = one.item.row.changed(action)))
+            ThreadAction.DONE -> filed[at] = one.copy(mailbox = Mailbox.Done)
+            ThreadAction.TRASH -> filed[at] = one.copy(mailbox = Mailbox.Trash)
+            ThreadAction.SPAM -> filed[at] = one.copy(mailbox = Mailbox.Spam)
+            ThreadAction.MOVE_TO_INBOX, ThreadAction.UNTRASH, ThreadAction.NOT_SPAM -> {
+                // Back in its account's inbox (Move to inbox, Undo).
+                filed.removeAt(at)
+                val gmail = one.item.account.kind == AccountKind.GMAIL
+                items += one.item.copy(category = if (gmail) SplitCategory.PRIMARY else null)
+            }
+        }
+        ActionOutcome.DONE
+    }
+
+    override fun moveToInbox(accountId: String, threadId: String, from: Mailbox): ActionOutcome =
+        apply(accountId, threadId, ThreadAction.MOVE_TO_INBOX)
+
+    override fun deleteThread(accountId: String, threadId: String) = synchronized(lock) {
+        items.removeAll { it.account.id == accountId && it.row.id == threadId }
+        filed.removeAll { it.item.account.id == accountId && it.item.row.id == threadId }
+        snoozed.removeAll { it.accountId == accountId && it.threadId == threadId }
+        Unit
+    }
+
+    override fun snooze(accountId: String, threadId: String, untilMs: Long, onlyIfNoReply: Boolean) = synchronized(lock) {
+        val item = items.firstOrNull { it.account.id == accountId && it.row.id == threadId } ?: throw MailError.NotFound
+        snoozed.removeAll { it.threadId == threadId }
+        snoozed += SnoozedThread(
+            threadId = threadId, accountId = accountId, untilMs = untilMs, onlyIfNoReply = onlyIfNoReply,
+            subject = item.row.subject, sender = item.row.sender, snippet = item.row.snippet,
+        )
+        snoozed.sortBy { it.untilMs }
+    }
+
+    override fun unsnooze(accountId: String, threadId: String) = synchronized(lock) {
+        snoozed.removeAll { it.threadId == threadId && it.accountId == accountId }
+        Unit
+    }
+
+    private fun ThreadRow.changed(action: ThreadAction) = when (action) {
+        ThreadAction.MARK_READ -> copy(unread = false)
+        ThreadAction.MARK_UNREAD -> copy(unread = true)
+        ThreadAction.STAR -> copy(starred = true)
+        ThreadAction.UNSTAR -> copy(starred = false)
+        else -> this
+    }
+
     private fun page(rows: List<ThreadRow>): AllInboxesPage {
         val unread = rows.filter { it.unread }.groupBy { it.accountId.orEmpty() }
         return AllInboxesPage(
@@ -262,6 +353,11 @@ class SampleEngine(
     }
 
     companion object {
+        /** The engine's free functions for the sample mail: its pictures are drawn here, never fetched. */
+        val functions: EngineFunctions = object : EngineFunctions by EngineFunctions.Live {
+            override fun fetchRemoteImage(url: String): ByteArray = SampleFiles.picture()
+        }
+
         private const val UNKNOWN_ACCOUNT = "There is no such account here."
         private const val NO_SIGN_IN = "The sample mail has no sign-in."
         private const val FASTMAIL_SESSION = "https://api.fastmail.com/jmap/session"

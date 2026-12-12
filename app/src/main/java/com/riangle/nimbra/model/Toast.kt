@@ -16,6 +16,14 @@ data class Toast(
 ) {
     /** What the toast tells. */
     sealed interface What {
+        data object MarkedDone : What
+        data object MovedToTrash : What
+        /** Back from Trash. */
+        data object Restored : What
+        data object MovedToInbox : What
+        data object DeletedForever : What
+        /** Snoozed until [untilMs], or with [onlyIfNoReply] a reminder then if nobody replies. */
+        data class Snoozed(val untilMs: Long, val onlyIfNoReply: Boolean) : What
         /** A label made (New label). */
         data class LabelCreated(val name: String) : What
         /** A thread moved to a label (Move to). */

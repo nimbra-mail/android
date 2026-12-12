@@ -1,6 +1,8 @@
 package com.riangle.nimbra.app
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -36,10 +38,12 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.TabBar
 import com.riangle.nimbra.design.TabBarItem
 import com.riangle.nimbra.design.TabBarMeasures
 import com.riangle.nimbra.features.inbox.InboxScreen
+import com.riangle.nimbra.features.inbox.threadSwipes
 import com.riangle.nimbra.features.mailboxes.MailboxListScreen
 import com.riangle.nimbra.features.mailboxes.MailboxesActions
 import com.riangle.nimbra.features.mailboxes.MailboxesScreen
@@ -60,7 +64,6 @@ import com.riangle.nimbra.model.loadMoreInbox
 import com.riangle.nimbra.model.loadMoreMailbox
 import com.riangle.nimbra.model.mailboxOf
 import com.riangle.nimbra.model.moveAccount
-import com.riangle.nimbra.model.open
 import com.riangle.nimbra.model.refreshInbox
 import com.riangle.nimbra.model.refreshMailbox
 import com.riangle.nimbra.model.routeId
@@ -107,6 +110,7 @@ fun MainTabs(model: AppModel, state: AppState) {
 
     // The phone's Inbox is every account's, as the iPhone's is.
     LaunchedEffect(Unit) { model.setInboxMergesAccounts(true) }
+    val swipes = threadSwipes(model, state)
 
     Box(Modifier.fillMaxSize()) {
         NavHost(nav, startDestination = InboxTab) {
@@ -124,11 +128,12 @@ fun MainTabs(model: AppModel, state: AppState) {
                         onLoadMore = { model.loadMoreInbox() },
                         onOpen = { row -> nav.navigate(InboxThreadRoute(row.accountOf(state.inboxKey), row.id)) },
                         onAddAccount = { model.addAccount(AddAccountStart.Providers) },
+                        swipes = swipes,
                     )
                 }
                 composable<InboxThreadRoute> { back ->
                     val route = back.toRoute<InboxThreadRoute>()
-                    Thread(model, state, ThreadKey(route.accountId, route.threadId)) { nav.popBackStack() }
+                    ThreadScreen(model, state, ThreadKey(route.accountId, route.threadId)) { nav.popBackStack() }
                 }
                 composable<InboxSearchRoute> {
                     SearchScreen(model, state, onOpen = { nav.navigate(InboxThreadRoute(it.accountId, it.threadId)) }, onBack = { nav.popBackStack() })
@@ -173,11 +178,12 @@ fun MainTabs(model: AppModel, state: AppState) {
                         onSearch = { nav.navigate(MailboxesSearchRoute) },
                         onBack = { nav.popBackStack() },
                         editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
+                        swipes = swipes,
                     )
                 }
                 composable<MailboxThreadRoute> { back ->
                     val route = back.toRoute<MailboxThreadRoute>()
-                    Thread(model, state, ThreadKey(route.accountId, route.threadId)) { nav.popBackStack() }
+                    ThreadScreen(model, state, ThreadKey(route.accountId, route.threadId)) { nav.popBackStack() }
                 }
                 composable<MailboxesSearchRoute> {
                     SearchScreen(model, state, onOpen = { nav.navigate(MailboxThreadRoute(it.accountId, it.threadId)) }, onBack = { nav.popBackStack() })
@@ -191,17 +197,6 @@ fun MainTabs(model: AppModel, state: AppState) {
                     )
                 }
             }
-        }
-
-        state.toast?.let { toast ->
-            ToastHost(
-                toast = toast,
-                onUndo = { model.undoToast() },
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .navigationBarsPadding()
-                    .padding(bottom = if (showsBar) TabBarMeasures.height + TabBarMeasures.bottomGap + ToastGap else ToastGap),
-            )
         }
 
         AnimatedVisibility(
@@ -219,14 +214,25 @@ fun MainTabs(model: AppModel, state: AppState) {
                 modifier = Modifier.navigationBarsPadding().padding(bottom = TabBarMeasures.bottomGap),
             )
         }
-    }
-}
 
-/** A thread, opened as it comes up: the row's subject at once, its messages as they come. */
-@Composable
-private fun Thread(model: AppModel, state: AppState, key: ThreadKey, onBack: () -> Unit) {
-    LaunchedEffect(key) { model.open(key) }
-    ThreadScreen(row = state.row(key), thread = state.threads[key], onBack = onBack)
+        // The toast (Undo) over the tab bar, or over a thread's action bar where it took the bar's
+        // place; over the screen's foot where there is neither (Search).
+        val overBar = showsBar || destination.isThread()
+        AnimatedContent(
+            targetState = state.toast,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(bottom = if (overBar) TabBarMeasures.bottomGap + TabBarMeasures.height + 12.dp else ToastGap),
+            transitionSpec = {
+                (slideInVertically { it } + fadeIn(tween(250))) togetherWith (slideOutVertically { it } + fadeOut(tween(200)))
+            },
+            contentKey = { it?.id },
+            label = "toast",
+        ) { toast ->
+            if (toast != null) ToastHost(toast = toast, onUndo = { model.undoToast() })
+        }
+    }
 }
 
 /**
@@ -251,6 +257,9 @@ private fun select(nav: NavHostController, chosen: AppTab, open: AppTab, reselec
 
 /** The toast's gap above the tab bar (or the screen's foot), as iOS floats it. */
 private val ToastGap = 21.dp
+
+/** A thread, whose action bar takes the tab bar's place. */
+private fun NavDestination.isThread(): Boolean = hasRoute(InboxThreadRoute::class) || hasRoute(MailboxThreadRoute::class)
 
 /** A thread or Search: the tab bar slides away under them. */
 private fun NavDestination.coversTabBar(): Boolean =

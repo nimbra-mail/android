@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 05 · Snooze -->
+<resources>
+    <string name="snooze_until">Snooze until</string>
+    <string name="snooze_later_today">Later today</string>
+    <string name="snooze_in_three_hours">In three hours</string>
+    <string name="snooze_tomorrow">Tomorrow</string>
+    <string name="snooze_tomorrow_evening">Tomorrow evening</string>
+    <string name="snooze_this_weekend">This weekend</string>
+    <string name="snooze_next_week">Next week</string>
+    <string name="snooze_in_three_days">In three days</string>
+    <string name="snooze_in_a_week">In a week</string>
+    <string name="pick_date_and_time">Pick a date and time</string>
+    <string name="shown">Shown</string>
+    <string name="hidden">Hidden</string>
+    <string name="only_if_nobody_replies">Only if nobody replies</string>
+    <string name="snooze_day">Day</string>
+    <string name="snooze_time">Time</string>
+    <string name="snooze_time_hint">A time such as 4:30 PM, 16:30 or noon</string>
+    <string name="not_a_time">That is not a time.</string>
+    <string name="time_has_passed">That time has passed. Pick a later one.</string>
+</resources>

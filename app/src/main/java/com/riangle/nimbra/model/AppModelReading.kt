@@ -1,36 +1,393 @@
 package com.riangle.nimbra.model
 
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import com.riangle.nimbra.core.Account
-import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.ActionOutcome
+import com.riangle.nimbra.core.AttachmentInfo
+import com.riangle.nimbra.core.Authenticity
+import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
-import com.riangle.nimbra.core.SplitCategory
+import com.riangle.nimbra.core.MessageBin
+import com.riangle.nimbra.core.ThreadAction
 import com.riangle.nimbra.core.ThreadRow
-import com.riangle.nimbra.engine.EngineHost
-import com.riangle.nimbra.engine.MailError
+import com.riangle.nimbra.R
+import com.riangle.nimbra.engine.EngineFunctions
 import com.riangle.nimbra.engine.MailEngine
-import com.riangle.nimbra.engine.OAuthProvider
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.receiveAsFlow
+import com.riangle.nimbra.engine.MailError
+import java.io.File
+import java.io.IOException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-// Opening a thread (iOS: AppModel+Reading.swift).
+// Reading: a thread's messages, from the device when it keeps them, else from the server;
+// when it counts as read; its files and remote images; the thread's own actions (Done,
+// Trash, Move to Inbox) with their Undo. (iOS: AppModel+Reading.swift.)
 
-/** A thread's messages: as kept at once, then from the server. */
-fun AppModel.open(key: ThreadKey) {
-    work.launch {
-        engine(key.accountId) { it.cachedThread(key.accountId, key.threadId) }?.let { kept ->
-            _state.update { it.copy(threads = it.threads + (key to kept)) }
+/** The engine's free functions: the engine's own, or the sample's and the tests'. */
+val AppModel.functions: EngineFunctions get() = host?.functions ?: EngineFunctions.Live
+
+/**
+ * Opens a thread: Preferences again, its messages (then its neighbours'), and marking it read
+ * when `markReadAfterMs` says. Cancelled with the screen: a thread left before then is not
+ * marked read.
+ */
+suspend fun AppModel.open(key: ThreadKey) {
+    keptUnread.remove(key)
+    loadReadingOptions()
+    coroutineScope {
+        launch {
+            loadMessages(key)
+            prepareNeighbours(key)
         }
-        val read = engine(key.accountId) { it.readThread(key.accountId, key.threadId) } ?: return@launch
-        reached(key.accountId)
-        _state.update { it.copy(threads = it.threads + (key to read)) }
+        markReadWhenDue(key)
     }
+}
+
+// Neighbours
+
+/**
+ * The threads just above and below [key] in the list it was opened from: the inbox when it
+ * lists the thread, else another listing.
+ */
+fun AppState.neighbours(key: ThreadKey): List<ThreadKey> {
+    val lists = listOfNotNull(inboxKey?.let { k -> listings[k]?.let { k to it } }) + listings.entries.map { it.key to it.value }
+    for ((listingKey, listing) in lists) {
+        val keys = listing.threads.map { ThreadKey(it.accountId ?: listingKey.accountId, it.id) }
+        val index = keys.indexOf(key)
+        if (index < 0) continue
+        return listOf(index + 1, index - 1).filter { it in keys.indices }.map { keys[it] }
+    }
+    return emptyList()
+}
+
+/**
+ * Reads the neighbours of an opened thread ahead, as the Mac fetches the threads on screen:
+ * each one the device does not keep yet is read from the server and kept, so opening it next
+ * is instant, also offline. They are not marked read, and nothing shown changes. One at a
+ * time; opening another thread cancels what is left.
+ */
+fun AppModel.prepareNeighbours(key: ThreadKey) {
+    preparing?.cancel()
+    val host = host ?: return
+    val ahead = _state.value.neighbours(key).filter { _state.value.opened[it]?.messages.isNullOrEmpty() }
+    if (ahead.isEmpty()) return
+    preparing = work.launch {
+        for (next in ahead) {
+            if (!isActive) return@launch
+            // Quietly: a failure (offline, gone) is for when it is opened.
+            try {
+                host.call { engine ->
+                    if (engine.cachedThread(next.accountId, next.threadId) == null) engine.readThread(next.accountId, next.threadId)
+                }
+            } catch (error: MailError) {
+                continue
+            }
+        }
+    }
+}
+
+/** Preferences as reading follows them. Disk. */
+internal suspend fun AppModel.loadReadingOptions() {
+    val read = engine(null) { it.preferences() to it.markReadAfterMs() } ?: return
+    _state.update { it.copy(preferences = read.first, readingOptions = ReadingOptions.of(read.first, read.second)) }
+}
+
+/**
+ * Marks an opened thread read at once, after the delay, or never, as Preferences say; not
+ * when it was left (cancelled) or marked unread meanwhile.
+ */
+internal suspend fun AppModel.markReadWhenDue(key: ThreadKey) {
+    val after = _state.value.readingOptions.markReadAfterMs ?: return
+    if (after > 0) readingSleep(after)
+    if (key in keptUnread) return
+    markRead(key)
+}
+
+/** Mark as unread from the open thread: it stays unread while it is open. */
+fun AppModel.keepUnread(key: ThreadKey) {
+    keptUnread += key
+    work.launch { markUnread(key) }
+}
+
+/**
+ * Reads a thread's messages into `opened`: what the device keeps at once, else from the
+ * server. Network when they are not kept. Offline, it is read once more before saying so. A
+ * failure is shown in the thread (`unreadable`), not as a notice, and is read again once the
+ * connection is back ([retryUnreadable]).
+ */
+suspend fun AppModel.loadMessages(key: ThreadKey) {
+    val host = host ?: return
+    if (_state.value.thread(key) == null) return
+    _state.update { it.copy(unreadable = it.unreadable - key) }
+    val work: (MailEngine) -> MailThread = { engine ->
+        engine.cachedThread(key.accountId, key.threadId) ?: engine.readThread(key.accountId, key.threadId)
+    }
+    val read = try {
+        host.call(work)
+    } catch (error: MailError) {
+        if (error == MailError.Offline) {
+            engine(key.accountId, work = work)
+        } else {
+            handle(error, key.accountId, report = false)
+            null
+        }
+    }
+    if (read == null || read.messages.isEmpty()) {
+        _state.update { state ->
+            if (state.opened[key]?.messages.isNullOrEmpty()) state.copy(unreadable = state.unreadable + key) else state
+        }
+        return
+    }
+    val bin = _state.value.bin(openedIn = key)
+    _state.update { state ->
+        val summary = state.opened[key] ?: state.thread(key)?.let { OpenedThread(it) } ?: return@update state
+        val arranged = summary.arranged(read.messages, bin)
+        val latest = arranged.messages.last()
+        val row = arranged.row.copy(
+            messageCount = arranged.messages.size.toUInt(),
+            sender = latest.from.name,
+            senderAddress = latest.from.address,
+        )
+        state.copy(opened = state.opened + (key to arranged.copy(row = row)))
+    }
+}
+
+/** Reads again the threads that could not be loaded: the connection is back. */
+suspend fun AppModel.retryUnreadable() {
+    for (key in _state.value.unreadable) loadMessages(key)
+}
+
+// Showing a message
+
+/** Whether a message shows its HTML in the web view (else the reader). */
+fun AppState.showsOriginal(message: MailMessage): Boolean =
+    message.html != null && readingOptions.originalView != (message.id in otherView)
+
+/** Switches one message between its original formatting and the reader. */
+fun AppModel.switchView(message: MailMessage) = _state.update {
+    it.copy(otherView = if (message.id in it.otherView) it.otherView - message.id else it.otherView + message.id)
+}
+
+/**
+ * Whether a message's remote images load: the original view follows Preferences (Load remote
+ * images, or a sender whose images always load and whose message passed DMARC: the engine's
+ * `imagesLoad`), the reader asks every time, as on the Mac. The user's own copies follow the
+ * plain setting. "Load images" allows them for the session.
+ */
+fun AppState.loadsImages(message: MailMessage, functions: EngineFunctions): Boolean {
+    if (message.id in imagesAllowed) return true
+    if (!showsOriginal(message)) return false
+    if (message.ownCopy) return readingOptions.loadImages
+    val rule = (preferences ?: standardPreferences).copy(loadImages = readingOptions.loadImages, imagesFrom = readingOptions.imagesFrom)
+    return functions.imagesLoad(rule, message.from.address, message.authenticity)
+}
+
+/** "Load images": this message's remote images, for the session. */
+fun AppModel.allowImages(message: MailMessage) = _state.update { it.copy(imagesAllowed = it.imagesAllowed + message.id) }
+
+/**
+ * What "Always from" adds to the senders whose images always load for this message: its
+ * address, and its domain. Empty unless the message passed DMARC (a forged sender is never
+ * trusted), is someone else's, and its sender is not listed already.
+ */
+fun AppState.alwaysLoadChoices(message: MailMessage, functions: EngineFunctions): List<ImagesSource> {
+    if (message.authenticity != Authenticity.PASS || message.ownCopy ||
+        functions.imagesListed(readingOptions.imagesFrom, message.from.address)
+    ) {
+        return emptyList()
+    }
+    return listOf(false, true).mapNotNull { wholeDomain ->
+        functions.imagesEntry(message.from.address, wholeDomain)?.let { ImagesSource(it, wholeDomain) }
+    }
+}
+
+/**
+ * Always loads remote images from the message's sender or their domain: added to Preferences
+ * (read again first, so nothing else changes), and the message's load at once.
+ */
+fun AppModel.alwaysLoadImages(source: ImagesSource, message: MailMessage) {
+    if (source !in _state.value.alwaysLoadChoices(message, functions)) return
+    allowImages(message)
+    work.launch {
+        val preferences = loadPreferences() ?: return@launch
+        if (source.entry in preferences.imagesFrom) return@launch
+        val kept = setPreferences(preferences.copy(imagesFrom = preferences.imagesFrom + source.entry)) ?: return@launch
+        _state.update { it.copy(readingOptions = it.readingOptions.copy(imagesFrom = kept.imagesFrom)) }
+    }
+}
+
+/**
+ * One remote image, through the engine (https on a public host only), kept for the session.
+ * Network. Null when it cannot be had. Safe from any thread (the mail view asks from its own).
+ */
+suspend fun AppModel.remoteImage(url: String): ByteArray? {
+    synchronized(remoteImages) { remoteImages[url] }?.let { return it }
+    val data = engine(null) { functions.fetchRemoteImage(url) } ?: return null
+    synchronized(remoteImages) {
+        // A session's worth: an inbox of newsletters, not every image ever shown.
+        if (remoteImages.size >= REMOTE_IMAGES_KEPT) remoteImages.clear()
+        remoteImages[url] = data
+    }
+    return data
+}
+
+private const val REMOTE_IMAGES_KEPT = 200
+
+// Files
+
+/**
+ * Downloads an attachment into a protected file of its own for opening and sharing
+ * ([AttachmentFiles]). Network. Null when it failed (said in a notice).
+ */
+suspend fun AppModel.attachmentFile(attachment: AttachmentInfo, key: ThreadKey): File? {
+    val data = engine(key.accountId, report = true) {
+        it.downloadAttachment(key.accountId, attachment.messageId, attachment.attachmentId)
+    } ?: return null
+    reached(key.accountId)
+    val files = files ?: return null
+    return try {
+        withContext(Dispatchers.IO) { files.write(data, attachment.name, key) }
+    } catch (error: IOException) {
+        _state.update { it.copy(alert = MailError.Worded(R.string.attachment_not_opened)) }
+        null
+    }
+}
+
+/** Removes the files written for a thread: it was left. */
+fun AppModel.removeAttachmentFiles(key: ThreadKey) {
+    val files = files ?: return
+    work.launch(Dispatchers.IO) { files.remove(key) }
+}
+
+// Actions from the thread
+
+/** A thread taken out of the listings by an action, and how to put it back. */
+data class Removal(
+    val key: ThreadKey,
+    /** The engine's inverse (`undoAction`): Undo after Done is Move to Inbox. */
+    val inverse: ThreadAction,
+    /** Where it was listed, to show it there again at once. */
+    val places: List<Place>,
+) {
+    data class Place(val listing: ListingKey, val index: Int, val row: ThreadRow)
+}
+
+/** Done from the open thread or a swipe: archived, with Undo. */
+suspend fun AppModel.markDoneFromThread(key: ThreadKey): Removal? = removeUndoably(key, ThreadAction.DONE, Toast.What.MarkedDone)
+
+/** Moves a thread to Trash, with Undo; it leaves the open mailbox. */
+suspend fun AppModel.trash(key: ThreadKey): Removal? = removeUndoably(key, ThreadAction.TRASH, Toast.What.MovedToTrash)
+
+/**
+ * Whether a row is [key]'s thread: a merged listing's rows and Search's results carry their
+ * account; another listing's rows are its account's ([listing]).
+ */
+internal fun ThreadRow.isThread(key: ThreadKey, listing: ListingKey?): Boolean =
+    id == key.threadId && (accountId ?: listing?.accountId) == key.accountId
+
+/** The listings that have the thread. */
+internal fun AppState.listingsOf(key: ThreadKey): List<ListingKey> =
+    listings.filter { (listing, value) -> value.threads.any { it.isThread(key, listing) } }.map { it.key }
+
+/** Whether the thread is listed in an inbox (its account's, a split category, or every account's). */
+fun AppState.isListedInInbox(key: ThreadKey): Boolean = listingsOf(key).any { it.mailbox.isInbox }
+
+private val Mailbox.isInbox: Boolean get() = this is Mailbox.Split || this == Mailbox.Inbox
+
+/**
+ * Which messages a thread shows where it is open: in Trash only those in Trash, in Spam only
+ * those in Spam, anywhere else neither ([OpenedThread.arranged]).
+ */
+fun AppState.bin(openedIn: ThreadKey): MessageBin? = when (outsideInbox(openedIn)) {
+    Mailbox.Trash -> MessageBin.TRASH
+    Mailbox.Spam -> MessageBin.SPAM
+    else -> null
+}
+
+/**
+ * The mailbox a thread is listed in, other than an inbox, Starred or a split category:
+ * where Move to Inbox applies. Null when it is in an inbox.
+ */
+fun AppState.outsideInbox(key: ThreadKey): Mailbox? {
+    val boxes = listingsOf(key).map { it.mailbox }
+    if (boxes.any { it.isInbox }) return null
+    return boxes.firstOrNull { it != Mailbox.Starred && it != Mailbox.Important }
+}
+
+/**
+ * Back into the inbox with the engine's own move, as the Mac does: restored from Trash, not
+ * spam from Spam, else out of the archive. The thread leaves only the list it was moved out of
+ * (Trash, Spam or Done); an inbox, Starred or a label keeps it. Undo puts it back there.
+ */
+suspend fun AppModel.moveToInbox(key: ThreadKey): Removal? {
+    val state = _state.value
+    val from = state.outsideInbox(key) ?: state.source(key)
+    val action = when (from) {
+        Mailbox.Trash -> ThreadAction.UNTRASH
+        Mailbox.Spam -> ThreadAction.NOT_SPAM
+        else -> ThreadAction.MOVE_TO_INBOX
+    }
+    val leaves = from.takeIf { it == Mailbox.Trash || it == Mailbox.Spam || it == Mailbox.Done }
+    val places = state.listings.mapNotNull { (listing, value) ->
+        if (listing.accountId != key.accountId || listing.mailbox != leaves) return@mapNotNull null
+        val index = value.threads.indexOfFirst { it.isThread(key, listing) }
+        if (index < 0) null else Removal.Place(listing, index, value.threads[index])
+    }
+    val before = state.listings
+    _state.update { now ->
+        now.copy(listings = places.fold(now.listings) { listings, place ->
+            val listing = listings[place.listing] ?: return@fold listings
+            listings + (place.listing to listing.copy(threads = listing.threads.filterNot { it.isThread(key, place.listing) }))
+        })
+    }
+    val outcome = engine(key.accountId, report = true) { it.moveToInbox(key.accountId, key.threadId, from) }
+    when (outcome) {
+        null -> {
+            _state.update { it.copy(listings = before) }
+            return null
+        }
+        ActionOutcome.DONE -> reached(key.accountId)
+        // Offline: it waits on the device and is made once the server can be reached.
+        ActionOutcome.QUEUED -> _state.update { it.copy(isOffline = true) }
+    }
+    if (outcome == ActionOutcome.DONE) loadCachedCounts(key.accountId)
+    val inverse = functions.undoAction(action) ?: return null
+    val removal = Removal(key, inverse, places)
+    show(Toast(if (from == Mailbox.Trash) Toast.What.Restored else Toast.What.MovedToInbox)) { undo(removal) }
+    return removal
+}
+
+/**
+ * Applies an action that takes the thread out, then offers Undo in a toast, as the Mac does.
+ * Null when the engine refused it or it has no inverse.
+ */
+private suspend fun AppModel.removeUndoably(key: ThreadKey, action: ThreadAction, what: Toast.What): Removal? {
+    val places = _state.value.listings.mapNotNull { (listing, value) ->
+        val index = value.threads.indexOfFirst { it.isThread(key, listing) }
+        if (index < 0) null else Removal.Place(listing, index, value.threads[index])
+    }
+    act(key, action, removes = true) ?: return null
+    val inverse = functions.undoAction(action) ?: return null
+    val removal = Removal(key, inverse, places)
+    show(Toast(what)) { undo(removal) }
+    return removal
+}
+
+/**
+ * Undo: the thread is listed where it was at once, and the engine makes the inverse (queued
+ * while offline). Refused, it is taken out again.
+ */
+suspend fun AppModel.undo(removal: Removal) {
+    _state.update { state ->
+        state.copy(listings = removal.places.fold(state.listings) { listings, place ->
+            val listing = listings[place.listing] ?: return@fold listings
+            if (listing.threads.any { it.isThread(removal.key, place.listing) }) return@fold listings
+            val threads = listing.threads.toMutableList().apply { add(minOf(place.index, size), place.row) }
+            listings + (place.listing to listing.copy(threads = threads))
+        })
+    }
+    if (act(removal.key, removal.inverse) == null) remove(removal.key)
 }

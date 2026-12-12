@@ -83,7 +83,7 @@ fun AppModel.removeAccount(id: String) {
                 unread = state.unread - id,
                 totals = state.totals - id,
                 snoozes = state.snoozes - id,
-                threads = state.threads.filterKeys { it.accountId != id },
+                opened = state.opened.filterKeys { it.accountId != id },
             )
         }
         reloadAccounts()

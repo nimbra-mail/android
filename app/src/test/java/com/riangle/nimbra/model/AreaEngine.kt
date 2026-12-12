@@ -93,14 +93,8 @@ class AreaEngine(val base: FakeEngine) : MailEngine by base {
     }
 
     companion object {
-        /** The engine's `people_search_query`, roughly, as its library is not loaded on the JVM. */
-        val functions = object : EngineFunctions {
-            override fun peopleSearchQuery(address: String): String? {
-                val trimmed = address.trim()
-                val plain = Regex("^[^@\\s{}()\"]+@[^@\\s{}()\"]+\\.[^@\\s{}()\".]+$")
-                return if (plain.matches(trimmed)) "with:$trimmed" else null
-            }
-        }
+        /** The engine's free functions, roughly, as its library is not loaded on the JVM ([FakeFunctions]). */
+        val functions: EngineFunctions = FakeFunctions()
 
         /** A model over [engine], its work run at once on the test's scheduler, with [functions]. */
         @OptIn(ExperimentalCoroutinesApi::class)

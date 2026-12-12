@@ -38,6 +38,7 @@ import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.RowPill
 import com.riangle.nimbra.features.inbox.ChromeRow
+import com.riangle.nimbra.features.inbox.ThreadSwipes
 import com.riangle.nimbra.features.inbox.threadSections
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.ListingKey
@@ -73,6 +74,7 @@ fun MailboxListScreen(
     onBack: () -> Unit,
     /** Asks for a label's name and place, or to confirm deleting it, while the edit is set (`LabelEditing`). */
     editLabels: (@Composable (edit: LabelEdit?, done: () -> Unit) -> Unit)? = null,
+    swipes: ThreadSwipes? = null,
 ) {
     val colors = NimbraTheme.colors
     val listing = state.listings[key]
@@ -109,6 +111,8 @@ fun MailboxListScreen(
                             labels = { row -> state.labelNames(row, key.accountId).filter { it != ownLabel } },
                             pill = pill,
                             time = wake(state, key),
+                            swipes = swipes,
+                            accountOf = { row -> row.accountId ?: key.accountId },
                         )
                         if (listing?.nextPage != null) {
                             item(key = "more") {

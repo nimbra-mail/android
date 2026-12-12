@@ -166,21 +166,18 @@ internal fun AppModel.removeFromInboxes(key: ThreadKey) = _state.update { state 
     })
 }
 
-/** Takes a thread out of every listing and Search's results (blocked, its mail elsewhere now). */
-internal fun AppModel.removeEverywhere(key: ThreadKey) = _state.update { state ->
-    state.copy(
-        listings = state.listings.mapValues { (listing, value) -> value.copy(threads = value.threads.filterNot { it.isThread(key, listing) }) },
-        search = state.search.copy(results = state.search.results.filterNot { it.isThread(key, null) }),
-    )
-}
+/** Takes a thread out of every listing, Search's results and the open thread (blocked, its mail elsewhere now). */
+internal fun AppModel.removeEverywhere(key: ThreadKey) = remove(key)
 
-/** Changes a thread's row wherever it is listed, and among Search's results. */
+/** Changes a thread's row wherever it is listed, among Search's results, and in the open thread. */
 internal fun AppModel.changeRow(key: ThreadKey, change: (ThreadRow) -> ThreadRow) = _state.update { state ->
     state.copy(
         listings = state.listings.mapValues { (listing, value) ->
-            value.copy(threads = value.threads.map { if (it.isThread(key, listing)) change(it) else it })
+            if (value.threads.none { it.isThread(key, listing) }) value
+            else value.copy(threads = value.threads.map { if (it.isThread(key, listing)) change(it) else it })
         },
         search = state.search.copy(results = state.search.results.map { if (it.isThread(key, null)) change(it) else it }),
+        opened = state.opened[key]?.let { state.opened + (key to it.copy(row = change(it.row))) } ?: state.opened,
     )
 }
 
@@ -194,12 +191,10 @@ internal fun AppModel.changeRows(accountId: String, change: (ThreadRow) -> Threa
     )
 }
 
-/** The listings and Search's results as they were before a change the engine refused. */
-internal fun AppModel.putBack(before: AppState) =
-    _state.update { it.copy(listings = before.listings, search = it.search.copy(results = before.search.results)) }
-
-private fun ThreadRow.isThread(key: ThreadKey, listing: ListingKey?): Boolean =
-    id == key.threadId && (accountId ?: listing?.accountId) == key.accountId
+/** The listings, Search's results and the open threads as they were before a change the engine refused. */
+internal fun AppModel.putBack(before: AppState) = _state.update {
+    it.copy(listings = before.listings, opened = before.opened, search = it.search.copy(results = before.search.results))
+}
 
 /**
  * Saves the label sheet (New label, Edit label) with the label's whole name [path]

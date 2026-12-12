@@ -206,6 +206,8 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     // Google and Microsoft sign-in pages open in a Custom Tab.
     implementation(libs.androidx.browser)
+    // HTML mail's dark page (algorithmic darkening) on every WebView, not only API 33's.
+    implementation(libs.androidx.webkit)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)
