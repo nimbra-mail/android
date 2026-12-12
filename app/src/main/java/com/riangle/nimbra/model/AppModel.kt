@@ -57,13 +57,6 @@ data class Listing(
 /** A thread of an account. */
 data class ThreadKey(val accountId: String, val threadId: String)
 
-/** Something to tell the person, worded by the screen (strings are resources). */
-sealed interface Notice {
-    data class NotConfigured(val provider: OAuthProvider) : Notice
-    data class Failed(val error: MailError) : Notice
-    data object OtherAddressComing : Notice
-}
-
 /** The app's state, as the iOS app's `AppModel` keeps it. */
 data class AppState(
     val phase: Phase = Phase.Starting,
@@ -97,8 +90,12 @@ data class AppState(
     val isOffline: Boolean = false,
     /** Accounts whose sign-in is gone. */
     val signedOut: Set<String> = emptySet(),
+    /** A sign-in is under way (the provider's page, then the engine finishing it). */
     val isSigningIn: Boolean = false,
-    val notice: Notice? = null,
+    /** The alert, while it is up (what the person did that failed). Dismissing it clears it. */
+    val alert: MailError? = null,
+    /** The add-account sheet, while it is up, and where it starts. */
+    val addingAccount: AddAccountStart? = null,
 ) {
     val account: Account? get() = accounts.firstOrNull { it.id == accountId }
 
@@ -159,8 +156,8 @@ enum class Appearance { System, Light, Dark }
  * [EngineHost] on its own threads; the state changes on the main thread.
  *
  * Errors: [engine] returns null on failure and hands the error to [handle]: offline sets
- * `isOffline` (never a notice), a gone sign-in adds the account to `signedOut`, and
- * `report = true` (what the person did) shows a notice.
+ * `isOffline` (never an alert), a gone sign-in adds the account to `signedOut`, and
+ * `report = true` (what the person did) shows an alert.
  */
 class AppModel(
     private val open: suspend () -> EngineHost,
@@ -182,7 +179,18 @@ class AppModel(
      */
     internal val everyPerAccount = mutableMapOf<Mailbox, UInt>()
 
-    internal data class PendingSignIn(val provider: OAuthProvider, val requestId: String, val scheme: String)
+    /**
+     * A sign-in whose page is out: the provider, the engine's request, the scheme its answer
+     * comes back to, and the account it signs in again (null for a new one). [opened] once
+     * the page is in front, so the app coming back without an answer means it was closed.
+     */
+    internal data class PendingSignIn(
+        val provider: OAuthProvider,
+        val requestId: String,
+        val scheme: String,
+        val accountId: String?,
+        val opened: Boolean = false,
+    )
 
     internal val work: CoroutineScope get() = scope ?: viewModelScope
 
@@ -192,7 +200,7 @@ class AppModel(
             host = try {
                 open()
             } catch (error: Throwable) {
-                _state.update { it.copy(phase = Phase.Failed, notice = Notice.Failed(MailError.from(error))) }
+                _state.update { it.copy(phase = Phase.Failed, alert = MailError.from(error)) }
                 return@launch
             }
             reloadAccounts()
@@ -204,8 +212,6 @@ class AppModel(
             }
         }
     }
-
-    fun dismissNotice() = _state.update { it.copy(notice = null) }
 
     // Errors
 
@@ -220,19 +226,26 @@ class AppModel(
         }
     }
 
-    private fun handle(error: MailError, accountId: String?, report: Boolean) {
+    /** Takes a failure in: the connection, a sign-in that is gone, or an alert. */
+    internal fun handle(error: MailError, accountId: String?, report: Boolean) {
         _state.update { state ->
-            when (error) {
-                MailError.Offline -> state.copy(isOffline = true)
-                is MailError.SignedOut -> {
-                    val gone = error.accountId ?: accountId
-                    state.copy(
-                        signedOut = if (gone != null) state.signedOut + gone else state.signedOut,
-                        notice = if (report) Notice.Failed(error) else state.notice,
-                    )
-                }
-                else -> if (report) state.copy(notice = Notice.Failed(error)) else state
+            if (error == MailError.Offline) {
+                // Offline is shown as a state, never as an alert.
+                return@update state.copy(isOffline = true)
             }
+            val named = when (error) {
+                is MailError.SignedOut -> error.accountId
+                is MailError.NeedsAppPassword -> error.accountId
+                else -> null
+            }
+            val signedOut = if (error is MailError.SignedOut || error is MailError.NeedsAppPassword) {
+                // The engine names the account; null is an address being added, not one listed.
+                val gone = named?.takeIf { id -> state.accounts.any { it.id == id } } ?: accountId
+                if (gone != null) state.signedOut + gone else state.signedOut
+            } else {
+                state.signedOut
+            }
+            state.copy(signedOut = signedOut, alert = if (report) error else state.alert)
         }
     }
 

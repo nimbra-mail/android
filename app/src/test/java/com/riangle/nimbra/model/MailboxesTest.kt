@@ -4,6 +4,7 @@ import com.riangle.nimbra.core.LabelCount
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadPage
@@ -231,7 +232,7 @@ class MailboxesTest {
         engine.failing["moveAccount"] = NimbraException.Failed("Disk full")
         model.moveAccount(1, 0)
         assertEquals(listOf("g1", "g2"), model.state.value.accounts.map { it.id })
-        assertNotNull(model.state.value.notice)
+        assertEquals(MailError.Failed("Disk full"), model.state.value.alert)
     }
 
     // Groups and routes

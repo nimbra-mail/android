@@ -1,0 +1,438 @@
+package com.riangle.nimbra.features.addaccount
+
+import android.view.accessibility.AccessibilityManager
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.autofill.ContentType
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.contentType
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.riangle.nimbra.R
+import com.riangle.nimbra.core.ServerSecurity
+import com.riangle.nimbra.design.FieldRow
+import com.riangle.nimbra.design.GroupCard
+import com.riangle.nimbra.design.GroupFootnote
+import com.riangle.nimbra.design.Icon
+import com.riangle.nimbra.design.NimbraIcon
+import com.riangle.nimbra.design.NimbraTextStyle
+import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.NoticeLink
+import com.riangle.nimbra.design.NoticeRow
+import com.riangle.nimbra.design.PickerRow
+import com.riangle.nimbra.design.PrimaryButton
+import com.riangle.nimbra.design.SectionHeader
+import com.riangle.nimbra.design.SheetLeading
+import com.riangle.nimbra.design.SheetNavBar
+import com.riangle.nimbra.design.outset
+import com.riangle.nimbra.design.text
+import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.ImapSetup
+import com.riangle.nimbra.model.ServerFields
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.android.awaitFrame
+import kotlinx.coroutines.launch
+
+/**
+ * 10 · IMAP setup: the address and password; Finding servers while Nimbra looks for them and
+ * checks the password; the Servers typed in when they cannot be found; and what went wrong
+ * (Error). An address with a JMAP server (Fastmail's) takes an API token in the password's
+ * place, with where to make one; a password (IMAP) stays a choice.
+ *
+ * [onLeave] goes back to the providers, or closes the sheet; [onDone] closes it once the
+ * account was added.
+ */
+@Composable
+fun ImapSetupScreen(model: AppModel, leading: SheetLeading, onLeave: () -> Unit, onDone: () -> Unit) {
+    // The password lives only here and in the engine: never in saved state.
+    val setup = remember { ImapSetup() }
+    val scope = rememberCoroutineScope()
+    val focus = LocalFocusManager.current
+    val context = LocalContext.current
+    val fields = remember { Fields() }
+    var showsPassword by remember { mutableStateOf(false) }
+
+    LaunchedEffect(setup.isDone) { if (setup.isDone) onDone() }
+    LaunchedEffect(Unit) {
+        awaitFrame()
+        fields.email.requestFocus()
+    }
+    BackHandler(enabled = setup.step == ImapSetup.Step.Servers) { setup.backToForm() }
+
+    val submit: () -> Unit = submit@{
+        if (!setup.canSubmit) return@submit
+        focus.clearFocus()
+        scope.launch {
+            setup.submit(model)
+            // TalkBack reads the notice instead, which moving the focus would cut off.
+            val talkBack = context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
+            if (talkBack) return@launch
+            if (setup.step == ImapSetup.Step.Form) {
+                val notice = setup.notice
+                if (notice is ImapSetup.Notice.Refused || notice == ImapSetup.Notice.UseToken) fields.secret.requestFocus()
+            } else if (setup.asksICloudAddress && setup.username.isEmpty()) {
+                // An iCloud+ custom domain: its iCloud address goes in the User name.
+                fields.username.requestFocus()
+            }
+        }
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        val onServers = setup.step == ImapSetup.Step.Servers
+        SheetNavBar(stringResource(R.string.another_address), if (onServers) SheetLeading.Back else leading, {
+            if (onServers) setup.backToForm() else onLeave()
+        })
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+                // Outside the padding: its clip would cut the button's glow.
+                .animateContentSize()
+                .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 40.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            when (setup.step) {
+                ImapSetup.Step.Form -> Form(setup, model, fields, showsPassword, { showsPassword = !showsPassword }, submit)
+                ImapSetup.Step.Servers -> Servers(setup, fields, submit)
+            }
+        }
+    }
+}
+
+/** The fields the screen moves the focus to. */
+private class Fields {
+    val email = FocusRequester()
+    val secret = FocusRequester()
+    val incomingHost = FocusRequester()
+    val incomingPort = FocusRequester()
+    val outgoingHost = FocusRequester()
+    val outgoingPort = FocusRequester()
+    val username = FocusRequester()
+}
+
+// Address and password
+
+@Composable
+private fun ColumnScope.Form(
+    setup: ImapSetup,
+    model: AppModel,
+    fields: Fields,
+    showsPassword: Boolean,
+    onEye: () -> Unit,
+    submit: () -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    var emailFocused by remember { mutableStateOf(false) }
+    GroupCard(Modifier.alpha(if (setup.isChecking) 0.5f else 1f)) {
+        FieldRow(
+            label = stringResource(R.string.imap_email),
+            value = setup.email,
+            onValueChange = { setup.email = it },
+            divider = false,
+            enabled = !setup.isChecking,
+            placeholder = stringResource(R.string.imap_email_prompt),
+            fieldModifier = Modifier
+                .focusRequester(fields.email)
+                .semantics { contentType = ContentType.Username + ContentType.EmailAddress }
+                .onFocusChanged { state ->
+                    // The address is typed: ask whether it has a JMAP server (Fastmail's, say).
+                    if (emailFocused && !state.isFocused) scope.launch { setup.lookUpJmap(model) }
+                    emailFocused = state.isFocused
+                },
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.None,
+                autoCorrectEnabled = false,
+                keyboardType = KeyboardType.Email,
+                imeAction = ImeAction.Next,
+            ),
+            keyboardActions = KeyboardActions(onNext = { fields.secret.requestFocus() }),
+        )
+        SecretRow(setup, fields, showsPassword, onEye, submit)
+    }
+
+    setup.notice?.let { NoticeCard(it, setup.usesToken) }
+    when {
+        setup.usesToken -> TokenHelp()
+        setup.usesJmapPassword && setup.notice == null -> GroupFootnote(stringResource(R.string.imap_jmap_password_footnote))
+        setup.notice == null -> GroupFootnote(stringResource(R.string.imap_password_footnote))
+    }
+
+    Spacer(Modifier.height(8.dp))
+    SignInButton(setup, submit)
+
+    if (!setup.isChecking) {
+        when {
+            setup.usesToken -> TextButton(stringResource(R.string.imap_use_password)) { setup.choosePassword() }
+            setup.usesJmapPassword -> TextButton(stringResource(R.string.imap_use_imap)) { setup.choosePassword() }
+            else -> {
+                val jmap = setup.jmap
+                if (jmap != null && setup.usesPassword) {
+                    val title = if (jmap.fastmail) R.string.imap_use_token else R.string.imap_use_jmap
+                    TextButton(stringResource(title)) { setup.chooseToken() }
+                }
+                TextButton(stringResource(R.string.imap_enter_servers)) {
+                    setup.enterServers()
+                    fields.incomingHost.requestFocusSoon(scope)
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The password, or the API token for an address with a JMAP server: one row, so the focus
+ * stays in it when it turns from one to the other.
+ */
+@Composable
+private fun SecretRow(setup: ImapSetup, fields: Fields, showsPassword: Boolean, onEye: () -> Unit, submit: () -> Unit) {
+    val token = setup.usesToken
+    FieldRow(
+        label = stringResource(if (token) R.string.imap_api_token else R.string.imap_password),
+        value = if (token) setup.token else setup.password,
+        onValueChange = { if (token) setup.token = it else setup.password = it },
+        divider = true,
+        enabled = !setup.isChecking,
+        placeholder = stringResource(R.string.imap_required),
+        // A token is no password to fill in or save.
+        fieldModifier = Modifier
+            .focusRequester(fields.secret)
+            .then(if (token) Modifier else Modifier.semantics { contentType = ContentType.Password }),
+        keyboardOptions = KeyboardOptions(
+            capitalization = KeyboardCapitalization.None,
+            autoCorrectEnabled = false,
+            keyboardType = if (showsPassword) KeyboardType.Text else KeyboardType.Password,
+            imeAction = ImeAction.Go,
+        ),
+        keyboardActions = KeyboardActions(onGo = { submit() }),
+        visualTransformation = if (showsPassword) VisualTransformation.None else PasswordVisualTransformation(),
+        accessory = { EyeButton(token, showsPassword, onEye) },
+    )
+}
+
+/** Shows the password or token as text, and hides it again. */
+@Composable
+internal fun EyeButton(token: Boolean, shown: Boolean, onClick: () -> Unit) {
+    val colors = NimbraTheme.colors
+    val label = stringResource(
+        when {
+            token && shown -> R.string.imap_hide_token
+            token -> R.string.imap_show_token
+            shown -> R.string.imap_hide_password
+            else -> R.string.imap_show_password
+        },
+    )
+    Box(
+        Modifier
+            .padding(start = 12.dp)
+            .outset(12.dp)
+            .size(44.dp)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(NimbraIcon.Eye, tint = if (shown) colors.accent else colors.textSecondary)
+    }
+}
+
+/** Where Fastmail's token comes from (with a link to its token page), and what it needs. */
+@Composable
+private fun TokenHelp() {
+    GroupCard {
+        NoticeRow(
+            icon = NimbraIcon.Key,
+            iconColor = NimbraTheme.colors.accent,
+            text = stringResource(R.string.imap_token_help),
+            textColor = NimbraTheme.colors.textSecondary,
+            link = NoticeLink(
+                stringResource(R.string.imap_make_token),
+                stringResource(R.string.imap_make_token_label),
+                ImapSetup.FASTMAIL_TOKENS,
+            ),
+        )
+    }
+    GroupFootnote(stringResource(R.string.imap_token_footnote))
+}
+
+@Composable
+private fun TextButton(title: String, onClick: () -> Unit) {
+    Text(
+        title,
+        style = NimbraTextStyle.BodyMedium.style,
+        color = NimbraTheme.colors.accent,
+        textAlign = TextAlign.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(vertical = 10.dp),
+    )
+}
+
+// Servers
+
+@Composable
+private fun ColumnScope.Servers(setup: ImapSetup, fields: Fields, submit: () -> Unit) {
+    setup.notice?.let { NoticeCard(it, setup.usesToken) }
+    SectionHeader(stringResource(R.string.imap_incoming), Modifier.fillMaxWidth().padding(start = 4.dp, top = 10.dp))
+    ServerCard(setup, setup.incoming, { setup.incoming = it }, fields.incomingHost, fields.incomingPort)
+    SectionHeader(stringResource(R.string.imap_outgoing), Modifier.fillMaxWidth().padding(start = 4.dp, top = 10.dp))
+    ServerCard(setup, setup.outgoing, { setup.outgoing = it }, fields.outgoingHost, fields.outgoingPort)
+    GroupCard(Modifier.padding(top = 8.dp)) {
+        FieldRow(
+            label = stringResource(R.string.imap_username),
+            value = setup.username,
+            onValueChange = { setup.username = it },
+            divider = false,
+            enabled = !setup.isChecking,
+            placeholder = stringResource(if (setup.asksICloudAddress) R.string.imap_icloud_prompt else R.string.imap_username_prompt),
+            fieldModifier = Modifier.focusRequester(fields.username).semantics { contentType = ContentType.Username },
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.None,
+                autoCorrectEnabled = false,
+                keyboardType = KeyboardType.Email,
+                imeAction = ImeAction.Go,
+            ),
+            keyboardActions = KeyboardActions(onGo = { submit() }),
+        )
+    }
+    Spacer(Modifier.height(4.dp))
+    SignInButton(setup, submit)
+}
+
+@Composable
+private fun ServerCard(
+    setup: ImapSetup,
+    server: ServerFields,
+    onChange: (ServerFields) -> Unit,
+    host: FocusRequester,
+    port: FocusRequester,
+) {
+    GroupCard(Modifier.alpha(if (setup.isChecking) 0.5f else 1f)) {
+        FieldRow(
+            label = stringResource(R.string.imap_server),
+            value = server.host,
+            onValueChange = { onChange(server.copy(host = it)) },
+            divider = false,
+            enabled = !setup.isChecking,
+            placeholder = server.suggestion,
+            fieldModifier = Modifier.focusRequester(host),
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.None,
+                autoCorrectEnabled = false,
+                keyboardType = KeyboardType.Uri,
+                imeAction = ImeAction.Next,
+            ),
+            keyboardActions = KeyboardActions(onNext = { port.requestFocus() }),
+        )
+        FieldRow(
+            label = stringResource(R.string.imap_port),
+            value = if (server.port == 0) "" else server.port.toString(),
+            onValueChange = { typed ->
+                val digits = typed.filter { it.isDigit() }.take(5)
+                onChange(server.copy(port = digits.toIntOrNull() ?: 0))
+            },
+            divider = true,
+            enabled = !setup.isChecking,
+            fieldModifier = Modifier.focusRequester(port),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+        )
+        PickerRow(
+            title = stringResource(R.string.imap_security),
+            selection = server.security,
+            options = listOf(
+                ServerSecurity.TLS to stringResource(R.string.imap_security_tls),
+                ServerSecurity.START_TLS to stringResource(R.string.imap_security_starttls),
+            ),
+            onSelect = { onChange(server.secured(it)) },
+            enabled = !setup.isChecking,
+        )
+    }
+}
+
+// Shared
+
+@Composable
+private fun SignInButton(setup: ImapSetup, submit: () -> Unit) {
+    PrimaryButton(
+        stringResource(if (setup.isChecking) R.string.imap_checking else R.string.imap_sign_in),
+        onClick = submit,
+        enabled = setup.canSubmit,
+    )
+}
+
+/** What the notice says; TalkBack reads it as it changes. */
+@Composable
+private fun NoticeCard(notice: ImapSetup.Notice, usesToken: Boolean) {
+    val colors = NimbraTheme.colors
+    GroupCard(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
+        when (notice) {
+            ImapSetup.Notice.Checking -> NoticeRow(
+                icon = NimbraIcon.Loader,
+                iconColor = colors.accent,
+                text = stringResource(if (usesToken) R.string.imap_checking_token else R.string.imap_checking_password),
+                textColor = colors.textSecondary,
+                spins = true,
+            )
+            ImapSetup.Notice.UseToken -> NoticeRow(NimbraIcon.Key, colors.accent, stringResource(R.string.imap_notice_use_token))
+            ImapSetup.Notice.NotFound -> NoticeRow(NimbraIcon.Alert, colors.accentAmber, stringResource(R.string.imap_not_found))
+            is ImapSetup.Notice.Failed -> NoticeRow(NimbraIcon.Alert, colors.accentRose, notice.message.text())
+            is ImapSetup.Notice.Refused -> NoticeRow(
+                NimbraIcon.Alert,
+                colors.accentRose,
+                notice.refusal.message.text(),
+                link = notice.refusal.appPasswordLink(),
+            )
+        }
+    }
+}
+
+/** Focuses a field the step just put on screen, once it is laid out. */
+private fun FocusRequester.requestFocusSoon(scope: CoroutineScope) {
+    scope.launch {
+        awaitFrame()
+        requestFocus()
+    }
+}

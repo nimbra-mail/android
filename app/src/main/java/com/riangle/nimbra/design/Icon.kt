@@ -16,6 +16,7 @@ import com.riangle.nimbra.R
  */
 enum class NimbraIcon(@DrawableRes val drawable: Int) {
     Activity(R.drawable.ic_activity),
+    Alert(R.drawable.ic_alert),
     Archive(R.drawable.ic_archive),
     Back(R.drawable.ic_back),
     Ban(R.drawable.ic_ban),
@@ -26,11 +27,16 @@ enum class NimbraIcon(@DrawableRes val drawable: Int) {
     Compose(R.drawable.ic_compose),
     Done(R.drawable.ic_done),
     Draft(R.drawable.ic_draft),
+    Eye(R.drawable.ic_eye),
     Forward(R.drawable.ic_forward),
     Inbox(R.drawable.ic_inbox),
+    Key(R.drawable.ic_key),
+    Loader(R.drawable.ic_loader),
+    Lock(R.drawable.ic_lock),
     Mail(R.drawable.ic_mail),
     More(R.drawable.ic_more),
     News(R.drawable.ic_news),
+    Next(R.drawable.ic_next),
     Plus(R.drawable.ic_plus),
     Reply(R.drawable.ic_reply),
     Search(R.drawable.ic_search),
@@ -41,7 +47,9 @@ enum class NimbraIcon(@DrawableRes val drawable: Int) {
     Sun(R.drawable.ic_sun),
     Tag(R.drawable.ic_tag),
     Trash(R.drawable.ic_trash),
+    UpDown(R.drawable.ic_updown),
     Users(R.drawable.ic_users),
+    X(R.drawable.ic_x),
 }
 
 /** A glyph in [tint] (the text color it stands beside), decorative unless labelled. */

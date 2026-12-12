@@ -1,36 +1,129 @@
 package com.riangle.nimbra.engine
 
+import androidx.annotation.StringRes
+import com.riangle.nimbra.R
+import com.riangle.nimbra.core.AppPasswordProvider
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.model.Words
 
 /**
- * What the app shows for a failed engine call, as the iOS app's `MailError`: signed out,
- * offline, not found, the secret store, a sign-in this build has no client id for, and the
- * engine's own words for the rest. Never carries a secret.
+ * What went wrong, in the states the app shows, as the iOS app's `MailError`: the engine's
+ * `NimbraException`, and what only the app knows (a sign-in this build has no client id for,
+ * the app's own words). Never carries a secret.
  */
 sealed class MailError : Exception() {
-    /** The sign-in is gone (revoked, expired, a changed password); null for a new address. */
+    /**
+     * The account's sign-in is gone (revoked, expired, a password changed): sign in again.
+     * Null when it is the address being added that did not take the password or sign-in.
+     */
     data class SignedOut(val accountId: String?) : MailError()
+
+    /**
+     * As [SignedOut], for a password the provider takes only as an app password: a Google
+     * account's own password once 2-Step Verification is on, and Yahoo's and AOL's always.
+     */
+    data class NeedsAppPassword(val accountId: String?, val provider: AppPasswordProvider) : MailError()
+
+    /** No connection to the server. */
     data object Offline : MailError()
+
+    /** The thread, message, draft or label is gone. */
     data object NotFound : MailError()
+
+    /** The change feed is too old: the mailbox is listed afresh. */
+    data object HistoryExpired : MailError()
+
+    /** Deleting for good needs one more permission from Google. */
+    data object NeedsFullAccess : MailError()
+
     /** The mail service asked to slow down, and kept asking. Nothing was changed. */
     data object Busy : MailError()
-    /** The secret store refused (the Android Keystore). */
+
+    /** The secret store (the Android Keystore) could not be read. Never "signed out". */
     data object SecretStore : MailError()
-    /** This build has no client id for the provider. */
-    data object NotConfigured : MailError()
+
+    /** What was asked is not valid. The engine's words, made to be shown. */
+    data class Invalid(val reason: String) : MailError()
+
+    /** Anything else. The engine's words, made to be shown. */
     data class Failed(val reason: String) : MailError()
 
+    /** What the app itself says went wrong, as a string resource ("Nimbra is still opening."). */
+    data class Worded(@param:StringRes val text: Int) : MailError()
+
+    /** This build has no client id for the provider (`local.properties`). */
+    data class NotConfigured(val provider: OAuthProvider) : MailError()
+
+    /**
+     * Push needs one more permission from the account's sign-in (made before Nimbra asked
+     * for push): sign in again. The account itself still works.
+     */
+    data class NeedsConsent(val accountId: String?) : MailError()
+
+    /** This kind of account cannot do it (push for an account with its own servers). */
+    data object Unsupported : MailError()
+
+    /** The push server does not know this device: register it again. */
+    data object UnknownDevice : MailError()
+
+    /** The push server refused this device's key: make a new device id and secret. */
+    data object DeviceRejected : MailError()
+
+    /** The alert's title. */
+    @get:StringRes
+    val title: Int
+        get() = when (this) {
+            is SignedOut, is NeedsAppPassword -> R.string.error_title_signed_out
+            is NotConfigured -> R.string.error_title_not_configured
+            Offline -> R.string.error_title_offline
+            else -> R.string.error_title_failed
+        }
+
+    /** One or two sentences for an alert or a notice row. */
+    val words: Words
+        get() = when (this) {
+            is SignedOut, is NeedsAppPassword -> Words.Resource(R.string.error_signed_out)
+            Offline -> Words.Resource(R.string.error_offline)
+            NotFound -> Words.Resource(R.string.error_not_found)
+            HistoryExpired -> Words.Resource(R.string.error_history_expired)
+            NeedsFullAccess -> Words.Resource(R.string.error_needs_full_access)
+            Busy -> Words.Resource(R.string.error_busy)
+            SecretStore -> Words.Resource(R.string.error_secret_store)
+            is Invalid -> Words.Verbatim(reason)
+            is Failed -> Words.Verbatim(reason)
+            is Worded -> Words.Resource(text)
+            is NeedsConsent -> Words.Resource(R.string.error_needs_consent)
+            Unsupported -> Words.Resource(R.string.error_unsupported)
+            UnknownDevice, DeviceRejected -> Words.Resource(R.string.error_failed)
+            is NotConfigured -> when (provider) {
+                OAuthProvider.Google -> Words.Resource(R.string.sign_in_google_not_set_up)
+                OAuthProvider.Microsoft -> Words.Resource(R.string.sign_in_microsoft_not_set_up)
+            }
+        }
+
+    /** Where making an app password is explained, for the provider that asked for one. */
+    val appPasswordHelp: String?
+        get() = (this as? NeedsAppPassword)?.provider?.helpUrl
+
     companion object {
+        /** Maps what an engine call threw. Engine messages never carry a secret. */
         fun from(error: Throwable): MailError = when (error) {
             is MailError -> error
             is NimbraException.SignedOut -> SignedOut(error.accountId)
+            is NimbraException.NeedsAppPassword -> NeedsAppPassword(error.accountId, error.provider)
             is NimbraException.Offline -> Offline
             is NimbraException.NotFound -> NotFound
+            is NimbraException.HistoryExpired -> HistoryExpired
+            is NimbraException.NeedsFullAccess -> NeedsFullAccess
             is NimbraException.Busy -> Busy
             is NimbraException.Keychain -> SecretStore
+            is NimbraException.Invalid -> Invalid(error.reason)
             is NimbraException.Failed -> Failed(error.reason)
-            is NimbraException.Invalid -> Failed(error.reason)
-            else -> Failed(error.message.orEmpty())
+            is NimbraException.NeedsConsent -> NeedsConsent(error.accountId)
+            is NimbraException.Unsupported -> Unsupported
+            is NimbraException.UnknownDevice -> UnknownDevice
+            is NimbraException.DeviceRejected -> DeviceRejected
+            else -> Worded(R.string.error_failed)
         }
     }
 }

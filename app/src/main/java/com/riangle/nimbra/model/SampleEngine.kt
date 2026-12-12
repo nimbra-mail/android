@@ -3,24 +3,31 @@ package com.riangle.nimbra.model
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.AllInboxesPage
+import com.riangle.nimbra.core.AppPasswordProvider
+import com.riangle.nimbra.core.Discovery
+import com.riangle.nimbra.core.JmapDiscovery
 import com.riangle.nimbra.core.LabelCount
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
+import com.riangle.nimbra.core.MailServers
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.SnoozedThread
+import com.riangle.nimbra.core.SignInRequest
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadPage
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.core.knownServers
 import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.engine.unsupportedEngine
 
 /**
  * [SampleData] served as the engine would, for previews, tests and the demo launch. No
- * network, no disk: what changes (the accounts' order) is kept in memory. Calls it does not
- * override throw `NotConfigured` ([unsupportedEngine]).
+ * network, no disk: what changes (the accounts' order, the default, a removed account) is kept
+ * in memory. Calls it does not override throw `Unsupported` ([unsupportedEngine]). Signing in
+ * is not possible on it: adding an account says so, as the real engine would refuse a password.
  */
 class SampleEngine(
     private val items: List<SampleData.Item> = SampleData.mail(),
@@ -46,6 +53,52 @@ class SampleEngine(
         list.add(minOf(to.toInt(), list.size), account)
         accounts = list
     }
+
+    override fun setDefaultAccount(accountId: String) = synchronized(lock) {
+        if (accounts.none { it.id == accountId }) throw NimbraException.Invalid(UNKNOWN_ACCOUNT)
+        accounts = accounts.map { it.copy(isDefault = it.id == accountId) }
+    }
+
+    override fun removeAccount(accountId: String) = synchronized(lock) {
+        accounts = accounts.filter { it.id != accountId }
+    }
+
+    override fun beginGoogleSignIn(redirectUri: String, accountId: String?, fullAccess: Boolean): SignInRequest = throw noSignIn()
+
+    override fun beginMicrosoftSignIn(redirectUri: String, accountId: String?, hint: String?): SignInRequest = throw noSignIn()
+
+    override fun finishGoogleSignIn(requestId: String, callbackUrl: String): Account = throw noSignIn()
+
+    override fun finishMicrosoftSignIn(requestId: String, callbackUrl: String): Account = throw noSignIn()
+
+    override fun cancelSignIn(requestId: String) {}
+
+    /** The engine's well-known providers (no network); any other address is typed in. */
+    override fun discoverServers(email: String): Discovery = knownServers(email) ?: Discovery.Unknown
+
+    /**
+     * What Gmail says to a Google account's own password, and Yahoo and AOL to any password,
+     * for the demo's Google, Yahoo and AOL addresses; no sign-in for the rest.
+     */
+    override fun addImapAccount(email: String, servers: MailServers, password: String): Account {
+        val provider = appPasswordProvider(knownServers(email))
+        if (provider != null) throw NimbraException.NeedsAppPassword(null, provider)
+        throw noSignIn()
+    }
+
+    override fun updateImapPassword(accountId: String, password: String): Account = throw noSignIn()
+
+    /** Fastmail for its own domains, as the engine knows them without the network; no other. */
+    override fun discoverJmap(email: String): JmapDiscovery? =
+        if (isFastmailAddress(email)) JmapDiscovery(FASTMAIL_SESSION, fastmail = true) else null
+
+    override fun addJmapAccount(email: String, sessionUrl: String, token: String): Account = throw noSignIn()
+
+    override fun addJmapPasswordAccount(email: String, sessionUrl: String, password: String, login: String?): Account =
+        throw noSignIn()
+
+    override fun updateJmapToken(accountId: String, token: String): Account = throw noSignIn()
+
 
     // Mailboxes
 
@@ -145,6 +198,39 @@ class SampleEngine(
             threads = rows,
             unread = accounts().map { LabelCount(it.id, (unread[it.id]?.size ?: 0).toUInt(), 0u) },
             failedAccounts = 0u,
+        )
+    }
+
+    companion object {
+        private const val UNKNOWN_ACCOUNT = "There is no such account here."
+        private const val NO_SIGN_IN = "The sample mail has no sign-in."
+        private const val FASTMAIL_SESSION = "https://api.fastmail.com/jmap/session"
+
+        private fun noSignIn() = NimbraException.Failed(NO_SIGN_IN)
+
+        /** The provider whose servers take only an app password, for a known address. */
+        private fun appPasswordProvider(discovery: Discovery?): AppPasswordProvider? = when (discovery) {
+            is Discovery.Google -> AppPasswordProvider.GOOGLE
+            is Discovery.Servers -> when (discovery.servers.imap.host) {
+                "imap.mail.yahoo.com" -> AppPasswordProvider.YAHOO
+                "imap.aol.com" -> AppPasswordProvider.AOL
+                else -> null
+            }
+            else -> null
+        }
+
+        /** An address on one of Fastmail's own domains, as the engine's `discover_jmap` lists them. */
+        fun isFastmailAddress(email: String): Boolean {
+            val at = email.lastIndexOf('@')
+            if (at < 0) return false
+            val domain = email.substring(at + 1).trim().lowercase().trimEnd('.')
+            return domain in fastmailDomains
+        }
+
+        private val fastmailDomains = setOf(
+            "fastmail.com", "fastmail.fm", "fastmail.cn", "fastmail.co.uk", "fastmail.com.au", "fastmail.de",
+            "fastmail.es", "fastmail.in", "fastmail.jp", "fastmail.net", "fastmail.nl", "fastmail.org",
+            "fastmail.se", "fastmail.to", "fastmail.tw", "fastmail.uk", "fastmail.us", "messagingengine.com",
         )
     }
 

@@ -1,27 +1,19 @@
 package com.riangle.nimbra.model
 
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
+import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
-import com.riangle.nimbra.core.MailThread
-import com.riangle.nimbra.core.Mailbox
-import com.riangle.nimbra.core.SplitCategory
-import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.core.Discovery
+import com.riangle.nimbra.core.JmapDiscovery
+import com.riangle.nimbra.core.MailServers
 import com.riangle.nimbra.engine.EngineHost
 import com.riangle.nimbra.engine.MailError
-import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.engine.OAuthProvider
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-// Accounts and signing in (iOS: AppModel+Accounts.swift).
+// Accounts (iOS: AppModel+Accounts.swift): listing them, the one shown, signing in with
+// Google or Microsoft, adding one with its own servers, the default and removing one.
 
 /**
  * The accounts as the engine has them, in its order, with each one's mailboxes and counts
@@ -66,41 +58,109 @@ fun AppModel.setInboxMergesAccounts(merges: Boolean) {
     if (merges != before && _state.value.phase == Phase.SignedIn) showInbox()
 }
 
-/** "Use another address": IMAP setup comes next on Android. */
-fun AppModel.useOtherAddress() = _state.update { it.copy(notice = Notice.OtherAddressComing) }
-
 /**
- * Signs in with Google or Microsoft on the provider's own page: asks the engine for the
- * page, and hands it to the screen to open. [finishSignIn] takes the page's answer.
+ * Settings, Composing, Send new messages from: the account a new message is from where no
+ * single account is shown, as on the Mac.
  */
-fun AppModel.signIn(provider: OAuthProvider) {
-    val host = host ?: return
-    val redirect = host.oauth.redirect(provider)
-    if (redirect == null) {
-        _state.update { it.copy(notice = Notice.NotConfigured(provider)) }
-        return
-    }
+fun AppModel.sendNewMessagesFrom(id: String) {
     work.launch {
-        _state.update { it.copy(isSigningIn = true) }
-        pending?.let { old -> engine(null) { it.cancelSignIn(old.requestId) } }
-        pending = null
-        val request = engine(null, report = true) { engine ->
-            when (provider) {
-                OAuthProvider.Google -> engine.beginGoogleSignIn(redirect.uri, null, false)
-                OAuthProvider.Microsoft -> engine.beginMicrosoftSignIn(redirect.uri, null, null)
-            }
-        }
-        _state.update { it.copy(isSigningIn = false) }
-        if (request != null) {
-            pending = AppModel.PendingSignIn(provider, request.id, redirect.scheme)
-            _pages.send(request.url)
-        }
+        engine(id, report = true) { it.setDefaultAccount(id) }
+        reloadAccounts()
     }
 }
 
 /**
+ * Removes an account from this device: its sign-in, its stored mail and signatures. Nothing
+ * changes on the server. Back to Welcome after the last one.
+ */
+fun AppModel.removeAccount(id: String) {
+    work.launch {
+        engine(id, report = true) { it.removeAccount(id) } ?: return@launch
+        _state.update { state ->
+            state.copy(
+                listings = state.listings.filterKeys { it.accountId != id },
+                mailboxes = state.mailboxes - id,
+                unread = state.unread - id,
+                totals = state.totals - id,
+                snoozes = state.snoozes - id,
+                threads = state.threads.filterKeys { it.accountId != id },
+            )
+        }
+        reloadAccounts()
+        if (_state.value.accounts.isEmpty()) {
+            _state.update { it.copy(phase = Phase.Welcome) }
+        } else {
+            showInbox()
+        }
+    }
+}
+
+/** An account that signs in with an API token: a JMAP account on Fastmail's own server. */
+val Account.isFastmail: Boolean get() = kind == AccountKind.JMAP && fastmail
+
+// Signing in
+
+/**
+ * Signs in with Google or Microsoft on the provider's own page, and adds the account (or
+ * signs [again] in again): asks the engine for the page, and hands it to the activity to
+ * open in a Custom Tab. [finishSignIn] takes the page's answer, [signInPageClosed] the page
+ * closed without one. A failure is in `alert`, and closing the page is not one. [fullAccess]
+ * asks Google for full mail access too (deleting for good needs it).
+ */
+fun AppModel.signIn(provider: OAuthProvider, again: String? = null, fullAccess: Boolean = false) {
+    val host = host ?: return
+    val redirect = host.oauth.redirect(provider)
+    if (redirect == null) {
+        _state.update { it.copy(alert = MailError.NotConfigured(provider)) }
+        return
+    }
+    work.launch {
+        pending?.let { old -> engine(null) { it.cancelSignIn(old.requestId) } }
+        pending = null
+        _state.update { it.copy(isSigningIn = true) }
+        val request = engine(again, report = true) { engine ->
+            when (provider) {
+                OAuthProvider.Google -> engine.beginGoogleSignIn(redirect.uri, again, fullAccess)
+                OAuthProvider.Microsoft -> engine.beginMicrosoftSignIn(redirect.uri, again, null)
+            }
+        }
+        if (request == null) {
+            _state.update { it.copy(isSigningIn = false) }
+            return@launch
+        }
+        pending = AppModel.PendingSignIn(provider, request.id, redirect.scheme, again)
+        _pages.send(request.url)
+    }
+}
+
+/** The sign-in page is in front: the app coming back without an answer means it was closed. */
+fun AppModel.signInPageOpened() {
+    pending = pending?.copy(opened = true)
+}
+
+/**
+ * The app is back in front. With a sign-in page out and no answer from it, the person
+ * closed it: the sign-in is cancelled, which is no failure.
+ */
+fun AppModel.signInPageClosed() {
+    val waiting = pending?.takeIf { it.opened } ?: return
+    pending = null
+    _state.update { it.copy(isSigningIn = false) }
+    work.launch { engine(null) { it.cancelSignIn(waiting.requestId) } }
+}
+
+/** The sign-in page could not open (no browser): cancelled, and said so. */
+fun AppModel.signInPageFailed() {
+    val waiting = pending ?: return
+    pending = null
+    _state.update { it.copy(isSigningIn = false, alert = MailError.Worded(R.string.sign_in_page_failed)) }
+    work.launch { engine(null) { it.cancelSignIn(waiting.requestId) } }
+}
+
+/**
  * The provider's page came back to the app ([callback], the redirect with its answer).
- * Taken only while a sign-in started here waits for that scheme, and only once.
+ * Taken only while a sign-in started here waits for that scheme, and only once. The
+ * add-account sheet closes once the account is in.
  */
 fun AppModel.finishSignIn(callback: String) {
     val waiting = pending ?: return
@@ -108,7 +168,7 @@ fun AppModel.finishSignIn(callback: String) {
     pending = null
     work.launch {
         _state.update { it.copy(isSigningIn = true) }
-        val added = engine(null, report = true) { engine ->
+        val added = engine(waiting.accountId, report = true) { engine ->
             when (waiting.provider) {
                 OAuthProvider.Google -> engine.finishGoogleSignIn(waiting.requestId, callback)
                 OAuthProvider.Microsoft -> engine.finishMicrosoftSignIn(waiting.requestId, callback)
@@ -116,9 +176,9 @@ fun AppModel.finishSignIn(callback: String) {
         }
         _state.update { it.copy(isSigningIn = false) }
         if (added != null) {
-            reloadAccounts()
-            _state.update { it.copy(phase = Phase.SignedIn, accountId = added.id, split = null) }
-            showInbox()
+            reached(added.id)
+            _state.update { it.copy(addingAccount = null) }
+            accountAdded(added)
         }
     }
 }
@@ -135,6 +195,122 @@ fun AppModel.showInboxOf(accountId: String?) {
         } else {
             it.copy(inboxMergesAccounts = false, accountId = accountId, split = if (accountId == it.accountId) it.split else null)
         }
+    }
+    showInbox()
+}
+
+// Another address
+
+/** Finds an address's servers: the well-known providers, then autoconfig and MX records. Network. */
+suspend fun AppModel.discoverServers(email: String): Discovery {
+    val host = opened()
+    val address = email.trim()
+    return host.call { it.discoverServers(address) }
+}
+
+/** Adds an account with its own servers once both take the password. Network. */
+suspend fun AppModel.addImapAccount(email: String, servers: MailServers, password: String) {
+    val host = opened()
+    val address = email.trim()
+    val added = host.call { it.addImapAccount(address, servers, password) }
+    _state.update { it.copy(isOffline = false) }
+    accountAdded(added)
+}
+
+/**
+ * Signs in again an account with its own servers: a new password, checked with both
+ * servers. Null when it took; else what to tell the person (a refused password keeps the
+ * old one). Network.
+ */
+suspend fun AppModel.updateImapPassword(accountId: String, password: String): PasswordRefusal? {
+    val host = host ?: return PasswordRefusal(Words.Resource(R.string.still_opening))
+    try {
+        host.call { it.updateImapPassword(accountId, password) }
+    } catch (error: MailError) {
+        if (error == MailError.Offline) _state.update { it.copy(isOffline = true) }
+        return PasswordRefusal.of(error)
+    }
+    reached(accountId)
+    refreshAccount(accountId)
+    return null
+}
+
+/**
+ * Where an address's JMAP session is (Fastmail's, or the domain's own), null when it has none
+ * or it could not be asked: then the address is added over IMAP. Network (none for
+ * Fastmail's own domains).
+ */
+suspend fun AppModel.discoverJmap(email: String): JmapDiscovery? {
+    val host = host ?: return null
+    val address = email.trim()
+    return try {
+        host.call { it.discoverJmap(address) }
+    } catch (_: MailError) {
+        null
+    }
+}
+
+/** Adds a JMAP account once its server takes the API token. Network. */
+suspend fun AppModel.addJmapAccount(email: String, discovery: JmapDiscovery, token: String) {
+    val host = opened()
+    val address = email.trim()
+    val trimmed = token.trim()
+    val added = host.call { it.addJmapAccount(address, discovery.sessionUrl, trimmed) }
+    _state.update { it.copy(isOffline = false) }
+    accountAdded(added)
+}
+
+/**
+ * Adds a JMAP account on a server other than Fastmail's with its password (or an API key,
+ * where the server makes them). The password is kept as typed. Network.
+ */
+suspend fun AppModel.addJmapPasswordAccount(email: String, discovery: JmapDiscovery, password: String) {
+    val host = opened()
+    val address = email.trim()
+    val added = host.call { it.addJmapPasswordAccount(address, discovery.sessionUrl, password, null) }
+    _state.update { it.copy(isOffline = false) }
+    accountAdded(added)
+}
+
+/**
+ * Signs in again a JMAP account with a new API token (Fastmail's), or its password or an API
+ * key (any other server's, kept as typed). Null when it took; else what to tell the person
+ * (a refused one keeps the old one). Network.
+ */
+suspend fun AppModel.updateJmapToken(accountId: String, token: String): PasswordRefusal? {
+    val host = host ?: return PasswordRefusal(Words.Resource(R.string.still_opening))
+    val fastmail = _state.value.accounts.firstOrNull { it.id == accountId }?.isFastmail ?: true
+    val given = if (fastmail) token.trim() else token
+    try {
+        host.call { it.updateJmapToken(accountId, given) }
+    } catch (error: MailError) {
+        if (error == MailError.Offline) _state.update { it.copy(isOffline = true) }
+        return if (fastmail) PasswordRefusal.token(error) else PasswordRefusal.of(error)
+    }
+    reached(accountId)
+    refreshAccount(accountId)
+    return null
+}
+
+/** The engine, or the words for an app still opening it. */
+private fun AppModel.opened(): EngineHost = host ?: throw MailError.Worded(R.string.still_opening)
+
+/** An account signed in again: its inbox brought up to date. */
+private suspend fun AppModel.refreshAccount(accountId: String) {
+    val split = _state.value.split.takeIf { _state.value.accountId == accountId }
+    refresh(ListingKey(accountId, inboxMailbox(split)))
+}
+
+/** A new account (or one signed in again): listed, shown, and brought up to date. */
+private suspend fun AppModel.accountAdded(added: Account) {
+    _state.update { it.copy(signedOut = it.signedOut - added.id) }
+    reloadAccounts()
+    _state.update { state ->
+        state.copy(
+            accountId = added.id,
+            split = if (state.accountId == added.id) state.split else null,
+            phase = Phase.SignedIn,
+        )
     }
     showInbox()
 }

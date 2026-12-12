@@ -1,5 +1,6 @@
 package com.riangle.nimbra
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -24,15 +25,21 @@ import com.riangle.nimbra.app.NimbraApp
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.engine.EngineHost
 import com.riangle.nimbra.engine.OAuthConfig
+import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.SampleEngine
+import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.finishSignIn
+import com.riangle.nimbra.model.signInPageClosed
+import com.riangle.nimbra.model.signInPageFailed
+import com.riangle.nimbra.model.signInPageOpened
 import kotlinx.coroutines.launch
 
 /**
  * The app's one activity. Opens the engine (or, in a debug build launched with
  * `--ez signedIn true`, the sample mail for screenshots), shows [NimbraApp], opens sign-in
- * pages in a Custom Tab and takes their answers back (the redirect's intent filters).
+ * pages in a Custom Tab and takes their answers back (the redirect's intent filters), or
+ * their closing without one.
  */
 class MainActivity : ComponentActivity() {
     private val model: AppModel by viewModels { factory(demo = BuildConfig.DEBUG && intent.getBooleanExtra(DEMO, false)) }
@@ -45,6 +52,7 @@ class MainActivity : ComponentActivity() {
             model.pages.collect { url -> openSignInPage(Uri.parse(url)) }
         }
         intent?.data?.let { model.finishSignIn(it.toString()) }
+        if (savedInstanceState == null) presentAtLaunch()?.let { model.addAccount(it) }
         setContent {
             val appearance by model.state.map { it.appearance }.collectAsStateWithLifecycle(Appearance.System)
             val dark = when (appearance) {
@@ -66,10 +74,37 @@ class MainActivity : ComponentActivity() {
         intent.data?.let { model.finishSignIn(it.toString()) }
     }
 
+    /** Back in front: a sign-in page that sent no answer (onNewIntent comes first) was closed. */
+    override fun onResume() {
+        super.onResume()
+        model.signInPageClosed()
+    }
+
     /** Only the providers' own https pages, in a Custom Tab (the browser's, not a web view). */
     private fun openSignInPage(page: Uri) {
-        if (page.scheme != "https") return
-        CustomTabsIntent.Builder().setShowTitle(true).build().launchUrl(this, page)
+        if (page.scheme != "https") {
+            model.signInPageFailed()
+            return
+        }
+        try {
+            CustomTabsIntent.Builder().setShowTitle(true).build().launchUrl(this, page)
+            model.signInPageOpened()
+        } catch (_: ActivityNotFoundException) {
+            model.signInPageFailed()
+        }
+    }
+
+    /**
+     * Debug builds open a sheet straight away, for screenshots: `--es present add-account`
+     * (09 · Add account) or `--es present other-address` (10 · IMAP setup).
+     */
+    private fun presentAtLaunch(): AddAccountStart? {
+        if (!BuildConfig.DEBUG) return null
+        return when (intent.getStringExtra(PRESENT)) {
+            "add-account" -> AddAccountStart.Providers
+            "other-address" -> AddAccountStart.OtherAddress
+            else -> null
+        }
     }
 
     private fun factory(demo: Boolean): ViewModelProvider.Factory {
@@ -90,5 +125,8 @@ class MainActivity : ComponentActivity() {
     private companion object {
         /** `adb shell am start -n com.riangle.nimbra/.MainActivity --ez signedIn true` */
         const val DEMO = "signedIn"
+
+        /** `--es present add-account` or `other-address` (debug builds). */
+        const val PRESENT = "present"
     }
 }

@@ -43,11 +43,12 @@ Nimbra for Android has just started. It runs [nimbra-core](https://github.com/ni
 
 - **The real engine on the phone.** nimbra-core built for Android (arm64 and x86_64) and called through its Kotlin bindings, with sign-ins sealed by the Android Keystore and lookups through the system's DNS.
 - **Google and Microsoft sign-in** on their own pages, in a Custom Tab, for builds made with client ids.
+- **Any other address.** IMAP accounts with their servers found (or typed in), Fastmail with an API token and other JMAP servers with the password, and app passwords explained where a provider asks for one.
 - **Split inbox.** A Gmail account's Primary, Updates, Promotions and Social as chips, each with its unread count, and threads under Today and Earlier.
 - **Threads.** The subject in Geist, then each message with its sender, time and text.
 - **Nimbra's look.** The Figma file's colors, Geist and Instrument Serif, the kit's Lucide icons, light and dark.
 
-Next, in the order the iOS app has them: other addresses (IMAP and JMAP), the tab bar and Mailboxes, actions and swipes, Compose and sending, snooze, search, settings, notifications. Each one ports the iOS app's behaviour and copy, so the apps stay in step.
+Next, in the order the iOS app has them: actions and swipes, Compose and sending, snooze, search, settings, notifications. Each one ports the iOS app's behaviour and copy, so the apps stay in step.
 
 ## Get it
 

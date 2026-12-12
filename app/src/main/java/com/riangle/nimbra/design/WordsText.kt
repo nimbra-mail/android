@@ -1,0 +1,12 @@
+package com.riangle.nimbra.design
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.riangle.nimbra.model.Words
+
+/** The text of words the model handed over: a string resource, or text as it came. */
+@Composable
+fun Words.text(): String = when (this) {
+    is Words.Resource -> stringResource(id, *args.toTypedArray())
+    is Words.Verbatim -> text
+}

@@ -3,44 +3,47 @@ package com.riangle.nimbra.app
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riangle.nimbra.R
+import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
-import com.riangle.nimbra.design.TabBarMeasures
+import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.MailError
-import com.riangle.nimbra.engine.OAuthProvider
+import com.riangle.nimbra.features.addaccount.AddAccountSheet
 import com.riangle.nimbra.features.welcome.WelcomeScreen
+import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
-import com.riangle.nimbra.model.Notice
 import com.riangle.nimbra.model.Phase
 import com.riangle.nimbra.model.signIn
-import com.riangle.nimbra.model.useOtherAddress
+import com.riangle.nimbra.model.addAccount
+import com.riangle.nimbra.model.closeAddAccount
+import com.riangle.nimbra.model.dismissAlert
+import kotlinx.coroutines.launch
 
-/** The root: Welcome until there is an account, then the tabs (iOS: RootView). */
+/**
+ * The root: Welcome until there is an account, then the tabs (iOS: RootView); the
+ * add-account sheet and alerts over them.
+ */
 @Composable
 fun NimbraApp(model: AppModel) {
     val state by model.state.collectAsStateWithLifecycle()
-    val snackbar = remember { SnackbarHostState() }
-    val context = LocalContext.current
-
-    LaunchedEffect(state.notice) {
-        val notice = state.notice ?: return@LaunchedEffect
-        snackbar.showSnackbar(context.getString(notice.text()))
-        model.dismissNotice()
-    }
 
     Box(Modifier.fillMaxSize().background(NimbraTheme.colors.bgList)) {
         when (state.phase) {
@@ -50,29 +53,55 @@ fun NimbraApp(model: AppModel) {
             Phase.Welcome -> WelcomeScreen(
                 isSigningIn = state.isSigningIn,
                 onSignIn = { model.signIn(it) },
-                onOtherAddress = { model.useOtherAddress() },
+                onOtherAddress = { model.addAccount(AddAccountStart.OtherAddress) },
             )
             Phase.SignedIn -> MainTabs(model, state)
         }
-        // Notices sit just above the tab bar.
-        val aboveTabs = if (state.phase == Phase.SignedIn) TabBarMeasures.height + TabBarMeasures.bottomGap else 0.dp
-        SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = aboveTabs))
+    }
+    state.addingAccount?.let { start -> AddAccount(model, start, state.isSigningIn) }
+    state.alert?.let { error -> Alert(error) { model.dismissAlert() } }
+}
+
+/**
+ * The add-account sheet: Material's, full height, as the iOS app's large sheet. Its handle
+ * sits over the page, as iOS's drag indicator does, so the page's glow reaches the top.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AddAccount(model: AppModel, start: AddAccountStart, isSigningIn: Boolean) {
+    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val scope = rememberCoroutineScope()
+    val close: () -> Unit = {
+        scope.launch { sheet.hide() }.invokeOnCompletion { model.closeAddAccount() }
+    }
+    ModalBottomSheet(
+        onDismissRequest = { model.closeAddAccount() },
+        sheetState = sheet,
+        containerColor = NimbraTheme.colors.surfaceRaised,
+        contentColor = NimbraTheme.colors.textPrimary,
+        dragHandle = null,
+    ) {
+        Box(Modifier.fillMaxSize().statusBarsPadding()) {
+            AddAccountSheet(model, start, isSigningIn, close)
+            BottomSheetDefaults.DragHandle(
+                Modifier.align(Alignment.TopCenter).offset(y = (-16).dp),
+                color = NimbraTheme.colors.textFaint,
+            )
+        }
     }
 }
 
-private fun Notice.text(): Int = when (this) {
-    is Notice.NotConfigured -> when (provider) {
-        OAuthProvider.Google -> R.string.sign_in_google_not_set_up
-        OAuthProvider.Microsoft -> R.string.sign_in_microsoft_not_set_up
-    }
-    Notice.OtherAddressComing -> R.string.other_address_coming
-    is Notice.Failed -> when (error) {
-        MailError.Offline -> R.string.error_offline
-        is MailError.SignedOut -> R.string.error_signed_out
-        MailError.NotFound -> R.string.error_not_found
-        MailError.Busy -> R.string.error_busy
-        MailError.SecretStore -> R.string.error_secret_store
-        MailError.NotConfigured -> R.string.error_not_configured
-        is MailError.Failed -> R.string.error_failed
-    }
+/** What the person did that failed: the error's title and words, and OK. */
+@Composable
+private fun Alert(error: MailError, onDismiss: () -> Unit) {
+    val colors = NimbraTheme.colors
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(onDismiss) { Text(stringResource(R.string.ok), style = NimbraTextStyle.BodyMedium.style, color = colors.accent) }
+        },
+        title = { Text(stringResource(error.title), style = NimbraTextStyle.Headline.style, color = colors.textPrimary) },
+        text = { Text(error.words.text(), style = NimbraTextStyle.Subhead.style, color = colors.textSecondary) },
+        containerColor = colors.surfaceRaised,
+    )
 }

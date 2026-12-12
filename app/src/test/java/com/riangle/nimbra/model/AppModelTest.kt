@@ -2,6 +2,7 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.engine.EngineHost
+import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.engine.OAuthConfig
 import com.riangle.nimbra.engine.OAuthProvider
 import kotlinx.coroutines.Dispatchers
@@ -53,7 +54,7 @@ class AppModelTest {
         val model = model(this)
         model.start()
         model.signIn(OAuthProvider.Google)
-        assertEquals(Notice.NotConfigured(OAuthProvider.Google), model.state.value.notice)
+        assertEquals(MailError.NotConfigured(OAuthProvider.Google), model.state.value.alert)
     }
 
     @Test fun ignoresARedirectNobodyWaitsFor() = runTest {
@@ -61,6 +62,6 @@ class AppModelTest {
         model.start()
         model.finishSignIn("msauth.com.riangle.nimbra://auth?code=forged")
         assertEquals(false, model.state.value.isSigningIn)
-        assertEquals(null, model.state.value.notice)
+        assertEquals(null, model.state.value.alert)
     }
 }

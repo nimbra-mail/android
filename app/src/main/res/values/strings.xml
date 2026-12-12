@@ -11,9 +11,6 @@
     <string name="continue_with_microsoft">Continue with Microsoft</string>
     <string name="use_another_address">Use another address</string>
     <string name="private_by_default">Private by default. No ads, no tracking.</string>
-    <string name="sign_in_google_not_set_up">Sign-in with Google isn\'t set up in this build.</string>
-    <string name="sign_in_microsoft_not_set_up">Sign-in with Microsoft isn\'t set up in this build.</string>
-    <string name="other_address_coming">Other addresses are coming to Nimbra for Android soon.</string>
 
     <!-- 02 · Inbox -->
     <string name="inbox">Inbox</string>
@@ -30,12 +27,24 @@
     <!-- 03 · Thread -->
     <string name="back">Back</string>
 
-    <!-- Errors -->
-    <string name="error_offline">You\'re offline.</string>
-    <string name="error_signed_out">The sign-in is gone. Sign in again.</string>
-    <string name="error_not_found">It isn\'t there anymore.</string>
-    <string name="error_busy">The mail service is busy. Try again in a minute.</string>
-    <string name="error_secret_store">Nimbra couldn\'t reach its secure storage.</string>
-    <string name="error_not_configured">This isn\'t set up in this build.</string>
+    <!-- Errors: an alert's title and words (iOS: MailError) -->
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Signed out</string>
+    <string name="error_title_not_configured">Sign-in isn’t set up</string>
+    <string name="error_title_offline">You’re offline</string>
+    <string name="error_title_failed">That didn’t work</string>
+    <string name="error_signed_out">This account was signed out. Sign in again to keep getting mail.</string>
+    <string name="error_offline">You’re offline. Nimbra shows what is on this phone and catches up when you’re back.</string>
+    <string name="error_not_found">It is not there any more.</string>
+    <string name="error_history_expired">The mailbox is being listed again.</string>
+    <string name="error_needs_full_access">Deleting for good needs one more permission from Google.</string>
+    <string name="error_busy">Your mail service is busy right now. Try again in a minute.</string>
+    <string name="error_secret_store">Nimbra could not read its secure storage. Unlock your phone and try again.</string>
+    <string name="error_needs_consent">Sign in to this account again to get its new mail the moment it arrives.</string>
+    <string name="error_unsupported">This account can’t do that.</string>
     <string name="error_failed">Something went wrong. Try again.</string>
+    <string name="sign_in_google_not_set_up">Sign-in with Google isn’t set up in this build of Nimbra.</string>
+    <string name="sign_in_microsoft_not_set_up">Sign-in with Microsoft isn’t set up in this build of Nimbra.</string>
+    <string name="sign_in_page_failed">The sign-in page could not open. Try again.</string>
+    <string name="still_opening">Nimbra is still opening. Try again.</string>
 </resources>

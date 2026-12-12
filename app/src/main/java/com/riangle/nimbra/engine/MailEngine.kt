@@ -17,7 +17,7 @@ import java.lang.reflect.Proxy
 typealias MailEngine = EngineInterface
 
 /**
- * An engine that answers nothing: every call throws [MailError.NotConfigured]. A sample or
+ * An engine that answers nothing: every call throws [MailError.Unsupported]. A sample or
  * fake engine delegates to it (`EngineInterface by unsupportedEngine()`) and overrides only
  * the calls it serves, so a new engine method never needs a stub.
  */
@@ -27,7 +27,7 @@ fun unsupportedEngine(): EngineInterface {
             "toString" -> "UnsupportedEngine"
             "hashCode" -> System.identityHashCode(proxy)
             "equals" -> proxy === args?.firstOrNull()
-            else -> throw MailError.NotConfigured
+            else -> throw MailError.Unsupported
         }
     }
     return Proxy.newProxyInstance(

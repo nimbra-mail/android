@@ -29,7 +29,7 @@ com.riangle.nimbra.core.Engine       (Rust, UniFFI + JNA) + KeystoreSecretStore,
 
 - **`EngineHost`** owns the engine for the app's lifetime. `EngineHost.live(context)` opens it off the main thread in the app's own folders, with the Keystore secret store and the system's DNS resolver; the engine keeps its folders for the process's life, so there is one per process. Every call goes through `call { engine -> … }`, which runs it on an engine thread, tries a busy call again after 2, 4, 8, 16 and 30 seconds, and maps what it throws to a `MailError`.
 - **Engine threads.** Every engine method blocks, some for as long as a server takes. They run on a cached thread pool of their own, never the main thread or `Dispatchers.Default`, side by side: the engine guards its own state, and a quick read of the store must not wait behind a slow refresh.
-- **`MailEngine`** is `EngineInterface`, the engine's whole generated interface, which `Engine` implements. The app never names `Engine` elsewhere, so previews, the demo and tests run on `SampleEngine`, which delegates to `unsupportedEngine()` (every call throws `NotConfigured`) and overrides only what it serves.
+- **`MailEngine`** is `EngineInterface`, the engine's whole generated interface, which `Engine` implements. The app never names `Engine` elsewhere, so previews, the demo and tests run on `SampleEngine`, which delegates to `unsupportedEngine()` (every call throws `Unsupported`) and overrides only what it serves.
 - **`KeystoreSecretStore`**: each secret sealed with AES-256-GCM under a non-exportable Keystore key, its service and account bound in as associated data, in a file named by their SHA-256 under `noBackupFiles/secrets`. `NotFound` and real errors stay apart; errors name only the step, and nothing is logged.
 - **`SystemDnsResolver`**: MX and TXT lookups through `android.net.DnsResolver.rawQuery`, five seconds at most, answers read by `DnsMessage`.
 - **`EngineFolders`**: `noBackupFiles/nimbra` for the store and settings, `cache/nimbra` for what can be fetched again. Backups and device transfers exclude everything (`data_extraction_rules.xml`).
@@ -50,9 +50,11 @@ One `AppModel` per activity, holding an immutable `AppState` in a `StateFlow`. S
 
 **Split inbox.** A Gmail account has chips: Inbox (the whole inbox, `split == null`), then Primary, Updates, Promotions and Social, each with its unread count from `cachedCounts`.
 
-**Errors.** `engine(accountId, report) { … }` returns null on failure: offline sets `isOffline` (never a notice), a gone sign-in adds the account to `signedOut`, and `report = true` (what the person did) shows a notice. `reached(account)` clears both when a call got through.
+**Errors.** `engine(accountId, report) { … }` returns null on failure: offline sets `isOffline` (never an alert), a gone sign-in adds the account to `signedOut`, and `report = true` (what the person did) shows `alert`, a `MailError` the root shows with its title and words, as the iOS app's alerts. `reached(account)` clears the first two when a call got through. The model hands words to screens as `Words` (a string resource, or the engine's own words), so every string the app writes stays a resource.
 
-**Sign-in.** `signIn(provider)` asks the engine for the provider's page and sends it to `MainActivity`, which opens it in a Custom Tab. The redirect comes back through the manifest's intent filters to `finishSignIn(uri)`, which takes it only while a sign-in started here waits for that scheme, and only once.
+**Sign-in.** `signIn(provider, again)` asks the engine for the provider's page and sends it to `MainActivity`, which opens it in a Custom Tab; `isSigningIn` stays on until it ends. The redirect comes back through the manifest's intent filters to `finishSignIn(uri)`, which takes it only while a sign-in started here waits for that scheme, and only once. The app coming back to the front without an answer means the page was closed: `signInPageClosed()` cancels the sign-in, which is no failure.
+
+**Adding an account.** `addingAccount` opens the add-account sheet (09 · Add account, or straight to 10 · IMAP setup from Welcome). IMAP setup's steps live in `ImapSetup`, a state holder the screen owns (as iOS's `@State`), which calls the model's `discoverServers`, `discoverJmap`, `addImapAccount`, `addJmapAccount` and `addJmapPasswordAccount`; a refused password comes back as a `PasswordRefusal` with the provider's app-password help.
 
 ## Adding a feature
 

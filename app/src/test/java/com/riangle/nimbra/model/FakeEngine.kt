@@ -4,11 +4,15 @@ import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.AllInboxesPage
 import com.riangle.nimbra.core.Authenticity
+import com.riangle.nimbra.core.Discovery
+import com.riangle.nimbra.core.JmapDiscovery
 import com.riangle.nimbra.core.LabelCount
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
+import com.riangle.nimbra.core.MailServers
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.SignInRequest
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadPage
@@ -24,9 +28,11 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 
 /**
  * An engine the tests set up call by call, as iOS's FakeEngine: what it answers, the calls
- * it was asked (by name and their arguments), and calls made to fail.
+ * it was asked (by name and their arguments), and calls made to fail. Adding an account:
+ * what discovery finds, what was handed over (`password`, `token`), and the added account
+ * kept as "added".
  */
-class FakeEngine(var accountList: List<Account>) : MailEngine by unsupportedEngine() {
+class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by unsupportedEngine() {
     val calls = mutableListOf<String>()
     val counts = mutableMapOf<String, List<LabelCount>>()
     val snoozedThreads = mutableMapOf<String, List<SnoozedThread>>()
@@ -39,6 +45,26 @@ class FakeEngine(var accountList: List<Account>) : MailEngine by unsupportedEngi
     val failing = mutableMapOf<String, NimbraException>()
     /** Calls that throw once, by name. */
     val failingOnce = mutableMapOf<String, NimbraException>()
+    /** What `discoverServers` finds. */
+    var discovery: Discovery = Discovery.Unknown
+    /** What `discoverJmap` finds: null, no JMAP server. */
+    var jmap: JmapDiscovery? = null
+    /** The last API token handed to `addJmapAccount` or `updateJmapToken`, or password to `addJmapPasswordAccount`. */
+    var token: String? = null
+    /** The password `addImapAccount` or `updateImapPassword` was last given. */
+    var password: String? = null
+
+    /** The next call to [method] throws [error]. */
+    fun fail(method: String, error: NimbraException) {
+        failingOnce[method] = error
+    }
+
+    /** Records [call] as said, and throws what [method] is set to throw. */
+    private fun record(call: String, method: String) {
+        calls += call
+        failingOnce.remove(method)?.let { throw it }
+        failing[method]?.let { throw it }
+    }
 
     private fun called(name: String, vararg args: Any?) {
         calls += (listOf(name) + args.map { it.toString() }).joinToString(" ")
@@ -118,6 +144,81 @@ class FakeEngine(var accountList: List<Account>) : MailEngine by unsupportedEngi
         val account = list.removeAt(list.indexOfFirst { it.id == accountId })
         list.add(to.toInt(), account)
         accountList = list
+    }
+
+    // Adding and signing in
+
+    override fun beginGoogleSignIn(redirectUri: String, accountId: String?, fullAccess: Boolean): SignInRequest {
+        record("beginGoogle ${accountId ?: "new"}", "beginGoogleSignIn")
+        return SignInRequest("r1", "https://accounts.google.com/o/oauth2/v2/auth?x=1")
+    }
+
+    override fun finishGoogleSignIn(requestId: String, callbackUrl: String): Account {
+        record("finishGoogle $requestId", "finishGoogleSignIn")
+        return keepAdded(AccountKind.GMAIL, "ana@gmail.com")
+    }
+
+    override fun cancelSignIn(requestId: String) {
+        calls += "cancel $requestId"
+    }
+
+    override fun removeAccount(accountId: String) {
+        record("remove $accountId", "removeAccount")
+        accountList = accountList.filter { it.id != accountId }
+    }
+
+    override fun setDefaultAccount(accountId: String) {
+        record("default $accountId", "setDefaultAccount")
+        accountList = accountList.map { it.copy(isDefault = it.id == accountId) }
+    }
+
+    override fun discoverServers(email: String): Discovery {
+        record("discover $email", "discoverServers")
+        return discovery
+    }
+
+    override fun addImapAccount(email: String, servers: MailServers, password: String): Account {
+        record(
+            "addImap $email ${servers.imap.host}:${servers.imap.port} ${servers.smtp.host}:${servers.smtp.port} ${servers.username}",
+            "addImapAccount",
+        )
+        this.password = password
+        return keepAdded(AccountKind.IMAP, email)
+    }
+
+    override fun updateImapPassword(accountId: String, password: String): Account {
+        record("updateImapPassword $accountId", "updateImapPassword")
+        this.password = password
+        return accountList.first { it.id == accountId }
+    }
+
+    override fun discoverJmap(email: String): JmapDiscovery? {
+        record("discoverJmap $email", "discoverJmap")
+        return jmap
+    }
+
+    override fun addJmapAccount(email: String, sessionUrl: String, token: String): Account {
+        record("addJmap $email $sessionUrl", "addJmapAccount")
+        this.token = token
+        return keepAdded(AccountKind.JMAP, email, fastmail = jmap?.fastmail == true)
+    }
+
+    override fun addJmapPasswordAccount(email: String, sessionUrl: String, password: String, login: String?): Account {
+        record("addJmapPassword $email $sessionUrl", "addJmapPasswordAccount")
+        token = password
+        return keepAdded(AccountKind.JMAP, email)
+    }
+
+    override fun updateJmapToken(accountId: String, token: String): Account {
+        record("updateJmapToken $accountId", "updateJmapToken")
+        this.token = token
+        return accountList.firstOrNull { it.id == accountId } ?: throw NimbraException.NotFound()
+    }
+
+    private fun keepAdded(kind: AccountKind, email: String, fastmail: Boolean = false): Account {
+        val account = Account("added", email, kind, false, emptyList(), fastmail = fastmail)
+        accountList = accountList + account
+        return account
     }
 
     private fun page(rows: List<ThreadRow>): AllInboxesPage {

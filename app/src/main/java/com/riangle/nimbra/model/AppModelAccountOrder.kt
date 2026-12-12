@@ -9,7 +9,7 @@ import kotlinx.coroutines.launch
 /**
  * Moves the account at [from] to the place [to] (both places in the list, [to] after the
  * move). Shown at once, kept by the engine, and put back as the engine has it when it
- * refuses (the notice says why).
+ * refuses (the alert says why).
  */
 fun AppModel.moveAccount(from: Int, to: Int) {
     val accounts = _state.value.accounts

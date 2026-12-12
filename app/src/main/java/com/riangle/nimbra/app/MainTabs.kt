@@ -45,9 +45,11 @@ import com.riangle.nimbra.features.mailboxes.MailboxesActions
 import com.riangle.nimbra.features.mailboxes.MailboxesScreen
 import com.riangle.nimbra.features.search.SearchScreen
 import com.riangle.nimbra.features.thread.ThreadScreen
+import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.ListingKey
+import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.loadMoreInbox
 import com.riangle.nimbra.model.loadMoreMailbox
@@ -115,6 +117,7 @@ fun MainTabs(model: AppModel, state: AppState) {
                         onRefresh = { model.refreshInbox() },
                         onLoadMore = { model.loadMoreInbox() },
                         onOpen = { row -> nav.navigate(InboxThreadRoute(row.accountOf(state.inboxKey), row.id)) },
+                        onAddAccount = { model.addAccount(AddAccountStart.Providers) },
                     )
                 }
                 composable<InboxThreadRoute> { back ->
@@ -141,6 +144,7 @@ fun MainTabs(model: AppModel, state: AppState) {
                             open = { key -> nav.navigate(MailboxRoute(key.accountId, key.mailbox.routeId)) },
                             moveAccount = { from, to -> model.moveAccount(from, to) },
                             setAppearance = { model.setAppearance(it) },
+                            addAccount = { model.addAccount(AddAccountStart.Providers) },
                         ),
                     )
                 }

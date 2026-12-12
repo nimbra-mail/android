@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="close">Close</string>
+
+    <!-- 09 · Add account -->
+    <string name="add_account_title">Add another inbox</string>
+    <!-- The word of add_account_title set in italic. -->
+    <string name="add_account_title_word">inbox</string>
+    <string name="add_account_subtitle">Nimbra signs in with your provider. Your mail stays on this phone, encrypted.</string>
+    <string name="add_account_google">Google</string>
+    <string name="add_account_google_detail">Gmail and Google Workspace. You sign in on Google’s page.</string>
+    <string name="add_account_microsoft">Microsoft</string>
+    <string name="add_account_microsoft_detail">Outlook.com, Hotmail and Microsoft 365. You sign in on Microsoft’s page.</string>
+    <string name="another_address">Another address</string>
+    <string name="add_account_other_detail">Zoho, iCloud, Fastmail, Yahoo or your own domain. Nimbra finds the servers.</string>
+
+    <!-- 10 · IMAP setup -->
+    <string name="imap_email">Email</string>
+    <string name="imap_email_prompt" translatable="false">name@example.com</string>
+    <string name="imap_password">Password</string>
+    <string name="imap_api_token">API token</string>
+    <string name="imap_required">Required</string>
+    <string name="imap_show_password">Show password</string>
+    <string name="imap_hide_password">Hide password</string>
+    <string name="imap_show_token">Show API token</string>
+    <string name="imap_hide_token">Hide API token</string>
+    <string name="imap_jmap_password_footnote">This server has JMAP. Sign in with your password, or an app password or API key if your mail service makes them. It is kept in secure storage on this phone.</string>
+    <string name="imap_password_footnote">With two-step sign-in on, use an app password. It is kept in secure storage on this phone.</string>
+    <string name="imap_use_password">Use a password instead</string>
+    <string name="imap_use_imap">Use IMAP instead</string>
+    <string name="imap_use_token">Use an API token instead</string>
+    <string name="imap_use_jmap">Use JMAP instead</string>
+    <string name="imap_enter_servers">Enter the servers yourself</string>
+    <string name="imap_token_help">Fastmail signs in with an API token, not your password. Make one in Fastmail’s settings and give it Mail access, and Email submission so Nimbra can send.</string>
+    <string name="imap_make_token">Make an API token</string>
+    <string name="imap_make_token_label">Make an API token in Fastmail’s settings</string>
+    <string name="imap_token_footnote">The token is kept in secure storage on this phone.</string>
+    <string name="imap_incoming">INCOMING (IMAP)</string>
+    <string name="imap_outgoing">OUTGOING (SMTP)</string>
+    <string name="imap_server">Server</string>
+    <string name="imap_port">Port</string>
+    <string name="imap_security">Security</string>
+    <string name="imap_security_tls" translatable="false">SSL/TLS</string>
+    <string name="imap_security_starttls" translatable="false">STARTTLS</string>
+    <string name="imap_username">User name</string>
+    <string name="imap_username_prompt">Usually your address</string>
+    <string name="imap_icloud_prompt" translatable="false">you@icloud.com</string>
+    <string name="imap_sign_in">Sign in</string>
+    <string name="imap_checking">Checking…</string>
+    <string name="imap_checking_token">Checking the API token…</string>
+    <string name="imap_checking_password">Finding the servers and checking the password…</string>
+    <string name="imap_notice_use_token">This address signs in with an API token instead of a password.</string>
+    <string name="imap_not_found">Nimbra could not find this account’s servers. Check them below.</string>
+    <string name="imap_how">How?</string>
+    <string name="imap_how_label">How to make an app password</string>
+
+    <!-- What a refused sign-in means (iOS: ImapSetup.message, tokenMessage) -->
+    <string name="imap_icloud_custom_domain">iCloud signs in an address on your own domain with your iCloud address, not this one. Type it as the User name below (it ends in @icloud.com, @me.com or @mac.com) and use an app-specific password from account.apple.com.</string>
+    <string name="imap_password_refused">The server did not take that password. Check it, or use an app password.</string>
+    <string name="imap_app_password_google">Use an app password from your Google Account, not your Google password.</string>
+    <string name="imap_app_password_yahoo">Yahoo takes only an app password here, not your Yahoo password. Make one in Yahoo’s Account security settings and paste it in.</string>
+    <string name="imap_app_password_aol">AOL takes only an app password here, not your AOL password. Make one in AOL’s Account security settings and paste it in.</string>
+    <string name="imap_app_password_apple">iCloud takes only an app-specific password here, not your Apple Account password. Make one at account.apple.com, under Sign-In and Security, and paste it in.</string>
+    <string name="imap_offline">Nimbra could not reach the server. Check your connection and the server’s name.</string>
+    <string name="imap_token_refused">The server did not take that API token. Check it, or make a new one.</string>
+    <string name="imap_token_offline">Nimbra could not reach the server. Check your connection and try again.</string>
+    <string name="imap_needs_microsoft">This address signs in with Microsoft. Go back and choose Continue with Microsoft.</string>
+    <string name="imap_needs_oauth">%1$s only lets mail apps in through its own sign-in, which Nimbra does not have yet.</string>
+
+    <!-- Settings, Account: Sign in again -->
+    <string name="sign_in_again">SIGN IN AGAIN</string>
+    <string name="sign_in_again_token">Fastmail stopped taking this account’s API token. Make a new one with Mail access, and Email submission so Nimbra can send.</string>
+    <string name="sign_in_again_jmap_footnote">The server stopped taking this account’s password. Enter it again, or an app password or API key if your mail service makes them. It is kept in secure storage on this phone.</string>
+    <string name="sign_in_again_footnote">The server stopped taking this account’s password. Enter the new one, or an app password. It is kept in secure storage on this phone.</string>
+</resources>
