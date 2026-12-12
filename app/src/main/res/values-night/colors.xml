@@ -2,4 +2,6 @@
 <resources>
     <!-- bg/list (Dark). -->
     <color name="window">#0E0E14</color>
+    <!-- accent/violet (Dark): a notification's icon tint. -->
+    <color name="accent">#8B7CFF</color>
 </resources>

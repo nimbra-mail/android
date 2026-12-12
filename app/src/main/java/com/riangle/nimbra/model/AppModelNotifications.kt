@@ -1,0 +1,322 @@
+package com.riangle.nimbra.model
+
+import com.riangle.nimbra.background.MailNotification
+import com.riangle.nimbra.background.NotificationId
+import com.riangle.nimbra.background.NotificationPermission
+import com.riangle.nimbra.background.NotificationResponder
+import com.riangle.nimbra.core.Authenticity
+import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.SnoozedThread
+import com.riangle.nimbra.core.ThreadAction
+import com.riangle.nimbra.core.ThreadRow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+// Notifications, as the Mac gives them (`notify.rs`), on Android's terms (iOS:
+// AppModel+Notifications.swift):
+//
+// - New mail from `check_for_changes`: the engine names the first few new threads and counts
+//   the rest, and leaves out blocked senders. Shown in front too, and from the background
+//   refresh.
+// - Snoozes and reminders: `wake_due` brings the thread back, and it notifies then.
+// - Done and Mark as read on a thread's notification, without opening the app.
+// - The badge: the engine's count, which notifications carry for the launcher.
+//
+// Permission is asked at the first new mail (16 · Ask, then the system's prompt), never at
+// launch. Sender pictures on notifications wait for sender pictures in the app.
+
+/** Whether Nimbra may notify, 16 · Ask, and the thread a tapped notification opens. */
+data class NotificationsState(
+    /** Whether Android lets Nimbra notify, as last read. */
+    val permission: NotificationPermission = NotificationPermission.NotAsked,
+    /** Accounts whose new mail does not notify (their switch in Settings). */
+    val muted: Set<String> = emptySet(),
+    /** 16 · Ask is up. */
+    val isAsking: Boolean = false,
+    /** The thread a tapped notification opens; the Inbox opens it and clears it. */
+    val notifiedThread: ThreadKey? = null,
+)
+
+private fun AppModel.updateNotifications(change: (NotificationsState) -> NotificationsState) =
+    _state.update { it.copy(notifications = change(it.notifications)) }
+
+// Permission
+
+/** Reads again whether Android lets Nimbra notify, and the per-account switches. */
+internal suspend fun AppModel.loadNotificationSettings() {
+    val permission = upkeep.notifier.permission()
+    updateNotifications { it.copy(permission = permission, muted = upkeep.store.muted) }
+}
+
+/** "Turn on notifications" (16 · Ask): the system's prompt; allowed, the badge follows at once. */
+fun AppModel.turnOnNotifications() {
+    work.launch { allowNotifications() }
+}
+
+internal suspend fun AppModel.allowNotifications() {
+    updateNotifications { it.copy(isAsking = false) }
+    upkeep.store.asked = true
+    upkeep.notifier.requestPermission()
+    loadNotificationSettings()
+    updateBadge()
+}
+
+/** "Not now": 16 · Ask does not come back by itself; Settings can still turn them on. */
+fun AppModel.notNowNotifications() {
+    updateNotifications { it.copy(isAsking = false) }
+    upkeep.store.asked = true
+}
+
+/** Whether an account's new mail notifies (its switch in Settings). */
+fun AppState.notifies(accountId: String): Boolean = accountId !in notifications.muted
+
+fun AppModel.setNotifies(on: Boolean, accountId: String) {
+    val muted = _state.value.notifications.muted.let { if (on) it - accountId else it + accountId }
+    upkeep.store.muted = muted
+    updateNotifications { it.copy(muted = muted) }
+}
+
+// New mail
+
+/**
+ * Asks every account's server what is new since the last look and notifies about it.
+ * [canAsk]: in front, the first new mail brings up 16 · Ask when Nimbra never asked. One
+ * check at a time in the process (the app's or a background refresh's). Network.
+ */
+internal suspend fun AppModel.checkForNewMail(canAsk: Boolean) {
+    val store = upkeep.store
+    val accounts = _state.value.accounts.map { it.id }
+    if (accounts.isEmpty() || !store.checking.compareAndSet(false, true)) return
+    try {
+        val preferences = engine(null) { it.preferences() } ?: return
+        for (account in accounts) {
+            val cursor = store.cursor(account)
+            val result = engine(account) { it.checkForChanges(account, cursor) } ?: continue
+            reached(account)
+            store.setCursor(result.cursor, account)
+            if (result.expired) shownInbox(account)?.let { refresh(it) }
+            val state = _state.value
+            val notes = MailNotification.newMail(result, account, muted = !state.notifies(account), sound = preferences.notificationSound)
+            if (notes.isEmpty()) continue
+            when {
+                state.notifications.permission == NotificationPermission.Allowed -> for (note in notes) upkeep.notifier.post(note)
+                state.notifications.permission == NotificationPermission.NotAsked && canAsk && !store.asked ->
+                    updateNotifications { it.copy(isAsking = true) }
+                else -> Unit
+            }
+        }
+    } finally {
+        store.checking.set(false)
+    }
+}
+
+// Snoozes
+
+/**
+ * Brings back the snoozes due by now, in every account, each with its notification ("Back
+ * from snooze", "No reply yet"). A reminder that was answered does not come back, so its
+ * notification is taken back. Network.
+ */
+internal suspend fun AppModel.wakeDueSnoozes() {
+    val preferences = engine(null) { it.preferences() } ?: return
+    val woken = mutableListOf<Pair<String, SnoozedThread>>()
+    val answered = mutableListOf<String>()
+    for (account in _state.value.accounts.map { it.id }) {
+        val now = upkeep.now()
+        val outcome = engine(account) { engine ->
+            val due = engine.snoozed(account).filter { it.untilMs <= now }
+            val back = engine.wakeDue(account)
+            val left = engine.snoozed(account)
+            Triple(due, back, left)
+        } ?: continue
+        val (due, back, left) = outcome
+        woken += back.map { account to it }
+        val gone = back.map { it.threadId }.toSet() + left.map { it.threadId }
+        answered += due.filter { it.onlyIfNoReply && it.threadId !in gone }
+            .map { MailNotification.id(it.accountId ?: account, it.threadId) }
+        if (back.isNotEmpty()) {
+            // Out of Snoozed and Reminders, then listed in the inbox again as the engine has it.
+            for (thread in back) remove(ThreadKey(thread.accountId ?: account, thread.threadId))
+            shownInbox(account)?.let { refresh(it) }
+            loadSnoozes(account)
+        }
+    }
+    if (answered.isNotEmpty()) upkeep.notifier.withdraw(answered)
+    // The phone's inbox lists every account's merged.
+    if (woken.isNotEmpty()) _state.value.inboxKey?.takeIf { it.isEveryAccount }?.let { refreshEvery(it.mailbox) }
+    val state = _state.value
+    if (woken.isEmpty() || !preferences.notifications || state.notifications.permission != NotificationPermission.Allowed) return
+    for ((account, thread) in woken) {
+        val note = MailNotification.snoozeReturn(thread, account, preferences.notificationSound)
+        if (state.notifies(note.account)) upkeep.notifier.post(note)
+    }
+}
+
+// Read
+
+/** Takes the notifications of [threads] away (read, Done or moved here), and sets the badge again. */
+internal suspend fun AppModel.withdrawNotifications(threads: Set<ThreadKey>) {
+    val gone = upkeep.notifier.delivered().filter { note ->
+        val about = NotificationId.parse(note.id) ?: return@filter false
+        val thread = about.thread ?: return@filter false
+        ThreadKey(about.account, thread) in threads
+    }
+    if (gone.isEmpty()) return
+    upkeep.notifier.withdraw(gone.map { it.id })
+    updateBadge()
+}
+
+/**
+ * Takes away the new mail notifications of threads read elsewhere (another device, the web),
+ * as the inbox kept on the device lists them: only those shown before the inbox was last
+ * brought up to date, so a new reply to a thread read before is never taken for read. A
+ * thread the inbox does not list is asked of the account: it goes once read, out of the
+ * inbox or deleted, and stays while it is unread in the inbox further down, or when the
+ * account cannot be asked. Snoozes' returns stay. Disk, and the network only for the threads
+ * not listed.
+ */
+internal suspend fun AppModel.withdrawReadNotifications() {
+    val byAccount = mutableMapOf<String, MutableList<Pair<String, String>>>()
+    for (note in upkeep.notifier.delivered()) {
+        if (note.isReturn) continue
+        val about = NotificationId.parse(note.id) ?: continue
+        val thread = about.thread ?: continue
+        val since = upkeep.inboxCurrentSince[about.account] ?: continue
+        if (note.postedAtMs < since) byAccount.getOrPut(about.account) { mutableListOf() } += note.id to thread
+    }
+    val gone = mutableListOf<String>()
+    val accounts = _state.value.accounts.map { it.id }.toSet()
+    for ((account, notes) in byAccount) {
+        if (account !in accounts) continue
+        val rows = engine(account) { it.cachedThreads(account, Mailbox.Inbox) } ?: continue
+        val listed = rows.reversed().associate { it.id to it.unread }
+        gone += notes.filter { listed[it.second] == false }.map { it.first }
+        val unlisted = notes.map { it.second }.filter { it !in listed }.distinct()
+        if (unlisted.isEmpty()) continue
+        // Failing (offline, the server) only leaves them showing: it says nothing of the
+        // account, so it is never reported.
+        val fresh = engine(account) { engine ->
+            try {
+                engine.threadSummaries(account, unlisted)
+            } catch (_: NimbraException) {
+                null
+            }
+        } ?: continue
+        if (fresh.size != unlisted.size) continue
+        val settled = unlisted.zip(fresh).filter { (_, row) -> row == null || !(row.unread && "INBOX" in row.labels) }.map { it.first }.toSet()
+        gone += notes.filter { it.second in settled }.map { it.first }
+    }
+    if (gone.isNotEmpty()) upkeep.notifier.withdraw(gone)
+}
+
+/**
+ * In the background: the inboxes of the accounts with new mail notifications showing are
+ * brought up to date, and those read elsewhere go. Network, only when something shows.
+ */
+internal suspend fun AppModel.withdrawReadNotificationsInBackground() {
+    val showing = upkeep.notifier.delivered().filter { !it.isReturn }.mapNotNull { NotificationId.parse(it.id)?.account }.toSet()
+    if (showing.isEmpty()) return
+    for (account in showing) shownInbox(account)?.let { refresh(it) }
+    withdrawReadNotifications()
+}
+
+// Badge
+
+/** The launcher's number from the engine: unread in every inbox, 0 when it is off. */
+internal suspend fun AppModel.updateBadge() {
+    if (_state.value.notifications.permission != NotificationPermission.Allowed) return
+    val count = engine(null) { it.badgeCount() } ?: return
+    upkeep.notifier.setBadge(count.toInt())
+}
+
+// Answers
+
+/**
+ * A tapped notification opened the app: once it is open, the thread opens in the Inbox
+ * (`notifiedThread`).
+ */
+fun AppModel.openNotification(id: String, subject: String) {
+    work.launch {
+        state.first { it.phase != Phase.Starting }
+        answerNotification(id, NotificationResponder.OPEN, subject)
+    }
+}
+
+/** The Inbox opened the notified thread. */
+fun AppModel.notifiedThreadShown() = updateNotifications { it.copy(notifiedThread = null) }
+
+/**
+ * Done or Mark as read on a notification, without opening the app, or a tap that opens its
+ * thread. A snooze that is due is brought back first, so Done leaves it done rather than
+ * snoozed. [subject] is the thread's as the notification showed it.
+ */
+suspend fun AppModel.answerNotification(id: String, action: String, subject: String = "") {
+    val about = NotificationId.parse(id) ?: return
+    if (!openEngine()) return
+    if (_state.value.accounts.isEmpty()) reloadAccounts()
+    val thread = about.thread ?: return
+    val key = ThreadKey(about.account, thread)
+    when (action) {
+        NotificationResponder.DONE, NotificationResponder.MARK_READ -> {
+            engine(about.account) { engine ->
+                try {
+                    engine.wakeDue(about.account)
+                } catch (_: NimbraException) {
+                    // Nothing due, or it cannot be brought back now: the change still goes.
+                }
+            }
+            // As the thread's own Done and Mark as read: shown at once, put back when refused,
+            // and the notification taken away once made (`act`).
+            val outcome = if (action == NotificationResponder.DONE) {
+                act(key, ThreadAction.DONE, removes = true)
+            } else {
+                act(key, ThreadAction.MARK_READ) { it.copy(unread = false) }
+            }
+            if (outcome == null) return
+            upkeep.notifier.withdraw(listOf(id))
+            updateBadge()
+            flush()
+        }
+        else -> openNotified(key, subject)
+    }
+}
+
+/**
+ * Opens a thread from its notification: found in what is listed, else the account's inbox
+ * brought up to date first (a snooze that just came back, new mail), else read from the
+ * server: new mail in another category of the inbox, or the app just started by the tap with
+ * nothing listed yet. [subject] names it until it is listed.
+ */
+private suspend fun AppModel.openNotified(key: ThreadKey, subject: String) {
+    if (_state.value.thread(key) == null) {
+        wakeDueSnoozes()
+        shownInbox(key.accountId)?.let { show(it) }
+    }
+    if (_state.value.thread(key) == null) {
+        val row = engine(key.accountId) { it.cachedThreads(key.accountId, Mailbox.Inbox) }?.firstOrNull { it.id == key.threadId }
+        if (row != null) _state.update { it.copy(opened = it.opened + (key to OpenedThread(row.copy(accountId = key.accountId)))) }
+    }
+    if (_state.value.thread(key) == null) {
+        val read = engine(key.accountId) { it.readThread(key.accountId, key.threadId) }
+        val last = read?.messages?.lastOrNull() ?: return
+        val row = ThreadRow(
+            id = key.threadId, accountId = key.accountId, sender = last.sender, senderAddress = last.address, subject = subject,
+            snippet = last.snippet, timestampMs = last.timestampMs, messageCount = read.messages.size.toUInt(), unread = true,
+            starred = false, labels = listOf("INBOX"), participants = last.sender, loaded = true, brandDomain = null,
+            authenticity = Authenticity.UNKNOWN, hasAttachments = null,
+        )
+        _state.update { it.copy(opened = it.opened + (key to OpenedThread(row, read.messages))) }
+    }
+    updateNotifications { it.copy(notifiedThread = key) }
+}
+
+/** The inbox listing of an account, as the Inbox tab lists it. */
+private fun AppModel.shownInbox(accountId: String): ListingKey? {
+    val state = _state.value
+    if (state.accounts.none { it.id == accountId }) return null
+    val shown = state.inboxKey
+    if (accountId == state.accountId && shown != null && !shown.isEveryAccount) return shown
+    return ListingKey(accountId, Mailbox.Inbox)
+}

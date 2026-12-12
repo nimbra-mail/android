@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 07 · Inbox zero (iOS: InboxZeroView). The headline, its last word set in italic. -->
+    <string name="inbox_zero_title">Inbox zero.</string>
+    <string name="inbox_zero_title_word">zero.</string>
+    <!-- The line under it, one for each day of a year, in the Mac order (iOS: DailyLine). A quote ends with its author after the closing quotation mark. -->
+    <string-array name="daily_lines">
+        <item>The best ideas rarely arrive by email.</item>
+        <item>Go look at the sky. It’s been working on something.</item>
+        <item>Call someone you’d normally email.</item>
+        <item>Take the long way to get coffee.</item>
+        <item>Follow the thought you didn’t have time for.</item>
+        <item>Start it badly. You can fix it later.</item>
+        <item>Read ten pages of something nobody sent you.</item>
+        <item>Walk until you stop writing replies in your head.</item>
+        <item>Draw it before you explain it.</item>
+        <item>Water the plants. They never write, but they notice.</item>
+        <item>Open a window and do nothing for a minute.</item>
+        <item>Learn the name of one tree on your street.</item>
+        <item>Go be hard to reach for a while.</item>
+        <item>Somewhere nearby, a dog would love to meet you.</item>
+        <item>Write the first line. Only the first line.</item>
+        <item>Learn how to make one cocktail or mocktail well.</item>
+        <item>Go for a swim, or at least near water.</item>
+        <item>Talk to your plant. It’s a good listener.</item>
+        <item>Go buy the good bread.</item>
+        <item>Unsubscribe from one thing that never helps.</item>
+        <item>Take a photo of something ordinary, beautifully.</item>
+        <item>Learn the name of your neighbour.</item>
+        <item>Tell a joke badly. It still works.</item>
+        <item>Notice the smell of the air after rain.</item>
+        <item>Go to a museum and stand in front of just one thing.</item>
+        <item>Watch the rain if there is any.</item>
+        <item>Learn the name of a flower in bloom nearby.</item>
+        <item>Read the poem you skipped in school.</item>
+        <item>Make a mixtape for your commute.</item>
+        <item>Ask what you’d do if it didn’t have to be perfect.</item>
+        <item>Ask a stranger for a recommendation.</item>
+        <item>Sit on the floor for a change of view.</item>
+        <item>“There is no charm equal to tenderness of heart.” Jane Austen</item>
+        <item>Leave your bag at home and go for a wander.</item>
+        <item>Drink a glass of water. Then another.</item>
+        <item>Let someone else pick the music today.</item>
+        <item>Ask someone how their week really is.</item>
+        <item>Let a quiet hour stay quiet.</item>
+        <item>Look at the night sky and find one planet.</item>
+        <item>Learn the story behind your name.</item>
+        <item>Make a little time for nothing in particular.</item>
+        <item>Make your future self a sandwich.</item>
+        <item>Make coffee the slow way.</item>
+        <item>Read about a place you’ve never heard of.</item>
+        <item>Wake up and don’t check anything for an hour.</item>
+        <item>Write a haiku about your morning.</item>
+        <item>“I contain multitudes.” Walt Whitman</item>
+        <item>Visit a market and talk to one seller.</item>
+        <item>Read something written a hundred years ago.</item>
+        <item>Let a problem be unsolved until tomorrow.</item>
+        <item>Write a letter to yourself in a year.</item>
+        <item>Make your bed and lie on top of it, smugly.</item>
+        <item>Notice the first thing you smell outside.</item>
+        <item>Ask your future self what matters.</item>
+        <item>Notice how far you’ve come this year.</item>
+        <item>Try a new kind of bread.</item>
+        <item>Plan nothing for the evening.</item>
+        <item>Lie down and look at the ceiling for a while.</item>
+        <item>Ask a friend for a song you should hear.</item>
+        <item>Go to sleep before you’re tired.</item>
+        <item>Visit a bookshop and buy the cover you like most.</item>
+        <item>Learn the constellations above you tonight.</item>
+        <item>Watch a sunrise once this month.</item>
+        <item>Go to the window and wave at nobody.</item>
+        <item>Try writing with your other hand.</item>
+        <item>Go to the edge of town and look back.</item>
+        <item>Go barefoot at home for an evening.</item>
+        <item>Make something with your hands today.</item>
+        <item>Take five deep breaths before your next meeting.</item>
+        <item>Watch a candle for a minute.</item>
+        <item>Take your lunch to a park.</item>
+        <item>Sit outside until your coffee goes cold.</item>
+        <item>Make a list of things that went right today.</item>
+        <item>Leave a flower somewhere unexpected.</item>
+        <item>Say thank you to someone who fixes things.</item>
+        <item>Make a lunch you’d be proud to share.</item>
+        <item>Tell someone their work made yours easier.</item>
+        <item>Put on a record and listen to side A.</item>
+        <item>Take a different street home.</item>
+        <item>Go see a film in an actual cinema.</item>
+        <item>Write a thank-you note on actual paper.</item>
+        <item>Stretch your neck. It’s been holding your head all day.</item>
+        <item>Hug someone who could use it.</item>
+        <item>Learn to cook one thing from your grandparents.</item>
+        <item>Tell a cat it’s doing great. It already knows.</item>
+        <item>Look for the moon during the day.</item>
+        <item>Do one thing slowly and properly.</item>
+        <item>Bake something and give half away.</item>
+        <item>Go look at the water, any water.</item>
+        <item>Read the comments on your own old code. Be kind.</item>
+        <item>Write the email you’ve been avoiding, then send it.</item>
+        <item>Spend the evening with good people.</item>
+        <item>Go find a fountain and listen to it.</item>
+        <item>Doodle in the margins. It counts as thinking.</item>
+        <item>Write tomorrow’s first task on paper tonight.</item>
+        <item>Read the first chapter of something new.</item>
+        <item>Tell someone what they taught you.</item>
+        <item>Clean the window you look out of most.</item>
+        <item>Try a new seat at the table.</item>
+        <item>Watch the clouds for one full song.</item>
+        <item>Your keyboard needs a nap. So might you.</item>
+        <item>Read aloud to someone, or to yourself.</item>
+        <item>Go watch the trains, or the boats, or the planes.</item>
+        <item>“Well done is better than well said.” Benjamin Franklin</item>
+        <item>“Make it work, make it right, make it fast.” Kent Beck</item>
+        <item>Do the crossword, or at least try.</item>
+        <item>Go look at the moon tonight.</item>
+        <item>Notice the sound of your own street.</item>
+        <item>Make a bird feeder, or find one to watch.</item>
+        <item>Visit a friend without a reason.</item>
+        <item>“Less is more.” Ludwig Mies van der Rohe</item>
+        <item>Take a photo of the light in your room.</item>
+        <item>Spend a minute admiring something well made.</item>
+        <item>Do a little dance. Nobody is in this meeting.</item>
+        <item>Write a postcard and mail it.</item>
+        <item>Buy a notebook you’re not afraid to ruin.</item>
+        <item>Sit somewhere new and see what you notice.</item>
+        <item>Hum while you work. Nobody minds.</item>
+        <item>Call it a day a little earlier.</item>
+        <item>Go outside before the sun goes down.</item>
+        <item>Look closely at a leaf.</item>
+        <item>Write a sentence you’re proud of.</item>
+        <item>Go to the market early and see it wake up.</item>
+        <item>Write three sentences about today.</item>
+        <item>Say yes to something small and new.</item>
+        <item>Draw your hand. It’s always there to pose.</item>
+        <item>Find a song in a language you don’t speak.</item>
+        <item>Try to whistle a whole song.</item>
+        <item>Spend ten minutes in the sun.</item>
+        <item>Draw a map of somewhere you love from memory.</item>
+        <item>Fold a paper plane and fly it once.</item>
+        <item>Find the quietest room and sit in it.</item>
+        <item>Text a friend a photo of something odd you saw.</item>
+        <item>Spend time with someone older than you.</item>
+        <item>Leave work at work tonight.</item>
+        <item>Go out at dusk and watch the lights come on.</item>
+        <item>Call your grandparents, or someone who remembers them.</item>
+        <item>Listen to someone tell a long story.</item>
+        <item>Find the oldest tree you can and say hello.</item>
+        <item>Pretend the fridge light is applause.</item>
+        <item>Go watch the sunset from somewhere new.</item>
+        <item>Make a meal that takes all afternoon.</item>
+        <item>“Rest is not idleness.” John Lubbock</item>
+        <item>Try sketching the view from your window.</item>
+        <item>Have a slow breakfast tomorrow.</item>
+        <item>Write to a writer whose work you love.</item>
+        <item>Finish one small thing you started.</item>
+        <item>Write a short poem. Nobody has to read it.</item>
+        <item>Go to bed ten minutes early tonight.</item>
+        <item>Ask what you can stop doing.</item>
+        <item>Stand up and stretch toward the ceiling.</item>
+        <item>Spend five minutes looking out a window.</item>
+        <item>Read a book of short poems in one sitting.</item>
+        <item>Read until your tea goes cold.</item>
+        <item>Sit by a window on the bus.</item>
+        <item>Make up a story about a stranger’s day.</item>
+        <item>Go somewhere you’ve walked past a hundred times.</item>
+        <item>Turn off the screen ten minutes earlier.</item>
+        <item>“Knowing is not enough; we must apply.” Goethe</item>
+        <item>Breathe in for four, out for six. Twice.</item>
+        <item>Take a minute to admire your own work.</item>
+        <item>Somewhere, a stapler is proud of you.</item>
+        <item>Ask a child what they’d invent.</item>
+        <item>Go to bed with a book, not a screen.</item>
+        <item>Your chair would like a few minutes off.</item>
+        <item>Go to bed thinking about tomorrow’s breakfast.</item>
+        <item>Call a number you haven’t called in a while.</item>
+        <item>Go outside and find three different greens.</item>
+        <item>Fix one small annoyance you live with.</item>
+        <item>Give a compliment you’d usually keep to yourself.</item>
+        <item>Leave your phone in another room for an hour.</item>
+        <item>Let the hard problem simmer on a walk.</item>
+        <item>Go out and buy an apple from someone who grew it.</item>
+        <item>Finish the book on your nightstand.</item>
+        <item>Sort the photos on your phone into one album you love.</item>
+        <item>Clear one shelf of things you don’t use.</item>
+        <item>Ask someone where they’d travel tomorrow.</item>
+        <item>Make a cup of something warm and hold it.</item>
+        <item>Teach someone a thing you know well.</item>
+        <item>Ask someone for their favourite book.</item>
+        <item>Turn the page. Tomorrow’s a fresh one.</item>
+        <item>“What is essential is invisible to the eye.” Saint-Exupéry</item>
+        <item>Sit with your coffee until it’s gone.</item>
+        <item>Read your favourite childhood book again.</item>
+        <item>Try a game you haven’t played since childhood.</item>
+        <item>Make a playlist for a friend.</item>
+        <item>Walk around the block between tasks.</item>
+        <item>Pick a fruit you’ve never tried.</item>
+        <item>Make a tiny garden in a pot.</item>
+        <item>Go somewhere high and look at the view.</item>
+        <item>Pay attention to one meal from start to finish.</item>
+        <item>Leave a kind review for a small place you love.</item>
+        <item>Rest your eyes for a minute. Seriously.</item>
+        <item>Go watch people play a game you don’t know.</item>
+        <item>Sharpen a pencil and use it.</item>
+        <item>Go find the best view in your neighbourhood.</item>
+        <item>Find out where your nearest bakery is.</item>
+        <item>Treat yourself to the fancy pen.</item>
+        <item>Give an old thing a second life.</item>
+        <item>Write down what today felt like.</item>
+        <item>Light the room with something warm tonight.</item>
+        <item>Take a walk and count the dogs.</item>
+        <item>Learn a card trick.</item>
+        <item>“Not all those who wander are lost.” J.R.R. Tolkien</item>
+        <item>Inbox zero. The crowd goes mild.</item>
+        <item>Put the kettle on for someone else.</item>
+        <item>Find a quiet corner and claim it.</item>
+        <item>Visit the place you went as a child.</item>
+        <item>Let the afternoon be slow.</item>
+        <item>Spend an hour fixing something by hand.</item>
+        <item>Give yourself a small, dignified high five.</item>
+        <item>Learn one word in a language you don’t speak.</item>
+        <item>Walk slowly through somewhere beautiful.</item>
+        <item>Visit a library and take the third book you touch.</item>
+        <item>Learn the name of the bird outside your window.</item>
+        <item>Somewhere, an email is still looking for you. Hide.</item>
+        <item>Write down what you’d do with a free day.</item>
+        <item>Clean your desk and see what it suggests.</item>
+        <item>Start a list of words you love.</item>
+        <item>Ask an old colleague how they’re doing.</item>
+        <item>Plant herbs on your windowsill.</item>
+        <item>Stretch like nobody is in the meeting.</item>
+        <item>Ask a question you think is too simple.</item>
+        <item>Eat lunch away from every screen.</item>
+        <item>“Adopt the pace of nature: her secret is patience.” Emerson</item>
+        <item>Write down one idea before it leaves.</item>
+        <item>Make tea and actually drink it warm.</item>
+        <item>Write down something you changed your mind about.</item>
+        <item>Learn how to fold one thing perfectly.</item>
+        <item>Notice what you’re grateful for, out loud.</item>
+        <item>Write down a question you can’t answer yet.</item>
+        <item>Smile at someone on your walk.</item>
+        <item>Take a nap without apologising.</item>
+        <item>Pick one worry and write it down. Then close the notebook.</item>
+        <item>“The days are long, but the years are short.” Gretchen Rubin</item>
+        <item>“Hope is the thing with feathers.” Emily Dickinson</item>
+        <item>Make a list of songs for a long drive.</item>
+        <item>Call someone just to hear their voice.</item>
+        <item>Make room for a friend’s idea today.</item>
+        <item>Sit by the water and let it do the talking.</item>
+        <item>Ask what someone is excited about.</item>
+        <item>Make a plan with a friend and keep it.</item>
+        <item>Turn off the lights and listen to the house.</item>
+        <item>Read the last page first, just this once.</item>
+        <item>Put a note in a book for the next reader.</item>
+        <item>Say hello to the person at the counter by name.</item>
+        <item>Read a short story at lunch.</item>
+        <item>Leave yourself a nice note for Monday.</item>
+        <item>Go to the sea, or dream about it properly.</item>
+        <item>“Don’t panic.” Douglas Adams</item>
+        <item>Look out for kindness today. It’s everywhere.</item>
+        <item>Leave a note for whoever comes after you.</item>
+        <item>Look at old photos and remember one good day.</item>
+        <item>Walk somewhere you’d normally drive.</item>
+        <item>Put on the song you loved at sixteen.</item>
+        <item>Let your mind wander on purpose.</item>
+        <item>Read the news less today.</item>
+        <item>Make a promise to yourself you can keep.</item>
+        <item>Go outside and feel the temperature.</item>
+        <item>Make room on your calendar for a long lunch.</item>
+        <item>Say no to one thing, kindly.</item>
+        <item>Give your eyes a rest. Look at something far away.</item>
+        <item>Think about a teacher who mattered.</item>
+        <item>Plan a small adventure for the weekend.</item>
+        <item>Learn a phrase to cheer someone up in their language.</item>
+        <item>Make your desk a little more yours.</item>
+        <item>Clear your inbox, then close it. Oh, you did.</item>
+        <item>Learn one thing about the city you live in.</item>
+        <item>Try the tea you’ve never ordered.</item>
+        <item>Write a thank-you to past you.</item>
+        <item>Go to a hardware store and admire the tools.</item>
+        <item>Ask someone to teach you their recipe.</item>
+        <item>Go for a bike ride, even a short one.</item>
+        <item>Go somewhere without a plan for an hour.</item>
+        <item>Cook something you’ve never made.</item>
+        <item>Listen to an album start to finish.</item>
+        <item>Try a new route for your walk.</item>
+        <item>Make a bad drawing of a good memory.</item>
+        <item>Find out what’s growing in season.</item>
+        <item>Pause before you answer the next message.</item>
+        <item>Write down three things that made you laugh.</item>
+        <item>Write a list of what you want to learn this year.</item>
+        <item>Write a list of people who made you who you are.</item>
+        <item>Put fresh sheets on the bed.</item>
+        <item>Look for shapes in the clouds.</item>
+        <item>Today’s forecast: no new mail, scattered snacks.</item>
+        <item>Write to someone far away.</item>
+        <item>Take a photo of your favourite mug.</item>
+        <item>Pick up one piece of litter on your way.</item>
+        <item>Count the colours you can see from where you sit.</item>
+        <item>Write down the best thing someone said this week.</item>
+        <item>Be curious. It’s not a famous quote yet. Give it time.</item>
+        <item>Call a friend while you walk.</item>
+        <item>Invite someone for dinner.</item>
+        <item>“All the world’s a stage.” Shakespeare</item>
+        <item>Take your shoes off and stay a while.</item>
+        <item>Buy flowers for no reason at all.</item>
+        <item>Plant a seed and see what happens.</item>
+        <item>“Simplify, simplify.” Henry David Thoreau</item>
+        <item>Give yourself the afternoon off, if you can.</item>
+        <item>Find out what the oldest building near you is.</item>
+        <item>You’ve earned a biscuit. Possibly two.</item>
+        <item>Give away a book you loved.</item>
+        <item>“A journey of a thousand miles begins beneath one’s feet.” Laozi</item>
+        <item>Ask how something works and really listen.</item>
+        <item>Go look at a painting and pick a favourite corner.</item>
+        <item>Name a cloud. Don’t tell anyone which one.</item>
+        <item>Wave at a pigeon. Pigeons love that.</item>
+        <item>Leave a little early so you can walk slowly.</item>
+        <item>Read a map just for fun.</item>
+        <item>Find a bench and borrow it for ten minutes.</item>
+        <item>Learn to say thank you in five languages.</item>
+        <item>Make a pot of soup big enough to share.</item>
+        <item>Write your to-do list in pencil.</item>
+        <item>Clean your keyboard. It’s been through a lot.</item>
+        <item>Go to bed and actually sleep.</item>
+        <item>Learn which way the wind blows today.</item>
+        <item>Leave the last bit of the day unplanned.</item>
+        <item>Find a hill and walk up it.</item>
+        <item>Fix the thing that’s been squeaking.</item>
+        <item>Learn to tie a new knot.</item>
+        <item>Go look at the trees changing.</item>
+        <item>Sing in the shower. Loudly.</item>
+        <item>Go to a concert, even a small one.</item>
+        <item>Put on socks that don’t match. Live a little.</item>
+        <item>Find out what your town was before it was a town.</item>
+        <item>Play a song on any instrument, badly.</item>
+        <item>Ask yourself what would make today good.</item>
+        <item>Ask for help with the thing you’ve been stuck on.</item>
+        <item>Write the hard paragraph first.</item>
+        <item>Take the stairs and count them.</item>
+        <item>“Pay attention. Be astonished. Tell about it.” Mary Oliver</item>
+        <item>Light a candle at dinner.</item>
+        <item>Look at the horizon for a minute.</item>
+        <item>Go look at something very old.</item>
+        <item>Write a list of places you want to see.</item>
+        <item>Go out without headphones and listen.</item>
+        <item>Look up the history of your street.</item>
+        <item>Take the scenic route, even if it’s longer.</item>
+        <item>“Stay hungry. Stay foolish.” The Whole Earth Catalog</item>
+        <item>Tidy one drawer. Just one.</item>
+        <item>Read something that makes you laugh.</item>
+        <item>Put your feet in the grass.</item>
+        <item>Let the dishes wait. Go outside.</item>
+        <item>Re-read a message that once made you smile.</item>
+        <item>Put a plant where you can see it from your desk.</item>
+        <item>Be the person your houseplant thinks you are.</item>
+        <item>Make the bed. Small wins count.</item>
+        <item>Share a meal with someone new.</item>
+        <item>Write a card for someone’s birthday early.</item>
+        <item>Learn the names of the clouds.</item>
+        <item>Go outside at night and listen.</item>
+        <item>Clean one window and enjoy the view.</item>
+        <item>Make space for an idea that isn’t urgent.</item>
+        <item>Make a list of small joys.</item>
+        <item>Go on a walk with no destination.</item>
+        <item>A duck somewhere is having a lovely day. Join it.</item>
+        <item>Make your favourite thing for dinner.</item>
+        <item>Find something in your home you forgot you had.</item>
+        <item>Look up how something you use every day is made.</item>
+        <item>“The best way out is always through.” Robert Frost</item>
+        <item>Write a story in six words.</item>
+        <item>Take a long shower and think of nothing.</item>
+        <item>Teach yourself one new keyboard shortcut. Then rest.</item>
+        <item>Read a recipe and imagine the kitchen.</item>
+    </string-array>
+</resources>

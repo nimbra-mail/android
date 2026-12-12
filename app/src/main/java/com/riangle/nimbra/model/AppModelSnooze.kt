@@ -41,6 +41,8 @@ suspend fun AppModel.snooze(key: ThreadKey, untilMs: Long, onlyIfNoReply: Boolea
         return null
     }
     loadSnoozes(key.accountId)
+    // Out of the inbox until it comes back: its notification goes too.
+    withdrawNotifications(setOf(key))
     shown ?: return null
     val undo = SnoozeUndo(key, shown, untilMs, onlyIfNoReply, places)
     // Longer with TalkBack on, so there is time to reach Undo.

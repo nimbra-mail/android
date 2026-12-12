@@ -5,6 +5,11 @@ import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.ActionOutcome
 import com.riangle.nimbra.core.AllInboxesPage
 import com.riangle.nimbra.core.AppPasswordProvider
+import com.riangle.nimbra.core.ChangeWatch
+import com.riangle.nimbra.core.NoHandle
+import com.riangle.nimbra.core.PendingWork
+import com.riangle.nimbra.core.SyncResult
+import com.riangle.nimbra.core.WatchOutcome
 import com.riangle.nimbra.core.Discovery
 import com.riangle.nimbra.core.FoundPerson
 import com.riangle.nimbra.core.JmapDiscovery
@@ -343,6 +348,48 @@ class SampleEngine(
         else -> this
     }
 
+    // Staying current and notifications (iOS: SampleEngine.swift)
+
+    override fun flush(): Boolean = true
+
+    override fun checkIntervalSeconds(): UInt = 300u
+
+    override fun watch(accountId: String): ChangeWatch {
+        account(accountId)
+        return SampleWatch()
+    }
+
+    /** Nothing new arrives in the sample mail. */
+    override fun checkForChanges(accountId: String, cursor: String?): SyncResult {
+        account(accountId)
+        return SyncResult("sample", emptyList(), emptyList(), emptyList(), 0u, notify = true, expired = false)
+    }
+
+    /** The snoozes due by now come back to the inbox, as iOS's sample does. */
+    override fun wakeDue(accountId: String): List<SnoozedThread> = synchronized(lock) {
+        val now = System.currentTimeMillis()
+        val due = snoozed.filter { it.accountId == accountId && it.untilMs <= now }
+        snoozed.removeAll(due)
+        due
+    }
+
+    override fun pendingWork(accountId: String): PendingWork = synchronized(lock) {
+        PendingWork(0u, 0u, snoozed.filter { it.accountId == accountId }.minOfOrNull { it.untilMs })
+    }
+
+    /** Nothing is scheduled to send in the sample mail. */
+    override fun sendDue(accountId: String): List<String> {
+        account(accountId)
+        return emptyList()
+    }
+
+    override fun badgeCount(): UInt = synchronized(lock) { items.count { it.row.unread }.toUInt() }
+
+    override fun threadSummaries(accountId: String, threadIds: List<String>): List<ThreadRow?> {
+        val rows = cachedThreads(accountId, Mailbox.AllMail)
+        return threadIds.map { id -> rows.firstOrNull { it.id == id } }
+    }
+
     private fun page(rows: List<ThreadRow>): AllInboxesPage {
         val unread = rows.filter { it.unread }.groupBy { it.accountId.orEmpty() }
         return AllInboxesPage(
@@ -350,6 +397,16 @@ class SampleEngine(
             unread = accounts().map { LabelCount(it.id, (unread[it.id]?.size ?: 0).toUInt(), 0u) },
             failedAccounts = 0u,
         )
+    }
+
+    /** A change watch with nothing to say: it waits out the interval, or until cancelled. */
+    private class SampleWatch : ChangeWatch(NoHandle) {
+        private val ended = java.util.concurrent.CountDownLatch(1)
+
+        override fun cancel() = ended.countDown()
+
+        override fun wait(seconds: UInt): WatchOutcome =
+            if (ended.await(seconds.toLong(), java.util.concurrent.TimeUnit.SECONDS)) WatchOutcome.CANCELLED else WatchOutcome.TIMED_OUT
     }
 
     companion object {

@@ -14,19 +14,24 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.riangle.nimbra.R
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.features.addaccount.AddAccountSheet
+import com.riangle.nimbra.features.notifications.NotificationAskSheet
 import com.riangle.nimbra.features.welcome.WelcomeScreen
 import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
@@ -35,11 +40,15 @@ import com.riangle.nimbra.model.signIn
 import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.closeAddAccount
 import com.riangle.nimbra.model.dismissAlert
+import com.riangle.nimbra.model.notNowNotifications
+import com.riangle.nimbra.model.stayCurrent
+import com.riangle.nimbra.model.stayOnTime
+import com.riangle.nimbra.model.turnOnNotifications
 import kotlinx.coroutines.launch
 
 /**
  * The root: Welcome until there is an account, then the tabs (iOS: RootView); the
- * add-account sheet and alerts over them.
+ * add-account sheet, 16 · Ask and alerts over them, and the mail kept current while it is in front.
  */
 @Composable
 fun NimbraApp(model: AppModel) {
@@ -59,7 +68,29 @@ fun NimbraApp(model: AppModel) {
         }
     }
     state.addingAccount?.let { start -> AddAccount(model, start, state.isSigningIn) }
+    if (state.notifications.isAsking) {
+        NotificationAskSheet(onTurnOn = { model.turnOnNotifications() }, onNotNow = { model.notNowNotifications() })
+    }
     state.alert?.let { error -> Alert(error) { model.dismissAlert() } }
+    StayCurrent(model, state.phase, state.accountId)
+}
+
+/**
+ * While the app is in front: everything brought up to date and kept so (`stayCurrent`,
+ * started over when another account is shown), and snoozes and send later on time
+ * (`stayOnTime`). Both end when the app leaves the front.
+ */
+@Composable
+private fun StayCurrent(model: AppModel, phase: Phase, accountId: String?) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(phase, accountId) {
+        if (phase != Phase.SignedIn) return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { model.stayCurrent() }
+    }
+    LaunchedEffect(phase) {
+        if (phase != Phase.SignedIn) return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { model.stayOnTime() }
+    }
 }
 
 /**

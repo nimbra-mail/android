@@ -59,6 +59,18 @@ One `AppModel` per activity, holding an immutable `AppState` in a `StateFlow`. S
 
 **Adding an account.** `addingAccount` opens the add-account sheet (09 · Add account, or straight to 10 · IMAP setup from Welcome). IMAP setup's steps live in `ImapSetup`, a state holder the screen owns (as iOS's `@State`), which calls the model's `discoverServers`, `discoverJmap`, `addImapAccount`, `addJmapAccount` and `addJmapPasswordAccount`; a refused password comes back as a `PasswordRefusal` with the provider's app-password help.
 
+## Staying current and notifications
+
+**One engine per process.** `SharedEngine` opens the engine once; the activity's model, the background refresh and a notification's answer all use it. `BackgroundModel` hands background work the model on screen when there is one, so what it changes shows at once, else a model of its own over the shared engine with the same `Upkeep` (the notifier, the notification store, the refresh scheduler and the clock).
+
+**In front** (`AppModelRefresh.kt`, iOS `AppModel+Refresh.swift`). The root runs `stayCurrent` while the app is started (`repeatOnLifecycle(STARTED)`, started over when another account is shown): `refreshAll` brings every account's inbox and counts up to date, then it waits on the shown account's `ChangeWatch` (the engine's `watch`) at most `checkIntervalSeconds`, and refreshes again; offline, it tries again after 2, 5, 10, 20 and 30 seconds. A cancelled wait cancels the watch, which frees its engine thread. `stayOnTime` wakes snoozes and sends send later at the engine's soonest deadline (`pendingWork`). Leaving the front, `enteredBackground` sets the badge, flushes and asks for the next refresh.
+
+**In the background** (`AppModelBackground.kt`, `background/BackgroundRefresh.kt`). WorkManager runs `RefreshWorker` every 15 minutes at most with a network, and once more at the soonest deadline when it comes sooner (`BackgroundRefresh.earliest`). It runs iOS's background refresh: `wakeDue`, `checkForChanges`, notifications read elsewhere taken away, `sendDue`, within a budget, then the badge, a flush and the next refresh asked for.
+
+**Notifications** (`AppModelNotifications.kt`, iOS `AppModel+Notifications.swift`). After each refresh, `checkForNewMail` asks each account's server what is new since its cursor (kept in `NotificationStore`, as the per-account switches and whether 16 · Ask was shown); the engine names the first few new threads (never blocked senders) and counts the rest, and `MailNotification.newMail` words them. Each is posted under its `acct:<account>:<thread>` id as its tag, so a thread never shows twice, and only alerts once. One check runs at a time in the process. The first new mail in front brings up 16 · Ask, then Android's own prompt (Android 13 and later). A tap opens the thread in the Inbox (`notifiedThread`), Done and Mark as read run without opening the app (`NotificationActionReceiver`), and a thread read elsewhere loses its notification once the inbox lists it read. Not yet ported: sender pictures on notifications (the app has no sender pictures yet), and the snoozes' exact returns at their time (they notify when `wake_due` brings them back, in front or at the next background refresh).
+
+**Push** (Gmail Pub/Sub, Microsoft Graph) is not on Android: the push relay (`nimbra-mail/push`) only speaks APNs. It needs FCM support in the relay before the app can register for it.
+
 ## Adding a feature
 
 1. **An engine call.** Every engine method is already on `MailEngine`. Give `SampleEngine` an answer for the ones the demo and tests need.

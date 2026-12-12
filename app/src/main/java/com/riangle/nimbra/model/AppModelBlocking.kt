@@ -74,6 +74,7 @@ suspend fun AppModel.blockSender(key: ThreadKey) {
     }
     reached(key.accountId)
     loadBlocked(key.accountId)
+    withdrawNotifications(setOf(key))
     val name = person.name.ifEmpty { person.address }
     // Six seconds, as the Mac's Undo pill.
     show(Toast(Toast.What.Blocked(name), durationMs = 6_000)) { undoBlock(person.address, key) }

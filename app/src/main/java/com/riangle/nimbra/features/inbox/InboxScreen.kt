@@ -17,6 +17,8 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -31,6 +33,7 @@ import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.design.LoadingRows
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.features.inboxzero.InboxZeroView
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.InboxFilter
 import com.riangle.nimbra.model.ThreadGroup
@@ -66,7 +69,11 @@ fun InboxScreen(
     val threads = listing?.threads.orEmpty()
     val shown = state.inboxFilter.apply(threads)
     LaunchedEffect(reselections) { if (reselections > 0) list.animateScrollToItem(0) }
-    Column(Modifier.fillMaxSize().background(colors.bgList).statusBarsPadding()) {
+    // Inbox zero fills the screen behind the bar and the chips; its words come down with the pull.
+    val isZero = threads.isEmpty() && listing?.isFresh == true
+    val pull = rememberPullToRefreshState()
+    if (isZero) InboxZeroView(pull = PullToRefreshDefaults.PositionalThreshold * pull.distanceFraction)
+    Column(Modifier.fillMaxSize().then(if (isZero) Modifier else Modifier.background(colors.bgList)).statusBarsPadding()) {
         InboxToolbar(
             state = state,
             onShowInbox = onShowInbox,
@@ -76,7 +83,7 @@ fun InboxScreen(
             onSettings = onSettings,
             modifier = Modifier.padding(top = 6.dp),
         )
-        PullToRefreshBox(isRefreshing = false, onRefresh = onRefresh, modifier = Modifier.weight(1f)) {
+        PullToRefreshBox(isRefreshing = false, onRefresh = onRefresh, modifier = Modifier.weight(1f), state = pull) {
             LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = bottomInset)) {
                 if (state.inboxHasSplit) {
                     item(key = "chips") { SplitChips(state, onSplit, Modifier.padding(top = 12.dp, bottom = 16.dp)) }
@@ -111,15 +118,8 @@ fun InboxScreen(
                             }
                         }
                     }
-                    listing?.isFresh == true -> item(key = "zero") {
-                        Text(
-                            stringResource(R.string.inbox_zero),
-                            style = NimbraTextStyle.Quote.style,
-                            color = colors.textSecondary,
-                            modifier = Modifier.fillMaxWidth().padding(top = 120.dp),
-                            textAlign = TextAlign.Center,
-                        )
-                    }
+                    // Inbox zero is behind the list (above).
+                    listing?.isFresh == true -> Unit
                     else -> item(key = "loading") {
                         LoadingRows(stringResource(R.string.loading_mail), Modifier.padding(top = 4.dp))
                     }

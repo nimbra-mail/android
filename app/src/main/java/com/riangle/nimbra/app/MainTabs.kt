@@ -63,6 +63,7 @@ import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.loadMoreInbox
 import com.riangle.nimbra.model.loadMoreMailbox
 import com.riangle.nimbra.model.mailboxOf
+import com.riangle.nimbra.model.notifiedThreadShown
 import com.riangle.nimbra.model.moveAccount
 import com.riangle.nimbra.model.refreshInbox
 import com.riangle.nimbra.model.refreshMailbox
@@ -111,6 +112,14 @@ fun MainTabs(model: AppModel, state: AppState) {
     // The phone's Inbox is every account's, as the iPhone's is.
     LaunchedEffect(Unit) { model.setInboxMergesAccounts(true) }
     val swipes = threadSwipes(model, state)
+    // A tapped notification's thread opens in the Inbox, as a tap on its row does.
+    LaunchedEffect(state.notifications.notifiedThread) {
+        val notified = state.notifications.notifiedThread ?: return@LaunchedEffect
+        if (tab != AppTab.Inbox) select(nav, AppTab.Inbox, tab, reselections)
+        nav.popBackStack(InboxRoute, inclusive = false)
+        nav.navigate(InboxThreadRoute(notified.accountId, notified.threadId))
+        model.notifiedThreadShown()
+    }
 
     Box(Modifier.fillMaxSize()) {
         NavHost(nav, startDestination = InboxTab) {

@@ -1,0 +1,199 @@
+package com.riangle.nimbra.features.inboxzero
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.riangle.nimbra.R
+import com.riangle.nimbra.design.NimbraTextStyle
+import com.riangle.nimbra.design.NimbraTheme
+
+/**
+ * 07 · Inbox zero (iOS: `InboxZeroView`): the serif headline, the aurora (the Figma frame's
+ * own artwork: its glows and stars) rising from the bottom, a falling star now and then and
+ * the stars glinting ([NightSky]), and the day's line over it ([DailyLine]). Laid out on the
+ * whole screen as in the 402 × 874 frame (or the tablet's), and arriving as on the Mac: the
+ * glow comes up, then the words settle into place (still with animations off).
+ *
+ * [pull]: how far the list over it is pulled down (pull to refresh); the headline comes down
+ * with it, so the chips never reach it; the sky and the day's line stay.
+ */
+@Composable
+fun InboxZeroView(modifier: Modifier = Modifier, pull: Dp = 0.dp) {
+    val colors = NimbraTheme.colors
+    val still = rememberAnimationsOff()
+    val arrived = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { arrived.animateTo(1f, tween(if (still) 300 else 1200, easing = FastOutSlowInEasing)) }
+    val lines = stringArrayResource(R.array.daily_lines).toList()
+    val day = remember(lines) { DailyLine.line(lines) }
+    val density = LocalDensity.current
+
+    BoxWithConstraints(modifier.fillMaxSize().background(colors.bgList)) {
+        val place = Placement(maxWidth.value, maxHeight.value)
+        val settle: () -> Float = { if (still) 0f else (1f - arrived.value) * 8f }
+        val aurora = with(density) {
+            Rect(place.aurora.left.dp.toPx(), place.aurora.top.dp.toPx(), place.aurora.right.dp.toPx(), place.aurora.bottom.dp.toPx())
+        }
+        Image(
+            painterResource(R.drawable.aurora),
+            contentDescription = null,
+            contentScale = ContentScale.FillBounds,
+            modifier = Modifier.at(place.aurora).graphicsLayer { alpha = arrived.value },
+        )
+        // The tablet's horizon: a hairline across the glow, brightest in the middle.
+        place.horizon?.let { horizon ->
+            Box(
+                Modifier.at(horizon)
+                    .graphicsLayer { alpha = arrived.value }
+                    .background(Brush.horizontalGradient(listOf(Color.Transparent, colors.horizon, Color.Transparent))),
+            )
+        }
+        NightSky(aurora, Modifier.fillMaxSize().graphicsLayer { alpha = arrived.value })
+
+        val title = stringResource(R.string.inbox_zero_title)
+        val word = stringResource(R.string.inbox_zero_title_word)
+        BasicText(
+            text = buildAnnotatedString {
+                val at = title.lastIndexOf(word)
+                if (at < 0) {
+                    append(title)
+                } else {
+                    append(title.substring(0, at))
+                    withStyle(SpanStyle(fontStyle = FontStyle.Italic)) { append(word) }
+                    append(title.substring(at + word.length))
+                }
+            },
+            style = NimbraTextStyle.Display.style.copy(color = colors.textPrimary, textAlign = TextAlign.Center),
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = (64 * 0.6f).sp, maxFontSize = 64.sp, stepSize = 1.sp),
+            modifier = Modifier
+                .centeredAt(place.centerX.dp, place.heroY.dp)
+                .padding(horizontal = 20.dp)
+                .graphicsLayer {
+                    alpha = arrived.value
+                    translationY = (settle().dp + pull).toPx()
+                }
+                .semantics { heading() },
+        )
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier
+                .centeredAt(place.centerX.dp, place.lineY.dp)
+                .padding(horizontal = 20.dp)
+                .graphicsLayer {
+                    alpha = arrived.value
+                    translationY = settle().dp.toPx()
+                }
+                .clearAndSetSemantics { contentDescription = listOfNotNull(day.line, day.author).joinToString("\n") },
+        ) {
+            Text(day.line, style = NimbraTextStyle.Quote.style, color = colors.textSecondary, textAlign = TextAlign.Center)
+            day.author?.let { author ->
+                // A quote's author, set apart below it as on the Mac.
+                Text(author.uppercase(), style = NimbraTextStyle.Overline.style, color = colors.textTertiary, textAlign = TextAlign.Center)
+            }
+        }
+    }
+}
+
+/** Placed with its top left at the rectangle's (dp), at its size, wherever that is on the screen. */
+private fun Modifier.at(rect: Rect) = layout { measurable, _ ->
+    val placeable = measurable.measure(Constraints.fixed(rect.width.dp.roundToPx(), rect.height.dp.roundToPx()))
+    layout(0, 0) { placeable.place(rect.left.dp.roundToPx(), rect.top.dp.roundToPx()) }
+}
+
+/** Centered on a point, as wide as the screen allows at most. */
+private fun Modifier.centeredAt(x: Dp, y: Dp) = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
+    layout(0, 0) { placeable.place(x.roundToPx() - placeable.width / 2, y.roundToPx() - placeable.height / 2) }
+}
+
+/**
+ * Where the artwork and the words go (dp): as in the phone's 402 × 874 frame, or the tablet's
+ * 1376 × 1032 and 1032 × 1376 (the aurora larger and higher, a horizon across it).
+ */
+private class Placement(width: Float, height: Float) {
+    val aurora: Rect
+    val horizon: Rect?
+    val centerX = width / 2
+    val heroY: Float
+    val lineY: Float
+
+    init {
+        when {
+            width < 700 -> {
+                // Its top 475.6 above the bottom, 10 left of center, as in the frame.
+                aurora = Rect(width / 2 - 10 - AURORA_WIDTH / 2, height - 475.6f, width / 2 - 10 + AURORA_WIDTH / 2, height - 475.6f + AURORA_HEIGHT)
+                horizon = null
+                heroY = height * 295 / 874
+                lineY = height - 201
+            }
+            width > height -> {
+                // 1636.8 wide from 130 left of the screen, its glow's top 854 above the bottom.
+                aurora = aurora(1636.8f * width / 1376, width / 2, height - 854 * height / 1032)
+                heroY = height * 356 / 1032
+                horizon = Rect(0f, height - 151 * height / 1032, width, height - 151 * height / 1032 + 1.364f)
+                lineY = belowHorizon(horizon, height)
+            }
+            else -> {
+                // 2046 wide, centered, its glow's top 1108 above the bottom.
+                aurora = aurora(2046f * width / 1032, width / 2, height - 1108 * height / 1376)
+                heroY = height * 456 / 1376
+                horizon = Rect(0f, height - 229.2f * height / 1376, width, height - 229.2f * height / 1376 + 1.705f)
+                lineY = belowHorizon(horizon, height)
+            }
+        }
+    }
+
+    private companion object {
+        /** The aurora's size (the frame's, with its glow's reach). */
+        const val AURORA_WIDTH = 1066.4f
+        const val AURORA_HEIGHT = 644.8f
+
+        fun aurora(width: Float, centerX: Float, top: Float): Rect {
+            val height = width * AURORA_HEIGHT / AURORA_WIDTH
+            return Rect(centerX - width / 2, top, centerX + width / 2, top + height)
+        }
+
+        /** The tablet's day's line: under the horizon, in the middle of the ground below it (a little higher). */
+        fun belowHorizon(horizon: Rect, height: Float) = horizon.center.y + (height - horizon.center.y) / 2 - 8
+    }
+}

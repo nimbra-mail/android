@@ -125,6 +125,8 @@ suspend fun AppModel.move(key: ThreadKey, label: MailLabel) {
         return
     }
     reached(key.accountId)
+    // Moved out of the inbox: its notification goes too.
+    if (from.isInboxLike) withdrawNotifications(setOf(key))
     show(Toast(Toast.What.MovedToLabel(label.name)))
 }
 

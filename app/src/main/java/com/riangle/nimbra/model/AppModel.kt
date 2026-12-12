@@ -115,6 +115,8 @@ data class AppState(
     val search: SearchState = SearchState(),
     /** Each account's blocked addresses, as last read (12 · Blocked senders). */
     val blockedSenders: Map<String, List<String>> = emptyMap(),
+    /** Whether Nimbra may notify, 16 · Ask, and the thread a tapped notification opens. */
+    val notifications: NotificationsState = NotificationsState(),
 ) {
     val account: Account? get() = accounts.firstOrNull { it.id == accountId }
 
@@ -182,10 +184,12 @@ enum class Appearance { System, Light, Dark }
  * `report = true` (what the person did) shows an alert.
  */
 class AppModel(
-    private val open: suspend () -> EngineHost,
+    internal val open: suspend () -> EngineHost,
     private val scope: CoroutineScope? = null,
     /** Where downloaded attachments are written for opening and sharing; none in the tests that do not open them. */
     internal val files: AttachmentFiles? = null,
+    /** Notifications, the background refresh and the clock (AppModelNotifications.kt, AppModelBackground.kt). */
+    internal val upkeep: Upkeep = Upkeep(),
 ) : ViewModel() {
     internal val _state = MutableStateFlow(AppState())
     val state: StateFlow<AppState> = _state.asStateFlow()

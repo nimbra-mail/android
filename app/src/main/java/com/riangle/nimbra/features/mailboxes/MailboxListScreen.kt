@@ -13,6 +13,8 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -39,6 +41,7 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.RowPill
 import com.riangle.nimbra.features.inbox.ChromeRow
 import com.riangle.nimbra.features.inbox.ThreadSwipes
+import com.riangle.nimbra.features.inboxzero.InboxZeroView
 import com.riangle.nimbra.features.inbox.threadSections
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.ListingKey
@@ -91,7 +94,11 @@ fun MailboxListScreen(
     LaunchedEffect(label != null) {
         if (label != null) hadLabel = true else if (hadLabel) onBack()
     }
-    Column(Modifier.fillMaxSize().background(colors.bgList).statusBarsPadding()) {
+    // All inboxes, or an account's Inbox, empty: Inbox zero behind the list, as the Inbox tab shows it.
+    val isZero = key.mailbox == Mailbox.Inbox && threads.isEmpty() && listing?.isFresh == true
+    val pull = rememberPullToRefreshState()
+    if (isZero) InboxZeroView(pull = PullToRefreshDefaults.PositionalThreshold * pull.distanceFraction)
+    Column(Modifier.fillMaxSize().then(if (isZero) Modifier else Modifier.background(colors.bgList)).statusBarsPadding()) {
         ChromeRow(
             modifier = Modifier.padding(top = 6.dp),
             leading = { GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
@@ -101,7 +108,7 @@ fun MailboxListScreen(
                 if (label != null && editLabels != null) LabelMoreMenu(state, key, label) { labelEdit = it }
             },
         )
-        PullToRefreshBox(isRefreshing = false, onRefresh = onRefresh, modifier = Modifier.weight(1f)) {
+        PullToRefreshBox(isRefreshing = false, onRefresh = onRefresh, modifier = Modifier.weight(1f), state = pull) {
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 8.dp, bottom = bottomInset)) {
                 when {
                     threads.isNotEmpty() -> {
@@ -123,19 +130,10 @@ fun MailboxListScreen(
                             }
                         }
                     }
+                    // Inbox zero is behind the list (above).
+                    isZero -> Unit
                     listing?.isFresh == true -> item(key = "empty") {
-                        if (key.mailbox == Mailbox.Inbox) {
-                            // All inboxes, or an account's Inbox, empty: Inbox zero, as the Inbox tab shows it.
-                            Text(
-                                stringResource(R.string.inbox_zero),
-                                style = NimbraTextStyle.Quote.style,
-                                color = colors.textSecondary,
-                                modifier = Modifier.fillMaxWidth().padding(top = 120.dp),
-                                textAlign = TextAlign.Center,
-                            )
-                        } else {
-                            EmptyMailboxView(key.mailbox, title, Modifier.padding(top = 200.dp))
-                        }
+                        EmptyMailboxView(key.mailbox, title, Modifier.padding(top = 200.dp))
                     }
                     else -> item(key = "loading") { LoadingRows(stringResource(R.string.loading_mail)) }
                 }

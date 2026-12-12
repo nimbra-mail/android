@@ -46,9 +46,12 @@ Nimbra for Android has just started. It runs [nimbra-core](https://github.com/ni
 - **Any other address.** IMAP accounts with their servers found (or typed in), Fastmail with an API token and other JMAP servers with the password, and app passwords explained where a provider asks for one.
 - **Split inbox.** A Gmail account's Primary, Updates, Promotions and Social as chips, each with its unread count, and threads under Today and Earlier.
 - **Threads.** The subject in Geist, then each message with its sender, time and text.
+- **Staying current.** In front, the inbox is brought up to date when the server says something changed (IMAP IDLE, Gmail's live updates) or the check interval passes; in the background, every 15 minutes at most.
+- **New mail notifications.** One for each new conversation, with the sender, subject and first words, Done and Mark as read on it, and a tap that opens the thread. Asked for at the first new mail, never at launch. Local only: push needs the relay to speak FCM first.
+- **Inbox zero.** The aurora, a falling star now and then, and a new line each day.
 - **Nimbra's look.** The Figma file's colors, Geist and Instrument Serif, the kit's Lucide icons, light and dark.
 
-Next, in the order the iOS app has them: actions and swipes, Compose and sending, snooze, search, settings, notifications. Each one ports the iOS app's behaviour and copy, so the apps stay in step.
+Next, in the order the iOS app has them: actions and swipes, Compose and sending, snooze, search, settings. Each one ports the iOS app's behaviour and copy, so the apps stay in step.
 
 ## Get it
 

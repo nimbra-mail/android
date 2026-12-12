@@ -51,6 +51,8 @@ internal suspend fun AppModel.act(
     if (outcome == ActionOutcome.DONE && (action == ThreadAction.MARK_READ || action == ThreadAction.MARK_UNREAD || removes)) {
         loadCachedCounts(key.accountId)
     }
+    // Read or out of the inbox: its notification goes too.
+    if (outcome != null && (action == ThreadAction.MARK_READ || removes)) withdrawNotifications(setOf(key))
     return outcome
 }
 

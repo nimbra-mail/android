@@ -208,6 +208,8 @@ dependencies {
     implementation(libs.androidx.browser)
     // HTML mail's dark page (algorithmic darkening) on every WebView, not only API 33's.
     implementation(libs.androidx.webkit)
+    // The background refresh: new mail notifies, snoozes come back, send later goes.
+    implementation(libs.androidx.work.runtime)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)

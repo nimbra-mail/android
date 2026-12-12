@@ -1,0 +1,105 @@
+package com.riangle.nimbra.background
+
+import android.content.Context
+import android.content.SharedPreferences
+import java.util.concurrent.atomic.AtomicBoolean
+
+/**
+ * What the app keeps about notifications on this device, in its own preferences (iOS:
+ * `NotificationStore.swift`). No mail in it: account ids and the engine's opaque cursors.
+ *
+ * The per-account switches live here, not in the engine: `Preferences` has one switch for
+ * every account. An account whose switch is off still has its changes checked, so turning it
+ * back on does not bring a backlog of notifications. [preferences] null keeps it all in
+ * memory (the demo, tests).
+ */
+class NotificationStore(private val preferences: SharedPreferences? = null) {
+    private val memory = mutableMapOf<String, Any?>()
+
+    /**
+     * A check for new mail is under way in this process (the app's or a background
+     * refresh's): another waits its turn by skipping, so the same cursor is never read twice.
+     */
+    val checking = AtomicBoolean(false)
+
+    /** Accounts whose new mail does not notify. */
+    var muted: Set<String>
+        get() = strings(MUTED)
+        set(value) = put(MUTED, value)
+
+    /** 16 · Ask was shown once (turned on or "Not now"): it does not come back by itself. */
+    var asked: Boolean
+        get() = flag(ASKED)
+        set(value) = put(ASKED, value)
+
+    /** The system's prompt was shown: not allowed since means turned down. */
+    var prompted: Boolean
+        get() = flag(PROMPTED)
+        set(value) = put(PROMPTED, value)
+
+    /** Where `check_for_changes` reads from next for an account. */
+    fun cursor(account: String): String? = string(CURSOR + account)
+
+    fun setCursor(cursor: String?, account: String) = put(CURSOR + account, cursor)
+
+    /** An account removed from the device: nothing of it stays. */
+    fun forget(account: String) {
+        setCursor(null, account)
+        muted = muted - account
+    }
+
+    private fun string(key: String): String? = synchronized(memory) {
+        preferences?.getString(key, null) ?: memory[key] as String?
+    }
+
+    private fun flag(key: String): Boolean = synchronized(memory) {
+        preferences?.getBoolean(key, false) ?: (memory[key] as Boolean? ?: false)
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun strings(key: String): Set<String> = synchronized(memory) {
+        preferences?.getStringSet(key, null)?.toSet() ?: (memory[key] as Set<String>? ?: emptySet())
+    }
+
+    private fun put(key: String, value: Any?) {
+        synchronized(memory) {
+            val preferences = preferences
+            if (preferences == null) {
+                memory[key] = value
+                return
+            }
+            preferences.edit().apply {
+                when (value) {
+                    null -> remove(key)
+                    is String -> putString(key, value)
+                    is Boolean -> putBoolean(key, value)
+                    is Set<*> -> putStringSet(key, value.map { it.toString() }.toSet())
+                }
+            }.apply()
+        }
+    }
+
+    companion object {
+        private const val MUTED = "mutedAccounts"
+        private const val ASKED = "asked"
+        private const val PROMPTED = "prompted"
+        private const val CURSOR = "cursor."
+
+        @Volatile private var live: NotificationStore? = null
+
+        /**
+         * This device's, one per process, so the app and a background refresh share its
+         * cursors and its [checking]. The demo's is its own file, away from real accounts'.
+         */
+        fun live(context: Context, demo: Boolean = false): NotificationStore {
+            if (demo) return demoStore ?: synchronized(this) {
+                demoStore ?: NotificationStore(context.getSharedPreferences("notifications-demo", Context.MODE_PRIVATE)).also { demoStore = it }
+            }
+            return live ?: synchronized(this) {
+                live ?: NotificationStore(context.getSharedPreferences("notifications", Context.MODE_PRIVATE)).also { live = it }
+            }
+        }
+
+        @Volatile private var demoStore: NotificationStore? = null
+    }
+}

@@ -22,7 +22,6 @@
     <string name="unread">Unread</string>
     <string name="unknown_sender">Unknown sender</string>
     <string name="no_subject">(no subject)</string>
-    <string name="inbox_zero">Nothing left. Enjoy the quiet.</string>
 
     <!-- 03 · Thread -->
     <string name="back">Back</string>

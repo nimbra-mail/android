@@ -25,7 +25,7 @@ A debug build started with the extra `signedIn` opens on built-in sample mail in
 adb shell am start -n com.riangle.nimbra/.MainActivity --ez signedIn true
 ```
 
-Add `--es present add-account` to open on the add-account sheet (09 · Add account), or `--es present other-address` on Another address (10 · IMAP setup). The sample mail knows Fastmail's own domains and the well-known providers' servers, never touches the network, and refuses every sign-in.
+Add `--es present add-account` to open on the add-account sheet (09 · Add account), or `--es present other-address` on Another address (10 · IMAP setup). `--es present inbox-zero` opens on an empty inbox (07 · Inbox zero), `notifications-ask` on 16 · Ask, and `notify` asks for notifications if they were never answered and posts one for the newest thread. The sample mail knows Fastmail's own domains and the well-known providers' servers, never touches the network, and refuses every sign-in.
 
 The mail engine, [nimbra-core](https://github.com/nimbra-mail/core), comes from its GitHub release: the `nimbraCore` Gradle task downloads `NimbraCoreAndroid.zip` for the version in `gradle.properties` (`nimbra.core.version`), refuses it unless its SHA-256 matches `nimbra.core.sha256`, and adds its shared libraries and Kotlin bindings to the build. No Rust needed. To change the engine and the app together, see [Working on the engine](#working-on-the-engine).
 
@@ -83,7 +83,8 @@ Unit tests run the app model on `SampleEngine` (no engine library is loaded), an
   - `app/`: the root (Welcome, or the Inbox and its threads)
   - `features/`: one folder per screen (Welcome, Inbox, Thread)
   - `model/`: app state (`AppModel`), the sample mail and `SampleEngine`, dates and names as shown
-  - `engine/`: the engine's host (its threads, folders, Keystore secret store, DNS resolver, OAuth config and errors)
+  - `engine/`: the engine's host (its threads, folders, Keystore secret store, DNS resolver, OAuth config and errors), and `SharedEngine`, the process's one
+  - `background/`: what runs outside a screen: notifications (`SystemNotifier`, their ledger `NotificationStore`, their answers), the background refresh (WorkManager) and usage counts
   - `design/`: colors, text styles, icons, avatars, pills and buttons, from the Figma kit
 - `app/src/main/res/`: strings, fonts, and the kit's icons as vector drawables (`scripts/import-icons.py`)
 - `app/src/test/`, `app/src/androidTest/`: unit and device tests

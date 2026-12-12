@@ -73,6 +73,7 @@ internal suspend fun AppModel.loadCached(key: ListingKey) {
 internal suspend fun AppModel.refresh(key: ListingKey) {
     if (_state.value.listings[key]?.isRefreshing == true) return
     updateListing(key) { it.copy(isRefreshing = true) }
+    val started = upkeep.now()
     val labelIds = countedLabels(key.accountId)
     val fetched = engine(key.accountId) { engine ->
         val page = try {
@@ -96,6 +97,7 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
         return
     }
     reached(key.accountId)
+    if (key.mailbox == Mailbox.Inbox) upkeep.inboxCurrentSince[key.accountId] = started
     _state.update { state ->
         val listing = state.listings[key] ?: Listing()
         val fresh = listing.copy(

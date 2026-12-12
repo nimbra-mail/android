@@ -1,8 +1,10 @@
 package com.riangle.nimbra
 
+import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.graphics.Color
 import androidx.activity.ComponentActivity
@@ -15,6 +17,7 @@ import com.riangle.nimbra.model.Appearance
 import kotlinx.coroutines.flow.map
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.lifecycle.ViewModelProvider
@@ -22,6 +25,14 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.riangle.nimbra.app.NimbraApp
+import com.riangle.nimbra.background.BackgroundModel
+import com.riangle.nimbra.background.NotificationResponder
+import com.riangle.nimbra.background.SystemNotifier
+import com.riangle.nimbra.engine.SharedEngine
+import com.riangle.nimbra.features.notifications.notificationsDemo
+import com.riangle.nimbra.model.Upkeep
+import com.riangle.nimbra.model.enteredBackground
+import com.riangle.nimbra.model.openNotification
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.engine.EngineHost
 import com.riangle.nimbra.engine.OAuthConfig
@@ -34,6 +45,7 @@ import com.riangle.nimbra.model.finishSignIn
 import com.riangle.nimbra.model.signInPageClosed
 import com.riangle.nimbra.model.signInPageFailed
 import com.riangle.nimbra.model.signInPageOpened
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.launch
 
 /**
@@ -43,19 +55,33 @@ import kotlinx.coroutines.launch
  * their closing without one.
  */
 class MainActivity : ComponentActivity() {
-    private val model: AppModel by viewModels { factory(demo = BuildConfig.DEBUG && intent.getBooleanExtra(DEMO, false)) }
+    private val demo get() = BuildConfig.DEBUG && intent.getBooleanExtra(DEMO, false)
+    private val model: AppModel by viewModels { factory(demo) }
+
+    /** The system's notification prompt (Android 13 and later), and the answer it waits for. */
+    private var permissionAnswer: CompletableDeferred<Boolean>? = null
+    private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+        permissionAnswer?.complete(allowed)
+        permissionAnswer = null
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val accessibility = getSystemService(android.view.accessibility.AccessibilityManager::class.java)
         model.screenReaderOn = { accessibility?.isTouchExplorationEnabled == true }
+        BackgroundModel.inFront(model)
+        (model.upkeep.notifier as? SystemNotifier)?.prompt = ::askToNotify
         model.start()
         lifecycleScope.launch {
             model.pages.collect { url -> openSignInPage(Uri.parse(url)) }
         }
         intent?.data?.let { model.finishSignIn(it.toString()) }
-        if (savedInstanceState == null) presentAtLaunch()?.let { model.addAccount(it) }
+        if (savedInstanceState == null) {
+            presentAtLaunch()?.let { model.addAccount(it) }
+            NotificationResponder.opened(intent)?.let { model.openNotification(it.id, it.subject) }
+            if (demo) model.notificationsDemo(intent.getStringExtra(PRESENT))
+        }
         setContent {
             val appearance by model.state.map { it.appearance }.collectAsStateWithLifecycle(Appearance.System)
             val dark = when (appearance) {
@@ -75,6 +101,30 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         intent.data?.let { model.finishSignIn(it.toString()) }
+        NotificationResponder.opened(intent)?.let { model.openNotification(it.id, it.subject) }
+    }
+
+    /** Leaving the front: the badge, what waits written, and the next background refresh asked for. */
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) model.enteredBackground()
+    }
+
+    override fun onDestroy() {
+        if (isFinishing) BackgroundModel.inFront(null)
+        (model.upkeep.notifier as? SystemNotifier)?.let { if (it.prompt == ::askToNotify) it.prompt = null }
+        permissionAnswer?.complete(false)
+        super.onDestroy()
+    }
+
+    /** The system's prompt to notify, after 16 · Ask. Whether it was allowed. */
+    private suspend fun askToNotify(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true
+        permissionAnswer?.complete(false)
+        val answer = CompletableDeferred<Boolean>()
+        permissionAnswer = answer
+        permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        return answer.await()
     }
 
     /** Back in front: a sign-in page that sent no answer (onNewIntent comes first) was closed. */
@@ -99,7 +149,8 @@ class MainActivity : ComponentActivity() {
 
     /**
      * Debug builds open a sheet straight away, for screenshots: `--es present add-account`
-     * (09 · Add account) or `--es present other-address` (10 · IMAP setup).
+     * (09 · Add account) or `--es present other-address` (10 · IMAP setup); the notifications'
+     * are `notificationsDemo`'s.
      */
     private fun presentAtLaunch(): AddAccountStart? {
         if (!BuildConfig.DEBUG) return null
@@ -112,17 +163,20 @@ class MainActivity : ComponentActivity() {
 
     private fun factory(demo: Boolean): ViewModelProvider.Factory {
         val context = applicationContext
+        // `--es present inbox-zero`: the sample with nothing in the inbox (07 · Inbox zero).
+        val zero = demo && intent.getStringExtra(PRESENT) == "inbox-zero"
         return viewModelFactory {
             initializer {
                 AppModel(
                     open = {
                         if (demo) {
-                            EngineHost(SampleEngine(), OAuthConfig.bundled, functions = SampleEngine.functions)
+                            EngineHost(if (zero) SampleEngine(items = emptyList()) else SampleEngine(), OAuthConfig.bundled, functions = SampleEngine.functions)
                         } else {
-                            kotlinx.coroutines.withContext(EngineHost.engineThreads) { EngineHost.live(context) }
+                            SharedEngine.host(context)
                         }
                     },
                     files = AttachmentFiles(java.io.File(context.cacheDir, "attachments"), context.getString(R.string.attachment)),
+                    upkeep = Upkeep.live(context, demo),
                 )
             }
         }
@@ -132,7 +186,7 @@ class MainActivity : ComponentActivity() {
         /** `adb shell am start -n com.riangle.nimbra/.MainActivity --ez signedIn true` */
         const val DEMO = "signedIn"
 
-        /** `--es present add-account` or `other-address` (debug builds). */
+        /** `--es present add-account`, `other-address`, `notifications-ask`, `notify` or `inbox-zero` (debug builds). */
         const val PRESENT = "present"
     }
 }

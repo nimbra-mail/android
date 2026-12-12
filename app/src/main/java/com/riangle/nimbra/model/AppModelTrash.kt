@@ -51,6 +51,7 @@ suspend fun AppModel.deleteForever(key: ThreadKey): DeleteOutcome {
         return outcome
     }
     reached(key.accountId)
+    withdrawNotifications(setOf(key))
     _state.update { state ->
         state.copy(snoozes = state.snoozes + (key.accountId to state.snoozes[key.accountId].orEmpty().filter { it.threadId != key.threadId }))
     }
