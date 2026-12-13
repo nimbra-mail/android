@@ -88,8 +88,8 @@ fun InboxToolbar(
 fun connectionOverline(state: AppState): String? {
     val waiting = state.waitingCount
     return when {
-        !state.isOffline && waiting == 0 -> null
-        !state.isOffline -> pluralStringResource(R.plurals.waiting_overline, waiting, waiting)
+        !state.showsOffline && waiting == 0 -> null
+        !state.showsOffline -> pluralStringResource(R.plurals.waiting_overline, waiting, waiting)
         waiting > 0 -> pluralStringResource(R.plurals.offline_waiting_overline, waiting, waiting)
         else -> stringResource(R.string.offline_overline)
     }

@@ -227,6 +227,31 @@ class SettingsTest {
         assertEquals(listOf(nimbra.accent, nimbra.accentAmber, nimbra.accentRose, nimbra.accentSky, nimbra.accentMint), nimbra.labelTints)
     }
 
+    // Privacy
+
+    @Test fun clearingKeptMailEmptiesWhatTheAppShowsAndWhatWaits() = runTest {
+        val engine = SettingsEngine(FakeEngine(listOf(FakeEngine.imap)))
+        engine.base.cached[ListingKey("i1", com.riangle.nimbra.core.Mailbox.Inbox)] = listOf(FakeEngine.row("a"))
+        val app = settingsModel(engine, this)
+        app.start()
+        app._state.value = app.state.value.copy(
+            blockedSenders = mapOf("i1" to listOf("spam@example.com")),
+            waitingMessages = mapOf("i1" to 2),
+            queuedChanges = mapOf("i1" to 3),
+        )
+        app.contactsLearnt += "i1"
+        app.clearKeptMailNow()
+        assertTrue("clearKeptMail" in engine.base.calls)
+        val state = app.state.value
+        assertTrue(state.blockedSenders.isEmpty())
+        assertTrue(state.waitingMessages.isEmpty())
+        assertTrue(state.queuedChanges.isEmpty())
+        assertTrue(app.contactsLearnt.isEmpty())
+        assertFalse(state.settings.isClearingKeptMail)
+        // The inbox was listed again from the server.
+        assertTrue(engine.base.calls.any { it.startsWith("refresh") })
+    }
+
     private fun androidx.compose.ui.graphics.Color.toArgbInt(): Int {
         fun channel(value: Float) = (value * 255 + 0.5f).toInt()
         return (channel(alpha) shl 24) or (channel(red) shl 16) or (channel(green) shl 8) or channel(blue)

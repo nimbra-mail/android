@@ -7,7 +7,9 @@ import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.ThreadAction
+import com.riangle.nimbra.engine.EngineHost
 import com.riangle.nimbra.engine.MailError
+import com.riangle.nimbra.engine.OAuthConfig
 import com.riangle.nimbra.model.FakeEngine.Companion.imap
 import com.riangle.nimbra.model.FakeEngine.Companion.message
 import com.riangle.nimbra.model.FakeEngine.Companion.model
@@ -15,8 +17,12 @@ import com.riangle.nimbra.model.FakeEngine.Companion.row
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
@@ -126,6 +132,98 @@ class ReadingTest {
         model.prepareNeighbours(ThreadKey("i1", "t2"))
         assertTrue(engine.calls.contains("read t1"))
         assertTrue(engine.calls.contains("read t3"))
+    }
+
+    @Test fun neighboursAreInTheListShownLastThenTheInboxAndAtItsEnds() = runTest {
+        val engine = FakeEngine(listOf(imap))
+        engine.cached[ListingKey("i1", Mailbox.Inbox)] = listOf(row("a"), row("b"), row("c"))
+        engine.cached[ListingKey("i1", Mailbox.Starred)] = listOf(row("x"), row("b"), row("y"))
+        val model = model(engine, this)
+        model.start()
+        model.loadCached(ListingKey("i1", Mailbox.Starred))
+        val id = { thread: String -> ThreadKey("i1", thread) }
+        // Nothing shown but the inbox yet: the inbox's neighbours.
+        assertEquals(listOf(id("c"), id("a")), model.state.value.neighbours(id("b")))
+        assertEquals(listOf(id("b")), model.state.value.neighbours(id("a")))
+        assertEquals(listOf(id("b")), model.state.value.neighbours(id("c")))
+        assertTrue(model.state.value.neighbours(id("z")).isEmpty())
+        // Starred shown last: its neighbours, though the inbox lists it too.
+        model.listShown(ListingKey("i1", Mailbox.Starred))
+        assertEquals(listOf(id("y"), id("x")), model.state.value.neighbours(id("b")))
+    }
+
+    @Test fun searchResultsAndSnoozedThreadsHaveNeighboursToo() = runTest {
+        val (model, _) = openable(after = null)
+        val state = model.state.value
+        model._state.value = state.copy(
+            search = state.search.copy(results = listOf(row("s1", account = "i1"), row("s2", account = "i1"))),
+            snoozes = mapOf("i1" to listOf("z1", "z2", "z3").map { NotifyEngine.snoozed(it, "i1", 0) }),
+        )
+        assertEquals(listOf(ThreadKey("i1", "s1")), model.state.value.neighbours(ThreadKey("i1", "s2")))
+        assertEquals(listOf(ThreadKey("i1", "z3"), ThreadKey("i1", "z1")), model.state.value.neighbours(ThreadKey("i1", "z2")))
+    }
+
+    @Test fun theInboxsNewestThreadsAreKeptBeforeTheyAreOpened() = runTest {
+        val engine = FakeEngine(listOf(imap))
+        engine.cached[ListingKey("i1", Mailbox.Inbox)] = (1..12).map { row("t$it") }
+        engine.kept["t2"] = thread("t2", null)
+        val model = model(engine, this)
+        model.start()
+        engine.calls.clear()
+        model.readInboxAhead()
+        // The ten newest, but not those the device keeps already.
+        assertEquals((1..10).filter { it != 2 }.map { "read t$it" }, engine.calls.filter { it.startsWith("read") })
+        assertTrue(model.state.value.opened.isEmpty())
+    }
+
+    @Test fun aRefreshReadsTheInboxAhead() = runTest {
+        val engine = NotifyEngine(FakeEngine(listOf(imap)))
+        engine.base.cached[ListingKey("i1", Mailbox.Inbox)] = listOf(row("t1"), row("t2"))
+        val model = notifyingModel(engine, this)
+        model.start()
+        engine.base.calls.clear()
+        model.refreshAll()
+        assertTrue("read t1" in engine.base.calls)
+        assertTrue("read t2" in engine.base.calls)
+    }
+
+    /** A model like [openable]'s, over [network], whose first [failures] reads find the app offline. */
+    private fun TestScope.waitingForNetwork(network: FakeNetwork, failures: Int): Pair<AppModel, FakeEngine> {
+        val engine = FakeEngine(listOf(imap))
+        engine.cached[ListingKey("i1", Mailbox.Inbox)] = listOf(row("t1", unread = true))
+        val model = AppModel(
+            open = { EngineHost(engine, OAuthConfig.make("", "", "x"), Dispatchers.Unconfined, functions = FakeFunctions()) },
+            scope = TestScope(UnconfinedTestDispatcher(testScheduler)),
+            upkeep = Upkeep(network = network),
+        )
+        model.start()
+        engine.failingTimes["read"] = NimbraException.Offline() to failures
+        return model to engine
+    }
+
+    @Test fun offlineAnOpenedThreadWaitsForTheNetworkBeforeReadingAgain() = runTest {
+        val network = FakeNetwork(available = false)
+        val (model, engine) = waitingForNetwork(network, failures = 1)
+        val loading = launch { model.loadMessages(key) }
+        runCurrent()
+        // Waiting for the network: read once, nothing said yet.
+        assertEquals(1, engine.calls.count { it == "read t1" })
+        assertFalse(key in model.state.value.unreadable)
+        network.available.value = true
+        runCurrent()
+        assertTrue(loading.isCompleted)
+        assertEquals(1, model.state.value.opened[key]?.messages?.size)
+    }
+
+    @Test fun aNetworkThatDoesNotComeBackIsWaitedForTenSeconds() = runTest {
+        val (model, engine) = waitingForNetwork(FakeNetwork(available = false), failures = 2)
+        val loading = launch { model.loadMessages(key) }
+        advanceTimeBy(READ_NETWORK_WAIT_MS - 1)
+        assertFalse(loading.isCompleted)
+        advanceTimeBy(2)
+        assertTrue(loading.isCompleted)
+        assertEquals(2, engine.calls.count { it == "read t1" })
+        assertTrue(key in model.state.value.unreadable)
     }
 
     // Showing a message
@@ -361,6 +459,37 @@ class ReadingTest {
         val (gone, goneEngine) = openable(after = null)
         goneEngine.failing["delete"] = NimbraException.NotFound()
         assertEquals(DeleteOutcome.Deleted, gone.deleteForever(key))
+    }
+
+    @Test fun afterTheSignInDeleteForeverAsksAgainWhenAccessIsStillNeeded() = runTest {
+        // The sign-in went through, but the full access was not granted on Google's page.
+        val (model, engine) = openable(after = null)
+        engine.failing["delete"] = NimbraException.NeedsFullAccess()
+        val first = async { model.deleteAfterSignIn(key) }
+        model._state.value = model.state.value.copy(isSigningIn = true)
+        runCurrent()
+        model._state.value = model.state.value.copy(isSigningIn = false)
+        assertEquals(DeleteOutcome.NeedsFullAccess, first.await())
+        assertNotNull(model.state.value.thread(key))
+
+        // Granted this time: deleted.
+        engine.failing.remove("delete")
+        val second = async { model.deleteAfterSignIn(key) }
+        model._state.value = model.state.value.copy(isSigningIn = true)
+        runCurrent()
+        model._state.value = model.state.value.copy(isSigningIn = false)
+        assertEquals(DeleteOutcome.Deleted, second.await())
+        assertNull(model.state.value.thread(key))
+    }
+
+    @Test fun aSignInThatFailedDeletesNothing() = runTest {
+        val (model, engine) = openable(after = null)
+        val outcome = async { model.deleteAfterSignIn(key) }
+        model._state.value = model.state.value.copy(isSigningIn = true)
+        runCurrent()
+        model._state.value = model.state.value.copy(isSigningIn = false, alert = MailError.Offline)
+        assertNull(outcome.await())
+        assertFalse(engine.calls.contains("delete t1"))
     }
 
     @Test fun gmailLinksOnlyPlainIds() = runTest {

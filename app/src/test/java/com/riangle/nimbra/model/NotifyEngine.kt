@@ -20,10 +20,13 @@ import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.core.WatchOutcome
 import com.riangle.nimbra.engine.EngineHost
 import com.riangle.nimbra.engine.MailEngine
+import com.riangle.nimbra.engine.NetworkPath
 import com.riangle.nimbra.engine.OAuthConfig
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 
@@ -162,10 +165,23 @@ class FakeNotifier : Notifier {
         return allows
     }
 
+    /** Scheduled for their time and not shown yet, by id. */
+    val pending = linkedMapOf<String, MailNotification>()
+
     override suspend fun post(notification: MailNotification) {
+        if (notification.fireAtMs != null) {
+            pending[notification.id] = notification
+            return
+        }
         shown += notification
         delivered += notification.id
         if (notification.isReturn) returns += notification.id
+    }
+
+    override suspend fun pending() = pending.keys.toList()
+
+    override fun cancel(pending: Collection<String>) {
+        this.pending.keys.removeAll(pending.toSet())
     }
 
     override suspend fun delivered() = delivered.map { DeliveredNotification(it, shownAt[it] ?: 0L, it in returns) }
@@ -196,11 +212,18 @@ fun notifyingModel(
     scheduler: FakeScheduler = FakeScheduler(),
     now: () -> Long = { 1_800_000_000_000 },
     dispatcher: CoroutineDispatcher = Dispatchers.Unconfined,
+    network: NetworkPath = NetworkPath.Always,
 ) = AppModel(
     open = { EngineHost(engine, OAuthConfig.make("", "", "x"), dispatcher, sleep = {}) },
     scope = TestScope(UnconfinedTestDispatcher(scope.testScheduler)),
-    upkeep = Upkeep(notifier, NotificationStore(), scheduler, now = now, sleep = { kotlinx.coroutines.delay(it) }),
+    upkeep = Upkeep(notifier, NotificationStore(), scheduler, now = now, sleep = { kotlinx.coroutines.delay(it) }, network = network),
 )
+
+/** A network that comes and goes as a test says ([available]); none at first when asked. */
+class FakeNetwork(available: Boolean = true) : NetworkPath {
+    val available = MutableStateFlow(available)
+    override fun updates(): Flow<Boolean> = available
+}
 
 /** Makes the next [method] call throw [error] (a call [NotifyEngine] answers itself too). */
 fun NotifyEngine.fail(method: String, error: NimbraException) = base.fail(method, error)

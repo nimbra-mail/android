@@ -20,7 +20,9 @@ import kotlinx.coroutines.launch
 // - New mail from `check_for_changes`: the engine names the first few new threads and counts
 //   the rest, and leaves out blocked senders. Shown in front too, and from the background
 //   refresh.
-// - Snoozes and reminders: `wake_due` brings the thread back, and it notifies then.
+// - Snoozes and reminders come back with a notification scheduled for their time, kept in
+//   step with the snoozes (`SnoozeAlarms`); `wake_due` brings the thread back when the app
+//   next runs.
 // - Done and Mark as read on a thread's notification, without opening the app.
 // - The badge: the engine's count, which notifications carry for the launcher.
 //
@@ -60,7 +62,16 @@ internal suspend fun AppModel.allowNotifications() {
     upkeep.store.asked = true
     upkeep.notifier.requestPermission()
     loadNotificationSettings()
+    notificationPreferencesChanged()
+}
+
+/**
+ * Preferences changed (notifications, their sound, the badge), or the permission: the badge
+ * and the scheduled returns follow them.
+ */
+internal suspend fun AppModel.notificationPreferencesChanged() {
     updateBadge()
+    scheduleSnoozeReturns()
 }
 
 /** "Not now": 16 · Ask does not come back by itself; Settings can still turn them on. */
@@ -76,6 +87,8 @@ fun AppModel.setNotifies(on: Boolean, accountId: String) {
     val muted = _state.value.notifications.muted.let { if (on) it - accountId else it + accountId }
     upkeep.store.muted = muted
     updateNotifications { it.copy(muted = muted) }
+    // An account switched off has no returns waiting; switched on, its come back.
+    work.launch { scheduleSnoozeReturns() }
 }
 
 // New mail
@@ -115,9 +128,46 @@ internal suspend fun AppModel.checkForNewMail(canAsk: Boolean) {
 // Snoozes
 
 /**
- * Brings back the snoozes due by now, in every account, each with its notification ("Back
- * from snooze", "No reply yet"). A reminder that was answered does not come back, so its
- * notification is taken back. Network.
+ * Schedules a timed notification for each snooze's return, and takes back those cancelled,
+ * answered or of an account switched off. Nothing waits while notifications are off. Disk.
+ */
+internal suspend fun AppModel.scheduleSnoozeReturns() {
+    val ids = _state.value.accounts.map { it.id }
+    val found = engine(null) { engine ->
+        val snoozed = ids.flatMap { id ->
+            val threads = try {
+                engine.snoozed(id)
+            } catch (_: NimbraException) {
+                emptyList()
+            }
+            threads.map { id to it }
+        }
+        engine.preferences() to snoozed
+    } ?: return
+    val (preferences, snoozed) = found
+    val notifier = upkeep.notifier
+    val store = upkeep.store
+    val pending = notifier.pending()
+    // Asked of the system: the state's may not be read yet (just launched).
+    if (!preferences.notifications || notifier.permission() != NotificationPermission.Allowed) {
+        notifier.cancel(pending)
+        store.scheduledReturns = emptySet()
+        return
+    }
+    val returns = MailNotification.returns(snoozed, upkeep.now(), store.muted, preferences.notificationSound)
+    val wanted = returns.map { it.id }.toSet()
+    notifier.cancel(pending.filter { it !in wanted })
+    for (note in returns) notifier.post(note)
+    // Those whose time came stay known as shown, until `wake_due` brings them back.
+    val stillSnoozed = snoozed.map { (account, thread) -> MailNotification.id(thread.accountId ?: account, thread.threadId) }.toSet()
+    store.scheduledReturns = wanted + (store.scheduledReturns intersect stillSnoozed)
+}
+
+/**
+ * Brings back the snoozes due by now, in every account. A return whose timed notification
+ * already showed is not shown again; one that was not scheduled (past the limit, notifications
+ * off then) or whose alarm has not gone off yet shows now. A reminder that was answered does
+ * not come back, so its notification is taken back. Network.
  */
 internal suspend fun AppModel.wakeDueSnoozes() {
     val preferences = engine(null) { it.preferences() } ?: return
@@ -143,15 +193,27 @@ internal suspend fun AppModel.wakeDueSnoozes() {
             loadSnoozes(account)
         }
     }
-    if (answered.isNotEmpty()) upkeep.notifier.withdraw(answered)
+    if (answered.isNotEmpty()) {
+        upkeep.notifier.cancel(answered)
+        upkeep.notifier.withdraw(answered)
+        upkeep.store.scheduledReturns -= answered.toSet()
+    }
     // The phone's inbox lists every account's merged.
     if (woken.isNotEmpty()) _state.value.inboxKey?.takeIf { it.isEveryAccount }?.let { refreshEvery(it.mailbox) }
+    if (woken.isEmpty()) return
+    val store = upkeep.store
+    val scheduled = store.scheduledReturns.toMutableSet()
+    val waiting = upkeep.notifier.pending().toSet()
     val state = _state.value
-    if (woken.isEmpty() || !preferences.notifications || state.notifications.permission != NotificationPermission.Allowed) return
+    val canNotify = preferences.notifications && state.notifications.permission == NotificationPermission.Allowed
     for ((account, thread) in woken) {
         val note = MailNotification.snoozeReturn(thread, account, preferences.notificationSound)
-        if (state.notifies(note.account)) upkeep.notifier.post(note)
+        // Its alarm went off already: it showed. Still waiting (late, or lost to a restart): now instead.
+        val showed = scheduled.remove(note.id) && note.id !in waiting
+        if (note.id in waiting) upkeep.notifier.cancel(listOf(note.id))
+        if (!showed && canNotify && state.notifies(note.account)) upkeep.notifier.post(note)
     }
+    store.scheduledReturns = scheduled
 }
 
 // Read

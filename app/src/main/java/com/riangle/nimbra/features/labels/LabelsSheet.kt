@@ -43,6 +43,7 @@ import com.riangle.nimbra.model.labelIds
 import com.riangle.nimbra.model.labels
 import com.riangle.nimbra.model.moveToLabel
 import com.riangle.nimbra.model.source
+import com.riangle.nimbra.model.shownSubject
 import com.riangle.nimbra.model.toggleLabelOn
 import kotlinx.coroutines.launch
 
@@ -94,7 +95,7 @@ fun LabelsSheet(
         ) {
             NavTitle(
                 stringResource(if (isMove) R.string.move_to else R.string.labels_title),
-                subtitle = state.row(key)?.subject,
+                subtitle = state.thread(key)?.let { shownSubject(it.subject, stringResource(R.string.untitled)) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(vertical = 4.dp).align(Alignment.CenterHorizontally),
             )
             if (labels.isNotEmpty() || showsInbox) {

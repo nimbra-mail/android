@@ -96,6 +96,61 @@ class BackgroundTest {
         staying.cancel()
     }
 
+    @Test fun offlineShowsOnceTheRetriesKeepFailing() = runTest {
+        val engine = NotifyEngine(FakeEngine(listOf(FakeEngine.imap)))
+        val model = notifyingModel(engine, this)
+        model.start()
+        // Truly offline: every server call fails, not only the refresh.
+        engine.base.failing["refreshMailbox"] = NimbraException.Offline()
+        engine.base.failing["checkForChanges"] = NimbraException.Offline()
+        val staying = launch { model.stayCurrent() }
+        runCurrent()
+        // A failed call alone is not shown: the device still has a network.
+        assertTrue(model.state.value.isOffline)
+        assertFalse(model.state.value.showsOffline)
+        advanceTimeBy(2_500)
+        assertFalse(model.state.value.showsOffline)
+        // Still failing after two tries: it says so.
+        advanceTimeBy(5_500)
+        assertTrue(model.state.value.isOfflineConfirmed)
+        assertTrue(model.state.value.showsOffline)
+        // Back online, it goes.
+        engine.base.failing.clear()
+        advanceTimeBy(10_500)
+        assertFalse(model.state.value.isOffline)
+        assertFalse(model.state.value.isOfflineConfirmed)
+        assertFalse(model.state.value.showsOffline)
+        staying.cancel()
+    }
+
+    @Test fun noNetworkShowsOfflineAtOnceAndTheRetryWaitsForIt() = runTest {
+        val engine = NotifyEngine(FakeEngine(listOf(FakeEngine.imap)))
+        val network = FakeNetwork(available = false)
+        val model = notifyingModel(engine, this, network = network)
+        val following = launch { model.followNetwork() }
+        runCurrent()
+        assertFalse(model.state.value.hasNetwork)
+        model.start()
+        engine.fail("refreshMailbox", NimbraException.Offline())
+        engine.fail("checkForChanges", NimbraException.Offline())
+        val staying = launch { model.stayCurrent() }
+        runCurrent()
+        assertTrue(model.state.value.showsOffline)
+        // No retry while there is no network, however long.
+        val tries = engine.base.calls.count { it.startsWith("refreshMailbox") }
+        advanceTimeBy(120_000)
+        assertEquals(tries, engine.base.calls.count { it.startsWith("refreshMailbox") })
+        // The network is back: soon after, it gets through.
+        network.available.value = true
+        runCurrent()
+        assertTrue(model.state.value.hasNetwork)
+        advanceTimeBy(2_500)
+        assertTrue(engine.base.calls.count { it.startsWith("refreshMailbox") } > tries)
+        assertFalse(model.state.value.isOffline)
+        staying.cancel()
+        following.cancel()
+    }
+
     @Test fun aChangeOnTheServerRefreshesAtOnceAndLeavingEndsTheWatch() = runTest {
         val engine = NotifyEngine(FakeEngine(listOf(FakeEngine.imap)))
         engine.watch = NotifyEngine.FakeWatch(mutableListOf(WatchOutcome.CHANGED))

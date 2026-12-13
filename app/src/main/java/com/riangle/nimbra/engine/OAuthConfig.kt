@@ -46,8 +46,16 @@ data class OAuthConfig(
             googleScheme = BuildConfig.GOOGLE_REDIRECT_SCHEME,
         )
 
+        /**
+         * Keeps only ids of the right shape, so a typo turns sign-in off instead of stopping the
+         * engine: Google's is `<number>-<id>.apps.googleusercontent.com`, its part before the
+         * suffix only letters, digits and '-' (it becomes the redirect's scheme), Microsoft's a GUID.
+         */
         fun make(google: String, microsoft: String, googleScheme: String) = OAuthConfig(
-            googleClientId = google.trim().takeIf { it.endsWith(GOOGLE_SUFFIX) && it.length > GOOGLE_SUFFIX.length },
+            googleClientId = google.trim().takeIf { id ->
+                val prefix = id.removeSuffix(GOOGLE_SUFFIX)
+                id.endsWith(GOOGLE_SUFFIX) && prefix.isNotEmpty() && prefix.all { it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it == '-' }
+            },
             microsoftClientId = microsoft.trim().takeIf { microsoftId.matches(it) },
             googleRedirectScheme = googleScheme,
         )

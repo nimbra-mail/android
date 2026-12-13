@@ -104,7 +104,20 @@ data class AppState(
     val imagesAllowed: Set<String> = emptySet(),
     /** The toast over the tab bar or the thread's action bar (Undo). */
     val toast: Toast? = null,
+    /** The last engine call could not reach a server. Cleared by the next that does. */
     val isOffline: Boolean = false,
+    /** Whether the device has a network, as Android says (`followNetwork`); true until it says otherwise. */
+    val hasNetwork: Boolean = true,
+    /**
+     * Still offline after the quick retries (`stayCurrent`), although the device has a
+     * network: the servers really cannot be reached.
+     */
+    val isOfflineConfirmed: Boolean = false,
+    /**
+     * The mailbox listed last (the inbox, or a list in Mailboxes): where an opened thread's
+     * neighbours are ([neighbours]).
+     */
+    val lastShown: ListingKey? = null,
     /** Accounts whose sign-in is gone. */
     val signedOut: Set<String> = emptySet(),
     /** A sign-in is under way (the provider's page, then the engine finishing it). */
@@ -144,6 +157,13 @@ data class AppState(
     val signatures: Map<String, List<com.riangle.nimbra.core.SignatureInfo>> = emptyMap(),
 ) {
     val account: Account? get() = accounts.firstOrNull { it.id == accountId }
+
+    /**
+     * Offline as the Inbox shows it: the device has no network, or the retries kept failing. A
+     * call that fails while Android is still handing the app its network (at launch, back in
+     * front) is not shown.
+     */
+    val showsOffline: Boolean get() = isOffline && (!hasNetwork || isOfflineConfirmed)
 
     /** The account with [id]: a merged row's own, for instance. */
     fun account(id: String): Account? = accounts.firstOrNull { it.id == id }
@@ -259,8 +279,10 @@ class AppModel(
     internal val toastUndos = mutableMapOf<Long, suspend () -> Unit>()
     /** Remote images fetched this session, by address (a session's worth). */
     internal val remoteImages = LinkedHashMap<String, ByteArray>()
-    /** Reading ahead an opened thread's neighbours. */
+    /** Reading ahead an opened thread's neighbours (`prepareNeighbours`). */
     internal var preparing: Job? = null
+    /** Reading ahead the inbox's newest threads (`readInboxAhead`). */
+    internal var readingAhead: Job? = null
     /** How long the marking-read wait sleeps; a test's own. */
     internal var readingSleep: suspend (Long) -> Unit = { delay(it) }
     /** How long a toast's own wait sleeps; a test's own. */
@@ -393,5 +415,5 @@ class AppModel(
 
     /** A call got through to the server: the account is online and signed in. */
     internal fun reached(accountId: String) =
-        _state.update { it.copy(isOffline = false, signedOut = it.signedOut - accountId) }
+        _state.update { it.copy(isOffline = false, isOfflineConfirmed = false, signedOut = it.signedOut - accountId) }
 }

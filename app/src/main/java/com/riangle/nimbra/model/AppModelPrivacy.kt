@@ -27,12 +27,16 @@ internal suspend fun AppModel.clearKeptMailNow() {
         pictures.clear()
         synchronized(remoteImages) { remoteImages.clear() }
         everyPerAccount.clear()
+        // Learnt again from the mail as it downloads.
+        contactsLearnt.clear()
         _state.update { state ->
             state.copy(
                 listings = emptyMap(),
                 opened = emptyMap(),
                 snoozes = emptyMap(),
                 blockedSenders = emptyMap(),
+                waitingMessages = emptyMap(),
+                queuedChanges = emptyMap(),
                 unreadable = emptySet(),
                 search = state.search.copy(people = emptyList()),
                 accountPictures = state.accountPictures.copy(photos = emptyMap()),

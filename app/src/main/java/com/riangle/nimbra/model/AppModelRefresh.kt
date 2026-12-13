@@ -6,6 +6,7 @@ import com.riangle.nimbra.core.WatchOutcome
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
@@ -15,7 +16,7 @@ import kotlinx.coroutines.launch
 // passes, and soon after a check that found the app offline. In the background it is
 // `BackgroundRefresh`.
 
-/** The waits between tries while offline, in ms. */
+/** The waits between tries while offline, once the network is there, in ms. */
 internal val offlineWaits = listOf(2_000L, 5_000L, 10_000L, 20_000L, 30_000L)
 
 /** Brings every account's inbox and counts up to date, side by side, then notifies. Network. */
@@ -36,6 +37,8 @@ internal suspend fun AppModel.refreshAll() {
         refreshEvery(Mailbox.Inbox)
     }
     state.accountId?.let { loadSnoozes(it) }
+    // What came in, kept before it is opened.
+    readInboxAhead()
     afterRefresh()
 }
 
@@ -54,7 +57,10 @@ suspend fun AppModel.stayCurrent() {
     try {
         while (currentCoroutineContext().isActive) {
             if (_state.value.isOffline) {
-                // Once offline, try again soon, then less often.
+                // Back in front, Android can take a moment to give the app its network again,
+                // and a check that fails then must not leave it "offline" for a whole interval:
+                // once the network is there, try again soon, then less often.
+                upkeep.network.available()
                 upkeep.sleep(offlineWaits[minOf(offlineTries, offlineWaits.size - 1)])
                 offlineTries += 1
             } else {
@@ -63,12 +69,23 @@ suspend fun AppModel.stayCurrent() {
             }
             if (!currentCoroutineContext().isActive) break
             refreshAll()
+            // Still failing after two tries with the network there: say so. Back online, it goes
+            // (iOS: `isOffline`'s didSet).
+            _state.update { it.copy(isOfflineConfirmed = it.isOffline && (it.isOfflineConfirmed || offlineTries >= 2)) }
             // A watch that could not connect while offline connects once the app is back.
             if (watch == null && !_state.value.isOffline && account != null) watch = engine(account) { it.watch(account) }
         }
     } finally {
         watch?.cancel()
     }
+}
+
+/**
+ * Follows whether the device has a network ([com.riangle.nimbra.engine.NetworkPath]), until
+ * cancelled. The root runs it while the app is started.
+ */
+suspend fun AppModel.followNetwork() {
+    upkeep.network.updates().collect { available -> _state.update { it.copy(hasNetwork = available) } }
 }
 
 /**

@@ -119,7 +119,7 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
             dismiss = { deleting = null },
         )
     }
-    needsAccess?.let { key -> FullAccessDialog(grant = { model.grantFullAccessThenDelete(key) }, dismiss = { needsAccess = null }) }
+    needsAccess?.let { key -> FullAccessDialog(grant = { model.grantFullAccessThenDelete(key) { needsAccess = key } }, dismiss = { needsAccess = null }) }
     labelling?.let { request -> LabelsSheet(model = model, state = state, request = request, onDismiss = { labelling = null }) }
     return remember(model) {
         ThreadSwipes(

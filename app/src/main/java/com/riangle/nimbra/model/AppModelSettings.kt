@@ -48,10 +48,13 @@ internal suspend fun AppModel.updatePreference(change: (Preferences) -> Preferen
     preferencesKept()
 }
 
-/** A preference was kept: reading follows it (the original view, images, the text size, marking read), and the badge. */
+/**
+ * A preference was kept: reading follows it (the original view, images, the text size, marking
+ * read), and the badge and the snoozes' returns.
+ */
 private suspend fun AppModel.preferencesKept() {
     loadReadingOptions()
-    updateBadge()
+    notificationPreferencesChanged()
 }
 
 /** Settings › Appearance › Always load images from: [entries] no longer load by themselves. */

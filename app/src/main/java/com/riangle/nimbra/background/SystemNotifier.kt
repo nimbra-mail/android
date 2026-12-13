@@ -24,7 +24,8 @@ import com.riangle.nimbra.model.NOTIFICATION_PICTURE_PIXELS
 /**
  * The system's notifications (iOS: `SystemNotifier`): the new mail channel, a thread's Done
  * and Mark as read, and a tap that opens the thread ([NotificationResponder]). Each is posted
- * with its [NotificationId] as its tag, so a thread's replaces its own and only alerts once.
+ * with its [NotificationId] as its tag, so a thread's replaces its own and only alerts once,
+ * and bundled by account under a summary. A snooze's return waits for its time ([SnoozeAlarms]).
  */
 class SystemNotifier private constructor(private val context: Context, private val store: NotificationStore) : Notifier {
     private val manager = NotificationManagerCompat.from(context)
@@ -51,7 +52,14 @@ class SystemNotifier private constructor(private val context: Context, private v
         return ask()
     }
 
+    /** The snoozes' returns waiting for their time. */
+    private val alarms = SnoozeAlarms(context, store)
+
     override suspend fun post(notification: MailNotification) {
+        if (notification.fireAtMs != null) {
+            alarms.schedule(notification)
+            return
+        }
         if (!manager.areNotificationsEnabled() || !granted()) return
         val resources = context.resources
         val title = notification.title.resolve(resources)
@@ -80,10 +88,35 @@ class SystemNotifier private constructor(private val context: Context, private v
         }
         try {
             manager.notify(notification.id, NOTE, builder.build())
+            // Android bundles a group only under a summary of its own: one per account.
+            manager.notify(notification.group, SUMMARY, summary(notification.group))
         } catch (_: SecurityException) {
             // Turned off between the check and the post: nothing shows.
         }
     }
+
+    /**
+     * The summary that bundles an account's notifications ([group]): silent (its threads'
+     * notifications alert), and a tap opens the app. Android shows it only collapsed.
+     */
+    private fun summary(group: String) = NotificationCompat.Builder(context, CHANNEL)
+        .setSmallIcon(R.drawable.ic_mail)
+        .setColor(ContextCompat.getColor(context, R.color.accent))
+        .setContentTitle(context.getString(R.string.app_name))
+        .setContentText(context.getString(R.string.notification_channel_mail))
+        .setCategory(NotificationCompat.CATEGORY_EMAIL)
+        .setGroup(group)
+        .setGroupSummary(true)
+        .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
+        .setSilent(true)
+        .setAutoCancel(true)
+        .setNumber(badge)
+        .setContentIntent(PendingIntent.getActivity(context, group.hashCode(), mainActivity(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), FLAGS))
+        .build()
+
+    override suspend fun pending(): List<String> = store.pendingReturns.toList()
+
+    override fun cancel(pending: Collection<String>) = alarms.cancel(pending)
 
     override suspend fun delivered(): List<DeliveredNotification> =
         context.getSystemService(NotificationManager::class.java).activeNotifications
@@ -91,7 +124,12 @@ class SystemNotifier private constructor(private val context: Context, private v
             .map { DeliveredNotification(it.tag, it.postTime, it.notification.extras.getBoolean(RETURN)) }
 
     override fun withdraw(delivered: Collection<String>) {
+        if (delivered.isEmpty()) return
         for (id in delivered) manager.cancel(id, NOTE)
+        // A summary left with nothing under it goes too.
+        val active = context.getSystemService(NotificationManager::class.java).activeNotifications
+        val bundling = active.filter { it.id == NOTE }.mapNotNull { it.notification.group }.toSet()
+        for (summary in active.filter { it.id == SUMMARY && it.tag !in bundling }) manager.cancel(summary.tag, SUMMARY)
     }
 
     override suspend fun setBadge(count: Int) {
@@ -124,6 +162,8 @@ class SystemNotifier private constructor(private val context: Context, private v
         const val CHANNEL = "mail"
         /** Every notification's number under its tag (the tag is what tells them apart). */
         private const val NOTE = 1
+        /** Each account's summary's number, under the account's group as its tag. */
+        private const val SUMMARY = 2
         private const val RETURN = "nimbra.return"
 
         @Volatile private var live: SystemNotifier? = null

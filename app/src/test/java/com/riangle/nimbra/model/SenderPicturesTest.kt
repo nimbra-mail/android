@@ -8,6 +8,7 @@ import com.riangle.nimbra.core.SenderPictureRequest
 import com.riangle.nimbra.engine.MailError
 import java.util.concurrent.Semaphore
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
@@ -22,6 +23,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Senders' pictures: kept first, the network four at a time, misses and failures, the sources (iOS: SenderPicturesTests). */
+@OptIn(ExperimentalCoroutinesApi::class)
 class SenderPicturesTest {
     private fun key(address: String, authenticity: Authenticity = Authenticity.UNKNOWN) = SenderPictureKey(address, authenticity, 64u)
 
@@ -58,8 +60,12 @@ class SenderPicturesTest {
         val started = Channel<String>(Channel.UNLIMITED)
         engine.pictureGate = gate
         engine.pictureStarted = started
-        // The engine on threads of its own, so four calls wait at the gate side by side.
-        val app = settingsModel(engine, this, dispatcher = Dispatchers.IO).also { it.start() }
+        // The engine on threads of its own, so four calls wait at the gate side by side; the
+        // model's own work queued on the test's thread, as on the main thread, so the pictures'
+        // bookkeeping never runs on two threads at once.
+        val app = settingsModel(engine, this, dispatcher = Dispatchers.IO, queued = true)
+        app.start()
+        runCurrent()
         val keys = (1..6).map { key("person$it@example.com") }
         val slots = keys.map { app.show(it) }
 
@@ -67,7 +73,8 @@ class SenderPicturesTest {
         val first = withContext(Dispatchers.Default) { withTimeout(10_000) { (1..4).map { started.receive() }.toSet() } }
         keys.zip(slots).filter { it.first.address !in first }.forEach { (key, slot) -> app.pictures.hide(key, slot) }
         gate.release(4)
-        withContext(Dispatchers.Default) { withTimeout(10_000) { app.pictures.settled() } }
+        // Joined on the test's thread: the answers come back through its queue.
+        app.pictures.settled()
 
         assertEquals(4, engine.pictureRequests.size)
         assertEquals(first, engine.pictureRequests.map { it.address }.toSet())

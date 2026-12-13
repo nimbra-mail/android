@@ -5,6 +5,8 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- New mail notifications (Android 13 and later asks, after 16 · Ask). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Snoozes' returns at their exact time where Android allows it (never asked for: inexact otherwise). -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <!-- Contacts, only once turned on in Settings › Privacy & Security: read, never written. -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
 
@@ -69,6 +71,10 @@
         <!-- Done and Mark as read on a thread's notification. -->
         <receiver
             android:name=".background.NotificationActionReceiver"
+            android:exported="false" />
+        <!-- A snooze's return whose time came. -->
+        <receiver
+            android:name=".background.SnoozeReturnReceiver"
             android:exported="false" />
     </application>
 </manifest>

@@ -20,6 +20,13 @@ class OAuthConfigTest {
         assertNull(config.engineConfig.googleClientId)
     }
 
+    @Test fun refusesAGoogleIdWithMoreThanLettersDigitsAndDashes() {
+        for (id in listOf("123/abc.apps.googleusercontent.com", "123 abc.apps.googleusercontent.com", "a.b.apps.googleusercontent.com", ".apps.googleusercontent.com")) {
+            assertNull(id, OAuthConfig.make(id, "", scheme).googleClientId)
+        }
+        assertEquals("123-abcXYZ.apps.googleusercontent.com", OAuthConfig.make(" 123-abcXYZ.apps.googleusercontent.com ", "", scheme).googleClientId)
+    }
+
     @Test fun emptyIsNotSetUp() {
         assertNull(OAuthConfig.make("", "", scheme).redirect(OAuthProvider.Google))
     }

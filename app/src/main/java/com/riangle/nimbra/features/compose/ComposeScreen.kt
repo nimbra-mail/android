@@ -56,6 +56,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -115,6 +122,7 @@ import com.riangle.nimbra.model.SettingsOpening
 import com.riangle.nimbra.model.openSettings
 import com.riangle.nimbra.model.signatures
 import com.riangle.nimbra.model.suggestions
+import com.riangle.nimbra.model.vouched
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -241,6 +249,25 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
     Box(
         Modifier
             .fillMaxSize()
+            // The keyboard's keys, before the field being typed in: Esc closes, as Close does
+            // (asking first about what was written), and Ctrl+Enter sends, as Send does.
+            .onPreviewKeyEvent { event ->
+                if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                when {
+                    event.key == Key.Escape && !isClosing -> {
+                        close()
+                        true
+                    }
+                    (event.key == Key.Enter || event.key == Key.NumPadEnter) && (event.isCtrlPressed || event.isMetaPressed) -> {
+                        if (!composer.isSending) {
+                            focusManager.clearFocus()
+                            later { model.send(composer) }
+                        }
+                        true
+                    }
+                    else -> false
+                }
+            }
             .graphicsLayer {
                 val scale = 1f - 0.1f * backProgress
                 scaleX = scale
@@ -341,7 +368,7 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
                     .offset { IntOffset(0, frame.bottom.toInt()) }
                     .background(colors.surfaceRaised),
             ) {
-                SuggestionList(suggestions, composer.typing(suggestingIn), pick = { person ->
+                SuggestionList(suggestions, composer.typing(suggestingIn), vouched = state::vouched, pick = { person ->
                     composer.add(person.address, suggestingIn)
                     suggestions = emptyList()
                     model.composerChanged(composer)

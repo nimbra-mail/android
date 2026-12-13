@@ -63,15 +63,26 @@ suspend fun AppModel.deleteForever(key: ThreadKey): DeleteOutcome {
 /**
  * Signs the account in again on Google's page, asking for the full mail access that deleting
  * for good needs, then deletes the thread once the sign-in is through. Closed without it, the
- * engine still refuses and nothing is deleted.
+ * engine still refuses and nothing is deleted. When Gmail still needs the access after the
+ * sign-in (it was not granted on the page), [needsAccessAgain] asks for it once more, as iOS
+ * does.
  */
-fun AppModel.grantFullAccessThenDelete(key: ThreadKey) {
+fun AppModel.grantFullAccessThenDelete(key: ThreadKey, needsAccessAgain: () -> Unit) {
     signIn(OAuthProvider.Google, again = key.accountId, fullAccess = true)
     work.launch {
-        withTimeoutOrNull(SIGN_IN_START_MS) { state.first { it.isSigningIn } } ?: return@launch
-        val after = state.first { !it.isSigningIn }
-        if (after.alert == null) deleteForever(key)
+        if (deleteAfterSignIn(key) == DeleteOutcome.NeedsFullAccess) needsAccessAgain()
     }
+}
+
+/**
+ * Waits for the sign-in [grantFullAccessThenDelete] started, then deletes the thread: how it
+ * went, or null when the sign-in did not start or did not go through.
+ */
+internal suspend fun AppModel.deleteAfterSignIn(key: ThreadKey): DeleteOutcome? {
+    withTimeoutOrNull(SIGN_IN_START_MS) { state.first { it.isSigningIn } } ?: return null
+    val after = state.first { !it.isSigningIn }
+    if (after.alert != null) return null
+    return deleteForever(key)
 }
 
 /** How long the sign-in may take to start before it is not waited for. */

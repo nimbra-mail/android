@@ -17,6 +17,7 @@ import kotlinx.coroutines.launch
 
 /** The Inbox tab's listing (merged, every account's): from the device, then up to date. */
 fun AppModel.showInbox() {
+    listShown(_state.value.inboxKey)
     work.launch { loadInbox() }
 }
 

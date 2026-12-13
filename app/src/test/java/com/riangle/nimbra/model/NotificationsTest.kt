@@ -168,6 +168,102 @@ class NotificationsTest {
         assertEquals(listOf(later), model.state.value.snoozes["i1"])
     }
 
+    @Test fun returnsAreTheSnoozesAheadSoonestFirstWithinTheLimit() {
+        val now = 1_800_000_000_000
+        val snoozed = listOf(
+            "g1" to NotifyEngine.snoozed("later", "g1", now + 7_200_000),
+            "g1" to NotifyEngine.snoozed("past", "g1", now - 1),
+            "g1" to NotifyEngine.snoozed("soon", "g1", now + 60_000, reminder = true),
+            "i1" to NotifyEngine.snoozed("muted", "i1", now + 60_000),
+        )
+        val returns = MailNotification.returns(snoozed, now, muted = setOf("i1"), sound = true, limit = 2)
+        assertEquals(listOf("acct:g1:soon", "acct:g1:later"), returns.map { it.id })
+        assertEquals(NoteText.NoReplyYet, returns[0].title)
+        assertEquals(NoteText.BackFromSnooze, returns[1].title)
+        assertEquals(NoteText.Verbatim("Subject later"), returns[1].body)
+        assertEquals(now + 60_000, returns[0].fireAtMs)
+        assertTrue(returns.all { it.isReturn })
+        assertEquals(64, MailNotification.RETURNS_LIMIT)
+    }
+
+    @Test fun snoozeReturnsAreScheduledAndKeptInStep() = runTest {
+        val now = 1_800_000_000_000
+        val engine = NotifyEngine(FakeEngine(listOf(gmail)))
+        engine.base.snoozedThreads["g1"] = listOf(NotifyEngine.snoozed("a", "g1", now + 3_600_000))
+        val (model, notifier) = signedIn(engine, this)
+        model.scheduleSnoozeReturns()
+        assertEquals(listOf("acct:g1:a"), notifier.pending.keys.toList())
+        assertEquals(now + 3_600_000, notifier.pending["acct:g1:a"]?.fireAtMs)
+        assertTrue(notifier.shown.isEmpty())
+
+        // Unsnoozed: its return goes too.
+        engine.base.snoozedThreads["g1"] = emptyList()
+        model.scheduleSnoozeReturns()
+        assertTrue(notifier.pending.isEmpty())
+
+        // The account switched off: nothing waits for it.
+        engine.base.snoozedThreads["g1"] = listOf(NotifyEngine.snoozed("b", "g1", now + 60_000))
+        model.setNotifies(false, "g1")
+        assertTrue(notifier.pending.isEmpty())
+        model.setNotifies(true, "g1")
+        assertEquals(listOf("acct:g1:b"), notifier.pending.keys.toList())
+
+        // Notifications off in Preferences: nothing waits.
+        engine.settings = engine.settings.copy(notifications = false)
+        model.notificationPreferencesChanged()
+        assertTrue(notifier.pending.isEmpty())
+    }
+
+    @Test fun wakingShowsOnlyReturnsThatDidNotShowAndTakesBackAnsweredReminders() = runTest {
+        var now = 1_800_000_000_000
+        val soon = now + 60_000
+        val engine = NotifyEngine(FakeEngine(listOf(gmail)))
+        val scheduled = NotifyEngine.snoozed("scheduled", "g1", soon)
+        val late = NotifyEngine.snoozed("late", "g1", soon)
+        val answered = NotifyEngine.snoozed("answered", "g1", soon, reminder = true)
+        engine.base.snoozedThreads["g1"] = listOf(scheduled, late, answered)
+        val notifier = FakeNotifier().apply { status = NotificationPermission.Allowed }
+        val model = notifyingModel(engine, this, notifier, now = { now })
+        model.start()
+        model.loadNotificationSettings()
+        model.scheduleSnoozeReturns()
+        assertEquals(3, notifier.pending.size)
+
+        // Their time comes: two alarms go off; the late one's has not yet (the phone dozes).
+        now += 120_000
+        for (id in listOf("acct:g1:scheduled", "acct:g1:answered")) {
+            notifier.post(notifier.pending.remove(id)!!.copy(fireAtMs = null))
+        }
+        // One the app never scheduled is due too.
+        val unscheduled = NotifyEngine.snoozed("unscheduled", "g1", soon)
+        engine.base.snoozedThreads["g1"] = engine.base.snoozedThreads["g1"].orEmpty() + unscheduled
+        engine.waking["g1"] = listOf(scheduled, late, unscheduled)
+        // Somebody replied to the reminder's thread: the engine drops it without waking it.
+        engine.dropping["g1"] = listOf("answered")
+        notifier.shown.clear()
+        model.wakeDueSnoozes()
+
+        assertTrue("wakeDue g1" in engine.base.calls)
+        // The one that showed is not shown again; the late one shows now, its alarm taken back.
+        assertEquals(listOf("acct:g1:late", "acct:g1:unscheduled"), notifier.shown.map { it.id })
+        assertTrue(notifier.pending.isEmpty())
+        assertFalse("acct:g1:answered" in notifier.delivered)
+        assertTrue(model.upkeep.store.scheduledReturns.isEmpty())
+    }
+
+    @Test fun removingAnAccountForgetsItsNotifications() = runTest {
+        val engine = NotifyEngine(FakeEngine(listOf(gmail, imap)))
+        val (model, _) = signedIn(engine, this)
+        val store = model.upkeep.store
+        store.setCursor("c9", "i1")
+        store.muted = setOf("i1", "g1")
+        store.scheduledReturns = setOf("acct:i1:a", "acct:g1:b")
+        model.removeAccountNow("i1")
+        assertNull(store.cursor("i1"))
+        assertEquals(setOf("g1"), store.muted)
+        assertEquals(setOf("acct:g1:b"), store.scheduledReturns)
+    }
+
     // Badge
 
     @Test fun theBadgeIsTheEnginesCount() = runTest {

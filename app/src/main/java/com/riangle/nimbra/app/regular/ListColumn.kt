@@ -13,6 +13,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -60,6 +61,7 @@ import com.riangle.nimbra.model.refreshCountingNew
 import com.riangle.nimbra.model.refreshInboxCountingNew
 import com.riangle.nimbra.model.selectSplit
 import com.riangle.nimbra.model.setInboxFilter
+import com.riangle.nimbra.model.listShown
 import com.riangle.nimbra.model.showListing
 import com.riangle.nimbra.model.startCompose
 import com.riangle.nimbra.model.threadKeys
@@ -89,6 +91,12 @@ fun ListColumn(
     val rows = rememberLazyListState()
     val bar = @Composable { Bar(model, state, list, isSidebarHidden, onShowSidebar) }
     FollowsSelectedThread(rows, state.threadKeys(list), selection)
+    // The list in front: an opened thread's neighbours are read ahead from it first.
+    val shown = when (list) {
+        ListChoice.Inbox -> state.inboxKey
+        is ListChoice.Listing -> list.key
+    }
+    LaunchedEffect(shown) { model.listShown(shown) }
     Box(modifier) {
         // Rows pick the thread beside the list, highlighted, 8 dp in from the column's sides.
         CompositionLocalProvider(LocalThreadSelection provides ThreadSelection(selection), LocalListInset provides 8.dp) {

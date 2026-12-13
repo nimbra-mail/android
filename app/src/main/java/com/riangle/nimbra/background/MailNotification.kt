@@ -28,6 +28,8 @@ data class MailNotification(
     val sound: Boolean,
     /** A snooze or a reminder coming back, rather than new mail: it stays when its thread is read. */
     val isReturn: Boolean = false,
+    /** When it shows, in ms since 1970: now when null (new mail), else the snooze's return. */
+    val fireAtMs: Long? = null,
     /** Who new mail is from, for their picture; null for the summary and a snooze's return. */
     val sender: From? = null,
     /** The sender's picture as found ([com.riangle.nimbra.model.withPictures]); null shows the app's icon. */
@@ -72,15 +74,37 @@ data class MailNotification(
             )
         }
 
-        /** A snooze or a reminder coming back: "Back from snooze", or "No reply yet" for a reminder, over the subject. */
-        fun snoozeReturn(snoozed: SnoozedThread, account: String, sound: Boolean): MailNotification {
+        /**
+         * A snooze or a reminder coming back: "Back from snooze", or "No reply yet" for a
+         * reminder, over the subject. [atMs] schedules it for its time.
+         */
+        fun snoozeReturn(snoozed: SnoozedThread, account: String, sound: Boolean, atMs: Long? = null): MailNotification {
             val owner = snoozed.accountId ?: account
             return MailNotification(
                 id = id(owner, snoozed.threadId), account = owner, thread = snoozed.threadId,
                 title = if (snoozed.onlyIfNoReply) NoteText.NoReplyYet else NoteText.BackFromSnooze,
-                body = NoteText.Verbatim(snoozed.subject), sound = sound, isReturn = true,
+                body = NoteText.Verbatim(snoozed.subject), sound = sound, isReturn = true, fireAtMs = atMs,
             )
         }
+
+        /**
+         * The snoozes' returns to schedule now: those still ahead, of accounts whose switch is
+         * on, the soonest first and at most [limit] of them (as iOS keeps 64 waiting).
+         */
+        fun returns(
+            snoozed: List<Pair<String, SnoozedThread>>,
+            nowMs: Long,
+            muted: Set<String>,
+            sound: Boolean,
+            limit: Int = RETURNS_LIMIT,
+        ): List<MailNotification> = snoozed
+            .filter { (account, thread) -> thread.untilMs > nowMs && (thread.accountId ?: account) !in muted }
+            .sortedBy { it.second.untilMs }
+            .take(limit)
+            .map { (account, thread) -> snoozeReturn(thread, account, sound, atMs = thread.untilMs) }
+
+        /** How many snooze returns wait scheduled at most. */
+        const val RETURNS_LIMIT = 64
     }
 }
 

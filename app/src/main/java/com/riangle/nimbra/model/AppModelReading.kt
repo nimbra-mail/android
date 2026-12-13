@@ -16,11 +16,13 @@ import com.riangle.nimbra.engine.MailError
 import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 // Reading: a thread's messages, from the device when it keeps them, else from the server;
 // when it counts as read; its files and remote images; the thread's own actions (Done,
@@ -49,32 +51,70 @@ suspend fun AppModel.open(key: ThreadKey) {
 // Neighbours
 
 /**
- * The threads just above and below [key] in the list it was opened from: the inbox when it
- * lists the thread, else another listing.
+ * The threads just above and below [key] in the list it was opened from: the last mailbox
+ * shown when it lists the thread, else the inbox, another listing, Search's results or the
+ * account's snoozed ones.
  */
 fun AppState.neighbours(key: ThreadKey): List<ThreadKey> {
-    val lists = listOfNotNull(inboxKey?.let { k -> listings[k]?.let { k to it } }) + listings.entries.map { it.key to it.value }
-    for ((listingKey, listing) in lists) {
-        val keys = listing.threads.map { ThreadKey(it.accountId ?: listingKey.accountId, it.id) }
-        val index = keys.indexOf(key)
-        if (index < 0) continue
-        return listOf(index + 1, index - 1).filter { it in keys.indices }.map { keys[it] }
+    fun keys(listingKey: ListingKey): List<ThreadKey>? =
+        listings[listingKey]?.threads?.map { ThreadKey(it.accountId ?: listingKey.accountId, it.id) }
+    val lists = sequence {
+        lastShown?.let { yield(keys(it)) }
+        inboxKey?.let { yield(keys(it)) }
+        for (listingKey in listings.keys) yield(keys(listingKey))
+        yield(search.results.map { ThreadKey(it.accountId ?: key.accountId, it.id) })
+        yield(snoozes[key.accountId]?.map { ThreadKey(it.accountId ?: key.accountId, it.threadId) })
     }
-    return emptyList()
+    val list = lists.filterNotNull().firstOrNull { key in it } ?: return emptyList()
+    val index = list.indexOf(key)
+    return listOf(index + 1, index - 1).filter { it in list.indices }.map { list[it] }
+}
+
+/**
+ * A list came in front (the inbox, or a list in Mailboxes): an opened thread's neighbours are
+ * read ahead from it first (iOS sets `lastShown` where it shows a list).
+ */
+fun AppModel.listShown(key: ListingKey?) {
+    if (key != null && key != _state.value.lastShown) _state.update { it.copy(lastShown = key) }
 }
 
 /**
  * Reads the neighbours of an opened thread ahead, as the Mac fetches the threads on screen:
  * each one the device does not keep yet is read from the server and kept, so opening it next
  * is instant, also offline. They are not marked read, and nothing shown changes. One at a
- * time; opening another thread cancels what is left.
+ * time, one thread's worth; opening another thread cancels what is left.
  */
 fun AppModel.prepareNeighbours(key: ThreadKey) {
     preparing?.cancel()
-    val host = host ?: return
-    val ahead = _state.value.neighbours(key).filter { _state.value.opened[it]?.messages.isNullOrEmpty() }
-    if (ahead.isEmpty()) return
-    preparing = work.launch {
+    preparing = keepAhead(_state.value.neighbours(key))
+}
+
+/**
+ * Reads ahead the newest threads of the inbox shown, after a refresh: what came in is kept on
+ * the device before it is opened, so opening it does not wait on the network. A refresh starts
+ * it over.
+ */
+fun AppModel.readInboxAhead() {
+    readingAhead?.cancel()
+    val state = _state.value
+    val inbox = state.inboxKey
+    val newest = state.inboxListing?.threads.orEmpty().take(INBOX_READ_AHEAD)
+        .map { ThreadKey(it.accountId ?: inbox?.accountId.orEmpty(), it.id) }
+    readingAhead = keepAhead(newest)
+}
+
+/** How many of the inbox's newest threads are read ahead. */
+internal const val INBOX_READ_AHEAD = 10
+
+/**
+ * Reads each thread the device does not keep yet from the server and keeps it, one at a time.
+ * Not marked read, and nothing shown changes. Null when there is nothing.
+ */
+private fun AppModel.keepAhead(keys: List<ThreadKey>): Job? {
+    val ahead = keys.filter { it.accountId.isNotEmpty() && _state.value.opened[it]?.messages.isNullOrEmpty() }
+    val host = host ?: return null
+    if (ahead.isEmpty()) return null
+    return work.launch {
         for (next in ahead) {
             if (!isActive) return@launch
             // Quietly: a failure (offline, gone) is for when it is opened.
@@ -114,9 +154,10 @@ fun AppModel.keepUnread(key: ThreadKey) {
 
 /**
  * Reads a thread's messages into `opened`: what the device keeps at once, else from the
- * server. Network when they are not kept. Offline, it is read once more before saying so. A
- * failure is shown in the thread (`unreadable`), not as a notice, and is read again once the
- * connection is back ([retryUnreadable]).
+ * server. Network when they are not kept. Offline, it waits for the network (at most
+ * [READ_NETWORK_WAIT_MS]) and is read once more before saying so. A failure is shown in the
+ * thread (`unreadable`), not as a notice, and is read again once the connection is back
+ * ([retryUnreadable]).
  */
 suspend fun AppModel.loadMessages(key: ThreadKey) {
     val host = host ?: return
@@ -129,6 +170,8 @@ suspend fun AppModel.loadMessages(key: ThreadKey) {
         host.call(work)
     } catch (error: MailError) {
         if (error == MailError.Offline) {
+            // The network may be coming back (at launch, back in front): wait for it a while.
+            withTimeoutOrNull(READ_NETWORK_WAIT_MS) { upkeep.network.available() }
             engine(key.accountId, work = work)
         } else {
             handle(error, key.accountId, report = false)
@@ -154,6 +197,9 @@ suspend fun AppModel.loadMessages(key: ThreadKey) {
         state.copy(opened = state.opened + (key to arranged.copy(row = row)))
     }
 }
+
+/** The longest an opened thread waits for the network to come back before it says it could not be loaded. */
+internal const val READ_NETWORK_WAIT_MS = 10_000L
 
 /** Reads again the threads that could not be loaded: the connection is back. */
 suspend fun AppModel.retryUnreadable() {
@@ -337,16 +383,20 @@ suspend fun AppModel.moveToInbox(key: ThreadKey): Removal? {
         if (index < 0) null else Removal.Place(listing, index, value.threads[index])
     }
     val before = state.listings
+    // Back in the inbox: no longer kept out of it, only out of where it now left.
+    forgetLeft(key)
     _state.update { now ->
         now.copy(listings = places.fold(now.listings) { listings, place ->
             val listing = listings[place.listing] ?: return@fold listings
             listings + (place.listing to listing.copy(threads = listing.threads.filterNot { it.isThread(key, place.listing) }))
         })
     }
+    noteLeft(key, places.map { it.listing })
     val outcome = engine(key.accountId, report = true) { it.moveToInbox(key.accountId, key.threadId, from) }
     when (outcome) {
         null -> {
             _state.update { it.copy(listings = before) }
+            forgetLeft(key)
             return null
         }
         ActionOutcome.DONE -> reached(key.accountId)

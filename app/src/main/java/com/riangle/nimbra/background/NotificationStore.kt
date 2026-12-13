@@ -37,6 +37,22 @@ class NotificationStore(private val preferences: SharedPreferences? = null) {
         get() = flag(PROMPTED)
         set(value) = put(PROMPTED, value)
 
+    /**
+     * The snooze returns scheduled as timed notifications (their ids), until `wake_due` brings
+     * the thread back: those that showed are not shown a second time.
+     */
+    var scheduledReturns: Set<String>
+        get() = strings(SCHEDULED)
+        set(value) = put(SCHEDULED, value)
+
+    /** The returns whose alarm is set and has not gone off yet ([SnoozeAlarms]). */
+    val pendingReturns: Set<String> get() = strings(PENDING)
+
+    /** Changes [pendingReturns] in one step: the app and an alarm going off may both change it. */
+    fun changePendingReturns(change: (Set<String>) -> Set<String>) = synchronized(memory) {
+        put(PENDING, change(strings(PENDING)))
+    }
+
     /** Where `check_for_changes` reads from next for an account. */
     fun cursor(account: String): String? = string(CURSOR + account)
 
@@ -46,6 +62,8 @@ class NotificationStore(private val preferences: SharedPreferences? = null) {
     fun forget(account: String) {
         setCursor(null, account)
         muted = muted - account
+        val its = NotificationId.group(account) + ":"
+        scheduledReturns = scheduledReturns.filterNot { it.startsWith(its) }.toSet()
     }
 
     private fun string(key: String): String? = synchronized(memory) {
@@ -84,6 +102,8 @@ class NotificationStore(private val preferences: SharedPreferences? = null) {
         private const val ASKED = "asked"
         private const val PROMPTED = "prompted"
         private const val CURSOR = "cursor."
+        private const val SCHEDULED = "scheduledReturns"
+        private const val PENDING = "pendingReturns"
 
         @Volatile private var live: NotificationStore? = null
 

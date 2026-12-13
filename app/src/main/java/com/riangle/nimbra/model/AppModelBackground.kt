@@ -24,15 +24,17 @@ internal suspend fun AppModel.afterRefresh() {
 }
 
 /**
- * While Nimbra is in front: brings snoozes back, and catches the outbox up (what waited for the
- * connection, send later, an earlier run's unsent mail) at their time, looking again at the
- * soonest deadline (at most a minute apart, so a snooze set meanwhile is not missed). The
- * outbox is caught up once on coming to the front too. The root runs it while the app is
- * started; it ends when cancelled. It is the app's one loop for the outbox.
+ * While Nimbra is in front: schedules the snoozes' returns, brings snoozes back, and catches
+ * the outbox up (what waited for the connection, send later, an earlier run's unsent mail) at
+ * their time, looking again at the soonest deadline (at most a minute apart, so a snooze set
+ * meanwhile is not missed). The outbox is caught up once on coming to the front too. The root
+ * runs it while the app is started; it ends when cancelled. It is the app's one loop for the
+ * outbox.
  */
 suspend fun AppModel.stayOnTime() {
     if (_state.value.phase != Phase.SignedIn) return
     loadNotificationSettings()
+    scheduleSnoozeReturns()
     catchUpOutbox()
     while (currentCoroutineContext().isActive) {
         val deadline = nextDeadline()
@@ -48,7 +50,8 @@ suspend fun AppModel.stayOnTime() {
 }
 
 /**
- * Going to the background: the badge, what waits written, and the next refresh asked for. What
+ * Going to the background: the badge, the snoozes' returns, what waits written, and the next
+ * refresh asked for. What
  * the outbox says meanwhile (sent, waiting, gone to Drafts) is kept for the toast until the app
  * is back ([enteredForeground]); nothing is posted for it.
  */
@@ -56,6 +59,7 @@ fun AppModel.enteredBackground() {
     inBackground = true
     work.launch {
         updateBadge()
+        scheduleSnoozeReturns()
         flush()
         scheduleBackgroundRefresh()
     }
@@ -88,6 +92,7 @@ suspend fun AppModel.runBackgroundRefresh(budget: Duration = BackgroundRefresh.b
     }
     val finished = withTimeoutOrNull(budget) { running.join() } != null
     updateBadge()
+    scheduleSnoozeReturns()
     flush()
     scheduleBackgroundRefresh()
     return finished

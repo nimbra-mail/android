@@ -32,6 +32,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.app.regular.ComposeSheet
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
@@ -58,6 +59,9 @@ import com.riangle.nimbra.model.closeAddAccount
 import com.riangle.nimbra.model.dismissAlert
 import com.riangle.nimbra.model.learnContacts
 import com.riangle.nimbra.model.notNowNotifications
+import com.riangle.nimbra.model.followNetwork
+import com.riangle.nimbra.model.retryUnreadable
+import com.riangle.nimbra.model.scheduleSnoozeReturns
 import com.riangle.nimbra.model.stayCurrent
 import com.riangle.nimbra.model.stayOnTime
 import com.riangle.nimbra.model.turnOnNotifications
@@ -115,8 +119,28 @@ fun NimbraApp(model: AppModel) {
         NotificationAskSheet(onTurnOn = { model.turnOnNotifications() }, onNotNow = { model.notNowNotifications() })
     }
     state.alert?.let { error -> Alert(error) { model.dismissAlert() } }
-    StayCurrent(model, state.phase, state.accountId)
+    StayCurrent(model, state.phase, state.accountId, state.snoozes)
     KeepPictures(model, state)
+    FollowNetwork(model, state)
+}
+
+/**
+ * Whether the device has a network, followed while the app is started (`followNetwork`), and
+ * threads that could not be loaded read again once the connection or the network is back
+ * (iOS: RootView's Reading).
+ */
+@Composable
+private fun FollowNetwork(model: AppModel, state: AppState) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(Unit) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { model.followNetwork() }
+    }
+    LaunchedEffect(state.isOffline) {
+        if (!state.isOffline) model.retryUnreadable()
+    }
+    LaunchedEffect(state.hasNetwork) {
+        if (state.hasNetwork) model.retryUnreadable()
+    }
 }
 
 /**
@@ -147,11 +171,12 @@ private fun KeepPictures(model: AppModel, state: AppState) {
 /**
  * While the app is in front: everything brought up to date and kept so (`stayCurrent`,
  * started over when another account is shown), snoozes, the outbox and send later on time
- * (`stayOnTime`), and address suggestions learnt from mail a page at a time
- * (`learnContacts`). All end when the app leaves the front.
+ * (`stayOnTime`), the snoozes' returns scheduled again whenever the snoozes change, and
+ * address suggestions learnt from mail a page at a time (`learnContacts`). All end when the app
+ * leaves the front.
  */
 @Composable
-private fun StayCurrent(model: AppModel, phase: Phase, accountId: String?) {
+private fun StayCurrent(model: AppModel, phase: Phase, accountId: String?, snoozes: Map<String, List<SnoozedThread>>) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(phase, accountId) {
         if (phase != Phase.SignedIn) return@LaunchedEffect
@@ -160,6 +185,10 @@ private fun StayCurrent(model: AppModel, phase: Phase, accountId: String?) {
     LaunchedEffect(phase) {
         if (phase != Phase.SignedIn) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { model.stayOnTime() }
+    }
+    // Snoozed, unsnoozed or answered: the returns waiting for their time follow.
+    LaunchedEffect(phase, snoozes) {
+        if (phase == Phase.SignedIn) model.scheduleSnoozeReturns()
     }
     LaunchedEffect(phase) {
         if (phase != Phase.SignedIn) return@LaunchedEffect

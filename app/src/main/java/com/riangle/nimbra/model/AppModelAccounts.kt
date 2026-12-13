@@ -97,6 +97,8 @@ internal suspend fun AppModel.removeAccountNow(id: String) {
             ),
         )
     }
+    // Its notification cursor and switch go too.
+    upkeep.store.forget(id)
     reloadAccounts()
     if (_state.value.accounts.isEmpty()) {
         // The engine forgot the cards with the last account: the switch goes off too.

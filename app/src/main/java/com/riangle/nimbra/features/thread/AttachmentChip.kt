@@ -95,7 +95,7 @@ fun AttachmentChip(attachment: AttachmentInfo, downloading: Boolean, open: () ->
                 )
             }
         }
-        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = colors.surfaceRaised) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.open_file), style = NimbraTextStyle.Body.style) },
                 leadingIcon = { Icon(NimbraIcon.Eye, size = 18.dp) },

@@ -28,8 +28,17 @@ interface Notifier {
     /** The system's prompt. Whether it was allowed. */
     suspend fun requestPermission(): Boolean
 
-    /** Shows it now. Same id: replaces the one before, without sounding again. */
+    /**
+     * Shows it now, or schedules it for its `fireAtMs` (a snooze's return). Same id: replaces
+     * the one before, without sounding again.
+     */
     suspend fun post(notification: MailNotification)
+
+    /** Ids of the notifications scheduled and not shown yet (the snoozes' returns). */
+    suspend fun pending(): List<String>
+
+    /** Takes back scheduled notifications before they show. */
+    fun cancel(pending: Collection<String>)
 
     /** The notifications shown and still there. */
     suspend fun delivered(): List<DeliveredNotification>
@@ -44,6 +53,8 @@ interface Notifier {
         override suspend fun permission() = NotificationPermission.Denied
         override suspend fun requestPermission() = false
         override suspend fun post(notification: MailNotification) = Unit
+        override suspend fun pending() = emptyList<String>()
+        override fun cancel(pending: Collection<String>) = Unit
         override suspend fun delivered() = emptyList<DeliveredNotification>()
         override fun withdraw(delivered: Collection<String>) = Unit
         override suspend fun setBadge(count: Int) = Unit

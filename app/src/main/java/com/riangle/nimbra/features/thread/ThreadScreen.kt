@@ -327,7 +327,7 @@ fun ThreadScreen(
             onMoveToInbox = { scope.launch { model.moveToInbox(key) } },
         )
     }
-    if (needsAccess) FullAccessDialog(grant = { model.grantFullAccessThenDelete(key) }, dismiss = { needsAccess = false })
+    if (needsAccess) FullAccessDialog(grant = { model.grantFullAccessThenDelete(key) { needsAccess = true } }, dismiss = { needsAccess = false })
 }
 
 /**

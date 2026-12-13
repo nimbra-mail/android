@@ -89,6 +89,7 @@ import com.riangle.nimbra.model.setInboxMergesAccounts
 import com.riangle.nimbra.model.setShowsEveryAccount
 import com.riangle.nimbra.model.showEveryAccountsMailboxes
 import com.riangle.nimbra.model.showInboxOf
+import com.riangle.nimbra.model.listShown
 import com.riangle.nimbra.model.showListing
 import com.riangle.nimbra.model.showMailboxes
 import com.riangle.nimbra.model.startCompose
@@ -293,6 +294,9 @@ private fun Detail(
     onMailbox: (ListingKey?) -> Unit,
 ) {
     val colors = NimbraTheme.colors
+    // The list in front: an opened thread's neighbours are read ahead from it first.
+    val shown = if (tab == AppTab.Mailboxes) mailbox ?: state.inboxKey else state.inboxKey
+    LaunchedEffect(shown) { model.listShown(shown) }
     when {
         tab == AppTab.Mailboxes && pushed != null -> key(pushed) {
             ThreadScreen(model, state, pushed) { onPush(null) }
