@@ -1,5 +1,7 @@
 package com.riangle.nimbra.features.search
 
+import com.riangle.nimbra.model.labelColor
+import com.riangle.nimbra.design.engineColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -192,10 +194,12 @@ private fun LazyListScope.results(
             val account = row.accountId.orEmpty()
             // Where it is, in the label's place, when that is not the inbox, as the Mac's search shows it.
             val place = row.place?.takeIf { it != Mailbox.Inbox }
+            val labels = state.labelNames(row, account)
             ThreadRowView(
                 row = row,
                 onClick = { onOpen(ThreadKey(account, row.id)) },
-                labels = state.labelNames(row, account),
+                labels = labels,
+                labelDot = labels.firstOrNull()?.let { engineColor(state.labelColor(it, account)) },
                 pill = place?.let { RowPill(it.title(), NimbraTheme.colors.accent, it.icon) },
             )
         }

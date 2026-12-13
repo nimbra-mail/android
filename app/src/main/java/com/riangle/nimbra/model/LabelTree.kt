@@ -19,6 +19,11 @@ object LabelTree {
         val hasInside: Boolean,
         /** The place of the label at the top it is in, which picks its tint (a label shares its parent's). */
         val tintIndex: Int,
+        /**
+         * The colour of the label at the top it is in (`#rrggbb`), which it shares when it has
+         * none of its own; null for none.
+         */
+        val topColor: String? = null,
     ) {
         val id: String get() = label.id
     }
@@ -30,6 +35,7 @@ object LabelTree {
     fun nodes(labels: List<MailLabel>, leaving: String? = null): List<Node> {
         val kept = labels.filter { label -> leaving == null || !isInside(label.name, leaving, orIs = true) }
         val names = kept.map { it.name }.toSet()
+        val colors = kept.reversed().associate { it.name to it.color }
         // "/" before any other letter: "Finance/Taxes" right after "Finance", before "Finance Old".
         val sorted = kept.sortedBy { sortKey(it.name) }
         val tops = mutableMapOf<String, Int>()
@@ -51,7 +57,7 @@ object LabelTree {
             if (depth == 0) tops[label.name] = topCount++
             val own = parent?.let { label.name.drop(it.length + 1) } ?: label.name
             val hasInside = names.any { it.startsWith(label.name + "/") }
-            Node(label, depth, own, parent, hasInside, tops[top] ?: 0)
+            Node(label, depth, own, parent, hasInside, tops[top] ?: 0, colors[top])
         }
     }
 

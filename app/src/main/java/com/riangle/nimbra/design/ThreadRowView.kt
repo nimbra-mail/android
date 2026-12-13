@@ -58,7 +58,8 @@ data class RowPill(val name: String, val dot: Color, val icon: NimbraIcon? = nul
  * time, then the subject on its own line and two lines of the latest message (Subject=Own
  * line), or the subject and the start of the message side by side on one line
  * (Subject=Beside), as [LocalSubjectOwnLine] says. [labels] are the thread's own labels by name
- * (the first one shows); [pill] takes their place; [time] replaces the date (when a snoozed
+ * (the first one shows, its dot in [labelDot], the label's colour, else the accent); [pill]
+ * takes their place; [time] replaces the date (when a snoozed
  * thread comes back); [ownCopies]: listed in Sent or Drafts, the account's own copies, which
  * show the user's picture. In Drafts ([inDrafts]) the lines show only what was written,
  * without the message it quotes. One element for TalkBack, unread as its state.
@@ -75,6 +76,7 @@ fun ThreadRowView(
     row: ThreadRow,
     onClick: () -> Unit,
     labels: List<String> = emptyList(),
+    labelDot: Color? = null,
     pill: RowPill? = null,
     time: String? = null,
     inDrafts: Boolean = false,
@@ -129,7 +131,7 @@ fun ThreadRowView(
                         when {
                             LocalRowsAreNarrow.current -> Unit
                             pill != null -> if (!unnamedDraft) LabelPill(pill.name, dot = pill.dot, icon = pill.icon)
-                            labels.isNotEmpty() -> LabelPill(labels.first())
+                            labels.isNotEmpty() -> LabelPill(labels.first(), dot = labelDot ?: colors.accent)
                         }
                     }
                     Text(

@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,6 +36,7 @@ import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.design.AccountAvatar
 import com.riangle.nimbra.design.GlassIconButton
 import com.riangle.nimbra.design.Icon
+import com.riangle.nimbra.design.LocalAccountTint
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
@@ -42,6 +44,7 @@ import com.riangle.nimbra.design.SectionHeader
 import com.riangle.nimbra.design.SidebarRow
 import com.riangle.nimbra.design.SidebarSearchField
 import com.riangle.nimbra.design.labelTint
+import com.riangle.nimbra.design.tint
 import com.riangle.nimbra.features.mailboxes.LabelMenu
 import com.riangle.nimbra.features.mailboxes.icon
 import com.riangle.nimbra.features.mailboxes.title
@@ -100,12 +103,15 @@ fun SidebarView(
         }
         SidebarSearchField(onSearch)
         // The list runs down to Settings' line, and scrolls its last row clear of it.
-        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            accounts(model, state, list, onList)
-            if (state.showsEveryAccount) {
-                everyAccount(state, list, onList)
-            } else {
-                state.account?.let { sections(model, state, it, list, onList, onEditLabel) }
+        // What is selected takes the shown account's colour, as on the Mac.
+        CompositionLocalProvider(LocalAccountTint provides if (state.showsEveryAccount) null else state.account?.tint) {
+            LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                accounts(model, state, list, onList)
+                if (state.showsEveryAccount) {
+                    everyAccount(state, list, onList)
+                } else {
+                    state.account?.let { sections(model, state, it, list, onList, onEditLabel) }
+                }
             }
         }
         if (onSettings != null) {
@@ -129,32 +135,37 @@ private fun LazyListScope.accounts(model: AppModel, state: AppState, list: ListC
     header("accounts") { stringResource(R.string.accounts_header) }
     if (state.accounts.size > 1) {
         item(key = "all-inboxes") {
-            SidebarRow(
-                NimbraIcon.Mail,
-                stringResource(R.string.all_inboxes),
-                onClick = {
-                    model.setShowsEveryAccount(true)
-                    onList(ListChoice.Listing(ListingKey.allInboxes))
-                },
-                count = state.allInboxesUnread,
-                isSelected = list == ListChoice.Listing(ListingKey.allInboxes),
-            )
+            CompositionLocalProvider(LocalAccountTint provides null) {
+                SidebarRow(
+                    NimbraIcon.Mail,
+                    stringResource(R.string.all_inboxes),
+                    onClick = {
+                        model.setShowsEveryAccount(true)
+                        onList(ListChoice.Listing(ListingKey.allInboxes))
+                    },
+                    count = state.allInboxesUnread,
+                    isSelected = list == ListChoice.Listing(ListingKey.allInboxes),
+                )
+            }
         }
     }
     items(state.accounts, key = { "account-${it.id}" }) { account ->
-        // The account shown is picked too, unless every account's are (All inboxes). Its full
-        // address, cut short with "…" when the sidebar is too narrow for it.
-        SidebarRow(
-            title = account.email,
-            onClick = {
-                model.setShowsEveryAccount(false)
-                onList(ListChoice.Inbox)
-                model.selectAccount(account.id)
-                model.selectSplit(null)
-            },
-            count = state.inboxUnread(account.id),
-            isSelected = !state.showsEveryAccount && account.id == state.accountId,
-        ) { AccountAvatar(account, size = 24.dp, initialsSize = 9f) }
+        // The account shown is picked too, unless every account's are (All inboxes). Its
+        // nickname or full address, cut short with "…" when the sidebar is too narrow for it,
+        // and its colour for the selection, as the Mac's sidebar.
+        CompositionLocalProvider(LocalAccountTint provides account.tint) {
+            SidebarRow(
+                title = account.nickname.ifEmpty { account.email },
+                onClick = {
+                    model.setShowsEveryAccount(false)
+                    onList(ListChoice.Inbox)
+                    model.selectAccount(account.id)
+                    model.selectSplit(null)
+                },
+                count = state.inboxUnread(account.id),
+                isSelected = !state.showsEveryAccount && account.id == state.accountId,
+            ) { AccountAvatar(account, size = 24.dp, initialsSize = 9f) }
+        }
     }
 }
 
@@ -220,7 +231,7 @@ private fun LazyListScope.sections(
                 count = state.count(Mailbox.Label(node.label.id), account.id),
                 isSelected = list == choice,
                 onLongClick = { menu = true },
-            ) { Icon(NimbraIcon.Tag, Modifier.padding(start = (22 * node.depth).dp), tint = labelTint(node.tintIndex)) }
+            ) { Icon(NimbraIcon.Tag, Modifier.padding(start = (22 * node.depth).dp), tint = labelTint(node)) }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 LabelMenu(node.label, account) {
                     menu = false

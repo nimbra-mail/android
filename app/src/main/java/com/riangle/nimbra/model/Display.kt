@@ -20,8 +20,14 @@ fun initials(name: String, address: String): String {
     return address.take(1).uppercase()
 }
 
-/** An account's name in lists: its address's domain ("riangle.com"), as on iOS. */
-val Account.displayName: String get() = email.substringAfterLast('@')
+/**
+ * An account's name in lists, as on iOS: its nickname ("Work"), else its address's domain
+ * ("riangle.com").
+ */
+val Account.displayName: String get() = nickname.ifEmpty { domain }
+
+/** Its address's domain ("riangle.com"). */
+val Account.domain: String get() = email.substringAfterLast('@')
 
 /** Who the account belongs to, for its avatar: the address before the @, in words ("Luan"). */
 val Account.ownerName: String

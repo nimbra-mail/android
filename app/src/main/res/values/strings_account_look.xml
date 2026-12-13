@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- An account's name and colour, a label's colour, storage per account (iOS: AccountSettingsView, LabelEditSheet, ColorSwatches) -->
+    <string name="account_name_header">NAME</string>
+    <string name="account_name">Name</string>
+    <string name="account_name_footnote">Shown in Mailboxes and Settings instead of the domain. Never sent.</string>
+    <string name="color_header">COLOR</string>
+    <string name="account_color_footnote">Tints what is selected in Mailboxes while this account is shown.</string>
+    <string name="label_color_gmail_footnote">Gmail keeps its color, so it shows there too.</string>
+    <string name="label_color_here_footnote">Its color is kept on this phone.</string>
+    <string name="color_none">None</string>
+    <string name="color_red">Red</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_green">Green</string>
+    <string name="color_mint">Mint</string>
+    <string name="color_teal">Teal</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_gray">Gray</string>
+    <string name="storage_header">STORAGE</string>
+    <string name="storage_on_this_phone">On this phone</string>
+    <string name="clear_account_mail">Clear this account’s mail</string>
+    <string name="clear_account_mail_title">Clear this account’s mail?</string>
+    <string name="clear_account_mail_message">Frees about %1$s. Its mail stays on the server and downloads again as needed. The account stays signed in.</string>
+    <string name="clear_account_mail_footnote">Its mail stays on the server and downloads again as needed. The account stays signed in.</string>
+</resources>

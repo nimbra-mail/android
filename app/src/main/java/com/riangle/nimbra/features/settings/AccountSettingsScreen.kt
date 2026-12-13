@@ -14,8 +14,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -25,6 +29,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -35,7 +43,9 @@ import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.design.AccountPictureButton
+import com.riangle.nimbra.design.ColorSwatches
 import com.riangle.nimbra.design.FactRow
+import com.riangle.nimbra.design.FieldRow
 import com.riangle.nimbra.design.GroupCard
 import com.riangle.nimbra.design.GroupFootnote
 import com.riangle.nimbra.design.ListRow
@@ -52,7 +62,13 @@ import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.askAccountPhotoAgain
 import com.riangle.nimbra.model.chooseAccountPicture
+import com.riangle.nimbra.model.clearAccountMailConfirmed
 import com.riangle.nimbra.model.displayName
+import com.riangle.nimbra.model.domain
+import com.riangle.nimbra.model.keepAccountNickname
+import com.riangle.nimbra.model.palette
+import com.riangle.nimbra.model.pickAccountColor
+import com.riangle.nimbra.model.showStorage
 import com.riangle.nimbra.model.ownerName
 import com.riangle.nimbra.model.pictureUnopened
 import com.riangle.nimbra.model.removeAccountInSettings
@@ -79,8 +95,10 @@ private fun readAtMost(input: java.io.InputStream): ByteArray? {
 
 /**
  * 08 · Settings · Account (iOS: AccountSettingsView): who it is and its picture (one to choose,
- * kept on this phone), signing in again when its sign-in is gone or its Microsoft photo needs
- * it, and removing it from this phone, confirmed first.
+ * kept on this phone), its name and colour (as the Mac's account page), its signatures, the
+ * addresses it sends from, signing in again when its sign-in is gone or its Microsoft photo
+ * needs it, what it keeps on this phone and clearing it, and removing it from this phone,
+ * confirmed first.
  */
 @Composable
 fun AccountSettingsScreen(model: AppModel, state: AppState, accountId: String, open: (SettingsPage) -> Unit, onBack: () -> Unit) {
@@ -88,7 +106,9 @@ fun AccountSettingsScreen(model: AppModel, state: AppState, accountId: String, o
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var confirmsRemove by rememberSaveable { mutableStateOf(false) }
+    var confirmsClear by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(accountId) { model.loadSignatures(accountId) }
+    LaunchedEffect(accountId) { model.showStorage() }
     /** Signed in again for the Microsoft photo: the provider is asked once the sign-in ends. */
     var awaitsPhoto by remember { mutableStateOf(false) }
     LaunchedEffect(state.isSigningIn) {
@@ -115,6 +135,7 @@ fun AccountSettingsScreen(model: AppModel, state: AppState, accountId: String, o
 
     SettingsScreen(account.displayName, SheetLeading.Back, onBack) {
         Profile(account, state, choose) { model.removeAccountPicture(accountId) }
+        LookGroup(model, account)
         SignaturesGroup(state.signatures[accountId].orEmpty(), accountId, open)
         // The addresses it sends from (08 · Settings · Account · Send as).
         GroupCard {
@@ -138,6 +159,7 @@ fun AccountSettingsScreen(model: AppModel, state: AppState, accountId: String, o
                     model.signIn(OAuthProvider.Microsoft, again = accountId)
                 }
         }
+        StorageGroup(state, account) { confirmsClear = true }
         Spacer(Modifier.height(8.dp))
         GroupCard {
             ListRow(
@@ -172,6 +194,99 @@ fun AccountSettingsScreen(model: AppModel, state: AppState, accountId: String, o
             containerColor = colors.surfaceRaised,
         )
     }
+
+    if (confirmsClear) {
+        val colors = NimbraTheme.colors
+        AlertDialog(
+            onDismissRequest = { confirmsClear = false },
+            confirmButton = {
+                TextButton({
+                    confirmsClear = false
+                    model.clearAccountMailConfirmed(accountId)
+                }) { Text(stringResource(R.string.clear), style = NimbraTextStyle.BodyMedium.style, color = colors.accentRose) }
+            },
+            dismissButton = {
+                TextButton({ confirmsClear = false }) {
+                    Text(stringResource(R.string.cancel), style = NimbraTextStyle.BodyMedium.style, color = colors.accent)
+                }
+            },
+            title = { Text(stringResource(R.string.clear_account_mail_title), style = NimbraTextStyle.Headline.style, color = colors.textPrimary) },
+            text = {
+                Text(
+                    stringResource(R.string.clear_account_mail_message, storageSize(state, accountId)),
+                    style = NimbraTextStyle.Subhead.style,
+                    color = colors.textSecondary,
+                )
+            },
+            containerColor = colors.surfaceRaised,
+        )
+    }
+}
+
+/**
+ * Name and Color, as the Mac's account page: what the account is called where accounts are
+ * listed, kept when it is done (Done, leaving the field or the page), and the colour of what is
+ * selected while it is shown.
+ */
+@Composable
+private fun LookGroup(model: AppModel, account: Account) {
+    var nickname by rememberSaveable(account.id) { mutableStateOf(account.nickname) }
+    var focused by remember { mutableStateOf(false) }
+    val typed by rememberUpdatedState(nickname)
+    val focus = LocalFocusManager.current
+    // Leaving the page keeps what was typed.
+    DisposableEffect(account.id) { onDispose { model.keepAccountNickname(account.id, typed) } }
+    // Kept (trimmed, held to a length), the field shows it as the engine has it.
+    LaunchedEffect(account.nickname) { if (!focused) nickname = account.nickname }
+    SettingsHeader(stringResource(R.string.account_name_header))
+    GroupCard {
+        FieldRow(
+            label = stringResource(R.string.account_name),
+            value = nickname,
+            onValueChange = { nickname = it },
+            divider = false,
+            placeholder = account.domain,
+            fieldModifier = Modifier.onFocusChanged { state ->
+                if (focused && !state.isFocused) model.keepAccountNickname(account.id, nickname)
+                focused = state.isFocused
+            },
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, autoCorrectEnabled = false, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
+        )
+    }
+    GroupFootnote(stringResource(R.string.account_name_footnote))
+    SettingsHeader(stringResource(R.string.color_header))
+    GroupCard {
+        ColorSwatches(model.palette(), account.color, { model.pickAccountColor(account.id, it) }, Modifier.padding(horizontal = 10.dp, vertical = 8.dp))
+    }
+    GroupFootnote(stringResource(R.string.account_color_footnote))
+}
+
+/** Storage, as the Mac's account page: what the account takes on this phone, and clearing it. */
+@Composable
+private fun StorageGroup(state: AppState, account: Account, onClear: () -> Unit) {
+    SettingsHeader(stringResource(R.string.storage_header))
+    GroupCard {
+        ListRow(stringResource(R.string.storage_on_this_phone), icon = NimbraIcon.Archive, divider = false) {
+            ListRowValue(storageSize(state, account.id))
+        }
+        ListRow(
+            stringResource(R.string.clear_account_mail),
+            icon = NimbraIcon.Trash,
+            titleColor = NimbraTheme.colors.accentRose,
+            iconColor = NimbraTheme.colors.accentRose,
+            enabled = account.id !in state.settings.clearingAccounts && account.id !in state.signedOut,
+            onClick = onClear,
+        )
+    }
+    GroupFootnote(stringResource(R.string.clear_account_mail_footnote))
+}
+
+/** What the account takes on this phone, as Files says sizes ("48.3 MB"). */
+@Composable
+private fun storageSize(state: AppState, accountId: String): String {
+    val bytes = state.settings.accountStorage[accountId] ?: 0uL
+    return android.text.format.Formatter.formatShortFileSize(LocalContext.current, minOf(bytes, Long.MAX_VALUE.toULong()).toLong())
 }
 
 /** The picture with its badge, the owner's name, "address · provider", and Choose a picture in the accent. */

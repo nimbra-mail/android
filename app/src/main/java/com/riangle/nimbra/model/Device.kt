@@ -33,6 +33,12 @@ data class SettingsState(
     val usageCounts: Boolean = true,
     /** Clear mail kept on this phone is under way. */
     val isClearingKeptMail: Boolean = false,
+    /** What each account takes on this phone, in bytes (Settings › an account › Storage). */
+    val accountStorage: Map<String, ULong> = emptyMap(),
+    /** Accounts whose kept mail is being cleared. */
+    val clearingAccounts: Set<String> = emptySet(),
+    /** A settings backup is being made, read or imported (Settings › Backup). */
+    val isBackingUp: Boolean = false,
 )
 
 /** The accounts' pictures (iOS: `accountPhotos`, `chosenPictures`, `photosNotAllowed`, `isChangingPicture`). */

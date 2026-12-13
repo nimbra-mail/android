@@ -22,6 +22,7 @@ import com.riangle.nimbra.design.SectionHeader
 import com.riangle.nimbra.design.SwipeAction
 import com.riangle.nimbra.design.SwipeActionsRow
 import com.riangle.nimbra.design.ThreadRowView
+import com.riangle.nimbra.design.engineColor
 import com.riangle.nimbra.features.mailboxes.RowMenuItem
 import com.riangle.nimbra.features.mailboxes.ThreadRowMenu
 import com.riangle.nimbra.model.ThreadGroup
@@ -31,7 +32,8 @@ import com.riangle.nimbra.model.ThreadKey
  * Threads under their overlines (TODAY and EARLIER in an inbox, and as [groups] has them in
  * the other mailboxes), each row opening its thread. With [starred] (the Inbox with Starred
  * first), those under STARRED above the groups, which go under EVERYTHING ELSE. [labels]
- * names a row's own labels, [pill] and [time] are what a list puts on its rows instead. With
+ * names a row's own labels ([labelColors] gives a label's colour by its name and account),
+ * [pill] and [time] are what a list puts on its rows instead. With
  * [swipes], each row swipes as chosen in Settings, as [mailbox] has it ([Swipes.buttons]);
  * [menu], a mailbox's list's, is each row's long-press menu. Both are TalkBack's actions on
  * the row too. [accountOf] says which account a row's thread is in. [inDrafts] shows only
@@ -42,6 +44,7 @@ fun LazyListScope.threadSections(
     groups: List<ThreadGroup>,
     onOpen: (ThreadRow) -> Unit,
     labels: (ThreadRow) -> List<String>,
+    labelColors: ((name: String, accountId: String) -> String?)? = null,
     pill: ((ThreadRow) -> RowPill?)? = null,
     time: ((ThreadRow) -> String?)? = null,
     swipes: ThreadSwipes? = null,
@@ -63,12 +66,14 @@ fun LazyListScope.threadSections(
         val items = menu?.invoke(row, key).orEmpty()
         var menuOpen by remember { mutableStateOf(false) }
         val actions = rowActions(items, leading + trailing)
+        val shownLabels = labels(row)
         val view = @Composable {
             Box {
                 ThreadRowView(
                     row = row,
                     onClick = { onOpen(row) },
-                    labels = labels(row),
+                    labels = shownLabels,
+                    labelDot = shownLabels.firstOrNull()?.let { name -> engineColor(labelColors?.invoke(name, key.accountId)) },
                     pill = pill?.invoke(row),
                     time = time?.invoke(row),
                     inDrafts = inDrafts,

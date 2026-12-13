@@ -2,6 +2,9 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.AccountStorage
+import com.riangle.nimbra.core.BackupReview
+import com.riangle.nimbra.core.PaletteColor
 import com.riangle.nimbra.core.AccountPhoto
 import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.AvatarSource
@@ -79,6 +82,8 @@ class SampleEngine(
      */
     firstSync: Boolean = false,
     private val firstSyncHoldMs: Long = 8_000,
+    /** The colours an account or label can take: the engine's palette, asked only when one is picked. */
+    private val palette: () -> List<PaletteColor> = { functions.colorPalette() },
 ) : MailEngine by unsupportedEngine() {
     private val lock = Any()
     /** The accounts whose inbox was listed (all of them, but in the first-sync demo). */
@@ -114,6 +119,12 @@ class SampleEngine(
     private var avatarSources = SampleData.avatarSources
     private val chosenPictures = mutableMapOf<String, ByteArray>()
     private var systemContacts = listOf<SystemContact>()
+    /** Label colours by account then label id (`setLabelColor`), the sample's to start. */
+    private val labelColors: MutableMap<String, MutableMap<String, String>> = SampleData.labelColors
+        .mapValues { (_, colors) -> colors.entries.associate { SampleData.labelId(it.key) to it.value }.toMutableMap() }
+        .toMutableMap()
+    /** Accounts whose kept mail was cleared (`clearAccountMail`): they take less. */
+    private val clearedAccounts = mutableSetOf<String>()
 
     // Accounts
 
@@ -135,6 +146,27 @@ class SampleEngine(
 
     override fun removeAccount(accountId: String) = synchronized(lock) {
         accounts = accounts.filter { it.id != accountId }
+    }
+
+    /** As the engine keeps it: one line, no control characters, held to 64, trimmed. */
+    override fun setAccountNickname(accountId: String, nickname: String) = synchronized(lock) {
+        if (accounts.none { it.id == accountId }) throw NimbraException.Invalid(UNKNOWN_ACCOUNT)
+        val line = nickname.filter { !Character.isISOControl(it) }.take(64).trim()
+        accounts = accounts.map { if (it.id == accountId) it.copy(nickname = line) else it }
+    }
+
+    override fun setAccountColor(accountId: String, color: String?) {
+        val kept = color?.let(::paletteColor)
+        synchronized(lock) {
+            if (accounts.none { it.id == accountId }) throw NimbraException.Invalid(UNKNOWN_ACCOUNT)
+            accounts = accounts.map { if (it.id == accountId) it.copy(color = kept) else it }
+        }
+    }
+
+    /** [color] when it is one of the palette's (any case), in lower case; else null, as the engine takes any other. */
+    private fun paletteColor(color: String): String? {
+        val lower = color.lowercase()
+        return lower.takeIf { palette().any { it.hex == lower } }
     }
 
     override fun beginGoogleSignIn(redirectUri: String, accountId: String?, fullAccess: Boolean): SignInRequest = throw noSignIn()
@@ -189,9 +221,13 @@ class SampleEngine(
         val boxes = (if (gmail) listOf(Mailbox.Starred, Mailbox.Important) else listOf(Mailbox.Inbox, Mailbox.Starred)) +
             listOf(Mailbox.Snoozed, Mailbox.Reminders, Mailbox.Drafts, Mailbox.Sent, Mailbox.Done, Mailbox.AllMail, Mailbox.Spam, Mailbox.Trash)
         val names = labelling.names(accountId)
+        val colors = labelColors[accountId].orEmpty()
         split +
             boxes.map { MailboxEntry(it, MailboxSection.MAILBOXES, null) } +
-            names.map { MailboxEntry(Mailbox.Label(SampleData.labelId(it)), MailboxSection.LABELS, it) }
+            names.map { name ->
+                val id = SampleData.labelId(name)
+                MailboxEntry(Mailbox.Label(id), MailboxSection.LABELS, name, colors[id])
+            }
     }
 
     override fun cachedThreads(accountId: String, mailbox: Mailbox): List<ThreadRow> = synchronized(lock) {
@@ -364,7 +400,17 @@ class SampleEngine(
 
     override fun labels(accountId: String): List<Label> = mailboxes(accountId).mapNotNull { entry ->
         val label = entry.mailbox as? Mailbox.Label ?: return@mapNotNull null
-        entry.name?.let { Label(label.id, it) }
+        entry.name?.let { Label(label.id, it, entry.color) }
+    }
+
+    override fun setLabelColor(accountId: String, labelId: String, color: String?): Label {
+        val label = labels(accountId).firstOrNull { it.id == labelId } ?: throw NimbraException.NotFound()
+        val kept = color?.let(::paletteColor)
+        synchronized(lock) {
+            val colors = labelColors.getOrPut(accountId) { mutableMapOf() }
+            if (kept == null) colors.remove(labelId) else colors[labelId] = kept
+        }
+        return label.copy(color = kept)
     }
 
     override fun createLabel(accountId: String, name: String): Label {
@@ -744,8 +790,53 @@ class SampleEngine(
     /** The sample pictures are drawn, not kept: there is nothing to clear. */
     override fun clearAvatarCache() {}
 
-    /** The sample mail is not kept on the device: there is nothing to clear. */
-    override fun clearKeptMail() {}
+    /** The sample mail is not kept on the device: every account takes less after. */
+    override fun clearKeptMail() = synchronized(lock) { clearedAccounts += accounts.map { it.id } }
+
+    // Storage and backup (iOS: SampleEngine+Settings.swift)
+
+    /** What the sample accounts would take: a few megabytes each, less once cleared. */
+    override fun storage(): List<AccountStorage> = synchronized(lock) {
+        accounts.mapIndexed { index, account ->
+            val bytes = if (account.id in clearedAccounts) 96uL * 1024uL else (48_300_000 / (index + 1)).toULong()
+            AccountStorage(account.id, bytes)
+        }
+    }
+
+    override fun clearAccountMail(accountId: String) = synchronized(lock) {
+        if (accounts.none { it.id == accountId }) throw NimbraException.Invalid(UNKNOWN_ACCOUNT)
+        clearedAccounts += accountId
+    }
+
+    /** The sample's backup: its accounts' addresses, nicknames and colours, as JSON. */
+    override fun exportSettings(): ByteArray {
+        val list = org.json.JSONArray()
+        for (account in accounts()) {
+            list.put(org.json.JSONObject().put("email", account.email).put("nickname", account.nickname).put("color", account.color.orEmpty()))
+        }
+        return org.json.JSONObject().put("nimbra", "settings").put("format", 1).put("accounts", list).toString().toByteArray()
+    }
+
+    /** Reads a backup as the engine would: a file that is not one is `Invalid`. */
+    override fun reviewSettingsBackup(bytes: ByteArray): BackupReview {
+        if (bytes.size > BACKUP_MAX_BYTES) throw NimbraException.Invalid("This file is too large to be a Nimbra settings backup.")
+        val emails = try {
+            val json = org.json.JSONObject(String(bytes))
+            if (json.optString("nimbra") != "settings") null
+            else json.getJSONArray("accounts").let { list -> (0 until list.length()).map { list.getJSONObject(it).getString("email") } }
+        } catch (_: org.json.JSONException) {
+            null
+        } ?: throw NimbraException.Invalid("This file is not a Nimbra settings backup.")
+        val here = accounts().map { it.email.lowercase() }.toSet()
+        return BackupReview(
+            accounts = emails.filter { it.lowercase() in here },
+            added = emptyList(),
+            missing = emails.filter { it.lowercase() !in here },
+        )
+    }
+
+    /** The sample keeps nothing from a backup: it says what it would have done. */
+    override fun importSettingsBackup(bytes: ByteArray): BackupReview = reviewSettingsBackup(bytes)
 
     override fun keptAccountPhoto(accountId: String): ByteArray? {
         account(accountId)

@@ -1,5 +1,7 @@
 package com.riangle.nimbra.features.thread
 
+import com.riangle.nimbra.model.labelColor
+import com.riangle.nimbra.design.engineColor
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Context
@@ -282,7 +284,7 @@ fun ThreadScreen(
                 val labels = state.labelNames(row, key.accountId)
                 if (labels.isNotEmpty()) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        for (name in labels) LabelPill(name)
+                        for (name in labels) LabelPill(name, dot = engineColor(state.labelColor(name, key.accountId)) ?: colors.accent)
                     }
                 }
                 val thread = (opened ?: OpenedThread(row)).let { if (showingAside) it.withAside else it }

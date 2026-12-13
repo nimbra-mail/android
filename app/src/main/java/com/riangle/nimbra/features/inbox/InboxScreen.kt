@@ -1,5 +1,6 @@
 package com.riangle.nimbra.features.inbox
 
+import com.riangle.nimbra.model.labelColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -128,6 +129,7 @@ fun InboxScreen(
                             starred = layout.starred,
                             onOpen = onOpen,
                             labels = { row -> state.labelNames(row, key?.accountId.orEmpty()) },
+                            labelColors = state::labelColor,
                             swipes = swipes,
                             // The Mac's row menu on a long press (iOS: ThreadRowMenu).
                             menu = swipes?.let { swipes -> { row, thread -> rowMenuItems(state, row, thread, Mailbox.Inbox, swipes.menu) } },

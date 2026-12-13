@@ -59,6 +59,7 @@ object SampleData {
     val personal = Account(
         id = "sample-personal", email = "luan@example.com", kind = AccountKind.IMAP, isDefault = false,
         aliases = listOf(Alias("hello@example.com", "Luan Gjokaj", fromGmail = false)),
+        nickname = "Personal", color = "#16a766",
     )
     val accounts = listOf(work, personal)
 
@@ -200,6 +201,11 @@ object SampleData {
     val labels: Map<String, List<String>> = mapOf(
         work.id to listOf("Product", "Needs reply", "Due Fri", "Design", "Finance", "Finance/Investing", "Finance/Investing/Bonds", "Finance/Taxes", "Travel"),
         personal.id to listOf("Travel"),
+    )
+
+    /** The colours the sample labels have, by account then label name (as Gmail keeps them). */
+    val labelColors: Map<String, Map<String, String>> = mapOf(
+        work.id to mapOf("Product" to "#4a86e8", "Needs reply" to "#fb4c2f", "Finance" to "#16a766", "Travel" to "#ffad47"),
     )
 
     /** Each account's blocked senders (12 · Blocked senders). */

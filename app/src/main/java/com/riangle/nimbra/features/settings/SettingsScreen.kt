@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -21,13 +22,19 @@ import com.riangle.nimbra.design.SheetNavBar
  * the first and Back on the others, and its groups scrolling on the sheet, 20 dp in, 8 apart.
  */
 @Composable
-fun SettingsScreen(title: String, leading: SheetLeading, onLeading: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+fun SettingsScreen(
+    title: String,
+    leading: SheetLeading,
+    onLeading: () -> Unit,
+    scroll: ScrollState = rememberScrollState(),
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Column(Modifier.fillMaxSize()) {
         SheetNavBar(title, leading, onLeading)
         Column(
             Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scroll)
                 .navigationBarsPadding()
                 .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 40.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),

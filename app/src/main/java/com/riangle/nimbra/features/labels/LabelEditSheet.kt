@@ -48,6 +48,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.design.ColorSwatches
 import com.riangle.nimbra.design.GlassIconButton
 import com.riangle.nimbra.design.GroupCard
 import com.riangle.nimbra.design.GroupFootnote
@@ -65,12 +66,13 @@ import com.riangle.nimbra.model.LabelFolds
 import com.riangle.nimbra.model.LabelTree
 import com.riangle.nimbra.model.hasLabels
 import com.riangle.nimbra.model.labels
+import com.riangle.nimbra.model.palette
 import com.riangle.nimbra.model.saveLabel
 import kotlinx.coroutines.launch
 
 /**
  * 15 · Labels · Edit label and New label (inside) (iOS: LabelEditSheet): the label's own name,
- * and under Nest under, the label it goes inside (Top level, or any label but itself and those
+ * its colour (the Mac's swatches), and under Nest under, the label it goes inside (Top level, or any label but itself and those
  * inside it), as a tree. One design for every kind of account: Gmail's labels, a server's
  * folders. Saved, the engine renames or makes it there, the labels inside going along.
  */
@@ -100,6 +102,10 @@ fun LabelEditSheet(model: AppModel, state: AppState, edit: LabelEdit, onDone: ()
     var name by rememberSaveable { mutableStateOf(if (edit is LabelEdit.Rename) LabelTree.own(edit.label.name, startParent) else "") }
     /** The label it goes inside, by name; null at the top. */
     var parent by rememberSaveable { mutableStateOf(startParent) }
+    /** Its colour (`#rrggbb`), null for none. */
+    var color by rememberSaveable {
+        mutableStateOf((edit as? LabelEdit.Rename)?.let { rename -> labels.firstOrNull { it.id == rename.label.id }?.color })
+    }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
 
@@ -110,7 +116,7 @@ fun LabelEditSheet(model: AppModel, state: AppState, edit: LabelEdit, onDone: ()
     val close: () -> Unit = { scope.launch { sheet.hide() }.invokeOnCompletion { onDone() } }
     val save: () -> Unit = save@{
         if (own.isEmpty()) return@save
-        model.saveLabel(edit, path) { before ->
+        model.saveLabel(edit, path, color) { before ->
             if (edit is LabelEdit.Rename) folds = LabelFolds.renamed(edit.label.name, path, account, before, folds)
         }
         close()
@@ -158,6 +164,12 @@ fun LabelEditSheet(model: AppModel, state: AppState, edit: LabelEdit, onDone: ()
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     NameField(name, { name = it }, stringResource(if (hasLabels) R.string.label_name else R.string.folder_name), focus, save)
+                    SectionHeader(stringResource(R.string.color_header), Modifier.padding(start = 4.dp, top = 10.dp))
+                    GroupCard {
+                        ColorSwatches(model.palette(), color, { color = it }, Modifier.padding(horizontal = 10.dp, vertical = 8.dp))
+                    }
+                    // Where its colour is kept: in Gmail (which shows it too), else on this phone.
+                    GroupFootnote(stringResource(if (gmail) R.string.label_color_gmail_footnote else R.string.label_color_here_footnote))
                     SectionHeader(stringResource(R.string.nest_under_header), Modifier.padding(start = 4.dp, top = 10.dp))
                     GroupCard {
                         // Top level, then every label it can go inside.
@@ -166,7 +178,7 @@ fun LabelEditSheet(model: AppModel, state: AppState, edit: LabelEdit, onDone: ()
                             LabelRow(
                                 node.own,
                                 onClick = { parent = node.label.name },
-                                tint = labelTint(node.tintIndex),
+                                tint = labelTint(node),
                                 isChecked = parent == node.label.name,
                                 depth = node.depth,
                             )

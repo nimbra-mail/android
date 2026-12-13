@@ -4,6 +4,7 @@ import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.DraftParts
 import com.riangle.nimbra.core.DraftQuote
 import com.riangle.nimbra.core.MailtoDraft
+import com.riangle.nimbra.core.PaletteColor
 import com.riangle.nimbra.core.Preferences
 import com.riangle.nimbra.core.SendLaterTime
 import com.riangle.nimbra.core.SnoozeTime
@@ -14,7 +15,8 @@ import com.riangle.nimbra.core.Unsubscribe
 /**
  * The engine's free functions the app calls (outside [MailEngine]): what undoes an action,
  * whose remote images load, the snooze times, a typed time, an unsubscribe link, the search a
- * person picked in Search runs, and fetching a remote image. The iOS app has `fetchRemoteImage` on its `MailEngine`; the rest it calls
+ * person picked in Search runs, the colours an account or label can be given, a settings
+ * backup's file name, and fetching a remote image. The iOS app has `fetchRemoteImage` on its `MailEngine`; the rest it calls
  * from NimbraCore directly. Behind an interface here so the sample mail never reaches the web
  * and the JVM tests, which have no native engine, can answer them.
  *
@@ -70,6 +72,12 @@ interface EngineFunctions {
     /** The engine's version, for Settings › About; empty where there is no engine. */
     fun coreVersion(): String = ""
 
+    /** The colours an account or a label can be given, in the Mac's order (Gmail's own). */
+    fun colorPalette(): List<PaletteColor>
+
+    /** The name a settings backup is offered under ("Nimbra Settings.json"). */
+    fun settingsBackupFileName(): String
+
     /** The engine's own. */
     object Live : EngineFunctions {
         override fun undoAction(action: ThreadAction) = com.riangle.nimbra.core.undoAction(action)
@@ -95,5 +103,8 @@ interface EngineFunctions {
         override fun sendLaterTimes() = com.riangle.nimbra.core.sendLaterTimes()
         override fun contactScanPauseSeconds() = com.riangle.nimbra.core.contactScanPauseSeconds()
         override fun coreVersion() = com.riangle.nimbra.core.coreVersion()
+        private val palette by lazy { com.riangle.nimbra.core.colorPalette() }
+        override fun colorPalette() = palette
+        override fun settingsBackupFileName() = com.riangle.nimbra.core.settingsBackupFileName()
     }
 }

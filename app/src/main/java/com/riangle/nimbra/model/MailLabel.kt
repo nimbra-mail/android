@@ -4,9 +4,10 @@ import com.riangle.nimbra.core.AccountKind
 
 /**
  * One of an account's own labels (IMAP: a folder), in the engine's order. [index], its place
- * in the list, picks its tint (`labelTint`).
+ * in the list, picks its tint (`labelTint`) when it has no [color]: its colour (`#rrggbb`),
+ * picked here or kept by the server (Gmail's); null for none.
  */
-data class MailLabel(val id: String, val name: String, val index: Int)
+data class MailLabel(val id: String, val name: String, val index: Int, val color: String? = null)
 
 /** Gmail and JMAP have labels; an IMAP or Microsoft account folders, as the Mac calls them. */
 val AccountKind.hasLabels: Boolean

@@ -76,7 +76,7 @@ fun LabelTreeRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Icon(NimbraIcon.Tag, tint = labelTint(node.tintIndex))
+            Icon(NimbraIcon.Tag, tint = labelTint(node))
             // The name and its arrow take what the count leaves; the name gives way first.
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(node.own, style = NimbraTextStyle.Body.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))

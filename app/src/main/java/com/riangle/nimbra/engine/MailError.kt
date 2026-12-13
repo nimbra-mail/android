@@ -48,8 +48,11 @@ sealed class MailError : Exception() {
     /** Anything else. The engine's words, made to be shown. */
     data class Failed(val reason: String) : MailError()
 
-    /** What the app itself says went wrong, as a string resource ("Nimbra is still opening."). */
-    data class Worded(@param:StringRes val text: Int) : MailError()
+    /**
+     * What the app itself says went wrong, as a string resource ("Nimbra is still opening."),
+     * with its arguments.
+     */
+    data class Worded(@param:StringRes val text: Int, val args: List<String> = emptyList()) : MailError()
 
     /** This build has no client id for the provider (`local.properties`). */
     data class NotConfigured(val provider: OAuthProvider) : MailError()
@@ -91,7 +94,7 @@ sealed class MailError : Exception() {
             SecretStore -> Words.Resource(R.string.error_secret_store)
             is Invalid -> Words.Verbatim(reason)
             is Failed -> Words.Verbatim(reason)
-            is Worded -> Words.Resource(text)
+            is Worded -> Words.Resource(text, args)
             is NeedsConsent -> Words.Resource(R.string.error_needs_consent)
             Unsupported -> Words.Resource(R.string.error_unsupported)
             UnknownDevice, DeviceRejected -> Words.Resource(R.string.error_failed)
@@ -123,6 +126,8 @@ sealed class MailError : Exception() {
             is NimbraException.Unsupported -> Unsupported
             is NimbraException.UnknownDevice -> UnknownDevice
             is NimbraException.DeviceRejected -> DeviceRejected
+            // A server whose certificate names another host: said plainly, as on iOS.
+            is NimbraException.CertificateName -> Worded(R.string.error_certificate_name, listOf(error.host))
             else -> Worded(R.string.error_failed)
         }
     }

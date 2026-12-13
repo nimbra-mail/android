@@ -210,6 +210,9 @@ class MainActivity : ComponentActivity() {
         if (!demo || intent.getStringExtra(PRESENT) != "settings") return
         val page = intent.getStringExtra(SETTINGS)
         SettingsPage.pending = SettingsPage.atLaunch(page, SampleData.work.id, SampleData.personal.id)
+        // `--es settingsAt bottom`: Settings starts at its end (Backup); `--ez backupReview true`: a sample backup's review.
+        SettingsPage.startsAtBottom = intent.getStringExtra(SETTINGS_AT) == "bottom"
+        SettingsPage.showsBackupReview = intent.getBooleanExtra(BACKUP_REVIEW, false)
         model.openSettings()
         // `signed-out`: the account with its own servers, its password refused.
         if (page == "signed-out") {
@@ -341,5 +344,11 @@ class MainActivity : ComponentActivity() {
 
         /** `--es contacts on|denied|failed`: the demo's Contacts. */
         const val CONTACTS = "contacts"
+
+        /** `--es settingsAt bottom`: Settings starts scrolled to its end, for Backup. */
+        const val SETTINGS_AT = "settingsAt"
+
+        /** `--ez backupReview true`: Settings › Backup shows a sample backup's review. */
+        const val BACKUP_REVIEW = "backupReview"
     }
 }

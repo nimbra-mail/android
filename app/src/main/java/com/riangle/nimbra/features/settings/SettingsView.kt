@@ -4,13 +4,16 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,6 +30,7 @@ import com.riangle.nimbra.BuildConfig
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.design.AccountAvatar
+import com.riangle.nimbra.design.AccountColorDot
 import com.riangle.nimbra.design.GroupCard
 import com.riangle.nimbra.design.GroupFootnote
 import com.riangle.nimbra.design.Icon
@@ -62,14 +66,18 @@ class SettingsActions(
 /**
  * 08 · Settings (iOS: SettingsView): the accounts, how mail is checked, notifications and
  * blocked senders, composing (the account new messages come from, undo send, quoting), the
- * swipe actions, appearance, privacy and security, and About.
+ * swipe actions, the settings backup ([backup], as on the Mac), appearance, privacy and
+ * security, and About.
  */
 @Composable
-fun SettingsView(state: AppState, actions: SettingsActions) {
+fun SettingsView(state: AppState, actions: SettingsActions, backup: @Composable ColumnScope.() -> Unit = {}) {
     val preferences = state.preferences ?: standardPreferences
     val choosesFrom = state.accounts.size > 1
     val slot = if (choosesFrom) 28.dp else null
-    SettingsScreen(stringResource(R.string.settings), SheetLeading.Close, actions.close) {
+    val scroll = rememberScrollState()
+    // Debug builds can start at the end, for screenshots of Backup (`--es settingsAt bottom`).
+    LaunchedEffect(scroll.maxValue) { if (SettingsPage.startsAtBottom && scroll.maxValue > 0) scroll.scrollTo(scroll.maxValue) }
+    SettingsScreen(stringResource(R.string.settings), SheetLeading.Close, actions.close, scroll) {
         SettingsHeader(stringResource(R.string.accounts_header))
         GroupCard {
             state.accounts.forEachIndexed { index, account ->
@@ -163,6 +171,8 @@ fun SettingsView(state: AppState, actions: SettingsActions) {
         }
         GroupFootnote(stringResource(R.string.full_swipe_note))
 
+        backup()
+
         SettingsHeader(stringResource(R.string.app_header))
         GroupCard {
             ListRow(stringResource(R.string.appearance), icon = NimbraIcon.Moon, divider = false, onClick = { actions.open(SettingsPage.Appearance) }) {
@@ -181,7 +191,7 @@ fun SettingsView(state: AppState, actions: SettingsActions) {
     }
 }
 
-/** The kit's Account Row in Settings: the photo (28), name and address, and the chevron. */
+/** The kit's Account Row in Settings: the photo (28), name and address, its colour's dot, and the chevron. */
 @Composable
 private fun SettingsAccountRow(account: Account, divider: Boolean, onClick: () -> Unit) {
     val colors = NimbraTheme.colors
@@ -201,6 +211,7 @@ private fun SettingsAccountRow(account: Account, divider: Boolean, onClick: () -
                 Text(account.displayName, style = NimbraTextStyle.Body.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(account.email, style = NimbraTextStyle.Footnote.style, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
+            AccountColorDot(account)
             ListRowChevron()
         }
     }

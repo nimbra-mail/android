@@ -19,7 +19,7 @@ fun AppState.labels(accountId: String?): List<MailLabel> {
         .filter { it.section == MailboxSection.LABELS && it.mailbox is Mailbox.Label }
         .mapIndexed { index, entry ->
             val id = (entry.mailbox as Mailbox.Label).id
-            MailLabel(id, entry.name ?: id, index)
+            MailLabel(id, entry.name ?: id, index, entry.color)
         }
 }
 
@@ -51,7 +51,7 @@ suspend fun AppModel.createLabel(name: String, accountId: String): MailLabel? {
     reached(accountId)
     loadMailboxes(accountId)
     show(Toast(Toast.What.LabelCreated(made.name)))
-    return _state.value.labels(accountId).firstOrNull { it.id == made.id } ?: MailLabel(made.id, made.name, 0)
+    return _state.value.labels(accountId).firstOrNull { it.id == made.id } ?: MailLabel(made.id, made.name, 0, made.color)
 }
 
 /**
@@ -200,18 +200,24 @@ internal fun AppModel.putBack(before: AppState) = _state.update {
 
 /**
  * Saves the label sheet (New label, Edit label) with the label's whole name [path]
- * ("Parent/Name"): a new label made, and put on its thread when it has one; or the label
- * renamed, [onRenamed] then told the account's label names before it (for the folds). Network.
+ * ("Parent/Name") and its [color] (`#rrggbb`, null for none): a new label made, given its
+ * colour, and put on its thread when it has one; or the label's colour kept first (a renamed
+ * folder keeps it), then the label renamed, [onRenamed] then told the account's label names
+ * before it (for the folds). Network.
  */
-fun AppModel.saveLabel(edit: LabelEdit, path: String, onRenamed: (names: List<String>) -> Unit = {}) {
+fun AppModel.saveLabel(edit: LabelEdit, path: String, color: String?, onRenamed: (names: List<String>) -> Unit = {}) {
     work.launch {
         when (edit) {
             is LabelEdit.New -> {
                 val label = createLabel(path, edit.accountId) ?: return@launch
+                if (color != null) setLabelColor(label, color, edit.accountId)
                 val thread = edit.thread ?: return@launch
                 if (label.id !in _state.value.labelIds(thread)) toggleLabel(label, thread)
             }
             is LabelEdit.Rename -> {
+                // The colour first: a renamed folder keeps it.
+                val current = _state.value.labels(edit.accountId).firstOrNull { it.id == edit.label.id } ?: edit.label
+                if (current.color != color) setLabelColor(current, color, edit.accountId)
                 if (path == edit.label.name) return@launch
                 val names = _state.value.labels(edit.accountId).map { it.name }
                 if (renameLabel(edit.label, path, edit.accountId)) onRenamed(names)

@@ -121,7 +121,7 @@ class LabelsTest {
         engine.base.cached[ListingKey("g1", Mailbox.Inbox)] = listOf(row("t1"))
         val model = AreaEngine.model(engine, this)
 
-        model.saveLabel(LabelEdit.New("g1", thread = ThreadKey("g1", "t1"), inside = "Travel"), "Travel/2026")
+        model.saveLabel(LabelEdit.New("g1", thread = ThreadKey("g1", "t1"), inside = "Travel"), "Travel/2026", color = null)
         assertTrue("createLabel Travel/2026" in engine.base.calls)
         assertEquals(setOf("new-Travel/2026"), model.state.value.labelIds(ThreadKey("g1", "t1")))
     }

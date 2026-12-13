@@ -119,7 +119,7 @@ fun LabelsSheet(
                                     model.toggleLabelOn(label, key)
                                 }
                             },
-                            tint = labelTint(label.index),
+                            tint = labelTint(label),
                             isChecked = !isMove && label.id in applied,
                             check = NimbraIcon.Done,
                             divider = showsInbox || label.index > 0,

@@ -1,5 +1,6 @@
 package com.riangle.nimbra.features.mailboxes
 
+import com.riangle.nimbra.model.labelColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -132,6 +133,7 @@ fun MailboxListScreen(
                             groups = groups(state, key, threads),
                             onOpen = onOpen,
                             labels = { row -> state.labelNames(row, key.accountId).filter { it != ownLabel } },
+                            labelColors = state::labelColor,
                             pill = pill,
                             time = wake(state, key),
                             swipes = swipes,

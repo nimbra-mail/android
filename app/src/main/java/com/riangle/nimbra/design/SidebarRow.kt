@@ -22,7 +22,8 @@ import androidx.compose.ui.unit.dp
 /**
  * The kit's iPad/Sidebar Row (iOS: SidebarRow): an icon (or an account's avatar), the name and
  * the count. Selected, it sits on surface/selected with the accent for the icon, name and
- * count; otherwise the primary text color, the count tertiary. [leading] draws in the color
+ * count (an account's colour in its place, [LocalAccountTint]); otherwise the primary text
+ * color, the count tertiary. [leading] draws in the color
  * it is given. One element for TalkBack, selected as its state; [onLongClick] opens its menu.
  */
 @Composable
@@ -36,13 +37,15 @@ fun SidebarRow(
     leading: @Composable (tint: Color) -> Unit,
 ) {
     val colors = NimbraTheme.colors
-    val tint = if (isSelected) colors.accent else colors.textPrimary
+    val accountTint = LocalAccountTint.current
+    val accent = accountTint ?: colors.accent
+    val tint = if (isSelected) accent else colors.textPrimary
     val shape = RoundedCornerShape(12.dp)
     Row(
         modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (isSelected) colors.surfaceSelected else Color.Transparent, shape)
+            .background(if (isSelected) colors.selected(accountTint) else Color.Transparent, shape)
             .combinedClickable(role = Role.Button, onLongClick = onLongClick, onClick = onClick)
             .semantics(mergeDescendants = true) { selected = isSelected }
             .padding(start = 12.dp, end = 14.dp, top = 10.dp, bottom = 10.dp),
@@ -52,7 +55,7 @@ fun SidebarRow(
         leading(tint)
         Text(title, style = NimbraTextStyle.Body.style, color = tint, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         if (count > 0) {
-            Text("$count", style = NimbraTextStyle.Subhead.style, color = if (isSelected) colors.accent else colors.textTertiary)
+            Text("$count", style = NimbraTextStyle.Subhead.style, color = if (isSelected) accent else colors.textTertiary)
         }
     }
 }

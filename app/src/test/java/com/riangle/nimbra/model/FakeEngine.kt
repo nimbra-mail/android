@@ -19,6 +19,7 @@ import com.riangle.nimbra.core.MailServers
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.MailtoDraft
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.PaletteColor
 import com.riangle.nimbra.core.SignInRequest
 import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.Preferences
@@ -457,6 +458,14 @@ class FakeFunctions : EngineFunctions {
     override fun sendLaterTimes(): List<SendLaterTime> = sendLaterTimes
 
     override fun contactScanPauseSeconds(): UInt = 30u
+
+    /** The engine's palette (`label_colors::PALETTE`), as the Mac orders it. */
+    override fun colorPalette(): List<PaletteColor> = listOf(
+        "Red" to "#fb4c2f", "Orange" to "#ffad47", "Yellow" to "#fad165", "Green" to "#16a766", "Mint" to "#43d692",
+        "Teal" to "#2da2bb", "Blue" to "#4a86e8", "Purple" to "#a479e2", "Pink" to "#f691b3", "Gray" to "#999999",
+    ).map { (name, hex) -> PaletteColor(name, hex) }
+
+    override fun settingsBackupFileName(): String = "Nimbra Settings.json"
 
     companion object {
         const val SIGNATURE = "<div class=\"signature\">"

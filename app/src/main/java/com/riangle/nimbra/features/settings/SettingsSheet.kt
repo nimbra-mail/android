@@ -64,12 +64,13 @@ sealed interface SettingsPage {
     companion object {
         /**
          * Debug builds open a page of Settings at launch, for screenshots: `--es present settings
-         * --es settings account|signed-out|signature|addresses|addresses-imap|address|new-address|notifications|
+         * --es settings account|personal|signed-out|signature|addresses|addresses-imap|address|new-address|notifications|
          * appearance|profile-pictures|images-from|privacy|about`
          * (`signed-out`: the account with its own servers, its password refused).
          */
         fun atLaunch(name: String?, work: String, personal: String): List<SettingsPage> = when (name) {
             "account" -> listOf(Account(work))
+            "personal" -> listOf(Account(personal))
             "signature" -> listOf(Account(work), Signature(work, "sample-signature-work"))
             "addresses" -> listOf(Account(work), Addresses(work))
             "addresses-imap" -> listOf(Account(personal), Addresses(personal))
@@ -88,6 +89,12 @@ sealed interface SettingsPage {
 
         /** The pages the next Settings opens on (debug builds' launch); taken once. */
         @Volatile var pending: List<SettingsPage> = emptyList()
+
+        /** Debug builds' launch: Settings starts scrolled to its end (`--es settingsAt bottom`), for screenshots of Backup. */
+        @Volatile var startsAtBottom = false
+
+        /** Debug builds' launch: Backup shows the review of a sample backup (`--ez backupReview true`), for screenshots. */
+        @Volatile var showsBackupReview = false
     }
 }
 
@@ -160,7 +167,7 @@ private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController
                     setPreference = { model.setPreference(it) },
                     setSwipes = { model.setSwipes(it) },
                 ),
-            )
+            ) { BackupGroup(model, state) }
         }
         composable<SettingsPage.Account> { entry ->
             AccountSettingsScreen(model, state, entry.toRoute<SettingsPage.Account>().id, open, back)
