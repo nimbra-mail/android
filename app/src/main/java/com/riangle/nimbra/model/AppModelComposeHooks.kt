@@ -107,6 +107,7 @@ fun AppModel.openDraft(thread: ThreadKey) {
         composer.alias = _state.value.account(thread.accountId)?.alias(draft.from?.address)
         composer.isKeptDraft = true
         composer.listedAs = thread
+        composer.inDraftsAt = now()
         composer.signature?.let { signature ->
             // Its id, when it is one of the account's signatures as they are now.
             val known = signatures(thread.accountId)

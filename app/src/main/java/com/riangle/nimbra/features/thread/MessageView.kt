@@ -79,6 +79,12 @@ data class MessageReading(
     val textScale: Float,
     /** Light mail gets a dark page in the dark theme ("Darken emails"). */
     val darkEmails: Boolean,
+    /** The reader shows its conversation's images (`readerImagesShown`). */
+    val readerShowsImages: Boolean = true,
+    /** The reader loads its remote images (`readerLoadsImages`). */
+    val readerLoadsImages: Boolean = false,
+    /** Settings' Show images in reader mode, which the conversation may show otherwise. */
+    val readerImagesSetting: Boolean = true,
 )
 
 /** What a message's parts do: fetch an image, follow a link, load images, open or share a file. */
@@ -94,6 +100,8 @@ class MessageActions(
     val isOwn: (String) -> Boolean,
     /** Find related about a person on the message ([RelatedMail.From] or [RelatedMail.With]), in the thread's account. */
     val findRelated: (RelatedMail, String) -> Unit,
+    /** Show images, or Hide images, for the conversation in the reader. */
+    val flipReaderImages: () -> Unit = {},
 )
 
 /**
@@ -167,12 +175,23 @@ fun MessageView(
 private fun BodyParts(message: MailMessage, reading: MessageReading, actions: MessageActions, downloading: Set<String>, ready: () -> Unit) {
     val colors = NimbraTheme.colors
     val html = message.html
-    val hidesImages = !reading.loadsImages && if (reading.showsOriginal && html != null) {
-        MailDocument.hasRemoteImages(html)
+    val readerHasImages = message.blocks.any { it.kind is BlockKind.Image }
+    val original = reading.showsOriginal && html != null
+    // Remote images are in the message and not loading: the notice offers them. In the
+    // reader, only while it shows images at all.
+    val hidesImages = if (original) {
+        !reading.loadsImages && MailDocument.hasRemoteImages(html)
     } else {
-        message.blocks.any { it.kind is BlockKind.Image }
+        readerHasImages && reading.readerShowsImages && !reading.readerLoadsImages
     }
-    if (hidesImages) {
+    // The reader shows this conversation's images otherwise than Settings says (Show images in
+    // reader mode): left out, or shown on request. Its strip offers the other way, as on the
+    // Mac; never with the privacy notice, which comes first.
+    val readerImagesDiffer = !original && readerHasImages &&
+        (!reading.readerShowsImages || (reading.readerShowsImages != reading.readerImagesSetting && !hidesImages))
+    if (readerImagesDiffer) {
+        ReaderImagesStrip(shown = reading.readerShowsImages, flip = actions.flipReaderImages)
+    } else if (hidesImages) {
         RemoteImagesNotice(
             choices = reading.imageChoices,
             load = { actions.loadImages(message) },
@@ -198,7 +217,9 @@ private fun BodyParts(message: MailMessage, reading: MessageReading, actions: Me
             style = NimbraTextStyle.Reading.style.scaled(reading.textScale),
             color = colors.textSecondary,
         )
-        message.blocks.isNotEmpty() -> ReaderBlocks(message.blocks, reading.loadsImages, reading.textScale, actions.fetch, actions.open)
+        message.blocks.isNotEmpty() -> ReaderBlocks(
+            message.blocks, reading.readerLoadsImages, reading.textScale, actions.fetch, actions.open, showsImages = reading.readerShowsImages,
+        )
         else -> SelectionContainer {
             Text(message.text, style = NimbraTextStyle.Reading.style.scaled(reading.textScale), color = colors.textSecondary)
         }

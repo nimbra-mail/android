@@ -59,6 +59,7 @@ import com.riangle.nimbra.features.inbox.threadSwipes
 import com.riangle.nimbra.features.inboxzero.InboxZeroLayout
 import com.riangle.nimbra.features.inboxzero.InboxZeroView
 import com.riangle.nimbra.features.labels.LabelEditing
+import com.riangle.nimbra.features.mailboxes.EmptyBinDialogs
 import com.riangle.nimbra.features.mailboxes.MailboxListScreen
 import com.riangle.nimbra.features.mailboxes.MailboxesActions
 import com.riangle.nimbra.features.mailboxes.MailboxesScreen
@@ -327,6 +328,7 @@ private fun Detail(
                 onBack = { onMailbox(null) },
                 onMarkAllRead = { model.markAllRead(ListChoice.Listing(mailbox)) },
                 editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
+                emptyBin = { emptying, done -> EmptyBinDialogs(model, state, emptying, done) },
                 swipes = swipes,
             )
         }

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Empty Trash and Empty Spam (iOS: EmptyBin.swift, AppModel+EmptyBin.swift). The bin's name is mailbox_trash or mailbox_spam. -->
+
+    <!-- The button at the top of the bin's list, and the confirmation's button. -->
+    <string name="empty_trash">Empty Trash</string>
+    <string name="empty_spam">Empty Spam</string>
+    <!-- The confirmation's title. -->
+    <string name="empty_trash_question">Empty Trash?</string>
+    <string name="empty_spam_question">Empty Spam?</string>
+    <!-- The confirmation, for one account's bin. -->
+    <string name="empty_trash_message">Everything in Trash is deleted from the server for good. This can’t be undone.</string>
+    <string name="empty_spam_message">Everything in Spam is deleted from the server for good. This can’t be undone.</string>
+    <!-- The confirmation, for every account's bin. The argument is how many accounts (two or more). -->
+    <string name="empty_trash_message_all">Everything in Trash is deleted from the server for good, in all %1$d accounts. This can’t be undone.</string>
+    <string name="empty_spam_message_all">Everything in Spam is deleted from the server for good, in all %1$d accounts. This can’t be undone.</string>
+
+    <!-- Toasts. The argument is the bin's name (Trash or Spam). -->
+    <string name="emptying_bin">Emptying %1$s…</string>
+    <string name="bin_already_empty">%1$s was already empty.</string>
+    <string name="bin_not_emptied">%1$s was not emptied</string>
+    <!-- The arguments are how many messages, and the bin's name. -->
+    <plurals name="bin_emptied">
+        <item quantity="one">Deleted %1$d message from %2$s permanently.</item>
+        <item quantity="other">Deleted %1$d messages from %2$s permanently.</item>
+    </plurals>
+</resources>

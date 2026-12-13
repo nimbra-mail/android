@@ -53,7 +53,9 @@ import kotlinx.coroutines.withContext
  * A message in the reader: the engine's blocks drawn natively (paragraphs, headings, lists,
  * code, rules, quotes and images), as the Mac's reader (iOS: ReaderBlocks). Quoted history is
  * indented with a bar, up to four levels. Remote images show only once allowed ([images]);
- * until then, a placeholder with their description. [textScale] is the mail text size.
+ * until then, a placeholder with their description. With images left out of the reader
+ * ([showsImages] false: Show images in reader mode off), none is drawn or fetched. [textScale]
+ * is the mail text size.
  */
 @Composable
 fun ReaderBlocks(
@@ -62,10 +64,13 @@ fun ReaderBlocks(
     textScale: Float,
     fetch: suspend (String) -> ByteArray?,
     open: (String) -> Unit,
+    showsImages: Boolean = true,
 ) {
     SelectionContainer {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            for (block in blocks) Quoted(block, images, textScale, fetch, open)
+            for (block in blocks) {
+                if (showsImages || block.kind !is BlockKind.Image) Quoted(block, images, textScale, fetch, open)
+            }
         }
     }
 }

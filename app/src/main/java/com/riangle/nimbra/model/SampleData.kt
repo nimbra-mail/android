@@ -127,6 +127,11 @@ object SampleData {
                 messages = listOf(
                     message(
                         ana, listOf(me), at(7, 38), "Flights booked. Everyone lands Thursday afternoon, dinner at eight.",
+                        // The reader's text with a remote image (Settings › Show images in reader mode).
+                        blocks = listOf(
+                            TextBlock(BlockKind.Paragraph, 0u, "Flights booked. Everyone lands Thursday afternoon, dinner at eight.", emptyList()),
+                            TextBlock(BlockKind.Image("https://images.example.com/lisbon-dinner.jpg", "The restaurant in Alfama"), 0u, "", emptyList()),
+                        ),
                         files = listOf(
                             SampleFile("Lisbon-Itinerary.pdf", "application/pdf", 320_000u),
                             // A calendar invitation: Add to Calendar (`CalendarInvite`).
@@ -213,6 +218,12 @@ object SampleData {
         work.id to listOf("hello@dealsdaily.co", "news@growthweekly.io"),
         personal.id to listOf("kai@brenner.io"),
     )
+
+    /**
+     * Unread conversations in each account's own folders and labels, outside the inbox
+     * (`countUnreadElsewhere`, for the badge of all folders).
+     */
+    val unreadElsewhere: Map<String, UInt> = mapOf(work.id to 3u, personal.id to 1u)
 
     /** A label's id, as the sample engine names it (Gmail's are opaque, `Label_…`). */
     fun labelId(name: String) = "Label_$name"

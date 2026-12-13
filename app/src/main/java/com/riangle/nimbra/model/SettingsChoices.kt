@@ -39,7 +39,8 @@ enum class UndoSendDelay(val seconds: UInt) {
 
 /**
  * The inboxes, or the user's own folders and labels too, as on the Mac: what new mail
- * notifies (`Preferences.notifyAllFolders`).
+ * notifies (`Preferences.notifyAllFolders`) and what the app icon's number counts
+ * (`Preferences.badgeAllFolders`).
  */
 enum class FoldersChoice {
     Inbox,

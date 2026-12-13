@@ -102,6 +102,11 @@ data class AppState(
     val otherView: Set<String> = emptySet(),
     /** Messages whose remote images were allowed for the session ("Load images"). */
     val imagesAllowed: Set<String> = emptySet(),
+    /**
+     * Conversations whose images the reader shows otherwise than Preferences say (Show images,
+     * or Hide images), this session (`readerImagesShown`).
+     */
+    val readerImagesFlipped: Set<ThreadKey> = emptySet(),
     /** The toast over the tab bar or the thread's action bar (Undo). */
     val toast: Toast? = null,
     /** The last engine call could not reach a server. Cleared by the next that does. */

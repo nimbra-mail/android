@@ -72,6 +72,14 @@ sealed class MailError : Exception() {
     /** The push server refused this device's key: make a new device id and secret. */
     data object DeviceRejected : MailError()
 
+    /**
+     * Setting up an account with its own servers: the incoming (or outgoing) server [host]
+     * showed a certificate that checks out for other [names]. Nothing was sent to it.
+     * [suggested] is the name to offer (its server answers with its certificate checked), null
+     * when none does: with a yes, it goes in that server's host and the same call is made again.
+     */
+    data class CertificateName(val incoming: Boolean, val host: String, val names: List<String>, val suggested: String?) : MailError()
+
     /** The alert's title. */
     @get:StringRes
     val title: Int
@@ -98,6 +106,7 @@ sealed class MailError : Exception() {
             is NeedsConsent -> Words.Resource(R.string.error_needs_consent)
             Unsupported -> Words.Resource(R.string.error_unsupported)
             UnknownDevice, DeviceRejected -> Words.Resource(R.string.error_failed)
+            is CertificateName -> certificateMessage(incoming, host, names, suggested)
             is NotConfigured -> when (provider) {
                 OAuthProvider.Google -> Words.Resource(R.string.sign_in_google_not_set_up)
                 OAuthProvider.Microsoft -> Words.Resource(R.string.sign_in_microsoft_not_set_up)
@@ -126,9 +135,22 @@ sealed class MailError : Exception() {
             is NimbraException.Unsupported -> Unsupported
             is NimbraException.UnknownDevice -> UnknownDevice
             is NimbraException.DeviceRejected -> DeviceRejected
-            // A server whose certificate names another host: said plainly, as on iOS.
-            is NimbraException.CertificateName -> Worded(R.string.error_certificate_name, listOf(error.host))
+            is NimbraException.CertificateName -> CertificateName(error.incoming, error.host, error.names, error.suggested)
             else -> Worded(R.string.error_failed)
         }
+
+        /**
+         * A certificate for other names, as the Mac says it: with a name to use, the offer
+         * ([suggested] is the name its button puts in); else the names it is for.
+         */
+        fun certificateMessage(incoming: Boolean, host: String, names: List<String>, suggested: String?): Words = when {
+            suggested != null && incoming -> Words.Resource(R.string.certificate_offer_incoming, listOf(suggested))
+            suggested != null -> Words.Resource(R.string.certificate_offer_outgoing, listOf(suggested))
+            else -> certificateNames(host, names)
+        }
+
+        /** Which names a server's certificate is for, with no name to offer. */
+        fun certificateNames(host: String, names: List<String>): Words =
+            Words.Listing(R.string.certificate_names, listOf(host), names)
     }
 }

@@ -60,6 +60,8 @@ import com.riangle.nimbra.model.hasLabels
 import com.riangle.nimbra.model.LabelEdit
 import com.riangle.nimbra.model.MailLabel
 import com.riangle.nimbra.model.wakeTime
+import com.riangle.nimbra.model.binOf
+import kotlinx.coroutines.delay
 
 /**
  * 11 · a mailbox's list: All inboxes or another mailbox of every account, a Split Inbox
@@ -88,6 +90,8 @@ fun MailboxListScreen(
     /** Asks for a label's name and place, or to confirm deleting it, while the edit is set (`LabelEditing`). */
     editLabels: (@Composable (edit: LabelEdit?, done: () -> Unit) -> Unit)? = null,
     swipes: ThreadSwipes? = null,
+    /** Asks to empty Trash or Spam while the key is set (`EmptyBinDialogs`); Trash and Spam then have Empty Trash and Empty Spam. */
+    emptyBin: (@Composable (emptying: ListingKey?, done: () -> Unit) -> Unit)? = null,
     bar: (@Composable () -> Unit)? = null,
     showsInboxZero: Boolean = true,
     list: LazyListState = rememberLazyListState(),
@@ -98,6 +102,16 @@ fun MailboxListScreen(
     val title = listTitle(state, key)
     val pill = pill(key.mailbox)
     var labelEdit by remember { mutableStateOf<LabelEdit?>(null) }
+    // Trash or Spam asked to be emptied (`EmptyBinButton`). Debug builds ask at launch, for
+    // screenshots: `--ez emptyBin true` (with `--es mailbox trash`).
+    var emptying by remember { mutableStateOf<ListingKey?>(null) }
+    LaunchedEffect(key) {
+        if (EmptyBinDemo.launch && binOf(key.mailbox) != null) {
+            EmptyBinDemo.launch = false
+            delay(1_000)
+            emptying = key
+        }
+    }
     // A label's own list: every row has it, so the pill shows the row's next label instead, as Gmail does.
     val ownLabel = (key.mailbox as? Mailbox.Label)?.let { state.labelNames(key.accountId)[it.id] }
     val label = (key.mailbox as? Mailbox.Label)?.let { box -> state.labels(key.accountId).firstOrNull { it.id == box.id } }
@@ -129,6 +143,11 @@ fun MailboxListScreen(
             LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(top = 8.dp, bottom = bottomInset)) {
                 when {
                     threads.isNotEmpty() -> {
+                        if (emptyBin != null && binOf(key.mailbox) != null) {
+                            item(key = "empty-bin") {
+                                EmptyBinButton(key, { emptying = key }, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp))
+                            }
+                        }
                         threadSections(
                             groups = groups(state, key, threads),
                             onOpen = onOpen,
@@ -163,6 +182,7 @@ fun MailboxListScreen(
         }
     }
     editLabels?.invoke(labelEdit) { labelEdit = null }
+    emptyBin?.invoke(emptying) { emptying = null }
 }
 
 /**
@@ -211,6 +231,11 @@ private fun MoreMenu(state: AppState, key: ListingKey, label: MailLabel?, onMark
             )
         }
     }
+}
+
+/** The demo launch's Empty Trash or Spam confirmation, set by the activity in debug builds only. */
+object EmptyBinDemo {
+    var launch = false
 }
 
 /** The mailbox's name: its own, a label's, or All inboxes. */

@@ -40,8 +40,8 @@ fun GroupCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.()
 
 /**
  * A row in a [GroupCard]: an icon, a title, what is on the right ([trailing]), and a line above
- * every row but the first ([divider]). Without [onClick] it is not a button. One element for
- * TalkBack.
+ * every row but the first ([divider]). [titleColor] tints a destructive one (Empty Trash).
+ * Without [onClick] it is not a button. One element for TalkBack.
  */
 @Composable
 fun GroupRow(
@@ -51,6 +51,7 @@ fun GroupRow(
     divider: Boolean,
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
+    titleColor: Color = NimbraTheme.colors.textPrimary,
     trailing: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = NimbraTheme.colors
@@ -67,7 +68,7 @@ fun GroupRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(icon, tint = iconColor)
-            Text(title, style = NimbraTextStyle.Body.style, color = colors.textPrimary, modifier = Modifier.weight(1f).padding(end = 8.dp))
+            Text(title, style = NimbraTextStyle.Body.style, color = titleColor, modifier = Modifier.weight(1f).padding(end = 8.dp))
             trailing()
         }
     }

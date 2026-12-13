@@ -84,6 +84,9 @@ import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.allowImages
 import com.riangle.nimbra.model.alwaysLoadChoices
 import com.riangle.nimbra.model.alwaysLoadImages
+import com.riangle.nimbra.model.flipReaderImages
+import com.riangle.nimbra.model.readerImagesShown
+import com.riangle.nimbra.model.readerLoadsImages
 import com.riangle.nimbra.model.attachmentFile
 import com.riangle.nimbra.model.bin
 import com.riangle.nimbra.model.deleteForever
@@ -544,6 +547,7 @@ private fun Messages(
             addToCalendar = addToCalendar,
             isOwn = { model.state.value.isOwnAddress(it) },
             findRelated = { related, person -> model.findRelated(related, key, person) },
+            flipReaderImages = { model.flipReaderImages(key) },
         )
     }
     val open = Folding.open(thread.messages, expanded, latestFolded)
@@ -572,6 +576,9 @@ private fun Messages(
                             imageChoices = state.alwaysLoadChoices(message, functions),
                             textScale = state.readingOptions.textScale,
                             darkEmails = state.readingOptions.darkEmails,
+                            readerShowsImages = state.readerImagesShown(key),
+                            readerLoadsImages = state.readerLoadsImages(message, key, functions),
+                            readerImagesSetting = state.readingOptions.readerImages,
                         ),
                         actions = actions,
                         downloading = downloading,

@@ -45,6 +45,14 @@ internal suspend fun AppModel.updatePreference(change: (Preferences) -> Preferen
     val changed = change(before)
     if (changed == before) return
     setPreferences(changed) ?: return
+    if (changed.readerImages != before.readerImages) {
+        // Images in the reader on or off: everywhere at once, no conversation kept otherwise.
+        _state.update { it.copy(readerImagesFlipped = emptySet()) }
+    }
+    if (changed.badgeAllFolders && !before.badgeAllFolders) {
+        // Counted at once, so the badge has them before the next check for mail.
+        for (account in _state.value.accounts.map { it.id }) countUnreadElsewhere(account)
+    }
     preferencesKept()
 }
 

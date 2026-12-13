@@ -79,10 +79,17 @@ fun AppModel.grantFullAccessThenDelete(key: ThreadKey, needsAccessAgain: () -> U
  * went, or null when the sign-in did not start or did not go through.
  */
 internal suspend fun AppModel.deleteAfterSignIn(key: ThreadKey): DeleteOutcome? {
-    withTimeoutOrNull(SIGN_IN_START_MS) { state.first { it.isSigningIn } } ?: return null
-    val after = state.first { !it.isSigningIn }
-    if (after.alert != null) return null
+    if (!signedInAgain()) return null
     return deleteForever(key)
+}
+
+/**
+ * Waits for a sign-in just started (for full mail access) to end: whether it went through.
+ * False when it did not start, or ended with an alert.
+ */
+internal suspend fun AppModel.signedInAgain(): Boolean {
+    withTimeoutOrNull(SIGN_IN_START_MS) { state.first { it.isSigningIn } } ?: return false
+    return state.first { !it.isSigningIn }.alert == null
 }
 
 /** How long the sign-in may take to start before it is not waited for. */

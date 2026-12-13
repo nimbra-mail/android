@@ -103,6 +103,7 @@ import com.riangle.nimbra.design.RowDivider
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.features.inbox.CheckedItem
 import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.watchDraft
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.ComposeDemo
 import com.riangle.nimbra.model.Composer
@@ -195,6 +196,8 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
         scope.launch { model.attach(Attachments.files(context.contentResolver, uris), composer) }
     }
 
+    // Sent or deleted from another device while it is open: said under the fields.
+    LaunchedEffect(composer.id) { model.watchDraft(composer) }
     LaunchedEffect(composer.id) {
         editor.changed = { html, text ->
             composer.written = html

@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.design.Icon
+import com.riangle.nimbra.design.NimbraColors
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
@@ -39,14 +40,9 @@ import com.riangle.nimbra.model.ImagesSource
 @Composable
 fun RemoteImagesNotice(choices: List<ImagesSource>, load: () -> Unit, always: (ImagesSource) -> Unit) {
     val colors = NimbraTheme.colors
-    val shape = RoundedCornerShape(14.dp)
     var menu by remember { mutableStateOf(false) }
     Row(
-        Modifier
-            .fillMaxWidth()
-            .background(colors.surfaceHover, shape)
-            .border(1.dp, colors.borderSubtle, shape)
-            .padding(start = 12.dp, end = 14.dp, top = 4.dp, bottom = 4.dp),
+        Modifier.imagesStrip(colors),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -87,4 +83,48 @@ fun RemoteImagesNotice(choices: List<ImagesSource>, load: () -> Unit, always: (I
             }
         }
     }
+}
+
+/**
+ * Above a message in the reader whose images are not as Settings has them (Show images in
+ * reader mode), as on the Mac (iOS: ReaderImagesStrip): left out, with Show images for its
+ * conversation, or shown against Settings ([shown]), with Hide images, the way back.
+ */
+@Composable
+fun ReaderImagesStrip(shown: Boolean, flip: () -> Unit) {
+    val colors = NimbraTheme.colors
+    Row(
+        Modifier.imagesStrip(colors),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(NimbraIcon.Image, size = 18.dp, tint = colors.textTertiary)
+        Text(
+            stringResource(if (shown) R.string.reader_images_shown else R.string.reader_images_hidden),
+            style = NimbraTextStyle.Footnote.style,
+            color = colors.textSecondary,
+            modifier = Modifier.weight(1f),
+        )
+        Box(
+            Modifier
+                .heightIn(min = 44.dp)
+                .clickable(role = Role.Button, onClick = flip),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                stringResource(if (shown) R.string.hide_images else R.string.show_images),
+                style = NimbraTextStyle.SubheadMedium.style,
+                color = colors.accent,
+            )
+        }
+    }
+}
+
+/** The strip's card, as the kit's notice over a message. */
+private fun Modifier.imagesStrip(colors: NimbraColors): Modifier {
+    val shape = RoundedCornerShape(14.dp)
+    return fillMaxWidth()
+        .background(colors.surfaceHover, shape)
+        .border(1.dp, colors.borderSubtle, shape)
+        .padding(start = 12.dp, end = 14.dp, top = 4.dp, bottom = 4.dp)
 }

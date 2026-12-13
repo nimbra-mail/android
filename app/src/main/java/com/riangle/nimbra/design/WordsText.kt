@@ -1,6 +1,7 @@
 package com.riangle.nimbra.design
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.riangle.nimbra.model.Words
 
@@ -9,4 +10,5 @@ import com.riangle.nimbra.model.Words
 fun Words.text(): String = when (this) {
     is Words.Resource -> stringResource(id, *args.toTypedArray())
     is Words.Verbatim -> text
+    is Words.Listing -> stringResource(id, *(args + Words.joined(list, LocalConfiguration.current.locales[0])).toTypedArray())
 }

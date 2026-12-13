@@ -115,4 +115,8 @@
     <!-- The signature edited for this message alone -->
     <string name="signature_edited">Edited</string>
     <string name="reset_to_saved_signature">Reset to saved signature</string>
+
+    <!-- Under the fields, when the draft being written was deleted, or sent (Gmail), from elsewhere while it was open. -->
+    <string name="draft_deleted_elsewhere">This draft was deleted from another device. Keep writing to save it as a new draft.</string>
+    <string name="draft_sent_elsewhere">This message was already sent from another device. Keep writing to save your changes as a new draft.</string>
 </resources>

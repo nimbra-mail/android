@@ -126,6 +126,12 @@
     <string name="badge_app_icon">Badge app icon</string>
     <string name="notifications_footnote">One for each new conversation in your inboxes, with the sender and subject. Blocked senders never notify.</string>
     <string name="notifications_all_folders_footnote">One for each new conversation in your inboxes and your own folders and labels, with the sender and subject. Never Spam, Trash or Sent, and blocked senders never notify.</string>
+    <!-- Notifications: what the app icon's number counts (Inbox, or All folders: folders_choice_*). -->
+    <string name="badge_counts">Badge counts</string>
+    <!-- The note under the first group while Badge counts is All folders, and Notify about is Inbox. -->
+    <string name="notifications_badge_all_folders_footnote">One for each new conversation in your inboxes, with the sender and subject. Blocked senders never notify. The badge counts your own folders and labels too, never Spam, Trash or Sent.</string>
+    <!-- The note under the first group while Notify about and Badge counts are both All folders. -->
+    <string name="notifications_all_folders_badge_footnote">One for each new conversation in your inboxes and your own folders and labels, with the sender and subject. Never Spam, Trash or Sent, and blocked senders never notify. The badge counts your own folders and labels too.</string>
     <string name="from_header">FROM</string>
     <string name="notification_buttons_header">NOTIFICATION BUTTONS</string>
     <string name="notification_actions_footnote">Press a notification to use its buttons without opening Nimbra.</string>
@@ -147,7 +153,9 @@
     <string name="load_remote_images">Load remote images</string>
     <string name="always_load_images_from">Always load images from</string>
     <string name="mark_as_read_setting">Mark as read</string>
-    <string name="reading_footnote">Original formatting shows mail as its sender designed it. Images can tell senders you opened their mail; tracking pixels are never loaded. Senders you trust can always load theirs.</string>
+    <!-- Appearance › Reading: images in the reader (the native reader, not the original formatting). -->
+    <string name="show_images_in_reader_mode">Show images in reader mode</string>
+    <string name="reading_footnote">Original formatting shows mail as its sender designed it. Images can tell senders you opened their mail; tracking pixels are never loaded. Senders you trust can always load theirs. Turn off images in reader mode for plain reading: an email with images can still show them.</string>
 
     <!-- 08 · Settings · Appearance · Profile Pictures: the sources, in the Mac's words. -->
     <string name="source_contacts">Contacts</string>

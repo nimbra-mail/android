@@ -115,6 +115,12 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
      * Closing it then saves it without asking again, as on the Mac.
      */
     var isKeptDraft by mutableStateOf(false)
+    /**
+     * When its draft was last known to be in Drafts (opened from there, or saved), and when
+     * that was last asked (`checkDraft`), in ms since 1970.
+     */
+    var inDraftsAt: Long? = null
+    var checkedAt: Long? = null
     /** Something to say under the fields: why it was not sent, a file too large. */
     var notice by mutableStateOf<Words?>(null)
     var isSending by mutableStateOf(false)

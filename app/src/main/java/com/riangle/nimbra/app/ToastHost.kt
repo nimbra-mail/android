@@ -54,6 +54,10 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier) {
         is Toast.What.Scheduled -> NimbraIcon.Clock to stringResource(R.string.scheduled_for, scheduledTime(what.atMs))
         Toast.What.DraftGone -> NimbraIcon.Alert to stringResource(R.string.draft_gone)
         Toast.What.FinishWriting -> NimbraIcon.Alert to stringResource(R.string.finish_writing_first)
+        is Toast.What.EmptyingBin -> NimbraIcon.Trash to stringResource(R.string.emptying_bin, binName(what.spam))
+        is Toast.What.BinAlreadyEmpty -> NimbraIcon.Trash to stringResource(R.string.bin_already_empty, binName(what.spam))
+        is Toast.What.BinEmptied -> NimbraIcon.Trash to pluralStringResource(R.plurals.bin_emptied, what.count, what.count, binName(what.spam))
+        is Toast.What.BinNotEmptied -> NimbraIcon.Alert to stringResource(R.string.bin_not_emptied, binName(what.spam))
     }
     ToastView(
         icon,
@@ -65,6 +69,10 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier) {
         countdown = toast.countdown,
     )
 }
+
+/** Trash or Spam, as Empty Trash's and Empty Spam's toasts name it. */
+@Composable
+private fun binName(spam: Boolean): String = stringResource(if (spam) R.string.mailbox_spam else R.string.mailbox_trash)
 
 /** A subject in quotes, shortened as the Mac shortens it; "A message" without one. */
 @Composable

@@ -67,6 +67,16 @@
     <string name="imap_needs_microsoft">This address signs in with Microsoft. Go back and choose Continue with Microsoft.</string>
     <string name="imap_needs_oauth">%1$s only lets mail apps in through its own sign-in, which Nimbra does not have yet.</string>
 
+    <!-- IMAP setup: a server's certificate is for another name. The argument is a server name it is for, that works (offered with Use). -->
+    <string name="certificate_offer_incoming">The incoming (IMAP) server’s certificate is for another name: %1$s. Nimbra can use that name, and checks the certificate as usual.</string>
+    <string name="certificate_offer_outgoing">The outgoing (SMTP) server’s certificate is for another name: %1$s. Nimbra can use that name, and checks the certificate as usual.</string>
+    <!-- IMAP setup and Sign in again: a server's certificate is for other names, with none to offer. The arguments are the server's name and the names, as a list. -->
+    <string name="certificate_names">%1$s’s certificate is for %2$s, so Nimbra did not connect.</string>
+    <!-- IMAP setup: the button that puts the name the certificate is for in its field, and the confirmation's button. -->
+    <string name="certificate_use">Use %1$s</string>
+    <!-- IMAP setup: the title of the confirmation before using the name the certificate is for. -->
+    <string name="certificate_use_question">Use %1$s?</string>
+
     <!-- Settings, Account: Sign in again -->
     <string name="sign_in_again">SIGN IN AGAIN</string>
     <string name="sign_in_again_token">Fastmail stopped taking this account’s API token. Make a new one with Mail access, and Email submission so Nimbra can send.</string>

@@ -38,7 +38,6 @@
     <string name="error_history_expired">The mailbox is being listed again.</string>
     <string name="error_needs_full_access">Deleting for good needs one more permission from Google.</string>
     <string name="error_busy">Your mail service is busy right now. Try again in a minute.</string>
-    <string name="error_certificate_name">The server %1$s showed a certificate for another name.</string>
     <string name="error_secret_store">Nimbra could not read its secure storage. Unlock your phone and try again.</string>
     <string name="error_needs_consent">Sign in to this account again to get its new mail the moment it arrives.</string>
     <string name="error_unsupported">This account can’t do that.</string>

@@ -358,9 +358,9 @@ class AccountLookTest {
 
     // Errors
 
-    @Test fun aCertificateForAnotherNameIsAPlainError() {
+    @Test fun aCertificateForAnotherNameKeepsTheNameToOffer() {
         val error = MailError.from(NimbraException.CertificateName(true, "mail.example.org", listOf("*.host.net"), "imap.host.net"))
-        assertEquals(MailError.Worded(R.string.error_certificate_name, listOf("mail.example.org")), error)
-        assertEquals(Words.Resource(R.string.error_certificate_name, listOf("mail.example.org")), error.words)
+        assertEquals(MailError.CertificateName(true, "mail.example.org", listOf("*.host.net"), "imap.host.net"), error)
+        assertEquals(Words.Resource(R.string.certificate_offer_incoming, listOf("imap.host.net")), error.words)
     }
 }

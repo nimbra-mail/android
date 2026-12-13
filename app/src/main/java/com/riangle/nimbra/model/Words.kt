@@ -1,6 +1,7 @@
 package com.riangle.nimbra.model
 
 import android.content.res.Resources
+import android.icu.text.ListFormatter
 import androidx.annotation.StringRes
 
 /**
@@ -13,9 +14,21 @@ sealed interface Words {
 
     data class Verbatim(val text: String) : Words
 
+    /**
+     * A string resource whose last argument is a list, joined as the language joins one
+     * ("a.net and b.net"): the names a server's certificate is for.
+     */
+    data class Listing(@param:StringRes val id: Int, val args: List<String>, val list: List<String>) : Words
+
     /** The text, for what is said outside a screen (an announcement). */
     fun resolve(resources: Resources): String = when (this) {
         is Resource -> resources.getString(id, *args.toTypedArray())
         is Verbatim -> text
+        is Listing -> resources.getString(id, *(args + joined(list, resources.configuration.locales[0])).toTypedArray())
+    }
+
+    companion object {
+        /** A list as the language joins it: "a, b and c". */
+        fun joined(list: List<String>, locale: java.util.Locale): String = ListFormatter.getInstance(locale).format(list)
     }
 }

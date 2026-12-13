@@ -59,6 +59,9 @@ import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.enteredForeground
 import com.riangle.nimbra.model.openMailto
 import com.riangle.nimbra.model.startComposeDemo
+import com.riangle.nimbra.model.ImapSetup
+import com.riangle.nimbra.model.standardPreferences
+import com.riangle.nimbra.features.mailboxes.EmptyBinDemo
 import com.riangle.nimbra.model.finishSignIn
 import com.riangle.nimbra.model.signInPageClosed
 import com.riangle.nimbra.model.signInPageFailed
@@ -252,6 +255,10 @@ class MainActivity : ComponentActivity() {
      */
     private fun presentAtLaunch(): AddAccountStart? {
         if (!BuildConfig.DEBUG) return null
+        // `--es imapDemo certificate`: servers whose certificate is for another name, and the offer to use it.
+        ImapSetup.demoLaunch = intent.getStringExtra(IMAP_DEMO)
+        // `--ez emptyBin true`: the first Trash or Spam opened asks to be emptied.
+        EmptyBinDemo.launch = demo && intent.getBooleanExtra(EMPTY_BIN, false)
         return when (intent.getStringExtra(PRESENT)) {
             "add-account" -> AddAccountStart.Providers
             "other-address" -> AddAccountStart.OtherAddress
@@ -261,7 +268,7 @@ class MainActivity : ComponentActivity() {
 
     /**
      * Debug builds open the composer or a toast straight away, for screenshots of the 04, 13 and
-     * 14 frames: `--es compose new|reply|attachments|suggestions|from|from-alias|send-later`,
+     * 14 frames: `--es compose new|reply|attachments|suggestions|from|from-alias|send-later|draft-gone`,
      * `--es toast undo|offline` (`--ez offline true`: the sample engine is offline).
      */
     private fun composeAtLaunch() {
@@ -286,11 +293,18 @@ class MainActivity : ComponentActivity() {
                         if (demo) {
                             val offline = intent.getBooleanExtra(OFFLINE, false)
                             val firstSync = intent.getBooleanExtra(FIRST_SYNC, false)
+                            // `--es readerImages off` (none in reader mode), `--ez badgeAllFolders true`
+                            // (the badge counts all folders), `--es draftState sent` (a draft gone was sent elsewhere).
+                            val preferences = standardPreferences.copy(
+                                readerImages = intent.getStringExtra(READER_IMAGES) != "off",
+                                badgeAllFolders = intent.getBooleanExtra(BADGE_ALL_FOLDERS, false),
+                            )
+                            val sentElsewhere = intent.getStringExtra(DRAFT_STATE) == "sent"
                             EngineHost(
                                 if (zero) {
-                                    SampleEngine(items = emptyList(), offline = offline)
+                                    SampleEngine(items = emptyList(), offline = offline, preferences = preferences, draftsSentElsewhere = sentElsewhere)
                                 } else {
-                                    SampleEngine(offline = offline, firstSync = firstSync)
+                                    SampleEngine(offline = offline, firstSync = firstSync, preferences = preferences, draftsSentElsewhere = sentElsewhere)
                                 },
                                 OAuthConfig.bundled,
                                 functions = SampleEngine.functions,
@@ -344,6 +358,21 @@ class MainActivity : ComponentActivity() {
 
         /** `--es contacts on|denied|failed`: the demo's Contacts. */
         const val CONTACTS = "contacts"
+
+        /** `--es imapDemo certificate` (with `--es present other-address`): the certificate name offer. */
+        const val IMAP_DEMO = "imapDemo"
+
+        /** `--ez emptyBin true`: the first Trash or Spam opened asks to be emptied. */
+        const val EMPTY_BIN = "emptyBin"
+
+        /** `--es readerImages off`: Show images in reader mode starts off. */
+        const val READER_IMAGES = "readerImages"
+
+        /** `--ez badgeAllFolders true`: Badge counts starts on All folders. */
+        const val BADGE_ALL_FOLDERS = "badgeAllFolders"
+
+        /** `--es draftState sent` (with `--es compose draft-gone`): the draft was sent elsewhere, not deleted. */
+        const val DRAFT_STATE = "draftState"
 
         /** `--es settingsAt bottom`: Settings starts scrolled to its end, for Backup. */
         const val SETTINGS_AT = "settingsAt"

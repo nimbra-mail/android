@@ -28,6 +28,8 @@ import com.riangle.nimbra.core.WatchOutcome
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.CatchUpResult
 import com.riangle.nimbra.core.DraftMessage
+import com.riangle.nimbra.core.DraftState
+import com.riangle.nimbra.core.MessageBin
 import com.riangle.nimbra.core.DraftStart
 import com.riangle.nimbra.core.Discovery
 import com.riangle.nimbra.core.FoundPerson
@@ -84,6 +86,13 @@ class SampleEngine(
     private val firstSyncHoldMs: Long = 8_000,
     /** The colours an account or label can take: the engine's palette, asked only when one is picked. */
     private val palette: () -> List<PaletteColor> = { functions.colorPalette() },
+    /**
+     * The Preferences it starts with: the Mac's defaults, or the demo launch's
+     * (`--es readerImages off`, `--ez badgeAllFolders true`).
+     */
+    preferences: Preferences = standardPreferences,
+    /** A draft gone from Drafts was sent elsewhere rather than deleted (the demo's `--es draftState sent`). */
+    private val draftsSentElsewhere: Boolean = false,
 ) : MailEngine by unsupportedEngine() {
     private val lock = Any()
     /** The accounts whose inbox was listed (all of them, but in the first-sync demo). */
@@ -103,7 +112,9 @@ class SampleEngine(
         SampleData.labels.filterKeys { it in ids },
         SampleData.blocked.filterKeys { it in ids },
     )
-    private var preferences = standardPreferences
+    private var preferences = preferences
+    /** What `countUnreadElsewhere` last counted, by account, for the badge. */
+    private val unreadElsewhere = mutableMapOf<String, UInt>()
     /** Signatures, as Settings keeps them: two for the work account. */
     private val signatureList = SampleData.signatures.toMutableList()
     private var nextSignature = 1
@@ -189,6 +200,11 @@ class SampleEngine(
     override fun addImapAccount(email: String, servers: MailServers, password: String): Account {
         val provider = appPasswordProvider(knownServers(email))
         if (provider != null) throw NimbraException.NeedsAppPassword(null, provider)
+        // A domain whose own server name is an alias for a hosting company's, as the demo's
+        // `--es imapDemo certificate` types it: its certificate is for the company's names.
+        if (email.endsWith("@studio.example") && servers.imap.host != "box12.mailhost.net") {
+            throw NimbraException.CertificateName(true, servers.imap.host, listOf("*.mailhost.net", "mailhost.net"), "box12.mailhost.net")
+        }
         throw noSignIn()
     }
 
@@ -493,6 +509,18 @@ class SampleEngine(
     override fun moveToInbox(accountId: String, threadId: String, from: Mailbox): ActionOutcome =
         apply(accountId, threadId, ThreadAction.MOVE_TO_INBOX)
 
+    /** Everything in the account's sample Trash or Spam, deleted; one message a thread. */
+    override fun emptyBin(accountId: String, bin: MessageBin): UInt {
+        if (offline) throw NimbraException.Offline()
+        account(accountId)
+        val mailbox = if (bin == MessageBin.TRASH) Mailbox.Trash else Mailbox.Spam
+        return synchronized(lock) {
+            val before = filed.size
+            filed.removeAll { it.item.account.id == accountId && it.mailbox == mailbox }
+            (before - filed.size).toUInt()
+        }
+    }
+
     override fun deleteThread(accountId: String, threadId: String) = synchronized(lock) {
         items.removeAll { it.account.id == accountId && it.row.id == threadId }
         filed.removeAll { it.item.account.id == accountId && it.item.row.id == threadId }
@@ -677,6 +705,22 @@ class SampleEngine(
 
     /** A demo draft's id is its thread's. */
     override fun draft(accountId: String, draftId: String): DraftMessage = draftForThread(accountId, draftId)
+
+    /**
+     * Saved while it is a sample draft or one saved here; else gone, deleted elsewhere (or sent
+     * there, [draftsSentElsewhere]).
+     */
+    override fun draftState(accountId: String, draftId: String, threadId: String?, savedAtMs: Long): DraftState {
+        if (offline) throw NimbraException.Offline()
+        val kept = synchronized(lock) {
+            draftId in drafts || filed.any { it.mailbox == Mailbox.Drafts && it.item.row.id == draftId }
+        }
+        return when {
+            kept -> DraftState.SAVED
+            draftsSentElsewhere -> DraftState.SENT_ELSEWHERE
+            else -> DraftState.DELETED
+        }
+    }
 
     override fun suggestContacts(accountId: String, query: String, present: List<String>): List<Person> {
         val people = listOf(SampleData.jonah, SampleData.joana, SampleData.jordan, SampleData.mira, SampleData.ana, SampleData.elena)
@@ -913,7 +957,22 @@ class SampleEngine(
         due
     }
 
-    override fun badgeCount(): UInt = synchronized(lock) { items.count { it.row.unread }.toUInt() }
+    override fun badgeCount(): UInt = synchronized(lock) {
+        val elsewhere = if (preferences.badgeAllFolders) unreadElsewhere.values.sum() else 0u
+        items.count { it.row.unread }.toUInt() + elsewhere
+    }
+
+    /**
+     * The sample's own folders and labels hold [SampleData.unreadElsewhere] unread
+     * conversations outside the inbox; kept for the badge.
+     */
+    override fun countUnreadElsewhere(accountId: String): UInt {
+        if (offline) throw NimbraException.Offline()
+        account(accountId)
+        val count = SampleData.unreadElsewhere[accountId] ?: 0u
+        synchronized(lock) { unreadElsewhere[accountId] = count }
+        return count
+    }
 
     override fun threadSummaries(accountId: String, threadIds: List<String>): List<ThreadRow?> {
         val rows = cachedThreads(accountId, Mailbox.AllMail)

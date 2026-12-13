@@ -2,11 +2,13 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.OutgoingMessage
 import com.riangle.nimbra.core.SendOutcome
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 // The demo launch's composer and toasts, for screenshots of the 04, 13 and 14 frames (iOS:
 // AppModel+ComposeDemo.swift). Debug builds only: `--es compose new|reply|attachments|
-// suggestions|from|from-alias|send-later|signature-edited`, `--es toast undo|offline` (with `--ez offline true`
+// suggestions|from|from-alias|send-later|signature-edited|draft-gone`, `--es toast undo|offline` (with `--ez offline true`
 // the sample engine is offline: sends wait for the connection).
 
 /** What `--es compose` asks the composer to show at launch. */
@@ -20,7 +22,9 @@ enum class ComposeDemo(val launchName: String) {
     FromAlias("from-alias"),
     SendLater("send-later"),
     /** The signature edited for this message alone: its handle says Edited. */
-    SignatureEdited("signature-edited");
+    SignatureEdited("signature-edited"),
+    /** A draft deleted (or sent, with `--es draftState sent`) from another device while it is open (`checkDraft`). */
+    DraftGone("draft-gone");
 
     companion object {
         /** The demo asked for at launch; set by the activity in debug builds only. */
@@ -57,6 +61,15 @@ fun AppModel.startComposeDemo(toast: String?) {
         if (demo == ComposeDemo.Suggestions) composer.typingTo = "jo"
         if (demo == ComposeDemo.FromAlias) composer.alias = SampleData.gmailAliases.first()
         _state.update { it.copy(composer = composer) }
+        if (demo == ComposeDemo.DraftGone) {
+            // Last in Drafts a minute ago, and not there now: asked once the engine is open.
+            composer.draftId = "draft-gone"
+            composer.inDraftsAt = now() - 60_000
+            work.launch {
+                delay(2_000)
+                checkDraft(composer)
+            }
+        }
     }
     when (toast) {
         "undo" -> {

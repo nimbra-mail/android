@@ -2,6 +2,8 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Alias
+import com.riangle.nimbra.core.DraftState
+import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.Person
@@ -125,10 +127,61 @@ suspend fun AppModel.saveDraft(composer: Composer, explicit: Boolean = false) {
         } else {
             composer.draftId = saved.id
             composer.savedEdits = maxOf(composer.savedEdits, edits)
+            composer.inDraftsAt = now()
             followDraft(saved, composer)
         }
     }
     if (composer.resave && !composer.isSending) saveDraft(composer)
+}
+
+// A draft changed elsewhere
+
+/** How often an open composer's draft is asked about, as on the Mac, in ms. */
+const val DRAFT_CHECK_INTERVAL_MS = 15_000L
+
+/**
+ * Asks now and then, while the composer is open, whether its draft is still in Drafts
+ * ([checkDraft]). Ends when its coroutine is cancelled.
+ */
+suspend fun AppModel.watchDraft(composer: Composer) {
+    while (true) {
+        composeSleep(DRAFT_CHECK_INTERVAL_MS)
+        checkDraft(composer)
+    }
+}
+
+/**
+ * Whether the composer's draft is still in Drafts, as the Mac asks while a draft is open: at
+ * most every 15 seconds after its last save, never while it saves or sends. Deleted or sent
+ * from another device since, it says so, and what is written from then on is saved as a new
+ * draft. Unknown (offline) says nothing: asked again later. Network.
+ */
+suspend fun AppModel.checkDraft(composer: Composer) {
+    val now = now()
+    if (composer.isSaving || composer.isSending) return
+    val draft = composer.draftId ?: return
+    val last = maxOf(composer.inDraftsAt ?: Long.MIN_VALUE, composer.checkedAt ?: Long.MIN_VALUE)
+    if (last != Long.MIN_VALUE && now - last < DRAFT_CHECK_INTERVAL_MS) return
+    composer.checkedAt = now
+    val account = composer.from
+    val thread = composer.listedAs?.takeIf { it.accountId == account }?.threadId
+    val savedAt = composer.inDraftsAt ?: now
+    val host = host ?: return
+    val state = try {
+        host.call { it.draftState(account, draft, thread, savedAt) }
+    } catch (_: MailError) {
+        return
+    }
+    // Saved since (a new draft, or the same again): that save knows better.
+    if (state == DraftState.SAVED || composer.isSaving || composer.draftId != draft || composer.from != account) return
+    composer.draftId = null
+    composer.listedAs = null
+    forgetDraft(draft)
+    // Not saved any more: closing or the next edit saves it as a new draft.
+    composer.savedEdits = composer.edits - 1
+    composer.notice = Words.Resource(
+        if (state == DraftState.SENT_ELSEWHERE) R.string.draft_sent_elsewhere else R.string.draft_deleted_elsewhere,
+    )
 }
 
 /**

@@ -21,6 +21,11 @@ data class ReadingOptions(
     val imagesFrom: List<String> = emptyList(),
     /** In dark mode, light emails get a dark page. */
     val darkEmails: Boolean = true,
+    /**
+     * The reader shows the images in mail; off, it leaves them out and fetches none, for plain
+     * reading (a conversation can still show its own).
+     */
+    val readerImages: Boolean = true,
     /** How much larger than the reading size mail text is drawn (Settings › Text size). */
     val textScale: Float = 1f,
     /** Newest message first in a conversation (Settings › Appearance). */
@@ -34,6 +39,7 @@ data class ReadingOptions(
             loadImages = preferences.loadImages,
             imagesFrom = preferences.imagesFrom,
             darkEmails = preferences.darkEmails,
+            readerImages = preferences.readerImages,
             textScale = preferences.textSize.scale,
             newestFirst = preferences.newestFirst,
             markReadAfterMs = markReadAfterMs?.toLong(),

@@ -145,8 +145,25 @@ class SystemNotifier private constructor(private val context: Context, private v
         for (summary in active.filter { it.id == SUMMARY && it.tag !in bundling }) manager.cancel(summary.tag, SUMMARY)
     }
 
+    /**
+     * Android has no number of its own on the icon: launchers show the count notifications
+     * carry. New ones carry [count]; the accounts' summaries already showing take it at once,
+     * silently, so a count that changed without new mail (read elsewhere, or Badge counts on All
+     * folders) shows too.
+     */
     override suspend fun setBadge(count: Int) {
+        if (badge == count) return
         badge = count
+        if (!manager.areNotificationsEnabled() || !granted()) return
+        val active = context.getSystemService(NotificationManager::class.java).activeNotifications
+        try {
+            for (shown in active.filter { it.id == SUMMARY }) {
+                val group = shown.tag ?: continue
+                manager.notify(group, SUMMARY, summary(group))
+            }
+        } catch (_: SecurityException) {
+            // Turned off meanwhile: nothing shows.
+        }
     }
 
     /**

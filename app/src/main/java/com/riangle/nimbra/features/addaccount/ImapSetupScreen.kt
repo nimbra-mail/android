@@ -20,6 +20,12 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton as DialogButton
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -97,9 +103,26 @@ fun ImapSetupScreen(model: AppModel, leading: SheetLeading, onLeave: () -> Unit,
     LaunchedEffect(setup.isDone) { if (setup.isDone) onDone() }
     LaunchedEffect(Unit) {
         awaitFrame()
+        if (ImapSetup.demoLaunch == "certificate") {
+            ImapSetup.demoLaunch = null
+            setup.email = "ana@studio.example"
+            setup.password = "demo-password"
+            setup.enterServers()
+            setup.incoming = setup.incoming.copy(host = "mail.studio.example")
+            setup.outgoing = setup.outgoing.copy(host = "smtp.studio.example")
+            setup.submit(model)
+            return@LaunchedEffect
+        }
         fields.email.requestFocus()
     }
     BackHandler(enabled = setup.step == ImapSetup.Step.Servers) { setup.backToForm() }
+    setup.confirming?.let { offer ->
+        CertificateDialog(
+            offer = offer,
+            use = { scope.launch { setup.useCertificateName(offer, model) } },
+            dismiss = { setup.confirming = null },
+        )
+    }
 
     val submit: () -> Unit = submit@{
         if (!setup.canSubmit) return@submit
@@ -194,7 +217,7 @@ private fun ColumnScope.Form(
         SecretRow(setup, fields, showsPassword, onEye, submit)
     }
 
-    setup.notice?.let { NoticeCard(it, setup.usesToken) }
+    setup.notice?.let { NoticeCard(it, setup.usesToken) { offer -> setup.confirming = offer } }
     when {
         setup.usesToken -> TokenHelp()
         setup.usesJmapPassword && setup.notice == null -> GroupFootnote(stringResource(R.string.imap_jmap_password_footnote))
@@ -315,7 +338,7 @@ private fun TextButton(title: String, onClick: () -> Unit) {
 
 @Composable
 private fun ColumnScope.Servers(setup: ImapSetup, fields: Fields, submit: () -> Unit) {
-    setup.notice?.let { NoticeCard(it, setup.usesToken) }
+    setup.notice?.let { NoticeCard(it, setup.usesToken) { offer -> setup.confirming = offer } }
     SectionHeader(stringResource(R.string.imap_incoming), Modifier.fillMaxWidth().padding(start = 4.dp, top = 10.dp))
     ServerCard(setup, setup.incoming, { setup.incoming = it }, fields.incomingHost, fields.incomingPort)
     SectionHeader(stringResource(R.string.imap_outgoing), Modifier.fillMaxWidth().padding(start = 4.dp, top = 10.dp))
@@ -403,9 +426,9 @@ private fun SignInButton(setup: ImapSetup, submit: () -> Unit) {
     )
 }
 
-/** What the notice says; TalkBack reads it as it changes. */
+/** What the notice says; TalkBack reads it as it changes. [onUse] asks to use the name a certificate is for. */
 @Composable
-private fun NoticeCard(notice: ImapSetup.Notice, usesToken: Boolean) {
+private fun NoticeCard(notice: ImapSetup.Notice, usesToken: Boolean, onUse: (ImapSetup.CertificateOffer) -> Unit) {
     val colors = NimbraTheme.colors
     GroupCard(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
         when (notice) {
@@ -425,8 +448,58 @@ private fun NoticeCard(notice: ImapSetup.Notice, usesToken: Boolean) {
                 notice.refusal.message.text(),
                 link = notice.refusal.appPasswordLink(),
             )
+            is ImapSetup.Notice.Certificate -> {
+                NoticeRow(NimbraIcon.Alert, colors.accentAmber, notice.offer.message.text())
+                // The Mac's offer: the name goes in once it is confirmed.
+                Text(
+                    stringResource(R.string.certificate_use, notice.offer.name),
+                    style = NimbraTextStyle.SubheadMedium.style,
+                    color = colors.accent,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .pulledUp(10.dp)
+                        .clickable(role = Role.Button) { onUse(notice.offer) }
+                        .heightIn(min = 44.dp)
+                        .wrapContentHeight(Alignment.CenterVertically)
+                        .padding(start = 48.dp, end = 16.dp, bottom = 4.dp),
+                )
+            }
         }
     }
+}
+
+/**
+ * A certificate for another name: the Mac's offer, asked before it is used. Use puts the name
+ * in its server's field and checks the account again ([use]).
+ */
+@Composable
+private fun CertificateDialog(offer: ImapSetup.CertificateOffer, use: () -> Unit, dismiss: () -> Unit) {
+    val colors = NimbraTheme.colors
+    AlertDialog(
+        onDismissRequest = dismiss,
+        containerColor = colors.surfaceRaised,
+        titleContentColor = colors.textPrimary,
+        textContentColor = colors.textSecondary,
+        title = { Text(stringResource(R.string.certificate_use_question, offer.name), style = NimbraTextStyle.Headline.style) },
+        text = { Text(offer.message.text(), style = NimbraTextStyle.Subhead.style) },
+        confirmButton = {
+            DialogButton(onClick = use) {
+                Text(stringResource(R.string.certificate_use, offer.name), style = NimbraTextStyle.BodyMedium.style, color = colors.accent)
+            }
+        },
+        dismissButton = {
+            DialogButton(onClick = dismiss) {
+                Text(stringResource(R.string.cancel), style = NimbraTextStyle.Body.style, color = colors.accent)
+            }
+        },
+    )
+}
+
+/** Takes [by] less at the top, drawn that much higher: a row tucked under the one above. */
+private fun Modifier.pulledUp(by: Dp): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints)
+    val px = by.roundToPx()
+    layout(placeable.width, maxOf(placeable.height - px, 0)) { placeable.place(0, -px) }
 }
 
 /** Focuses a field the step just put on screen, once it is laid out. */

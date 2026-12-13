@@ -57,10 +57,26 @@ fun NotificationSettingsScreen(model: AppModel, state: AppState, onBack: () -> U
                 { on -> model.setPreference { it.copy(badge = on) } },
                 icon = NimbraIcon.Inbox,
             )
+            // What the number counts: mail a filter files away is in a folder, not the inbox.
+            MenuRow(
+                stringResource(R.string.badge_counts),
+                selection = FoldersChoice.of(preferences.badgeAllFolders),
+                options = FoldersChoice.entries.map { it to stringResource(it.label) },
+                onSelect = { choice -> model.setPreference { it.copy(badgeAllFolders = choice.allFolders) } },
+                icon = NimbraIcon.Folder,
+                enabled = preferences.badge,
+            )
         }
-        // What notifies, as Notify about says.
+        // What notifies, as Notify about says, and what the badge counts.
         GroupFootnote(
-            stringResource(if (preferences.notifyAllFolders) R.string.notifications_all_folders_footnote else R.string.notifications_footnote),
+            stringResource(
+                when {
+                    preferences.notifyAllFolders && preferences.badgeAllFolders -> R.string.notifications_all_folders_badge_footnote
+                    preferences.notifyAllFolders -> R.string.notifications_all_folders_footnote
+                    preferences.badgeAllFolders -> R.string.notifications_badge_all_folders_footnote
+                    else -> R.string.notifications_footnote
+                },
+            ),
         )
 
         SettingsHeader(stringResource(R.string.from_header))

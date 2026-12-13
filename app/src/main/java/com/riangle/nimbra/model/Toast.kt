@@ -74,6 +74,17 @@ data class Toast(
         data object DraftGone : What
         /** Unsubscribe by mail while a message is being written. */
         data object FinishWriting : What
+
+        // Empty Trash and Empty Spam (iOS: AppModel+EmptyBin.swift). [spam]: Spam, else Trash.
+
+        /** Emptying, until it is done. */
+        data class EmptyingBin(val spam: Boolean) : What
+        /** Nothing was in it. */
+        data class BinAlreadyEmpty(val spam: Boolean) : What
+        /** [count] messages deleted for good. */
+        data class BinEmptied(val count: Int, val spam: Boolean) : What
+        /** Refused or offline (the alert says why). */
+        data class BinNotEmptied(val spam: Boolean) : What
     }
 
     companion object {

@@ -57,6 +57,12 @@
     <string name="image">Image</string>
     <string name="image_alt">Image: %1$s</string>
     <string name="remote_images_hidden">Remote images are hidden to protect your privacy.</string>
+    <!-- The strip over a message in reader mode whose images are left out (Settings › Show images in reader mode off), or shown against it. -->
+    <string name="reader_images_hidden">Images are hidden in reader mode.</string>
+    <string name="reader_images_shown">Images are shown in reader mode.</string>
+    <!-- The strip's button: shows, or hides again, this conversation's images in reader mode. -->
+    <string name="show_images">Show images</string>
+    <string name="hide_images">Hide images</string>
     <string name="load_images">Load images</string>
     <string name="this_message_only">This message only</string>
     <string name="always_from">Always from %1$s</string>

@@ -48,6 +48,7 @@ import com.riangle.nimbra.design.TabBarItem
 import com.riangle.nimbra.design.TabBarMeasures
 import com.riangle.nimbra.features.inbox.InboxScreen
 import com.riangle.nimbra.features.inbox.threadSwipes
+import com.riangle.nimbra.features.mailboxes.EmptyBinDialogs
 import com.riangle.nimbra.features.mailboxes.MailboxListScreen
 import com.riangle.nimbra.features.mailboxes.MailboxesActions
 import com.riangle.nimbra.features.mailboxes.MailboxesScreen
@@ -222,6 +223,7 @@ fun MainTabs(model: AppModel, state: AppState) {
                         onBack = { nav.popBackStack() },
                         onMarkAllRead = { model.markAllRead(ListChoice.Listing(key)) },
                         editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
+                        emptyBin = { emptying, done -> EmptyBinDialogs(model, state, emptying, done) },
                         swipes = swipes,
                     )
                 }

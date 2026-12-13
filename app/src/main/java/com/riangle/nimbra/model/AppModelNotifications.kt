@@ -125,6 +125,8 @@ internal suspend fun AppModel.checkForNewMail(canAsk: Boolean) {
             val result = engine(account) { it.checkForChanges(account, cursor) } ?: continue
             reached(account)
             store.setCursor(result.cursor, account)
+            // The badge counts all folders: what is unread outside the inbox, kept for it.
+            if (preferences.badgeAllFolders) countUnreadElsewhere(account)
             if (result.expired) shownInbox(account)?.let { refresh(it) }
             val state = _state.value
             val notes = MailNotification.newMail(result, account, muted = !state.notifies(account), sound = preferences.notificationSound)
@@ -302,7 +304,19 @@ internal suspend fun AppModel.withdrawReadNotificationsInBackground() {
 
 // Badge
 
-/** The launcher's number from the engine: unread in every inbox, 0 when it is off. */
+/**
+ * While the badge counts all folders (`badgeAllFolders`): the account's unread in its own
+ * folders and labels outside the inbox, kept by the engine for `badgeCount`. A failure keeps
+ * the last count. Network.
+ */
+internal suspend fun AppModel.countUnreadElsewhere(accountId: String) {
+    engine(accountId) { it.countUnreadElsewhere(accountId) }
+}
+
+/**
+ * The launcher's number from the engine: unread in every inbox (and with Badge counts on All
+ * folders, in the user's own folders and labels too), 0 when it is off.
+ */
 internal suspend fun AppModel.updateBadge() {
     if (_state.value.notifications.permission != NotificationPermission.Allowed) return
     val count = engine(null) { it.badgeCount() } ?: return

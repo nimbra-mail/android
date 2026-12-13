@@ -231,6 +231,29 @@ fun AppState.loadsImages(message: MailMessage, functions: EngineFunctions): Bool
     return functions.imagesLoad(rule, message.from.address, message.authenticity)
 }
 
+// Images in the reader
+
+/**
+ * Whether the reader shows a conversation's images: as its strip last chose, else as Settings
+ * says (`readerImages`), as on the Mac.
+ */
+fun AppState.readerImagesShown(thread: ThreadKey): Boolean = readingOptions.readerImages != (thread in readerImagesFlipped)
+
+/** Show images, or Hide images, for one conversation in the reader; back to Settings' way, nothing is kept. */
+fun AppModel.flipReaderImages(thread: ThreadKey) = _state.update {
+    it.copy(readerImagesFlipped = if (thread in it.readerImagesFlipped) it.readerImagesFlipped - thread else it.readerImagesFlipped + thread)
+}
+
+/**
+ * Whether a message in the reader loads its remote images: as [loadsImages] says, and also
+ * once its conversation's images were asked for with Settings' off (asking for them is asking
+ * for them to load). Never while they are left out.
+ */
+fun AppState.readerLoadsImages(message: MailMessage, thread: ThreadKey, functions: EngineFunctions): Boolean {
+    if (!readerImagesShown(thread)) return false
+    return loadsImages(message, functions) || !readingOptions.readerImages
+}
+
 /** "Load images": this message's remote images, for the session. */
 fun AppModel.allowImages(message: MailMessage) = _state.update { it.copy(imagesAllowed = it.imagesAllowed + message.id) }
 

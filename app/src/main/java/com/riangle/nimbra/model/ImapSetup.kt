@@ -51,7 +51,22 @@ class ImapSetup(private val isAddress: (String) -> Boolean = { isEmailAddress(it
 
         /** The address is Fastmail's: it signs in with an API token, not the password. */
         data object UseToken : Notice
+
+        /** A server's certificate is for another name, one that works: offered to use. */
+        data class Certificate(val offer: CertificateOffer) : Notice
     }
+
+    /**
+     * A name a server's certificate is for, whose server answers with it checked, as the Mac
+     * offers it: with a yes, it goes in that server's field and the account is checked again,
+     * its certificate as usual.
+     */
+    data class CertificateOffer(val incoming: Boolean, val name: String) {
+        val message: Words get() = MailError.certificateMessage(incoming, "", emptyList(), name)
+    }
+
+    /** The offer waiting for a yes (the confirmation shown over the form). */
+    var confirming by mutableStateOf<CertificateOffer?>(null)
 
     var step by mutableStateOf(Step.Form)
     var notice by mutableStateOf<Notice?>(null)
@@ -219,10 +234,30 @@ class ImapSetup(private val isAddress: (String) -> Boolean = { isEmailAddress(it
                 step = Step.Servers
                 asksICloudAddress = true
                 notice = Notice.Refused(PasswordRefusal(Words.Resource(R.string.imap_icloud_custom_domain), error.appPasswordHelp))
+            } else if (error is MailError.CertificateName && error.suggested != null) {
+                // The servers step, filled in, so the name offered shows where it goes.
+                fill(servers)
+                step = Step.Servers
+                val offer = CertificateOffer(error.incoming, error.suggested)
+                notice = Notice.Certificate(offer)
+                confirming = offer
             } else {
                 notice = failure(error)
             }
         }
+    }
+
+    /**
+     * Yes to the name offered: it goes in that server's field, and the account is checked
+     * again with it (its certificate checked under that name, as any other).
+     */
+    suspend fun useCertificateName(offer: CertificateOffer, app: AppModel) {
+        confirming = null
+        if (offer.incoming) incoming = incoming.copy(host = offer.name) else outgoing = outgoing.copy(host = offer.name)
+        step = Step.Servers
+        usesPassword = true
+        notice = Notice.Checking
+        add(servers, app)
     }
 
     private suspend fun addJmap(discovery: JmapDiscovery, app: AppModel) {
@@ -260,6 +295,13 @@ class ImapSetup(private val isAddress: (String) -> Boolean = { isEmailAddress(it
     }
 
     companion object {
+        /**
+         * The demo launch's setup, set by the activity in debug builds only: `--es imapDemo
+         * certificate` (with `--es present other-address`) fills in servers whose certificate
+         * is for another name, and signs in, for screenshots of the offer to use it.
+         */
+        var demoLaunch: String? = null
+
         /** Fastmail's API tokens page (Settings, Privacy & Security, API tokens). */
         const val FASTMAIL_TOKENS = "https://app.fastmail.com/settings/security/tokens"
 

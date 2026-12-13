@@ -243,6 +243,9 @@ suspend fun AppModel.updateImapPassword(accountId: String, password: String): Pa
         host.call { it.updateImapPassword(accountId, password) }
     } catch (error: MailError) {
         if (error == MailError.Offline) _state.update { it.copy(isOffline = true) }
+        // Its servers' names are kept with the account, so no other name can be used here:
+        // which names the certificate is for.
+        if (error is MailError.CertificateName) return PasswordRefusal(MailError.certificateNames(error.host, error.names))
         return PasswordRefusal.of(error)
     }
     reached(accountId)

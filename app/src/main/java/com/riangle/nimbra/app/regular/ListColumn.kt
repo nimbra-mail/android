@@ -44,6 +44,7 @@ import com.riangle.nimbra.features.inbox.ThreadSelection
 import com.riangle.nimbra.features.inbox.ThreadSwipes
 import com.riangle.nimbra.features.inbox.connectionOverline
 import com.riangle.nimbra.features.labels.LabelEditing
+import com.riangle.nimbra.features.mailboxes.EmptyBinDialogs
 import com.riangle.nimbra.features.mailboxes.MailboxListScreen
 import com.riangle.nimbra.features.mailboxes.listSubtitle
 import com.riangle.nimbra.features.mailboxes.listTitle
@@ -135,6 +136,7 @@ fun ListColumn(
                         onSearch = {},
                         onBack = onLabelGone,
                         editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
+                        emptyBin = { emptying, done -> EmptyBinDialogs(model, state, emptying, done) },
                         swipes = swipes,
                         bar = bar,
                         showsInboxZero = false,
