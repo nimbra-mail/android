@@ -44,7 +44,7 @@ class SettingsEngine(val base: FakeEngine) : MailEngine by base {
     val pictureRequests = java.util.Collections.synchronizedList(mutableListOf<SenderPictureRequest>())
     /** Holds each `senderPicture` until released, when set. */
     var pictureGate: Semaphore? = null
-    /** Told each address `senderPicture` starts on. */
+    /** Told each address `senderPicture` starts on, once it counts as asking: a test that saw it can release the gate. */
     var pictureStarted: Channel<String>? = null
     private val asking = AtomicInteger()
     /** The most `senderPicture` calls under way at once. */
@@ -69,9 +69,10 @@ class SettingsEngine(val base: FakeEngine) : MailEngine by base {
     }
 
     override fun senderPicture(address: String, authenticity: Authenticity, pixels: UInt): SenderPicture? {
-        pictureStarted?.trySend(address)
         val now = asking.incrementAndGet()
         mostPicturesAsking.accumulateAndGet(now, ::maxOf)
+        // Told only once counted, so no call released after it can end before this one counts.
+        pictureStarted?.trySend(address)
         try {
             pictureGate?.acquire()
             pictureRequests += SenderPictureRequest(address, authenticity, pixels)
