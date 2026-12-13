@@ -34,6 +34,16 @@ class AppModelTest {
         assertEquals(3, state.unreadCount(null))
     }
 
+    @Test fun anEngineThatCannotOpenShowsWelcomeAndSaysWhy() = runTest {
+        val model = AppModel(
+            open = { throw MailError.Failed("The disk is full.") },
+            scope = TestScope(UnconfinedTestDispatcher(testScheduler)),
+        )
+        model.start()
+        assertEquals(Phase.Welcome, model.state.value.phase)
+        assertEquals(MailError.Failed("The disk is full."), model.state.value.alert)
+    }
+
     @Test fun showsACategory() = runTest {
         val model = model(this)
         model.start()

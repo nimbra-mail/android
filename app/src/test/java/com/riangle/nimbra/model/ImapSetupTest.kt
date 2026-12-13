@@ -255,4 +255,19 @@ class ImapSetupTest {
         assertFalse("i1" in app.state.value.signedOut)
         assertFalse(app.state.value.isOffline)
     }
+
+    @Test fun signingInAgainBringsEveryAccountUpToDate() = runTest {
+        val engine = FakeEngine(listOf(Fixture.imap.copy(isDefault = true), Fixture.gmail.copy(isDefault = false)))
+        val app = Fixture.app(engine, this)
+        app.start()
+        engine.calls.clear()
+
+        assertNull(app.updateImapPassword("i1", "new"))
+        assertTrue(engine.calls.any { it.startsWith("refreshMailbox i1") })
+        assertTrue(engine.calls.any { it.startsWith("refreshMailbox g1") })
+
+        engine.calls.clear()
+        assertNull(app.updateJmapToken("i1", "token"))
+        assertTrue(engine.calls.any { it.startsWith("refreshMailbox g1") })
+    }
 }

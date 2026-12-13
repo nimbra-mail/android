@@ -73,16 +73,20 @@ object DnsMessage {
         preference to name(response, start + 2).first
     }
 
+    /**
+     * Each TXT record's text: its strings joined as bytes, then read as UTF-8, so a character
+     * split across two strings (a long record is cut every 255 bytes) reads whole.
+     */
     fun txt(response: ByteArray): List<String> = answers(response, TYPE_TXT).map { (start, length) ->
-        val text = StringBuilder()
+        val bytes = java.io.ByteArrayOutputStream(length)
         var at = start
         while (at < start + length) {
             val size = response.u8(at)
             if (at + 1 + size > start + length) fail()
-            text.append(String(response, at + 1, size, Charsets.UTF_8))
+            bytes.write(response, at + 1, size)
             at += 1 + size
         }
-        text.toString()
+        bytes.toString(Charsets.UTF_8.name())
     }
 
     /** Each answer of [type]: where its data starts and how long it is. */

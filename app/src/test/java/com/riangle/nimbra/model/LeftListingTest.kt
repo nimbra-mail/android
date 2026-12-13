@@ -67,6 +67,19 @@ class LeftListingTest {
         assertEquals(listOf("a", "b"), model.inbox())
     }
 
+    @Test fun undoingAMoveToInboxShowsTheThreadInTrashAgainAfterARefresh() = runTest {
+        val engine = FakeEngine(listOf(imap))
+        val trash = ListingKey("i1", Mailbox.Trash)
+        engine.cached[trash] = listOf(row("a"), row("b"))
+        val model = started(engine, this)
+        model.showListing(trash)
+        val removal = model.moveToInbox(a)!!
+        // The inverse (Trash) brings nothing back by itself: Undo forgets that it left.
+        model.undo(removal)
+        model.refreshListing(trash)
+        assertEquals(listOf("a", "b"), model.state.value.listings[trash]?.threads?.map { it.id })
+    }
+
     @Test fun aRefusedDoneKeepsNothingOut() = runTest {
         val engine = FakeEngine(listOf(imap))
         val model = started(engine, this)

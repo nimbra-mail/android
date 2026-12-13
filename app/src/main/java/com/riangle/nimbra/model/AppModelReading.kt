@@ -431,6 +431,8 @@ private suspend fun AppModel.removeUndoably(key: ThreadKey, action: ThreadAction
  * while offline). Refused, it is taken out again.
  */
 suspend fun AppModel.undo(removal: Removal) {
+    // Back where it was: no longer kept out of there, whatever the inverse is (AppModelLeft).
+    forgetLeft(removal.key)
     _state.update { state ->
         state.copy(listings = removal.places.fold(state.listings) { listings, place ->
             val listing = listings[place.listing] ?: return@fold listings

@@ -12,11 +12,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -40,21 +42,10 @@ import kotlinx.coroutines.delay
  */
 @Composable
 fun LoadingRows(label: String, modifier: Modifier = Modifier, count: Int = 7) {
-    val shown = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        delay(250)
-        shown.animateTo(1f, tween(350))
-    }
-    val animates = remember { ValueAnimator.areAnimatorsEnabled() }
-    val breath by rememberInfiniteTransition(label = "loading").animateFloat(
-        initialValue = 1f,
-        targetValue = if (animates) 0.45f else 1f,
-        animationSpec = infiniteRepeatable(tween(1100), RepeatMode.Reverse),
-        label = "breath",
-    )
+    val alpha = loadingAlpha()
     Column(
         modifier
-            .alpha(shown.value * breath)
+            .alpha(alpha)
             .clearAndSetSemantics { contentDescription = label },
     ) {
         repeat(count) { LoadingRow(it) }
@@ -101,6 +92,59 @@ private val lastLines = listOf(48.dp, 96.dp, 24.dp, 72.dp, 120.dp, 40.dp, 88.dp)
  */
 @Composable
 fun LoadingLines(label: String, modifier: Modifier = Modifier) {
+    val alpha = loadingAlpha()
+    Column(
+        modifier.fillMaxWidth().alpha(alpha).clearAndSetSemantics { contentDescription = label },
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        LoadingBar(height = 11.dp)
+        LoadingBar(height = 11.dp)
+        LoadingBar(height = 11.dp, modifier = Modifier.padding(end = 90.dp))
+    }
+}
+
+/**
+ * A thread standing in for the one about to show while the list beside it first loads (iOS:
+ * LoadingThread): the subject, the people on it, and a few lines of a message, as
+ * [LoadingRows] draws rows. [label] is what TalkBack reads ("Loading mail").
+ */
+@Composable
+fun LoadingThread(label: String, modifier: Modifier = Modifier) {
+    val alpha = loadingAlpha()
+    Box(modifier.fillMaxSize().alpha(alpha).clearAndSetSemantics { contentDescription = label }) {
+        Column(
+            Modifier
+                .padding(horizontal = 48.dp)
+                .padding(top = 34.dp)
+                .widthIn(max = 680.dp)
+                .fillMaxWidth(),
+        ) {
+            LoadingBar(width = 320.dp, height = 20.dp)
+            LoadingBar(width = 200.dp, height = 11.dp, modifier = Modifier.padding(top = 18.dp))
+            Row(Modifier.padding(top = 28.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(36.dp).background(NimbraTheme.colors.surfaceHover, CircleShape))
+                Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    LoadingBar(width = 120.dp, height = 12.dp)
+                    LoadingBar(width = 170.dp, height = 9.dp)
+                }
+            }
+            Column(Modifier.padding(top = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                LoadingBar(height = 11.dp)
+                LoadingBar(height = 11.dp)
+                LoadingBar(height = 11.dp, modifier = Modifier.padding(end = 80.dp))
+                LoadingBar(height = 11.dp, modifier = Modifier.padding(top = 14.dp))
+                LoadingBar(height = 11.dp, modifier = Modifier.padding(end = 140.dp))
+            }
+        }
+    }
+}
+
+/**
+ * How visible a placeholder is now: it comes in after a moment, so a quick load never flashes
+ * it, then breathes; still when the system turns animations off.
+ */
+@Composable
+private fun loadingAlpha(): Float {
     val shown = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
         delay(250)
@@ -113,12 +157,5 @@ fun LoadingLines(label: String, modifier: Modifier = Modifier) {
         animationSpec = infiniteRepeatable(tween(1100), RepeatMode.Reverse),
         label = "breath",
     )
-    Column(
-        modifier.fillMaxWidth().alpha(shown.value * breath).clearAndSetSemantics { contentDescription = label },
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        LoadingBar(height = 11.dp)
-        LoadingBar(height = 11.dp)
-        LoadingBar(height = 11.dp, modifier = Modifier.padding(end = 90.dp))
-    }
+    return shown.value * breath
 }

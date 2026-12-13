@@ -46,6 +46,12 @@ class DnsMessageTest {
         assertEquals(listOf("v=abc"), DnsMessage.txt(response(answers = listOf(16 to data))))
     }
 
+    @Test fun readsACharacterSplitAcrossTxtStrings() {
+        // "café": the é's two UTF-8 bytes (C3 A9) fall in two strings of the record.
+        val data = byteArrayOf(4, 'c'.code.toByte(), 'a'.code.toByte(), 'f'.code.toByte(), 0xC3.toByte(), 1, 0xA9.toByte())
+        assertEquals(listOf("café"), DnsMessage.txt(response(answers = listOf(16 to data))))
+    }
+
     @Test fun skipsOtherTypes() {
         val answer = response(answers = listOf(5 to mxData(0, "alias", "com"), 15 to mxData(1, "mx", "com")))
         assertEquals(listOf(1 to "mx.com"), DnsMessage.mx(answer))

@@ -34,8 +34,8 @@ fun AppState.wakeTime(key: ThreadKey): Long? =
     snoozes[key.accountId]?.firstOrNull { it.threadId == key.threadId }?.untilMs
 
 /**
- * What Mailboxes shows of an account: its snoozes as kept, its mailboxes, then the counts
- * from the server. Disk, then network.
+ * What Mailboxes shows of an account: its snoozes and mailboxes as kept, then the labels and
+ * counts from the server. Disk, then network.
  */
 fun AppModel.showMailboxes(accountId: String) {
     work.launch { loadMailboxesShown(accountId) }
@@ -51,6 +51,7 @@ fun AppModel.showEveryAccountsMailboxes() {
 internal suspend fun AppModel.loadMailboxesShown(accountId: String) {
     loadSnoozes(accountId)
     loadMailboxes(accountId)
+    refreshLabels(accountId)
     refreshCounts(accountId)
 }
 

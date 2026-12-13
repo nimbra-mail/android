@@ -23,7 +23,7 @@
   </p>
 
   <p>
-    <a href="#where-it-stands">Where it stands</a> ·
+    <a href="#features">Features</a> ·
     <a href="#get-it">Get it</a> ·
     <a href="#privacy">Privacy</a> ·
     <a href="#telemetry">Telemetry</a> ·
@@ -37,21 +37,23 @@
   <img src=".github/assets/showcase.png" alt="Nimbra on Android: three screens under the line Blazing fast mail, no bloat. A conversation with the subject in its header, the inbox with its split inbox chips and unread counts, and Welcome with Connect your inbox." />
 </p>
 
-## Where it stands
+## Features
 
-Nimbra for Android has just started. It runs [nimbra-core](https://github.com/nimbra-mail/core), the Rust mail engine the Mac and iOS apps run, and follows the iOS app screen by screen, from the same Figma designs. What is here today:
+Nimbra for Android is early, and matches [Nimbra for iOS](https://github.com/nimbra-mail/ios) feature for feature, on the same mail engine as the Mac app.
 
-- **The real engine on the phone.** nimbra-core built for Android (arm64 and x86_64) and called through its Kotlin bindings, with sign-ins sealed by the Android Keystore and lookups through the system's DNS.
-- **Google and Microsoft sign-in** on their own pages, in a Custom Tab, for builds made with client ids.
-- **Any other address.** IMAP accounts with their servers found (or typed in), Fastmail with an API token and other JMAP servers with the password, and app passwords explained where a provider asks for one.
+- **Your accounts.** Gmail and Google Workspace, Outlook.com and Microsoft 365 through their own sign-in pages, and any other address with its IMAP and SMTP servers, found for you or typed in, or JMAP (Fastmail and others). Several at once, in the order you choose, with All inboxes.
 - **Split inbox.** A Gmail account's Primary, Updates, Promotions and Social as chips, each with its unread count, and threads under Today and Earlier.
-- **Threads.** The subject in Geist, then each message with its sender, time and text.
-- **Staying current.** In front, the inbox is brought up to date when the server says something changed (IMAP IDLE, Gmail's live updates) or the check interval passes; in the background, every 15 minutes at most.
-- **New mail notifications.** One for each new conversation, with the sender, subject and first words, Done and Mark as read on it, and a tap that opens the thread. Asked for at the first new mail, never at launch. Local only: push needs the relay to speak FCM first.
-- **Inbox zero.** The aurora, a falling star now and then, and a new line each day.
-- **Nimbra's look.** The Figma file's colors, Geist and Instrument Serif, the kit's Lucide icons, light and dark.
+- **Threads that read well.** Earlier messages folded into one line each, the latest in full with its attachments, and HTML mail in a locked-down view with remote images only when you allow them.
+- **One tap for the usual.** Done, Snooze, Trash, Reply and Forward float at the bottom of every thread; swipe a row for Done, Snooze or Trash, or touch and hold it for the rest.
+- **Snooze and reminders.** Later today, tomorrow, this weekend or next week, or any date and time; **Only if nobody replies** makes it a reminder, and it comes back on time.
+- **Writing.** From any account or address, recipients as chips with suggestions, the signature under what you write, a formatting bar, attachments, Undo after Send, and Send later.
+- **Search, labels and blocking.** Search any account and the people you write with, labels as a tree you can edit and nest, and a sender's mail straight to Blocked.
+- **Notifications and staying current.** New mail as it lands while Nimbra is open, and every 15 minutes in the background, with Done and Mark as read on each notification (after you unlock).
+- **Inbox zero.** The aurora, a falling star now and then, and a line for the day.
+- **Settings and themes.** Six color themes in light and dark, profile picture sources, signatures and addresses per account, and senders' pictures and your contacts, only if you want them.
+- **Tablets and foldables.** The sidebar, list and thread side by side on a tablet, two columns across a foldable's hinge, and keyboard shortcuts.
 
-Next, in the order the iOS app has them: actions and swipes, Compose and sending, snooze, search, settings. Each one ports the iOS app's behaviour and copy, so the apps stay in step.
+Push (new mail the moment it arrives, while Nimbra is closed) comes once Nimbra's push relay speaks Firebase Cloud Messaging; until then the background check covers it.
 
 ## Get it
 

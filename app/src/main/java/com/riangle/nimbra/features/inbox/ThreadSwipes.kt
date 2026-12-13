@@ -120,7 +120,16 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
         )
     }
     needsAccess?.let { key -> FullAccessDialog(grant = { model.grantFullAccessThenDelete(key) { needsAccess = key } }, dismiss = { needsAccess = null }) }
-    labelling?.let { request -> LabelsSheet(model = model, state = state, request = request, onDismiss = { labelling = null }) }
+    labelling?.let { request ->
+        // Move to offers Inbox where the thread is not in one (Done, Spam, Trash, a label).
+        LabelsSheet(
+            model = model,
+            state = state,
+            request = request,
+            onDismiss = { labelling = null },
+            onMoveToInbox = { scope.launch { model.moveToInbox(request.thread) } },
+        )
+    }
     return remember(model) {
         ThreadSwipes(
             openRow = openRow,

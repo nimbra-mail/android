@@ -33,6 +33,9 @@ import com.riangle.nimbra.R
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.model.DraftPreview
 import com.riangle.nimbra.model.MailDate
+import com.riangle.nimbra.model.SenderWords
+import com.riangle.nimbra.model.namesSomeone
+import com.riangle.nimbra.model.shownSender
 
 /**
  * Rows narrower than a phone's (a foldable's list beside the thread, 300 dp): the pill after
@@ -81,9 +84,14 @@ fun ThreadRowView(
     val colors = NimbraTheme.colors
     val unreadText = stringResource(R.string.unread)
     val snippet = if (inDrafts) DraftPreview.ownPart(row.snippet) else row.snippet
+    val words = SenderWords(
+        me = stringResource(R.string.sender_me),
+        draft = stringResource(R.string.draft),
+        unknownSender = stringResource(R.string.unknown_sender),
+    )
     // In Drafts, a draft that names no one yet says "Draft", without the pill that says it again.
-    val unnamedDraft = inDrafts && row.sender.isEmpty() && row.senderAddress.isNullOrEmpty()
-    val sender = row.sender.ifEmpty { row.senderAddress ?: stringResource(if (inDrafts) R.string.draft else R.string.unknown_sender) }
+    val unnamedDraft = inDrafts && !row.namesSomeone(words)
+    val sender = row.shownSender(inDrafts, words)
     val highlight = RoundedCornerShape(16.dp)
     Box(
         Modifier

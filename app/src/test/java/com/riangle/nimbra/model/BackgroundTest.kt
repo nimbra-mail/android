@@ -78,6 +78,23 @@ class BackgroundTest {
         assertTrue(scheduler.asked.isEmpty())
     }
 
+    @Test fun inFrontTheOutboxCatchesUpEveryFiveMinutesWithNothingDue() = runTest {
+        val engine = NotifyEngine(FakeEngine(listOf(FakeEngine.gmail)))
+        val model = notifyingModel(engine, this, now = { now + testScheduler.currentTime })
+        model.start()
+        engine.base.calls.clear()
+        val staying = launch { model.stayOnTime() }
+        runCurrent()
+        // Once on coming to the front.
+        assertEquals(1, engine.base.calls.count { it == "sendDue g1" })
+        advanceTimeBy(240_500)
+        assertEquals(1, engine.base.calls.count { it == "sendDue g1" })
+        // Five minutes on, again, though no deadline asked for it.
+        advanceTimeBy(60_000)
+        assertEquals(2, engine.base.calls.count { it == "sendDue g1" })
+        staying.cancel()
+    }
+
     // Staying current
 
     @Test fun afterAnOfflineCheckItTriesAgainSoon() = runTest {

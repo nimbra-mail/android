@@ -545,6 +545,20 @@ class ReadingTest {
         assertEquals("Hi", shownSubject("Hi", "Untitled"))
     }
 
+    @Test fun rowsNameTheirSenderAsTheMacDoes() {
+        val words = SenderWords(me = "Me", draft = "Draft", unknownSender = "Unknown sender")
+        fun row(name: String, address: String?) = FakeEngine.row("t").copy(sender = name, senderAddress = address)
+        assertEquals("Mira", row("  Mira ", "m@example.com").shownSender(drafts = false, words))
+        // No name, or the stand-in a listing put for none: the address, trimmed.
+        assertEquals("m@example.com", row(" ", " m@example.com ").shownSender(drafts = false, words))
+        assertEquals("m@example.com", row("Unknown sender", "m@example.com").shownSender(drafts = false, words))
+        // No one at all: "Draft" in Drafts, else "Unknown sender".
+        assertEquals("Draft", row("Unknown sender", " ").shownSender(drafts = true, words))
+        assertEquals("Unknown sender", row("", null).shownSender(drafts = false, words))
+        assertFalse(row("", "  ").namesSomeone(words))
+        assertTrue(row("", "m@example.com").namesSomeone(words))
+    }
+
     @Test fun anEmptyDraftHasNoContent() {
         assertTrue(message("a").copy(text = " ", html = "<style>p{}</style><p>&nbsp;</p>").hasNoContent)
         assertFalse(message("b").copy(text = "", html = "<img src=x>").hasNoContent)

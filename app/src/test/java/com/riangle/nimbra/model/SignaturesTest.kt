@@ -137,6 +137,14 @@ class SignaturesTest {
         assertFalse("refreshAliases i1" in engine.base.calls)
     }
 
+    @Test fun theLaunchAsksForGmailsSendMailAsAddresses() = runTest {
+        val engine = SignaturesEngine(FakeEngine(listOf(gmail, imap)))
+        engine.gmailAliases["g1"] = listOf(info)
+        val app = started(engine, this)
+        assertEquals(listOf(info), app.state.value.account("g1")!!.aliases)
+        assertEquals(listOf("refreshAliases g1"), engine.base.calls.filter { it.startsWith("refreshAliases") })
+    }
+
     @Test fun anAliasIsTheUsersOwn() = runTest {
         val engine = SignaturesEngine(FakeEngine(listOf(gmail.copy(aliases = listOf(info)))))
         val app = started(engine, this)

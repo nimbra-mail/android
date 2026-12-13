@@ -46,7 +46,7 @@ import com.riangle.nimbra.design.Brand
 import com.riangle.nimbra.design.FloatingChrome
 import com.riangle.nimbra.design.GlassIconButton
 import com.riangle.nimbra.design.Icon
-import com.riangle.nimbra.design.LoadingLines
+import com.riangle.nimbra.design.LoadingThread
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
@@ -133,10 +133,7 @@ fun ThreadColumn(
             if (shown == null) {
                 // While the list beside it first loads, a thread's shape; else nothing.
                 if (state.isLoading(list)) {
-                    LoadingLines(
-                        stringResource(R.string.loading_message),
-                        Modifier.statusBarsPadding().padding(horizontal = layout.margin, vertical = 84.dp),
-                    )
+                    LoadingThread(stringResource(R.string.loading_mail), Modifier.statusBarsPadding())
                 }
                 return@AnimatedContent
             }

@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -84,9 +83,8 @@ fun NimbraApp(model: AppModel) {
     ) {
         Box(Modifier.fillMaxSize().background(NimbraTheme.colors.bgList)) {
             when (state.phase) {
-                Phase.Starting, Phase.Failed -> if (state.phase == Phase.Starting) {
-                    CircularProgressIndicator(Modifier.align(Alignment.Center), color = NimbraTheme.colors.accent)
-                }
+                // The launch: the list's background alone, as iOS's.
+                Phase.Starting -> Unit
                 Phase.Welcome -> WelcomeScreen(
                     isSigningIn = state.isSigningIn,
                     onSignIn = { model.signIn(it) },
@@ -116,7 +114,11 @@ fun NimbraApp(model: AppModel) {
     }
     state.addingAccount?.let { start -> AddAccount(model, start, state.isSigningIn) }
     if (state.notifications.isAsking) {
-        NotificationAskSheet(onTurnOn = { model.turnOnNotifications() }, onNotNow = { model.notNowNotifications() })
+        NotificationAskSheet(
+            onTurnOn = { model.turnOnNotifications() },
+            onNotNow = { model.notNowNotifications() },
+            centred = window.layout == AppLayout.Regular,
+        )
     }
     state.alert?.let { error -> Alert(error) { model.dismissAlert() } }
     StayCurrent(model, state.phase, state.accountId, state.snoozes)

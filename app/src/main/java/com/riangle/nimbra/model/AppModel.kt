@@ -28,7 +28,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /** Where the app is: opening the engine, connecting a first account, or reading mail. */
-enum class Phase { Starting, Welcome, SignedIn, Failed }
+enum class Phase { Starting, Welcome, SignedIn }
 
 /**
  * One mailbox of one account, or with an empty account ([every]), every account's of it
@@ -358,7 +358,8 @@ class AppModel(
             val opened = try {
                 open()
             } catch (error: Throwable) {
-                _state.update { it.copy(phase = Phase.Failed, alert = MailError.from(error)) }
+                // Nothing can be read without it: Welcome, with what went wrong.
+                _state.update { it.copy(phase = Phase.Welcome, alert = MailError.from(error)) }
                 return@launch
             }
             host = opened
@@ -368,12 +369,11 @@ class AppModel(
             val place = restoreAccount()
             reloadAccounts()
             restoreSplit(place)
-            if (_state.value.accounts.isEmpty()) {
-                _state.update { it.copy(phase = Phase.Welcome) }
-            } else {
-                _state.update { it.copy(phase = Phase.SignedIn) }
-                showInbox()
-            }
+            val signedIn = _state.value.accounts.isNotEmpty()
+            _state.update { it.copy(phase = if (signedIn) Phase.SignedIn else Phase.Welcome) }
+            // Gmail's Send mail as addresses and JMAP identities, for From, while the inbox comes up.
+            work.launch { refreshListedAliases() }
+            if (signedIn) showInbox()
         }
     }
 

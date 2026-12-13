@@ -29,6 +29,7 @@ import androidx.webkit.WebViewFeature
 import com.riangle.nimbra.R
 import java.io.ByteArrayInputStream
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.math.ceil
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -101,7 +102,7 @@ private fun mailView(context: Context, dark: Boolean, client: MailClient): WebVi
         context,
         if (dark) android.R.style.Theme_Material_NoActionBar else android.R.style.Theme_Material_Light_NoActionBar,
     )
-    return WebView(themed).apply {
+    return FittedWebView(themed).apply {
         layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         settings.apply {
             javaScriptEnabled = false
@@ -118,11 +119,11 @@ private fun mailView(context: Context, dark: Boolean, client: MailClient): WebVi
             safeBrowsingEnabled = true
             // Mail laid out wider than the phone (a 600px newsletter) is scaled to fit the width
             // when it opens (the overview), as iOS's mail_fit.js does; narrower mail is left as
-            // it is. No zooming after that: the thread scrolls, the mail stays still.
+            // it is. A pinch zooms it, without the zoom buttons ([FittedWebView]).
             useWideViewPort = true
             loadWithOverviewMode = true
-            setSupportZoom(false)
-            builtInZoomControls = false
+            setSupportZoom(true)
+            builtInZoomControls = true
             displayZoomControls = false
         }
         val view = this
@@ -136,6 +137,45 @@ private fun mailView(context: Context, dark: Boolean, client: MailClient): WebVi
         overScrollMode = WebView.OVER_SCROLL_NEVER
         isLongClickable = true
         webViewClient = client
+    }
+}
+
+/**
+ * The mail view, as tall as the mail at its fitted zoom: the view does not scroll, the thread
+ * does. Zoomed in with a pinch, it keeps that height and pans inside it (following the zoomed
+ * height would push the thread down with every pinch); back at its fitted size, it is still
+ * again. (iOS: MailHTMLView's height watch and zoom.)
+ */
+private class FittedWebView(context: Context) : WebView(context) {
+    /** The zoom the mail opened at (fitted to the width): the least it has been since it loaded; 0 until known. */
+    private var fitted = 0f
+    /** The zoom now. */
+    private var zoom = 0f
+
+    /** A new document: its fitted zoom is found again. */
+    fun loading() {
+        fitted = 0f
+    }
+
+    /** The view's zoom went from [old] to [new]. */
+    fun zoomed(old: Float, new: Float) {
+        fitted = if (fitted == 0f) minOf(old, new) else minOf(fitted, new)
+        zoom = new
+        requestLayout()
+    }
+
+    private val isZoomedIn: Boolean get() = fitted > 0f && zoom > fitted + ZOOM_TOLERANCE
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+        if (isZoomedIn && MeasureSpec.getMode(heightMeasureSpec) != MeasureSpec.EXACTLY) {
+            setMeasuredDimension(measuredWidth, ceil(contentHeight * fitted).toInt())
+        }
+    }
+
+    private companion object {
+        /** How far past its fitted zoom the mail counts as zoomed in. */
+        const val ZOOM_TOLERANCE = 0.01f
     }
 }
 
@@ -164,10 +204,15 @@ private class MailClient(
         // paint; white otherwise, the page mail is written for.
         view.setBackgroundColor(if (next.darken) Color.TRANSPARENT else Color.WHITE)
         pendingDocuments.incrementAndGet()
+        (view as? FittedWebView)?.loading()
         view.loadDataWithBaseURL(null, MailDocument.html(next.html, next.images), "text/html", "utf-8", null)
     }
 
     override fun onPageFinished(view: WebView, url: String?) = ready()
+
+    override fun onScaleChanged(view: WebView, oldScale: Float, newScale: Float) {
+        (view as? FittedWebView)?.zoomed(oldScale, newScale)
+    }
 
     override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
         val url = request.url.toString()

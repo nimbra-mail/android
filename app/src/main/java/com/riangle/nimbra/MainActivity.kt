@@ -153,7 +153,7 @@ class MainActivity : ComponentActivity() {
         if (data.scheme.equals("mailto", ignoreCase = true)) {
             val link = data.toString()
             lifecycleScope.launch {
-                model.state.first { it.phase == Phase.SignedIn || it.phase == Phase.Welcome || it.phase == Phase.Failed }
+                model.state.first { it.phase != Phase.Starting }
                 model.openMailto(link)
             }
         } else {

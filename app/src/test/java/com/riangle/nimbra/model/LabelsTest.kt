@@ -30,6 +30,17 @@ class LabelsTest {
         assertEquals(listOf("createLabel Receipts"), engine.base.calls.filter { it.startsWith("createLabel") })
     }
 
+    @Test fun openingMailboxesFetchesTheLabelsFromTheServer() = runTest {
+        val engine = AreaEngine(FakeEngine(listOf(gmail)))
+        val model = AreaEngine.model(engine, this)
+        engine.base.calls.clear()
+        engine.labelLists["g1"]!! += Label("L2", "Receipts")
+
+        model.showMailboxes("g1")
+        assertEquals(listOf("labels g1"), engine.base.calls.filter { it.startsWith("labels") })
+        assertEquals(listOf("Travel", "Receipts"), model.state.value.labels("g1").map { it.name })
+    }
+
     @Test fun renamingAndDeletingALabelFollowsItsThreads() = runTest {
         val engine = AreaEngine(FakeEngine(listOf(gmail)))
         val travel = ListingKey("g1", Mailbox.Label("L1"))

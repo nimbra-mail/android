@@ -19,8 +19,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.BuildConfig
 import com.riangle.nimbra.R
@@ -66,12 +71,36 @@ fun AboutScreen(model: AppModel, onBack: () -> Unit) {
             )
         }
         GroupCard {
-            ListRow(stringResource(R.string.visit_website), icon = NimbraIcon.Link, divider = false, role = Role.Button, onClick = { open("https://nimbra.me") }) {
-                ListRowValue("nimbra.me")
-                ListRowChevron()
-            }
-            ListRow(stringResource(R.string.privacy), icon = NimbraIcon.Lock, onClick = { open("https://nimbra.me/privacy") }) { ListRowChevron() }
-            ListRow(stringResource(R.string.terms), icon = NimbraIcon.File, onClick = { open("https://nimbra.me/terms") }) { ListRowChevron() }
+            LinkRow(stringResource(R.string.visit_website), NimbraIcon.Link, "https://nimbra.me", open, value = "nimbra.me", divider = false)
+            LinkRow(stringResource(R.string.privacy), NimbraIcon.Lock, "https://nimbra.me/privacy", open)
+            LinkRow(stringResource(R.string.terms), NimbraIcon.File, "https://nimbra.me/terms", open)
         }
+    }
+}
+
+/**
+ * A row that opens [address] in the browser, as iOS's `Link`: TalkBack reads it as a link
+ * (its title carries the address), then the [value] it shows, if any.
+ */
+@Composable
+private fun LinkRow(title: String, icon: NimbraIcon, address: String, open: (String) -> Unit, value: String? = null, divider: Boolean = true) {
+    ListRow(
+        title,
+        icon = icon,
+        divider = divider,
+        onClick = { open(address) },
+        modifier = Modifier.clearAndSetSemantics {
+            text = buildAnnotatedString {
+                withLink(LinkAnnotation.Url(address)) { append(title) }
+                if (value != null) append(", $value")
+            }
+            onClick {
+                open(address)
+                true
+            }
+        },
+    ) {
+        if (value != null) ListRowValue(value)
+        ListRowChevron()
     }
 }

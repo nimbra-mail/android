@@ -27,27 +27,34 @@ internal suspend fun AppModel.afterRefresh() {
  * While Nimbra is in front: schedules the snoozes' returns, brings snoozes back, and catches
  * the outbox up (what waited for the connection, send later, an earlier run's unsent mail) at
  * their time, looking again at the soonest deadline (at most a minute apart, so a snooze set
- * meanwhile is not missed). The outbox is caught up once on coming to the front too. The root
- * runs it while the app is started; it ends when cancelled. It is the app's one loop for the
- * outbox.
+ * meanwhile is not missed). The outbox is caught up once on coming to the front too, and at
+ * least every five minutes ([OUTBOX_CATCH_UP_MS]) when nothing is due, as iOS's
+ * `keepOutboxMoving` does. The root runs it while the app is started; it ends when cancelled.
+ * It is the app's one loop for the outbox.
  */
 suspend fun AppModel.stayOnTime() {
     if (_state.value.phase != Phase.SignedIn) return
     loadNotificationSettings()
     scheduleSnoozeReturns()
     catchUpOutbox()
+    var caughtUp = upkeep.now()
     while (currentCoroutineContext().isActive) {
         val deadline = nextDeadline()
         val wait = ((deadline ?: (upkeep.now() + 60_000)) - upkeep.now()).coerceIn(1_000, 60_000)
         upkeep.sleep(wait)
         if (!currentCoroutineContext().isActive) break
-        if (deadline != null && deadline <= upkeep.now()) {
-            wakeDueSnoozes()
+        val due = deadline != null && deadline <= upkeep.now()
+        if (due) wakeDueSnoozes()
+        if (due || upkeep.now() - caughtUp >= OUTBOX_CATCH_UP_MS) {
             catchUpOutbox()
-            updateBadge()
+            caughtUp = upkeep.now()
         }
+        if (due) updateBadge()
     }
 }
+
+/** The longest the outbox goes without catching up while Nimbra is in front, in ms. */
+internal const val OUTBOX_CATCH_UP_MS = 300_000L
 
 /**
  * Going to the background: the badge, the snoozes' returns, what waits written, and the next

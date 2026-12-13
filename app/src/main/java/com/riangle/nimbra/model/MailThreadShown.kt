@@ -2,6 +2,7 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.Person
+import com.riangle.nimbra.core.ThreadRow
 
 // The words shown where mail has none, as the Mac shows them (iOS: MailThread+Shown.swift):
 // "Untitled" for no subject; "Draft" for a draft to no one yet and "Unknown sender"
@@ -30,6 +31,25 @@ fun shownFrom(person: Person, own: List<String>, drafts: Boolean, words: SenderW
     val address = person.address.trim()
     if (address.isNotEmpty() && own.any { it.equals(address, ignoreCase = true) }) return words.me
     if (address.isNotEmpty()) return address
+    return if (drafts) words.draft else words.unknownSender
+}
+
+/**
+ * Whether the row names someone: not when it has no name or address (a draft with no
+ * recipients yet), whatever a listing put there instead.
+ */
+fun ThreadRow.namesSomeone(words: SenderWords): Boolean =
+    isName(sender.trim(), words) || senderAddress.orEmpty().isNotBlank()
+
+/**
+ * The name a row shows: the sender's name, else their address; in Drafts ([drafts]) "Draft"
+ * for one to no one yet, elsewhere "Unknown sender".
+ */
+fun ThreadRow.shownSender(drafts: Boolean, words: SenderWords): String {
+    if (namesSomeone(words)) {
+        val name = sender.trim()
+        return if (isName(name, words)) name else senderAddress.orEmpty().trim()
+    }
     return if (drafts) words.draft else words.unknownSender
 }
 

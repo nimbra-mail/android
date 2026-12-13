@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -12,10 +13,12 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
+import android.media.AudioAttributes
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import com.riangle.nimbra.MainActivity
 import com.riangle.nimbra.R
 import com.riangle.nimbra.model.AvatarImage
@@ -82,9 +85,11 @@ class SystemNotifier private constructor(private val context: Context, private v
             .addExtras(android.os.Bundle().apply { putBoolean(RETURN, notification.isReturn) })
         // The sender's picture beside it, as Messages and Mail show theirs.
         notification.picture?.let(::largeIcon)?.let { builder.setLargeIcon(it) }
+        // Done and Mark as read run without opening the app, after the device is unlocked: they
+        // change mail.
         if (notification.hasActions) {
-            builder.addAction(R.drawable.ic_done, resources.getString(R.string.notification_done), NotificationResponder.actionIntent(context, notification.id, NotificationResponder.DONE))
-            builder.addAction(R.drawable.ic_mail, resources.getString(R.string.notification_mark_read), NotificationResponder.actionIntent(context, notification.id, NotificationResponder.MARK_READ))
+            builder.addAction(action(R.drawable.ic_done, resources.getString(R.string.notification_done), notification.id, NotificationResponder.DONE))
+            builder.addAction(action(R.drawable.ic_mail, resources.getString(R.string.notification_mark_read), notification.id, NotificationResponder.MARK_READ))
         }
         try {
             manager.notify(notification.id, NOTE, builder.build())
@@ -94,6 +99,12 @@ class SystemNotifier private constructor(private val context: Context, private v
             // Turned off between the check and the post: nothing shows.
         }
     }
+
+    /** A thread's action ([what]) on its notification, which asks for the device to be unlocked first. */
+    private fun action(icon: Int, title: String, id: String, what: String) =
+        NotificationCompat.Action.Builder(icon, title, NotificationResponder.actionIntent(context, id, what))
+            .setAuthenticationRequired(true)
+            .build()
 
     /**
      * The summary that bundles an account's notifications ([group]): silent (its threads'
@@ -158,8 +169,12 @@ class SystemNotifier private constructor(private val context: Context, private v
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
     companion object {
-        /** The new mail channel. */
-        const val CHANNEL = "mail"
+        /**
+         * The new mail channel, with Nimbra's chime. A channel's sound is fixed once it is made,
+         * so the chime came with a new id; [OLD_CHANNELS] are deleted.
+         */
+        const val CHANNEL = "new_mail"
+        private val OLD_CHANNELS = listOf("mail")
         /** Every notification's number under its tag (the tag is what tells them apart). */
         private const val NOTE = 1
         /** Each account's summary's number, under the account's group as its tag. */
@@ -174,12 +189,23 @@ class SystemNotifier private constructor(private val context: Context, private v
                 live ?: SystemNotifier(context.applicationContext, store).also { live = it }
             }
 
-        /** The new mail channel, made once at launch: its name and what it is for, as Settings shows them. */
+        /**
+         * The new mail channel, made once at launch: its name and what it is for, as Settings
+         * shows them, and Nimbra's chime, the Mac's (res/raw/mail.ogg, from iOS's mail.caf).
+         */
         fun makeChannel(context: Context) {
             val channel = NotificationChannel(CHANNEL, context.getString(R.string.notification_channel_mail), NotificationManager.IMPORTANCE_DEFAULT)
             channel.description = context.getString(R.string.notification_channel_mail_about)
             channel.setShowBadge(true)
-            context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+            val chime = "${ContentResolver.SCHEME_ANDROID_RESOURCE}://${context.packageName}/${R.raw.mail}".toUri()
+            val attributes = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build()
+            channel.setSound(chime, attributes)
+            val manager = context.getSystemService(NotificationManager::class.java)
+            for (old in OLD_CHANNELS) manager.deleteNotificationChannel(old)
+            manager.createNotificationChannel(channel)
         }
 
         /** A tap's intent for MainActivity. */

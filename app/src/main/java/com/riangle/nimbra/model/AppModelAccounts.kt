@@ -245,7 +245,7 @@ suspend fun AppModel.updateImapPassword(accountId: String, password: String): Pa
         return PasswordRefusal.of(error)
     }
     reached(accountId)
-    refreshAccount(accountId)
+    refreshAll()
     return null
 }
 
@@ -302,18 +302,12 @@ suspend fun AppModel.updateJmapToken(accountId: String, token: String): Password
         return if (fastmail) PasswordRefusal.token(error) else PasswordRefusal.of(error)
     }
     reached(accountId)
-    refreshAccount(accountId)
+    refreshAll()
     return null
 }
 
 /** The engine, or the words for an app still opening it. */
 private fun AppModel.opened(): EngineHost = host ?: throw MailError.Worded(R.string.still_opening)
-
-/** An account signed in again: its inbox brought up to date. */
-private suspend fun AppModel.refreshAccount(accountId: String) {
-    val split = _state.value.split.takeIf { _state.value.accountId == accountId }
-    refresh(ListingKey(accountId, inboxMailbox(split)))
-}
 
 /** A new account (or one signed in again): listed, shown, and brought up to date. */
 private suspend fun AppModel.accountAdded(added: Account) {
