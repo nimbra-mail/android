@@ -70,6 +70,7 @@ suspend fun AppModel.blockSender(key: ThreadKey) {
     removeEverywhere(key)
     if (engine(key.accountId, report = true) { it.blockSender(key.accountId, person.address, key.threadId, from) } == null) {
         putBack(before)
+        forgetLeft(key)
         return
     }
     reached(key.accountId)
@@ -110,7 +111,8 @@ suspend fun AppModel.unblock(address: String, accountId: String, threadId: Strin
     }
     if (threadId != null) {
         reached(accountId)
-        // Back in the inbox.
+        // Back in the inbox: no longer kept out of it.
+        forgetLeft(ThreadKey(accountId, threadId))
         loadInbox()
     }
 }

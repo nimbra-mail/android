@@ -43,7 +43,11 @@ internal suspend fun AppModel.showEvery(mailbox: Mailbox) {
     if (_state.value.listings[key] == null) {
         // All inboxes is the engine's every inbox; its own call says so.
         val rows = engine(null) { if (mailbox == Mailbox.Inbox) it.cachedAllInboxes() else it.cachedEveryMailbox(mailbox) }
-        if (rows != null) updateListing(key) { it.copy(threads = rows) }
+        if (rows != null) {
+            val shown = keepingOutLeft(rows, key, fresh = false)
+            updateListing(key) { it.copy(threads = shown) }
+            askAttachmentFlags(key)
+        }
     }
     if (mailbox == Mailbox.Snoozed || mailbox == Mailbox.Reminders) {
         for (account in _state.value.accounts) loadSnoozes(account.id)
@@ -69,9 +73,11 @@ internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
     }
     // A full page from some account means it may have more.
     val mayHaveMore = page.threads.groupBy { it.accountId.orEmpty() }.values.any { it.size >= perAccount.toInt() }
+    // Every account's whole listing only when none failed.
+    val rows = keepingOutLeft(page.threads, key, fresh = page.failedAccounts == 0u)
     _state.update { state ->
         val listing = (state.listings[key] ?: Listing()).copy(
-            threads = page.threads,
+            threads = rows,
             nextPage = if (mayHaveMore) perAccount.toString() else null,
             isFresh = true,
             isRefreshing = false,
@@ -90,6 +96,7 @@ internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
             isOffline = if (page.failedAccounts == 0u) false else state.isOffline,
         )
     }
+    askAttachmentFlags(key)
 }
 
 /** The next page of every account's [mailbox]: a page more of each account. Network. */

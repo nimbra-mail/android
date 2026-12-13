@@ -3,12 +3,13 @@ package com.riangle.nimbra.model
 import android.content.Context
 import android.content.SharedPreferences
 import com.riangle.nimbra.background.UsageCounts
+import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.design.ThemeColors
 
 /**
  * What the app keeps on this phone beside the engine's preferences (iOS: its `@AppStorage`
- * keys): the theme and its colors, the Contacts switch, and Anonymous usage counts. Nothing
- * about mail. [preferences] null keeps it all in memory (the tests and previews).
+ * keys): the theme and its colors, the Contacts switch, Anonymous usage counts, and where the
+ * inbox was left (an account id and a category). Nothing about mail. [preferences] null keeps it all in memory (the tests and previews).
  */
 class DeviceSettings(
     private val preferences: SharedPreferences? = null,
@@ -37,6 +38,18 @@ class DeviceSettings(
         get() = flag(usage, UsageCounts.ON_KEY, true)
         set(value) = put(usage, UsageCounts.ON_KEY, value)
 
+    /** Where the inbox was left: the account shown and its Split Inbox category (iOS: PlaceStore). */
+    var place: Place?
+        get() {
+            val account = string(PLACE_ACCOUNT) ?: return null
+            val split = string(PLACE_SPLIT)?.let { id -> SplitCategory.entries.firstOrNull { it.labelId == id } }
+            return Place(account, split)
+        }
+        set(value) {
+            put(preferences, PLACE_ACCOUNT, value?.accountId)
+            put(preferences, PLACE_SPLIT, value?.split?.labelId)
+        }
+
     private fun string(key: String): String? = synchronized(memory) {
         preferences?.getString(key, null) ?: memory[key] as String?
     }
@@ -45,13 +58,15 @@ class DeviceSettings(
         where?.getBoolean(key, default) ?: (memory[key] as Boolean? ?: default)
     }
 
-    private fun put(where: SharedPreferences?, key: String, value: Any) = synchronized(memory) {
+    /** Keeps [value] at [key]; null takes it away. */
+    private fun put(where: SharedPreferences?, key: String, value: Any?) = synchronized(memory) {
         if (where == null) {
-            memory[key] = value
+            if (value == null) memory.remove(key) else memory[key] = value
             return@synchronized
         }
         where.edit().apply {
             when (value) {
+                null -> remove(key)
                 is String -> putString(key, value)
                 is Boolean -> putBoolean(key, value)
             }
@@ -62,6 +77,8 @@ class DeviceSettings(
         private const val APPEARANCE = "appearance"
         private const val THEME_COLORS = "themeColors"
         private const val CONTACTS = "contacts"
+        private const val PLACE_ACCOUNT = "place.account"
+        private const val PLACE_SPLIT = "place.split"
 
         /** This phone's. The demo keeps its own, away from a real install's. */
         fun live(context: Context, demo: Boolean = false) = DeviceSettings(

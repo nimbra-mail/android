@@ -67,8 +67,11 @@ import com.riangle.nimbra.model.mailboxOf
 import com.riangle.nimbra.model.notifiedThreadShown
 import com.riangle.nimbra.model.openSettings
 import com.riangle.nimbra.model.moveAccount
-import com.riangle.nimbra.model.refreshInbox
-import com.riangle.nimbra.model.refreshMailbox
+import com.riangle.nimbra.model.ListChoice
+import com.riangle.nimbra.model.markAllRead
+import com.riangle.nimbra.model.refreshCountingNew
+import com.riangle.nimbra.model.refreshInboxCountingNew
+import com.riangle.nimbra.model.refreshMailboxesShown
 import com.riangle.nimbra.model.routeId
 import com.riangle.nimbra.model.selectAccount
 import com.riangle.nimbra.model.selectSplit
@@ -142,9 +145,10 @@ fun MainTabs(model: AppModel, state: AppState) {
                         onSearch = { nav.navigate(InboxSearchRoute) },
                         onFilter = { model.setInboxFilter(it) },
                         onSplit = { model.selectSplit(it) },
-                        onRefresh = { model.refreshInbox() },
+                        onRefresh = { model.refreshInboxCountingNew() },
                         onLoadMore = { model.loadMoreInbox() },
                         onOpen = { row -> nav.navigate(InboxThreadRoute(row.accountOf(state.inboxKey), row.id)) },
+                        onMarkAllRead = { model.markAllRead(ListChoice.Inbox) },
                         onAddAccount = { model.addAccount(AddAccountStart.Providers) },
                         onSettings = { model.openSettings() },
                         swipes = swipes,
@@ -168,6 +172,7 @@ fun MainTabs(model: AppModel, state: AppState) {
                             showMailboxes = { every ->
                                 if (every) model.showEveryAccountsMailboxes() else state.accountId?.let { model.showMailboxes(it) }
                             },
+                            refresh = { every -> model.refreshMailboxesShown(every) },
                             selectEveryAccount = { model.setShowsEveryAccount(true) },
                             selectAccount = { id ->
                                 model.setShowsEveryAccount(false)
@@ -191,7 +196,7 @@ fun MainTabs(model: AppModel, state: AppState) {
                         key = key,
                         bottomInset = bottomInset,
                         onShow = { model.showListing(key) },
-                        onRefresh = { model.refreshMailbox(key) },
+                        onRefresh = { model.refreshCountingNew(key) },
                         onLoadMore = { model.loadMoreMailbox(key) },
                         onOpen = { row ->
                             // A draft opens in the composer (Compose's `openDraft`).
@@ -203,6 +208,7 @@ fun MainTabs(model: AppModel, state: AppState) {
                         },
                         onSearch = { nav.navigate(MailboxesSearchRoute) },
                         onBack = { nav.popBackStack() },
+                        onMarkAllRead = { model.markAllRead(ListChoice.Listing(key)) },
                         editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
                         swipes = swipes,
                     )

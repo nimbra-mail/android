@@ -12,4 +12,11 @@
     <string name="offline_overline">OFFLINE</string>
     <string name="no_unread_mail">No unread mail</string>
     <string name="loading_mail">Loading mail</string>
+
+    <!-- Pull to refresh (iOS: PullToRefresh) -->
+    <string name="pull_to_check_mail">Pull to check mail</string>
+    <string name="release_to_check_mail">Release to check mail</string>
+    <string name="checking_mail">Checking mail</string>
+    <string name="n_new">%1$d new</string>
+    <string name="up_to_date">Up to date</string>
 </resources>

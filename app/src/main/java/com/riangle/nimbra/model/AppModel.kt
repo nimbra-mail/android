@@ -298,6 +298,22 @@ class AppModel(
      * Starred, Sent…), growing a page at a time. Read and written on the main thread.
      */
     internal val everyPerAccount = mutableMapOf<Mailbox, UInt>()
+    /**
+     * Threads that left a listing here and are kept out of what it brings back, until the
+     * server's listing agrees (AppModelLeft). Read and written on the main thread.
+     */
+    internal val left = mutableListOf<LeftListing>()
+
+    // Paperclips on Gmail rows (AppModelAttachmentFlags); read and written on the main thread.
+
+    /** What came back for each row asked about at its date; null while asked, or when unknown. */
+    internal val filesAsked = mutableMapOf<FilesAsked, Boolean?>()
+    /** The listing each account's asking wants next. */
+    internal val filesWanted = mutableMapOf<String, ListingKey>()
+    /** Each account's asking under way. */
+    internal val filesAsking = mutableMapOf<String, Job>()
+    /** The launch put the last place back (AppModelPlace): from then on, changes are kept. */
+    internal var isPlaceRestored = false
 
     /**
      * A sign-in whose page is out: the provider, the engine's request, the scheme its answer
@@ -326,7 +342,10 @@ class AppModel(
             host = opened
             pictures.attach(opened)
             systemContacts.attach(opened)
+            // The inbox opens where it was left (AppModelPlace).
+            val place = restoreAccount()
             reloadAccounts()
+            restoreSplit(place)
             if (_state.value.accounts.isEmpty()) {
                 _state.update { it.copy(phase = Phase.Welcome) }
             } else {

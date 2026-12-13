@@ -38,6 +38,7 @@ suspend fun AppModel.snooze(key: ThreadKey, untilMs: Long, onlyIfNoReply: Boolea
     remove(key)
     engine(key.accountId, report = true) { it.snooze(key.accountId, key.threadId, untilMs, onlyIfNoReply) } ?: run {
         _state.update { it.copy(listings = before) }
+        forgetLeft(key)
         return null
     }
     loadSnoozes(key.accountId)
@@ -60,6 +61,8 @@ suspend fun AppModel.unsnooze(key: ThreadKey) = unsnooze(key, null)
 private suspend fun AppModel.unsnooze(key: ThreadKey, undo: SnoozeUndo?) {
     engine(key.accountId, report = true) { it.unsnooze(key.accountId, key.threadId) } ?: return
     reached(key.accountId)
+    // Back in the inbox: no longer kept out of it.
+    forgetLeft(key)
     if (undo != null) {
         _state.update { state ->
             state.copy(listings = undo.places.entries.fold(state.listings) { listings, (listing, index) ->

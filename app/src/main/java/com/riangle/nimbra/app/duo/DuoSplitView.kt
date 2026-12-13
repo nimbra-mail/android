@@ -76,8 +76,11 @@ import com.riangle.nimbra.model.loadMoreMailbox
 import com.riangle.nimbra.model.moveAccount
 import com.riangle.nimbra.model.notifiedThreadShown
 import com.riangle.nimbra.model.openDraft
-import com.riangle.nimbra.model.refreshInbox
-import com.riangle.nimbra.model.refreshMailbox
+import com.riangle.nimbra.model.ListChoice
+import com.riangle.nimbra.model.markAllRead
+import com.riangle.nimbra.model.refreshCountingNew
+import com.riangle.nimbra.model.refreshInboxCountingNew
+import com.riangle.nimbra.model.refreshMailboxesShown
 import com.riangle.nimbra.model.selectAccount
 import com.riangle.nimbra.model.selectSplit
 import com.riangle.nimbra.model.setAppearance
@@ -231,9 +234,10 @@ private fun ListSide(
                 onSearch = onSearch,
                 onFilter = { model.setInboxFilter(it) },
                 onSplit = { model.selectSplit(it) },
-                onRefresh = { model.refreshInbox() },
+                onRefresh = { model.refreshInboxCountingNew() },
                 onLoadMore = { model.loadMoreInbox() },
                 onOpen = { row -> onSelect(ThreadKey(row.accountOf(state.inboxKey?.accountId), row.id)) },
+                onMarkAllRead = { model.markAllRead(ListChoice.Inbox) },
                 onAddAccount = { model.addAccount(AddAccountStart.Providers) },
                 onSettings = { model.openSettings() },
                 swipes = swipes,
@@ -252,6 +256,7 @@ private fun ListSide(
                 showMailboxes = { every ->
                     if (every) model.showEveryAccountsMailboxes() else state.accountId?.let { model.showMailboxes(it) }
                 },
+                refresh = { every -> model.refreshMailboxesShown(every) },
                 selectEveryAccount = { model.setShowsEveryAccount(true) },
                 selectAccount = { id ->
                     model.setShowsEveryAccount(false)
@@ -298,7 +303,7 @@ private fun Detail(
                 key = mailbox,
                 bottomInset = 24.dp,
                 onShow = { model.showListing(mailbox) },
-                onRefresh = { model.refreshMailbox(mailbox) },
+                onRefresh = { model.refreshCountingNew(mailbox) },
                 onLoadMore = { model.loadMoreMailbox(mailbox) },
                 onOpen = { row ->
                     val thread = ThreadKey(row.accountOf(mailbox.accountId), row.id)
@@ -306,6 +311,7 @@ private fun Detail(
                 },
                 onSearch = {},
                 onBack = { onMailbox(null) },
+                onMarkAllRead = { model.markAllRead(ListChoice.Listing(mailbox)) },
                 editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
                 swipes = swipes,
             )
@@ -319,9 +325,10 @@ private fun Detail(
             onSearch = {},
             onFilter = { model.setInboxFilter(it) },
             onSplit = { model.selectSplit(it) },
-            onRefresh = { model.refreshInbox() },
+            onRefresh = { model.refreshInboxCountingNew() },
             onLoadMore = { model.loadMoreInbox() },
             onOpen = { row -> onPush(ThreadKey(row.accountOf(state.inboxKey?.accountId), row.id)) },
+            onMarkAllRead = { model.markAllRead(ListChoice.Inbox) },
             swipes = swipes,
         )
         selection != null -> key(selection) {

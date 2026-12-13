@@ -1,7 +1,7 @@
 package com.riangle.nimbra.design
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -55,6 +57,9 @@ data class RowPill(val name: String, val dot: Color)
  * show the user's picture. In Drafts ([inDrafts]) the lines show only what was written,
  * without the message it quotes. One element for TalkBack, unread as its state.
  *
+ * [onLongClick] opens the row's menu (a mailbox's list), and [actions] are what TalkBack
+ * offers on the row (its swipes and its menu).
+ *
  * In a list beside the thread (tablet, foldable), [isSelected] says whether it is the thread
  * shown there: that one sits on a rounded surface/selected, [inset] in from the list's sides
  * (Figma: iOS/Thread Row · Selected), selected as its state too. Null on the phone.
@@ -70,6 +75,8 @@ fun ThreadRowView(
     isSelected: Boolean? = null,
     inset: Dp = 0.dp,
     ownCopies: Boolean = false,
+    onLongClick: (() -> Unit)? = null,
+    actions: List<CustomAccessibilityAction> = emptyList(),
 ) {
     val colors = NimbraTheme.colors
     val unreadText = stringResource(R.string.unread)
@@ -88,10 +95,11 @@ fun ThreadRowView(
                 if (isSelected == null) Modifier
                 else Modifier.clip(highlight).background(if (isSelected) colors.surfaceSelected else Color.Transparent, highlight),
             )
-            .clickable(onClick = onClick)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .semantics(mergeDescendants = true) {
                 if (row.unread) stateDescription = unreadText
                 if (isSelected != null) selected = isSelected
+                if (actions.isNotEmpty()) customActions = actions
             },
     ) {
         if (row.unread) {

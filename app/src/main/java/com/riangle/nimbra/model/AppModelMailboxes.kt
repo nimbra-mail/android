@@ -21,6 +21,8 @@ fun AppModel.showInbox() {
 }
 
 internal suspend fun AppModel.loadInbox() {
+    // The account or category shown changed: kept for the next launch (AppModelPlace).
+    keepPlace()
     val key = _state.value.inboxKey ?: return
     if (key.isEveryAccount) {
         showEvery(key.mailbox)
@@ -42,6 +44,20 @@ fun AppModel.refreshInbox() {
     work.launch { refreshListing(key) }
 }
 
+/** Refreshes the inbox shown and says how many threads came into it (pull to refresh). Network. */
+suspend fun AppModel.refreshInboxCountingNew(): Int {
+    val key = _state.value.inboxKey ?: return 0
+    return refreshCountingNew(key)
+}
+
+/** Refreshes a listing and says how many threads came into it (pull to refresh). Network. */
+suspend fun AppModel.refreshCountingNew(key: ListingKey): Int {
+    fun listed() = _state.value.listings[key]?.threads.orEmpty().map { ThreadKey(it.accountId ?: key.accountId, it.id) }
+    val before = listed().toSet()
+    refreshListing(key)
+    return listed().count { it !in before }
+}
+
 /** The Inbox's next page, as the list reaches its end. */
 fun AppModel.loadMoreInbox() {
     val key = _state.value.inboxKey ?: return
@@ -59,11 +75,13 @@ internal suspend fun AppModel.show(key: ListingKey) {
 
 /** A mailbox as kept on the device. Disk. */
 internal suspend fun AppModel.loadCached(key: ListingKey) {
-    val rows = engine(key.accountId) { it.cachedThreads(key.accountId, key.mailbox) } ?: return
+    val cached = engine(key.accountId) { it.cachedThreads(key.accountId, key.mailbox) } ?: return
+    val rows = keepingOutLeft(cached, key, fresh = false)
     _state.update { state ->
         val listing = state.listings[key] ?: Listing()
         state.copy(listings = state.listings + (key to listing.copy(threads = rows)))
     }
+    askAttachmentFlags(key)
 }
 
 /**
@@ -98,10 +116,11 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
     }
     reached(key.accountId)
     if (key.mailbox == Mailbox.Inbox) upkeep.inboxCurrentSince[key.accountId] = started
+    val rows = keepingOutLeft(fetched.rows, key, fresh = true)
     _state.update { state ->
         val listing = state.listings[key] ?: Listing()
         val fresh = listing.copy(
-            threads = fetched.rows,
+            threads = rows,
             nextPage = if (!listing.isFresh || listing.nextPage == null) fetched.page.nextPage else listing.nextPage,
             isFresh = true,
             isRefreshing = false,
@@ -111,6 +130,7 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
             listings = state.listings + (key to fresh),
         )
     }
+    askAttachmentFlags(key)
 }
 
 private class Refreshed(val page: ThreadPage, val rows: List<ThreadRow>, val boxes: List<MailboxEntry>, val counts: List<LabelCount>)
@@ -127,14 +147,17 @@ internal suspend fun AppModel.loadMore(key: ListingKey) {
         return
     }
     reached(key.accountId)
+    val known = _state.value.listings[key]?.threads.orEmpty().map { it.id }.toSet()
+    val added = keepingOutLeft(more.threads.filter { it.id !in known }, key, fresh = false)
     updateListing(key) { current ->
-        val known = current.threads.map { it.id }.toSet()
+        val listed = current.threads.map { it.id }.toSet()
         current.copy(
-            threads = current.threads + more.threads.filter { it.id !in known },
+            threads = current.threads + added.filter { it.id !in listed },
             nextPage = more.nextPage,
             isLoadingMore = false,
         )
     }
+    askAttachmentFlags(key)
 }
 
 /** An account's mailboxes as last fetched. Disk. */

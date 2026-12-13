@@ -39,10 +39,15 @@ internal suspend fun AppModel.act(
     change: (ThreadRow) -> ThreadRow = { it },
 ): ActionOutcome? {
     val before = _state.value
+    // Undo's inverse puts it back where it was: no longer kept out of there (AppModelLeft).
+    if (action in BringsBack) forgetLeft(key)
     if (removes) remove(key) else update(key, change)
     val outcome = engine(key.accountId, report = true) { it.apply(key.accountId, key.threadId, action) }
     when (outcome) {
-        null -> putBack(before)
+        null -> {
+            putBack(before)
+            if (removes) forgetLeft(key)
+        }
         ActionOutcome.DONE -> reached(key.accountId)
         // Offline: it waits on the device and is made once the server can be reached.
         ActionOutcome.QUEUED -> _state.update { it.copy(isOffline = true) }
@@ -56,11 +61,23 @@ internal suspend fun AppModel.act(
     return outcome
 }
 
+/** What brings a thread back to where it left (Undo of Done, Trash and Report spam). */
+private val BringsBack = setOf(ThreadAction.MOVE_TO_INBOX, ThreadAction.UNTRASH, ThreadAction.NOT_SPAM)
+
 /** Changes a thread everywhere it is shown. */
 fun AppModel.update(key: ThreadKey, change: (ThreadRow) -> ThreadRow) = changeRow(key, change)
 
-/** Takes a thread out of every listing (Done, snoozed, trashed), Search's results and the open thread. */
-fun AppModel.remove(key: ThreadKey) = _state.update { state ->
+/**
+ * Takes a thread out of every listing (Done, snoozed, trashed), Search's results and the open
+ * thread, and keeps it out of what those listings bring back until the server's agree
+ * (AppModelLeft).
+ */
+fun AppModel.remove(key: ThreadKey) {
+    noteLeft(key, _state.value.listingsOf(key))
+    _state.update { state -> removed(state, key) }
+}
+
+private fun removed(state: AppState, key: ThreadKey): AppState =
     state.copy(
         listings = state.listings.mapValues { (listing, value) ->
             if (value.threads.none { it.isThread(key, listing) }) value
@@ -69,4 +86,3 @@ fun AppModel.remove(key: ThreadKey) = _state.update { state ->
         search = state.search.copy(results = state.search.results.filterNot { it.isThread(key, null) }),
         opened = state.opened - key,
     )
-}

@@ -16,8 +16,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
-import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,6 +31,8 @@ import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.design.LoadingRows
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.PullToCheckBox
+import com.riangle.nimbra.design.gap
 import com.riangle.nimbra.features.inboxzero.InboxZeroView
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.InboxFilter
@@ -43,7 +43,8 @@ import com.riangle.nimbra.model.labelNames
  * 02 · Inbox: every account's inbox merged (or the account picked; a Gmail account's split
  * by category), newest first, every thread or only the unread ones; Inbox zero when it is
  * empty. [bottomInset] keeps the last rows above the tab bar; [reselections] counts taps on
- * the open tab, which scroll the list back to its top.
+ * the open tab, which scroll the list back to its top. Pulled down, [onRefresh] checks for
+ * mail and says how many threads came in.
  *
  * In a column beside the thread (tablet, foldable), [bar] takes the phone's top bar's place,
  * [showsChips] is off where the sidebar lists the categories, and [showsInboxZero] is off
@@ -59,9 +60,10 @@ fun InboxScreen(
     onSearch: () -> Unit,
     onFilter: (InboxFilter) -> Unit,
     onSplit: (SplitCategory?) -> Unit,
-    onRefresh: () -> Unit,
+    onRefresh: suspend () -> Int?,
     onLoadMore: () -> Unit,
     onOpen: (ThreadRow) -> Unit,
+    onMarkAllRead: (() -> Unit)? = null,
     onAddAccount: (() -> Unit)? = null,
     onSettings: (() -> Unit)? = null,
     list: LazyListState = rememberLazyListState(),
@@ -80,7 +82,7 @@ fun InboxScreen(
     // Inbox zero fills the screen behind the bar and the chips; its words come down with the pull.
     val isZero = threads.isEmpty() && listing?.isFresh == true
     val pull = rememberPullToRefreshState()
-    if (isZero && showsInboxZero) InboxZeroView(pull = PullToRefreshDefaults.PositionalThreshold * pull.distanceFraction)
+    if (isZero && showsInboxZero) InboxZeroView(pull = pull.gap)
     val chips = showsChips && state.inboxHasSplit
     Column(Modifier.fillMaxSize().then(if (isZero) Modifier else Modifier.background(colors.bgList)).statusBarsPadding()) {
         if (bar != null) {
@@ -95,9 +97,10 @@ fun InboxScreen(
                 onSettings = onSettings,
                 modifier = Modifier.padding(top = 6.dp),
                 titleLeads = titleLeads,
+                onMarkAllRead = onMarkAllRead,
             )
         }
-        PullToRefreshBox(isRefreshing = false, onRefresh = onRefresh, modifier = Modifier.weight(1f), state = pull) {
+        PullToCheckBox(onCheck = onRefresh, modifier = Modifier.weight(1f), state = pull) {
             LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = bottomInset)) {
                 if (chips) {
                     item(key = "chips") { SplitChips(state, onSplit, Modifier.padding(top = 12.dp, bottom = 16.dp)) }

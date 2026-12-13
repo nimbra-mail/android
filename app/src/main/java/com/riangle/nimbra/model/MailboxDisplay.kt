@@ -2,6 +2,7 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.SplitCategory
+import com.riangle.nimbra.core.ThreadAction
 
 // How a mailbox reads in Mailboxes and at the top of its list (iOS: Mailbox+Display.swift):
 // its kit icon and what it counts, as the Mac's sidebar draws them. Names are resources, in
@@ -10,6 +11,18 @@ import com.riangle.nimbra.core.SplitCategory
 /** The inbox or a Split Inbox category: Done takes a thread out of it. */
 val Mailbox.isInboxLike: Boolean
     get() = this == Mailbox.Inbox || this is Mailbox.Split
+
+/**
+ * What takes a thread out of this mailbox and back to the inbox, where the Mac's Done does
+ * that instead of archiving: Done, Spam, Trash. Null elsewhere.
+ */
+val Mailbox.restoringAction: ThreadAction?
+    get() = when (this) {
+        Mailbox.Done -> ThreadAction.MOVE_TO_INBOX
+        Mailbox.Spam -> ThreadAction.NOT_SPAM
+        Mailbox.Trash -> ThreadAction.UNTRASH
+        else -> null
+    }
 
 /**
  * The label id whose counts the row shows, and whether it shows the unread threads or all

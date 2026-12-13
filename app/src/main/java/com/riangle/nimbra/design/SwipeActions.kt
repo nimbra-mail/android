@@ -171,7 +171,8 @@ object SwipeMetrics {
  * TalkBack's custom actions too.
  *
  * [leading] runs from the leading edge in (the outermost first); [trailing] from the content
- * out (the outermost last).
+ * out (the outermost last). [announcesActions] off: the row inside offers them to TalkBack
+ * itself (with its menu's), on the element TalkBack reads.
  */
 @Composable
 fun SwipeActionsRow(
@@ -182,6 +183,7 @@ fun SwipeActionsRow(
     fullSwipeLeading: Boolean = false,
     fullSwipeTrailing: Boolean = false,
     edgeInset: Float = SwipeMetrics.EDGE_INSET,
+    announcesActions: Boolean = true,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
@@ -246,6 +248,7 @@ fun SwipeActionsRow(
         modifier
             .onSizeChanged { width = it.width / density.density }
             .semantics {
+                if (!announcesActions) return@semantics
                 customActions = (leading + trailing).map { action ->
                     CustomAccessibilityAction(action.accessibilityName) {
                         action.run()

@@ -56,8 +56,8 @@ import com.riangle.nimbra.model.loadMoreInbox
 import com.riangle.nimbra.model.loadMoreMailbox
 import com.riangle.nimbra.model.markAllRead
 import com.riangle.nimbra.model.openDraft
-import com.riangle.nimbra.model.refreshInbox
-import com.riangle.nimbra.model.refreshMailbox
+import com.riangle.nimbra.model.refreshCountingNew
+import com.riangle.nimbra.model.refreshInboxCountingNew
 import com.riangle.nimbra.model.selectSplit
 import com.riangle.nimbra.model.setInboxFilter
 import com.riangle.nimbra.model.showListing
@@ -101,7 +101,7 @@ fun ListColumn(
                     onSearch = {},
                     onFilter = { model.setInboxFilter(it) },
                     onSplit = { model.selectSplit(it) },
-                    onRefresh = { model.refreshInbox() },
+                    onRefresh = { model.refreshInboxCountingNew() },
                     onLoadMore = { model.loadMoreInbox() },
                     onOpen = { row -> onSelect(ThreadKey(row.accountOf(state.inboxKey?.accountId), row.id)) },
                     list = rows,
@@ -117,7 +117,7 @@ fun ListColumn(
                         key = key,
                         bottomInset = 24.dp,
                         onShow = { model.showListing(key) },
-                        onRefresh = { model.refreshMailbox(key) },
+                        onRefresh = { model.refreshCountingNew(key) },
                         onLoadMore = { model.loadMoreMailbox(key) },
                         onOpen = { row ->
                             val thread = ThreadKey(row.accountOf(key.accountId), row.id)

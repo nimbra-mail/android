@@ -14,8 +14,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
-import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -40,6 +39,8 @@ import com.riangle.nimbra.design.NavTitle
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.PullToCheckBox
+import com.riangle.nimbra.design.gap
 import com.riangle.nimbra.design.RowPill
 import com.riangle.nimbra.features.inbox.ChromeRow
 import com.riangle.nimbra.features.inbox.ThreadSwipes
@@ -63,7 +64,9 @@ import com.riangle.nimbra.model.wakeTime
  * 11 · a mailbox's list: All inboxes or another mailbox of every account, a Split Inbox
  * category, Starred, Snoozed and Reminders (by when they come back), Drafts and Sent (who
  * they are to), Done, All Mail, Spam, Trash or a label. What the device keeps at once, then
- * up to date; more as it scrolls; pull to refresh.
+ * up to date; more as it scrolls; pull to refresh ([onRefresh] says how many threads came in).
+ * With [swipes], rows swipe as the mailbox has it and a long press opens their menu; More has
+ * Mark all as read ([onMarkAllRead]) and a label's Edit… and Delete….
  *
  * In a column beside the thread (tablet, foldable), [bar] takes the top bar's place, and
  * [showsInboxZero] is off where the layout draws Inbox zero behind every column.
@@ -75,11 +78,12 @@ fun MailboxListScreen(
     key: ListingKey,
     bottomInset: Dp,
     onShow: () -> Unit,
-    onRefresh: () -> Unit,
+    onRefresh: suspend () -> Int?,
     onLoadMore: () -> Unit,
     onOpen: (ThreadRow) -> Unit,
     onSearch: () -> Unit,
     onBack: () -> Unit,
+    onMarkAllRead: (() -> Unit)? = null,
     /** Asks for a label's name and place, or to confirm deleting it, while the edit is set (`LabelEditing`). */
     editLabels: (@Composable (edit: LabelEdit?, done: () -> Unit) -> Unit)? = null,
     swipes: ThreadSwipes? = null,
@@ -105,7 +109,7 @@ fun MailboxListScreen(
     // All inboxes, or an account's Inbox, empty: Inbox zero behind the list, as the Inbox tab shows it.
     val isZero = key.mailbox == Mailbox.Inbox && threads.isEmpty() && listing?.isFresh == true
     val pull = rememberPullToRefreshState()
-    if (isZero && showsInboxZero) InboxZeroView(pull = PullToRefreshDefaults.PositionalThreshold * pull.distanceFraction)
+    if (isZero && showsInboxZero) InboxZeroView(pull = pull.gap)
     Column(Modifier.fillMaxSize().then(if (isZero) Modifier else Modifier.background(colors.bgList)).statusBarsPadding()) {
         if (bar != null) {
             bar()
@@ -116,11 +120,11 @@ fun MailboxListScreen(
                 title = { NavTitle(title, subtitle = listSubtitle(state, key)) },
                 trailing = {
                     GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch)
-                    if (label != null && editLabels != null) LabelMoreMenu(state, key, label) { labelEdit = it }
+                    MoreMenu(state, key, label.takeIf { editLabels != null }, onMarkAllRead) { labelEdit = it }
                 },
             )
         }
-        PullToRefreshBox(isRefreshing = false, onRefresh = onRefresh, modifier = Modifier.weight(1f), state = pull) {
+        PullToCheckBox(onCheck = onRefresh, modifier = Modifier.weight(1f), state = pull) {
             LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(top = 8.dp, bottom = bottomInset)) {
                 when {
                     threads.isNotEmpty() -> {
@@ -131,6 +135,8 @@ fun MailboxListScreen(
                             pill = pill,
                             time = wake(state, key),
                             swipes = swipes,
+                            mailbox = key.mailbox,
+                            menu = swipes?.let { swipes -> { row, thread -> rowMenuItems(state, row, thread, key.mailbox, swipes.menu) } },
                             accountOf = { row -> row.accountId ?: key.accountId },
                             inDrafts = key.mailbox == Mailbox.Drafts,
                             ownCopies = key.mailbox == Mailbox.Drafts || key.mailbox == Mailbox.Sent,
@@ -157,14 +163,29 @@ fun MailboxListScreen(
     editLabels?.invoke(labelEdit) { labelEdit = null }
 }
 
-/** A label's list's More menu: Edit… and Delete label… (folder, on IMAP and Microsoft accounts). */
+/**
+ * A list's More menu: Mark all as read, then in a label's list Edit… and Delete label… (folder,
+ * on IMAP and Microsoft accounts). Nothing when it would be empty.
+ */
 @Composable
-private fun LabelMoreMenu(state: AppState, key: ListingKey, label: MailLabel, edit: (LabelEdit) -> Unit) {
+private fun MoreMenu(state: AppState, key: ListingKey, label: MailLabel?, onMarkAllRead: (() -> Unit)?, edit: (LabelEdit) -> Unit) {
+    if (label == null && onMarkAllRead == null) return
     val colors = NimbraTheme.colors
     var open by remember { mutableStateOf(false) }
     Box {
         GlassIconButton(NimbraIcon.More, stringResource(R.string.more), { open = true })
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = colors.surfaceRaised) {
+            if (onMarkAllRead != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.mark_all_as_read), style = NimbraTextStyle.Body.style, color = colors.textPrimary) },
+                    onClick = {
+                        open = false
+                        onMarkAllRead()
+                    },
+                )
+            }
+            if (label == null) return@DropdownMenu
+            if (onMarkAllRead != null) HorizontalDivider(color = colors.borderSubtle)
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.label_edit_ellipsis), style = NimbraTextStyle.Body.style, color = colors.textPrimary) },
                 onClick = {

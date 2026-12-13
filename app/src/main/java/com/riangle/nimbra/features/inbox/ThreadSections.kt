@@ -1,17 +1,28 @@
 package com.riangle.nimbra.features.inbox
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.design.RowPill
 import com.riangle.nimbra.design.SectionHeader
+import com.riangle.nimbra.design.SwipeAction
 import com.riangle.nimbra.design.SwipeActionsRow
 import com.riangle.nimbra.design.ThreadRowView
+import com.riangle.nimbra.features.mailboxes.RowMenuItem
+import com.riangle.nimbra.features.mailboxes.ThreadRowMenu
 import com.riangle.nimbra.model.ThreadGroup
 import com.riangle.nimbra.model.ThreadKey
 
@@ -19,7 +30,9 @@ import com.riangle.nimbra.model.ThreadKey
  * Threads under their overlines (TODAY and EARLIER in an inbox, and as [groups] has them in
  * the other mailboxes), each row opening its thread. [labels] names a row's own labels,
  * [pill] and [time] are what a list puts on its rows instead. With [swipes], each row swipes
- * to Done, Snooze and Trash; [accountOf] says which account a row's thread is in. [inDrafts]
+ * as [mailbox] has it (Done, Snooze and Trash in an inbox); [menu], a mailbox's list's, is
+ * each row's long-press menu. Both are TalkBack's actions on the row too. [accountOf] says
+ * which account a row's thread is in. [inDrafts]
  * shows only what drafts say, without their quotes. [ownCopies]:
  * Sent or Drafts, whose rows show the user's own picture.
  */
@@ -30,6 +43,8 @@ fun LazyListScope.threadSections(
     pill: ((ThreadRow) -> RowPill?)? = null,
     time: ((ThreadRow) -> String?)? = null,
     swipes: ThreadSwipes? = null,
+    mailbox: Mailbox = Mailbox.Inbox,
+    menu: ((ThreadRow, ThreadKey) -> List<RowMenuItem>)? = null,
     accountOf: (ThreadRow) -> String = { it.accountId.orEmpty() },
     inDrafts: Boolean = false,
     ownCopies: Boolean = false,
@@ -42,30 +57,42 @@ fun LazyListScope.threadSections(
             // Beside the thread (tablet, foldable): the thread shown there is highlighted.
             val selection = LocalThreadSelection.current
             val inset = LocalListInset.current
-            val view = @androidx.compose.runtime.Composable {
-                ThreadRowView(
-                    row = row,
-                    onClick = { onOpen(row) },
-                    labels = labels(row),
-                    pill = pill?.invoke(row),
-                    time = time?.invoke(row),
-                    inDrafts = inDrafts,
-                    isSelected = selection?.let { it.selected == ThreadKey(accountOf(row), row.id) },
-                    inset = inset,
-                    ownCopies = ownCopies,
-                )
+            val key = ThreadKey(accountOf(row), row.id)
+            val leading = swipes?.leading(key, mailbox).orEmpty()
+            val trailing = swipes?.trailing(key, mailbox).orEmpty()
+            val items = menu?.invoke(row, key).orEmpty()
+            var menuOpen by remember { mutableStateOf(false) }
+            val actions = rowActions(items, leading + trailing)
+            val view = @Composable {
+                Box {
+                    ThreadRowView(
+                        row = row,
+                        onClick = { onOpen(row) },
+                        labels = labels(row),
+                        pill = pill?.invoke(row),
+                        time = time?.invoke(row),
+                        inDrafts = inDrafts,
+                        isSelected = selection?.let { it.selected == key },
+                        inset = inset,
+                        ownCopies = ownCopies,
+                        onLongClick = if (items.isEmpty()) null else ({ menuOpen = true }),
+                        actions = actions,
+                    )
+                    if (items.isNotEmpty()) ThreadRowMenu(menuOpen, { menuOpen = false }, items)
+                }
             }
             if (swipes == null) {
                 view()
             } else {
-                val key = ThreadKey(accountOf(row), row.id)
                 SwipeActionsRow(
                     id = ThreadSwipes.key(key),
                     openRow = swipes.openRow,
-                    leading = swipes.leading(key),
-                    trailing = swipes.trailing(key),
+                    leading = leading,
+                    trailing = trailing,
                     fullSwipeLeading = true,
-                    fullSwipeTrailing = true,
+                    fullSwipeTrailing = ThreadSwipes.fullSwipeTrailing(mailbox),
+                    // The row offers them to TalkBack, with its menu's.
+                    announcesActions = false,
                     modifier = Modifier.animateItem(),
                     content = view,
                 )
@@ -74,7 +101,28 @@ fun LazyListScope.threadSections(
     }
 }
 
-@androidx.compose.runtime.Composable
+/**
+ * What TalkBack offers on a row: its menu's choices, then the swipes the menu has no choice
+ * of the same name for (Snooze…).
+ */
+@Composable
+private fun rowActions(items: List<RowMenuItem>, swipes: List<SwipeAction>): List<CustomAccessibilityAction> {
+    val menu = items.map { item ->
+        CustomAccessibilityAction(stringResource(item.text)) {
+            item.run()
+            true
+        }
+    }
+    val named = menu.map { it.label }.toSet()
+    return menu + swipes.filter { it.accessibilityName !in named }.map { swipe ->
+        CustomAccessibilityAction(swipe.accessibilityName) {
+            swipe.run()
+            true
+        }
+    }
+}
+
+@Composable
 private fun SectionHeaderRow(title: ThreadGroup.Title) {
     SectionHeader(stringResource(title.text()), Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 6.dp))
 }

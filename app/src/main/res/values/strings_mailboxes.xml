@@ -51,4 +51,12 @@
     <string name="empty_snoozed">Snooze a thread to put it away until later.</string>
     <string name="empty_reminders">Snooze a thread and pick “Remind me if no reply” to be told when nobody answers.</string>
     <string name="empty_mailbox">Threads will show up here.</string>
+
+    <!-- A row's long-press menu and swipes in a mailbox's list (iOS: MailboxThreadLink) -->
+    <string name="row_mark_done">Mark done</string>
+    <string name="row_move_to_inbox">Move to inbox</string>
+    <string name="row_label">Label…</string>
+    <string name="row_move_to">Move to…</string>
+    <string name="report_spam">Report spam</string>
+    <string name="swipe_delete">Delete</string>
 </resources>

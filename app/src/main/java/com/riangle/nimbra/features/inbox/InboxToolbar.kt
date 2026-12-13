@@ -46,7 +46,7 @@ import com.riangle.nimbra.model.MailDate
 /**
  * The Inbox's top bar (02 · Inbox), as iOS's InboxToolbar: the account on the left (its
  * menu picks All inboxes or an account), "Inbox" over today's date in the middle (OFFLINE,
- * in amber, while offline), Search and More (All or Unread) on the right.
+ * in amber, while offline), Search and More (All or Unread, Mark all as read) on the right.
  */
 @Composable
 fun InboxToolbar(
@@ -58,6 +58,7 @@ fun InboxToolbar(
     onSettings: (() -> Unit)?,
     modifier: Modifier = Modifier,
     titleLeads: Boolean = false,
+    onMarkAllRead: (() -> Unit)? = null,
 ) {
     val colors = NimbraTheme.colors
     ChromeRow(
@@ -74,7 +75,7 @@ fun InboxToolbar(
         },
         trailing = {
             GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch)
-            MoreMenu(state.inboxFilter, onFilter)
+            MoreMenu(state.inboxFilter, onFilter, onMarkAllRead)
         },
     )
 }
@@ -183,9 +184,9 @@ fun AccountGlyph(state: AppState, modifier: Modifier = Modifier) {
     AccountAvatar(state.account, modifier.size(FloatingChrome.itemSize).clip(CircleShape), size = FloatingChrome.itemSize, initialsSize = 13.5f)
 }
 
-/** More: All or Unread, as the list's filter. */
+/** More: All or Unread, as the list's filter, then Mark all as read. */
 @Composable
-private fun MoreMenu(filter: InboxFilter, onFilter: (InboxFilter) -> Unit) {
+private fun MoreMenu(filter: InboxFilter, onFilter: (InboxFilter) -> Unit, onMarkAllRead: (() -> Unit)?) {
     var open by remember { mutableStateOf(false) }
     Box {
         GlassIconButton(NimbraIcon.More, stringResource(R.string.more), onClick = { open = true })
@@ -200,6 +201,13 @@ private fun MoreMenu(filter: InboxFilter, onFilter: (InboxFilter) -> Unit) {
                 CheckedItem(stringResource(choice.label()), checked = choice == filter) {
                     open = false
                     onFilter(choice)
+                }
+            }
+            if (onMarkAllRead != null) {
+                HorizontalDivider(color = NimbraTheme.colors.borderSubtle)
+                MenuText(stringResource(R.string.mark_all_as_read)) {
+                    open = false
+                    onMarkAllRead()
                 }
             }
         }

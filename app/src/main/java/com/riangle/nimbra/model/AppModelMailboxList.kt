@@ -4,6 +4,7 @@ import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.ThreadAction
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -95,6 +96,23 @@ fun AppModel.refreshMailbox(key: ListingKey) {
 /** A mailbox's next page, as its list reaches the end. Network. */
 fun AppModel.loadMoreMailbox(key: ListingKey) {
     work.launch { loadMoreListing(key) }
+}
+
+/**
+ * Mailboxes brought up to date (pull to refresh): every account's counts and snoozes
+ * ([everyAccount]), else the account shown's. Disk, then network.
+ */
+suspend fun AppModel.refreshMailboxesShown(everyAccount: Boolean) {
+    if (everyAccount) {
+        for (account in _state.value.accounts) loadMailboxesShown(account.id)
+    } else {
+        _state.value.accountId?.let { loadMailboxesShown(it) }
+    }
+}
+
+/** Reports a thread as spam: out of the list at once. Network. */
+suspend fun AppModel.reportSpam(key: ThreadKey) {
+    act(key, ThreadAction.SPAM, removes = true)
 }
 
 internal suspend fun AppModel.refreshListing(key: ListingKey) {

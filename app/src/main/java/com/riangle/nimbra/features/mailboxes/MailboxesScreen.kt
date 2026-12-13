@@ -25,7 +25,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.animation.animateContentSize
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -57,6 +56,7 @@ import com.riangle.nimbra.design.NavTitle
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.PullToCheckBox
 import com.riangle.nimbra.design.SectionHeader
 import com.riangle.nimbra.design.glass
 import com.riangle.nimbra.features.inbox.AccountActions
@@ -84,6 +84,8 @@ import com.riangle.nimbra.model.mailboxes
 class MailboxesActions(
     /** Mailboxes shows what [AppState.showsEveryAccount] says: its counts and snoozes, as kept then fetched. */
     val showMailboxes: (everyAccount: Boolean) -> Unit,
+    /** Pull to refresh: the same, brought up to date before it returns. */
+    val refresh: suspend (everyAccount: Boolean) -> Unit,
     /** All inboxes selected: every account's mailboxes listed here. */
     val selectEveryAccount: () -> Unit,
     /** An account selected: its mailboxes listed here, and its inbox in the Inbox. */
@@ -143,7 +145,11 @@ fun MailboxesScreen(
                     contentPadding = PaddingValues(top = 4.dp, bottom = bottomInset),
                 )
             } else {
-                PullToRefreshBox(isRefreshing = false, onRefresh = { actions.showMailboxes(state.showsEveryAccount) }) {
+                PullToCheckBox(onCheck = {
+                    actions.refresh(state.showsEveryAccount)
+                    // Mailboxes cannot tell how many threads came in.
+                    null
+                }) {
                     LazyColumn(
                         Modifier.fillMaxSize(),
                         state = list,

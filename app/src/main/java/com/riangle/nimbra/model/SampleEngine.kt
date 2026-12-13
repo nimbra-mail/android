@@ -213,6 +213,10 @@ class SampleEngine(
 
     override fun loadMore(accountId: String, mailbox: Mailbox, page: String) = ThreadPage(emptyList(), null)
 
+    /** The sample rows already say. */
+    override fun attachmentFlags(accountId: String, mailbox: Mailbox, threadIds: List<String>, newestMs: Long): List<Boolean?> =
+        threadIds.map { null }
+
     override fun cachedCounts(accountId: String): List<LabelCount> = synchronized(lock) {
         account(accountId)
         val unread = items.filter { it.account.id == accountId && it.row.unread }
