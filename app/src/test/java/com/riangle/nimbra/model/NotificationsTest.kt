@@ -8,6 +8,7 @@ import com.riangle.nimbra.background.NotificationPermission
 import com.riangle.nimbra.background.NotificationResponder
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.SyncResult
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -99,6 +100,55 @@ class NotificationsTest {
         engine.changes["g1"] = NotifyEngine.news(listOf("b"))
         model.checkForNewMail(canAsk = true)
         assertEquals(1, notifier.shown.size)
+    }
+
+    // Every folder (Notify about: All folders)
+
+    @Test fun withAllFoldersTheCheckNotifiesFiledMailWithTheInboxs() = runTest {
+        val engine = NotifyEngine(FakeEngine(listOf(imap)))
+        engine.settings = engine.settings.copy(notifyAllFolders = true)
+        val (model, notifier) = signedIn(engine, this)
+        val t1 = FakeEngine.row("t1", unread = true)
+        val f1 = FakeEngine.row("f1", unread = true, labels = listOf("Receipts"))
+        // The engine named t1 and f1, counted one more filed, and left the blocked sender's out.
+        engine.changes["i1"] = SyncResult(
+            cursor = "c2", changedThreads = listOf("t1", "f1", "f2", "blocked"), newUnreadInbox = listOf("t1"),
+            named = listOf(t1, f1), moreNew = 1u, notify = true, expired = false, newUnreadElsewhere = listOf("f1", "f2"),
+        )
+        model.checkForNewMail(canAsk = false)
+        assertEquals(listOf("acct:i1:t1", "acct:i1:f1", "acct:i1:more"), notifier.shown.map { it.id })
+        // The same look and buttons as the inbox's.
+        assertEquals(MailNotification.thread(f1, "i1", sound = true), notifier.shown[1])
+        assertTrue(notifier.shown[1].hasActions)
+        assertEquals(NoteText.MoreNew(1), notifier.shown.last().body)
+    }
+
+    @Test fun filedMailOfASwitchedOffAccountShowsNothing() = runTest {
+        val engine = NotifyEngine(FakeEngine(listOf(imap)))
+        engine.settings = engine.settings.copy(notifyAllFolders = true)
+        val (model, notifier) = signedIn(engine, this)
+        model.setNotifies(false, "i1")
+        engine.changes["i1"] = SyncResult(
+            cursor = "c2", changedThreads = listOf("f1"), newUnreadInbox = emptyList(),
+            named = listOf(FakeEngine.row("f1", unread = true, labels = listOf("Receipts"))), moreNew = 0u,
+            notify = true, expired = false, newUnreadElsewhere = listOf("f1"),
+        )
+        model.checkForNewMail(canAsk = false)
+        assertTrue(notifier.shown.isEmpty())
+    }
+
+    @Test fun aBackgroundRefreshNotifiesFiledMailToo() = runTest {
+        val engine = NotifyEngine(FakeEngine(listOf(gmail)))
+        engine.settings = engine.settings.copy(notifyAllFolders = true)
+        val notifier = FakeNotifier().apply { status = NotificationPermission.Allowed }
+        val model = notifyingModel(engine, this, notifier)
+        val f1 = FakeEngine.row("f1", unread = true, labels = listOf("Label_1"))
+        engine.changes["g1"] = SyncResult(
+            cursor = "c2", changedThreads = listOf("f1"), newUnreadInbox = emptyList(), named = listOf(f1),
+            moreNew = 0u, notify = true, expired = false, newUnreadElsewhere = listOf("f1"),
+        )
+        model.runBackgroundRefresh()
+        assertEquals(listOf("acct:g1:f1"), notifier.shown.map { it.id })
     }
 
     @Test fun oneCheckAtATime() = runTest {

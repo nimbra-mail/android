@@ -42,6 +42,23 @@ class SettingsTest {
         assertFalse(app.state.value.readingOptions.loadImages)
     }
 
+    @Test fun notifyAboutPicksTheInboxOrAllFoldersAndIsKeptByTheEngine() = runTest {
+        assertEquals(FoldersChoice.Inbox, FoldersChoice.of(false))
+        assertEquals(FoldersChoice.AllFolders, FoldersChoice.of(true))
+        assertEquals(listOf(false, true), FoldersChoice.entries.map { it.allFolders })
+
+        val engine = FakeEngine(listOf(gmail))
+        val app = settingsModel(engine, this)
+        app.start()
+        app.loadPreferences()
+        assertFalse(app.state.value.preferences!!.notifyAllFolders)
+        app.updatePreference { it.copy(notifyAllFolders = FoldersChoice.AllFolders.allFolders) }
+        assertTrue(engine.prefs.notifyAllFolders)
+        assertEquals(FoldersChoice.AllFolders, FoldersChoice.of(app.state.value.preferences!!.notifyAllFolders))
+        app.updatePreference { it.copy(notifyAllFolders = FoldersChoice.Inbox.allFolders) }
+        assertFalse(engine.prefs.notifyAllFolders)
+    }
+
     @Test fun aRefusedPreferenceIsPutBackAndSaysWhy() = runTest {
         val engine = FakeEngine(listOf(gmail))
         val app = settingsModel(engine, this)

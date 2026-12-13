@@ -119,9 +119,13 @@
 
     <!-- 08 · Settings · Notifications. -->
     <string name="notify_new_mail">Notify me about new mail</string>
+    <string name="notify_about">Notify about</string>
+    <string name="folders_choice_inbox">Inbox</string>
+    <string name="folders_choice_all">All folders</string>
     <string name="play_a_sound">Play a sound</string>
     <string name="badge_app_icon">Badge app icon</string>
     <string name="notifications_footnote">One for each new conversation in your inboxes, with the sender and subject. Blocked senders never notify.</string>
+    <string name="notifications_all_folders_footnote">One for each new conversation in your inboxes and your own folders and labels, with the sender and subject. Never Spam, Trash or Sent, and blocked senders never notify.</string>
     <string name="from_header">FROM</string>
     <string name="notification_buttons_header">NOTIFICATION BUTTONS</string>
     <string name="notification_actions_footnote">Press a notification to use its buttons without opening Nimbra.</string>

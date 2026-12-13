@@ -20,7 +20,9 @@ import kotlinx.coroutines.launch
 //
 // - New mail from `check_for_changes`: the engine names the first few new threads and counts
 //   the rest, and leaves out blocked senders. Shown in front too, and from the background
-//   refresh.
+//   refresh. With Notify about: All folders (`Preferences.notifyAllFolders`), mail filed in
+//   the user's own folders and labels (`newUnreadElsewhere`, never Spam, Trash or Sent) is
+//   named and counted with the inbox's, and notifies the same way.
 // - Snoozes and reminders come back with a notification scheduled for their time, kept in
 //   step with the snoozes (`SnoozeAlarms`); `wake_due` brings the thread back when the app
 //   next runs.
@@ -107,8 +109,9 @@ fun AppModel.setNotifies(on: Boolean, accountId: String) {
 // New mail
 
 /**
- * Asks every account's server what is new since the last look and notifies about it.
- * [canAsk]: in front, the first new mail brings up 16 · Ask when Nimbra never asked. One
+ * Asks every account's server what is new since the last look and notifies about it: the
+ * inbox's new mail, and what was filed in the user's own folders and labels while Notify
+ * about is All folders (the engine names both together). [canAsk]: in front, the first new mail brings up 16 · Ask when Nimbra never asked. One
  * check at a time in the process (the app's or a background refresh's). Network.
  */
 internal suspend fun AppModel.checkForNewMail(canAsk: Boolean) {

@@ -11,6 +11,7 @@ import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.engine.OAuthProvider
 import com.riangle.nimbra.model.Appearance
 import com.riangle.nimbra.model.CheckInterval
+import com.riangle.nimbra.model.FoldersChoice
 import com.riangle.nimbra.model.InboxType
 import com.riangle.nimbra.model.SwipeChoice
 import com.riangle.nimbra.model.UndoSendDelay
@@ -54,6 +55,13 @@ val InboxType.label: Int
     get() = when (this) {
         InboxType.Standard -> R.string.inbox_type_default
         InboxType.StarredFirst -> R.string.inbox_type_starred_first
+    }
+
+@get:StringRes
+val FoldersChoice.label: Int
+    get() = when (this) {
+        FoldersChoice.Inbox -> R.string.folders_choice_inbox
+        FoldersChoice.AllFolders -> R.string.folders_choice_all
     }
 
 /** The choices in Mark as read's menu, in the Mac's order. */

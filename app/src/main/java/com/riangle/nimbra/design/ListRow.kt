@@ -171,7 +171,8 @@ fun ToggleRow(
 
 /**
  * A List Row that picks from a menu (Check for mail, Undo send): the value on the right with the
- * up-and-down mark, the picked one checked in the menu, which opens under the value.
+ * up-and-down mark, the picked one checked in the menu, which opens under the value. Dimmed and
+ * shut while not [enabled] (Notify about, while notifications are off).
  */
 @Composable
 fun <T> MenuRow(
@@ -183,17 +184,21 @@ fun <T> MenuRow(
     icon: NimbraIcon? = null,
     divider: Boolean = true,
     iconSlot: Dp? = null,
+    enabled: Boolean = true,
 ) {
     val colors = NimbraTheme.colors
     var open by remember { mutableStateOf(false) }
     val value = options.firstOrNull { it.first == selection }?.second.orEmpty()
     Box(modifier) {
-        ListRow(title = title, icon = icon, divider = divider, iconSlot = iconSlot, role = Role.DropdownList, onClick = { open = true }) {
+        ListRow(
+            title = title, icon = icon, divider = divider, iconSlot = iconSlot, enabled = enabled,
+            role = Role.DropdownList, onClick = { open = true },
+        ) {
             ListRowValue(value)
             Icon(NimbraIcon.UpDown, size = 16.dp, tint = colors.textFaint)
         }
         Box(Modifier.align(Alignment.BottomEnd).padding(end = 16.dp)) {
-            DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = colors.surfaceRaised) {
+            DropdownMenu(expanded = open && enabled, onDismissRequest = { open = false }, containerColor = colors.surfaceRaised) {
                 options.forEach { (option, name) ->
                     val chosen = option == selection
                     DropdownMenuItem(

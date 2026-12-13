@@ -36,3 +36,18 @@ enum class UndoSendDelay(val seconds: UInt) {
         fun of(seconds: UInt): UndoSendDelay = entries.minBy { abs(it.seconds.toLong() - seconds.toLong()) }
     }
 }
+
+/**
+ * The inboxes, or the user's own folders and labels too, as on the Mac: what new mail
+ * notifies (`Preferences.notifyAllFolders`).
+ */
+enum class FoldersChoice {
+    Inbox,
+    AllFolders;
+
+    val allFolders: Boolean get() = this == AllFolders
+
+    companion object {
+        fun of(allFolders: Boolean): FoldersChoice = if (allFolders) AllFolders else Inbox
+    }
+}

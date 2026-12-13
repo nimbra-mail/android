@@ -7,11 +7,13 @@ import com.riangle.nimbra.R
 import com.riangle.nimbra.background.NotificationButton
 import com.riangle.nimbra.design.GroupCard
 import com.riangle.nimbra.design.GroupFootnote
+import com.riangle.nimbra.design.MenuRow
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.SheetLeading
 import com.riangle.nimbra.design.ToggleRow
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.FoldersChoice
 import com.riangle.nimbra.model.displayName
 import com.riangle.nimbra.model.loadNotificationSettings
 import com.riangle.nimbra.model.notifies
@@ -22,7 +24,7 @@ import com.riangle.nimbra.model.standardPreferences
 
 /**
  * 08 · Settings · Notifications (iOS: NotificationSettingsView): whether new mail notifies,
- * with a sound, the badge, which accounts notify, and the buttons a notification shows (the
+ * about which folders (the Mac's Notify about), with a sound, the badge, which accounts notify, and the buttons a notification shows (the
  * Mac's Notification buttons). What is notified is Notifications' own work; this page keeps
  * the switches (the engine's preferences, each account's, and the buttons, kept on the device).
  */
@@ -37,6 +39,14 @@ fun NotificationSettingsScreen(model: AppModel, state: AppState, onBack: () -> U
                 { on -> model.setPreference { it.copy(notifications = on) } },
                 icon = NimbraIcon.Bell, divider = false,
             )
+            // The Mac's Notify about: mail a filter files away is in a folder, not the inbox.
+            MenuRow(
+                stringResource(R.string.notify_about),
+                selection = FoldersChoice.of(preferences.notifyAllFolders),
+                options = FoldersChoice.entries.map { it to stringResource(it.label) },
+                onSelect = { choice -> model.setPreference { it.copy(notifyAllFolders = choice.allFolders) } },
+                icon = NimbraIcon.Folder, enabled = preferences.notifications,
+            )
             ToggleRow(
                 stringResource(R.string.play_a_sound), preferences.notificationSound,
                 { on -> model.setPreference { it.copy(notificationSound = on) } },
@@ -48,7 +58,10 @@ fun NotificationSettingsScreen(model: AppModel, state: AppState, onBack: () -> U
                 icon = NimbraIcon.Inbox,
             )
         }
-        GroupFootnote(stringResource(R.string.notifications_footnote))
+        // What notifies, as Notify about says.
+        GroupFootnote(
+            stringResource(if (preferences.notifyAllFolders) R.string.notifications_all_folders_footnote else R.string.notifications_footnote),
+        )
 
         SettingsHeader(stringResource(R.string.from_header))
         GroupCard {

@@ -5,6 +5,7 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 ## [Unreleased]
 
 ### New
+- **Notifications for all folders.** Settings › Notifications › Notify about picks Inbox or All folders, as on the Mac: new mail a filter files in your own folders and labels then notifies too, never Spam, Trash or Sent, and blocked senders never do. It shows when Nimbra checks for mail, in front or in the background (core 0.1.68).
 - **Name and colour an account.** Settings › an account now has Name and Color, as on the Mac: a name such as Work shows in Mailboxes and Settings instead of the domain and is never sent, and the colour tints what is selected while that account is shown, with a small dot beside it in the lists.
 - **Label colours.** Editing or making a label picks its colour from the Mac's swatches, and its tag and pills show it; labels inside it take it too unless they have their own. Gmail keeps the colour, so it shows there as well; on other accounts it is kept on this phone.
 - **See what each account takes on this phone, and clear it.** Settings › an account › Storage shows how much its mail takes here, and Clear this account’s mail frees it. The mail stays on the server and comes back as needed, and the account stays signed in.
