@@ -36,6 +36,7 @@ import com.riangle.nimbra.design.gap
 import com.riangle.nimbra.features.inboxzero.InboxZeroView
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.InboxFilter
+import com.riangle.nimbra.model.InboxType
 import com.riangle.nimbra.model.ThreadGroup
 import com.riangle.nimbra.model.labelNames
 
@@ -119,8 +120,10 @@ fun InboxScreen(
                                 )
                             }
                         }
+                        val layout = ThreadGroup.inbox(shown, starredFirst = state.inboxType == InboxType.StarredFirst)
                         threadSections(
-                            groups = ThreadGroup.group(shown, ThreadGroup.Kind.Inbox),
+                            groups = layout.groups,
+                            starred = layout.starred,
                             onOpen = onOpen,
                             labels = { row -> state.labelNames(row, key?.accountId.orEmpty()) },
                             swipes = swipes,

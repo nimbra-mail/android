@@ -11,6 +11,8 @@ import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.engine.OAuthProvider
 import com.riangle.nimbra.model.Appearance
 import com.riangle.nimbra.model.CheckInterval
+import com.riangle.nimbra.model.InboxType
+import com.riangle.nimbra.model.SwipeChoice
 import com.riangle.nimbra.model.UndoSendDelay
 import com.riangle.nimbra.model.isFastmail
 
@@ -34,6 +36,24 @@ val UndoSendDelay.label: Int
         UndoSendDelay.Ten -> R.string.seconds_10
         UndoSendDelay.Twenty -> R.string.seconds_20
         UndoSendDelay.Thirty -> R.string.seconds_30
+    }
+
+@get:StringRes
+val SwipeChoice.label: Int
+    get() = when (this) {
+        SwipeChoice.None -> R.string.swipe_choice_none
+        SwipeChoice.Done -> R.string.swipe_choice_done
+        SwipeChoice.Snooze -> R.string.swipe_choice_snooze
+        SwipeChoice.Trash -> R.string.swipe_choice_trash
+        SwipeChoice.Read -> R.string.swipe_choice_read
+        SwipeChoice.Star -> R.string.swipe_choice_star
+    }
+
+@get:StringRes
+val InboxType.label: Int
+    get() = when (this) {
+        InboxType.Standard -> R.string.inbox_type_default
+        InboxType.StarredFirst -> R.string.inbox_type_starred_first
     }
 
 /** The choices in Mark as read's menu, in the Mac's order. */

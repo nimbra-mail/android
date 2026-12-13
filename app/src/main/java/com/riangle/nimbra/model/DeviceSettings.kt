@@ -8,7 +8,7 @@ import com.riangle.nimbra.design.ThemeColors
 
 /**
  * What the app keeps on this phone beside the engine's preferences (iOS: its `@AppStorage`
- * keys): the theme and its colors, the Contacts switch, Anonymous usage counts, where the
+ * keys): the theme and its colors, the swipe actions and Inbox type, the Contacts switch, Anonymous usage counts, where the
  * inbox was left (an account id and a category), and which accounts' inboxes were listed once. Nothing about mail. [preferences] null keeps it all in memory (the tests and previews).
  */
 class DeviceSettings(
@@ -27,6 +27,18 @@ class DeviceSettings(
     var themeColors: ThemeColors
         get() = ThemeColors.of(string(THEME_COLORS))
         set(value) = put(preferences, THEME_COLORS, value.key)
+
+    /** Settings › Swipe Actions, each place under its own key ([Swipes.read]). */
+    var swipes: Swipes
+        get() = Swipes.read(::string)
+        set(value) {
+            for ((key, choice) in value.kept) put(preferences, key, choice)
+        }
+
+    /** Settings › Appearance › Inbox type. */
+    var inboxType: InboxType
+        get() = InboxType.of(string(INBOX_TYPE))
+        set(value) = put(preferences, INBOX_TYPE, value.key)
 
     /** Settings › Privacy & Security › Contacts: off until turned on. */
     var contactsOn: Boolean
@@ -85,6 +97,8 @@ class DeviceSettings(
         private const val APPEARANCE = "appearance"
         private const val THEME_COLORS = "themeColors"
         private const val CONTACTS = "contacts"
+        /** iOS's `@AppStorage` key. */
+        private const val INBOX_TYPE = "InboxType"
         private const val PLACE_ACCOUNT = "place.account"
         private const val PLACE_SPLIT = "place.split"
         /** Followed by the account id. */

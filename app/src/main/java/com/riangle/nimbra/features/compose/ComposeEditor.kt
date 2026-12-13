@@ -61,6 +61,7 @@ fun ComposeEditor(editor: ComposeEditorModel, modifier: Modifier = Modifier, lab
         stringResource(R.string.add_signature),
         stringResource(R.string.show_the_quoted_message),
         stringResource(R.string.signature),
+        stringResource(R.string.signature_edited),
     )
     // Colors and sizes follow the appearance and the phone's font size.
     val theme = theme(NimbraTheme.colors, LocalDensity.current.fontScale)
@@ -127,7 +128,9 @@ class ComposeEditorModel {
     var changed: (String, String) -> Unit = { _, _ -> }
     /** The signature as the page shows it, as text. */
     var signatureText: (String) -> Unit = {}
-    /** The signature was tapped: where, in the editor's own frame (dp). */
+    /** The signature as edited in the page for this message alone (its HTML). */
+    var signatureEdited: (String) -> Unit = {}
+    /** The signature's handle was tapped: where, in the editor's own frame (dp). */
     var signatureMenu: (Rect) -> Unit = {}
     var focused: () -> Unit = {}
     /** The page is ready (again, after its process went away): load what is written. */
@@ -138,6 +141,8 @@ class ComposeEditorModel {
     private val waiting = mutableListOf<String>()
     private var theme: Map<String, String> = emptyMap()
     private var words: List<String> = emptyList()
+    /** The signature as the page has it after an edit there, not put in again. */
+    private var pageSignature: String? = null
 
     @SuppressLint("SetJavaScriptEnabled")
     fun makeWebView(context: Context): WebView {
@@ -202,8 +207,19 @@ class ComposeEditorModel {
     fun load(html: String, quoted: String?, focus: Boolean) =
         run("nimbra.load(${js(html)}, ${js(quoted.orEmpty())}, $focus)")
 
-    /** Shows the signature (already cleaned by the engine), or the handle alone. */
-    fun showSignature(html: String?) = run("nimbra.signature(${js(html.orEmpty())})")
+    /**
+     * Shows the signature (already cleaned by the engine, or as edited in the page), or the
+     * handle alone; [edited] marks the handle Edited. The page's own edit is not put in again,
+     * so the cursor stays where it is.
+     */
+    fun showSignature(html: String?, edited: Boolean) {
+        if (html != null && html == pageSignature) {
+            run("nimbra.signatureEdited($edited)")
+            return
+        }
+        pageSignature = null
+        run("nimbra.signature(${js(html.orEmpty())}, $edited)")
+    }
 
     /** Bold, italic, underline, a bulleted list: on the selection or what comes next. */
     fun exec(command: String) = run("nimbra.exec(${js(command)})")
@@ -269,6 +285,11 @@ class ComposeEditorModel {
                 hasSelection = message.optBoolean("selected")
             }
             "signature" -> signatureText(message.optString("text"))
+            "sigedit" -> {
+                val html = message.optString("html")
+                pageSignature = html
+                signatureEdited(html)
+            }
             "sigmenu" -> {
                 val x = message.optDouble("x", 0.0).toFloat()
                 val y = message.optDouble("y", 0.0).toFloat()
@@ -282,6 +303,8 @@ class ComposeEditorModel {
     private fun gone() {
         isReady = false
         waiting.clear()
+        // The new page has no signature yet: it is put in again in full.
+        pageSignature = null
         webView = null
         renderings++
     }

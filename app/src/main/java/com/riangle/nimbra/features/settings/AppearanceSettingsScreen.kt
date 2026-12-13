@@ -27,15 +27,17 @@ import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.Appearance
 import com.riangle.nimbra.model.setAppearance
+import com.riangle.nimbra.model.InboxType
+import com.riangle.nimbra.model.setInboxType
 import com.riangle.nimbra.model.setPreference
 import com.riangle.nimbra.model.setThemeColors
 import com.riangle.nimbra.model.standardPreferences
 
 /**
  * 08 · Settings · Appearance (iOS: AppearanceSettingsView): the theme (the phone's, light or
- * dark, for the whole app) and its colors, the layout (the size of mail text, the order of a
- * conversation, the subject's line in a list, senders' pictures) and how mail is shown: its
- * original formatting, dark emails, remote images, and when a thread counts as read.
+ * dark, for the whole app) and its colors, the layout (the size of mail text, Inbox type, the
+ * order of a conversation, the subject's line in a list, senders' pictures) and how mail is
+ * shown: its original formatting, dark emails, remote images, and when a thread counts as read.
  */
 @Composable
 fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPage) -> Unit, onBack: () -> Unit) {
@@ -77,6 +79,13 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
                 onSelect = { size -> model.setPreference { it.copy(textSize = size) } },
                 icon = NimbraIcon.Type,
                 divider = false,
+            )
+            MenuRow(
+                stringResource(R.string.inbox_type),
+                selection = state.inboxType,
+                options = InboxType.entries.map { it to stringResource(it.label) },
+                onSelect = { model.setInboxType(it) },
+                icon = NimbraIcon.Star,
             )
             ToggleRow(
                 stringResource(R.string.newest_message_first), preferences.newestFirst,

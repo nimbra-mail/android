@@ -12,6 +12,7 @@ import com.riangle.nimbra.core.OutgoingFile
 import com.riangle.nimbra.core.OutgoingMessage
 import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.ReplyRef
+import com.riangle.nimbra.core.SignatureInfo
 import com.riangle.nimbra.engine.EngineFunctions
 import java.util.concurrent.atomic.AtomicLong
 
@@ -32,9 +33,26 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
     data class Signature(
         /** The account's signature it is, when known (a reopened draft's may not be). */
         val id: String?,
-        /** Already cleaned by the engine: safe to show and send. */
+        /**
+         * Already cleaned by the engine: safe to show and send. Edited for this message alone,
+         * it is what the editor's page kept of it (`ComposeEditor`).
+         */
         val html: String,
-    )
+        /**
+         * The saved signature's HTML it started as, so an edit for this message can be told
+         * and reset; null when unknown (a reopened draft's).
+         */
+        val saved: String? = null,
+    ) {
+        /** One of the account's signatures, as saved. */
+        constructor(info: SignatureInfo) : this(info.id, info.html, info.html)
+
+        /** Edited for this message: no longer the saved signature it came from (which stays as it is in Settings). */
+        val isEdited: Boolean get() = saved != null && saved != html
+
+        /** The saved signature again, in place of the one edited for this message. */
+        val reset: Signature get() = Signature(id, saved ?: html, saved)
+    }
 
     /** A file attached from this phone. Each is its own, even with the same name and bytes. */
     class File(val name: String, val mime: String, val bytes: ByteArray) {

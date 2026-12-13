@@ -146,7 +146,7 @@ class MailboxesTest {
         var state = model.state.value
         assertTrue(state.isInboxMerged)
         assertEquals(ListingKey.allInboxes, state.inboxKey)
-        assertEquals(listOf("launch", "payout", "audit", "offsite", "issues", "moodboard"), state.inboxListing?.threads?.map { it.id })
+        assertEquals(listOf("launch", "payout", "audit", "offsite", "issues", "website", "moodboard"), state.inboxListing?.threads?.map { it.id })
         assertEquals(3, state.unreadCount(null))
 
         // A category lists every Gmail account's.

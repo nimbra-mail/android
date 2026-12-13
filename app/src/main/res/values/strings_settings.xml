@@ -201,4 +201,22 @@
     <string name="visit_website">Visit website</string>
     <string name="privacy">Privacy</string>
     <string name="terms">Terms</string>
+
+    <!-- Swipe Actions (iOS: SettingsView) -->
+    <string name="swipe_actions_header">SWIPE ACTIONS</string>
+    <string name="swipe_right">Swipe right</string>
+    <string name="swipe_left">Swipe left</string>
+    <string name="full_swipe_left">Full swipe left</string>
+    <string name="full_swipe_note">A full swipe runs the button at the edge.</string>
+    <string name="swipe_choice_none">None</string>
+    <string name="swipe_choice_done">Done</string>
+    <string name="swipe_choice_snooze">Snooze</string>
+    <string name="swipe_choice_trash">Trash</string>
+    <string name="swipe_choice_read">Read</string>
+    <string name="swipe_choice_star">Star</string>
+
+    <!-- Appearance › Inbox type -->
+    <string name="inbox_type">Inbox type</string>
+    <string name="inbox_type_default">Default</string>
+    <string name="inbox_type_starred_first">Starred first</string>
 </resources>

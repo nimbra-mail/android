@@ -35,6 +35,7 @@ import com.riangle.nimbra.model.addAccountFromSettings
 import com.riangle.nimbra.model.closeSettings
 import com.riangle.nimbra.model.sendNewMessagesFrom
 import com.riangle.nimbra.model.setPreference
+import com.riangle.nimbra.model.setSwipes
 import com.riangle.nimbra.model.settingsClosed
 import com.riangle.nimbra.model.showBlocked
 import com.riangle.nimbra.model.unblockAddress
@@ -157,6 +158,7 @@ private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController
                     addAccount = { model.addAccountFromSettings() },
                     sendFrom = { model.sendNewMessagesFrom(it) },
                     setPreference = { model.setPreference(it) },
+                    setSwipes = { model.setSwipes(it) },
                 ),
             )
         }

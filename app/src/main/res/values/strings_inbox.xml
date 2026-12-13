@@ -19,4 +19,8 @@
     <string name="checking_mail">Checking mail</string>
     <string name="n_new">%1$d new</string>
     <string name="up_to_date">Up to date</string>
+
+    <!-- Starred first (Settings › Appearance › Inbox type) -->
+    <string name="group_starred">STARRED</string>
+    <string name="group_everything_else">EVERYTHING ELSE</string>
 </resources>

@@ -144,6 +144,10 @@ data class AppState(
     val scheduledSends: Map<String, List<ScheduledSend>> = emptyMap(),
     /** The colors picked in Settings › Appearance › Colors, on the side [appearance] picks. */
     val themeColors: ThemeColors = ThemeColors.Nimbra,
+    /** What a swipe on a thread's row does (Settings › Swipe Actions), kept on this phone. */
+    val swipes: Swipes = Swipes.standard,
+    /** Settings › Appearance › Inbox type: Starred first puts the starred threads above the rest. */
+    val inboxType: InboxType = InboxType.Standard,
     /** 08 · Settings is up (the account menu or Mailboxes opened it), and where it opened. */
     val showsSettings: Boolean = false,
     val settingsOpening: SettingsOpening = SettingsOpening.Home,
@@ -247,6 +251,8 @@ class AppModel(
         AppState(
             appearance = device.settings.appearance,
             themeColors = device.settings.themeColors,
+            swipes = device.settings.swipes,
+            inboxType = device.settings.inboxType,
             settings = SettingsState(usageCounts = device.settings.usageCounts),
         ),
     )

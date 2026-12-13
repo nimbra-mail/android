@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.SwipeAction
 import com.riangle.nimbra.design.SwipeRole
@@ -24,11 +25,12 @@ import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.DeleteOutcome
 import com.riangle.nimbra.model.LabelRequest
+import com.riangle.nimbra.model.SwipeButtonKind
+import com.riangle.nimbra.model.Swipes
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.deleteForever
 import com.riangle.nimbra.model.functions
 import com.riangle.nimbra.model.grantFullAccessThenDelete
-import com.riangle.nimbra.model.isInboxLike
 import com.riangle.nimbra.model.markDone
 import com.riangle.nimbra.model.markDoneFromThread
 import com.riangle.nimbra.model.markRead
@@ -42,54 +44,72 @@ import com.riangle.nimbra.model.trash
 import kotlinx.coroutines.launch
 
 /**
- * The swipes on a thread's row, as the thread's own bar has them (iOS: ThreadSwipes and
- * MailboxThreadLink), by the mailbox listed: in an inbox Done to the right (a full swipe marks
- * it done), Snooze then Trash to the left (a full swipe trashes it); elsewhere Trash alone;
- * in Trash, Delete forever, which asks first and never runs on a full swipe. Done and Trash
- * show the Undo toast, as from the open thread. [openRow] is the one row open in the lists;
- * [menu] is what a mailbox's rows' long-press menu does.
+ * The swipes on a thread's row, as chosen in Settings › Swipe Actions ([Swipes], iOS:
+ * ThreadSwipes): Done to the right, Snooze then Trash to the left unless chosen; a full swipe
+ * runs the outermost. Each reads for the mailbox listed ([Swipes.buttons]): Done as Move to
+ * inbox in Done, Spam and Trash, Snooze in an inbox only, and in Trash, Trash as Delete
+ * forever, which asks first and never runs on a full swipe. Done and Trash show the Undo
+ * toast, as from the open thread. [openRow] is the one row open in the lists; [settings] the
+ * swipes as Settings keeps them; [menu] is what a mailbox's rows' long-press menu does.
  */
 class ThreadSwipes(
     val openRow: MutableState<String?>,
+    val settings: MutableState<Swipes>,
     private val done: (ThreadKey) -> Unit,
     private val snooze: (ThreadKey) -> Unit,
     private val trash: (ThreadKey) -> Unit,
     private val deleteForever: (ThreadKey) -> Unit,
     val menu: ThreadRowActions,
 ) {
-    /** Done, in an inbox (its account's, a Split Inbox category, or All inboxes). */
+    /** A row's buttons each way, and whether a full swipe runs the outermost. */
+    data class Row(
+        val leading: List<SwipeAction>,
+        val trailing: List<SwipeAction>,
+        val fullSwipeLeading: Boolean,
+        val fullSwipeTrailing: Boolean,
+    )
+
+    /** The swipes of [row]'s row ([key]) in [mailbox]. */
     @Composable
-    fun leading(key: ThreadKey, mailbox: Mailbox = Mailbox.Inbox): List<SwipeAction> {
-        if (!mailbox.isInboxLike) return emptyList()
-        return listOf(
-            SwipeAction("done", NimbraIcon.Done, stringResource(R.string.swipe_done), stringResource(R.string.swipe_mark_done), SwipeRole.Done) { done(key) },
+    fun row(row: ThreadRow, key: ThreadKey, mailbox: Mailbox = Mailbox.Inbox): Row {
+        val swipes = settings.value
+        fun kinds(right: Boolean) = swipes.buttons(right, mailbox, isUnread = row.unread, isStarred = row.starred)
+        val leading = kinds(true)
+        val trailing = kinds(false)
+        return Row(
+            leading = leading.map { action(it, key) },
+            trailing = trailing.map { action(it, key) },
+            fullSwipeLeading = Swipes.fullSwipes(leading, towardsRight = true),
+            fullSwipeTrailing = Swipes.fullSwipes(trailing, towardsRight = false),
         )
     }
 
-    /** Snooze and Trash in an inbox, Trash elsewhere, Delete forever in Trash. */
+    /** One button: the word under its icon, and its full name for TalkBack, as the Mac's. */
     @Composable
-    fun trailing(key: ThreadKey, mailbox: Mailbox = Mailbox.Inbox): List<SwipeAction> {
-        if (mailbox == Mailbox.Trash) {
-            return listOf(
-                SwipeAction("delete", NimbraIcon.Trash, stringResource(R.string.swipe_delete), stringResource(R.string.delete_forever), SwipeRole.Destructive) {
-                    deleteForever(key)
-                },
-            )
-        }
-        val trash = SwipeAction("trash", NimbraIcon.Trash, stringResource(R.string.swipe_trash), stringResource(R.string.move_to_trash), SwipeRole.Destructive) { trash(key) }
-        if (!mailbox.isInboxLike) return listOf(trash)
-        return listOf(
-            SwipeAction("snooze", NimbraIcon.Clock, stringResource(R.string.swipe_snooze), stringResource(R.string.swipe_snooze_more), SwipeRole.Snooze) { snooze(key) },
-            trash,
-        )
+    private fun action(kind: SwipeButtonKind, key: ThreadKey): SwipeAction = when (kind) {
+        SwipeButtonKind.Done ->
+            SwipeAction("done", NimbraIcon.Done, stringResource(R.string.swipe_done), stringResource(R.string.swipe_mark_done), SwipeRole.Done) { done(key) }
+        SwipeButtonKind.MoveToInbox ->
+            SwipeAction("inbox", NimbraIcon.Inbox, stringResource(R.string.swipe_inbox), stringResource(R.string.row_move_to_inbox), SwipeRole.Done) { menu.moveToInbox(key) }
+        SwipeButtonKind.Snooze ->
+            SwipeAction("snooze", NimbraIcon.Clock, stringResource(R.string.swipe_snooze), stringResource(R.string.swipe_snooze_more), SwipeRole.Snooze) { snooze(key) }
+        SwipeButtonKind.Trash ->
+            SwipeAction("trash", NimbraIcon.Trash, stringResource(R.string.swipe_trash), stringResource(R.string.move_to_trash), SwipeRole.Destructive) { trash(key) }
+        SwipeButtonKind.DeleteForever ->
+            SwipeAction("delete", NimbraIcon.Trash, stringResource(R.string.swipe_delete), stringResource(R.string.delete_forever), SwipeRole.Destructive) { deleteForever(key) }
+        SwipeButtonKind.Read ->
+            SwipeAction("read", NimbraIcon.MailOpen, stringResource(R.string.swipe_read), stringResource(R.string.swipe_mark_read), SwipeRole.Read) { menu.markRead(key) }
+        SwipeButtonKind.Unread ->
+            SwipeAction("read", NimbraIcon.MailDot, stringResource(R.string.swipe_unread), stringResource(R.string.swipe_mark_unread), SwipeRole.Read) { menu.markUnread(key) }
+        SwipeButtonKind.Star ->
+            SwipeAction("star", NimbraIcon.Star, stringResource(R.string.swipe_star), stringResource(R.string.swipe_star), SwipeRole.Star) { menu.toggleStar(key) }
+        SwipeButtonKind.Unstar ->
+            SwipeAction("star", NimbraIcon.StarMinus, stringResource(R.string.swipe_unstar), stringResource(R.string.remove_star), SwipeRole.Star) { menu.toggleStar(key) }
     }
 
     companion object {
         /** The row's key in [openRow]: its account and thread, apart. */
         fun key(thread: ThreadKey): String = "${thread.accountId}\u001F${thread.threadId}"
-
-        /** Delete forever asks first: never on a full swipe. */
-        fun fullSwipeTrailing(mailbox: Mailbox): Boolean = mailbox != Mailbox.Trash
     }
 }
 
@@ -103,6 +123,9 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val openRow = remember { mutableStateOf<String?>(null) }
+    // As Settings keeps them: a change there shows on every row at once.
+    val settings = remember { mutableStateOf(state.swipes) }
+    settings.value = state.swipes
     var snoozing by remember { mutableStateOf<ThreadKey?>(null) }
     var deleting by remember { mutableStateOf<ThreadKey?>(null) }
     var needsAccess by remember { mutableStateOf<ThreadKey?>(null) }
@@ -133,6 +156,7 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
     return remember(model) {
         ThreadSwipes(
             openRow = openRow,
+            settings = settings,
             done = { scope.launch { model.markDoneFromThread(it) } },
             snooze = { snoozing = it },
             trash = { scope.launch { model.trash(it) } },

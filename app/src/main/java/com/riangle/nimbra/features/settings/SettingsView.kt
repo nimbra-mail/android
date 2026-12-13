@@ -42,6 +42,8 @@ import com.riangle.nimbra.design.SheetLeading
 import com.riangle.nimbra.design.ToggleRow
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.CheckInterval
+import com.riangle.nimbra.model.SwipeChoice
+import com.riangle.nimbra.model.Swipes
 import com.riangle.nimbra.model.UndoSendDelay
 import com.riangle.nimbra.model.displayName
 import com.riangle.nimbra.model.standardPreferences
@@ -53,12 +55,14 @@ class SettingsActions(
     val addAccount: () -> Unit,
     val sendFrom: (String) -> Unit,
     val setPreference: (change: (com.riangle.nimbra.core.Preferences) -> com.riangle.nimbra.core.Preferences) -> Unit,
+    /** Settings › Swipe Actions, kept on this phone. */
+    val setSwipes: (Swipes) -> Unit,
 )
 
 /**
  * 08 · Settings (iOS: SettingsView): the accounts, how mail is checked, notifications and
- * blocked senders, composing (the account new messages come from, undo send, quoting),
- * appearance, privacy and security, and About.
+ * blocked senders, composing (the account new messages come from, undo send, quoting), the
+ * swipe actions, appearance, privacy and security, and About.
  */
 @Composable
 fun SettingsView(state: AppState, actions: SettingsActions) {
@@ -128,6 +132,36 @@ fun SettingsView(state: AppState, actions: SettingsActions) {
             )
         }
         if (choosesFrom) GroupFootnote(stringResource(R.string.send_from_footnote))
+
+        // Swipe Actions, as on the Mac: what a swipe across a conversation's row does.
+        SettingsHeader(stringResource(R.string.swipe_actions_header))
+        GroupCard {
+            val swipes = state.swipes
+            val choices = SwipeChoice.entries.map { it to stringResource(it.label) }
+            MenuRow(
+                stringResource(R.string.swipe_right),
+                selection = swipes.right,
+                options = choices,
+                onSelect = { actions.setSwipes(swipes.copy(right = it)) },
+                icon = NimbraIcon.Next,
+                divider = false,
+            )
+            MenuRow(
+                stringResource(R.string.swipe_left),
+                selection = swipes.left,
+                options = choices,
+                onSelect = { actions.setSwipes(swipes.copy(left = it)) },
+                icon = NimbraIcon.Back,
+            )
+            MenuRow(
+                stringResource(R.string.full_swipe_left),
+                selection = swipes.leftFull,
+                options = choices,
+                onSelect = { actions.setSwipes(swipes.copy(leftFull = it)) },
+                icon = NimbraIcon.Zap,
+            )
+        }
+        GroupFootnote(stringResource(R.string.full_swipe_note))
 
         SettingsHeader(stringResource(R.string.app_header))
         GroupCard {

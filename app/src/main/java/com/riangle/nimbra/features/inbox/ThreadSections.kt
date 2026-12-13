@@ -1,5 +1,6 @@
 package com.riangle.nimbra.features.inbox
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
@@ -28,13 +29,14 @@ import com.riangle.nimbra.model.ThreadKey
 
 /**
  * Threads under their overlines (TODAY and EARLIER in an inbox, and as [groups] has them in
- * the other mailboxes), each row opening its thread. [labels] names a row's own labels,
- * [pill] and [time] are what a list puts on its rows instead. With [swipes], each row swipes
- * as [mailbox] has it (Done, Snooze and Trash in an inbox); [menu], a mailbox's list's, is
- * each row's long-press menu. Both are TalkBack's actions on the row too. [accountOf] says
- * which account a row's thread is in. [inDrafts]
- * shows only what drafts say, without their quotes. [ownCopies]:
- * Sent or Drafts, whose rows show the user's own picture.
+ * the other mailboxes), each row opening its thread. With [starred] (the Inbox with Starred
+ * first), those under STARRED above the groups, which go under EVERYTHING ELSE. [labels]
+ * names a row's own labels, [pill] and [time] are what a list puts on its rows instead. With
+ * [swipes], each row swipes as chosen in Settings, as [mailbox] has it ([Swipes.buttons]);
+ * [menu], a mailbox's list's, is each row's long-press menu. Both are TalkBack's actions on
+ * the row too. [accountOf] says which account a row's thread is in. [inDrafts] shows only
+ * what drafts say, without their quotes. [ownCopies]: Sent or Drafts, whose rows show the
+ * user's own picture.
  */
 fun LazyListScope.threadSections(
     groups: List<ThreadGroup>,
@@ -48,56 +50,67 @@ fun LazyListScope.threadSections(
     accountOf: (ThreadRow) -> String = { it.accountId.orEmpty() },
     inDrafts: Boolean = false,
     ownCopies: Boolean = false,
+    starred: List<ThreadRow>? = null,
 ) {
+    fun rows(threads: List<ThreadRow>) = items(threads, key = { "${it.accountId}/${it.id}" }, contentType = { "row" }) { row ->
+        // Beside the thread (tablet, foldable): the thread shown there is highlighted.
+        val selection = LocalThreadSelection.current
+        val inset = LocalListInset.current
+        val key = ThreadKey(accountOf(row), row.id)
+        val swiped = swipes?.row(row, key, mailbox)
+        val leading = swiped?.leading.orEmpty()
+        val trailing = swiped?.trailing.orEmpty()
+        val items = menu?.invoke(row, key).orEmpty()
+        var menuOpen by remember { mutableStateOf(false) }
+        val actions = rowActions(items, leading + trailing)
+        val view = @Composable {
+            Box {
+                ThreadRowView(
+                    row = row,
+                    onClick = { onOpen(row) },
+                    labels = labels(row),
+                    pill = pill?.invoke(row),
+                    time = time?.invoke(row),
+                    inDrafts = inDrafts,
+                    isSelected = selection?.let { it.selected == key },
+                    inset = inset,
+                    ownCopies = ownCopies,
+                    onLongClick = if (items.isEmpty()) null else ({ menuOpen = true }),
+                    actions = actions,
+                )
+                if (items.isNotEmpty()) ThreadRowMenu(menuOpen, { menuOpen = false }, items)
+            }
+        }
+        if (swipes == null || swiped == null) {
+            view()
+        } else {
+            SwipeActionsRow(
+                id = ThreadSwipes.key(key),
+                openRow = swipes.openRow,
+                leading = leading,
+                trailing = trailing,
+                fullSwipeLeading = swiped.fullSwipeLeading,
+                fullSwipeTrailing = swiped.fullSwipeTrailing,
+                // The row offers them to TalkBack, with its menu's.
+                announcesActions = false,
+                modifier = Modifier.animateItem(),
+                content = view,
+            )
+        }
+    }
+
+    if (starred != null) {
+        item(key = "header-starred", contentType = "header") { SectionHeaderRow(R.string.group_starred) }
+        rows(starred)
+        if (groups.isNotEmpty()) {
+            item(key = "header-everything-else", contentType = "header") { SectionHeaderRow(R.string.group_everything_else) }
+        }
+    }
     for (group in groups) {
         item(key = "header-${group.title}", contentType = "header") {
-            SectionHeaderRow(group.title)
+            SectionHeaderRow(group.title.text())
         }
-        items(group.threads, key = { "${it.accountId}/${it.id}" }, contentType = { "row" }) { row ->
-            // Beside the thread (tablet, foldable): the thread shown there is highlighted.
-            val selection = LocalThreadSelection.current
-            val inset = LocalListInset.current
-            val key = ThreadKey(accountOf(row), row.id)
-            val leading = swipes?.leading(key, mailbox).orEmpty()
-            val trailing = swipes?.trailing(key, mailbox).orEmpty()
-            val items = menu?.invoke(row, key).orEmpty()
-            var menuOpen by remember { mutableStateOf(false) }
-            val actions = rowActions(items, leading + trailing)
-            val view = @Composable {
-                Box {
-                    ThreadRowView(
-                        row = row,
-                        onClick = { onOpen(row) },
-                        labels = labels(row),
-                        pill = pill?.invoke(row),
-                        time = time?.invoke(row),
-                        inDrafts = inDrafts,
-                        isSelected = selection?.let { it.selected == key },
-                        inset = inset,
-                        ownCopies = ownCopies,
-                        onLongClick = if (items.isEmpty()) null else ({ menuOpen = true }),
-                        actions = actions,
-                    )
-                    if (items.isNotEmpty()) ThreadRowMenu(menuOpen, { menuOpen = false }, items)
-                }
-            }
-            if (swipes == null) {
-                view()
-            } else {
-                SwipeActionsRow(
-                    id = ThreadSwipes.key(key),
-                    openRow = swipes.openRow,
-                    leading = leading,
-                    trailing = trailing,
-                    fullSwipeLeading = true,
-                    fullSwipeTrailing = ThreadSwipes.fullSwipeTrailing(mailbox),
-                    // The row offers them to TalkBack, with its menu's.
-                    announcesActions = false,
-                    modifier = Modifier.animateItem(),
-                    content = view,
-                )
-            }
-        }
+        rows(group.threads)
     }
 }
 
@@ -123,8 +136,8 @@ private fun rowActions(items: List<RowMenuItem>, swipes: List<SwipeAction>): Lis
 }
 
 @Composable
-private fun SectionHeaderRow(title: ThreadGroup.Title) {
-    SectionHeader(stringResource(title.text()), Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 6.dp))
+private fun SectionHeaderRow(@StringRes title: Int) {
+    SectionHeader(stringResource(title), Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 6.dp))
 }
 
 /** The overline's words. */

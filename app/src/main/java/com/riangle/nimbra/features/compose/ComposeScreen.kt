@@ -117,6 +117,8 @@ import com.riangle.nimbra.model.scheduleSend
 import com.riangle.nimbra.model.send
 import com.riangle.nimbra.model.sendLaterTimes
 import com.riangle.nimbra.model.setFrom
+import com.riangle.nimbra.model.editSignature
+import com.riangle.nimbra.model.resetSignature
 import com.riangle.nimbra.model.setSignature
 import com.riangle.nimbra.model.SettingsOpening
 import com.riangle.nimbra.model.openSettings
@@ -200,6 +202,7 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
             model.composerChanged(composer)
         }
         editor.signatureText = { composer.signatureText = it }
+        editor.signatureEdited = { model.editSignature(it, composer) }
         editor.signatureMenu = { spot ->
             signatureSpot = spot
             scope.launch {
@@ -210,7 +213,7 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
         editor.focused = { isPickingFrom = false }
         editor.ready = {
             editor.load(composer.written, composer.quoted, focus = false)
-            editor.showSignature(composer.signature?.html)
+            editor.showSignature(composer.signature?.html, edited = composer.signature?.isEdited == true)
         }
         if (composer.to.isEmpty() && composer.kind != Composer.Kind.Draft) requesters.getValue(Composer.Field.To).requestFocus()
         when (ComposeDemo.launch) {
@@ -220,7 +223,9 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
             else -> Unit
         }
     }
-    LaunchedEffect(composer.signature) { editor.showSignature(composer.signature?.html) }
+    LaunchedEffect(composer.signature) {
+        editor.showSignature(composer.signature?.html, edited = composer.signature?.isEdited == true)
+    }
     // What is typed in the field with the focus, for the suggestions; while typing goes on, a pause first.
     val query = focused?.let { composer.typing(it) }.orEmpty()
     LaunchedEffect(query, focused) {
@@ -384,6 +389,11 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
             expanded = isPickingSignature,
             signatures = signatures,
             selected = composer.signature?.id,
+            isEdited = composer.signature?.isEdited == true,
+            reset = {
+                isPickingSignature = false
+                model.resetSignature(composer)
+            },
             onDismiss = { isPickingSignature = false },
             pick = { signature ->
                 isPickingSignature = false
@@ -592,8 +602,9 @@ private fun HideCcBcc(modifier: Modifier = Modifier, hide: () -> Unit) {
 }
 
 /**
- * The account's signatures to sign this message with, and No signature, in a menu under the
- * signature that was tapped. The one in use has a check. (iOS: SignatureMenu.)
+ * The account's signatures to sign this message with, Reset to saved signature once it was
+ * edited for this message ([isEdited]), No signature, and New signature, in a menu under the
+ * signature's handle. The one in use has a check. (iOS: SignatureMenu.)
  */
 @Composable
 private fun SignatureAnchor(
@@ -602,6 +613,8 @@ private fun SignatureAnchor(
     expanded: Boolean,
     signatures: List<SignatureInfo>,
     selected: String?,
+    isEdited: Boolean,
+    reset: () -> Unit,
     onDismiss: () -> Unit,
     pick: (SignatureInfo?) -> Unit,
     create: () -> Unit,
@@ -618,6 +631,13 @@ private fun SignatureAnchor(
             val unnamed = stringResource(R.string.signature)
             for (signature in signatures) {
                 CheckedItem(signature.name.ifEmpty { unnamed }, checked = signature.id == selected) { pick(signature) }
+            }
+            if (isEdited) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.reset_to_saved_signature), style = NimbraTextStyle.Body.style, color = NimbraTheme.colors.textPrimary) },
+                    leadingIcon = { Icon(NimbraIcon.Reload, size = 18.dp, tint = NimbraTheme.colors.textPrimary) },
+                    onClick = reset,
+                )
             }
             CheckedItem(stringResource(R.string.no_signature), checked = selected == null) { pick(null) }
             HorizontalDivider(color = NimbraTheme.colors.borderSubtle)

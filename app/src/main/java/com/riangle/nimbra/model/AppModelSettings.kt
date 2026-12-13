@@ -165,6 +165,18 @@ fun AppModel.setThemeColors(colors: ThemeColors) {
     _state.update { it.copy(themeColors = colors) }
 }
 
+/** Settings › Swipe Actions, kept on this phone: every list's rows swipe so at once. */
+fun AppModel.setSwipes(swipes: Swipes) {
+    device.settings.swipes = swipes
+    _state.update { it.copy(swipes = swipes) }
+}
+
+/** Settings › Appearance › Inbox type, kept on this phone. */
+fun AppModel.setInboxType(type: InboxType) {
+    device.settings.inboxType = type
+    _state.update { it.copy(inboxType = type) }
+}
+
 /** Settings › Privacy & Security › Anonymous usage counts. */
 fun AppModel.setUsageCounts(on: Boolean) {
     device.settings.usageCounts = on

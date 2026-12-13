@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.update
 
 // The demo launch's composer and toasts, for screenshots of the 04, 13 and 14 frames (iOS:
 // AppModel+ComposeDemo.swift). Debug builds only: `--es compose new|reply|attachments|
-// suggestions|from|from-alias|send-later`, `--es toast undo|offline` (with `--ez offline true`
+// suggestions|from|from-alias|send-later|signature-edited`, `--es toast undo|offline` (with `--ez offline true`
 // the sample engine is offline: sends wait for the connection).
 
 /** What `--es compose` asks the composer to show at launch. */
@@ -18,7 +18,9 @@ enum class ComposeDemo(val launchName: String) {
     From("from"),
     /** The From menu with the work account's alias picked (13 · Compose · From · Aliases). */
     FromAlias("from-alias"),
-    SendLater("send-later");
+    SendLater("send-later"),
+    /** The signature edited for this message alone: its handle says Edited. */
+    SignatureEdited("signature-edited");
 
     companion object {
         /** The demo asked for at launch; set by the activity in debug builds only. */
@@ -39,10 +41,13 @@ fun AppModel.startComposeDemo(toast: String?) {
             composer.written = "<div>$text</div>"
             composer.text = text
         }
-        composer.signature = Composer.Signature(
-            "sample-signature-work",
-            "<div>Luan Gjokaj</div><div>UX Engineer &amp; Designer</div><div>nimbra.me</div>",
-        )
+        val signature = "<div>Luan Gjokaj</div><div>UX Engineer &amp; Designer</div><div>nimbra.me</div>"
+        composer.signature = Composer.Signature("sample-signature-work", signature, saved = signature)
+        if (demo == ComposeDemo.SignatureEdited) {
+            // The Work signature with its title left out, for this message only.
+            val work = SampleData.signatures[0]
+            composer.signature = Composer.Signature(work).copy(html = work.html.replace("<div>UX Engineer &amp; Designer</div>", ""))
+        }
         if (demo == ComposeDemo.Attachments) {
             composer.files = listOf(
                 Composer.File("Q4-Launch-Plan.pdf", "application/pdf", ByteArray(4_200_000)),

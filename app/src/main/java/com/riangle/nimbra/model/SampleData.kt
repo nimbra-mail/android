@@ -34,6 +34,7 @@ object SampleData {
     val stripe = Person("Stripe", "payouts@stripe.com")
     val linear = Person("Linear", "notifications@linear.app")
     val elena = Person("Elena Brooks", "elena@northwind.studio")
+    val noor = Person("Noor Haddad", "noor@northwind.studio")
 
     /** People the address suggestions offer (13 · Compose · Suggestions). */
     val joana = Person("Joana Silva", "joana@riangle.com")
@@ -120,12 +121,25 @@ object SampleData {
                 ),
             ),
             item(
-                work, "offsite", "Lisbon offsite", SplitCategory.PRIMARY, labels = listOf("Travel"), attachments = true,
+                work, "offsite", "Lisbon offsite", SplitCategory.PRIMARY, labels = listOf("Travel"), attachments = true, starred = true,
                 messages = listOf(
                     message(
                         ana, listOf(me), at(7, 38), "Flights booked. Everyone lands Thursday afternoon, dinner at eight.",
                         files = listOf(SampleFile("Lisbon-Itinerary.pdf", "application/pdf", 320_000u)),
                     ),
+                ),
+            ),
+            // A long conversation: its middle folds into one line (Folding.hidden).
+            item(
+                work, "website", "Website copy, round two", SplitCategory.PRIMARY, labels = listOf("Product"),
+                messages = listOf(
+                    message(mira, listOf(me, jonah), daysAgo(4), "Pasted the new hero line and the three feature blurbs into the doc."),
+                    message(jonah, listOf(mira, me), daysAgo(4, 15), "The second blurb runs long on mobile. Can we cut it to one sentence?"),
+                    message(noor, listOf(mira, jonah, me), daysAgo(3), "Legal is fine with everything except the word \"unlimited\" on pricing."),
+                    message(mira, listOf(jonah, noor, me), daysAgo(3, 16), "Swapped it for \"generous\". Jonah, shorter blurb is in."),
+                    message(me, listOf(mira, jonah, noor), daysAgo(2), "Reads well. One more pass on the download page and we ship it."),
+                    message(jonah, listOf(mira, noor, me), daysAgo(1), "Download page is updated, screenshots too."),
+                    message(mira, listOf(jonah, noor, me), daysAgo(1, 17), "Merged. It goes live with Thursday's deploy, thanks all."),
                 ),
             ),
             item(
@@ -287,6 +301,7 @@ object SampleData {
         labels: List<String> = emptyList(),
         unread: Boolean = false,
         attachments: Boolean = false,
+        starred: Boolean = false,
     ): Item {
         val latest = messages.last()
         val row = ThreadRow(
@@ -299,7 +314,7 @@ object SampleData {
             timestampMs = latest.timestampMs,
             messageCount = messages.size.toUInt(),
             unread = unread,
-            starred = false,
+            starred = starred,
             labels = listOf("INBOX") + listOfNotNull(category?.labelId) + labels.map(::labelId),
             participants = messages.map { it.from.name.substringBefore(' ') }.distinct().joinToString(", "),
             loaded = true,

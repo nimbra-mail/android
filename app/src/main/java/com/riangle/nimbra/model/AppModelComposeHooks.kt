@@ -55,7 +55,7 @@ fun AppModel.startAnswer(answer: Answer, to: ThreadKey) {
         composer.quoted = started.quoted
         composer.kept = started.kept
         composer.reply = started.reply
-        composer.signature = started.signature?.let { Composer.Signature(it.id, it.html) }
+        composer.signature = started.signature?.let { Composer.Signature(it) }
         // From the alias the answered message was sent to, as on the Mac.
         composer.alias = _state.value.account(to.accountId)?.alias(started.from)
         present(composer)

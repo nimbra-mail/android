@@ -148,8 +148,9 @@ fun AppModel.followDraft(saved: SavedDraft, composer: Composer) {
 
 /**
  * Sends the message from another account or one of its aliases (From), with the signature the
- * new address starts with when it had the one the old address starts with (or none). Another
- * address of the same account keeps the draft where it is.
+ * new address starts with when it had the one the old address starts with (or none). One
+ * edited for this message stays, as on the Mac: only choosing another signature replaces it.
+ * Another address of the same account keeps the draft where it is.
  */
 suspend fun AppModel.setFrom(accountId: String, alias: Alias? = null, composer: Composer) {
     val old = composer.from
@@ -158,7 +159,7 @@ suspend fun AppModel.setFrom(accountId: String, alias: Alias? = null, composer: 
     val oldStart = startingSignature(old, oldAlias)
     composer.alias = alias
     composer.from = accountId
-    if (composer.signature == null || composer.signature?.id == oldStart?.id) {
+    if (composer.signature?.isEdited != true && (composer.signature == null || composer.signature?.id == oldStart?.id)) {
         composer.signature = startingSignature(accountId, alias)
     }
     if (old == accountId) {
@@ -183,8 +184,27 @@ suspend fun AppModel.signatures(accountId: String): List<SignatureInfo> =
 
 /** Signs the message with [signature], or with none. */
 fun AppModel.setSignature(signature: SignatureInfo?, composer: Composer) {
-    composer.signature = signature?.let { Composer.Signature(it.id, it.html) }
+    composer.signature = signature?.let { Composer.Signature(it) }
     if (signature == null) composer.signatureText = ""
+    composerChanged(composer)
+}
+
+/**
+ * The signature as edited in the message for it alone ([html] as the editor's page kept it),
+ * the saved one unchanged.
+ */
+fun AppModel.editSignature(html: String, composer: Composer) {
+    val signature = composer.signature ?: return
+    if (signature.html == html) return
+    composer.signature = signature.copy(html = html)
+    composerChanged(composer)
+}
+
+/** The saved signature again, in place of the one edited for this message. */
+fun AppModel.resetSignature(composer: Composer) {
+    val signature = composer.signature ?: return
+    if (!signature.isEdited) return
+    composer.signature = signature.reset
     composerChanged(composer)
 }
 
@@ -194,7 +214,7 @@ fun AppModel.setSignature(signature: SignatureInfo?, composer: Composer) {
  */
 suspend fun AppModel.startingSignature(accountId: String, alias: Alias?): Composer.Signature? {
     val from = alias?.address
-    return engine(accountId) { it.signatureFor(accountId, from) }?.let { Composer.Signature(it.id, it.html) }
+    return engine(accountId) { it.signatureFor(accountId, from) }?.let { Composer.Signature(it) }
 }
 
 // Addresses

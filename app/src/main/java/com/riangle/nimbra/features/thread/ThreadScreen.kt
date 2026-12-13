@@ -163,6 +163,8 @@ fun ThreadScreen(
     var showingAside by remember { mutableStateOf(false) }
     var expanded by remember { mutableStateOf(setOf<String>()) }
     var latestFolded by remember { mutableStateOf(false) }
+    // A long conversation's hidden middle was shown (Folding.hidden).
+    var revealedMiddle by remember { mutableStateOf(false) }
     var downloading by remember { mutableStateOf(setOf<String>()) }
     var labelling by remember { mutableStateOf<LabelRequest?>(null) }
 
@@ -272,6 +274,7 @@ fun ThreadScreen(
                 Messages(
                     model = model, state = state, key = key, thread = thread,
                     expanded = expanded, latestFolded = latestFolded, downloading = downloading,
+                    revealedMiddle = revealedMiddle, revealMiddle = { revealedMiddle = true },
                     setOpen = { message, open ->
                         if (message.id == thread.latest?.id) latestFolded = !open
                         else expanded = if (open) expanded + message.id else expanded - message.id
@@ -442,7 +445,10 @@ private fun More(
     }
 }
 
-/** The conversation: each message one view, folded to a line or open, between hairlines. */
+/**
+ * The conversation: each message one view, folded to a line or open, between hairlines. A long
+ * conversation's middle is one line until it is tapped ([HiddenMessages]).
+ */
 @Composable
 private fun Messages(
     model: AppModel,
@@ -452,6 +458,8 @@ private fun Messages(
     expanded: Set<String>,
     latestFolded: Boolean,
     downloading: Set<String>,
+    revealedMiddle: Boolean,
+    revealMiddle: () -> Unit,
     setOpen: (MailMessage, Boolean) -> Unit,
     follow: (String) -> Unit,
     openFile: (AttachmentInfo) -> Unit,
@@ -495,37 +503,63 @@ private fun Messages(
         )
     }
     val open = Folding.open(thread.messages, expanded, latestFolded)
+    val hidden = thread.messages.slice(Folding.hidden(thread.messages, open, revealedMiddle))
     val shown = Folding.ordered(thread.messages, state.readingOptions.newestFirst)
+    val entries = entries(shown, hidden)
     val drafts = state.isInDrafts(key)
+    fun isOpen(entry: Entry) = entry is Entry.Message && entry.message.id in open
     Column {
-        shown.forEachIndexed { index, message ->
-            val isOpen = message.id in open
-            val afterOpen = index > 0 && shown[index - 1].id in open
-            val beforeLine = index + 1 < shown.size && shown[index + 1].id !in open
-            if (index > 0 && (isOpen || afterOpen)) Spacer(Modifier.height(18.dp))
-            if (!isOpen) HorizontalDivider(color = colors.borderSubtle)
-            MessageView(
-                message = message,
-                sender = shownFrom(message.from, state.ownAddresses, drafts, words),
-                reading = MessageReading(
-                    showsOriginal = state.showsOriginal(message),
-                    loadsImages = state.loadsImages(message, functions),
-                    imageChoices = state.alwaysLoadChoices(message, functions),
-                    textScale = state.readingOptions.textScale,
-                    darkEmails = state.readingOptions.darkEmails,
-                ),
-                actions = actions,
-                downloading = downloading,
-                isOpen = isOpen,
-                toggle = if (Folding.folds(thread.messages)) ({ setOpen(message, !isOpen) }) else null,
-                // A short conversation's folded messages are laid out ahead, so they open at
-                // once; a long one's as they are opened.
-                preloads = shown.size <= PRELOADED_MESSAGES,
-            )
+        entries.forEachIndexed { index, entry ->
+            val entryOpen = isOpen(entry)
+            val afterOpen = index > 0 && isOpen(entries[index - 1])
+            val beforeLine = index + 1 < entries.size && !isOpen(entries[index + 1])
+            if (index > 0 && (entryOpen || afterOpen)) Spacer(Modifier.height(18.dp))
+            if (!entryOpen) HorizontalDivider(color = colors.borderSubtle)
+            when (entry) {
+                is Entry.Hidden -> HiddenMessages(entry.messages, revealMiddle)
+                is Entry.Message -> {
+                    val message = entry.message
+                    MessageView(
+                        message = message,
+                        sender = shownFrom(message.from, state.ownAddresses, drafts, words),
+                        reading = MessageReading(
+                            showsOriginal = state.showsOriginal(message),
+                            loadsImages = state.loadsImages(message, functions),
+                            imageChoices = state.alwaysLoadChoices(message, functions),
+                            textScale = state.readingOptions.textScale,
+                            darkEmails = state.readingOptions.darkEmails,
+                        ),
+                        actions = actions,
+                        downloading = downloading,
+                        isOpen = entryOpen,
+                        toggle = if (Folding.folds(thread.messages)) ({ setOpen(message, !entryOpen) }) else null,
+                        // A short conversation's folded messages are laid out ahead, so they
+                        // open at once; a long one's as they are opened.
+                        preloads = thread.messages.size <= PRELOADED_MESSAGES,
+                    )
+                }
+            }
             // The line after the last of a run closes it.
-            if (!isOpen && !beforeLine) HorizontalDivider(color = colors.borderSubtle)
+            if (!entryOpen && !beforeLine) HorizontalDivider(color = colors.borderSubtle)
         }
     }
+}
+
+/** A place in the conversation: a message, or the line its hidden middle folds into. */
+private sealed interface Entry {
+    data class Message(val message: MailMessage) : Entry
+    data class Hidden(val messages: List<MailMessage>) : Entry
+}
+
+/** The messages as shown, the hidden ones as one line where the first of them would be. */
+private fun entries(shown: List<MailMessage>, hidden: List<MailMessage>): List<Entry> {
+    val ids = hidden.map { it.id }.toSet()
+    val entries = mutableListOf<Entry>()
+    for (message in shown) {
+        if (message.id !in ids) entries.add(Entry.Message(message))
+        else if (entries.none { it is Entry.Hidden }) entries.add(Entry.Hidden(hidden))
+    }
+    return entries
 }
 
 /** The most messages a conversation lays out while folded (each mail view is a web view). */

@@ -30,7 +30,7 @@ class AppModelTest {
         assertTrue(state.inboxHasSplit)
         val listing = state.inboxListing!!
         assertTrue(listing.isFresh)
-        assertEquals(listOf("launch", "payout", "audit", "offsite", "issues"), listing.threads.map { it.id })
+        assertEquals(listOf("launch", "payout", "audit", "offsite", "issues", "website"), listing.threads.map { it.id })
         assertEquals(3, state.unreadCount(null))
     }
 

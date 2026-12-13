@@ -38,6 +38,26 @@ data class ThreadGroup(val title: Title, val threads: List<ThreadRow>) {
             return groups.map { (title, rows) -> ThreadGroup(title, rows) }
         }
 
+        /**
+         * The Inbox's threads as it lists them: with Starred first on (Settings › Appearance)
+         * and a thread starred, the starred ones above the rest without groups, as the Mac
+         * does; otherwise TODAY and EARLIER alone.
+         */
+        fun inbox(
+            threads: List<ThreadRow>,
+            starredFirst: Boolean,
+            now: Instant = Instant.now(),
+            zone: ZoneId = ZoneId.systemDefault(),
+        ): InboxLayout {
+            if (!starredFirst || threads.none { it.starred }) {
+                return InboxLayout(starred = null, groups = group(threads, Kind.Inbox, now = now, zone = zone))
+            }
+            return InboxLayout(
+                starred = threads.filter { it.starred },
+                groups = group(threads.filter { !it.starred }, Kind.Inbox, now = now, zone = zone),
+            )
+        }
+
         private fun title(ms: Long, kind: Kind, now: Instant, zone: ZoneId, locale: Locale): Title {
             val day = Instant.ofEpochMilli(ms).atZone(zone).toLocalDate()
             val today = now.atZone(zone).toLocalDate()
@@ -62,3 +82,10 @@ data class ThreadGroup(val title: Title, val threads: List<ThreadRow>) {
         }
     }
 }
+
+/**
+ * How the Inbox lists its threads ([ThreadGroup.inbox]). [starred]: with Starred first, the
+ * starred threads under STARRED, in the list's order; [groups] are then the rest, under
+ * EVERYTHING ELSE. Null: no sections, the groups are all.
+ */
+data class InboxLayout(val starred: List<ThreadRow>?, val groups: List<ThreadGroup>)

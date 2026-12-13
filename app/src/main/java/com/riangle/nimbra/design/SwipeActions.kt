@@ -67,13 +67,19 @@ enum class SwipeRole {
     /** Snooze: back later. */
     Snooze,
     /** Move to trash, Delete forever. */
-    Destructive;
+    Destructive,
+    /** Mark as read or unread. */
+    Read,
+    /** Star or unstar. */
+    Star;
 
     val tint: Color
         @Composable get() = when (this) {
             Done -> NimbraTheme.colors.accentMint
             Snooze -> NimbraTheme.colors.accentAmber
             Destructive -> NimbraTheme.colors.accentRose
+            Read -> NimbraTheme.colors.accentSky
+            Star -> NimbraTheme.colors.accent
         }
 }
 
