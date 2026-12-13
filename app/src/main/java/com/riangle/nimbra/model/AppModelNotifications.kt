@@ -1,6 +1,7 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.background.MailNotification
+import com.riangle.nimbra.background.NotificationButton
 import com.riangle.nimbra.background.NotificationId
 import com.riangle.nimbra.background.NotificationPermission
 import com.riangle.nimbra.background.NotificationResponder
@@ -39,6 +40,8 @@ data class NotificationsState(
     val isAsking: Boolean = false,
     /** The thread a tapped notification opens; the Inbox opens it and clears it. */
     val notifiedThread: ThreadKey? = null,
+    /** The buttons new-mail notifications show, as chosen in Settings. */
+    val buttons: List<NotificationButton> = NotificationButton.standard,
 )
 
 private fun AppModel.updateNotifications(change: (NotificationsState) -> NotificationsState) =
@@ -49,7 +52,17 @@ private fun AppModel.updateNotifications(change: (NotificationsState) -> Notific
 /** Reads again whether Android lets Nimbra notify, and the per-account switches. */
 internal suspend fun AppModel.loadNotificationSettings() {
     val permission = upkeep.notifier.permission()
-    updateNotifications { it.copy(permission = permission, muted = upkeep.store.muted) }
+    updateNotifications { it.copy(permission = permission, muted = upkeep.store.muted, buttons = upkeep.store.buttons) }
+}
+
+/**
+ * Shows [button] on new-mail notifications, or not: kept, for the next one to show (Android
+ * gives each notification its buttons as it is posted).
+ */
+fun AppModel.setNotificationButton(button: NotificationButton, on: Boolean) {
+    val buttons = NotificationButton.setting(button, on, upkeep.store.buttons)
+    upkeep.store.buttons = buttons
+    updateNotifications { it.copy(buttons = buttons) }
 }
 
 /** "Turn on notifications" (16 · Ask): the system's prompt; allowed, the badge follows at once. */
@@ -310,7 +323,7 @@ fun AppModel.openNotification(id: String, subject: String) {
 fun AppModel.notifiedThreadShown() = updateNotifications { it.copy(notifiedThread = null) }
 
 /**
- * Done or Mark as read on a notification, without opening the app, or a tap that opens its
+ * Done, Mark as read or Delete on a notification, without opening the app, or a tap that opens its
  * thread. A snooze that is due is brought back first, so Done leaves it done rather than
  * snoozed. [subject] is the thread's as the notification showed it.
  */
@@ -321,7 +334,7 @@ suspend fun AppModel.answerNotification(id: String, action: String, subject: Str
     val thread = about.thread ?: return
     val key = ThreadKey(about.account, thread)
     when (action) {
-        NotificationResponder.DONE, NotificationResponder.MARK_READ -> {
+        NotificationResponder.DONE, NotificationResponder.MARK_READ, NotificationResponder.TRASH -> {
             engine(about.account) { engine ->
                 try {
                     engine.wakeDue(about.account)
@@ -329,12 +342,12 @@ suspend fun AppModel.answerNotification(id: String, action: String, subject: Str
                     // Nothing due, or it cannot be brought back now: the change still goes.
                 }
             }
-            // As the thread's own Done and Mark as read: shown at once, put back when refused,
-            // and the notification taken away once made (`act`).
-            val outcome = if (action == NotificationResponder.DONE) {
-                act(key, ThreadAction.DONE, removes = true)
-            } else {
-                act(key, ThreadAction.MARK_READ) { it.copy(unread = false) }
+            // As the thread's own Done, Mark as read and Trash: shown at once, put back when
+            // refused, and the notification taken away once made (`act`).
+            val outcome = when (action) {
+                NotificationResponder.DONE -> act(key, ThreadAction.DONE, removes = true)
+                NotificationResponder.TRASH -> act(key, ThreadAction.TRASH, removes = true)
+                else -> act(key, ThreadAction.MARK_READ) { it.copy(unread = false) }
             }
             if (outcome == null) return
             upkeep.notifier.withdraw(listOf(id))

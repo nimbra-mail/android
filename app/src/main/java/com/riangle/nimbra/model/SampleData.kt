@@ -92,9 +92,10 @@ object SampleData {
                 labels = listOf("Needs reply", "Product", "Due Fri"), unread = true, attachments = true,
                 messages = listOf(
                     message(mira, listOf(me, jonah), daysAgo(2), "First pass of the deck. Timeline still says Nov 28, fixing now."),
-                    message(jonah, listOf(mira, me), daysAgo(1), "Numbers look right to me. Looping Luan in for final sign-off."),
+                    // New since the thread was last read: it opens on these (`Folding.opening`).
+                    message(jonah, listOf(mira, me), daysAgo(1), "Numbers look right to me. Looping Luan in for final sign-off.", unread = true),
                     message(
-                        mira, listOf(me, jonah), at(9, 41),
+                        mira, listOf(me, jonah), at(9, 41), unread = true, body =
                         "Hi Luan,\n\nFinal deck is attached with the updated timeline. We pushed the public launch to " +
                             "December 9, so the new onboarding flow gets one more round of testing.\n\nTwo things before " +
                             "Friday: the pricing tiers on slide 14, and a date for the press embargo.",
@@ -108,7 +109,7 @@ object SampleData {
                 work, "payout", "November payout", SplitCategory.UPDATES, unread = true,
                 messages = listOf(
                     message(
-                        stripe, listOf(me), at(9, 12), "€24,180.00 arrives Nov 22 in your account ending 4421.",
+                        stripe, listOf(me), at(9, 12), "€24,180.00 arrives Nov 22 in your account ending 4421.", unread = true,
                         html = payoutHtml, blocks = payoutBlocks, unsubscribe = "https://example.com/unsubscribe",
                     ),
                 ),
@@ -117,7 +118,7 @@ object SampleData {
                 work, "audit", "Component audit", SplitCategory.PRIMARY, unread = true,
                 messages = listOf(
                     message(elena, listOf(jonah), daysAgo(1), "Can you look at the menus before the review?"),
-                    message(jonah, listOf(me), at(8, 47), "Two edge cases with focus rings in dark mode, and the menu spacing."),
+                    message(jonah, listOf(me), at(8, 47), "Two edge cases with focus rings in dark mode, and the menu spacing.", unread = true),
                 ),
             ),
             item(
@@ -125,7 +126,11 @@ object SampleData {
                 messages = listOf(
                     message(
                         ana, listOf(me), at(7, 38), "Flights booked. Everyone lands Thursday afternoon, dinner at eight.",
-                        files = listOf(SampleFile("Lisbon-Itinerary.pdf", "application/pdf", 320_000u)),
+                        files = listOf(
+                            SampleFile("Lisbon-Itinerary.pdf", "application/pdf", 320_000u),
+                            // A calendar invitation: Add to Calendar (`CalendarInvite`).
+                            SampleFile("Offsite-dinner.ics", "text/calendar", 1_000u),
+                        ),
                     ),
                 ),
             ),
@@ -189,6 +194,7 @@ object SampleData {
 
     val tap = Person("TAP Air Portugal", "booking@flytap.com")
     val airbnb = Person("Airbnb", "automated@airbnb.com")
+    val prize = Person("Rewards Desk", "rewards@prize-desk.example")
 
     /** Each account's labels, in Gmail's order (by name) as 15 · Labels lists them. */
     val labels: Map<String, List<String>> = mapOf(
@@ -205,12 +211,12 @@ object SampleData {
     /** A label's id, as the sample engine names it (Gmail's are opaque, `Label_…`). */
     fun labelId(name: String) = "Label_$name"
 
-    /** A sample thread kept in one mailbox other than the inbox: Drafts, Sent or Done. */
+    /** A sample thread kept in one mailbox other than the inbox: Drafts, Sent, Done, Trash or Spam. */
     data class Filed(val item: Item, val mailbox: Mailbox)
 
     /**
-     * Drafts, sent mail with reminders on it, and Done. In Sent and Drafts the row names who
-     * it is to, as the engine's rows do.
+     * Drafts, sent mail with reminders on it, Done, Trash and Spam. In Sent and Drafts the row
+     * names who it is to, as the engine's rows do.
      */
     fun filed(today: LocalDate = LocalDate.now(), zone: ZoneId = ZoneId.systemDefault()): List<Filed> {
         fun at(days: Long, hour: Int, minute: Int = 0) =
@@ -250,6 +256,11 @@ object SampleData {
                 "Lisbon, December 3. Check-in opens 36 hours before you fly.", at(3, 10), Mailbox.Done, listOf("Travel")),
             filed(personal, "airbnb", "Reservation confirmed", airbnb,
                 "Alfama loft, December 3 to 6. Your host is In\u00eas.", at(8, 10), Mailbox.Done, listOf("Travel")),
+            // Search's Trash and Spam switch finds these.
+            filed(work, "trash-launch", "Q4 launch plan, first draft", mira,
+                "The first pass at the deck. Superseded by the final one.", at(9, 15), Mailbox.Trash),
+            filed(work, "spam-prize", "Your Q4 launch reward is waiting", prize,
+                "Claim your reward before Friday. Click the link to confirm your details.", at(2, 4, 12), Mailbox.Spam),
         )
     }
 
@@ -336,6 +347,7 @@ object SampleData {
         blocks: List<TextBlock> = emptyList(),
         unsubscribe: String? = null,
         files: List<SampleFile> = emptyList(),
+        unread: Boolean = false,
     ): MailMessage {
         val id = "<$timestampMs@sample.nimbra>"
         // What the user wrote is the account's own copy (its Sent or Drafts), with no check.
@@ -360,6 +372,7 @@ object SampleData {
             unsubscribe = unsubscribe,
             authenticity = if (own) Authenticity.UNKNOWN else Authenticity.PASS,
             ownCopy = own,
+            unread = unread,
         )
     }
 }

@@ -217,7 +217,27 @@ class SampleEngine(
             }
             else -> others.filter { it.mailbox == mailbox }.map { it.item }
         }
-        threads.map { labelling.row(accountId, it.row) }.sortedByDescending { it.timestampMs }
+        val places = others.associate { it.item.row.id to it.mailbox }
+        threads.map { row(accountId, it, places[it.row.id]) }.sortedByDescending { it.timestampMs }
+    }
+
+    /**
+     * A thread's row with its labels; [filedIn] is the mailbox a filed thread is in (out of the
+     * inbox), whose label it has instead of INBOX, as the engine's rows do (none for Done).
+     */
+    private fun row(accountId: String, item: SampleData.Item, filedIn: Mailbox?): ThreadRow {
+        val row = labelling.row(accountId, item.row)
+        if (filedIn == null) return row
+        return row.copy(labels = listOfNotNull(systemLabel(filedIn)) + row.labels.filter { it != "INBOX" })
+    }
+
+    /** The label the engine gives a thread in a mailbox out of the inbox (none for Done). */
+    private fun systemLabel(mailbox: Mailbox): String? = when (mailbox) {
+        Mailbox.Sent -> "SENT"
+        Mailbox.Drafts -> "DRAFT"
+        Mailbox.Trash -> "TRASH"
+        Mailbox.Spam -> "SPAM"
+        else -> null
     }
 
     override fun refreshMailbox(accountId: String, mailbox: Mailbox): ThreadPage {
@@ -302,12 +322,27 @@ class SampleEngine(
 
     // Search and People (iOS: SampleEngine.swift's search, SampleEngine+People.swift)
 
+    /**
+     * Every word in the sender, subject or text; a `with:` word, the address among who the mail
+     * is from, to or copied to; `from:` the sender, `subject:` a word of the subject. Sent and
+     * Done are searched too, Trash and Spam only with `in:anywhere`.
+     */
     override fun search(accountId: String, query: String, page: String?, limit: UInt): ThreadPage {
-        account(accountId)
-        val rows = items
-            .filter { it.account.id == accountId && SampleLabelling.matches(it.thread, it.row.subject, query) }
-            .sortedByDescending { it.row.timestampMs }
-            .map { labelling.row(accountId, it.row) }
+        val me = account(accountId).email
+        val all = query.split(Regex("\\s+")).filter { it.isNotEmpty() }
+        // `in:anywhere` (core 0.1.65): Trash and Spam too.
+        val anywhere = all.any { it.lowercase() == SearchAnywhere.WORD }
+        val words = all.filter { it.lowercase() != SearchAnywhere.WORD }
+        val rows = synchronized(lock) {
+            val inboxes = items.map { it to null }
+            val others = filed
+                .filter { it.mailbox != Mailbox.Drafts && (anywhere || (it.mailbox != Mailbox.Trash && it.mailbox != Mailbox.Spam)) }
+                .map { it.item to it.mailbox }
+            (inboxes + others)
+                .filter { (item, _) -> item.account.id == accountId && SampleLabelling.matches(item.thread, item.row, words, me) }
+                .sortedByDescending { (item, _) -> item.row.timestampMs }
+                .map { (item, filedIn) -> row(accountId, item, filedIn) }
+        }
         return ThreadPage(rows, null)
     }
 
@@ -362,9 +397,9 @@ class SampleEngine(
 
     // Reading (files, Preferences)
 
-    /** A small PDF that says what it stands for, for any attachment. */
+    /** A small PDF that says what it stands for, for any attachment; a calendar invitation for an .ics. */
     override fun downloadAttachment(accountId: String, messageId: String, attachmentId: String): ByteArray =
-        SampleFiles.pdf(attachmentId)
+        if (attachmentId.lowercase().endsWith(".ics")) SampleFiles.ics("Offsite dinner", System.currentTimeMillis()) else SampleFiles.pdf(attachmentId)
 
     override fun preferences(): Preferences = synchronized(lock) { preferences }
 
@@ -402,7 +437,8 @@ class SampleEngine(
                 // Back in its account's inbox (Move to inbox, Undo).
                 filed.removeAt(at)
                 val gmail = one.item.account.kind == AccountKind.GMAIL
-                items += one.item.copy(category = if (gmail) SplitCategory.PRIMARY else null)
+                val row = one.item.row.let { if ("INBOX" in it.labels) it else it.copy(labels = listOf("INBOX") + it.labels) }
+                items += one.item.copy(row = row, category = if (gmail) SplitCategory.PRIMARY else null)
             }
         }
         ActionOutcome.DONE

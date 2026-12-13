@@ -4,14 +4,16 @@ import com.riangle.nimbra.R
 import com.riangle.nimbra.core.FoundPerson
 import com.riangle.nimbra.core.ThreadRow
 import java.text.Normalizer
+import java.util.concurrent.atomic.AtomicLong
 import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.update
 
-// Search (iOS: AppModel+Search.swift), as the Mac's finder: the account shown, what the
-// device has listed at once, then the server's results (Gmail's search words, or text for an
-// account with its own servers) merged in, a page more as the list is scrolled. The screen
-// calls these from its own coroutine, so a newer query cancels the one before.
+// Search (iOS: AppModel+Search.swift), as the Mac's finder: the account shown (or a Find
+// related search's thread's), what the device has listed at once, then the server's results
+// (Gmail's search words, or text for an account with its own servers) merged in, a page more
+// as the list is scrolled; Trash and Spam too when their switch is on. The screen calls these
+// from its own coroutine, so a newer query cancels the one before.
 
 /** What Search shows for what is typed: the threads found, newest first, and People. */
 data class SearchState(
@@ -23,7 +25,52 @@ data class SearchState(
     val isFinding: Boolean = false,
     /** The people offered for what is typed (at most [PEOPLE_SHOWN]). */
     val people: List<FoundPerson> = emptyList(),
+    /**
+     * A search asked for from elsewhere (Find related), for Search to run: it opens with it, or
+     * takes it in while open, then clears it ([takeSearchRequest]).
+     */
+    val request: SearchRequest? = null,
+    /** The account a Find related search looks in, when not the one shown; null otherwise. */
+    val account: String? = null,
 )
+
+/** A search asked for from elsewhere: its words, and an id of its own, so the same search asked for twice runs twice. */
+data class SearchRequest(val query: String, val id: Long = requestIds.incrementAndGet())
+
+private val requestIds = AtomicLong()
+
+/** The account Search looks in: a Find related search's thread's, else the one shown. */
+val AppState.searchedAccount: String? get() = search.account ?: accountId
+
+/**
+ * Opens Search on [related] mail of a thread (Find related, as on the Mac), in the thread's
+ * account; [person] when it is not the thread's ([relatedPerson]). Nothing for a thread
+ * without what it needs.
+ */
+fun AppModel.findRelated(related: RelatedMail, key: ThreadKey, person: String? = null) {
+    val state = _state.value
+    val row = state.thread(key) ?: return
+    val query = related.query(person ?: state.relatedPerson(key), row.subject) ?: return
+    _state.update {
+        it.copy(search = it.search.copy(account = key.accountId.takeIf { account -> account != it.accountId }, request = SearchRequest(query)))
+    }
+}
+
+/**
+ * The person a thread's related mail is about ([RelatedMail.person]): its sender unless that
+ * is the user, else the first other person on it (everyone once it was read, the sender until then).
+ */
+fun AppState.relatedPerson(key: ThreadKey): String? {
+    val row = thread(key) ?: return null
+    val thread = opened[key] ?: OpenedThread(row)
+    return RelatedMail.person(row.senderAddress, thread.participants.map { it.address }, ::isOwnAddress)
+}
+
+/** Search took in its request ([SearchState.request]). */
+fun AppModel.takeSearchRequest() = _state.update { it.copy(search = it.search.copy(request = null)) }
+
+/** Search closed: a Find related search's account gives way to the one shown again. */
+fun AppModel.endRelatedSearch() = _state.update { it.copy(search = it.search.copy(account = null)) }
 
 /** How many threads the server is asked for at a time. */
 private const val SEARCH_PAGE = 30u
@@ -50,14 +97,18 @@ fun AppState.localMatches(query: String, accountId: String, limit: Int = 8): Lis
 
 /** Shows the device's matches for what is typed, at once. */
 fun AppModel.showLocalMatches(query: String) {
-    val account = _state.value.accountId ?: return
+    val account = _state.value.searchedAccount ?: return
     _state.update { it.copy(search = it.search.copy(results = it.localMatches(query, account))) }
 }
 
-/** Searches the account shown: the device's matches at once, then the server's first page. Network. */
-suspend fun AppModel.find(query: String) {
-    val trimmed = query.trim()
-    val account = _state.value.accountId
+/**
+ * Searches the account shown (or a Find related search's): the device's matches at once, then
+ * the server's first page, in Trash and Spam too when [anywhere]. Network.
+ */
+suspend fun AppModel.find(typed: String, anywhere: Boolean = false) {
+    val trimmed = typed.trim()
+    val query = SearchAnywhere.query(trimmed, anywhere)
+    val account = _state.value.searchedAccount
     if (account == null || trimmed.isEmpty()) {
         _state.update { it.copy(search = it.search.copy(results = emptyList(), nextPage = null, isFinding = false)) }
         return
@@ -68,7 +119,7 @@ suspend fun AppModel.find(query: String) {
     if (trimmed.length < 2) return
     _state.update { it.copy(search = it.search.copy(isFinding = true)) }
     try {
-        val page = engine(account) { it.search(account, trimmed, null, SEARCH_PAGE) } ?: return
+        val page = engine(account) { it.search(account, query, null, SEARCH_PAGE) } ?: return
         coroutineContext.ensureActive()
         reached(account)
         val found = page.threads.map { it.copy(accountId = account) }
@@ -81,15 +132,15 @@ suspend fun AppModel.find(query: String) {
 }
 
 /** The server's next page of results. Network. */
-suspend fun AppModel.findMore(query: String) {
-    val trimmed = query.trim()
-    val account = _state.value.accountId ?: return
+suspend fun AppModel.findMore(typed: String, anywhere: Boolean = false) {
+    val query = SearchAnywhere.query(typed.trim(), anywhere)
+    val account = _state.value.searchedAccount ?: return
     val search = _state.value.search
     val next = search.nextPage ?: return
     if (search.isFinding) return
     _state.update { it.copy(search = it.search.copy(isFinding = true)) }
     try {
-        val page = engine(account) { it.search(account, trimmed, next, SEARCH_PAGE) } ?: return
+        val page = engine(account) { it.search(account, query, next, SEARCH_PAGE) } ?: return
         _state.update { state ->
             val known = state.search.results.map { it.id }.toSet()
             val more = page.threads.map { it.copy(accountId = account) }.filter { it.id !in known }

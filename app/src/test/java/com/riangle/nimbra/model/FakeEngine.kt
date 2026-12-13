@@ -353,7 +353,8 @@ class FakeFunctions : EngineFunctions {
     var snoozeTimes = listOf<SnoozeTime>()
 
     override fun undoAction(action: ThreadAction): ThreadAction? = when (action) {
-        ThreadAction.DONE, ThreadAction.SPAM -> ThreadAction.MOVE_TO_INBOX
+        ThreadAction.DONE -> ThreadAction.MOVE_TO_INBOX
+        ThreadAction.SPAM -> ThreadAction.NOT_SPAM
         ThreadAction.MOVE_TO_INBOX -> ThreadAction.DONE
         ThreadAction.TRASH -> ThreadAction.UNTRASH
         ThreadAction.UNTRASH -> ThreadAction.TRASH

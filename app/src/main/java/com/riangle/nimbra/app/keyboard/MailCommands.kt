@@ -34,6 +34,8 @@ class ThreadKeys(
     val trash: (() -> Unit)?,
     /** Back to the list from the thread shown on its own (03 · Thread); null beside it. */
     val back: (() -> Unit)?,
+    /** Report spam (the Mac's `!`); null in Spam and Trash. */
+    val spam: (() -> Unit)? = null,
 )
 
 /**
@@ -86,6 +88,8 @@ enum class MailCommand(val menu: MailMenu, val keys: List<MailKey>, val isPriori
         listOf(MailKey(KeyEvent.KEYCODE_DEL), MailKey(KeyEvent.KEYCODE_FORWARD_DEL), MailKey(KeyEvent.KEYCODE_DEL, command = true)),
         isPriority = true,
     ),
+    // `!`, Shift+1 on Android's keyboards, as on the Mac.
+    ReportSpam(MailMenu.Message, listOf(MailKey(KeyEvent.KEYCODE_1, shift = true))),
     Star(MailMenu.Message, listOf(MailKey(KeyEvent.KEYCODE_S))),
     ReadOrUnread(MailMenu.Message, listOf(MailKey(KeyEvent.KEYCODE_U))),
     Undo(MailMenu.Message, listOf(MailKey(KeyEvent.KEYCODE_Z))),
@@ -110,6 +114,7 @@ enum class MailCommand(val menu: MailMenu, val keys: List<MailKey>, val isPriori
         Done -> R.string.done
         Snooze -> R.string.snooze
         Trash -> R.string.move_to_trash
+        ReportSpam -> R.string.report_spam
         Star -> if (thread?.starred == true) R.string.unstar else R.string.star
         ReadOrUnread -> if (thread?.unread == true) R.string.mark_as_read else R.string.mark_as_unread
         Undo -> R.string.undo
@@ -144,6 +149,7 @@ object MailCommands {
             MailCommand.Reply, MailCommand.ReplyAll, MailCommand.Forward, MailCommand.ForwardAsAttachment,
             MailCommand.Done, MailCommand.Snooze -> shown != null
             MailCommand.Trash -> shown?.trash != null
+            MailCommand.ReportSpam -> shown?.spam != null
             MailCommand.Star, MailCommand.ReadOrUnread -> shown?.let { state.thread(it.key) } != null
             MailCommand.Undo -> inFront && state.toast?.hasUndo == true
             MailCommand.NextThread -> shown?.next != null
@@ -168,6 +174,7 @@ object MailCommands {
             MailCommand.Done -> shown?.done?.invoke()
             MailCommand.Snooze -> shown?.snooze?.invoke()
             MailCommand.Trash -> shown?.trash?.invoke()
+            MailCommand.ReportSpam -> shown?.spam?.invoke()
             MailCommand.Star -> shown?.let { model.work.launch { model.toggleStar(it.key) } }
             MailCommand.ReadOrUnread -> shown?.let { thread ->
                 model.work.launch {

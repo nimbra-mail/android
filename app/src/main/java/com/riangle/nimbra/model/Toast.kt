@@ -27,6 +27,8 @@ data class Toast(
     sealed interface What {
         data object MarkedDone : What
         data object MovedToTrash : What
+        /** Reported as spam (Undo: Not spam). */
+        data object ReportedSpam : What
         /** Back from Trash. */
         data object Restored : What
         data object MovedToInbox : What

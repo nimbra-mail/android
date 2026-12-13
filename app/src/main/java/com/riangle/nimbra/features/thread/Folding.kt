@@ -8,7 +8,9 @@ import com.riangle.nimbra.model.id
 /**
  * How a thread's messages show under its header: oldest first and the latest last, as the Mac
  * shows a conversation (or newest first, as Settings › Appearance may say); each folded to a
- * line or open. The latest is open until it is folded. (iOS: Folding.swift.)
+ * line or open. The latest is open until it is folded, and a conversation opens on what is
+ * new: its unread messages open too (desktop 0.1.48, core's `MailMessage.unread`). (iOS:
+ * Folding.swift.)
  */
 object Folding {
     /** The messages (oldest first, as a thread keeps them) in the order shown. */
@@ -23,6 +25,15 @@ object Folding {
         val latest = messages.lastOrNull() ?: return expanded
         if (latestFolded && folds(messages)) return expanded
         return expanded + latest.id
+    }
+
+    /**
+     * The earlier messages a conversation opens with, by id: the unread ones, as they were when
+     * it opened (they stay open as they are read). The latest is open by itself.
+     */
+    fun opening(messages: List<MailMessage>): Set<String> {
+        if (!folds(messages)) return emptySet()
+        return messages.dropLast(1).filter { it.unread }.map { it.id }.toSet()
     }
 
     /** Whether its messages fold: a conversation of two or more. */

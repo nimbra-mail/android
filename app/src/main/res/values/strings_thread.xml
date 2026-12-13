@@ -65,6 +65,9 @@
     <string name="has_attachments">Has attachments</string>
     <string name="opens_the_file">Opens the file</string>
     <string name="open_file">Open</string>
+    <!-- A calendar invitation (.ics): the calendar app's new event, filled from it. -->
+    <string name="add_to_calendar">Add to Calendar</string>
+    <string name="adds_event_to_calendar">Adds the event to your calendar</string>
     <string name="share">Share</string>
     <string name="attachment">Attachment</string>
     <string name="attachment_not_opened">The attachment could not be opened.</string>
@@ -108,6 +111,7 @@
     <!-- Toasts -->
     <string name="marked_done">Marked done</string>
     <string name="moved_to_trash">Moved to trash</string>
+    <string name="reported_as_spam">Reported as spam</string>
     <string name="restored">Restored</string>
     <string name="moved_to_inbox">Moved to inbox</string>
     <string name="deleted_forever">Deleted forever</string>

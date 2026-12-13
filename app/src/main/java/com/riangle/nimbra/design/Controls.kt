@@ -57,19 +57,22 @@ fun ProviderButton(
     }
 }
 
-/** The kit's Pill: a label's name after a small dot. */
+/**
+ * The kit's Pill: a label's name after a small dot, or after a mailbox's glyph ([icon], where
+ * a search result is, as the Mac's search shows it).
+ */
 @Composable
-fun LabelPill(name: String, modifier: Modifier = Modifier, dot: Color = NimbraTheme.colors.accent) {
+fun LabelPill(name: String, modifier: Modifier = Modifier, dot: Color = NimbraTheme.colors.accent, icon: NimbraIcon? = null) {
     val colors = NimbraTheme.colors
     Row(
         modifier = modifier
             .background(colors.surfaceHover, CircleShape)
             .border(1.dp, colors.borderSubtle, CircleShape)
             .padding(horizontal = 8.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (icon == null) 6.dp else 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(6.dp).background(dot, CircleShape))
+        if (icon != null) Icon(icon, size = 11.dp, tint = colors.textTertiary) else Box(Modifier.size(6.dp).background(dot, CircleShape))
         Text(name, style = NimbraTextStyle.Caption.style, color = colors.textSecondary, maxLines = 1)
     }
 }

@@ -327,6 +327,15 @@ suspend fun AppModel.markDoneFromThread(key: ThreadKey): Removal? = removeUndoab
 /** Moves a thread to Trash, with Undo; it leaves the open mailbox. */
 suspend fun AppModel.trash(key: ThreadKey): Removal? = removeUndoably(key, ThreadAction.TRASH, Toast.What.MovedToTrash)
 
+/** Reports a thread as spam, with Undo (Not spam); it leaves the open mailbox. Network. */
+suspend fun AppModel.reportSpam(key: ThreadKey): Removal? = removeUndoably(key, ThreadAction.SPAM, Toast.What.ReportedSpam)
+
+/** Whether a thread can be reported as spam where it is: not from Spam or Trash. */
+fun AppState.canReportSpam(key: ThreadKey): Boolean {
+    val place = outsideInbox(key)
+    return place != Mailbox.Spam && place != Mailbox.Trash
+}
+
 /**
  * Whether a row is [key]'s thread: a merged listing's rows and Search's results carry their
  * account; another listing's rows are its account's ([listing]).

@@ -25,8 +25,9 @@ import com.riangle.nimbra.model.AvatarImage
 import com.riangle.nimbra.model.NOTIFICATION_PICTURE_PIXELS
 
 /**
- * The system's notifications (iOS: `SystemNotifier`): the new mail channel, a thread's Done
- * and Mark as read, and a tap that opens the thread ([NotificationResponder]). Each is posted
+ * The system's notifications (iOS: `SystemNotifier`): the new mail channel, a thread's buttons
+ * (Done, Mark as read and Delete, as Settings › Notifications chooses), and a tap that opens the
+ * thread ([NotificationResponder]). Each is posted
  * with its [NotificationId] as its tag, so a thread's replaces its own and only alerts once,
  * and bundled by account under a summary. A snooze's return waits for its time ([SnoozeAlarms]).
  */
@@ -85,11 +86,12 @@ class SystemNotifier private constructor(private val context: Context, private v
             .addExtras(android.os.Bundle().apply { putBoolean(RETURN, notification.isReturn) })
         // The sender's picture beside it, as Messages and Mail show theirs.
         notification.picture?.let(::largeIcon)?.let { builder.setLargeIcon(it) }
-        // Done and Mark as read run without opening the app, after the device is unlocked: they
-        // change mail.
+        // The buttons chosen in Settings run without opening the app, after the device is
+        // unlocked: they change mail.
         if (notification.hasActions) {
-            builder.addAction(action(R.drawable.ic_done, resources.getString(R.string.notification_done), notification.id, NotificationResponder.DONE))
-            builder.addAction(action(R.drawable.ic_mail, resources.getString(R.string.notification_mark_read), notification.id, NotificationResponder.MARK_READ))
+            for (button in store.buttons) {
+                builder.addAction(action(button.icon.drawable, resources.getString(button.title), notification.id, button.action))
+            }
         }
         try {
             manager.notify(notification.id, NOTE, builder.build())

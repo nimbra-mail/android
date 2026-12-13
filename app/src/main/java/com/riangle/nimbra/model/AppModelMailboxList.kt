@@ -4,7 +4,6 @@ import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.NimbraException
-import com.riangle.nimbra.core.ThreadAction
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -110,11 +109,6 @@ suspend fun AppModel.refreshMailboxesShown(everyAccount: Boolean) {
     } else {
         _state.value.accountId?.let { loadMailboxesShown(it) }
     }
-}
-
-/** Reports a thread as spam: out of the list at once. Network. */
-suspend fun AppModel.reportSpam(key: ThreadKey) {
-    act(key, ThreadAction.SPAM, removes = true)
 }
 
 internal suspend fun AppModel.refreshListing(key: ListingKey) {

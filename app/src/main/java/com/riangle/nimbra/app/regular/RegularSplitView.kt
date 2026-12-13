@@ -57,6 +57,7 @@ import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.LabelEdit
 import com.riangle.nimbra.model.ListChoice
 import com.riangle.nimbra.model.ThreadKey
+import com.riangle.nimbra.model.endRelatedSearch
 import com.riangle.nimbra.model.isInboxZero
 import com.riangle.nimbra.model.nextSelection
 import com.riangle.nimbra.model.notifiedThreadShown
@@ -141,6 +142,14 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
         keys?.isSearching = searching
     }
     DisposableEffect(keys) { onDispose { keys?.search = null } }
+    // Find related: Search opens with its search, over the thread it came from.
+    LaunchedEffect(state.search.request) {
+        if (state.search.request == null) return@LaunchedEffect
+        searchThread = null
+        searching = true
+    }
+    // Search closed: a Find related search's account gives way to the one shown.
+    LaunchedEffect(searching) { if (!searching) model.endRelatedSearch() }
     BackHandler(searching) { if (searchThread != null) searchThread = null else searching = false }
     BackHandler(isThreadFullScreen && !searching) { setFullScreen(false) }
     BackHandler(floatsSidebar) { floatsSidebar = false }

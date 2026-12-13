@@ -60,6 +60,17 @@ import com.riangle.nimbra.model.findPeople
 import com.riangle.nimbra.model.labelNames
 import com.riangle.nimbra.model.searchQuery
 import com.riangle.nimbra.model.showLocalMatches
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onClick
+import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.design.ChipLabel
+import com.riangle.nimbra.design.RowPill
+import com.riangle.nimbra.features.mailboxes.icon
+import com.riangle.nimbra.features.mailboxes.title
+import com.riangle.nimbra.model.place
+import com.riangle.nimbra.model.searchedAccount
+import com.riangle.nimbra.model.takeSearchRequest
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -68,24 +79,34 @@ import kotlinx.coroutines.launch
  * know and the threads the device has listed at once, then the server's (Gmail's search
  * words) merged in, more as the list scrolls. Picking a person searches their mail. The
  * field's clear button empties it; with nothing typed, the search tips (Gmail's search words,
- * which the engine also understands for an account with its own servers).
+ * which the engine also understands for an account with its own servers). Trash and Spam are
+ * left out unless their switch is on (`in:anywhere`), and each result names where it is when
+ * that is not the inbox. Find related opens it with its search ([SearchState.request]).
  */
 @Composable
 fun SearchScreen(model: AppModel, state: AppState, onOpen: (ThreadKey) -> Unit, onBack: () -> Unit) {
     val colors = NimbraTheme.colors
-    var query by rememberSaveable { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf(state.search.request?.query.orEmpty()) }
+    // Trash and Spam are searched too (the Mac's switch of that name).
+    var anywhere by rememberSaveable { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
     val scope = rememberCoroutineScope()
     val list = rememberLazyListState()
 
     LaunchedEffect(Unit) { if (query.isEmpty()) focus.requestFocus() }
-    LaunchedEffect(query) {
+    // Find related: its search, opened with it or taken in while open.
+    LaunchedEffect(state.search.request) {
+        val request = state.search.request ?: return@LaunchedEffect
+        query = request.query
+        model.takeSearchRequest()
+    }
+    LaunchedEffect(query, anywhere) {
         // The device's matches and people at once; the server once typing pauses.
         model.showLocalMatches(query)
         model.findPeople(query)
         delay(350)
-        model.find(query)
+        model.find(query, anywhere)
     }
     // Scrolling the list puts the keyboard away.
     LaunchedEffect(list) {
@@ -107,15 +128,35 @@ fun SearchScreen(model: AppModel, state: AppState, onOpen: (ThreadKey) -> Unit, 
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 4.dp),
         )
         LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = 24.dp)) {
+            item(key = "anywhere") { AnywhereSwitch(anywhere) { anywhere = it } }
             if (query.isBlank()) {
                 tips { query = it.query }
             } else {
-                results(state, query, onOpen, onMore = { model.findMore(query) }) { person ->
+                results(state, query, onOpen, onMore = { model.findMore(query, anywhere) }) { person ->
                     // A person from People: their mail. Nothing changes for one that cannot be searched for.
                     scope.launch { model.searchQuery(person)?.let { query = it } }
                 }
             }
         }
+    }
+}
+
+/**
+ * The Trash and Spam switch, as a chip over the results (the Mac's search panel has it beside
+ * its accounts).
+ */
+@Composable
+private fun AnywhereSwitch(on: Boolean, set: (Boolean) -> Unit) {
+    val hint = stringResource(R.string.search_trash_and_spam_too)
+    Box(Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 8.dp)) {
+        ChipLabel(
+            title = stringResource(R.string.trash_and_spam),
+            isSelected = on,
+            icon = NimbraIcon.Trash,
+            modifier = Modifier
+                .toggleable(value = on, role = Role.Switch, onValueChange = set)
+                .semantics { onClick(label = hint) { set(!on); true } },
+        )
     }
 }
 
@@ -149,12 +190,19 @@ private fun LazyListScope.results(
         item(key = "conversations-header") { Overline(stringResource(R.string.search_conversations_header)) }
         items(search.results, key = { "${it.accountId}/${it.id}" }) { row ->
             val account = row.accountId.orEmpty()
-            ThreadRowView(row = row, onClick = { onOpen(ThreadKey(account, row.id)) }, labels = state.labelNames(row, account))
+            // Where it is, in the label's place, when that is not the inbox, as the Mac's search shows it.
+            val place = row.place?.takeIf { it != Mailbox.Inbox }
+            ThreadRowView(
+                row = row,
+                onClick = { onOpen(ThreadKey(account, row.id)) },
+                labels = state.labelNames(row, account),
+                pill = place?.let { RowPill(it.title(), NimbraTheme.colors.accent, it.icon) },
+            )
         }
     }
     when {
         search.isFinding -> item(key = "finding") {
-            val gmail = state.account?.kind == AccountKind.GMAIL
+            val gmail = state.searchedAccount?.let(state::account)?.kind == AccountKind.GMAIL
             Row(
                 Modifier.fillMaxWidth().padding(vertical = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),

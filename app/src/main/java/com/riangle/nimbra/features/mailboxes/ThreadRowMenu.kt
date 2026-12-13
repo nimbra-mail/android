@@ -17,7 +17,11 @@ import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.model.LabelRequest
+import com.riangle.nimbra.model.RelatedMail
+import com.riangle.nimbra.model.isOwnAddress
+import com.riangle.nimbra.model.relatedPerson
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.gmailUrl
 import com.riangle.nimbra.model.hasLabels
@@ -25,8 +29,9 @@ import com.riangle.nimbra.model.isInboxLike
 import com.riangle.nimbra.model.restoringAction
 
 /**
- * What a row's long-press menu does in a mailbox's list (iOS: MailboxThreadLink's context
- * menu), the list's own: Delete forever asks first, Label… and Move to… open the Labels sheet.
+ * What a row's long-press menu does in the Inbox and a mailbox's list (iOS: ThreadRowMenu),
+ * the list's own: Delete forever asks first, Label… and Move to… open the Labels sheet, Find
+ * related opens Search.
  */
 class ThreadRowActions(
     val markRead: (ThreadKey) -> Unit,
@@ -38,17 +43,34 @@ class ThreadRowActions(
     val trash: (ThreadKey) -> Unit,
     val deleteForever: (ThreadKey) -> Unit,
     val reportSpam: (ThreadKey) -> Unit,
+    /** Find related: [RelatedMail] of the thread, about the person given. */
+    val findRelated: (RelatedMail, ThreadKey, String?) -> Unit,
     val openInGmail: (String) -> Unit,
 )
 
-/** One choice of a row's menu: its words, whether it is destructive, and the group it is in (a line between groups). */
-data class RowMenuItem(@param:StringRes val text: Int, val group: Int, val destructive: Boolean = false, val run: () -> Unit)
+/**
+ * One choice of a row's menu: its words (with [arg] in them, when they take one), whether it
+ * is destructive, and the group it is in (a line between groups).
+ */
+data class RowMenuItem(
+    @param:StringRes val text: Int,
+    val group: Int,
+    val destructive: Boolean = false,
+    val arg: String? = null,
+    val run: () -> Unit,
+) {
+    /** Its words, as the menu and TalkBack say them. */
+    @Composable
+    fun words(): String = if (arg == null) stringResource(text) else stringResource(text, arg)
+}
 
 /**
- * A row's menu in [mailbox], as the Mac's row actions: Mark as read or unread, Star or Remove
- * star, Mark done (an inbox) or Move to inbox (Done, Spam, Trash), Label… (accounts with
- * labels) and Move to…; then Move to trash (Delete forever in Trash) and Report spam (not in
- * Spam or Trash); then Open in Gmail for a Gmail account's thread.
+ * A row's menu in [mailbox], as the Mac's row actions (desktop's `menus.rs`): Mark as read or
+ * unread, Star or Remove star, Mark done (an inbox) or Move to inbox (Done, Spam, Trash),
+ * Label… (accounts with labels) and Move to…; then Move to trash (Delete forever in Trash) and
+ * Report spam (not in Spam or Trash); then Find related (mail from the other person, all mail
+ * with them, mail with the subject: each one the thread has what it needs for); then Open in
+ * Gmail for a Gmail account's thread.
  */
 fun rowMenuItems(state: AppState, row: ThreadRow, key: ThreadKey, mailbox: Mailbox, actions: ThreadRowActions): List<RowMenuItem> = buildList {
     if (row.unread) {
@@ -75,8 +97,30 @@ fun rowMenuItems(state: AppState, row: ThreadRow, key: ThreadKey, mailbox: Mailb
     if (mailbox != Mailbox.Spam && mailbox != Mailbox.Trash) {
         add(RowMenuItem(R.string.report_spam, 1, destructive = true) { actions.reportSpam(key) })
     }
-    state.gmailUrl(key)?.let { url -> add(RowMenuItem(R.string.open_in_gmail, 2) { actions.openInGmail(url) }) }
+    val person = state.relatedPerson(key) ?: RelatedMail.person(row.senderAddress, emptyList(), state::isOwnAddress)
+    for (related in RelatedMail.entries) {
+        if (related.query(person, row.subject) == null) continue
+        val shown = person?.takeIf { related != RelatedMail.Subject }?.let(RelatedMail::shown)
+        add(RowMenuItem(related.title, 2, arg = shown) { actions.findRelated(related, key, person) })
+    }
+    state.gmailUrl(key)?.let { url -> add(RowMenuItem(R.string.open_in_gmail, 3) { actions.openInGmail(url) }) }
 }
+
+/** A Find related item's words: the person's address goes in the first two ([RowMenuItem.arg]). */
+val RelatedMail.title: Int
+    @StringRes get() = when (this) {
+        RelatedMail.From -> R.string.related_mail_from
+        RelatedMail.With -> R.string.related_all_mail_with
+        RelatedMail.Subject -> R.string.related_subject
+    }
+
+/** The kit's glyphs the Mac gives them. */
+val RelatedMail.icon: NimbraIcon
+    get() = when (this) {
+        RelatedMail.From -> NimbraIcon.Search
+        RelatedMail.With -> NimbraIcon.Users
+        RelatedMail.Subject -> NimbraIcon.File
+    }
 
 /** A row's menu, opened by a long press: Android's own, a line between its groups. */
 @Composable
@@ -88,7 +132,7 @@ fun ThreadRowMenu(expanded: Boolean, onDismiss: () -> Unit, items: List<RowMenuI
             DropdownMenuItem(
                 text = {
                     Text(
-                        stringResource(item.text),
+                        item.words(),
                         style = NimbraTextStyle.Body.style,
                         color = if (item.destructive) colors.accentRose else colors.textPrimary,
                     )

@@ -1,6 +1,7 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.background.MailNotification
+import com.riangle.nimbra.background.NotificationButton
 import com.riangle.nimbra.background.NoteText
 import com.riangle.nimbra.background.NotificationId
 import com.riangle.nimbra.background.NotificationPermission
@@ -295,6 +296,55 @@ class NotificationsTest {
         // The summary has nothing to act on.
         model.answerNotification("acct:i1:more", NotificationResponder.DONE)
         assertFalse(engine.base.calls.any { it.contains("more") })
+    }
+
+    @Test fun deleteFromANotificationMovesItToTrash() = runTest {
+        val engine = NotifyEngine(FakeEngine(listOf(imap)))
+        engine.base.cached[ListingKey("i1", Mailbox.Inbox)] = listOf(FakeEngine.row("a"), FakeEngine.row("b"))
+        val (model, notifier) = signedIn(engine, this)
+        notifier.delivered += "acct:i1:a"
+
+        model.answerNotification("acct:i1:a", NotificationResponder.TRASH)
+        assertTrue("apply a TRASH" in engine.base.calls)
+        assertEquals(listOf("b"), model.state.value.inboxListing?.threads?.map { it.id })
+        assertTrue(notifier.delivered.isEmpty())
+    }
+
+    // Buttons
+
+    @Test fun notificationsShowDoneAndMarkReadUntilChosen() = runTest {
+        val (model, _) = signedIn(NotifyEngine(FakeEngine(listOf(imap))), this)
+        fun shown() = model.state.value.notifications.buttons
+        assertEquals(listOf(NotificationButton.Done, NotificationButton.MarkRead), shown())
+
+        model.setNotificationButton(NotificationButton.Trash, true)
+        assertEquals(listOf(NotificationButton.Done, NotificationButton.MarkRead, NotificationButton.Trash), shown())
+        assertEquals(shown(), model.upkeep.store.buttons)
+        model.setNotificationButton(NotificationButton.Done, false)
+        assertEquals(listOf(NotificationButton.MarkRead, NotificationButton.Trash), model.upkeep.store.buttons)
+        // Turning one on again puts it back in its place.
+        model.setNotificationButton(NotificationButton.Done, true)
+        assertEquals(listOf(NotificationButton.Done, NotificationButton.MarkRead, NotificationButton.Trash), shown())
+        model.setNotificationButton(NotificationButton.MarkRead, false)
+        model.setNotificationButton(NotificationButton.Done, false)
+        model.setNotificationButton(NotificationButton.Trash, false)
+        assertTrue(shown().isEmpty())
+        // None at all is a choice too, not the default again.
+        assertTrue(model.upkeep.store.buttons.isEmpty())
+    }
+
+    @Test fun savedButtonsKeepTheirOrderAndLeaveOutWhatIsUnknown() {
+        assertEquals(listOf(NotificationButton.Done, NotificationButton.Trash), NotificationButton.saved(listOf("trash", "snooze", "done", "trash")))
+        assertTrue(NotificationButton.saved(emptyList()).isEmpty())
+        assertEquals(
+            listOf(NotificationButton.Done, NotificationButton.MarkRead, NotificationButton.Trash),
+            NotificationButton.setting(NotificationButton.MarkRead, true, listOf(NotificationButton.Trash, NotificationButton.Done)),
+        )
+        assertTrue(NotificationButton.setting(NotificationButton.Trash, false, listOf(NotificationButton.Trash)).isEmpty())
+        // The names kept on the device, as iOS keeps them, and each button's broadcast.
+        assertEquals(listOf("done", "read", "trash"), NotificationButton.entries.map { it.saved })
+        assertEquals(NotificationButton.Trash, NotificationButton.of(NotificationResponder.TRASH))
+        assertNull(NotificationButton.of("something else"))
     }
 
     @Test fun tappingOpensTheThread() = runTest {

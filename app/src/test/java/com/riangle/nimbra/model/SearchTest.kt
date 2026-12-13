@@ -110,12 +110,28 @@ class SearchTest {
     @Test fun theSampleFindsMailFromToOrCopiedToAPerson() {
         val engine = SampleEngine()
         fun found(query: String) = engine.search(SampleData.work.id, query, null, 20u).threads.map { it.id }.toSet()
-        // Ana wrote the offsite, and is copied on the launch plan's latest; Mira wrote the
-        // launch plan, the deck in its text.
-        assertEquals(setOf("launch", "offsite"), found("with:${SampleData.ana.address}"))
+        // Ana wrote the offsite, and is copied on the launch plan's latest; the user wrote back.
+        // Mira wrote the launch plan, the deck in its text.
+        assertEquals(setOf("launch", "offsite", "sent-offsite"), found("with:${SampleData.ana.address}"))
         assertEquals(setOf("launch"), found("WITH:\"Mira@Northwind.studio\" deck"))
-        // Elena's mail to Jonah, and not hers on the other account.
-        assertEquals(setOf("audit"), found("with:${SampleData.elena.address}"))
+        // Elena's mail to Jonah, and the notes marked done; not hers on the other account.
+        assertEquals(setOf("audit", "kickoff"), found("with:${SampleData.elena.address}"))
+    }
+
+    @Test fun theSampleSearchesTrashAndSpamOnlyAnywhere() {
+        val engine = SampleEngine()
+        fun found(query: String) = engine.search(SampleData.work.id, query, null, 20u).threads
+        assertEquals(setOf("launch", "sent-launch"), found("subject:Q4 subject:launch").map { it.id }.toSet())
+        val anywhere = found("subject:Q4 subject:launch in:anywhere")
+        assertEquals(setOf("launch", "sent-launch", "spam-prize", "trash-launch"), anywhere.map { it.id }.toSet())
+        // Each row says where it is, as the engine's do.
+        assertEquals(
+            mapOf("launch" to Mailbox.Inbox, "sent-launch" to Mailbox.Sent, "spam-prize" to Mailbox.Spam, "trash-launch" to Mailbox.Trash),
+            anywhere.associate { it.id to it.place },
+        )
+        assertEquals(Mailbox.Trash, found("first draft in:anywhere").first().place)
+        assertTrue("launch" in found("from:${SampleData.mira.address}").map { it.id })
+        assertFalse("sent-launch" in found("from:${SampleData.mira.address}").map { it.id })
     }
 
     @Test fun theSamplesPeopleAreFoundByAWordOfTheirName() {

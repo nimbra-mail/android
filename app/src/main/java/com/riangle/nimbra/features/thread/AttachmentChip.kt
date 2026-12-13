@@ -37,6 +37,7 @@ import com.riangle.nimbra.design.Icon
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.model.CalendarInvite
 
 /** What a file's tile says it is: its extension ("PDF"), else what its type says. */
 val AttachmentInfo.kind: String
@@ -48,24 +49,28 @@ val AttachmentInfo.kind: String
 /**
  * A file under a message: its tile, name, kind and size (iOS: AttachmentChip). Tapping it
  * downloads it into a protected file and opens it in another app; holding it offers Open and
- * Share. [downloading] shows the tile's spinner while it comes.
+ * Share. A calendar invitation (.ics) opens Add to Calendar instead, the calendar app's new
+ * event filled from it (desktop #428), and keeps Open and Share in its menu. [downloading]
+ * shows the tile's spinner while it comes.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun AttachmentChip(attachment: AttachmentInfo, downloading: Boolean, open: () -> Unit, share: () -> Unit) {
+fun AttachmentChip(attachment: AttachmentInfo, downloading: Boolean, open: () -> Unit, share: () -> Unit, addToCalendar: () -> Unit) {
     val colors = NimbraTheme.colors
     val context = LocalContext.current
     val shape = RoundedCornerShape(14.dp)
     var menu by remember { mutableStateOf(false) }
-    val openWord = stringResource(R.string.opens_the_file)
+    val isInvite = CalendarInvite.isInvite(attachment.name, attachment.mime)
+    val tap = if (isInvite) addToCalendar else open
+    val openWord = stringResource(if (isInvite) R.string.adds_event_to_calendar else R.string.opens_the_file)
     Box {
         Row(
             Modifier
                 .clip(shape)
                 .background(colors.surfaceHover, shape)
                 .border(1.dp, colors.borderSubtle, shape)
-                .combinedClickable(enabled = !downloading, role = Role.Button, onLongClick = { menu = true }, onClick = open)
-                .semantics(mergeDescendants = true) { onClick(label = openWord) { open(); true } }
+                .combinedClickable(enabled = !downloading, role = Role.Button, onLongClick = { menu = true }, onClick = tap)
+                .semantics(mergeDescendants = true) { onClick(label = openWord) { tap(); true } }
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -96,6 +101,16 @@ fun AttachmentChip(attachment: AttachmentInfo, downloading: Boolean, open: () ->
             }
         }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = colors.surfaceRaised) {
+            if (isInvite) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.add_to_calendar), style = NimbraTextStyle.Body.style) },
+                    leadingIcon = { Icon(NimbraIcon.Calendar, size = 18.dp) },
+                    onClick = {
+                        menu = false
+                        addToCalendar()
+                    },
+                )
+            }
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.open_file), style = NimbraTextStyle.Body.style) },
                 leadingIcon = { Icon(NimbraIcon.Eye, size = 18.dp) },

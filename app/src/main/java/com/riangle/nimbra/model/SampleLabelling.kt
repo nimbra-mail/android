@@ -115,25 +115,35 @@ internal class SampleLabelling(
 
     companion object {
         /**
-         * Every word in the sender, subject or text; a `with:` word, the address among who
-         * the mail is from, to or copied to.
+         * Every word ([words]) in the sender, subject or text; a `with:` word, the address among
+         * who the mail is from, to or copied to (the user, [me], is on all of it); `from:` the
+         * sender; `subject:` a word of the subject.
          */
-        fun matches(thread: MailThread, subject: String, query: String): Boolean {
-            val words = query.split(Regex("\\s+")).filter { it.isNotEmpty() }
+        fun matches(thread: MailThread, row: ThreadRow, words: List<String>, me: String): Boolean {
             if (words.isEmpty()) return false
-            val people = words.mapNotNull(::withAddress)
-            val others = words.filter { withAddress(it) == null }.map { it.lowercase() }
-            val exchanged = thread.messages.flatMap { listOf(it.from) + it.to + it.cc }.map { it.address.lowercase() }.toSet()
-            val text = (listOf(subject) + thread.messages.flatMap { listOf(it.from.name, it.from.address, it.text) })
+            val people = words.mapNotNull { value(it, "with") }
+            val senders = words.mapNotNull { value(it, "from") }
+            val subjects = words.mapNotNull { value(it, "subject") }.map { it.lowercase() }
+            val others = words.filter { word -> listOf("with", "from", "subject").all { value(word, it) == null } }.map { it.lowercase() }
+            val exchanged = (thread.messages.flatMap { listOf(it.from) + it.to + it.cc }.map { it.address.lowercase() } + me.lowercase()).toSet()
+            val from = thread.messages.map { it.from.address.lowercase() }.toSet()
+            val text = (listOf(row.subject, row.snippet, row.sender, row.senderAddress.orEmpty()) +
+                thread.messages.flatMap { listOf(it.from.name, it.from.address, it.text) })
                 .joinToString(" ").lowercase()
-            return people.all { it in exchanged } && others.all { it in text }
+            val subject = row.subject.lowercase()
+            return people.all { it in exchanged } && senders.all { it in from } &&
+                subjects.all { it in subject } && others.all { it in text }
         }
 
-        /** The address of a `with:` word, as the engine reads one: any case, quoted or not. */
-        private fun withAddress(word: String): String? {
+        /**
+         * The value of a `name:` word (`with:`, `from:`, `subject:`), as the engine reads one:
+         * any case, quoted or not; an address in lower case.
+         */
+        private fun value(word: String, name: String): String? {
             val colon = word.indexOf(':')
-            if (colon < 0 || !word.substring(0, colon).equals("with", ignoreCase = true)) return null
-            return word.substring(colon + 1).trim('"').lowercase()
+            if (colon < 0 || !word.substring(0, colon).equals(name, ignoreCase = true)) return null
+            val value = word.substring(colon + 1).trim('"')
+            return if (name == "subject") value else value.lowercase()
         }
 
         /** The people the sample mail writes with, found by a word of their name or their address; each address once. */

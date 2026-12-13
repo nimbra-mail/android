@@ -61,6 +61,7 @@ import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.ListingKey
 import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.ThreadKey
+import com.riangle.nimbra.model.endRelatedSearch
 import com.riangle.nimbra.model.loadMoreInbox
 import com.riangle.nimbra.model.loadMoreMailbox
 import com.riangle.nimbra.model.mailboxOf
@@ -124,6 +125,17 @@ fun MainTabs(model: AppModel, state: AppState) {
         keys?.isSearching = destination?.isSearch() == true
     }
     DisposableEffect(keys) { onDispose { keys?.search = null } }
+    // Find related: the open tab's Search with its search, back on its list of results when a
+    // thread was opened from it, else over the thread it came from.
+    LaunchedEffect(state.search.request) {
+        if (state.search.request == null) return@LaunchedEffect
+        val search: Any = if (tab == AppTab.Inbox) InboxSearchRoute else MailboxesSearchRoute
+        if (!nav.popBackStack(search, inclusive = false)) nav.navigate(search)
+    }
+    // Back on a list, Search is closed: a Find related search's account gives way to the one shown.
+    LaunchedEffect(destination) {
+        if (destination != null && !destination.isSearch() && !destination.isThread()) model.endRelatedSearch()
+    }
     // A tapped notification's thread opens in the Inbox, as a tap on its row does.
     LaunchedEffect(state.notifications.notifiedThread) {
         val notified = state.notifications.notifiedThread ?: return@LaunchedEffect

@@ -16,6 +16,7 @@
     <string name="no_reply_yet">No reply yet</string>
     <string name="notification_done">Done</string>
     <string name="notification_mark_read">Mark as read</string>
+    <string name="notification_delete">Delete</string>
     <!-- The channel, as Android's settings show it. -->
     <string name="notification_channel_mail">New mail</string>
     <string name="notification_channel_mail_about">One quiet notification for each new conversation, with the sender and subject.</string>

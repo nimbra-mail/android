@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.res.stringResource
 import com.riangle.nimbra.R
+import com.riangle.nimbra.background.NotificationButton
 import com.riangle.nimbra.design.GroupCard
 import com.riangle.nimbra.design.GroupFootnote
 import com.riangle.nimbra.design.NimbraIcon
@@ -15,13 +16,15 @@ import com.riangle.nimbra.model.displayName
 import com.riangle.nimbra.model.loadNotificationSettings
 import com.riangle.nimbra.model.notifies
 import com.riangle.nimbra.model.setNotifies
+import com.riangle.nimbra.model.setNotificationButton
 import com.riangle.nimbra.model.setPreference
 import com.riangle.nimbra.model.standardPreferences
 
 /**
  * 08 · Settings · Notifications (iOS: NotificationSettingsView): whether new mail notifies,
- * with a sound, the badge, and which accounts notify. What is notified is Notifications' own
- * work; this page keeps the switches (the engine's preferences, and each account's).
+ * with a sound, the badge, which accounts notify, and the buttons a notification shows (the
+ * Mac's Notification buttons). What is notified is Notifications' own work; this page keeps
+ * the switches (the engine's preferences, each account's, and the buttons, kept on the device).
  */
 @Composable
 fun NotificationSettingsScreen(model: AppModel, state: AppState, onBack: () -> Unit) {
@@ -54,6 +57,17 @@ fun NotificationSettingsScreen(model: AppModel, state: AppState, onBack: () -> U
                     account.displayName, state.notifies(account.id),
                     { on -> model.setNotifies(on, account.id) },
                     icon = NimbraIcon.Mail, divider = index > 0, enabled = preferences.notifications,
+                )
+            }
+        }
+
+        SettingsHeader(stringResource(R.string.notification_buttons_header))
+        GroupCard {
+            NotificationButton.entries.forEachIndexed { index, button ->
+                ToggleRow(
+                    stringResource(button.title), button in state.notifications.buttons,
+                    { on -> model.setNotificationButton(button, on) },
+                    icon = button.icon, divider = index > 0, enabled = preferences.notifications,
                 )
             }
         }

@@ -71,6 +71,7 @@ import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.ListingKey
 import com.riangle.nimbra.model.ThreadKey
+import com.riangle.nimbra.model.endRelatedSearch
 import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.loadMoreInbox
 import com.riangle.nimbra.model.loadMoreMailbox
@@ -143,6 +144,14 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
         keys?.isSearching = searching
     }
     DisposableEffect(keys) { onDispose { keys?.search = null } }
+    // Find related: Search opens with its search, over the thread it came from.
+    LaunchedEffect(state.search.request) {
+        if (state.search.request == null) return@LaunchedEffect
+        searchThread = null
+        searching = true
+    }
+    // Search closed: a Find related search's account gives way to the one shown.
+    LaunchedEffect(searching) { if (!searching) model.endRelatedSearch() }
     BackHandler(searching) { if (searchThread != null) searchThread = null else searching = false }
     BackHandler(!searching && pushed != null) { pushed = null }
     BackHandler(!searching && pushed == null && mailbox != null && tab == AppTab.Mailboxes) { mailbox = null }

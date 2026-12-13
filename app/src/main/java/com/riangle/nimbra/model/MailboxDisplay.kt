@@ -3,6 +3,7 @@ package com.riangle.nimbra.model
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadAction
+import com.riangle.nimbra.core.ThreadRow
 
 // How a mailbox reads in Mailboxes and at the top of its list (iOS: Mailbox+Display.swift):
 // its kit icon and what it counts, as the Mac's sidebar draws them. Names are resources, in
@@ -71,3 +72,22 @@ fun mailboxOf(routeId: String): Mailbox? = when {
         Mailbox.Sent, Mailbox.Done, Mailbox.AllMail, Mailbox.Spam, Mailbox.Trash,
     ).firstOrNull { it.routeId == routeId }
 }
+
+/**
+ * The mailbox a search result is in, as the Mac's search shows it (desktop's
+ * `list::mailbox_of`, iOS: `Mailbox.found(labels:)`), from the labels every account gives a
+ * thread (an IMAP account's folders are given Gmail's): where it really is first (Trash, Spam),
+ * then Inbox, Drafts, Sent, and otherwise Done. A thread with no labels at all is not guessed at.
+ */
+fun foundMailbox(labels: List<String>): Mailbox? = when {
+    labels.isEmpty() -> null
+    "TRASH" in labels -> Mailbox.Trash
+    "SPAM" in labels -> Mailbox.Spam
+    "INBOX" in labels -> Mailbox.Inbox
+    "DRAFT" in labels -> Mailbox.Drafts
+    "SENT" in labels -> Mailbox.Sent
+    else -> Mailbox.Done
+}
+
+/** The mailbox the thread is in, from its row's labels ([foundMailbox]), for a search result's pill. Null when the row did not say. */
+val ThreadRow.place: Mailbox? get() = foundMailbox(labels)

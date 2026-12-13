@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
+import android.provider.CalendarContract
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -101,6 +102,12 @@ import com.riangle.nimbra.model.loadMessages
 import com.riangle.nimbra.model.loadsImages
 import com.riangle.nimbra.model.markDoneFromThread
 import com.riangle.nimbra.model.moveToInbox
+import com.riangle.nimbra.model.RelatedMail
+import com.riangle.nimbra.model.canReportSpam
+import com.riangle.nimbra.model.findRelated
+import com.riangle.nimbra.model.reportSpam
+import com.riangle.nimbra.features.mailboxes.icon
+import com.riangle.nimbra.features.mailboxes.title
 import com.riangle.nimbra.model.grantFullAccessThenDelete
 import com.riangle.nimbra.model.showAlert
 import com.riangle.nimbra.engine.MailError
@@ -120,7 +127,10 @@ import com.riangle.nimbra.model.switchView
 import com.riangle.nimbra.model.toggleStar
 import com.riangle.nimbra.model.trash
 import java.io.File
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import com.riangle.nimbra.model.CalendarInvite
 
 /**
  * 03 · Thread: the subject beside Back in the header with Star and More, then the labels, who
@@ -161,7 +171,10 @@ fun ThreadScreen(
     var deleting by remember { mutableStateOf(false) }
     var needsAccess by remember { mutableStateOf(false) }
     var showingAside by remember { mutableStateOf(false) }
+    // Earlier messages opened in full: the unread ones at first (`Folding.opening`).
     var expanded by remember { mutableStateOf(setOf<String>()) }
+    // The thread whose unread messages `expanded` was opened on, once its messages came.
+    var openedOn by remember { mutableStateOf<ThreadKey?>(null) }
     var latestFolded by remember { mutableStateOf(false) }
     // A long conversation's hidden middle was shown (Folding.hidden).
     var revealedMiddle by remember { mutableStateOf(false) }
@@ -169,6 +182,13 @@ fun ThreadScreen(
     var labelling by remember { mutableStateOf<LabelRequest?>(null) }
 
     LaunchedEffect(key) { model.open(key) }
+    // Opens on what is new, once: reading it does not fold it again.
+    LaunchedEffect(key, opened != null) {
+        val messages = opened?.messages ?: return@LaunchedEffect
+        if (openedOn == key) return@LaunchedEffect
+        openedOn = key
+        expanded = expanded + Folding.opening(messages)
+    }
     DisposableEffect(key) { onDispose { model.removeAttachmentFiles(key) } }
     // Done, trashed or snoozed from here: the thread has left the mailbox. (Before it was
     // shown, it is still being listed.)
@@ -208,6 +228,7 @@ fun ThreadScreen(
                     openInBrowser = { browse(context, it) },
                     delete = { deleting = true },
                     trash = { scope.launch { model.trash(key) } },
+                    reportSpam = { scope.launch { model.reportSpam(key) } },
                     label = { labelling = LabelRequest(key, it) },
                 )
             }
@@ -282,6 +303,16 @@ fun ThreadScreen(
                     follow = ::follow,
                     openFile = { attachment -> file(attachment) { openFile(context, it, attachment.mime) } },
                     shareFile = { attachment -> file(attachment) { shareFile(context, it, attachment.mime) } },
+                    // A calendar invitation: the calendar app's new event, filled from it; a file
+                    // with no event in it opens as any other.
+                    addToCalendar = { attachment ->
+                        file(attachment) { written ->
+                            scope.launch {
+                                val invite = withContext(Dispatchers.IO) { CalendarInvite.read(written) }
+                                if (invite == null || !addToCalendar(context, invite)) openFile(context, written, attachment.mime)
+                            }
+                        }
+                    },
                 )
             }
             }
@@ -390,6 +421,7 @@ private fun More(
     openInBrowser: (String) -> Unit,
     delete: () -> Unit,
     trash: () -> Unit,
+    reportSpam: () -> Unit,
     label: (LabelRequest.Mode) -> Unit,
 ) {
     val colors = NimbraTheme.colors
@@ -434,6 +466,12 @@ private fun More(
     thread?.messages?.lastOrNull { it.unsubscribe != null }?.unsubscribe?.let { link ->
         item(R.string.unsubscribe, NimbraIcon.Ban) { unsubscribe(link) }
     }
+    // Find related: the thread's subject (a person's are in the message's details).
+    val subject = state.thread(key)?.subject.orEmpty()
+    if (RelatedMail.Subject.query(null, subject) != null) {
+        HorizontalDivider(color = colors.borderSubtle)
+        item(RelatedMail.Subject.title, RelatedMail.Subject.icon) { model.findRelated(RelatedMail.Subject, key) }
+    }
     HorizontalDivider(color = colors.borderSubtle)
     val outside = state.outsideInbox(key)
     if (outside != null) item(R.string.move_to_inbox, NimbraIcon.Inbox) { scope.launch { model.moveToInbox(key) } }
@@ -443,6 +481,7 @@ private fun More(
     } else {
         item(R.string.move_to_trash, NimbraIcon.Trash, destructive = true, run = trash)
     }
+    if (state.canReportSpam(key)) item(R.string.report_spam, NimbraIcon.Ban, destructive = true, run = reportSpam)
 }
 
 /**
@@ -464,6 +503,7 @@ private fun Messages(
     follow: (String) -> Unit,
     openFile: (AttachmentInfo) -> Unit,
     shareFile: (AttachmentInfo) -> Unit,
+    addToCalendar: (AttachmentInfo) -> Unit,
 ) {
     val colors = NimbraTheme.colors
     if (thread.latest == null) {
@@ -499,7 +539,9 @@ private fun Messages(
             alwaysLoad = { source, message -> model.alwaysLoadImages(source, message) },
             openFile = openFile,
             shareFile = shareFile,
+            addToCalendar = addToCalendar,
             isOwn = { model.state.value.isOwnAddress(it) },
+            findRelated = { related, person -> model.findRelated(related, key, person) },
         )
     }
     val open = Folding.open(thread.messages, expanded, latestFolded)
@@ -683,6 +725,30 @@ private fun openFile(context: Context, file: File, mime: String) {
         context.startActivity(Intent.createChooser(intent, file.name))
     } catch (none: ActivityNotFoundException) {
         android.widget.Toast.makeText(context, R.string.no_app_for_file, android.widget.Toast.LENGTH_SHORT).show()
+    }
+}
+
+/**
+ * Add to Calendar: the calendar app's new event, filled from a calendar invitation
+ * ([CalendarInvite]). The person picks the calendar and saves it, or cancels; the screen is the
+ * calendar app's own, so Nimbra asks for no access to the calendars. False when no app takes it.
+ */
+private fun addToCalendar(context: Context, invite: CalendarInvite): Boolean {
+    val intent = Intent(Intent.ACTION_INSERT, CalendarContract.Events.CONTENT_URI)
+        .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, invite.startMs)
+        .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, invite.endMs)
+        .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, invite.isAllDay)
+        .putExtra(CalendarContract.Events.TITLE, invite.title)
+    invite.location?.let { intent.putExtra(CalendarContract.Events.EVENT_LOCATION, it) }
+    // The event's link goes under its notes: Android's events have no field of their own for one.
+    listOfNotNull(invite.notes, invite.url).takeIf { it.isNotEmpty() }?.let {
+        intent.putExtra(CalendarContract.Events.DESCRIPTION, it.joinToString("\n\n"))
+    }
+    return try {
+        context.startActivity(intent)
+        true
+    } catch (none: ActivityNotFoundException) {
+        false
     }
 }
 

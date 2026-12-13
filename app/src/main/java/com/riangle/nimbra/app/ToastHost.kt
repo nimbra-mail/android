@@ -29,6 +29,7 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier) {
         is Toast.What.Unblocked -> NimbraIcon.Ban to stringResource(R.string.sender_unblocked, what.name)
         Toast.What.MarkedDone -> NimbraIcon.Done to stringResource(R.string.marked_done)
         Toast.What.MovedToTrash -> NimbraIcon.Trash to stringResource(R.string.moved_to_trash)
+        Toast.What.ReportedSpam -> NimbraIcon.Ban to stringResource(R.string.reported_as_spam)
         Toast.What.Restored -> NimbraIcon.Done to stringResource(R.string.restored)
         Toast.What.MovedToInbox -> NimbraIcon.Done to stringResource(R.string.moved_to_inbox)
         Toast.What.DeletedForever -> NimbraIcon.Trash to stringResource(R.string.deleted_forever)

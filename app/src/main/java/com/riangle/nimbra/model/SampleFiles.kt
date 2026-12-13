@@ -8,6 +8,10 @@ import android.graphics.Shader
 import androidx.compose.ui.graphics.toArgb
 import com.riangle.nimbra.design.NimbraColors
 import java.io.ByteArrayOutputStream
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
 
 /** Files the sample engine hands out in place of downloads: drawn here, never fetched (iOS: SampleFiles.swift). */
 object SampleFiles {
@@ -34,6 +38,25 @@ object SampleFiles {
         offsets.forEach { out.append("%010d 00000 n \n".format(it)) }
         out.append("trailer\n<< /Size ${objects.size + 1} /Root 1 0 R >>\nstartxref\n$xref\n%%EOF\n")
         return out.toString().toByteArray(Charsets.US_ASCII)
+    }
+
+    /**
+     * A calendar invitation (iCalendar) for an event of two hours, the next day at 8 PM after
+     * [atMs], as a sample .ics attachment.
+     */
+    fun ics(title: String, atMs: Long, zone: ZoneId = ZoneId.systemDefault()): ByteArray {
+        val start = Instant.ofEpochMilli(atMs).atZone(zone).toLocalDate().plusDays(1).atTime(20, 0).atZone(zone).toInstant()
+        val end = start.plusSeconds(2 * 60 * 60)
+        val stamp = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'").withZone(ZoneOffset.UTC)
+        val lines = listOf(
+            "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Nimbra//Sample//EN", "METHOD:REQUEST",
+            "BEGIN:VEVENT", "UID:offsite-dinner@nimbra.sample", "DTSTAMP:${stamp.format(Instant.ofEpochMilli(atMs))}",
+            "DTSTART:${stamp.format(start)}", "DTEND:${stamp.format(end)}", "SUMMARY:$title",
+            "LOCATION:Alfama, Lisbon", "DESCRIPTION:Dinner at eight for the whole team.",
+            "ORGANIZER;CN=Ana Petrović:mailto:ana@northwind.studio",
+            "END:VEVENT", "END:VCALENDAR",
+        )
+        return (lines.joinToString("\r\n") + "\r\n").toByteArray(Charsets.UTF_8)
     }
 
     /** A wide picture in the brand's colours, as a PNG. */

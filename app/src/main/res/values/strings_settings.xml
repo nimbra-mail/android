@@ -123,7 +123,8 @@
     <string name="badge_app_icon">Badge app icon</string>
     <string name="notifications_footnote">One for each new conversation in your inboxes, with the sender and subject. Blocked senders never notify.</string>
     <string name="from_header">FROM</string>
-    <string name="notification_actions_footnote">Expand a notification to mark it done or read without opening Nimbra.</string>
+    <string name="notification_buttons_header">NOTIFICATION BUTTONS</string>
+    <string name="notification_actions_footnote">Press a notification to use its buttons without opening Nimbra.</string>
 
     <!-- 08 · Settings · Appearance. -->
     <string name="theme_header">THEME</string>

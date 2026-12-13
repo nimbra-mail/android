@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,17 +39,21 @@ import com.riangle.nimbra.design.Icon
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.features.mailboxes.icon
+import com.riangle.nimbra.features.mailboxes.title
 import com.riangle.nimbra.model.MailDate
+import com.riangle.nimbra.model.RelatedMail
 
 /**
  * The details card under an open message's header (03 · Thread · Details): From, To, Cc, Bcc
  * (on the account's own messages), Reply-To and the date. Each label sits in a 64 dp column
  * beside its value, and each person is a name over an address, so long addresses never run
- * into each other. Holding an address offers to copy it. [isOwn] says which addresses are the
+ * into each other. Holding an address offers to copy it, and for someone else, to find their
+ * mail (Find related, as on the Mac: [findRelated]). [isOwn] says which addresses are the
  * user's. (iOS: MessageDetails.)
  */
 @Composable
-fun MessageDetails(message: MailMessage, isOwn: (String) -> Boolean) {
+fun MessageDetails(message: MailMessage, isOwn: (String) -> Boolean, findRelated: (RelatedMail, String) -> Unit) {
     val colors = NimbraTheme.colors
     val shape = RoundedCornerShape(18.dp)
     Column(
@@ -59,11 +64,11 @@ fun MessageDetails(message: MailMessage, isOwn: (String) -> Boolean) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Field(stringResource(R.string.detail_from)) { Someone(message.from, isOwn) }
-        if (message.to.isNotEmpty()) Field(stringResource(R.string.detail_to)) { message.to.forEach { Someone(it, isOwn) } }
-        if (message.cc.isNotEmpty()) Field(stringResource(R.string.detail_cc)) { message.cc.forEach { Someone(it, isOwn) } }
-        if (message.bcc.isNotEmpty()) Field(stringResource(R.string.detail_bcc)) { message.bcc.forEach { Someone(it, isOwn) } }
-        message.replyTo?.let { replyTo -> Field(stringResource(R.string.detail_reply_to)) { Someone(replyTo, isOwn) } }
+        Field(stringResource(R.string.detail_from)) { Someone(message.from, isOwn, findRelated) }
+        if (message.to.isNotEmpty()) Field(stringResource(R.string.detail_to)) { message.to.forEach { Someone(it, isOwn, findRelated) } }
+        if (message.cc.isNotEmpty()) Field(stringResource(R.string.detail_cc)) { message.cc.forEach { Someone(it, isOwn, findRelated) } }
+        if (message.bcc.isNotEmpty()) Field(stringResource(R.string.detail_bcc)) { message.bcc.forEach { Someone(it, isOwn, findRelated) } }
+        message.replyTo?.let { replyTo -> Field(stringResource(R.string.detail_reply_to)) { Someone(replyTo, isOwn, findRelated) } }
         Field(stringResource(R.string.detail_date)) {
             Text(MailDate.details(message.timestampMs), style = NimbraTextStyle.Subhead.style, color = colors.textPrimary)
         }
@@ -81,10 +86,13 @@ private fun Field(label: String, value: @Composable () -> Unit) {
     }
 }
 
-/** A name over its address, or the address alone in the name's place; "(you)" after the account's own. */
+/**
+ * A name over its address, or the address alone in the name's place; "(you)" after the
+ * account's own. Held: Copy address, and for someone else Mail from and All mail with them.
+ */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Someone(person: Person, isOwn: (String) -> Boolean) {
+private fun Someone(person: Person, isOwn: (String) -> Boolean, findRelated: (RelatedMail, String) -> Unit) {
     val colors = NimbraTheme.colors
     val context = LocalContext.current
     var menu by remember { mutableStateOf(false) }
@@ -120,6 +128,20 @@ private fun Someone(person: Person, isOwn: (String) -> Boolean) {
                     copy(context, person.address)
                 },
             )
+            val related = listOf(RelatedMail.From, RelatedMail.With).filter { it.query(person.address, "") != null }
+            if (!isOwn(person.address) && related.isNotEmpty()) {
+                HorizontalDivider(color = colors.borderSubtle)
+                for (item in related) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(item.title, RelatedMail.shown(person.address)), style = NimbraTextStyle.Body.style) },
+                        leadingIcon = { Icon(item.icon, size = 18.dp) },
+                        onClick = {
+                            menu = false
+                            findRelated(item, person.address)
+                        },
+                    )
+                }
+            }
         }
     }
 }

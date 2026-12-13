@@ -60,6 +60,8 @@ import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.ListChoice
 import com.riangle.nimbra.model.ThreadKey
+import com.riangle.nimbra.model.canReportSpam
+import com.riangle.nimbra.model.reportSpam
 import com.riangle.nimbra.model.isLoading
 import com.riangle.nimbra.model.markDoneFromThread
 import com.riangle.nimbra.model.neighbours
@@ -110,6 +112,7 @@ fun ThreadColumn(
                 // In Trash it would be for good: that asks first, from the thread's menu.
                 trash = if (state.outsideInbox(shown) == Mailbox.Trash) null else ({ scope.launch { model.trash(shown) } }),
                 back = if (isFullScreen) back else null,
+                spam = if (state.canReportSpam(shown)) ({ scope.launch { model.reportSpam(shown) } }) else null,
             )
         }
     }

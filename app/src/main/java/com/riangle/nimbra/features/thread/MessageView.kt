@@ -51,6 +51,7 @@ import com.riangle.nimbra.R
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.BlockKind
 import com.riangle.nimbra.core.MailMessage
+import com.riangle.nimbra.model.RelatedMail
 import com.riangle.nimbra.design.AttachmentPill
 import com.riangle.nimbra.design.SenderAvatar
 import com.riangle.nimbra.design.Icon
@@ -88,7 +89,11 @@ class MessageActions(
     val alwaysLoad: (ImagesSource, MailMessage) -> Unit,
     val openFile: (AttachmentInfo) -> Unit,
     val shareFile: (AttachmentInfo) -> Unit,
+    /** A calendar invitation's Add to Calendar. */
+    val addToCalendar: (AttachmentInfo) -> Unit,
     val isOwn: (String) -> Boolean,
+    /** Find related about a person on the message ([RelatedMail.From] or [RelatedMail.With]), in the thread's account. */
+    val findRelated: (RelatedMail, String) -> Unit,
 )
 
 /**
@@ -148,7 +153,7 @@ fun MessageView(
                     .then(if (shown) Modifier else Modifier.clearAndSetSemantics {}),
             ) {
                 AnimatedVisibility(showsDetails, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-                    Column(Modifier.padding(top = 14.dp)) { MessageDetails(message, actions.isOwn) }
+                    Column(Modifier.padding(top = 14.dp)) { MessageDetails(message, actions.isOwn, actions.findRelated) }
                 }
                 Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     BodyParts(message, reading, actions, downloading) { htmlIsReady = true }
@@ -204,6 +209,7 @@ private fun BodyParts(message: MailMessage, reading: MessageReading, actions: Me
             downloading = file.attachmentId in downloading,
             open = { actions.openFile(file) },
             share = { actions.shareFile(file) },
+            addToCalendar = { actions.addToCalendar(file) },
         )
     }
 }

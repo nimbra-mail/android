@@ -12,14 +12,15 @@ import kotlinx.coroutines.launch
 
 /**
  * Takes the answers to Nimbra's notifications (iOS: `NotificationResponder.swift`): a tap
- * opens the thread in the Inbox (`MainActivity` reads [opened]), and Done and Mark as read
- * run without opening the app ([NotificationActionReceiver]).
+ * opens the thread in the Inbox (`MainActivity` reads [opened]), and Done, Mark as read and
+ * Delete run without opening the app ([NotificationActionReceiver]).
  */
 object NotificationResponder {
     /** A tap: MainActivity opens the thread. */
     const val OPEN = "com.riangle.nimbra.OPEN_NOTIFICATION"
     const val DONE = "com.riangle.nimbra.NOTIFICATION_DONE"
     const val MARK_READ = "com.riangle.nimbra.NOTIFICATION_READ"
+    const val TRASH = "com.riangle.nimbra.NOTIFICATION_TRASH"
     private const val ID = "nimbra.id"
     private const val SUBJECT = "nimbra.subject"
 
@@ -40,7 +41,7 @@ object NotificationResponder {
         return PendingIntent.getActivity(context, notification.id.hashCode(), intent, SystemNotifier.FLAGS)
     }
 
-    /** Done or Mark as read on the notification [id]. */
+    /** A button ([NotificationButton]) on the notification [id]. */
     fun actionIntent(context: Context, id: String, action: String): PendingIntent {
         val intent = Intent(context, NotificationActionReceiver::class.java)
             .setAction(action)
@@ -61,13 +62,13 @@ object NotificationResponder {
 }
 
 /**
- * Done and Mark as read on a thread's notification, without opening the app: the model in
+ * Done, Mark as read and Delete on a thread's notification, without opening the app: the model in
  * front, or one of its own over the shared engine ([BackgroundModel]), changes the thread and
  * takes the notification away.
  */
 class NotificationActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        val action = intent.action?.takeIf { it == NotificationResponder.DONE || it == NotificationResponder.MARK_READ } ?: return
+        val action = NotificationButton.of(intent.action)?.action ?: return
         val id = NotificationResponder.id(intent) ?: return
         val pending = goAsync()
         scope.launch(Dispatchers.Main) {

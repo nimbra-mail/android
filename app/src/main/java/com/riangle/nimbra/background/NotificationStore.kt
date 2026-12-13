@@ -53,6 +53,15 @@ class NotificationStore(private val preferences: SharedPreferences? = null) {
         put(PENDING, change(strings(PENDING)))
     }
 
+    /**
+     * The buttons new-mail notifications show (Settings › Notifications), Done and Mark as read
+     * until chosen. Kept here: the engine's `Preferences` do not carry them.
+     */
+    var buttons: List<NotificationButton>
+        get() = string(BUTTONS)?.let { saved -> NotificationButton.saved(saved.split(',').filter { it.isNotEmpty() }) }
+            ?: NotificationButton.standard
+        set(value) = put(BUTTONS, value.joinToString(",") { it.saved })
+
     /** Where `check_for_changes` reads from next for an account. */
     fun cursor(account: String): String? = string(CURSOR + account)
 
@@ -104,6 +113,7 @@ class NotificationStore(private val preferences: SharedPreferences? = null) {
         private const val CURSOR = "cursor."
         private const val SCHEDULED = "scheduledReturns"
         private const val PENDING = "pendingReturns"
+        private const val BUTTONS = "buttons"
 
         @Volatile private var live: NotificationStore? = null
 

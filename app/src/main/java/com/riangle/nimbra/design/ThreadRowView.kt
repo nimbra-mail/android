@@ -47,8 +47,11 @@ val LocalRowsAreNarrow = staticCompositionLocalOf { false }
 /** Settings › Appearance › Subject on its own line: the subject over two lines of the message, else beside its start. */
 val LocalSubjectOwnLine = staticCompositionLocalOf { true }
 
-/** A pill a list puts on its rows (Drafts' "Draft"), in place of the thread's label. */
-data class RowPill(val name: String, val dot: Color)
+/**
+ * A pill a list puts on its rows (Drafts' "Draft"), in place of the thread's label; with
+ * [icon], a mailbox's glyph in the dot's place (where a search result is).
+ */
+data class RowPill(val name: String, val dot: Color, val icon: NimbraIcon? = null)
 
 /**
  * The kit's Thread Row: avatar (the sender's picture once found), sender, count and label,
@@ -125,7 +128,7 @@ fun ThreadRowView(
                         }
                         when {
                             LocalRowsAreNarrow.current -> Unit
-                            pill != null -> if (!unnamedDraft) LabelPill(pill.name, dot = pill.dot)
+                            pill != null -> if (!unnamedDraft) LabelPill(pill.name, dot = pill.dot, icon = pill.icon)
                             labels.isNotEmpty() -> LabelPill(labels.first())
                         }
                     }

@@ -26,6 +26,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.features.mailboxes.rowMenuItems
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.design.LoadingRows
@@ -127,6 +129,8 @@ fun InboxScreen(
                             onOpen = onOpen,
                             labels = { row -> state.labelNames(row, key?.accountId.orEmpty()) },
                             swipes = swipes,
+                            // The Mac's row menu on a long press (iOS: ThreadRowMenu).
+                            menu = swipes?.let { swipes -> { row, thread -> rowMenuItems(state, row, thread, Mailbox.Inbox, swipes.menu) } },
                             accountOf = { row -> row.accountId ?: key?.accountId.orEmpty() },
                         )
                         if (listing?.nextPage != null) {

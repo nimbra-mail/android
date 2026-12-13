@@ -33,6 +33,9 @@ class MailCommandsTest {
         assertEquals(MailCommand.Done, MailCommand.of(MailKey(KeyEvent.KEYCODE_E)))
         assertEquals(MailCommand.Snooze, MailCommand.of(MailKey(KeyEvent.KEYCODE_H)))
         assertEquals(MailCommand.Star, MailCommand.of(MailKey(KeyEvent.KEYCODE_S)))
+        // `!`: Shift+1.
+        assertEquals(MailCommand.ReportSpam, MailCommand.of(MailKey(KeyEvent.KEYCODE_1, shift = true)))
+        assertNull(MailCommand.of(MailKey(KeyEvent.KEYCODE_1)))
         assertEquals(MailCommand.ReadOrUnread, MailCommand.of(MailKey(KeyEvent.KEYCODE_U)))
         assertEquals(MailCommand.Undo, MailCommand.of(MailKey(KeyEvent.KEYCODE_Z)))
         assertEquals(MailCommand.NextThread, MailCommand.of(MailKey(KeyEvent.KEYCODE_J)))

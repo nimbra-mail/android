@@ -17,4 +17,11 @@
     <string name="search_tip_attachment">With attachments</string>
     <string name="search_tip_unread">Unread only</string>
     <string name="search_tip_week">From the last week</string>
+    <!-- The Trash and Spam switch over the results (the engine's in:anywhere). -->
+    <string name="trash_and_spam">Trash and Spam</string>
+    <string name="search_trash_and_spam_too">Search Trash and Spam too</string>
+    <!-- Find related (iOS: RelatedMailItems): the person's address, cut short when long. -->
+    <string name="related_mail_from">Mail from %1$s</string>
+    <string name="related_all_mail_with">All mail with %1$s</string>
+    <string name="related_subject">Mail with this subject</string>
 </resources>

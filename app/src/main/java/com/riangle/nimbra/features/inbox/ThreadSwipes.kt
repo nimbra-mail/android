@@ -29,6 +29,7 @@ import com.riangle.nimbra.model.SwipeButtonKind
 import com.riangle.nimbra.model.Swipes
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.deleteForever
+import com.riangle.nimbra.model.findRelated
 import com.riangle.nimbra.model.functions
 import com.riangle.nimbra.model.grantFullAccessThenDelete
 import com.riangle.nimbra.model.markDone
@@ -171,6 +172,7 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
                 trash = { scope.launch { model.trash(it) } },
                 deleteForever = { deleting = it },
                 reportSpam = { scope.launch { model.reportSpam(it) } },
+                findRelated = { related, key, person -> model.findRelated(related, key, person) },
                 openInGmail = { openInBrowser(context, it) },
             ),
         )

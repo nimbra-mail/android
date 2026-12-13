@@ -121,7 +121,7 @@ fun LazyListScope.threadSections(
 @Composable
 private fun rowActions(items: List<RowMenuItem>, swipes: List<SwipeAction>): List<CustomAccessibilityAction> {
     val menu = items.map { item ->
-        CustomAccessibilityAction(stringResource(item.text)) {
+        CustomAccessibilityAction(item.words()) {
             item.run()
             true
         }
