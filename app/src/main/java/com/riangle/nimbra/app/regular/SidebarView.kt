@@ -70,8 +70,7 @@ import com.riangle.nimbra.model.showMailboxes
  * The kit's iPad/Sidebar (iOS: SidebarView): Mailboxes with the button that hides it
  * ([onHide]), Search, the accounts (All inboxes first), the account's Split Inbox and
  * mailboxes (or, with All inboxes, every account's), its labels, and Settings at the foot
- * ([onSettings]; not there until the app has Settings). Picking one shows it in the list
- * ([onList]); a label held has its menu ([onEditLabel]).
+ * ([onSettings]). Picking one shows it in the list ([onList]); a label held has its menu ([onEditLabel]).
  */
 @Composable
 fun SidebarView(

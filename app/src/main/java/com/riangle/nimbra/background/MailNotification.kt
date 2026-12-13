@@ -2,6 +2,7 @@ package com.riangle.nimbra.background
 
 import android.content.res.Resources
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.SyncResult
 import com.riangle.nimbra.core.ThreadRow
@@ -27,7 +28,14 @@ data class MailNotification(
     val sound: Boolean,
     /** A snooze or a reminder coming back, rather than new mail: it stays when its thread is read. */
     val isReturn: Boolean = false,
+    /** Who new mail is from, for their picture; null for the summary and a snooze's return. */
+    val sender: From? = null,
+    /** The sender's picture as found ([com.riangle.nimbra.model.withPictures]); null shows the app's icon. */
+    val picture: ByteArray? = null,
 ) {
+    /** Who a thread's notification is from, and what their mail earned for their picture. */
+    data class From(val name: String, val address: String, val authenticity: Authenticity)
+
     /** A thread's notification has Done and Mark as read; the summary has none. */
     val hasActions: Boolean get() = thread != null
 
@@ -56,9 +64,11 @@ data class MailNotification(
         /** One new thread: sender, subject and the first words. */
         fun thread(row: ThreadRow, account: String, sound: Boolean): MailNotification {
             val owner = row.accountId ?: account
+            val address = row.senderAddress?.trim().orEmpty()
             return MailNotification(
                 id = id(owner, row.id), account = owner, thread = row.id,
                 title = NoteText.Verbatim(row.sender), subtitle = row.subject, body = NoteText.Verbatim(row.snippet), sound = sound,
+                sender = if ('@' in address) From(row.sender, address, row.authenticity) else null,
             )
         }
 

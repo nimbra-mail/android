@@ -133,6 +133,7 @@ fun MailboxListScreen(
                             swipes = swipes,
                             accountOf = { row -> row.accountId ?: key.accountId },
                             inDrafts = key.mailbox == Mailbox.Drafts,
+                            ownCopies = key.mailbox == Mailbox.Drafts || key.mailbox == Mailbox.Sent,
                         )
                         if (listing?.nextPage != null) {
                             item(key = "more") {

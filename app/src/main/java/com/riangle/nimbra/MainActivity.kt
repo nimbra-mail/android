@@ -35,7 +35,13 @@ import com.riangle.nimbra.app.keyboard.mailShortcutGroups
 import com.riangle.nimbra.background.BackgroundModel
 import com.riangle.nimbra.background.NotificationResponder
 import com.riangle.nimbra.background.SystemNotifier
+import com.riangle.nimbra.engine.DeviceContacts
 import com.riangle.nimbra.engine.SharedEngine
+import com.riangle.nimbra.features.settings.SettingsPage
+import com.riangle.nimbra.model.Device
+import com.riangle.nimbra.model.SampleContactSource
+import com.riangle.nimbra.model.SampleData
+import com.riangle.nimbra.model.openSettings
 import com.riangle.nimbra.features.notifications.notificationsDemo
 import com.riangle.nimbra.model.Upkeep
 import com.riangle.nimbra.model.enteredBackground
@@ -79,6 +85,13 @@ class MainActivity : ComponentActivity() {
         permissionAnswer = null
     }
 
+    /** The system's contacts prompt, once Contacts is turned on in Settings, and the answer it waits for. */
+    private var contactsAnswer: CompletableDeferred<Boolean>? = null
+    private val contactsPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+        contactsAnswer?.complete(allowed)
+        contactsAnswer = null
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -86,6 +99,7 @@ class MainActivity : ComponentActivity() {
         model.screenReaderOn = { accessibility?.isTouchExplorationEnabled == true }
         BackgroundModel.inFront(model)
         (model.upkeep.notifier as? SystemNotifier)?.prompt = ::askToNotify
+        (model.device.contacts as? DeviceContacts)?.prompt = ::askForContacts
         model.start()
         lifecycleScope.launch {
             model.pages.collect { url -> openSignInPage(Uri.parse(url)) }
@@ -93,12 +107,14 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) {
             intent?.let(::take)
             presentAtLaunch()?.let { model.addAccount(it) }
+            presentSettingsAtLaunch()
             NotificationResponder.opened(intent)?.let { model.openNotification(it.id, it.subject) }
             if (demo) model.notificationsDemo(intent.getStringExtra(PRESENT))
             composeAtLaunch()
         }
         setContent {
-            val appearance by model.state.map { it.appearance }.collectAsStateWithLifecycle(Appearance.System)
+            val appearance by model.state.map { it.appearance }.collectAsStateWithLifecycle(model.state.value.appearance)
+            val themeColors by model.state.map { it.themeColors }.collectAsStateWithLifecycle(model.state.value.themeColors)
             val dark = when (appearance) {
                 Appearance.System -> isSystemInDarkTheme()
                 Appearance.Light -> false
@@ -109,7 +125,7 @@ class MainActivity : ComponentActivity() {
                 val bars = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
             }
-            NimbraTheme(dark = dark) {
+            NimbraTheme(dark = dark, theme = themeColors) {
                 CompositionLocalProvider(LocalMailKeys provides mailKeys) { NimbraApp(model) }
             }
         }
@@ -160,7 +176,9 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         if (isFinishing) BackgroundModel.inFront(null)
         (model.upkeep.notifier as? SystemNotifier)?.let { if (it.prompt == ::askToNotify) it.prompt = null }
+        (model.device.contacts as? DeviceContacts)?.let { if (it.prompt == ::askForContacts) it.prompt = null }
         permissionAnswer?.complete(false)
+        contactsAnswer?.complete(false)
         super.onDestroy()
     }
 
@@ -172,6 +190,36 @@ class MainActivity : ComponentActivity() {
         permissionAnswer = answer
         permission.launch(Manifest.permission.POST_NOTIFICATIONS)
         return answer.await()
+    }
+
+    /** The system's prompt to read the contacts, after Contacts was turned on. Whether it was allowed. */
+    private suspend fun askForContacts(): Boolean {
+        contactsAnswer?.complete(false)
+        val answer = CompletableDeferred<Boolean>()
+        contactsAnswer = answer
+        contactsPermission.launch(Manifest.permission.READ_CONTACTS)
+        return answer.await()
+    }
+
+    /**
+     * Debug builds on the sample mail open Settings straight away, for screenshots:
+     * `--es present settings`, and a page of it with `--es settings appearance` (see
+     * [SettingsPage.atLaunch]).
+     */
+    private fun presentSettingsAtLaunch() {
+        if (!demo || intent.getStringExtra(PRESENT) != "settings") return
+        val page = intent.getStringExtra(SETTINGS)
+        SettingsPage.pending = SettingsPage.atLaunch(page, SampleData.work.id, SampleData.personal.id)
+        model.openSettings()
+        // `signed-out`: the account with its own servers, its password refused.
+        if (page == "signed-out") {
+            lifecycleScope.launch {
+                // Once the launch's refresh has reached the account, which would clear it.
+                model.state.first { it.inboxListing?.isFresh == true }
+                kotlinx.coroutines.delay(500)
+                model.handle(com.riangle.nimbra.engine.MailError.SignedOut(SampleData.personal.id), SampleData.personal.id, report = false)
+            }
+        }
     }
 
     /** Back in front: a sign-in page that sent no answer (onNewIntent comes first) was closed. */
@@ -245,6 +293,16 @@ class MainActivity : ComponentActivity() {
                     },
                     files = AttachmentFiles(java.io.File(context.cacheDir, "attachments"), context.getString(R.string.attachment)),
                     upkeep = Upkeep.live(context, demo),
+                    device = if (demo) {
+                        // `--es contacts on|denied|failed`: the demo's Contacts as Settings shows it.
+                        Device.live(context, demo = true).let { live ->
+                            val contacts = SampleContactSource.Demo.of(intent.getStringExtra(CONTACTS))
+                            if (contacts != SampleContactSource.Demo.Off) live.settings.contactsOn = contacts.isOn
+                            Device(live.settings, SampleContactSource(contacts), live.images)
+                        }
+                    } else {
+                        Device.live(context)
+                    },
                 )
             }
         }
@@ -254,7 +312,7 @@ class MainActivity : ComponentActivity() {
         /** `adb shell am start -n com.riangle.nimbra/.MainActivity --ez signedIn true` */
         const val DEMO = "signedIn"
 
-        /** `--es present add-account`, `other-address`, `notifications-ask`, `notify` or `inbox-zero` (debug builds). */
+        /** `--es present add-account`, `other-address`, `notifications-ask`, `notify`, `inbox-zero` or `settings` (debug builds). */
         const val PRESENT = "present"
 
         /** `--es compose new|reply|…` (debug builds). */
@@ -265,5 +323,10 @@ class MainActivity : ComponentActivity() {
 
         /** `--ez offline true`: the sample engine is offline (debug builds). */
         const val OFFLINE = "offline"
+        /** `--es settings appearance`: the page of Settings `present settings` opens on. */
+        const val SETTINGS = "settings"
+
+        /** `--es contacts on|denied|failed`: the demo's Contacts. */
+        const val CONTACTS = "contacts"
     }
 }

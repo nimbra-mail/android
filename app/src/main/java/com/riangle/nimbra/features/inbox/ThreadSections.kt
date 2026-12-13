@@ -20,7 +20,8 @@ import com.riangle.nimbra.model.ThreadKey
  * the other mailboxes), each row opening its thread. [labels] names a row's own labels,
  * [pill] and [time] are what a list puts on its rows instead. With [swipes], each row swipes
  * to Done, Snooze and Trash; [accountOf] says which account a row's thread is in. [inDrafts]
- * shows only what drafts say, without their quotes.
+ * shows only what drafts say, without their quotes. [ownCopies]:
+ * Sent or Drafts, whose rows show the user's own picture.
  */
 fun LazyListScope.threadSections(
     groups: List<ThreadGroup>,
@@ -31,6 +32,7 @@ fun LazyListScope.threadSections(
     swipes: ThreadSwipes? = null,
     accountOf: (ThreadRow) -> String = { it.accountId.orEmpty() },
     inDrafts: Boolean = false,
+    ownCopies: Boolean = false,
 ) {
     for (group in groups) {
         item(key = "header-${group.title}", contentType = "header") {
@@ -50,6 +52,7 @@ fun LazyListScope.threadSections(
                     inDrafts = inDrafts,
                     isSelected = selection?.let { it.selected == ThreadKey(accountOf(row), row.id) },
                     inset = inset,
+                    ownCopies = ownCopies,
                 )
             }
             if (swipes == null) {

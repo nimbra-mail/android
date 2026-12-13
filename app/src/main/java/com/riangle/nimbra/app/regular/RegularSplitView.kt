@@ -78,8 +78,8 @@ import com.riangle.nimbra.model.undoToast
  * - Inbox zero (07) has no thread column: the list's bar spans the screen and the sky spreads
  *   behind the sidebar.
  *
- * Search opens over the whole screen, its threads over it. [onSettings] is the sidebar's
- * Settings, while the app has none it is null.
+ * Search opens over the whole screen, its threads over it. [onSettings] opens Settings from
+ * the sidebar's foot.
  */
 @Composable
 fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSettings: (() -> Unit)? = null) {

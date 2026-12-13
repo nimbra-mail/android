@@ -51,6 +51,7 @@ import com.riangle.nimbra.design.ThreadRowView
 import com.riangle.nimbra.features.inbox.ChromeRow
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.vouched
 import com.riangle.nimbra.model.SearchTip
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.find
@@ -142,7 +143,7 @@ private fun LazyListScope.results(
     val search = state.search
     if (search.people.isNotEmpty()) {
         item(key = "people-header") { Overline(stringResource(R.string.search_people_header)) }
-        item(key = "people") { SearchPeople(search.people, query, pick) }
+        item(key = "people") { SearchPeople(search.people, query, state::vouched, pick) }
     }
     if (search.results.isNotEmpty()) {
         item(key = "conversations-header") { Overline(stringResource(R.string.search_conversations_header)) }

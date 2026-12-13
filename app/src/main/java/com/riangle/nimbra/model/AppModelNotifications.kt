@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 // - The badge: the engine's count, which notifications carry for the launcher.
 //
 // Permission is asked at the first new mail (16 · Ask, then the system's prompt), never at
-// launch. Sender pictures on notifications wait for sender pictures in the app.
+// launch. New mail wears its sender's picture when there is one (AppModelNotificationPictures.kt).
 
 /** Whether Nimbra may notify, 16 · Ask, and the thread a tapped notification opens. */
 data class NotificationsState(
@@ -101,7 +101,7 @@ internal suspend fun AppModel.checkForNewMail(canAsk: Boolean) {
             val notes = MailNotification.newMail(result, account, muted = !state.notifies(account), sound = preferences.notificationSound)
             if (notes.isEmpty()) continue
             when {
-                state.notifications.permission == NotificationPermission.Allowed -> for (note in notes) upkeep.notifier.post(note)
+                state.notifications.permission == NotificationPermission.Allowed -> for (note in withPictures(notes)) upkeep.notifier.post(note)
                 state.notifications.permission == NotificationPermission.NotAsked && canAsk && !store.asked ->
                     updateNotifications { it.copy(isAsking = true) }
                 else -> Unit

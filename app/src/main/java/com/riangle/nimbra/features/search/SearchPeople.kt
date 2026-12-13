@@ -10,6 +10,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.FoundPerson
 import com.riangle.nimbra.design.PersonRow
 import com.riangle.nimbra.design.matching
@@ -20,7 +21,7 @@ import com.riangle.nimbra.design.matching
  * them.
  */
 @Composable
-fun SearchPeople(people: List<FoundPerson>, typed: String, pick: (FoundPerson) -> Unit) {
+fun SearchPeople(people: List<FoundPerson>, typed: String, vouched: (String) -> Authenticity, pick: (FoundPerson) -> Unit) {
     val hint = stringResource(R.string.search_person_hint)
     // The PEOPLE overline above names the group.
     Column {
@@ -30,6 +31,7 @@ fun SearchPeople(people: List<FoundPerson>, typed: String, pick: (FoundPerson) -
                 address = found.address,
                 title = matching(found.name.ifEmpty { found.address }, typed),
                 divider = index > 0,
+                authenticity = vouched(found.address),
                 modifier = Modifier
                     .clickable { pick(found) }
                     .semantics { onClick(label = hint) { pick(found); true } }

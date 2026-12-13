@@ -5,6 +5,13 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- New mail notifications (Android 13 and later asks, after 16 · Ask). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Contacts, only once turned on in Settings › Privacy & Security: read, never written. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+
+    <queries>
+        <!-- Whether the phone has contacts to give (Contacts is not available without). -->
+        <provider android:authorities="com.android.contacts" />
+    </queries>
 
     <application
         android:name=".NimbraApplication"

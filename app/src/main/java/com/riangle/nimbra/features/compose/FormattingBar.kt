@@ -76,8 +76,9 @@ fun FormattingBar(
     }
 }
 
+/** One of the bar's tools: its glyph, lit on the selected fill while [isOn] (the signature editor's bar too). */
 @Composable
-private fun Tool(icon: NimbraIcon, label: String, isOn: Boolean, selectable: Boolean = true, onClick: () -> Unit) {
+internal fun Tool(icon: NimbraIcon, label: String, isOn: Boolean, selectable: Boolean = true, onClick: () -> Unit) {
     val colors = NimbraTheme.colors
     Box(
         Modifier

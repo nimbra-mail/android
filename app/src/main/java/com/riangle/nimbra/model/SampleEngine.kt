@@ -2,6 +2,15 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.AccountPhoto
+import com.riangle.nimbra.core.Authenticity
+import com.riangle.nimbra.core.AvatarSource
+import com.riangle.nimbra.core.ImageKind
+import com.riangle.nimbra.core.MailHeld
+import com.riangle.nimbra.core.OwnPicture
+import com.riangle.nimbra.core.SenderPicture
+import com.riangle.nimbra.core.SenderPictureRequest
+import com.riangle.nimbra.core.SystemContact
 import com.riangle.nimbra.core.ActionOutcome
 import com.riangle.nimbra.core.Alias
 import com.riangle.nimbra.core.AliasSignatureChoice
@@ -82,6 +91,7 @@ class SampleEngine(
     private var preferences = standardPreferences
     /** Signatures, as Settings keeps them: two for the work account. */
     private val signatureList = SampleData.signatures.toMutableList()
+    private var nextSignature = 1
     /** What each alias's signature follows, by account then lowercased address; none there follows the account's default. */
     private val aliasSignatures = mutableMapOf<String, MutableMap<String, AliasSignatureChoice>>()
     /** Drafts saved here, by id (a demo draft's id is its thread's). */
@@ -90,6 +100,10 @@ class SampleEngine(
     private val waiting = mutableMapOf<String, MutableList<OutgoingSend>>()
     /** Send later, by account. */
     private val scheduled = mutableMapOf<String, MutableList<ScheduledSend>>()
+    /** Where senders' pictures come from (Profile Pictures), the pictures chosen for the accounts, and the contacts handed over. */
+    private var avatarSources = SampleData.avatarSources
+    private val chosenPictures = mutableMapOf<String, ByteArray>()
+    private var systemContacts = listOf<SystemContact>()
 
     // Accounts
 
@@ -259,7 +273,19 @@ class SampleEngine(
         return ThreadPage(rows, null)
     }
 
-    override fun searchPeople(query: String, limit: UInt): List<FoundPerson> = SampleLabelling.people(query, limit)
+    /** The contacts' cards first (not the user's own), then the people the mail writes with; each address once. */
+    override fun searchPeople(query: String, limit: UInt): List<FoundPerson> {
+        val typed = query.trim().lowercase()
+        if (typed.isEmpty()) return emptyList()
+        val cards = synchronized(lock) { systemContacts }.filter { !it.isMe }.flatMap { card ->
+            card.emails.map { FoundPerson(card.name, it.address, card.organization, true) }
+        }.filter { found ->
+            found.address.lowercase().startsWith(typed) || found.name.split(' ').any { it.lowercase().startsWith(typed) }
+        }
+        return (cards + SampleLabelling.people(query, 50u))
+            .distinctBy { it.address.lowercase() }
+            .take(minOf(limit, 50u).toInt())
+    }
 
     // Labels and blocking (iOS: SampleEngine.swift)
 
@@ -389,6 +415,75 @@ class SampleEngine(
         val id = choice.signatureId
         if (id != null && signatures(accountId).none { it.id == id }) return follows
         return choice
+    }
+
+    override fun addSignature(accountId: String): String = synchronized(lock) {
+        account(accountId)
+        val count = signatureList.count { it.accountId == accountId }
+        val id = "sample-signature-${nextSignature++}"
+        signatureList += SignatureInfo(id, accountId, if (count == 0) "Signature" else "Signature ${count + 1}", "", count == 0)
+        id
+    }
+
+    override fun updateSignature(signatureId: String, name: String, html: String) = synchronized(lock) {
+        val index = signatureList.indexOfFirst { it.id == signatureId }
+        if (index < 0) throw MailError.NotFound
+        signatureList[index] = signatureList[index].copy(name = name, html = html)
+    }
+
+    override fun deleteSignature(signatureId: String) = synchronized(lock) {
+        val index = signatureList.indexOfFirst { it.id == signatureId }
+        if (index < 0) return@synchronized
+        val removed = signatureList.removeAt(index)
+        // As the engine does: the default falls back to the account's first.
+        if (removed.isDefault) {
+            val first = signatureList.indexOfFirst { it.accountId == removed.accountId }
+            if (first >= 0) signatureList[first] = signatureList[first].copy(isDefault = true)
+        }
+    }
+
+    override fun setDefaultSignature(accountId: String, signatureId: String?) = synchronized(lock) {
+        signatureList.replaceAll { if (it.accountId == accountId) it.copy(isDefault = it.id == signatureId) else it }
+    }
+
+    override fun setAliasSignature(accountId: String, address: String, followAccount: Boolean, signatureId: String?) = synchronized(lock) {
+        val choices = aliasSignatures.getOrPut(accountId) { mutableMapOf() }
+        if (followAccount) choices.remove(address.lowercase()) else choices[address.lowercase()] = AliasSignatureChoice(false, signatureId)
+        Unit
+    }
+
+    /** The sample Gmail signature for the address, as Gmail would hand it over. */
+    override fun importGmailSignature(accountId: String, address: String): String {
+        val id = addSignature(accountId)
+        updateSignature(id, address, "<div>Luan Gjokaj</div><div>${SignatureHTML.escape(address)}</div>")
+        val own = account(accountId).email.equals(address, ignoreCase = true)
+        if (own) setDefaultSignature(accountId, id) else setAliasSignature(accountId, address, false, id)
+        // Taken in: Gmail's signature for it is one of the account's now.
+        synchronized(lock) {
+            accounts = accounts.map { account ->
+                if (account.id != accountId) return@map account
+                if (own) account.copy(gmailSignature = false)
+                else account.copy(aliases = account.aliases.map { if (it.address.equals(address, ignoreCase = true)) it.copy(gmailSignature = false) else it })
+            }
+        }
+        return id
+    }
+
+    /** An address typed in, checked as the engine checks it. */
+    override fun addAlias(accountId: String, address: String, name: String) = synchronized(lock) {
+        val account = account(accountId)
+        val typed = address.trim()
+        if (!Regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$").matches(typed)) throw NimbraException.Invalid("That is not an email address.")
+        if (typed.equals(account.email, ignoreCase = true)) throw NimbraException.Invalid("That is this account’s own address.")
+        if (account.aliases.any { it.address.equals(typed, ignoreCase = true) }) throw NimbraException.Invalid("This account already sends from that address.")
+        accounts = accounts.map { if (it.id == accountId) it.copy(aliases = it.aliases + Alias(typed, name.trim(), fromGmail = false)) else it }
+    }
+
+    override fun removeAlias(accountId: String, address: String) = synchronized(lock) {
+        account(accountId)
+        accounts = accounts.map { account ->
+            if (account.id == accountId) account.copy(aliases = account.aliases.filter { !it.address.equals(address, ignoreCase = true) }) else account
+        }
     }
 
     /** The sample accounts list their aliases again, as Gmail would. */
@@ -556,6 +651,76 @@ class SampleEngine(
         ThreadAction.STAR -> copy(starred = true)
         ThreadAction.UNSTAR -> copy(starred = false)
         else -> this
+    }
+
+    // Settings: senders' and accounts' pictures, contacts and Clear (iOS: SampleEngine+Pictures.swift,
+    // SampleEngine+SystemContacts.swift, SampleEngine+Settings.swift)
+
+    override fun avatarSources(): List<AvatarSource> = synchronized(lock) { avatarSources }
+
+    override fun setAvatarSources(sources: List<AvatarSource>) = synchronized(lock) { avatarSources = sources }
+
+    override fun senderPicture(address: String, authenticity: Authenticity, pixels: UInt): SenderPicture? =
+        samplePicture(address, authenticity, pixels)
+
+    /** Nothing is fetched here, so everything is as good as kept. */
+    override fun cachedSenderPictures(requests: List<SenderPictureRequest>): List<SenderPicture?> =
+        requests.mapIndexed { index, request -> if (index < 1000) samplePicture(request.address, request.authenticity, request.pixels) else null }
+
+    /** The sample pictures are drawn, not kept: there is nothing to clear. */
+    override fun clearAvatarCache() {}
+
+    /** The sample mail is not kept on the device: there is nothing to clear. */
+    override fun clearKeptMail() {}
+
+    override fun keptAccountPhoto(accountId: String): ByteArray? {
+        account(accountId)
+        return synchronized(lock) { chosenPictures[accountId] } ?: SampleData.providerPhoto(accountId)
+    }
+
+    override fun accountPhoto(accountId: String): AccountPhoto {
+        account(accountId)
+        return SampleData.providerPhoto(accountId)?.let { AccountPhoto.Image(it) } ?: AccountPhoto.NoPhoto
+    }
+
+    override fun setAccountPicture(accountId: String, bytes: ByteArray): ImageKind {
+        account(accountId)
+        if (bytes.size > 1_000_000 || bytes.isEmpty()) throw NimbraException.Invalid("That picture cannot be used. Choose a PNG, JPEG, GIF or WebP image.")
+        synchronized(lock) { chosenPictures[accountId] = bytes }
+        return ImageKind.JPEG
+    }
+
+    override fun clearAccountPicture(accountId: String) {
+        account(accountId)
+        synchronized(lock) { chosenPictures.remove(accountId) }
+    }
+
+    override fun chosenAccountPicture(accountId: String): ByteArray? {
+        account(accountId)
+        return synchronized(lock) { chosenPictures[accountId] }
+    }
+
+    /** As the engine decides: the user's own copy always, received mail only on `pass`. */
+    override fun ownPicture(address: String, held: MailHeld): OwnPicture? {
+        val account = accounts().firstOrNull { it.email.equals(address, ignoreCase = true) } ?: return null
+        if (held is MailHeld.Received && held.authenticity != Authenticity.PASS) return null
+        val bytes = keptAccountPhoto(account.id) ?: return null
+        return OwnPicture(account.id, bytes, ImageKind.PNG)
+    }
+
+    override fun setSystemContacts(contacts: List<SystemContact>): UInt = synchronized(lock) {
+        systemContacts = contacts.filter { it.emails.isNotEmpty() }.distinctBy { it.identifier }.take(SystemContacts.MOST_CARDS)
+        systemContacts.size.toUInt()
+    }
+
+    override fun clearSystemContacts() = synchronized(lock) { systemContacts = emptyList() }
+
+    override fun systemContactsCount(): UInt = synchronized(lock) { systemContacts.size.toUInt() }
+
+    private fun samplePicture(address: String, authenticity: Authenticity, pixels: UInt): SenderPicture? {
+        val cards = synchronized(lock) { systemContacts }.flatMap { card -> card.emails.map { SystemContacts.normalized(it.address) } }.toSet()
+        val (picture, source) = SampleData.picture(address, authenticity, avatarSources(), cards) ?: return null
+        return SenderPicture(picture.png(pixels.toInt()), ImageKind.PNG, source)
     }
 
     // Staying current and notifications (iOS: SampleEngine.swift)

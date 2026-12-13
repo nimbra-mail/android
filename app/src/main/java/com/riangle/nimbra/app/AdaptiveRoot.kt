@@ -9,6 +9,7 @@ import com.riangle.nimbra.app.keyboard.LocalMailKeys
 import com.riangle.nimbra.app.keyboard.mailKeys
 import com.riangle.nimbra.app.regular.RegularSplitView
 import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.openSettings
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.mailIsInFront
 
@@ -26,7 +27,7 @@ fun AdaptiveRoot(model: AppModel, state: AppState, window: WindowShape) {
             AppLayout.Compact -> MainTabs(model, state)
             // The list and the thread side by side, the tabs under the list.
             AppLayout.Duo -> DuoSplitView(model, state, window)
-            AppLayout.Regular -> RegularSplitView(model, state, window)
+            AppLayout.Regular -> RegularSplitView(model, state, window, onSettings = { model.openSettings() })
         }
     }
 }

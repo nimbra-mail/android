@@ -71,12 +71,12 @@ fun neighbours(keys: List<ThreadKey>, key: ThreadKey): Pair<ThreadKey?, ThreadKe
 }
 
 /**
- * Nothing covers the mail (Compose, [isSearching], adding an account, 16 · Ask, an alert):
+ * Nothing covers the mail (Compose, [isSearching], Settings, adding an account, 16 · Ask, an alert):
  * the keyboard's mail shortcuts apply. Under a sheet, its keys are its own. Search is a
  * screen of the layout's on Android, so the layout says whether it is up.
  */
 fun AppState.mailIsInFront(isSearching: Boolean): Boolean =
-    phase == Phase.SignedIn && composer == null && !isSearching && addingAccount == null &&
+    phase == Phase.SignedIn && composer == null && !isSearching && !showsSettings && addingAccount == null &&
         !notifications.isAsking && alert == null
 
 /** Every unread thread a list column shows marked read (the list bar's More, Mark all as read). */

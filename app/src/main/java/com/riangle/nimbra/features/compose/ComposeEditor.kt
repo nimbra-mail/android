@@ -55,10 +55,9 @@ import org.json.JSONObject
  *   before it goes in.
  */
 @Composable
-fun ComposeEditor(editor: ComposeEditorModel, modifier: Modifier = Modifier) {
-    val label = stringResource(R.string.message)
+fun ComposeEditor(editor: ComposeEditorModel, modifier: Modifier = Modifier, label: String = stringResource(R.string.message), placeholder: String = label) {
     val words = listOf(
-        stringResource(R.string.message),
+        placeholder,
         stringResource(R.string.add_signature),
         stringResource(R.string.show_the_quoted_message),
         stringResource(R.string.signature),

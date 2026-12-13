@@ -8,8 +8,8 @@ import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.model.ownerName
 
 /**
- * An account's avatar: the initials of whoever it belongs to on their tone (the profile
- * photo comes with account pictures). Decorative, as [Avatar].
+ * An account's avatar: its picture when it has one ([LocalAccountPhotos], decoded once when it
+ * arrives), over the initials of whoever it belongs to on their tone. Decorative, as [Avatar].
  */
 @Composable
 fun AccountAvatar(account: Account?, modifier: Modifier = Modifier, size: Dp = 28.dp, initialsSize: Float? = null) {
@@ -19,5 +19,6 @@ fun AccountAvatar(account: Account?, modifier: Modifier = Modifier, size: Dp = 2
         modifier = modifier,
         size = size,
         initialsSize = initialsSize,
+        image = account?.let { LocalAccountPhotos.current[it.id] },
     )
 }

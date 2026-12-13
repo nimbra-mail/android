@@ -7,12 +7,19 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.RectF
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.riangle.nimbra.MainActivity
 import com.riangle.nimbra.R
+import com.riangle.nimbra.model.AvatarImage
+import com.riangle.nimbra.model.NOTIFICATION_PICTURE_PIXELS
 
 /**
  * The system's notifications (iOS: `SystemNotifier`): the new mail channel, a thread's Done
@@ -65,6 +72,8 @@ class SystemNotifier private constructor(private val context: Context, private v
             .setNumber(badge)
             .setContentIntent(NotificationResponder.openIntent(context, notification))
             .addExtras(android.os.Bundle().apply { putBoolean(RETURN, notification.isReturn) })
+        // The sender's picture beside it, as Messages and Mail show theirs.
+        notification.picture?.let(::largeIcon)?.let { builder.setLargeIcon(it) }
         if (notification.hasActions) {
             builder.addAction(R.drawable.ic_done, resources.getString(R.string.notification_done), NotificationResponder.actionIntent(context, notification.id, NotificationResponder.DONE))
             builder.addAction(R.drawable.ic_mail, resources.getString(R.string.notification_mark_read), NotificationResponder.actionIntent(context, notification.id, NotificationResponder.MARK_READ))
@@ -87,6 +96,24 @@ class SystemNotifier private constructor(private val context: Context, private v
 
     override suspend fun setBadge(count: Int) {
         badge = count
+    }
+
+    /**
+     * The picture as the system is given it: square, filled from the middle, on white so a logo
+     * drawn for a light page stays readable. Null for bytes that are not an image.
+     */
+    private fun largeIcon(bytes: ByteArray): Bitmap? {
+        val side = NOTIFICATION_PICTURE_PIXELS.toInt()
+        val image = AvatarImage.decoded(bytes, side) ?: return null
+        val square = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
+        val scale = maxOf(side.toFloat() / image.width, side.toFloat() / image.height)
+        val width = image.width * scale
+        val height = image.height * scale
+        Canvas(square).apply {
+            drawColor(Color.WHITE)
+            drawBitmap(image, null, RectF((side - width) / 2, (side - height) / 2, (side + width) / 2, (side + height) / 2), Paint(Paint.FILTER_BITMAP_FLAG))
+        }
+        return square
     }
 
     private fun granted() = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||

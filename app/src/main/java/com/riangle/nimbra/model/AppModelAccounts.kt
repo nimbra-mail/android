@@ -74,26 +74,36 @@ fun AppModel.sendNewMessagesFrom(id: String) {
  * changes on the server. Back to Welcome after the last one.
  */
 fun AppModel.removeAccount(id: String) {
-    work.launch {
-        engine(id, report = true) { it.removeAccount(id) } ?: return@launch
-        // Its drafts saved here are gone with it.
-        savedDrafts.keys.removeAll { it.accountId == id }
-        _state.update { state ->
-            state.copy(
-                listings = state.listings.filterKeys { it.accountId != id },
-                mailboxes = state.mailboxes - id,
-                unread = state.unread - id,
-                totals = state.totals - id,
-                snoozes = state.snoozes - id,
-                opened = state.opened.filterKeys { it.accountId != id },
-            )
-        }
-        reloadAccounts()
-        if (_state.value.accounts.isEmpty()) {
-            _state.update { it.copy(phase = Phase.Welcome) }
-        } else {
-            showInbox()
-        }
+    work.launch { removeAccountNow(id) }
+}
+
+internal suspend fun AppModel.removeAccountNow(id: String) {
+    engine(id, report = true) { it.removeAccount(id) } ?: return
+    // Its drafts saved here are gone with it.
+    savedDrafts.keys.removeAll { it.accountId == id }
+    photosAsked -= id
+    _state.update { state ->
+        state.copy(
+            listings = state.listings.filterKeys { it.accountId != id },
+            mailboxes = state.mailboxes - id,
+            unread = state.unread - id,
+            totals = state.totals - id,
+            snoozes = state.snoozes - id,
+            opened = state.opened.filterKeys { it.accountId != id },
+            accountPictures = state.accountPictures.copy(
+                photos = state.accountPictures.photos - id,
+                chosen = state.accountPictures.chosen - id,
+                notAllowed = state.accountPictures.notAllowed - id,
+            ),
+        )
+    }
+    reloadAccounts()
+    if (_state.value.accounts.isEmpty()) {
+        // The engine forgot the cards with the last account: the switch goes off too.
+        systemContacts.reset()
+        _state.update { it.copy(phase = Phase.Welcome) }
+    } else {
+        showInbox()
     }
 }
 

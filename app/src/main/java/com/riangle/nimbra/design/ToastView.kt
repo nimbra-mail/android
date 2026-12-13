@@ -98,8 +98,8 @@ private fun ToastRow(icon: NimbraIcon, text: String, iconTint: Color, action: St
 }
 
 /**
- * The time left, as a bar in the accent along the toast's foot that shortens to nothing when the
- * time is up. TalkBack reads the seconds left.
+ * The time left, as a bar in [NimbraColors.progress] (the accent, the text color in Mono)
+ * along the toast's foot that shortens to nothing when the time is up. TalkBack reads the seconds left.
  */
 @Composable
 private fun CountdownBar(window: LongRange, modifier: Modifier = Modifier) {
@@ -117,7 +117,7 @@ private fun CountdownBar(window: LongRange, modifier: Modifier = Modifier) {
         modifier
             .fillMaxWidth(left.toFloat() / total)
             .height(3.dp)
-            .background(NimbraTheme.colors.accent)
+            .background(NimbraTheme.colors.progress)
             .semantics {
                 contentDescription = label
                 stateDescription = value

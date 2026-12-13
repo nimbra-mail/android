@@ -1,5 +1,7 @@
 package com.riangle.nimbra.design
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
@@ -8,12 +10,16 @@ import androidx.compose.ui.graphics.Color
  * `Model/Tone.swift` on iOS).
  */
 object Brand {
-    /** The kit's primary Button (iOS/Button, Kind=Primary): violet, orchid at 55%, rose. */
-    val button: Brush = Brush.horizontalGradient(
-        0f to Color(0xFF8B7CFF),
-        0.55f to Color(0xFFC06BE0),
-        1f to Color(0xFFFF7AB6),
-    )
+    /**
+     * The kit's primary Button (iOS/Button, Kind=Primary): violet, orchid at 55%, rose; in
+     * another theme its two ends and the step between, as the Mac's `primary()`.
+     */
+    val button: Brush
+        @Composable @ReadOnlyComposable
+        get() {
+            val colors = NimbraTheme.colors
+            return Brush.horizontalGradient(0f to colors.brandViolet, 0.55f to colors.brandOrchid, 1f to colors.brandRose)
+        }
 
     /** Microsoft's four squares. */
     val microsoft = listOf(Color(0xFFF25022), Color(0xFF7FBA00), Color(0xFF00A4EF), Color(0xFFFFB900))

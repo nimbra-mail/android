@@ -105,5 +105,3 @@ internal suspend fun AppModel.loadMoreListing(key: ListingKey) {
     if (key.isEveryAccount) loadMoreEvery(key.mailbox) else loadMore(key)
 }
 
-/** The app's appearance, from 06 · Mailboxes' sun button (Settings › Appearance on iOS). */
-fun AppModel.setAppearance(appearance: Appearance) = _state.update { it.copy(appearance = appearance) }

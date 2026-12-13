@@ -18,13 +18,22 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import com.riangle.nimbra.core.Authenticity
 
 /**
- * The kit's Account Row for a person: their picture (Avatar, 28), a name in Body and an
- * address in Footnote. People in Search. One element for TalkBack.
+ * The kit's Account Row for a person: their picture (Avatar, 28, once found), a name in Body and
+ * an address in Footnote. People in Search. [authenticity]: what the person's own mail on this
+ * phone earned for their picture (`vouched`). One element for TalkBack.
  */
 @Composable
-fun PersonRow(name: String, address: String, title: AnnotatedString, modifier: Modifier = Modifier, divider: Boolean = false) {
+fun PersonRow(
+    name: String,
+    address: String,
+    title: AnnotatedString,
+    modifier: Modifier = Modifier,
+    divider: Boolean = false,
+    authenticity: Authenticity = Authenticity.UNKNOWN,
+) {
     val colors = NimbraTheme.colors
     Box(modifier.semantics(mergeDescendants = true) {}) {
         Row(
@@ -32,7 +41,7 @@ fun PersonRow(name: String, address: String, title: AnnotatedString, modifier: M
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Avatar(name = name, address = address, size = 28.dp)
+            SenderAvatar(name = name, address = address, authenticity = authenticity, size = 28.dp)
             Column(Modifier.weight(1f)) {
                 Text(title, style = NimbraTextStyle.Body.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(address, style = NimbraTextStyle.Footnote.style, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)

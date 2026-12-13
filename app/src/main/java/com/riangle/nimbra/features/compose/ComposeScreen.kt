@@ -45,6 +45,8 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -109,6 +111,8 @@ import com.riangle.nimbra.model.send
 import com.riangle.nimbra.model.sendLaterTimes
 import com.riangle.nimbra.model.setFrom
 import com.riangle.nimbra.model.setSignature
+import com.riangle.nimbra.model.SettingsOpening
+import com.riangle.nimbra.model.openSettings
 import com.riangle.nimbra.model.signatures
 import com.riangle.nimbra.model.suggestions
 import kotlin.coroutines.cancellation.CancellationException
@@ -140,6 +144,17 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
     var isClosing by remember { mutableStateOf(false) }
     var isPickingSignature by remember { mutableStateOf(false) }
     var signatures by remember { mutableStateOf(emptyList<SignatureInfo>()) }
+    /** New signature was chosen: the account's signatures before it, so one made there signs this message. */
+    var knownSignatures by remember { mutableStateOf<Set<String>?>(null) }
+    // Back from New signature: one that was made there signs this message.
+    LaunchedEffect(state.showsSettings) {
+        val known = knownSignatures ?: return@LaunchedEffect
+        if (state.showsSettings) return@LaunchedEffect
+        knownSignatures = null
+        val now = model.signatures(composer.from)
+        signatures = now
+        now.firstOrNull { it.id !in known }?.let { model.setSignature(it, composer) }
+    }
     var isLinking by remember { mutableStateOf(false) }
     var linkText by remember { mutableStateOf("") }
     var isSchedulingLater by remember { mutableStateOf(false) }
@@ -347,6 +362,11 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
                 isPickingSignature = false
                 model.setSignature(signature, composer)
             },
+            create = {
+                isPickingSignature = false
+                knownSignatures = signatures.map { it.id }.toSet()
+                model.openSettings(SettingsOpening.NewSignature(composer.from))
+            },
         )
 
         AnimatedVisibility(isPickingFrom, enter = fadeIn(tween(200)), exit = fadeOut(tween(200))) {
@@ -372,6 +392,10 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
                 pick = { account, alias ->
                     isPickingFrom = false
                     later { model.setFrom(account, alias, composer) }
+                },
+                editAddresses = {
+                    isPickingFrom = false
+                    model.openSettings(SettingsOpening.Addresses(composer.from))
                 },
                 modifier = Modifier.widthIn(max = 320.dp),
             )
@@ -553,6 +577,7 @@ private fun SignatureAnchor(
     selected: String?,
     onDismiss: () -> Unit,
     pick: (SignatureInfo?) -> Unit,
+    create: () -> Unit,
 ) {
     val density = LocalDensity.current
     val top: Dp = with(density) { editorTop.toDp() } + spot.top.dp
@@ -568,6 +593,12 @@ private fun SignatureAnchor(
                 CheckedItem(signature.name.ifEmpty { unnamed }, checked = signature.id == selected) { pick(signature) }
             }
             CheckedItem(stringResource(R.string.no_signature), checked = selected == null) { pick(null) }
+            HorizontalDivider(color = NimbraTheme.colors.borderSubtle)
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.new_signature), style = NimbraTextStyle.Body.style, color = NimbraTheme.colors.accent) },
+                leadingIcon = { Icon(NimbraIcon.Plus, size = 18.dp, tint = NimbraTheme.colors.accent) },
+                onClick = create,
+            )
         }
     }
 }
@@ -598,9 +629,22 @@ private fun SaveDraftDialog(save: () -> Unit, delete: () -> Unit, keepWriting: (
     )
 }
 
-/** Link: paste or type one; an address becomes a mail link. Remove link while the caret is in one. */
+/**
+ * Link: paste or type one; an address becomes a mail link. Remove link while the caret is in
+ * one. Settings' signature editor asks with its own [title] and no [hint].
+ */
 @Composable
-private fun LinkDialog(text: String, onText: (String) -> Unit, hasLink: Boolean, add: () -> Unit, remove: () -> Unit, cancel: () -> Unit) {
+internal fun LinkDialog(
+    text: String,
+    onText: (String) -> Unit,
+    hasLink: Boolean,
+    add: () -> Unit,
+    remove: () -> Unit,
+    cancel: () -> Unit,
+    title: String = stringResource(R.string.link),
+    hint: String? = stringResource(R.string.link_hint),
+    placeholder: String = "https://",
+) {
     val colors = NimbraTheme.colors
     val focus = remember { FocusRequester() }
     AlertDialog(
@@ -608,14 +652,14 @@ private fun LinkDialog(text: String, onText: (String) -> Unit, hasLink: Boolean,
         containerColor = colors.surfaceRaised,
         titleContentColor = colors.textPrimary,
         textContentColor = colors.textSecondary,
-        title = { Text(stringResource(R.string.link), style = NimbraTextStyle.Headline.style) },
+        title = { Text(title, style = NimbraTextStyle.Headline.style) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(stringResource(R.string.link_hint), style = NimbraTextStyle.Subhead.style)
+                hint?.let { Text(it, style = NimbraTextStyle.Subhead.style) }
                 TextField(
                     value = text,
                     onValueChange = onText,
-                    placeholder = { Text("https://", style = NimbraTextStyle.Body.style, color = colors.textFaint) },
+                    placeholder = { Text(placeholder, style = NimbraTextStyle.Body.style, color = colors.textFaint) },
                     singleLine = true,
                     textStyle = NimbraTextStyle.Body.style.copy(color = colors.textPrimary),
                     keyboardOptions = KeyboardOptions(

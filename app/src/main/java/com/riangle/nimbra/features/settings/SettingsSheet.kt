@@ -1,0 +1,199 @@
+package com.riangle.nimbra.features.settings
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import com.riangle.nimbra.app.regular.ComposeSheet
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.features.blocking.BlockedSendersScreen
+import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.SettingsOpening
+import com.riangle.nimbra.model.addAccountFromSettings
+import com.riangle.nimbra.model.closeSettings
+import com.riangle.nimbra.model.sendNewMessagesFrom
+import com.riangle.nimbra.model.setPreference
+import com.riangle.nimbra.model.settingsClosed
+import com.riangle.nimbra.model.showBlocked
+import com.riangle.nimbra.model.unblockAddress
+import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
+
+/** The pages Settings pushes (iOS: SettingsRoute), as type-safe routes. */
+sealed interface SettingsPage {
+    @Serializable data object Home : SettingsPage
+    @Serializable data class Account(val id: String) : SettingsPage
+    /** A signature of the account, or a new one (null). */
+    @Serializable data class Signature(val accountId: String, val id: String? = null) : SettingsPage
+    /** The addresses the account sends from (Send as), adding one, and one of them. */
+    @Serializable data class Addresses(val accountId: String) : SettingsPage
+    @Serializable data class NewAddress(val accountId: String) : SettingsPage
+    @Serializable data class Address(val accountId: String, val address: String) : SettingsPage
+    @Serializable data object Notifications : SettingsPage
+    @Serializable data object BlockedSenders : SettingsPage
+    @Serializable data object Appearance : SettingsPage
+    @Serializable data object ProfilePictures : SettingsPage
+    /** The senders and domains whose remote images always load. */
+    @Serializable data object ImagesFrom : SettingsPage
+    @Serializable data object Privacy : SettingsPage
+    @Serializable data object About : SettingsPage
+
+    companion object {
+        /**
+         * Debug builds open a page of Settings at launch, for screenshots: `--es present settings
+         * --es settings account|signed-out|signature|addresses|addresses-imap|address|new-address|notifications|
+         * appearance|profile-pictures|images-from|privacy|about`
+         * (`signed-out`: the account with its own servers, its password refused).
+         */
+        fun atLaunch(name: String?, work: String, personal: String): List<SettingsPage> = when (name) {
+            "account" -> listOf(Account(work))
+            "signature" -> listOf(Account(work), Signature(work, "sample-signature-work"))
+            "addresses" -> listOf(Account(work), Addresses(work))
+            "addresses-imap" -> listOf(Account(personal), Addresses(personal))
+            "address" -> listOf(Account(work), Addresses(work), Address(work, "luan@gjokaj.dev"))
+            "new-address" -> listOf(Account(personal), Addresses(personal), NewAddress(personal))
+            "signed-out" -> listOf(Account(personal))
+            "notifications" -> listOf(Notifications)
+            "blocked" -> listOf(BlockedSenders)
+            "appearance" -> listOf(Appearance)
+            "profile-pictures" -> listOf(Appearance, ProfilePictures)
+            "images-from" -> listOf(Appearance, ImagesFrom)
+            "privacy" -> listOf(Privacy)
+            "about" -> listOf(About)
+            else -> emptyList()
+        }
+
+        /** The pages the next Settings opens on (debug builds' launch); taken once. */
+        @Volatile var pending: List<SettingsPage> = emptyList()
+    }
+}
+
+/**
+ * 08 · Settings as a full-height sheet, opened from the account menu (Inbox, Mailboxes) or the
+ * tablet's sidebar: its pages are pushed inside it, with predictive back between them. On a
+ * tablet ([centred], the window [width] by [height] dp) it is the centred page the composer is
+ * there, as iPadOS presents it. The root's alerts show over it.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsSheet(model: AppModel, state: AppState, centred: Boolean = false, width: Float = 0f, height: Float = 0f) {
+    val nav = rememberNavController()
+    // Add account from Settings opens once the sheet has gone.
+    DisposableEffect(Unit) { onDispose { model.settingsClosed() } }
+    if (centred) {
+        ComposeSheet(width, height) {
+            Box(Modifier.fillMaxSize().background(NimbraTheme.colors.surfaceRaised).padding(top = 8.dp)) {
+                // Back on the first page closes it; NavHost's own goes back a page before.
+                BackHandler { model.closeSettings() }
+                SettingsNav(model, state, nav) { model.closeSettings() }
+            }
+        }
+        return
+    }
+    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val scope = rememberCoroutineScope()
+    val close: () -> Unit = {
+        scope.launch { sheet.hide() }.invokeOnCompletion { model.closeSettings() }
+    }
+    ModalBottomSheet(
+        onDismissRequest = { model.closeSettings() },
+        sheetState = sheet,
+        containerColor = NimbraTheme.colors.surfaceRaised,
+        contentColor = NimbraTheme.colors.textPrimary,
+        dragHandle = null,
+    ) {
+        Box(Modifier.fillMaxSize().statusBarsPadding()) {
+            SettingsNav(model, state, nav, close)
+            BottomSheetDefaults.DragHandle(Modifier.align(Alignment.TopCenter).offset(y = (-16).dp), color = NimbraTheme.colors.textFaint)
+        }
+    }
+}
+
+@Composable
+private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController, close: () -> Unit) {
+    // From the composer, Addresses or a new signature on their own, with Close.
+    val start: SettingsPage = remember {
+        when (val opening = state.settingsOpening) {
+            SettingsOpening.Home -> SettingsPage.Home
+            is SettingsOpening.Addresses -> SettingsPage.Addresses(opening.accountId)
+            is SettingsOpening.NewSignature -> SettingsPage.Signature(opening.accountId, null)
+        }
+    }
+    val back: () -> Unit = { if (!nav.popBackStack()) close() }
+    val open: (SettingsPage) -> Unit = { nav.navigate(it) }
+    // The first page of the sheet: nothing under it, so it closes rather than goes back.
+    val isStart: @Composable (NavBackStackEntry) -> Boolean = { entry ->
+        remember(entry) { nav.currentBackStack.value.none { it.destination.route != null && it !== entry && it.destination.parent != null } }
+    }
+    NavHost(nav, startDestination = start) {
+        composable<SettingsPage.Home> {
+            SettingsView(
+                state,
+                SettingsActions(
+                    close = close,
+                    open = open,
+                    addAccount = { model.addAccountFromSettings() },
+                    sendFrom = { model.sendNewMessagesFrom(it) },
+                    setPreference = { model.setPreference(it) },
+                ),
+            )
+        }
+        composable<SettingsPage.Account> { entry ->
+            AccountSettingsScreen(model, state, entry.toRoute<SettingsPage.Account>().id, open, back)
+        }
+        composable<SettingsPage.Signature> { entry ->
+            val page = entry.toRoute<SettingsPage.Signature>()
+            SignatureEditorScreen(model, state, page.accountId, page.id, isStart(entry), back)
+        }
+        composable<SettingsPage.Addresses> { entry ->
+            AddressesScreen(model, state, entry.toRoute<SettingsPage.Addresses>().accountId, isStart(entry), open, back)
+        }
+        composable<SettingsPage.NewAddress> { entry -> NewAddressScreen(model, entry.toRoute<SettingsPage.NewAddress>().accountId, back) }
+        composable<SettingsPage.Address> { entry ->
+            val page = entry.toRoute<SettingsPage.Address>()
+            AddressScreen(model, state, page.accountId, page.address, back)
+        }
+        composable<SettingsPage.Notifications> { NotificationSettingsScreen(model, state, back) }
+        composable<SettingsPage.BlockedSenders> {
+            BlockedSendersScreen(
+                state = state,
+                onShow = { model.showBlocked() },
+                onUnblock = { address, account -> model.unblockAddress(address, account) },
+                onBack = back,
+            )
+        }
+        composable<SettingsPage.Appearance> { AppearanceSettingsScreen(model, state, open, back) }
+        composable<SettingsPage.ProfilePictures> { ProfilePicturesScreen(model, state, back) }
+        composable<SettingsPage.ImagesFrom> { ImagesFromScreen(model, state, back) }
+        composable<SettingsPage.Privacy> { PrivacySettingsScreen(model, state, back) }
+        composable<SettingsPage.About> { AboutScreen(model, back) }
+    }
+    // Once the graph is set: the pages a debug launch asked for.
+    LaunchedEffect(Unit) {
+        val pages = SettingsPage.pending
+        SettingsPage.pending = emptyList()
+        pages.forEach { nav.navigate(it) }
+    }
+}

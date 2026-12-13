@@ -31,6 +31,7 @@ import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.Alias
 import com.riangle.nimbra.design.AccountAvatar
 import com.riangle.nimbra.design.Icon
+import com.riangle.nimbra.design.ListRow
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
@@ -76,10 +77,17 @@ fun FromField(account: Account?, alias: Alias?, isPicking: Boolean, pick: () -> 
 
 /**
  * The accounts to send from, as Account Rows in a raised card, each account's aliases under it
- * (no picture, lined up with its name).
+ * (no picture, lined up with its name), and Edit addresses… at the end (Settings' Addresses).
  */
 @Composable
-fun FromMenu(accounts: List<Account>, selected: String, selectedAlias: Alias?, pick: (String, Alias?) -> Unit, modifier: Modifier = Modifier) {
+fun FromMenu(
+    accounts: List<Account>,
+    selected: String,
+    selectedAlias: Alias?,
+    pick: (String, Alias?) -> Unit,
+    editAddresses: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val colors = NimbraTheme.colors
     val shape = RoundedCornerShape(22.dp)
     Column(
@@ -95,6 +103,7 @@ fun FromMenu(accounts: List<Account>, selected: String, selectedAlias: Alias?, p
                 AliasRow(alias, checked = account.id == selected && selectedAlias?.address == alias.address) { pick(account.id, alias) }
             }
         }
+        ListRow(stringResource(R.string.edit_addresses), icon = NimbraIcon.Settings, iconSlot = 28.dp, onClick = editAddresses)
     }
 }
 

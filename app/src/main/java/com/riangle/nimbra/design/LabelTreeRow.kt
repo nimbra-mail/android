@@ -29,11 +29,13 @@ import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.model.LabelTree
 
-/** The tint of a label's tag, by its place, as the Mac tints its labels: violet, amber, rose, sky, mint, then again. */
+/**
+ * The tint of a label's tag, by its place, as the Mac tints its labels: violet, amber, rose,
+ * sky, mint, then again (secondary text in Mono).
+ */
 @Composable
 fun labelTint(index: Int): Color {
-    val colors = NimbraTheme.colors
-    val tints = listOf(colors.accent, colors.accentAmber, colors.accentRose, colors.accentSky, colors.accentMint)
+    val tints = NimbraTheme.colors.labelTints
     return tints[Math.floorMod(index, tints.size)]
 }
 

@@ -19,7 +19,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Person
-import com.riangle.nimbra.design.Avatar
+import com.riangle.nimbra.core.Authenticity
+import com.riangle.nimbra.design.SenderAvatar
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.model.firstName
@@ -27,10 +28,18 @@ import java.util.Locale
 
 /**
  * Overlapping faces and "Mira, Jonah and you · 3 messages" (iOS: Participants). [mine] are the
- * user's own addresses, in lower case: the person is "you".
+ * user's own addresses, in lower case: the person is "you". [authenticity]: what each person's
+ * mail here says about them, for their picture; [ownCopy]: whether they wrote one of the
+ * account's own copies here.
  */
 @Composable
-fun Participants(people: List<Person>, messageCount: Int, mine: Set<String>) {
+fun Participants(
+    people: List<Person>,
+    messageCount: Int,
+    mine: Set<String>,
+    authenticity: (Person) -> Authenticity = { Authenticity.UNKNOWN },
+    ownCopy: (Person) -> Boolean = { false },
+) {
     val colors = NimbraTheme.colors
     val you = stringResource(R.string.you)
     val others = people.filter { it.address.lowercase() !in mine }.map { it.firstName }
@@ -45,7 +54,7 @@ fun Participants(people: List<Person>, messageCount: Int, mine: Set<String>) {
         Row(Modifier.offset(x = (-2).dp), horizontalArrangement = Arrangement.spacedBy((-5).dp)) {
             for (person in people.take(3)) {
                 Box(Modifier.background(colors.bgList, CircleShape).padding(2.dp)) {
-                    Avatar(name = person.name, address = person.address, size = 24.dp)
+                    SenderAvatar(name = person.name, address = person.address, authenticity = authenticity(person), ownCopy = ownCopy(person), size = 24.dp)
                 }
             }
         }

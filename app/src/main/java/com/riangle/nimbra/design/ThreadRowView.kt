@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -38,15 +39,21 @@ import com.riangle.nimbra.model.MailDate
  */
 val LocalRowsAreNarrow = staticCompositionLocalOf { false }
 
+/** Settings › Appearance › Subject on its own line: the subject over two lines of the message, else beside its start. */
+val LocalSubjectOwnLine = staticCompositionLocalOf { true }
+
 /** A pill a list puts on its rows (Drafts' "Draft"), in place of the thread's label. */
 data class RowPill(val name: String, val dot: Color)
 
 /**
- * The kit's Thread Row: avatar, sender, count and label, time, then the subject and two
- * lines. [labels] are the thread's own labels by name (the first one shows); [pill] takes
- * their place; [time] replaces the date (when a snoozed thread comes back). In Drafts
- * ([inDrafts]) the lines show only what was written, without the message it quotes. One element
- * for TalkBack, unread as its state.
+ * The kit's Thread Row: avatar (the sender's picture once found), sender, count and label,
+ * time, then the subject on its own line and two lines of the latest message (Subject=Own
+ * line), or the subject and the start of the message side by side on one line
+ * (Subject=Beside), as [LocalSubjectOwnLine] says. [labels] are the thread's own labels by name
+ * (the first one shows); [pill] takes their place; [time] replaces the date (when a snoozed
+ * thread comes back); [ownCopies]: listed in Sent or Drafts, the account's own copies, which
+ * show the user's picture. In Drafts ([inDrafts]) the lines show only what was written,
+ * without the message it quotes. One element for TalkBack, unread as its state.
  *
  * In a list beside the thread (tablet, foldable), [isSelected] says whether it is the thread
  * shown there: that one sits on a rounded surface/selected, [inset] in from the list's sides
@@ -62,9 +69,11 @@ fun ThreadRowView(
     inDrafts: Boolean = false,
     isSelected: Boolean? = null,
     inset: Dp = 0.dp,
+    ownCopies: Boolean = false,
 ) {
     val colors = NimbraTheme.colors
     val unreadText = stringResource(R.string.unread)
+    val snippet = if (inDrafts) DraftPreview.ownPart(row.snippet) else row.snippet
     // In Drafts, a draft that names no one yet says "Draft", without the pill that says it again.
     val unnamedDraft = inDrafts && row.sender.isEmpty() && row.senderAddress.isNullOrEmpty()
     val sender = row.sender.ifEmpty { row.senderAddress ?: stringResource(if (inDrafts) R.string.draft else R.string.unknown_sender) }
@@ -89,7 +98,7 @@ fun ThreadRowView(
             Box(Modifier.offset(x = 7.dp, y = 29.dp).size(7.dp).background(colors.accent, CircleShape))
         }
         Row(Modifier.padding(horizontal = 20.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Avatar(name = sender, address = row.senderAddress.orEmpty())
+            SenderAvatar(name = sender, address = row.senderAddress.orEmpty(), authenticity = row.authenticity, ownCopy = ownCopies)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     // The sender, the count and the pill take what the time leaves.
@@ -110,20 +119,38 @@ fun ThreadRowView(
                         color = colors.textTertiary,
                     )
                 }
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(
-                        row.subject.ifEmpty { stringResource(R.string.no_subject) },
-                        style = NimbraTextStyle.SubheadMedium.style,
-                        color = colors.textPrimary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    if (row.hasAttachments == true) {
-                        Icon(NimbraIcon.Clip, size = 14.dp, tint = colors.textTertiary)
+                if (LocalSubjectOwnLine.current) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(
+                            row.subject.ifEmpty { stringResource(R.string.no_subject) },
+                            style = NimbraTextStyle.SubheadMedium.style,
+                            color = colors.textPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false),
+                        )
+                        if (row.hasAttachments == true) {
+                            Icon(NimbraIcon.Clip, size = 14.dp, tint = colors.textTertiary)
+                        }
+                    }
+                    Text(snippet, style = NimbraTextStyle.Subhead.style, color = colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                } else {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(
+                            row.subject.ifEmpty { stringResource(R.string.no_subject) },
+                            style = NimbraTextStyle.SubheadMedium.style,
+                            color = colors.textPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            // At most 200 dp, so the start of the message shows after it.
+                            modifier = Modifier.widthIn(max = 200.dp),
+                        )
+                        if (row.hasAttachments == true) {
+                            Icon(NimbraIcon.Clip, size = 14.dp, tint = colors.textTertiary)
+                        }
+                        Text(snippet, style = NimbraTextStyle.Subhead.style, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
-                Text(if (inDrafts) DraftPreview.ownPart(row.snippet) else row.snippet, style = NimbraTextStyle.Subhead.style, color = colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }

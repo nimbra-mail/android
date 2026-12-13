@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -36,8 +37,16 @@ import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.MailError
+import com.riangle.nimbra.design.LocalAccountPhotos
+import com.riangle.nimbra.design.LocalSenderPictures
+import com.riangle.nimbra.design.LocalSubjectOwnLine
 import com.riangle.nimbra.features.addaccount.AddAccountSheet
 import com.riangle.nimbra.features.compose.ComposeScreen
+import com.riangle.nimbra.features.settings.SettingsSheet
+import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.keepSystemContactsCurrent
+import com.riangle.nimbra.model.loadAccountPhotos
+import com.riangle.nimbra.model.ownAddresses
 import com.riangle.nimbra.features.notifications.NotificationAskSheet
 import com.riangle.nimbra.features.welcome.WelcomeScreen
 import com.riangle.nimbra.model.AddAccountStart
@@ -64,19 +73,25 @@ fun NimbraApp(model: AppModel) {
     val state by model.state.collectAsStateWithLifecycle()
     val window = rememberWindowShape()
 
-    Box(Modifier.fillMaxSize().background(NimbraTheme.colors.bgList)) {
-        when (state.phase) {
-            Phase.Starting, Phase.Failed -> if (state.phase == Phase.Starting) {
-                CircularProgressIndicator(Modifier.align(Alignment.Center), color = NimbraTheme.colors.accent)
+    CompositionLocalProvider(
+        LocalSenderPictures provides model.pictures,
+        LocalAccountPhotos provides state.accountPictures.photos,
+        LocalSubjectOwnLine provides (state.preferences?.subjectOwnLine ?: true),
+    ) {
+        Box(Modifier.fillMaxSize().background(NimbraTheme.colors.bgList)) {
+            when (state.phase) {
+                Phase.Starting, Phase.Failed -> if (state.phase == Phase.Starting) {
+                    CircularProgressIndicator(Modifier.align(Alignment.Center), color = NimbraTheme.colors.accent)
+                }
+                Phase.Welcome -> WelcomeScreen(
+                    isSigningIn = state.isSigningIn,
+                    onSignIn = { model.signIn(it) },
+                    onOtherAddress = { model.addAccount(AddAccountStart.OtherAddress) },
+                    window = window,
+                )
+                // The tabs, or the foldable's and the tablet's columns, by the window's width.
+                Phase.SignedIn -> AdaptiveRoot(model, state, window)
             }
-            Phase.Welcome -> WelcomeScreen(
-                isSigningIn = state.isSigningIn,
-                onSignIn = { model.signIn(it) },
-                onOtherAddress = { model.addAccount(AddAccountStart.OtherAddress) },
-                window = window,
-            )
-            // The tabs, or the foldable's and the tablet's columns, by the window's width.
-            Phase.SignedIn -> AdaptiveRoot(model, state, window)
         }
         // 04 · Compose, over the tabs as iOS's sheet: up from the bottom, and back down; on a
         // tablet, its centred page (ComposeSheetSizing).
@@ -93,6 +108,7 @@ fun NimbraApp(model: AppModel) {
                 ComposeScreen(model, state, composer)
             }
         }
+        if (state.showsSettings) SettingsSheet(model, state, centred = window.layout == AppLayout.Regular, width = window.width, height = window.height)
     }
     state.addingAccount?.let { start -> AddAccount(model, start, state.isSigningIn) }
     if (state.notifications.isAsking) {
@@ -100,6 +116,32 @@ fun NimbraApp(model: AppModel) {
     }
     state.alert?.let { error -> Alert(error) { model.dismissAlert() } }
     StayCurrent(model, state.phase, state.accountId)
+    KeepPictures(model, state)
+}
+
+/**
+ * The accounts' pictures (as kept at once, then the provider asked once a run, when the
+ * accounts change), senders' pictures that could not be asked for asked again once the app is
+ * back in front or online, and the phone's contacts kept current while the app is in front
+ * (never asking for access; nothing while Contacts is off).
+ */
+@Composable
+private fun KeepPictures(model: AppModel, state: AppState) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val signedIn = state.phase == Phase.SignedIn
+    LaunchedEffect(signedIn, state.accounts.map { it.id }) {
+        if (signedIn) model.loadAccountPhotos()
+    }
+    LaunchedEffect(state.isOffline) {
+        if (!state.isOffline) model.pictures.retry()
+    }
+    LaunchedEffect(Unit) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { model.pictures.retry() }
+    }
+    LaunchedEffect(signedIn, state.ownAddresses, state.contacts.isOn) {
+        if (!signedIn) return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { model.keepSystemContactsCurrent() }
+    }
 }
 
 /**

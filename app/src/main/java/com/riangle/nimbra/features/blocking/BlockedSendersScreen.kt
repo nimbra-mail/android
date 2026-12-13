@@ -36,8 +36,7 @@ import com.riangle.nimbra.model.displayName
 
 /**
  * 12 · Blocked senders (iOS: BlockedSendersView): each account's blocked addresses with
- * Unblock, confirmed first. iOS opens it from Settings; until Android has Settings, Mailboxes
- * does. [onShow] reads the lists as it opens.
+ * Unblock, confirmed first. Settings opens it. [onShow] reads the lists as it opens.
  */
 @Composable
 fun BlockedSendersScreen(state: AppState, onShow: () -> Unit, onUnblock: (address: String, accountId: String) -> Unit, onBack: () -> Unit) {

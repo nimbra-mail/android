@@ -95,8 +95,6 @@ class MailboxesActions(
     val settings: (() -> Unit)? = null,
     /** Asks for a label's name and place, or to confirm deleting it, while the edit is set (`LabelEditing`). */
     val editLabels: (@Composable (edit: LabelEdit?, done: () -> Unit) -> Unit)? = null,
-    /** 12 · Blocked senders (Settings opens it on iOS; Mailboxes does until Android has Settings). */
-    val blockedSenders: (() -> Unit)? = null,
 )
 
 /**
@@ -158,13 +156,6 @@ fun MailboxesScreen(
                         } else {
                             state.account?.let { account ->
                                 item(key = "account-${account.id}") { AccountSections(state, account, actions, folds) { labelEdit = it } }
-                            }
-                        }
-                        actions.blockedSenders?.let { open ->
-                            item(key = "blocked") {
-                                GroupCard(Modifier.padding(top = 12.dp)) {
-                                    MailboxRow(icon = NimbraIcon.Ban, title = stringResource(R.string.blocked_senders), onClick = open, divider = false)
-                                }
                             }
                         }
                     }

@@ -7,6 +7,7 @@ import com.riangle.nimbra.model.NotificationsState
 import com.riangle.nimbra.model.Phase
 import com.riangle.nimbra.model.allowNotifications
 import com.riangle.nimbra.model.loadNotificationSettings
+import com.riangle.nimbra.model.withPicture
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
@@ -31,7 +32,7 @@ fun AppModel.notificationsDemo(present: String?) {
                 if (state.value.notifications.permission != NotificationPermission.Allowed) allowNotifications()
                 val row = state.value.inboxListing?.threads?.firstOrNull() ?: return@launch
                 val account = row.accountId ?: state.value.accountId ?: return@launch
-                upkeep.notifier.post(MailNotification.thread(row, account, sound = true))
+                upkeep.notifier.post(withPicture(MailNotification.thread(row, account, sound = true)))
             }
         }
     }

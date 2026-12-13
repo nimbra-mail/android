@@ -264,7 +264,10 @@ fun ThreadScreen(
                 }
                 val thread = (opened ?: OpenedThread(row)).let { if (showingAside) it.withAside else it }
                 val mine = state.ownAddresses.map { it.lowercase() }.toSet()
-                Participants(thread.participants, maxOf(row.messageCount.toInt(), thread.messages.size), mine)
+                Participants(
+                    thread.participants, maxOf(row.messageCount.toInt(), thread.messages.size), mine,
+                    authenticity = thread::senderAuthenticity, ownCopy = thread::wroteOwnCopy,
+                )
                 AsideLine(opened, state.bin(openedIn = key), showingAside) { showingAside = !showingAside }
                 Messages(
                     model = model, state = state, key = key, thread = thread,

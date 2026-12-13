@@ -52,10 +52,7 @@ import com.riangle.nimbra.features.mailboxes.MailboxListScreen
 import com.riangle.nimbra.features.mailboxes.MailboxesActions
 import com.riangle.nimbra.features.mailboxes.MailboxesScreen
 import com.riangle.nimbra.features.search.SearchScreen
-import com.riangle.nimbra.features.blocking.BlockedSendersScreen
 import com.riangle.nimbra.features.labels.LabelEditing
-import com.riangle.nimbra.model.showBlocked
-import com.riangle.nimbra.model.unblockAddress
 import com.riangle.nimbra.model.undoToast
 import com.riangle.nimbra.features.thread.ThreadScreen
 import com.riangle.nimbra.model.AddAccountStart
@@ -68,6 +65,7 @@ import com.riangle.nimbra.model.loadMoreInbox
 import com.riangle.nimbra.model.loadMoreMailbox
 import com.riangle.nimbra.model.mailboxOf
 import com.riangle.nimbra.model.notifiedThreadShown
+import com.riangle.nimbra.model.openSettings
 import com.riangle.nimbra.model.moveAccount
 import com.riangle.nimbra.model.refreshInbox
 import com.riangle.nimbra.model.refreshMailbox
@@ -96,7 +94,6 @@ import kotlinx.serialization.Serializable
 @Serializable private data class MailboxRoute(val accountId: String, val mailbox: String)
 @Serializable private data class MailboxThreadRoute(val accountId: String, val threadId: String)
 @Serializable private data object MailboxesSearchRoute
-@Serializable private data object BlockedSendersRoute
 
 /**
  * Inbox and Mailboxes in the floating tab bar, and Compose beside it (iOS: MainTabView).
@@ -149,6 +146,7 @@ fun MainTabs(model: AppModel, state: AppState) {
                         onLoadMore = { model.loadMoreInbox() },
                         onOpen = { row -> nav.navigate(InboxThreadRoute(row.accountOf(state.inboxKey), row.id)) },
                         onAddAccount = { model.addAccount(AddAccountStart.Providers) },
+                        onSettings = { model.openSettings() },
                         swipes = swipes,
                     )
                 }
@@ -179,8 +177,8 @@ fun MainTabs(model: AppModel, state: AppState) {
                             moveAccount = { from, to -> model.moveAccount(from, to) },
                             setAppearance = { model.setAppearance(it) },
                             addAccount = { model.addAccount(AddAccountStart.Providers) },
+                            settings = { model.openSettings() },
                             editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
-                            blockedSenders = { nav.navigate(BlockedSendersRoute) },
                         ),
                     )
                 }
@@ -215,14 +213,6 @@ fun MainTabs(model: AppModel, state: AppState) {
                 }
                 composable<MailboxesSearchRoute> {
                     SearchScreen(model, state, onOpen = { nav.navigate(MailboxThreadRoute(it.accountId, it.threadId)) }, onBack = { nav.popBackStack() })
-                }
-                composable<BlockedSendersRoute> {
-                    BlockedSendersScreen(
-                        state = state,
-                        onShow = { model.showBlocked() },
-                        onUnblock = { address, account -> model.unblockAddress(address, account) },
-                        onBack = { nav.popBackStack() },
-                    )
                 }
             }
         }
@@ -295,7 +285,7 @@ private fun NavDestination.isSearch(): Boolean = hasRoute(InboxSearchRoute::clas
 /** A thread or Search: the tab bar slides away under them. */
 private fun NavDestination.coversTabBar(): Boolean =
     hasRoute(InboxThreadRoute::class) || hasRoute(MailboxThreadRoute::class) ||
-        hasRoute(InboxSearchRoute::class) || hasRoute(MailboxesSearchRoute::class) || hasRoute(BlockedSendersRoute::class)
+        hasRoute(InboxSearchRoute::class) || hasRoute(MailboxesSearchRoute::class)
 
 /** The account a listed row is in: its own in a merged list, else the listing's. */
 private fun ThreadRow.accountOf(key: ListingKey?): String = accountId ?: key?.accountId.orEmpty()

@@ -11,6 +11,7 @@ import com.riangle.nimbra.core.ScheduledSend
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.design.ThemeColors
 import com.riangle.nimbra.engine.EngineHost
 import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.engine.MailEngine
@@ -128,6 +129,19 @@ data class AppState(
     val queuedChanges: Map<String, Int> = emptyMap(),
     /** Each account's Send later messages, soonest first. */
     val scheduledSends: Map<String, List<ScheduledSend>> = emptyMap(),
+    /** The colors picked in Settings › Appearance › Colors, on the side [appearance] picks. */
+    val themeColors: ThemeColors = ThemeColors.Nimbra,
+    /** 08 · Settings is up (the account menu or Mailboxes opened it), and where it opened. */
+    val showsSettings: Boolean = false,
+    val settingsOpening: SettingsOpening = SettingsOpening.Home,
+    /** Settings' own: the sources of senders' pictures, usage counts, Clear under way. */
+    val settings: SettingsState = SettingsState(),
+    /** The accounts' pictures, chosen or the provider's. */
+    val accountPictures: AccountPictures = AccountPictures(),
+    /** The phone's contacts as Settings shows them (Privacy & Security). */
+    val contacts: ContactsState = ContactsState(),
+    /** Each account's signatures as Settings last read them (iOS: `signatures`); none until read. */
+    val signatures: Map<String, List<com.riangle.nimbra.core.SignatureInfo>> = emptyMap(),
 ) {
     val account: Account? get() = accounts.firstOrNull { it.id == accountId }
 
@@ -183,7 +197,7 @@ data class AppState(
         } ?: search.results.firstOrNull { it.id == key.threadId && it.accountId == key.accountId }
 }
 
-/** The app's appearance (Settings › Appearance, and 06 · Mailboxes' sun button). */
+/** The app's appearance (Settings › Appearance, and 06 · Mailboxes' sun button): the phone's, or always light or dark. Kept on this phone. */
 enum class Appearance { System, Light, Dark }
 
 /**
@@ -201,9 +215,37 @@ class AppModel(
     internal val files: AttachmentFiles? = null,
     /** Notifications, the background refresh and the clock (AppModelNotifications.kt, AppModelBackground.kt). */
     internal val upkeep: Upkeep = Upkeep(),
+    /** What Settings keeps on the phone, its contacts and its image decoders. */
+    internal val device: Device = Device(),
 ) : ViewModel() {
-    internal val _state = MutableStateFlow(AppState())
+    internal val _state = MutableStateFlow(
+        AppState(
+            appearance = device.settings.appearance,
+            themeColors = device.settings.themeColors,
+            settings = SettingsState(usageCounts = device.settings.usageCounts),
+        ),
+    )
     val state: StateFlow<AppState> = _state.asStateFlow()
+
+    // Settings (AppModelSettings, AppModelAvatars, AppModelAccountPictures, AppModelSystemContacts)
+
+    /** Senders' pictures for the avatars on screen. */
+    val pictures = SenderPictures({ work }, device.images::avatar)
+    /** The phone's contacts, handed to the engine once Settings turns them on. */
+    internal val systemContacts = SystemContacts(device.contacts, device.settings, { work }, { upkeep.sleep(it) })
+    /** The accounts whose provider was asked for their photo this run. */
+    internal val photosAsked = mutableSetOf<String>()
+    /** Add account from Settings: the add-account sheet opens once Settings has closed. */
+    internal var addsAccountAfterSettings = false
+    /** The sources' last write, and how many changes were made, so the engine ends with the last one. */
+    internal var avatarSourcesWrite: Job? = null
+    internal var avatarSourcesEdits = 0
+
+    init {
+        _state.update { it.copy(contacts = systemContacts.state.value) }
+        systemContacts.published = { contacts -> _state.update { it.copy(contacts = contacts) } }
+        followSystemContacts()
+    }
 
     /** Sign-in pages to open (in a Custom Tab), one at a time. */
     internal val _pages = Channel<String>(Channel.BUFFERED)
@@ -275,12 +317,15 @@ class AppModel(
     fun start() {
         if (host != null) return
         work.launch {
-            host = try {
+            val opened = try {
                 open()
             } catch (error: Throwable) {
                 _state.update { it.copy(phase = Phase.Failed, alert = MailError.from(error)) }
                 return@launch
             }
+            host = opened
+            pictures.attach(opened)
+            systemContacts.attach(opened)
             reloadAccounts()
             if (_state.value.accounts.isEmpty()) {
                 _state.update { it.copy(phase = Phase.Welcome) }

@@ -67,6 +67,8 @@ interface EngineFunctions {
 
     /** How long learning contacts pauses before each page, in seconds. */
     fun contactScanPauseSeconds(): UInt
+    /** The engine's version, for Settings › About; empty where there is no engine. */
+    fun coreVersion(): String = ""
 
     /** The engine's own. */
     object Live : EngineFunctions {
@@ -92,5 +94,6 @@ interface EngineFunctions {
         override fun parseMailto(link: String) = com.riangle.nimbra.core.parseMailto(link)
         override fun sendLaterTimes() = com.riangle.nimbra.core.sendLaterTimes()
         override fun contactScanPauseSeconds() = com.riangle.nimbra.core.contactScanPauseSeconds()
+        override fun coreVersion() = com.riangle.nimbra.core.coreVersion()
     }
 }

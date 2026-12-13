@@ -48,7 +48,7 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.TabBar
 import com.riangle.nimbra.design.TabBarItem
 import com.riangle.nimbra.design.TabBarMeasures
-import com.riangle.nimbra.features.blocking.BlockedSendersScreen
+import com.riangle.nimbra.model.openSettings
 import com.riangle.nimbra.features.inbox.InboxScreen
 import com.riangle.nimbra.features.inbox.LocalListInset
 import com.riangle.nimbra.features.inbox.LocalThreadSelection
@@ -84,13 +84,11 @@ import com.riangle.nimbra.model.setAppearance
 import com.riangle.nimbra.model.setInboxFilter
 import com.riangle.nimbra.model.setInboxMergesAccounts
 import com.riangle.nimbra.model.setShowsEveryAccount
-import com.riangle.nimbra.model.showBlocked
 import com.riangle.nimbra.model.showEveryAccountsMailboxes
 import com.riangle.nimbra.model.showInboxOf
 import com.riangle.nimbra.model.showListing
 import com.riangle.nimbra.model.showMailboxes
 import com.riangle.nimbra.model.startCompose
-import com.riangle.nimbra.model.unblockAddress
 import com.riangle.nimbra.model.undoToast
 
 /**
@@ -123,7 +121,6 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
     var pushed by remember { mutableStateOf<ThreadKey?>(null) }
     var searching by rememberSaveable { mutableStateOf(false) }
     var searchThread by remember { mutableStateOf<ThreadKey?>(null) }
-    var blocked by rememberSaveable { mutableStateOf(false) }
     val swipes = threadSwipes(model, state)
     val keys = LocalMailKeys.current
 
@@ -142,9 +139,8 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
     }
     DisposableEffect(keys) { onDispose { keys?.search = null } }
     BackHandler(searching) { if (searchThread != null) searchThread = null else searching = false }
-    BackHandler(!searching && blocked) { blocked = false }
-    BackHandler(!searching && !blocked && pushed != null) { pushed = null }
-    BackHandler(!searching && !blocked && pushed == null && mailbox != null && tab == AppTab.Mailboxes) { mailbox = null }
+    BackHandler(!searching && pushed != null) { pushed = null }
+    BackHandler(!searching && pushed == null && mailbox != null && tab == AppTab.Mailboxes) { mailbox = null }
     BackHandler(!searching && !showsList) { showsList = true }
 
     // 07 · Inbox zero: the Inbox is empty, and listed; one sky behind both sides.
@@ -174,7 +170,6 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
                             pushed = null
                         },
                         onSearch = { searching = true },
-                        onBlocked = { blocked = true },
                     )
                     Toasts(model, state, Modifier.align(Alignment.BottomCenter), above = TabBarMeasures.height + TabBarMeasures.bottomGap + 12.dp)
                     TabBar(
@@ -196,15 +191,7 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
             }
         }
 
-        // Search over the whole screen, a found thread over it; Blocked senders likewise.
-        AnimatedVisibility(blocked, enter = fadeIn(), exit = fadeOut()) {
-            BlockedSendersScreen(
-                state = state,
-                onShow = { model.showBlocked() },
-                onUnblock = { address, account -> model.unblockAddress(address, account) },
-                onBack = { blocked = false },
-            )
-        }
+        // Search over the whole screen, a found thread over it.
         AnimatedVisibility(searching, enter = fadeIn(), exit = fadeOut()) {
             Box(Modifier.fillMaxSize().background(colors.bgList)) {
                 SearchScreen(model, state, onOpen = { searchThread = it }, onBack = { searching = false })
@@ -228,7 +215,6 @@ private fun ListSide(
     onSelect: (ThreadKey) -> Unit,
     onMailbox: (ListingKey) -> Unit,
     onSearch: () -> Unit,
-    onBlocked: () -> Unit,
 ) {
     when (tab) {
         // Narrower than a phone (portrait's 300 dp): the title leads the bar, and rows leave their pill out.
@@ -249,6 +235,7 @@ private fun ListSide(
                 onLoadMore = { model.loadMoreInbox() },
                 onOpen = { row -> onSelect(ThreadKey(row.accountOf(state.inboxKey?.accountId), row.id)) },
                 onAddAccount = { model.addAccount(AddAccountStart.Providers) },
+                onSettings = { model.openSettings() },
                 swipes = swipes,
                 // Only the title over the sky once the whole Inbox is empty (07 · Inbox zero · Open).
                 showsInboxZero = false,
@@ -274,8 +261,8 @@ private fun ListSide(
                 moveAccount = { from, to -> model.moveAccount(from, to) },
                 setAppearance = { model.setAppearance(it) },
                 addAccount = { model.addAccount(AddAccountStart.Providers) },
+                settings = { model.openSettings() },
                 editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
-                blockedSenders = onBlocked,
             ),
         )
     }

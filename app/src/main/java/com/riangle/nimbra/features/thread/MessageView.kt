@@ -52,7 +52,7 @@ import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.BlockKind
 import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.design.AttachmentPill
-import com.riangle.nimbra.design.Avatar
+import com.riangle.nimbra.design.SenderAvatar
 import com.riangle.nimbra.design.Icon
 import com.riangle.nimbra.design.LoadingLines
 import com.riangle.nimbra.design.NimbraIcon
@@ -245,7 +245,10 @@ private fun Header(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Avatar(name = message.from.name, address = message.from.address, size = 36.dp)
+        SenderAvatar(
+            name = message.from.name, address = message.from.address,
+            authenticity = message.authenticity, ownCopy = message.ownCopy, size = 36.dp,
+        )
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 // One font, scaled to the line's size when folded: a change of font would

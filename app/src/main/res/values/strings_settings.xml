@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 08 · Settings (iOS: Features/Settings). -->
+    <string name="settings_mail_header">MAIL</string>
+    <string name="check_for_mail">Check for mail</string>
+    <string name="notifications">Notifications</string>
+    <string name="setting_on">On</string>
+    <string name="setting_off">Off</string>
+    <string name="check_for_mail_footnote">Nimbra checks this often while it’s open. When it’s closed, Android decides when to check.</string>
+    <string name="composing_header">COMPOSING</string>
+    <string name="send_new_messages_from">Send new messages from</string>
+    <string name="undo_send">Undo send</string>
+    <string name="quote_in_replies">Quote in replies</string>
+    <string name="done_after_answer">Done after reply or forward</string>
+    <string name="send_from_footnote">Used on All inboxes and for links from other apps. On a single account, its own address is used.</string>
+    <string name="app_header">APP</string>
+    <string name="privacy_and_security">Privacy &amp; Security</string>
+    <string name="about">About</string>
+    <string name="settings_footnote">Mail and sign-ins stay on this phone, encrypted.</string>
+
+    <!-- Choices. -->
+    <string name="seconds_10">10 seconds</string>
+    <string name="seconds_30">30 seconds</string>
+    <string name="minute_1">1 minute</string>
+    <string name="minutes_5">5 minutes</string>
+    <string name="seconds_5">5 seconds</string>
+    <string name="seconds_20">20 seconds</string>
+    <string name="mark_read_open">When opened</string>
+    <string name="mark_read_delay">After 2 seconds</string>
+    <string name="mark_read_never">Manually</string>
+    <string name="text_size_small">Small</string>
+    <string name="text_size_default">Default</string>
+    <string name="text_size_large">Large</string>
+    <string name="text_size_extra_large">Extra large</string>
+
+    <!-- 08 · Settings · Account. -->
+    <string name="email_and_provider">%1$s · %2$s</string>
+    <string name="provider_gmail">Gmail</string>
+    <string name="provider_microsoft">Microsoft</string>
+    <string name="provider_imap">IMAP</string>
+    <string name="provider_jmap">JMAP</string>
+    <string name="provider_fastmail">Fastmail</string>
+    <string name="choose_a_picture">Choose a picture</string>
+    <string name="remove_picture">Remove picture</string>
+    <string name="sign_in_again_button">Sign in again</string>
+    <string name="google_signed_out_footnote">Google ended this account’s sign-in. Nimbra opens Google to sign in again.</string>
+    <string name="microsoft_signed_out_footnote">Microsoft ended this account’s sign-in. Nimbra opens Microsoft to sign in again.</string>
+    <string name="microsoft_photo_title">Show your Microsoft photo</string>
+    <string name="microsoft_photo_detail">Sign in again so Microsoft shares it. Until then, you can choose a picture of your own.</string>
+    <string name="remove_account">Remove account</string>
+    <string name="remove_account_footnote">Mail kept on this phone for this account is deleted. It stays on the server.</string>
+    <string name="remove_account_title">Remove %1$s?</string>
+    <string name="remove_account_message">Nimbra signs out of it and deletes its mail from this phone. Its mail on the server, and your other accounts, stay as they are.</string>
+    <string name="picture_unreadable">Nimbra could not read that file. Choose another picture.</string>
+    <string name="picture_unopened">Nimbra could not open that file. Choose another picture.</string>
+
+    <string name="signatures_header">SIGNATURES</string>
+    <string name="default_value">Default</string>
+    <string name="new_signature">New signature</string>
+    <string name="signatures_footnote">New messages, replies and forwards from this account start with the default.</string>
+    <string name="addresses">Addresses</string>
+    <string name="edit_addresses">Edit addresses…</string>
+
+    <!-- 08 · Settings · Signature. -->
+    <string name="signature_name">Name</string>
+    <string name="default_for">Default for %1$s</string>
+    <string name="mode_text">Text</string>
+    <string name="mode_html">HTML</string>
+    <string name="mode_preview">Preview</string>
+    <string name="signature_footnote">Links, tables and images from the web are kept. Scripts and forms are taken out when it is saved.</string>
+    <string name="delete_signature">Delete signature</string>
+    <string name="delete_signature_title">Delete “%1$s”?</string>
+    <string name="delete_signature_message">New messages can no longer use it. Messages already sent and drafts keep it as they are.</string>
+    <string name="delete">Delete</string>
+    <string name="add_a_link">Add a link</string>
+    <string name="paste_or_type_a_link">Paste or type a link</string>
+    <string name="signature_incomplete">This signature has HTML the text editor can’t keep. Edit it in HTML.</string>
+    <string name="edit_in_html">Edit in HTML</string>
+    <string name="signature_html">Signature’s HTML</string>
+    <string name="signature_empty">This signature is empty.</string>
+    <string name="image_placeholder">Image</string>
+    <string name="image_with_alt">Image: %1$s</string>
+
+    <!-- 08 · Settings · Addresses. -->
+    <string name="send_from_header">SEND FROM</string>
+    <string name="main_address">Main</string>
+    <string name="open_gmail_settings">Open Gmail settings</string>
+    <string name="new_address">New address</string>
+    <string name="addresses_gmail_footnote">These come from Send mail as in Gmail and stay in step with it. Tap an address to see how Gmail sends it and choose the signature it starts with.</string>
+    <string name="addresses_jmap_footnote">Addresses from your mail service’s identities stay in step with it and are changed there. Mail from an address typed here goes out through this account’s server, so the server has to allow it. Swipe left on one to remove it.</string>
+    <string name="addresses_footnote">Mail from these addresses goes out through this account’s server, so the server has to allow them. Swipe left on an address to remove it.</string>
+    <string name="replies_go_to_address">Replies go to %1$s</string>
+    <string name="may_be_spam">May be treated as spam</string>
+    <string name="via_relay">Via %1$s</string>
+    <string name="from_gmail">From Gmail</string>
+    <string name="from_fastmail">From Fastmail</string>
+    <string name="from_server">From server</string>
+    <string name="remove_address">Remove address</string>
+
+    <!-- 08 · Settings · Address. -->
+    <string name="sending_header">SENDING</string>
+    <string name="sent_by">Sent by</string>
+    <string name="unaligned_warning">Gmail sends this address from its own servers, so some recipients may treat it as spam. In Gmail, send it through its own SMTP server, or add Gmail to %1$s’s SPF and DKIM.</string>
+    <string name="replies_go_to">Replies go to</string>
+    <string name="new_messages">New messages</string>
+    <string name="start_from_it">Start from it</string>
+    <string name="signature_header">SIGNATURE</string>
+    <string name="account_default">Account default</string>
+    <string name="use_gmail_signature">Use Gmail’s signature</string>
+    <string name="own_address_signature_footnote">New messages, replies and forwards from this address start with the account’s default signature.</string>
+    <string name="alias_signature_gmail_footnote">Messages from this address start with this signature. Use Gmail’s signature adds the one Gmail keeps for it to this account’s signatures.</string>
+    <string name="alias_signature_footnote">Messages from this address start with this signature.</string>
+
+    <!-- 08 · Settings · New address. -->
+    <string name="address_label">Address</string>
+    <string name="optional">Optional</string>
+    <string name="new_address_footnote">The name people see with this address. Mail you send from it goes out through this account’s server.</string>
+    <string name="add_address">Add address</string>
+
+    <!-- 08 · Settings · Notifications. -->
+    <string name="notify_new_mail">Notify me about new mail</string>
+    <string name="play_a_sound">Play a sound</string>
+    <string name="badge_app_icon">Badge app icon</string>
+    <string name="notifications_footnote">One for each new conversation in your inboxes, with the sender and subject. Blocked senders never notify.</string>
+    <string name="from_header">FROM</string>
+    <string name="notification_actions_footnote">Expand a notification to mark it done or read without opening Nimbra.</string>
+
+    <!-- 08 · Settings · Appearance. -->
+    <string name="theme_header">THEME</string>
+    <string name="theme_footnote">System follows your phone.</string>
+    <string name="colors_header">COLORS</string>
+    <string name="colors_footnote">Each comes in light and dark, as Theme picks.</string>
+    <string name="layout_header">LAYOUT</string>
+    <string name="mail_text_size">Mail text size</string>
+    <string name="newest_message_first">Newest message first</string>
+    <string name="subject_own_line">Subject on its own line</string>
+    <string name="profile_pictures">Profile Pictures</string>
+    <string name="text_size_footnote">Text size is for the text of emails.</string>
+    <string name="reading_header">READING</string>
+    <string name="show_original_formatting">Show original formatting</string>
+    <string name="darken_emails">Darken emails in dark theme</string>
+    <string name="load_remote_images">Load remote images</string>
+    <string name="always_load_images_from">Always load images from</string>
+    <string name="mark_as_read_setting">Mark as read</string>
+    <string name="reading_footnote">Original formatting shows mail as its sender designed it. Images can tell senders you opened their mail; tracking pixels are never loaded. Senders you trust can always load theirs.</string>
+
+    <!-- 08 · Settings · Appearance · Profile Pictures: the sources, in the Mac's words. -->
+    <string name="source_contacts">Contacts</string>
+    <string name="source_contacts_detail">The photo on a person\'s card in your contacts. Read on this phone and never sent anywhere.</string>
+    <string name="source_business">Business Logos</string>
+    <string name="source_business_detail">A company\'s own logo, only on mail proven to come from it.</string>
+    <string name="source_gravatar">Gravatar</string>
+    <string name="source_gravatar_detail">The picture people set on Gravatar. Gravatar gets a hash of their address, which can be matched to it, and your IP address.</string>
+    <string name="source_website">Website Icons</string>
+    <string name="source_website_detail">The icon of the sender\'s company website. That website sees your IP address.</string>
+    <string name="source_google">Google Icons</string>
+    <string name="source_google_detail">The same icon as Google keeps it, for websites that turn apps away. Google sees the sender\'s domain and your IP address.</string>
+
+    <!-- 08 · Settings · Appearance · Always load images from. -->
+    <string name="no_senders_yet">No senders yet.</string>
+    <string name="everyone_at_domain">Everyone at this domain</string>
+    <string name="images_from_footnote">Only mail that proves it comes from them loads its images. To add a sender, open their message and choose Load images.</string>
+
+    <!-- 08 · Settings · Privacy & Security. -->
+    <string name="mail_on_this_phone_header">MAIL ON THIS PHONE</string>
+    <string name="clear_kept_mail">Clear mail kept on this phone</string>
+    <string name="clear_kept_mail_title">Clear mail kept on this phone?</string>
+    <string name="clear">Clear</string>
+    <string name="clear_footnote">Your mail stays on the server and downloads again as needed.</string>
+    <string name="clear_footnote_contacts">Your mail stays on the server and downloads again as needed. What Nimbra keeps from Contacts is deleted too, and Contacts is turned off.</string>
+    <string name="clear_message">Nimbra deletes its copy of your mail from this phone. Your mail stays on the server and downloads again as needed. Snoozes and reminders, blocked senders, address suggestions, profile pictures and messages waiting to send from this phone are deleted too.</string>
+    <string name="clear_message_contacts">Nimbra deletes its copy of your mail from this phone. Your mail stays on the server and downloads again as needed. Snoozes and reminders, blocked senders, address suggestions, profile pictures and messages waiting to send from this phone are deleted too. What Nimbra keeps from Contacts is deleted too, and Contacts is turned off.</string>
+    <string name="contacts_header">CONTACTS</string>
+    <string name="contacts">Contacts</string>
+    <string name="contacts_detail">Suggests addresses, finds people in search and shows their photos, from the contacts on this phone. Nothing is sent anywhere.</string>
+    <string name="contacts_reading">Reading your contacts.</string>
+    <string name="contacts_none">No contacts with an email address on this phone.</string>
+    <plurals name="contacts_kept">
+        <item quantity="one">%d contact with an email address.</item>
+        <item quantity="other">%d contacts with an email address.</item>
+    </plurals>
+    <string name="contacts_not_allowed">Nimbra is not allowed to read your contacts. You can allow it in Settings.</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="contacts_read_failed">Your contacts could not be read.</string>
+    <string name="try_again_title">Try Again</string>
+    <string name="contacts_unavailable">Contacts is not available on this phone.</string>
+    <string name="usage_header">USAGE</string>
+    <string name="usage_counts">Anonymous usage counts</string>
+    <string name="usage_counts_footnote">Each time Nimbra opens it sends one count with the app and Android versions: no ID, no address, nothing about your mail. It tells us how many people use Nimbra.</string>
+    <string name="fact_encrypted">Encrypted on this phone</string>
+    <string name="fact_encrypted_detail">Mail is locked with a key sealed by the Android Keystore.</string>
+    <string name="fact_sign_ins">Sign-ins in the Keystore</string>
+    <string name="fact_sign_ins_detail">Passwords and sign-ins are sealed with a key that never leaves the Android Keystore.</string>
+    <string name="fact_only_needs">Only what it needs</string>
+    <string name="fact_only_needs_detail">Nimbra asks to read, organize and send. Deleting forever asks once.</string>
+    <string name="fact_shown_safely">Mail is shown safely</string>
+    <string name="fact_shown_safely_detail">Scripts never run and links open in your browser. Remote images, which can tell senders you opened their mail, are your choice in Settings › Appearance.</string>
+
+    <!-- 08 · Settings · About. -->
+    <string name="version_and_engine">Version %1$s · Engine %2$s</string>
+    <string name="visit_website">Visit website</string>
+    <string name="privacy">Privacy</string>
+    <string name="terms">Terms</string>
+</resources>
