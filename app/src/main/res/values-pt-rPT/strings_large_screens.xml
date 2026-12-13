@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Ocultar barra lateral</string>
+    <string name="show_sidebar">Mostrar barra lateral</string>
+    <string name="hide_sidebar_and_list">Ocultar barra lateral e lista</string>
+    <string name="back_to_inbox">Voltar à caixa de entrada</string>
+    <string name="previous_thread">Conversa anterior</string>
+    <string name="next_thread">Conversa seguinte</string>
+    <string name="mark_all_as_read">Marcar tudo como lido</string>
+    <string name="reply_to">Responder a %1$s</string>
+    <string name="hide_list">Ocultar lista</string>
+    <string name="show_list">Mostrar lista</string>
+    <string name="welcome_subtitle_tablet">O Nimbra inicia sessão através do seu fornecedor. O seu e-mail fica neste tablet, encriptado.</string>
+    <string name="keyboard_file">Ficheiro</string>
+    <string name="keyboard_message">Mensagem</string>
+    <string name="keyboard_mailbox">Caixa de correio</string>
+    <string name="mark_as_read">Marcar como lida</string>
+    <string name="check_for_new_mail">Verificar novo e-mail</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Ascunde bara laterală</string>
+    <string name="show_sidebar">Afișează bara laterală</string>
+    <string name="hide_sidebar_and_list">Ascunde bara laterală și lista</string>
+    <string name="back_to_inbox">Înapoi la Inbox</string>
+    <string name="previous_thread">Conversația anterioară</string>
+    <string name="next_thread">Conversația următoare</string>
+    <string name="mark_all_as_read">Marchează tot ca citit</string>
+    <string name="reply_to">Răspunde lui %1$s</string>
+    <string name="hide_list">Ascunde lista</string>
+    <string name="show_list">Afișează lista</string>
+    <string name="welcome_subtitle_tablet">Nimbra se conectează prin furnizorul dvs. E-mailurile rămân pe această tabletă, criptate.</string>
+    <string name="keyboard_file">Fișier</string>
+    <string name="keyboard_message">Mesaj</string>
+    <string name="keyboard_mailbox">Căsuță poștală</string>
+    <string name="mark_as_read">Marchează ca citit</string>
+    <string name="check_for_new_mail">Verifică mesajele noi</string>
+</resources>

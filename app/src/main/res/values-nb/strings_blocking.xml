@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Blokkerte avsendere</string>
+    <string name="blocked_footnote">E-posten deres går rett til etiketten Blokkert, markeres som lest og varsler aldri.</string>
+    <string name="blocked_how">For å blokkere noen åpner du meldingen deres og velger Blokker avsender i ⋯-menyen.</string>
+    <string name="unblock">Opphev blokkering</string>
+    <string name="unblock_address">Opphev blokkering av %1$s</string>
+    <string name="unblock_title">Vil du oppheve blokkeringen av avsenderen?</string>
+    <string name="unblock_message">E-post fra %1$s kommer til innboksen igjen og varsler. E-post som allerede er blokkert, blir i etiketten Blokkert.</string>
+    <string name="no_address_to_block">Avsenderen har ingen adresse å blokkere.</string>
+    <string name="sender_blocked">%1$s er blokkert.</string>
+    <string name="sender_unblocked">Blokkeringen av %1$s er opphevet.</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">ΑΝΤΙΓΡΑΦΟ ΑΣΦΑΛΕΙΑΣ</string>
+    <string name="backup_export">Εξαγωγή…</string>
+    <string name="backup_import">Εισαγωγή…</string>
+    <string name="backup_footnote">Προτιμήσεις, λογαριασμοί, υπογραφές, διευθύνσεις και χρώματα ετικετών, σε ένα αρχείο. Τα συνθηματικά, οι συνδέσεις και η αλληλογραφία μένουν έξω. Το αρχείο δεν είναι κρυπτογραφημένο.</string>
+    <string name="backup_saved_as">Αποθηκεύτηκε ως «%1$s». Φυλάξτε το σε ασφαλές μέρος.</string>
+    <string name="backup_could_not_save">Δεν ήταν δυνατή η αποθήκευση του «%1$s»: %2$s</string>
+    <string name="backup_could_not_open">Δεν ήταν δυνατό το άνοιγμα: %1$s</string>
+    <string name="backup_too_large">Αυτό το αρχείο είναι πολύ μεγάλο για να είναι αντίγραφο ασφαλείας ρυθμίσεων του Nimbra.</string>
+    <string name="backup_imported">Εισήχθη από «%1$s».</string>
+    <string name="backup_imported_add_one">Εισήχθη από «%1$s». Προσθέστε τον λογαριασμό %2$s και εισαγάγετε ξανά για να επανέλθουν οι υπογραφές του.</string>
+    <string name="backup_imported_add_many">Εισήχθη από «%1$s». Προσθέστε τους λογαριασμούς %2$s και εισαγάγετε ξανά για να επανέλθουν οι υπογραφές τους.</string>
+    <string name="backup_sign_in_to">Συνδεθείτε στους λογαριασμούς %1$s στις Ρυθμίσεις › Λογαριασμοί.</string>
+    <string name="backup_review_title">Αντικατάσταση των ρυθμίσεών σας;</string>
+    <string name="backup_review_summary">Οι προτιμήσεις σας γίνονται αυτές του «%1$s».</string>
+    <string name="backup_review_summary_accounts">Οι προτιμήσεις σας γίνονται αυτές του «%1$s», όπως και οι υπογραφές, οι διευθύνσεις και τα χρώματα ετικετών των %2$s.</string>
+    <string name="backup_accounts_here_header">ΛΟΓΑΡΙΑΣΜΟΙ ΣΕ ΑΥΤΟ ΤΟ ΤΗΛΕΦΩΝΟ</string>
+    <string name="backup_added_header">ΠΡΟΣΤΕΘΗΚΑΝ, ΑΠΟΣΥΝΔΕΔΕΜΕΝΟΙ</string>
+    <string name="backup_not_here_header">ΔΕΝ ΥΠΑΡΧΟΥΝ ΣΕ ΑΥΤΟ ΤΟ ΤΗΛΕΦΩΝΟ</string>
+    <string name="backup_added_footnote">Προσθέτει επίσης τους λογαριασμούς %1$s, αποσυνδεδεμένους: συνδεθείτε όταν ολοκληρωθεί.</string>
+    <string name="backup_missing_one_footnote">Ο λογαριασμός %1$s δεν υπάρχει σε αυτό το τηλέφωνο: προσθέστε τον και εισαγάγετε ξανά για να επανέλθουν οι υπογραφές του.</string>
+    <string name="backup_missing_many_footnote">Οι λογαριασμοί %1$s δεν υπάρχουν σε αυτό το τηλέφωνο: προσθέστε τους και εισαγάγετε ξανά για να επανέλθουν οι υπογραφές τους.</string>
+    <string name="backup_replace">Αντικατάσταση</string>
+</resources>

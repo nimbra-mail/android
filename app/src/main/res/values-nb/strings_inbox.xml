@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Kontoer</string>
+    <string name="all_inboxes">Alle innbokser</string>
+    <string name="add_account">Legg til konto</string>
+    <string name="settings">Innstillinger</string>
+    <string name="more">Mer</string>
+    <string name="show">Vis</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_unread">Uleste</string>
+    <string name="offline_overline">FRAKOBLET</string>
+    <string name="no_unread_mail">Ingen ulest e-post</string>
+    <string name="loading_mail">Laster inn e-post</string>
+    <string name="pull_to_check_mail">Dra for å hente e-post</string>
+    <string name="release_to_check_mail">Slipp for å hente e-post</string>
+    <string name="checking_mail">Henter e-post</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d ny</item>
+        <item quantity="other">%1$d nye</item>
+    </plurals>
+    <string name="up_to_date">Oppdatert</string>
+    <string name="group_starred">STJERNEMERKET</string>
+    <string name="group_everything_else">ALT ANNET</string>
+</resources>

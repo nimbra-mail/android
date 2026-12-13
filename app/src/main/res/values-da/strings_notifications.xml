@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Få besked, når der kommer mail</string>
+    <string name="notifications_ask_title_words">der kommer mail</string>
+    <string name="notifications_ask_body">Én rolig notifikation for hver ny samtale, med afsender og emne. Marker den som færdig eller læst direkte derfra. Blokerede afsendere giver aldrig notifikationer.</string>
+    <string name="turn_on_notifications">Slå notifikationer til</string>
+    <string name="not_now">Ikke nu</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">%d ny besked mere</item>
+        <item quantity="other">%d nye beskeder mere</item>
+    </plurals>
+    <string name="back_from_snooze">Tilbage fra udsættelse</string>
+    <string name="no_reply_yet">Intet svar endnu</string>
+    <string name="notification_done">Færdig</string>
+    <string name="notification_mark_read">Marker som læst</string>
+    <string name="notification_delete">Slet</string>
+    <string name="notification_channel_mail">Ny mail</string>
+    <string name="notification_channel_mail_about">Én rolig notifikation for hver ny samtale, med afsender og emne.</string>
+</resources>

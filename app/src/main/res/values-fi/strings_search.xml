@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">Hae viesteistä</string>
+    <string name="search_clear">Tyhjennä</string>
+    <string name="search_people_header">HENKILÖT</string>
+    <string name="search_conversations_header">KESKUSTELUT</string>
+    <string name="search_tips_header">HAKUVINKIT</string>
+    <string name="searching_gmail">Haetaan Gmailista</string>
+    <string name="searching">Haetaan</string>
+    <string name="no_results">Ei tuloksia</string>
+    <string name="nothing_matches">Mikään ei vastaa hakua ”%1$s”.</string>
+    <string name="search_person_hint">Kaikki viestit, joita olet vaihtanut hänen kanssaan</string>
+    <string name="search_tip_from">Lähettäjältä</string>
+    <string name="search_tip_cc">Kopio henkilölle</string>
+    <string name="search_tip_bcc">Piilokopio henkilölle</string>
+    <string name="search_tip_attachment">Liitteelliset</string>
+    <string name="search_tip_unread">Vain lukemattomat</string>
+    <string name="search_tip_week">Viimeiseltä viikolta</string>
+    <string name="trash_and_spam">Roskakori ja roskaposti</string>
+    <string name="search_trash_and_spam_too">Hae myös roskakorista ja roskapostista</string>
+    <string name="related_mail_from">Viestit lähettäjältä %1$s</string>
+    <string name="related_all_mail_with">Kaikki viestit: %1$s</string>
+    <string name="related_subject">Viestit tällä aiheella</string>
+</resources>

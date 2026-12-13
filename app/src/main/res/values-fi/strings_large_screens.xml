@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Piilota sivupalkki</string>
+    <string name="show_sidebar">Näytä sivupalkki</string>
+    <string name="hide_sidebar_and_list">Piilota sivupalkki ja luettelo</string>
+    <string name="back_to_inbox">Takaisin Saapuneisiin</string>
+    <string name="previous_thread">Edellinen ketju</string>
+    <string name="next_thread">Seuraava ketju</string>
+    <string name="mark_all_as_read">Merkitse kaikki luetuiksi</string>
+    <string name="reply_to">Vastaa: %1$s</string>
+    <string name="hide_list">Piilota luettelo</string>
+    <string name="show_list">Näytä luettelo</string>
+    <string name="welcome_subtitle_tablet">Nimbra kirjautuu palveluntarjoajasi kautta. Sähköpostisi pysyy salattuna tässä tabletissa.</string>
+    <string name="keyboard_file">Tiedosto</string>
+    <string name="keyboard_message">Viesti</string>
+    <string name="keyboard_mailbox">Postilaatikko</string>
+    <string name="mark_as_read">Merkitse luetuksi</string>
+    <string name="check_for_new_mail">Tarkista uudet viestit</string>
+</resources>

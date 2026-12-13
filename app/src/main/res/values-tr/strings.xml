@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Bir gelen kutusu bağlayın</string>
+    <string name="connect_your_inbox_word">gelen kutusu</string>
+    <string name="welcome_subtitle">Nimbra, sağlayıcınız üzerinden oturum açar. Postanız bu telefonda şifreli olarak kalır.</string>
+    <string name="continue_with_google">Google ile devam et</string>
+    <string name="continue_with_microsoft">Microsoft ile devam et</string>
+    <string name="use_another_address">Başka bir adres kullan</string>
+    <string name="private_by_default">Varsayılan olarak gizli. Reklam yok, izleme yok.</string>
+    <string name="inbox">Gelen Kutusu</string>
+    <string name="split_primary">Birincil</string>
+    <string name="split_updates">Güncellemeler</string>
+    <string name="split_promotions">Promosyonlar</string>
+    <string name="split_social">Sosyal</string>
+    <string name="yesterday">Dün</string>
+    <string name="unread">Okunmadı</string>
+    <string name="unknown_sender">Bilinmeyen gönderen</string>
+    <string name="no_subject">(konu yok)</string>
+    <string name="back">Geri</string>
+    <string name="ok">Tamam</string>
+    <string name="error_title_signed_out">Oturum kapalı</string>
+    <string name="error_title_not_configured">Oturum açma ayarlanmamış</string>
+    <string name="error_title_offline">Çevrimdışısınız</string>
+    <string name="error_title_failed">Bu işe yaramadı</string>
+    <string name="error_signed_out">Bu hesabın oturumu kapatıldı. Posta almaya devam etmek için yeniden oturum açın.</string>
+    <string name="error_offline">Çevrimdışısınız. Nimbra bu telefondakileri gösterir ve yeniden bağlandığınızda eksikleri tamamlar.</string>
+    <string name="error_not_found">Artık orada değil.</string>
+    <string name="error_history_expired">Posta kutusu yeniden listeleniyor.</string>
+    <string name="error_needs_full_access">Kalıcı silme için Google’dan bir izin daha gerekiyor.</string>
+    <string name="error_busy">Posta hizmetiniz şu anda meşgul. Bir dakika sonra yeniden deneyin.</string>
+    <string name="error_secret_store">Nimbra güvenli depolama alanını okuyamadı. Telefonunuzun kilidini açın ve yeniden deneyin.</string>
+    <string name="error_needs_consent">Yeni postaları geldiği anda almak için bu hesapta yeniden oturum açın.</string>
+    <string name="error_unsupported">Bu hesap bunu yapamaz.</string>
+    <string name="error_failed">Bir sorun oluştu. Yeniden deneyin.</string>
+    <string name="sign_in_google_not_set_up">Google ile oturum açma, Nimbra’nın bu derlemesinde ayarlanmamış.</string>
+    <string name="sign_in_microsoft_not_set_up">Microsoft ile oturum açma, Nimbra’nın bu derlemesinde ayarlanmamış.</string>
+    <string name="sign_in_page_failed">Oturum açma sayfası açılamadı. Yeniden deneyin.</string>
+    <string name="still_opening">Nimbra hâlâ açılıyor. Yeniden deneyin.</string>
+</resources>

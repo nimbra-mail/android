@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Letiltott feladók</string>
+    <string name="blocked_footnote">A leveleik egyenesen a Letiltott címkéhez kerülnek, olvasottként, és soha nem küldenek értesítést.</string>
+    <string name="blocked_how">Valaki letiltásához nyissa meg az üzenetét, és válassza a ⋯ menü Feladó letiltása parancsát.</string>
+    <string name="unblock">Tiltás feloldása</string>
+    <string name="unblock_address">%1$s tiltásának feloldása</string>
+    <string name="unblock_title">Feloldja a feladó tiltását?</string>
+    <string name="unblock_message">A tőle érkező levelek (%1$s) újra a Bejövőbe kerülnek, és értesítést küldenek. A már letiltott levelek a Letiltott címkénél maradnak.</string>
+    <string name="no_address_to_block">Ennek a feladónak nincs letiltható címe.</string>
+    <string name="sender_blocked">%1$s letiltva.</string>
+    <string name="sender_unblocked">%1$s tiltása feloldva.</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Accounts</string>
+    <string name="all_inboxes">Alle inboxen</string>
+    <string name="add_account">Voeg account toe</string>
+    <string name="settings">Instellingen</string>
+    <string name="more">Meer</string>
+    <string name="show">Toon</string>
+    <string name="filter_all">Alles</string>
+    <string name="filter_unread">Ongelezen</string>
+    <string name="offline_overline">OFFLINE</string>
+    <string name="no_unread_mail">Geen ongelezen e-mail</string>
+    <string name="loading_mail">E-mail laden</string>
+    <string name="pull_to_check_mail">Trek omlaag om e-mail op te halen</string>
+    <string name="release_to_check_mail">Laat los om e-mail op te halen</string>
+    <string name="checking_mail">E-mail ophalen</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d nieuw</item>
+        <item quantity="other">%1$d nieuw</item>
+    </plurals>
+    <string name="up_to_date">Bijgewerkt</string>
+    <string name="group_starred">MET STER</string>
+    <string name="group_everything_else">AL HET ANDERE</string>
+</resources>

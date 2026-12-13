@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Konten</string>
+    <string name="all_inboxes">Alle Posteingänge</string>
+    <string name="add_account">Konto hinzufügen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="more">Mehr</string>
+    <string name="show">Zeigen</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_unread">Ungelesen</string>
+    <string name="offline_overline">OFFLINE</string>
+    <string name="no_unread_mail">Keine ungelesenen E-Mails</string>
+    <string name="loading_mail">E-Mails werden geladen</string>
+    <string name="pull_to_check_mail">Zum Abrufen ziehen</string>
+    <string name="release_to_check_mail">Zum Abrufen loslassen</string>
+    <string name="checking_mail">E-Mails werden abgerufen</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d neue</item>
+        <item quantity="other">%1$d neue</item>
+    </plurals>
+    <string name="up_to_date">Auf dem neuesten Stand</string>
+    <string name="group_starred">MARKIERT</string>
+    <string name="group_everything_else">ALLES ANDERE</string>
+</resources>

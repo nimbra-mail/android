@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inbox_zero_title">Inbox Zero.</string>
+    <string name="inbox_zero_title_word">Zero.</string>
+    <string-array name="daily_lines">
+        <item>Nejlepší nápady málokdy přijdou e-mailem.</item>
+        <item>Podívej se na oblohu. Na něčem tam pracuje.</item>
+        <item>Zavolej někomu, komu obvykle píšeš e-maily.</item>
+        <item>Jdi si pro kávu delší cestou.</item>
+        <item>Domysli myšlenku, na kterou nebyl čas.</item>
+        <item>Začni klidně špatně. Opravit se to dá později.</item>
+        <item>Přečti deset stránek něčeho, co ti nikdo neposlal.</item>
+        <item>Choď, dokud v hlavě nepřestaneš psát odpovědi.</item>
+        <item>Nejdřív to nakresli, pak vysvětluj.</item>
+        <item>Zalij květiny. Nepíšou, ale všimnou si.</item>
+        <item>Otevři okno a minutu nedělej nic.</item>
+        <item>Zjisti, jak se jmenuje jeden strom ve tvé ulici.</item>
+        <item>Buď chvíli těžko k zastižení.</item>
+        <item>Někde poblíž by se s tebou rád seznámil pes.</item>
+        <item>Napiš první řádek. Jen ten první.</item>
+        <item>Nauč se pořádně namíchat jeden drink, třeba nealko.</item>
+        <item>Jdi si zaplavat, nebo aspoň k vodě.</item>
+        <item>Promluv si s kytkou. Umí skvěle naslouchat.</item>
+        <item>Kup si ten dobrý chleba.</item>
+        <item>Odhlas odběr jedné věci, která nikdy nepomáhá.</item>
+        <item>Vyfoť něco obyčejného, ale krásně.</item>
+        <item>Zjisti, jak se jmenuje tvůj soused.</item>
+        <item>Řekni vtip, klidně špatně. Stejně zabere.</item>
+        <item>Všimni si, jak voní vzduch po dešti.</item>
+        <item>Jdi do muzea a postav se jen před jednu věc.</item>
+        <item>Dívej se na déšť, jestli zrovna prší.</item>
+        <item>Zjisti, jak se jmenuje květina, co poblíž kvete.</item>
+        <item>Přečti si báseň, která se ve škole přeskočila.</item>
+        <item>Sestav si playlist na cestu do práce.</item>
+        <item>Zeptej se: co kdyby to nemuselo být dokonalé?</item>
+        <item>Požádej cizího člověka o doporučení.</item>
+        <item>Sedni si pro změnu na zem.</item>
+        <item>“Žádné kouzlo se nevyrovná něžnosti srdce.” Jane Austenová</item>
+        <item>Nech tašku doma a jdi se toulat.</item>
+        <item>Vypij sklenici vody. A pak další.</item>
+        <item>Nech dnes vybírat hudbu někoho jiného.</item>
+        <item>Zeptej se někoho, jaký má doopravdy týden.</item>
+        <item>Nech tichou hodinu zůstat tichou.</item>
+        <item>Podívej se na noční oblohu a najdi jednu planetu.</item>
+        <item>Zjisti, jaký příběh se skrývá za tvým jménem.</item>
+        <item>Udělej si chvilku na nic konkrétního.</item>
+        <item>Udělej svému budoucímu já sendvič.</item>
+        <item>Uvař si kávu pomalu.</item>
+        <item>Přečti si o místě, o kterém nic nevíš.</item>
+        <item>Po probuzení hodinu nic nekontroluj.</item>
+        <item>Napiš haiku o svém ránu.</item>
+        <item>“Obsahuji zástupy.” Walt Whitman</item>
+        <item>Zajdi na trh a promluv si s jedním prodejcem.</item>
+        <item>Přečti si něco, co vzniklo před sto lety.</item>
+        <item>Nech problém nevyřešený do zítřka.</item>
+        <item>Napiš dopis sobě za rok.</item>
+        <item>Ustel si postel a spokojeně si na ni lehni.</item>
+        <item>Všimni si první vůně venku.</item>
+        <item>Zeptej se budoucího já, na čem záleží.</item>
+        <item>Všimni si, jaký kus cesty máš letos za sebou.</item>
+        <item>Ochutnej nový druh chleba.</item>
+        <item>Na večer si nic neplánuj.</item>
+        <item>Lehni si a chvíli se dívej do stropu.</item>
+        <item>Zeptej se kamaráda, jakou písničku si pustit.</item>
+        <item>Jdi spát dřív, než přijde únava.</item>
+        <item>Zajdi do knihkupectví a kup obálku, která se ti líbí nejvíc.</item>
+        <item>Nauč se souhvězdí nad tebou dnes v noci.</item>
+        <item>Podívej se tento měsíc aspoň jednou na východ slunce.</item>
+        <item>Jdi k oknu a zamávej nikomu.</item>
+        <item>Zkus psát druhou rukou.</item>
+        <item>Dojdi na kraj města a ohlédni se.</item>
+        <item>Choď jeden večer doma bosky.</item>
+        <item>Vyrob dnes něco vlastníma rukama.</item>
+        <item>Před další schůzkou se pětkrát zhluboka nadechni.</item>
+        <item>Minutu se dívej do plamene svíčky.</item>
+        <item>Vezmi si oběd do parku.</item>
+        <item>Seď venku, dokud ti nevystydne káva.</item>
+        <item>Sepiš, co se dnes povedlo.</item>
+        <item>Nech květinu někde, kde ji nikdo nečeká.</item>
+        <item>Poděkuj někomu, kdo věci opravuje.</item>
+        <item>Připrav oběd, o který stojí za to se podělit.</item>
+        <item>Řekni někomu, že ti jeho práce ulehčila tu tvou.</item>
+        <item>Pusť si desku a poslechni stranu A.</item>
+        <item>Jdi domů jinou ulicí.</item>
+        <item>Zajdi na film do opravdového kina.</item>
+        <item>Napiš poděkování na skutečný papír.</item>
+        <item>Protáhni si krk. Celý den ti drží hlavu.</item>
+        <item>Obejmi někoho, komu by to bodlo.</item>
+        <item>Nauč se jedno jídlo od babičky nebo dědy.</item>
+        <item>Řekni kočce, že je skvělá. Ona to ví.</item>
+        <item>Hledej Měsíc na denní obloze.</item>
+        <item>Udělej jednu věc pomalu a pořádně.</item>
+        <item>Upeč něco a polovinu rozdej.</item>
+        <item>Jdi se podívat na vodu, na jakoukoli vodu.</item>
+        <item>Přečti komentáře ve svém starém kódu. Shovívavě.</item>
+        <item>Napiš ten e-mail, kterému se vyhýbáš, a odešli ho.</item>
+        <item>Stráv večer s dobrými lidmi.</item>
+        <item>Najdi fontánu a poslouchej ji.</item>
+        <item>Čmárej po okrajích. Taky se tím přemýšlí.</item>
+        <item>Napiš si večer na papír první úkol na zítřek.</item>
+        <item>Přečti první kapitolu něčeho nového.</item>
+        <item>Řekni někomu, co tě naučil.</item>
+        <item>Umyj okno, kterým se díváš nejčastěji.</item>
+        <item>Sedni si ke stolu na jiné místo.</item>
+        <item>Sleduj mraky po celou jednu písničku.</item>
+        <item>Tvoje klávesnice potřebuje šlofíka. Ty možná taky.</item>
+        <item>Čti nahlas někomu, nebo sobě.</item>
+        <item>Jdi se dívat na vlaky, lodě nebo letadla.</item>
+        <item>“Dobře udělané je lepší než dobře řečené.” Benjamin Franklin</item>
+        <item>“Ať to funguje, ať je to správně, ať je to rychlé.” Kent Beck</item>
+        <item>Vylušti křížovku, nebo to aspoň zkus.</item>
+        <item>Podívej se dnes večer na Měsíc.</item>
+        <item>Všimni si, jak zní tvoje ulice.</item>
+        <item>Vyrob krmítko pro ptáky, nebo nějaké najdi a pozoruj.</item>
+        <item>Navštiv kamaráda jen tak.</item>
+        <item>“Méně je více.” Ludwig Mies van der Rohe</item>
+        <item>Vyfoť světlo ve svém pokoji.</item>
+        <item>Chvíli obdivuj něco dobře udělaného.</item>
+        <item>Zatancuj si. Na téhle schůzce nikdo není.</item>
+        <item>Napiš pohlednici a pošli ji.</item>
+        <item>Kup si zápisník, který se nebojíš zničit.</item>
+        <item>Sedni si někam jinam a všímej si.</item>
+        <item>Pobrukuj si při práci. Nikomu to nevadí.</item>
+        <item>Skonči dnes o něco dřív.</item>
+        <item>Jdi ven, než zapadne slunce.</item>
+        <item>Pozorně si prohlédni list.</item>
+        <item>Napiš větu, která ti udělá radost.</item>
+        <item>Jdi brzy na trh a sleduj, jak se probouzí.</item>
+        <item>Napiš tři věty o dnešku.</item>
+        <item>Řekni ano něčemu malému a novému.</item>
+        <item>Nakresli svou ruku. Vždycky ráda zapózuje.</item>
+        <item>Najdi písničku v jazyce, kterým nemluvíš.</item>
+        <item>Zkus odpískat celou písničku.</item>
+        <item>Stráv deset minut na slunci.</item>
+        <item>Nakresli zpaměti mapu místa, které miluješ.</item>
+        <item>Slož papírovou vlaštovku a jednou ji pusť.</item>
+        <item>Najdi nejtišší místnost a posaď se v ní.</item>
+        <item>Pošli kamarádovi fotku něčeho zvláštního.</item>
+        <item>Stráv čas s někým starším, než jsi ty.</item>
+        <item>Nech dnes večer práci v práci.</item>
+        <item>Jdi za soumraku ven a sleduj, jak se rozsvěcují světla.</item>
+        <item>Zavolej prarodičům, nebo někomu, kdo si je pamatuje.</item>
+        <item>Poslechni si, jak někdo vypráví dlouhý příběh.</item>
+        <item>Najdi nejstarší strom, jaký můžeš, a pozdrav ho.</item>
+        <item>Představ si, že světlo v lednici je potlesk.</item>
+        <item>Sleduj západ slunce z nového místa.</item>
+        <item>Uvař jídlo, které zabere celé odpoledne.</item>
+        <item>“Odpočinek není lenost.” John Lubbock</item>
+        <item>Zkus načrtnout výhled z okna.</item>
+        <item>Zítra si dej pomalou snídani.</item>
+        <item>Napiš spisovateli, jehož knihy miluješ.</item>
+        <item>Dokonči jednu malou věc, kterou máš rozdělanou.</item>
+        <item>Napiš krátkou báseň. Nikdo ji nemusí číst.</item>
+        <item>Jdi dnes spát o deset minut dřív.</item>
+        <item>Zeptej se, s čím můžeš přestat.</item>
+        <item>Vstaň a protáhni se ke stropu.</item>
+        <item>Pět minut se dívej z okna.</item>
+        <item>Přečti sbírku krátkých básní najednou.</item>
+        <item>Čti, dokud ti nevystydne čaj.</item>
+        <item>Sedni si v autobusu k oknu.</item>
+        <item>Vymysli příběh o dni cizího člověka.</item>
+        <item>Zajdi tam, kolem čeho chodíš už stokrát.</item>
+        <item>Vypni obrazovku o deset minut dřív.</item>
+        <item>“Nestačí vědět, je třeba také použít.” Goethe</item>
+        <item>Nádech na čtyři, výdech na šest. Dvakrát.</item>
+        <item>Chvíli obdivuj svou vlastní práci.</item>
+        <item>Někde je na tebe hrdá jedna sešívačka.</item>
+        <item>Zeptej se dítěte, co by vynalezlo.</item>
+        <item>Jdi spát s knihou, ne s obrazovkou.</item>
+        <item>Tvoje židle by si ráda dala pár minut volna.</item>
+        <item>Usínej s myšlenkou na zítřejší snídani.</item>
+        <item>Zavolej na číslo, na které už dlouho nevolal nikdo.</item>
+        <item>Jdi ven a najdi tři různé odstíny zelené.</item>
+        <item>Odstraň jednu drobnou věc, která tě dlouho štve.</item>
+        <item>Řekni kompliment, který si jinak necháváš pro sebe.</item>
+        <item>Nech telefon na hodinu v jiné místnosti.</item>
+        <item>Nech těžký problém uzrát na procházce.</item>
+        <item>Kup si jablko od někoho, kdo ho vypěstoval.</item>
+        <item>Dočti knihu na nočním stolku.</item>
+        <item>Vyber z fotek v telefonu jedno album, které miluješ.</item>
+        <item>Vyklid jednu polici od věcí, které nepoužíváš.</item>
+        <item>Zeptej se někoho, kam by zítra odcestoval.</item>
+        <item>Udělej si něco teplého a podrž hrnek v dlaních.</item>
+        <item>Nauč někoho něco, co dobře umíš.</item>
+        <item>Zeptej se někoho na jeho oblíbenou knihu.</item>
+        <item>Otoč stránku. Zítřek bude čistý.</item>
+        <item>“Co je důležité, je očima neviditelné.” Saint-Exupéry</item>
+        <item>Seď u kávy, dokud ji nedopiješ.</item>
+        <item>Přečti si znovu oblíbenou knihu z dětství.</item>
+        <item>Zahraj si hru, která ti připomene dětství.</item>
+        <item>Sestav playlist pro kamaráda.</item>
+        <item>Mezi úkoly obejdi blok.</item>
+        <item>Ochutnej ovoce, které ještě neznáš.</item>
+        <item>Založ si malou zahrádku v květináči.</item>
+        <item>Vylez někam vysoko a kochej se výhledem.</item>
+        <item>Věnuj pozornost jednomu jídlu od začátku do konce.</item>
+        <item>Napiš milou recenzi malému podniku, který miluješ.</item>
+        <item>Na minutu zavři oči. Vážně.</item>
+        <item>Sleduj lidi hrát hru, kterou neznáš.</item>
+        <item>Ořež tužku a použij ji.</item>
+        <item>Najdi nejhezčí výhled ve svém okolí.</item>
+        <item>Zjisti, kde je nejbližší pekárna.</item>
+        <item>Dopřej si to luxusní pero.</item>
+        <item>Dej staré věci druhý život.</item>
+        <item>Zapiš si, jaký byl dnešek.</item>
+        <item>Rozsviť si večer něco hřejivého.</item>
+        <item>Jdi na procházku a počítej psy.</item>
+        <item>Nauč se karetní trik.</item>
+        <item>“Ne každý, kdo bloudí, je ztracen.” J. R. R. Tolkien</item>
+        <item>Inbox Zero. Publikum mírně tleská.</item>
+        <item>Postav vodu na čaj pro někoho jiného.</item>
+        <item>Najdi tichý kout a zaber ho.</item>
+        <item>Navštiv místo svého dětství.</item>
+        <item>Nech odpoledne plynout pomalu.</item>
+        <item>Stráv hodinu tím, že něco opravíš ručně.</item>
+        <item>Dej si malé, důstojné plácnutí.</item>
+        <item>Nauč se jedno slovo v jazyce, kterým nemluvíš.</item>
+        <item>Projdi se pomalu někde, kde je krásně.</item>
+        <item>Zajdi do knihovny a vezmi třetí knihu, které se dotkneš.</item>
+        <item>Zjisti, jak se jmenuje pták za tvým oknem.</item>
+        <item>Někde tě pořád hledá jeden e-mail. Schovej se.</item>
+        <item>Zapiš si, jak by vypadal tvůj volný den.</item>
+        <item>Ukliď si stůl a uvidíš, co ti napoví.</item>
+        <item>Začni si psát seznam slov, která miluješ.</item>
+        <item>Zeptej se bývalého kolegy, jak se má.</item>
+        <item>Zasaď si bylinky na parapet.</item>
+        <item>Protáhni se, jako by na schůzce nikdo nebyl.</item>
+        <item>Polož otázku, která ti připadá příliš jednoduchá.</item>
+        <item>Naobědvej se daleko od všech obrazovek.</item>
+        <item>“Přijmi tempo přírody: jejím tajemstvím je trpělivost.” Emerson</item>
+        <item>Zapiš si nápad, než ti uteče.</item>
+        <item>Uvař si čaj a vypij ho opravdu teplý.</item>
+        <item>Zapiš si něco, na co máš dnes jiný názor.</item>
+        <item>Nauč se dokonale skládat jednu věc.</item>
+        <item>Řekni nahlas, za co cítíš vděčnost.</item>
+        <item>Zapiš si otázku, na kterou zatím neznáš odpověď.</item>
+        <item>Usměj se na někoho při procházce.</item>
+        <item>Dej si šlofíka a neomlouvej se.</item>
+        <item>Zapiš si jednu starost. Pak zápisník zavři.</item>
+        <item>“Dny jsou dlouhé, ale roky krátké.” Gretchen Rubin</item>
+        <item>“Naděje je ta věc s peřím.” Emily Dickinsonová</item>
+        <item>Sestav si písničky na dlouhou cestu autem.</item>
+        <item>Zavolej někomu jen kvůli jeho hlasu.</item>
+        <item>Udělej dnes místo pro nápad kamaráda.</item>
+        <item>Sedni si k vodě a nech mluvit ji.</item>
+        <item>Zeptej se někoho, z čeho má radost.</item>
+        <item>Domluv se s kamarádem a dodrž to.</item>
+        <item>Zhasni a poslouchej dům.</item>
+        <item>Přečti si nejdřív poslední stránku, jen tentokrát.</item>
+        <item>Nech v knize vzkaz pro dalšího čtenáře.</item>
+        <item>Pozdrav člověka za pultem jménem.</item>
+        <item>Přečti si k obědu povídku.</item>
+        <item>Nech si na pondělí milý vzkaz.</item>
+        <item>Jeď k moři, nebo o něm pořádně sni.</item>
+        <item>“Nepropadejte panice.” Douglas Adams</item>
+        <item>Všímej si dnes laskavosti. Je všude.</item>
+        <item>Nech vzkaz tomu, kdo přijde po tobě.</item>
+        <item>Prohlédni si staré fotky a vzpomeň si na jeden dobrý den.</item>
+        <item>Dojdi pěšky tam, kam obvykle jezdíš autem.</item>
+        <item>Pusť si písničku, která ti hrála v šestnácti.</item>
+        <item>Nech mysl schválně bloudit.</item>
+        <item>Čti dnes méně zpráv.</item>
+        <item>Slib si něco, co dokážeš dodržet.</item>
+        <item>Jdi ven a vnímej teplotu.</item>
+        <item>Udělej si v kalendáři místo na dlouhý oběd.</item>
+        <item>Jedné věci laskavě řekni ne.</item>
+        <item>Dopřej očím odpočinek. Podívej se do dálky.</item>
+        <item>Vzpomeň si na učitele, na kterém záleželo.</item>
+        <item>Naplánuj si na víkend malé dobrodružství.</item>
+        <item>Nauč se frázi, která někoho potěší v jeho jazyce.</item>
+        <item>Udělej si stůl o něco víc svůj.</item>
+        <item>Vyprázdni schránku a zavři ji. Á, už je hotovo.</item>
+        <item>Zjisti jednu věc o městě, kde žiješ.</item>
+        <item>Ochutnej čaj, který si nikdy neobjednáváš.</item>
+        <item>Napiš poděkování svému minulému já.</item>
+        <item>Zajdi do železářství a obdivuj nářadí.</item>
+        <item>Popros někoho, ať tě naučí svůj recept.</item>
+        <item>Projeď se na kole, klidně jen kousek.</item>
+        <item>Jdi na hodinu někam bez plánu.</item>
+        <item>Uvař něco, co ještě nikdy nebylo na tvém sporáku.</item>
+        <item>Poslechni si album od začátku do konce.</item>
+        <item>Zkus na procházku novou trasu.</item>
+        <item>Nakresli špatně dobrou vzpomínku.</item>
+        <item>Zjisti, co teď zrovna dozrává.</item>
+        <item>Než odpovíš na další zprávu, zastav se.</item>
+        <item>Zapiš si tři věci, které tě rozesmály.</item>
+        <item>Sepiš, co se chceš letos naučit.</item>
+        <item>Sepiš lidi, díky kterým jsi tím, kým jsi.</item>
+        <item>Povleč si postel čistým povlečením.</item>
+        <item>Hledej v mracích tvary.</item>
+        <item>Dnešní předpověď: žádná nová pošta, místy svačina.</item>
+        <item>Napiš někomu, kdo je daleko.</item>
+        <item>Vyfoť svůj oblíbený hrnek.</item>
+        <item>Cestou zvedni jeden odpadek.</item>
+        <item>Spočítej barvy, které vidíš z místa, kde sedíš.</item>
+        <item>Zapiš si to nejlepší, co ti tento týden někdo řekl.</item>
+        <item>Zvídavost. Slavný citát to zatím není. Dej tomu čas.</item>
+        <item>Zavolej kamarádovi, zatímco se procházíš.</item>
+        <item>Pozvi někoho na večeři.</item>
+        <item>“Celý svět je jeviště.” Shakespeare</item>
+        <item>Zuj se a chvíli zůstaň.</item>
+        <item>Kup květiny úplně bez důvodu.</item>
+        <item>Zasaď semínko a uvidíš, co bude.</item>
+        <item>“Zjednodušuj, zjednodušuj.” Henry David Thoreau</item>
+        <item>Dej si odpoledne volno, jestli můžeš.</item>
+        <item>Zjisti, která budova poblíž je nejstarší.</item>
+        <item>Zasloužíš si sušenku. Možná dvě.</item>
+        <item>Daruj knihu, kterou miluješ.</item>
+        <item>“Cesta dlouhá tisíc mil začíná pod nohama.” Lao-c’</item>
+        <item>Zeptej se, jak něco funguje, a opravdu poslouchej.</item>
+        <item>Prohlédni si obraz a vyber si oblíbený kout.</item>
+        <item>Pojmenuj mrak. Nikomu neříkej který.</item>
+        <item>Zamávej holubovi. Holubi to milují.</item>
+        <item>Vyraz o něco dřív, ať můžeš jít pomalu.</item>
+        <item>Čti mapu jen pro radost.</item>
+        <item>Najdi lavičku a vypůjč si ji na deset minut.</item>
+        <item>Nauč se poděkovat v pěti jazycích.</item>
+        <item>Uvař hrnec polévky, aby se dalo dělit.</item>
+        <item>Piš si seznam úkolů tužkou.</item>
+        <item>Vyčisti si klávesnici. Má toho za sebou dost.</item>
+        <item>Jdi spát a opravdu se vyspi.</item>
+        <item>Zjisti, odkud dnes fouká vítr.</item>
+        <item>Konec dne si nech nenaplánovaný.</item>
+        <item>Najdi kopec a vyjdi na něj.</item>
+        <item>Oprav tu věc, co pořád vrže.</item>
+        <item>Nauč se nový uzel.</item>
+        <item>Jdi se podívat, jak stromy mění barvy.</item>
+        <item>Zpívej ve sprše. Nahlas.</item>
+        <item>Zajdi na koncert, klidně malý.</item>
+        <item>Obuj si každou ponožku jinou. Žij trochu.</item>
+        <item>Zjisti, čím bylo tvé město, než se stalo městem.</item>
+        <item>Zahraj písničku na jakýkoli nástroj, klidně špatně.</item>
+        <item>Zeptej se sebe, co by dnešek udělalo dobrým.</item>
+        <item>Požádej o pomoc s tím, na čem se zasekáváš.</item>
+        <item>Napiš nejdřív ten těžký odstavec.</item>
+        <item>Jdi po schodech a počítej je.</item>
+        <item>“Dávej pozor. Žasni. Vyprávěj o tom.” Mary Oliver</item>
+        <item>Zapal si k večeři svíčku.</item>
+        <item>Minutu se dívej na obzor.</item>
+        <item>Jdi se podívat na něco hodně starého.</item>
+        <item>Sepiš místa, která chceš vidět.</item>
+        <item>Jdi ven bez sluchátek a poslouchej.</item>
+        <item>Vyhledej si historii své ulice.</item>
+        <item>Jeď hezčí cestou, i když je delší.</item>
+        <item>“Zůstaňte hladoví. Zůstaňte pošetilí.” The Whole Earth Catalog</item>
+        <item>Ukliď jeden šuplík. Jen jeden.</item>
+        <item>Přečti si něco, co tě rozesměje.</item>
+        <item>Postav se bosýma nohama do trávy.</item>
+        <item>Nádobí počká. Jdi ven.</item>
+        <item>Znovu si přečti zprávu, která tě kdysi potěšila.</item>
+        <item>Dej si kytku tam, kde ji uvidíš od stolu.</item>
+        <item>Buď tím, za koho tě má tvoje pokojová kytka.</item>
+        <item>Ustel si. I malá vítězství se počítají.</item>
+        <item>Najez se s někým novým.</item>
+        <item>Napiš přání k něčím narozeninám s předstihem.</item>
+        <item>Nauč se názvy mraků.</item>
+        <item>Jdi v noci ven a poslouchej.</item>
+        <item>Umyj jedno okno a užij si výhled.</item>
+        <item>Udělej místo pro nápad, který nespěchá.</item>
+        <item>Sepiš malé radosti.</item>
+        <item>Jdi na procházku bez cíle.</item>
+        <item>Někde má jedna kachna krásný den. Přidej se.</item>
+        <item>Uvař si k večeři své oblíbené jídlo.</item>
+        <item>Najdi doma něco dávno zapomenutého.</item>
+        <item>Zjisti, jak se vyrábí něco, co denně používáš.</item>
+        <item>“Nejlepší cesta ven vede vždy skrz.” Robert Frost</item>
+        <item>Napiš příběh o šesti slovech.</item>
+        <item>Dej si dlouhou sprchu a na nic nemysli.</item>
+        <item>Nauč se jednu novou klávesovou zkratku. Pak odpočívej.</item>
+        <item>Přečti si recept a představ si kuchyni.</item>
+    </string-array>
+</resources>

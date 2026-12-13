@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">名称</string>
+    <string name="account_name">名称</string>
+    <string name="account_name_footnote">在“邮箱”和“设置”中代替域名显示。不会被发送。</string>
+    <string name="color_header">颜色</string>
+    <string name="account_color_footnote">显示此账户时，用此颜色标示“邮箱”中的选中项。</string>
+    <string name="label_color_gmail_footnote">Gmail 会保存其颜色，因此在 Gmail 中也会显示。</string>
+    <string name="label_color_here_footnote">其颜色存储在这台手机上。</string>
+    <string name="color_none">无</string>
+    <string name="color_red">红色</string>
+    <string name="color_orange">橙色</string>
+    <string name="color_yellow">黄色</string>
+    <string name="color_green">绿色</string>
+    <string name="color_mint">薄荷色</string>
+    <string name="color_teal">青色</string>
+    <string name="color_blue">蓝色</string>
+    <string name="color_purple">紫色</string>
+    <string name="color_pink">粉色</string>
+    <string name="color_gray">灰色</string>
+    <string name="storage_header">存储空间</string>
+    <string name="storage_on_this_phone">这台手机上</string>
+    <string name="clear_account_mail">清除此账户的邮件</string>
+    <string name="clear_account_mail_title">要清除此账户的邮件吗？</string>
+    <string name="clear_account_mail_message">约可释放 %1$s。其邮件保留在服务器上，需要时会重新下载。账户保持登录状态。</string>
+    <string name="clear_account_mail_footnote">其邮件保留在服务器上，需要时会重新下载。账户保持登录状态。</string>
+</resources>

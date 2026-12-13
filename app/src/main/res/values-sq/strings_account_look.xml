@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">EMRI</string>
+    <string name="account_name">Emri</string>
+    <string name="account_name_footnote">Shfaqet te Kutitë postare dhe Preferencat në vend të domenit. Nuk dërgohet kurrë.</string>
+    <string name="color_header">NGJYRA</string>
+    <string name="account_color_footnote">Ngjyros përzgjedhjen te Kutitë postare sa kohë shfaqet kjo llogari.</string>
+    <string name="label_color_gmail_footnote">Gmail e ruan ngjyrën e saj, prandaj shfaqet edhe atje.</string>
+    <string name="label_color_here_footnote">Ngjyra e saj ruhet në këtë telefon.</string>
+    <string name="color_none">Asnjë</string>
+    <string name="color_red">E kuqe</string>
+    <string name="color_orange">Portokalli</string>
+    <string name="color_yellow">E verdhë</string>
+    <string name="color_green">E gjelbër</string>
+    <string name="color_mint">Mente</string>
+    <string name="color_teal">Gurkali</string>
+    <string name="color_blue">Blu</string>
+    <string name="color_purple">Vjollcë</string>
+    <string name="color_pink">Rozë</string>
+    <string name="color_gray">Gri</string>
+    <string name="storage_header">HAPËSIRA</string>
+    <string name="storage_on_this_phone">Në këtë telefon</string>
+    <string name="clear_account_mail">Pastro postën e kësaj llogarie</string>
+    <string name="clear_account_mail_title">Të pastrohet posta e kësaj llogarie?</string>
+    <string name="clear_account_mail_message">Liron rreth %1$s. Posta e saj mbetet në server dhe shkarkohet përsëri sipas nevojës. Llogaria mbetet e lidhur.</string>
+    <string name="clear_account_mail_footnote">Posta e saj mbetet në server dhe shkarkohet përsëri sipas nevojës. Llogaria mbetet e lidhur.</string>
+</resources>

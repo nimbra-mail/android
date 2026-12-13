@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select">Markera</string>
+    <string name="select_conversations">Markera konversationer</string>
+    <plurals name="selected_count">
+        <item quantity="one">%d markerad</item>
+        <item quantity="other">%d markerade</item>
+    </plurals>
+    <string name="select_all">Markera alla</string>
+    <string name="deselect_all">Avmarkera alla</string>
+    <string name="selection_actions">Åtgärder för markerade konversationer</string>
+    <string name="progress">Förlopp</string>
+    <plurals name="delete_many_forever_title">
+        <item quantity="one">Radera %d för alltid?</item>
+        <item quantity="other">Radera %d för alltid?</item>
+    </plurals>
+    <string name="delete_many_forever_message">De raderas från servern för gott. Det går inte att ångra.</string>
+    <plurals name="selected_the_first">
+        <item quantity="one">Markerade den första %d konversationen.</item>
+        <item quantity="other">Markerade de första %d konversationerna.</item>
+    </plurals>
+    <plurals name="bulk_undoing">
+        <item quantity="one">Ångrar %d…</item>
+        <item quantity="other">Ångrar %d…</item>
+    </plurals>
+    <plurals name="bulk_marking_done">
+        <item quantity="one">Markerar %d som klar…</item>
+        <item quantity="other">Markerar %d som klara…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_trash">
+        <item quantity="one">Flyttar %d till papperskorgen…</item>
+        <item quantity="other">Flyttar %d till papperskorgen…</item>
+    </plurals>
+    <plurals name="bulk_reporting_spam">
+        <item quantity="one">Rapporterar %d som skräppost…</item>
+        <item quantity="other">Rapporterar %d som skräppost…</item>
+    </plurals>
+    <plurals name="bulk_marking_read">
+        <item quantity="one">Markerar %d som läst…</item>
+        <item quantity="other">Markerar %d som lästa…</item>
+    </plurals>
+    <plurals name="bulk_marking_unread">
+        <item quantity="one">Markerar %d som oläst…</item>
+        <item quantity="other">Markerar %d som olästa…</item>
+    </plurals>
+    <plurals name="bulk_starring">
+        <item quantity="one">Stjärnmärker %d…</item>
+        <item quantity="other">Stjärnmärker %d…</item>
+    </plurals>
+    <plurals name="bulk_unstarring">
+        <item quantity="one">Tar bort stjärnan från %d…</item>
+        <item quantity="other">Tar bort stjärnan från %d…</item>
+    </plurals>
+    <plurals name="bulk_restoring">
+        <item quantity="one">Återställer %d…</item>
+        <item quantity="other">Återställer %d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_inbox">
+        <item quantity="one">Flyttar %d till inkorgen…</item>
+        <item quantity="other">Flyttar %d till inkorgen…</item>
+    </plurals>
+    <plurals name="bulk_labelling">
+        <item quantity="one">Etiketterar %1$d ”%2$s”…</item>
+        <item quantity="other">Etiketterar %1$d ”%2$s”…</item>
+    </plurals>
+    <plurals name="bulk_unlabelling">
+        <item quantity="one">Tar bort ”%2$s” från %1$d…</item>
+        <item quantity="other">Tar bort ”%2$s” från %1$d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_label">
+        <item quantity="one">Flyttar %1$d till ”%2$s”…</item>
+        <item quantity="other">Flyttar %1$d till ”%2$s”…</item>
+    </plurals>
+    <plurals name="bulk_snoozing">
+        <item quantity="one">Snoozar %d…</item>
+        <item quantity="other">Snoozar %d…</item>
+    </plurals>
+    <plurals name="bulk_marked_done">
+        <item quantity="one">%d markerad som klar</item>
+        <item quantity="other">%d markerade som klara</item>
+    </plurals>
+    <plurals name="bulk_moved_to_trash">
+        <item quantity="one">%d flyttad till papperskorgen</item>
+        <item quantity="other">%d flyttade till papperskorgen</item>
+    </plurals>
+    <plurals name="bulk_reported_spam">
+        <item quantity="one">%d rapporterad som skräppost</item>
+        <item quantity="other">%d rapporterade som skräppost</item>
+    </plurals>
+    <plurals name="bulk_marked_read">
+        <item quantity="one">%d markerad som läst</item>
+        <item quantity="other">%d markerade som lästa</item>
+    </plurals>
+    <plurals name="bulk_marked_unread">
+        <item quantity="one">%d markerad som oläst</item>
+        <item quantity="other">%d markerade som olästa</item>
+    </plurals>
+    <plurals name="bulk_starred">
+        <item quantity="one">%d stjärnmärkt</item>
+        <item quantity="other">%d stjärnmärkta</item>
+    </plurals>
+    <plurals name="bulk_unstarred">
+        <item quantity="one">Stjärnan borttagen från %d</item>
+        <item quantity="other">Stjärnan borttagen från %d</item>
+    </plurals>
+    <plurals name="bulk_restored">
+        <item quantity="one">%d återställd</item>
+        <item quantity="other">%d återställda</item>
+    </plurals>
+    <plurals name="bulk_moved_to_inbox">
+        <item quantity="one">%d flyttad till inkorgen</item>
+        <item quantity="other">%d flyttade till inkorgen</item>
+    </plurals>
+    <plurals name="bulk_labelled">
+        <item quantity="one">%1$d etiketterad ”%2$s”</item>
+        <item quantity="other">%1$d etiketterade ”%2$s”</item>
+    </plurals>
+    <plurals name="bulk_unlabelled">
+        <item quantity="one">”%2$s” borttagen från %1$d</item>
+        <item quantity="other">”%2$s” borttagen från %1$d</item>
+    </plurals>
+    <plurals name="bulk_moved_to_label">
+        <item quantity="one">%1$d flyttad till ”%2$s”</item>
+        <item quantity="other">%1$d flyttade till ”%2$s”</item>
+    </plurals>
+    <plurals name="bulk_reminders">
+        <item quantity="one">%1$d påminnelse %2$s om ingen svarar</item>
+        <item quantity="other">%1$d påminnelser %2$s om ingen svarar</item>
+    </plurals>
+    <plurals name="bulk_snoozed">
+        <item quantity="one">%1$d snoozad till %2$s</item>
+        <item quantity="other">%1$d snoozade till %2$s</item>
+    </plurals>
+    <string name="bulk_undone">Ångrat</string>
+    <plurals name="bulk_undone_count">
+        <item quantity="one">%d ångrad</item>
+        <item quantity="other">%d ångrade</item>
+    </plurals>
+    <plurals name="bulk_stopped">
+        <item quantity="one">%d stoppad innan den skickades</item>
+        <item quantity="other">%d stoppade innan de skickades</item>
+    </plurals>
+    <plurals name="bulk_refused">
+        <item quantity="one">%1$d kunde inte ändras: %2$s</item>
+        <item quantity="other">%1$d kunde inte ändras: %2$s</item>
+    </plurals>
+    <plurals name="bulk_deleted_forever">
+        <item quantity="one">%d raderad för alltid</item>
+        <item quantity="other">%d raderade för alltid</item>
+    </plurals>
+    <plurals name="conversations_count">
+        <item quantity="one">%d konversation</item>
+        <item quantity="other">%d konversationer</item>
+    </plurals>
+</resources>

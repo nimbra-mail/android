@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Ligue a sua caixa de entrada</string>
+    <string name="connect_your_inbox_word">caixa de entrada</string>
+    <string name="welcome_subtitle">O Nimbra inicia sessão através do seu fornecedor. O seu e-mail fica neste telemóvel, encriptado.</string>
+    <string name="continue_with_google">Continuar com a Google</string>
+    <string name="continue_with_microsoft">Continuar com a Microsoft</string>
+    <string name="use_another_address">Usar outro endereço</string>
+    <string name="private_by_default">Privado por predefinição. Sem anúncios, sem rastreio.</string>
+    <string name="inbox">Caixa de entrada</string>
+    <string name="split_primary">Principal</string>
+    <string name="split_updates">Atualizações</string>
+    <string name="split_promotions">Promoções</string>
+    <string name="split_social">Social</string>
+    <string name="yesterday">Ontem</string>
+    <string name="unread">Não lidas</string>
+    <string name="unknown_sender">Remetente desconhecido</string>
+    <string name="no_subject">(sem assunto)</string>
+    <string name="back">Voltar</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Sessão terminada</string>
+    <string name="error_title_not_configured">O início de sessão não está configurado</string>
+    <string name="error_title_offline">Está sem ligação</string>
+    <string name="error_title_failed">Não resultou</string>
+    <string name="error_signed_out">A sessão desta conta foi terminada. Inicie sessão novamente para continuar a receber e-mail.</string>
+    <string name="error_offline">Está sem ligação. O Nimbra mostra o que está neste telemóvel e atualiza tudo quando a ligação voltar.</string>
+    <string name="error_not_found">Já não existe.</string>
+    <string name="error_history_expired">A caixa de correio está a ser listada novamente.</string>
+    <string name="error_needs_full_access">Eliminar definitivamente precisa de mais uma autorização da Google.</string>
+    <string name="error_busy">O seu serviço de e-mail está ocupado. Tente novamente daqui a um minuto.</string>
+    <string name="error_secret_store">O Nimbra não conseguiu ler o armazenamento seguro. Desbloqueie o telemóvel e tente novamente.</string>
+    <string name="error_needs_consent">Inicie sessão novamente nesta conta para receber o novo e-mail assim que chegar.</string>
+    <string name="error_unsupported">Esta conta não permite fazer isso.</string>
+    <string name="error_failed">Algo correu mal. Tente novamente.</string>
+    <string name="sign_in_google_not_set_up">O início de sessão com a Google não está configurado nesta versão do Nimbra.</string>
+    <string name="sign_in_microsoft_not_set_up">O início de sessão com a Microsoft não está configurado nesta versão do Nimbra.</string>
+    <string name="sign_in_page_failed">Não foi possível abrir a página de início de sessão. Tente novamente.</string>
+    <string name="still_opening">O Nimbra ainda está a abrir. Tente novamente.</string>
+</resources>

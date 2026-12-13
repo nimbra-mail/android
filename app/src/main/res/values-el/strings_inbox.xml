@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Λογαριασμοί</string>
+    <string name="all_inboxes">Όλα τα εισερχόμενα</string>
+    <string name="add_account">Προσθήκη λογαριασμού</string>
+    <string name="settings">Ρυθμίσεις</string>
+    <string name="more">Περισσότερα</string>
+    <string name="show">Εμφάνιση</string>
+    <string name="filter_all">Όλα</string>
+    <string name="filter_unread">Μη αναγνωσμένο</string>
+    <string name="offline_overline">ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ</string>
+    <string name="no_unread_mail">Κανένα μη αναγνωσμένο μήνυμα</string>
+    <string name="loading_mail">Φόρτωση αλληλογραφίας</string>
+    <string name="pull_to_check_mail">Τραβήξτε για έλεγχο αλληλογραφίας</string>
+    <string name="release_to_check_mail">Αφήστε για έλεγχο αλληλογραφίας</string>
+    <string name="checking_mail">Έλεγχος αλληλογραφίας</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d νέο</item>
+        <item quantity="other">%1$d νέα</item>
+    </plurals>
+    <string name="up_to_date">Ενημερωμένο</string>
+    <string name="group_starred">ΜΕ ΑΣΤΕΡΙ</string>
+    <string name="group_everything_else">ΟΛΑ ΤΑ ΥΠΟΛΟΙΠΑ</string>
+</resources>

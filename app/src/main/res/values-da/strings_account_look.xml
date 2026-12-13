@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">NAVN</string>
+    <string name="account_name">Navn</string>
+    <string name="account_name_footnote">Vises i Postkasser og Indstillinger i stedet for domænet. Sendes aldrig.</string>
+    <string name="color_header">FARVE</string>
+    <string name="account_color_footnote">Farver det valgte i Postkasser, mens denne konto vises.</string>
+    <string name="label_color_gmail_footnote">Gmail gemmer farven, så den vises også der.</string>
+    <string name="label_color_here_footnote">Farven gemmes på denne telefon.</string>
+    <string name="color_none">Ingen</string>
+    <string name="color_red">Rød</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_yellow">Gul</string>
+    <string name="color_green">Grøn</string>
+    <string name="color_mint">Mint</string>
+    <string name="color_teal">Blågrøn</string>
+    <string name="color_blue">Blå</string>
+    <string name="color_purple">Lilla</string>
+    <string name="color_pink">Lyserød</string>
+    <string name="color_gray">Grå</string>
+    <string name="storage_header">LAGRING</string>
+    <string name="storage_on_this_phone">På denne telefon</string>
+    <string name="clear_account_mail">Ryd kontoens mail</string>
+    <string name="clear_account_mail_title">Ryd kontoens mail?</string>
+    <string name="clear_account_mail_message">Frigør omkring %1$s. Kontoens mail bliver på serveren og hentes igen efter behov. Kontoen forbliver logget ind.</string>
+    <string name="clear_account_mail_footnote">Kontoens mail bliver på serveren og hentes igen efter behov. Kontoen forbliver logget ind.</string>
+</resources>

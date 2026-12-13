@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Verbind je inbox</string>
+    <string name="connect_your_inbox_word">inbox</string>
+    <string name="welcome_subtitle">Nimbra logt in bij je provider. Je e-mail blijft versleuteld op deze telefoon.</string>
+    <string name="continue_with_google">Ga verder met Google</string>
+    <string name="continue_with_microsoft">Ga verder met Microsoft</string>
+    <string name="use_another_address">Gebruik een ander adres</string>
+    <string name="private_by_default">Standaard privé. Geen advertenties, geen tracking.</string>
+    <string name="inbox">Inbox</string>
+    <string name="split_primary">Primair</string>
+    <string name="split_updates">Updates</string>
+    <string name="split_promotions">Reclame</string>
+    <string name="split_social">Sociaal</string>
+    <string name="yesterday">Gisteren</string>
+    <string name="unread">Ongelezen</string>
+    <string name="unknown_sender">Onbekende afzender</string>
+    <string name="no_subject">(geen onderwerp)</string>
+    <string name="back">Terug</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Uitgelogd</string>
+    <string name="error_title_not_configured">Inloggen is niet ingesteld</string>
+    <string name="error_title_offline">Je bent offline</string>
+    <string name="error_title_failed">Dat lukte niet</string>
+    <string name="error_signed_out">Dit account is uitgelogd. Log opnieuw in om e-mail te blijven ontvangen.</string>
+    <string name="error_offline">Je bent offline. Nimbra toont wat op deze telefoon staat en haalt de rest in zodra je terug bent.</string>
+    <string name="error_not_found">Het is er niet meer.</string>
+    <string name="error_history_expired">De mailbox wordt opnieuw opgehaald.</string>
+    <string name="error_needs_full_access">Definitief verwijderen vraagt nog één toestemming van Google.</string>
+    <string name="error_busy">Je maildienst is nu even druk. Probeer het over een minuut opnieuw.</string>
+    <string name="error_secret_store">Nimbra kon de beveiligde opslag niet lezen. Ontgrendel je telefoon en probeer het opnieuw.</string>
+    <string name="error_needs_consent">Log opnieuw in bij dit account om nieuwe e-mail te krijgen zodra die binnenkomt.</string>
+    <string name="error_unsupported">Dit account kan dat niet.</string>
+    <string name="error_failed">Er ging iets mis. Probeer het opnieuw.</string>
+    <string name="sign_in_google_not_set_up">Inloggen met Google is niet ingesteld in deze versie van Nimbra.</string>
+    <string name="sign_in_microsoft_not_set_up">Inloggen met Microsoft is niet ingesteld in deze versie van Nimbra.</string>
+    <string name="sign_in_page_failed">De inlogpagina kon niet worden geopend. Probeer het opnieuw.</string>
+    <string name="still_opening">Nimbra wordt nog geopend. Probeer het opnieuw.</string>
+</resources>

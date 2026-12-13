@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Få vite når e-post kommer</string>
+    <string name="notifications_ask_title_words">e-post kommer</string>
+    <string name="notifications_ask_body">Én rolig varsling for hver nye samtale, med avsender og emne. Merk den som ferdig eller lest rett derfra. Blokkerte avsendere varsler aldri.</string>
+    <string name="turn_on_notifications">Slå på varslinger</string>
+    <string name="not_now">Ikke nå</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">%d ny melding til</item>
+        <item quantity="other">%d nye meldinger til</item>
+    </plurals>
+    <string name="back_from_snooze">Tilbake fra slumring</string>
+    <string name="no_reply_yet">Ingen svar ennå</string>
+    <string name="notification_done">Ferdig</string>
+    <string name="notification_mark_read">Marker som lest</string>
+    <string name="notification_delete">Slett</string>
+    <string name="notification_channel_mail">Ny e-post</string>
+    <string name="notification_channel_mail_about">Én rolig varsling for hver nye samtale, med avsender og emne.</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Leeg prullenmand</string>
+    <string name="empty_spam">Leeg spam</string>
+    <string name="empty_trash_question">Prullenmand legen?</string>
+    <string name="empty_spam_question">Spam legen?</string>
+    <string name="empty_trash_message">Alles in de prullenmand wordt definitief van de server verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="empty_spam_message">Alles in Spam wordt definitief van de server verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Alles in de prullenmand wordt definitief van de server verwijderd, in %1$d account. Dit kan niet ongedaan worden gemaakt.</item>
+        <item quantity="other">Alles in de prullenmand wordt definitief van de server verwijderd, in alle %1$d accounts. Dit kan niet ongedaan worden gemaakt.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Alles in Spam wordt definitief van de server verwijderd, in %1$d account. Dit kan niet ongedaan worden gemaakt.</item>
+        <item quantity="other">Alles in Spam wordt definitief van de server verwijderd, in alle %1$d accounts. Dit kan niet ongedaan worden gemaakt.</item>
+    </plurals>
+    <string name="emptying_bin">%1$s legen…</string>
+    <string name="bin_already_empty">%1$s was al leeg.</string>
+    <string name="bin_not_emptied">%1$s is niet geleegd</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">%1$d bericht definitief verwijderd uit %2$s.</item>
+        <item quantity="other">%1$d berichten definitief verwijderd uit %2$s.</item>
+    </plurals>
+</resources>

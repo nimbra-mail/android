@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Erfahre, wenn neue E-Mails ankommen</string>
+    <string name="notifications_ask_title_words">neue E-Mails ankommen</string>
+    <string name="notifications_ask_body">Eine ruhige Benachrichtigung für jede neue Konversation, mit Absender und Betreff. Markiere sie direkt dort als erledigt oder gelesen. Blockierte Absender benachrichtigen nie.</string>
+    <string name="turn_on_notifications">Benachrichtigungen einschalten</string>
+    <string name="not_now">Jetzt nicht</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">%d weitere neue Nachricht</item>
+        <item quantity="other">%d weitere neue Nachrichten</item>
+    </plurals>
+    <string name="back_from_snooze">Wieder da</string>
+    <string name="no_reply_yet">Noch keine Antwort</string>
+    <string name="notification_done">Erledigt</string>
+    <string name="notification_mark_read">Als gelesen markieren</string>
+    <string name="notification_delete">Löschen</string>
+    <string name="notification_channel_mail">Neue E-Mails</string>
+    <string name="notification_channel_mail_about">Eine ruhige Benachrichtigung für jede neue Konversation, mit Absender und Betreff.</string>
+</resources>

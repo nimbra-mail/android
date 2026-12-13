@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Marcadores</string>
+    <string name="move_to">Mover para</string>
+    <string name="no_labels_yet">Você ainda não tem marcadores.</string>
+    <string name="nowhere_to_move">Ainda não há para onde mover isto.</string>
+    <string name="new_label">Novo marcador</string>
+    <string name="new_folder">Nova pasta</string>
+    <string name="labels_belong_to">Os marcadores pertencem a %1$s. Use “Pai/Filho” para aninhar um.</string>
+    <string name="folders_belong_to">As pastas pertencem a %1$s. Use “Pai/Filho” para aninhar uma.</string>
+    <string name="edit_label">Editar marcador</string>
+    <string name="edit_folder">Editar pasta</string>
+    <string name="label_name">Nome do marcador</string>
+    <string name="folder_name">Nome da pasta</string>
+    <string name="nest_under_header">COLOCAR DENTRO DE</string>
+    <string name="top_level">Nível superior</string>
+    <string name="cancel">Cancelar</string>
+    <string name="create">Criar</string>
+    <string name="save">Salvar</string>
+    <string name="label_in">Em %1$s</string>
+    <string name="renamed_in_gmail">Renomeado e movido também no Gmail.</string>
+    <string name="renamed_on_server">Renomeado e movido também no seu servidor de e-mail.</string>
+    <string name="label_inside_moves">%1$s, o marcador dentro dele, vai junto, com tudo o que contém. %2$s</string>
+    <string name="folder_inside_moves">%1$s, a pasta dentro dela, vai junto, com tudo o que contém. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">O marcador dentro dele vai junto, com tudo o que contém. %1$d</item>
+        <item quantity="many">Os %1$d marcadores dentro dele vão junto, com tudo o que contêm. %2$s</item>
+        <item quantity="other">Os %1$d marcadores dentro dele vão junto, com tudo o que contêm. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">A pasta dentro dela vai junto, com tudo o que contém. %1$d</item>
+        <item quantity="many">As %1$d pastas dentro dela vão junto, com tudo o que contêm. %2$s</item>
+        <item quantity="other">As %1$d pastas dentro dela vão junto, com tudo o que contêm. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Criado também no Gmail.</string>
+    <string name="made_on_server">Criado também no seu servidor de e-mail.</string>
+    <string name="made_in_gmail_inside">Criado também no Gmail, dentro de %1$s.</string>
+    <string name="made_on_server_inside">Criado também no seu servidor de e-mail, dentro de %1$s.</string>
+    <string name="goes_on_conversation">Ele é aplicado a esta conversa. %1$s</string>
+    <string name="delete_label_title">Excluir “%1$s”?</string>
+    <string name="delete_label">Excluir marcador</string>
+    <string name="delete_folder">Excluir pasta</string>
+    <string name="delete_label_gmail">O marcador é removido do Gmail. Os e-mails que o tinham ficam onde estão.</string>
+    <string name="delete_label_jmap">O marcador é removido do seu servidor de e-mail. Os e-mails que o tinham ficam onde estão.</string>
+    <string name="delete_folder_server">A pasta é removida do seu servidor de e-mail. Os e-mails que estavam nela ficam onde estão.</string>
+    <string name="label_edit_ellipsis">Editar…</string>
+    <string name="new_label_inside">Novo marcador dentro…</string>
+    <string name="new_folder_inside">Nova pasta dentro…</string>
+    <string name="delete_label_ellipsis">Excluir marcador…</string>
+    <string name="delete_folder_ellipsis">Excluir pasta…</string>
+    <string name="labels_fold_footnote">A seta recolhe os marcadores dentro de um marcador. Toque e segure um marcador para editá-lo, colocá-lo dentro de outro ou criar um dentro dele.</string>
+    <string name="folders_fold_footnote">A seta recolhe as pastas dentro de uma pasta. Toque e segure uma pasta para editá-la, colocá-la dentro de outra ou criar uma dentro dela.</string>
+    <string name="labels_hold_footnote">Toque e segure um marcador para editá-lo, colocá-lo dentro de outro ou criar um dentro dele.</string>
+    <string name="folders_hold_footnote">Toque e segure uma pasta para editá-la, colocá-la dentro de outra ou criar uma dentro dela.</string>
+    <string name="label_folded">Recolhido</string>
+    <string name="label_open">Abrir</string>
+    <string name="label_fold">Recolher</string>
+    <string name="label_unfold">Expandir</string>
+    <string name="label_created">“%1$s” criado.</string>
+    <string name="moved_to_label">Movida para “%1$s”.</string>
+    <string name="label_deleted">Marcador excluído. Os e-mails que o tinham continuam lá.</string>
+    <string name="folder_deleted">Pasta excluída. Os e-mails que estavam nela continuam lá.</string>
+    <string name="undo">Desfazer</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">Sök i e-post</string>
+    <string name="search_clear">Rensa</string>
+    <string name="search_people_header">PERSONER</string>
+    <string name="search_conversations_header">KONVERSATIONER</string>
+    <string name="search_tips_header">SÖKTIPS</string>
+    <string name="searching_gmail">Söker i Gmail</string>
+    <string name="searching">Söker</string>
+    <string name="no_results">Inga resultat</string>
+    <string name="nothing_matches">Inget matchar ”%1$s”.</string>
+    <string name="search_person_hint">All e-post som ni har skickat till varandra</string>
+    <string name="search_tip_from">Från någon</string>
+    <string name="search_tip_cc">Kopia till någon</string>
+    <string name="search_tip_bcc">Dold kopia till någon</string>
+    <string name="search_tip_attachment">Med bilagor</string>
+    <string name="search_tip_unread">Bara olästa</string>
+    <string name="search_tip_week">Från den senaste veckan</string>
+    <string name="trash_and_spam">Papperskorg och skräppost</string>
+    <string name="search_trash_and_spam_too">Sök även i papperskorgen och skräpposten</string>
+    <string name="related_mail_from">E-post från %1$s</string>
+    <string name="related_all_mail_with">All e-post med %1$s</string>
+    <string name="related_subject">Mejl med det här ämnet</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">Halasztás eddig</string>
+    <string name="snooze_later_today">Ma később</string>
+    <string name="snooze_in_three_hours">Három óra múlva</string>
+    <string name="snooze_tomorrow">Holnap</string>
+    <string name="snooze_tomorrow_evening">Holnap este</string>
+    <string name="snooze_this_weekend">Ezen a hétvégén</string>
+    <string name="snooze_next_week">Jövő héten</string>
+    <string name="snooze_in_three_days">Három nap múlva</string>
+    <string name="snooze_in_a_week">Egy hét múlva</string>
+    <string name="pick_date_and_time">Dátum és időpont kiválasztása</string>
+    <string name="shown">Látható</string>
+    <string name="hidden">Rejtett</string>
+    <string name="only_if_nobody_replies">Csak ha senki sem válaszol</string>
+    <string name="snooze_day">Nap</string>
+    <string name="snooze_time">Időpont</string>
+    <string name="snooze_time_hint">Időpont, például 16:30 vagy 4:30 PM</string>
+    <string name="not_a_time">Ez nem időpont.</string>
+    <string name="time_has_passed">Ez az időpont már elmúlt. Válasszon későbbit.</string>
+</resources>

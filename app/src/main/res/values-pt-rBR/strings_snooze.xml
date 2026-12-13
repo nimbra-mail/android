@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">Adiar até</string>
+    <string name="snooze_later_today">Mais tarde hoje</string>
+    <string name="snooze_in_three_hours">Daqui a três horas</string>
+    <string name="snooze_tomorrow">Amanhã</string>
+    <string name="snooze_tomorrow_evening">Amanhã à noite</string>
+    <string name="snooze_this_weekend">Neste fim de semana</string>
+    <string name="snooze_next_week">Semana que vem</string>
+    <string name="snooze_in_three_days">Em três dias</string>
+    <string name="snooze_in_a_week">Em uma semana</string>
+    <string name="pick_date_and_time">Escolher data e hora</string>
+    <string name="shown">Visível</string>
+    <string name="hidden">Oculto</string>
+    <string name="only_if_nobody_replies">Só se ninguém responder</string>
+    <string name="snooze_day">Dia</string>
+    <string name="snooze_time">Horário</string>
+    <string name="snooze_time_hint">Um horário como 16:30, 4:30 PM ou meio-dia</string>
+    <string name="not_a_time">Isso não é um horário.</string>
+    <string name="time_has_passed">Esse horário já passou. Escolha um mais tarde.</string>
+</resources>

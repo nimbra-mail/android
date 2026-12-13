@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message">Besked</string>
+    <string name="untitled">Intet emne</string>
+    <string name="sender_me">Mig</string>
+    <string name="you">dig</string>
+    <plurals name="message_count">
+        <item quantity="one">%1$d besked</item>
+        <item quantity="other">%1$d beskeder</item>
+    </plurals>
+    <string name="names_and_count">%1$s · %2$s</string>
+    <string name="to_recipients">til %1$s</string>
+    <plurals name="to_recipients_and_more">
+        <item quantity="one">til %1$s og %2$d mere</item>
+        <item quantity="other">til %1$s og %2$d mere</item>
+    </plurals>
+    <string name="shows_whole_message">Viser hele beskeden</string>
+    <string name="fold">Fold sammen</string>
+    <string name="open">Åbn</string>
+    <string name="shows_details">Viser detaljerne</string>
+    <string name="hides_details">Skjuler detaljerne</string>
+    <string name="no_content">Intet indhold</string>
+    <string name="could_not_load_message">Denne besked kunne ikke indlæses.</string>
+    <string name="try_again">Prøv igen</string>
+    <string name="loading_message">Indlæser besked</string>
+    <string name="hide">Skjul</string>
+    <plurals name="aside_not_in_trash">
+        <item quantity="one">%1$d besked uden for Papirkurv</item>
+        <item quantity="other">%1$d beskeder uden for Papirkurv</item>
+    </plurals>
+    <plurals name="aside_not_in_spam">
+        <item quantity="one">%1$d besked uden for Spam</item>
+        <item quantity="other">%1$d beskeder uden for Spam</item>
+    </plurals>
+    <plurals name="aside_deleted">
+        <item quantity="one">%1$d slettet besked</item>
+        <item quantity="other">%1$d slettede beskeder</item>
+    </plurals>
+    <plurals name="aside_in_spam">
+        <item quantity="one">%1$d besked i Spam</item>
+        <item quantity="other">%1$d beskeder i Spam</item>
+    </plurals>
+    <plurals name="aside_in_trash_or_spam">
+        <item quantity="one">%1$d besked i Papirkurv eller Spam</item>
+        <item quantity="other">%1$d beskeder i Papirkurv eller Spam</item>
+    </plurals>
+    <string name="detail_from">Fra</string>
+    <string name="detail_to">Til</string>
+    <string name="detail_cc">Cc</string>
+    <string name="detail_bcc">Bcc</string>
+    <string name="detail_reply_to">Svar til</string>
+    <string name="detail_date">Dato</string>
+    <string name="detail_you">(dig)</string>
+    <string name="copy_address">Kopiér adresse</string>
+    <string name="image">Billede</string>
+    <string name="image_alt">Billede: %1$s</string>
+    <string name="remote_images_hidden">Eksterne billeder er skjult for at beskytte dit privatliv.</string>
+    <string name="reader_images_hidden">Billeder er skjult i læsevisning.</string>
+    <string name="reader_images_shown">Billeder vises i læsevisning.</string>
+    <string name="show_images">Vis billeder</string>
+    <string name="hide_images">Skjul billeder</string>
+    <string name="load_images">Indlæs billeder</string>
+    <string name="this_message_only">Kun denne besked</string>
+    <string name="always_from">Altid fra %1$s</string>
+    <string name="has_attachments">Har vedhæftede filer</string>
+    <string name="opens_the_file">Åbner filen</string>
+    <string name="open_file">Åbn</string>
+    <string name="add_to_calendar">Føj til kalender</string>
+    <string name="adds_event_to_calendar">Tilføjer begivenheden til din kalender</string>
+    <string name="share">Del</string>
+    <string name="attachment">Vedhæftet fil</string>
+    <string name="attachment_not_opened">Den vedhæftede fil kunne ikke åbnes.</string>
+    <string name="no_app_for_file">Ingen app på denne telefon kan åbne filen.</string>
+    <string name="star">Stjernemarker</string>
+    <string name="unstar">Fjern stjerne</string>
+    <string name="reply">Svar</string>
+    <string name="reply_all">Svar alle</string>
+    <string name="forward">Videresend</string>
+    <string name="forward_as_attachment">Videresend som bilag</string>
+    <string name="mark_as_unread">Marker som ulæst</string>
+    <string name="label_action">Etiket</string>
+    <string name="remove_star">Fjern stjerne</string>
+    <string name="block_sender">Bloker afsender</string>
+    <string name="unblock_sender">Fjern blokering af afsender</string>
+    <string name="switch_to_reader">Skift til læsevisning</string>
+    <string name="switch_to_original">Skift til original</string>
+    <string name="unsubscribe">Afmeld</string>
+    <string name="move_to_inbox">Flyt til indbakke</string>
+    <string name="open_in_gmail">Åbn i Gmail</string>
+    <string name="move_to_trash">Flyt til papirkurv</string>
+    <string name="delete_forever">Slet permanent</string>
+    <string name="snooze">Udsæt</string>
+    <string name="open_in_browser">Åbn i browseren</string>
+    <string name="copy_link">Kopiér link</string>
+    <string name="open_host">Åbn %1$s</string>
+    <string name="opens_host_to_unsubscribe">Åbner %1$s i din browser, så du kan afmelde dig.</string>
+    <string name="invalid_unsubscribe">Denne listes afmeldingsadresse er ikke gyldig.</string>
+    <string name="delete_forever_title">Slet permanent?</string>
+    <string name="delete_forever_message">Den slettes permanent fra serveren. Det kan ikke fortrydes.</string>
+    <string name="continue_word">Fortsæt</string>
+    <string name="one_more_permission">Én tilladelse mere</string>
+    <string name="full_access_message">Permanent sletning kræver fuld mailadgang fra Google, som Nimbra ikke beder om, før det er nødvendigt. Intet slettes, før du giver lov.</string>
+    <string name="marked_done">Markeret som færdig</string>
+    <string name="moved_to_trash">Flyttet til papirkurv</string>
+    <string name="reported_as_spam">Rapporteret som spam</string>
+    <string name="restored">Gendannet</string>
+    <string name="moved_to_inbox">Flyttet til indbakke</string>
+    <string name="deleted_forever">Slettet permanent</string>
+    <string name="snoozed_until">Udsat til %1$s</string>
+    <string name="reminder_if_nobody_replies">Påmindelse %1$s, hvis ingen svarer</string>
+    <string name="swipe_done">Færdig</string>
+    <string name="swipe_mark_done">Marker som færdig</string>
+    <string name="swipe_snooze">Udsæt</string>
+    <string name="swipe_snooze_more">Udsæt…</string>
+    <string name="swipe_trash">Papirkurv</string>
+    <string name="swipe_inbox">Indbakke</string>
+    <string name="swipe_read">Læst</string>
+    <string name="swipe_mark_read">Marker som læst</string>
+    <string name="swipe_unread">Ulæste</string>
+    <string name="swipe_mark_unread">Marker som ulæst</string>
+    <string name="swipe_star">Stjernemarker</string>
+    <string name="swipe_unstar">Fjern stjerne</string>
+    <plurals name="hidden_messages">
+        <item quantity="one">%1$d skjult besked</item>
+        <item quantity="other">%1$d skjulte beskeder</item>
+    </plurals>
+    <string name="hidden_from">fra %1$s</string>
+    <string name="names_two">%1$s og %2$s</string>
+    <string name="names_three">%1$s, %2$s og %3$s</string>
+    <plurals name="names_others">
+        <item quantity="one">%1$s, %2$s og %3$d anden</item>
+        <item quantity="other">%1$s, %2$s og %3$d andre</item>
+    </plurals>
+    <string name="shows_hidden_messages">Viser de skjulte beskeder</string>
+</resources>

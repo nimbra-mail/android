@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">РЕЗЕРВНА КОПІЯ</string>
+    <string name="backup_export">Експортувати…</string>
+    <string name="backup_import">Імпортувати…</string>
+    <string name="backup_footnote">Параметри, облікові записи, підписи, адреси й кольори міток в одному файлі. Паролі, дані входу й пошта не потрапляють у нього. Файл не зашифровано.</string>
+    <string name="backup_saved_as">Збережено як «%1$s». Зберігайте його в безпечному місці.</string>
+    <string name="backup_could_not_save">Не вдалося зберегти «%1$s»: %2$s</string>
+    <string name="backup_could_not_open">Не вдалося відкрити файл: %1$s</string>
+    <string name="backup_too_large">Цей файл завеликий для резервної копії параметрів Nimbra.</string>
+    <string name="backup_imported">Імпортовано з «%1$s».</string>
+    <string name="backup_imported_add_one">Імпортовано з «%1$s». Додайте %2$s, а потім імпортуйте ще раз, щоб відновити її підписи.</string>
+    <string name="backup_imported_add_many">Імпортовано з «%1$s». Додайте %2$s, а потім імпортуйте ще раз, щоб відновити їхні підписи.</string>
+    <string name="backup_sign_in_to">Увійдіть у %1$s в «Параметри › Облікові записи».</string>
+    <string name="backup_review_title">Замінити ваші параметри?</string>
+    <string name="backup_review_summary">Ваші параметри буде замінено тими, що в «%1$s».</string>
+    <string name="backup_review_summary_accounts">Ваші параметри буде замінено тими, що в «%1$s», так само як підписи, адреси й кольори міток для %2$s.</string>
+    <string name="backup_accounts_here_header">ОБЛІКОВІ ЗАПИСИ НА ЦЬОМУ ТЕЛЕФОНІ</string>
+    <string name="backup_added_header">ДОДАНО, БЕЗ ВХОДУ</string>
+    <string name="backup_not_here_header">НЕМАЄ НА ЦЬОМУ ТЕЛЕФОНІ</string>
+    <string name="backup_added_footnote">Також буде додано %1$s, без входу: увійдіть, коли імпорт завершиться.</string>
+    <string name="backup_missing_one_footnote">%1$s немає на цьому телефоні: додайте її, а потім імпортуйте ще раз, щоб відновити її підписи.</string>
+    <string name="backup_missing_many_footnote">%1$s немає на цьому телефоні: додайте їх, а потім імпортуйте ще раз, щоб відновити їхні підписи.</string>
+    <string name="backup_replace">Замінити</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">NOM</string>
+    <string name="account_name">Nom</string>
+    <string name="account_name_footnote">Affiché dans Boîtes aux lettres et Réglages à la place du domaine. Jamais envoyé.</string>
+    <string name="color_header">COULEUR</string>
+    <string name="account_color_footnote">Teinte la sélection dans Boîtes aux lettres quand ce compte est affiché.</string>
+    <string name="label_color_gmail_footnote">Gmail conserve sa couleur, elle s’affiche donc aussi là-bas.</string>
+    <string name="label_color_here_footnote">Sa couleur est conservée sur ce téléphone.</string>
+    <string name="color_none">Aucun</string>
+    <string name="color_red">Rouge</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_yellow">Jaune</string>
+    <string name="color_green">Vert</string>
+    <string name="color_mint">Menthe</string>
+    <string name="color_teal">Bleu canard</string>
+    <string name="color_blue">Bleu</string>
+    <string name="color_purple">Violet</string>
+    <string name="color_pink">Rose</string>
+    <string name="color_gray">Gris</string>
+    <string name="storage_header">STOCKAGE</string>
+    <string name="storage_on_this_phone">Sur ce téléphone</string>
+    <string name="clear_account_mail">Effacer le courrier de ce compte</string>
+    <string name="clear_account_mail_title">Effacer le courrier de ce compte ?</string>
+    <string name="clear_account_mail_message">Libère environ %1$s. Son courrier reste sur le serveur et se télécharge de nouveau au besoin. Le compte reste connecté.</string>
+    <string name="clear_account_mail_footnote">Son courrier reste sur le serveur et se télécharge de nouveau au besoin. Le compte reste connecté.</string>
+</resources>

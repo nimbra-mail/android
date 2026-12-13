@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">YEDEKLEME</string>
+    <string name="backup_export">Dışa aktar…</string>
+    <string name="backup_import">İçe aktar…</string>
+    <string name="backup_footnote">Tercihler, hesaplar, imzalar, adresler ve etiket renkleri tek bir dosyada. Parolalar, oturumlar ve postalar dışarıda kalır. Dosya şifrelenmemiştir.</string>
+    <string name="backup_saved_as">“%1$s” olarak kaydedildi. Güvenli bir yerde saklayın.</string>
+    <string name="backup_could_not_save">“%1$s” kaydedilemedi: %2$s</string>
+    <string name="backup_could_not_open">Açılamadı: %1$s</string>
+    <string name="backup_too_large">Bu dosya, bir Nimbra ayar yedeği olamayacak kadar büyük.</string>
+    <string name="backup_imported">“%1$s” dosyasından içe aktarıldı.</string>
+    <string name="backup_imported_add_one">“%1$s” dosyasından içe aktarıldı. İmzalarını geri getirmek için %2$s hesabını ekleyin, sonra yeniden içe aktarın.</string>
+    <string name="backup_imported_add_many">“%1$s” dosyasından içe aktarıldı. İmzalarını geri getirmek için şu hesapları ekleyin, sonra yeniden içe aktarın: %2$s.</string>
+    <string name="backup_sign_in_to">Ayarlar › Hesaplar’da şu hesaplarda oturum açın: %1$s.</string>
+    <string name="backup_review_title">Ayarlarınız değiştirilsin mi?</string>
+    <string name="backup_review_summary">Tercihleriniz “%1$s” dosyasındakiler olur.</string>
+    <string name="backup_review_summary_accounts">Tercihleriniz “%1$s” dosyasındakiler olur; şu hesapların imzaları, adresleri ve etiket renkleri de öyle: %2$s.</string>
+    <string name="backup_accounts_here_header">BU TELEFONDAKİ HESAPLAR</string>
+    <string name="backup_added_header">EKLENDİ, OTURUM KAPALI</string>
+    <string name="backup_not_here_header">BU TELEFONDA YOK</string>
+    <string name="backup_added_footnote">Şunları da oturumu kapalı olarak ekler: %1$s. İşlem bitince oturum açın.</string>
+    <string name="backup_missing_one_footnote">Bu hesap bu telefonda yok: %1$s. İmzalarını geri getirmek için onu ekleyin, sonra yeniden içe aktarın.</string>
+    <string name="backup_missing_many_footnote">Bu hesaplar bu telefonda yok: %1$s. İmzalarını geri getirmek için onları ekleyin, sonra yeniden içe aktarın.</string>
+    <string name="backup_replace">Değiştir</string>
+</resources>

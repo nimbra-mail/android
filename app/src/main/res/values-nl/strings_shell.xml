@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">Mailboxen</string>
+    <string name="compose">Opstellen</string>
+    <string name="search">Zoeken</string>
+</resources>

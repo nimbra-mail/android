@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">已阻止的发件人</string>
+    <string name="blocked_footnote">他们的邮件会直接进入“已阻止”标签，标记为已读，且不会发出通知。</string>
+    <string name="blocked_how">要阻止某人，请打开其邮件，然后在 ⋯ 菜单中选择“阻止发件人”。</string>
+    <string name="unblock">取消阻止</string>
+    <string name="unblock_address">取消阻止 %1$s</string>
+    <string name="unblock_title">要取消阻止此发件人吗？</string>
+    <string name="unblock_message">来自 %1$s 的邮件会再次进入收件箱并发送通知。已被阻止的邮件仍留在“已阻止”标签中。</string>
+    <string name="no_address_to_block">该发件人没有可阻止的地址。</string>
+    <string name="sender_blocked">已阻止 %1$s。</string>
+    <string name="sender_unblocked">已取消阻止 %1$s。</string>
+</resources>

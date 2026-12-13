@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Сховати бічну панель</string>
+    <string name="show_sidebar">Показати бічну панель</string>
+    <string name="hide_sidebar_and_list">Сховати бічну панель і список</string>
+    <string name="back_to_inbox">Назад до «Вхідних»</string>
+    <string name="previous_thread">Попередній ланцюжок</string>
+    <string name="next_thread">Наступний ланцюжок</string>
+    <string name="mark_all_as_read">Позначити всі прочитаними</string>
+    <string name="reply_to">Відповідь для %1$s</string>
+    <string name="hide_list">Сховати список</string>
+    <string name="show_list">Показати список</string>
+    <string name="welcome_subtitle_tablet">Nimbra входить через вашого провайдера. Ваша пошта залишається на цьому планшеті у зашифрованому вигляді.</string>
+    <string name="keyboard_file">Файл</string>
+    <string name="keyboard_message">Лист</string>
+    <string name="keyboard_mailbox">Скринька</string>
+    <string name="mark_as_read">Позначити прочитаним</string>
+    <string name="check_for_new_mail">Перевіряти нову пошту</string>
+</resources>

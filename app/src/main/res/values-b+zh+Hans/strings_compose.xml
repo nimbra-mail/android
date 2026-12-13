@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">新邮件</string>
+    <string name="compose_title_reply">回复</string>
+    <string name="compose_title_forward">转发</string>
+    <string name="compose_title_draft">草稿</string>
+    <string name="send">发送</string>
+    <string name="compose_from">发件人</string>
+    <string name="compose_from_hint">选择发送所用的地址</string>
+    <string name="compose_to">收件人</string>
+    <string name="compose_cc">抄送</string>
+    <string name="compose_bcc">密送</string>
+    <string name="compose_subject">主题</string>
+    <string name="compose_cc_bcc">抄送 密送</string>
+    <string name="show_cc_and_bcc">显示抄送和密送</string>
+    <string name="hide_cc_and_bcc">隐藏抄送和密送</string>
+    <string name="remove_named">移除 %1$s</string>
+    <string name="remove">移除</string>
+    <string name="suggestions">建议</string>
+    <string name="add_signature">添加签名</string>
+    <string name="show_the_quoted_message">显示引用的邮件</string>
+    <string name="signature">签名</string>
+    <string name="save_this_draft">要存储此草稿吗？</string>
+    <string name="save_draft">存储草稿</string>
+    <string name="delete_draft">删除草稿</string>
+    <string name="keep_writing">继续撰写</string>
+    <string name="attach">附件</string>
+    <string name="photos">照片</string>
+    <string name="files">文件</string>
+    <string name="bold">粗体</string>
+    <string name="italic">斜体</string>
+    <string name="underline">下划线</string>
+    <string name="bulleted_list">项目符号列表</string>
+    <string name="link">链接</string>
+    <string name="send_later">稍后发送</string>
+    <string name="link_hint">粘贴或输入链接。地址会变成邮件链接。</string>
+    <string name="remove_link">移除链接</string>
+    <string name="add">添加</string>
+    <string name="photo">照片</string>
+    <plurals name="attachment_count">
+        <item quantity="other">%d 个文件</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="other">%1$d 个文件 · %2$s / 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">附件总大小上限为 25 MB。</string>
+    <string name="no_signature">无签名</string>
+    <string name="send_later_in_an_hour">一小时后</string>
+    <string name="send_later_this_evening">今天晚上</string>
+    <string name="send_later_tomorrow_morning">明天早上</string>
+    <string name="send_later_monday_morning">周一早上</string>
+    <string name="send_at">发送时间</string>
+    <string name="send_later_note">Nimbra 会在该时间从这台手机发送，或在之后能运行时尽快发送。在此之前，它会在草稿中等待。</string>
+    <string name="not_sent_because">未发送：%1$s</string>
+    <string name="sending">正在发送…</string>
+    <string name="message_sent">邮件已发送。</string>
+    <string name="offline_sent_when_back">你已离线。恢复联网后会发送。</string>
+    <string name="offline_keep_open">你已离线。请保持 Nimbra 打开直到发送完成：它无法保存在这台手机上。</string>
+    <string name="may_already_be_sent">%1$s可能已经发送：再次发送前请查看“已发送”。</string>
+    <string name="was_not_sent">%1$s未发送。</string>
+    <string name="not_sent_signed_out">%1$s未发送：其账户已退出登录。请重新登录以发送。</string>
+    <string name="sent_which_was_waiting">已发送等待中的%1$s。</string>
+    <string name="still_being_written">Nimbra 退出时%1$s仍在撰写中。</string>
+    <string name="quit_before_keeping">%1$s原定稍后发送，但 Nimbra 在保存它之前退出了。</string>
+    <string name="it_is_in_drafts">它在草稿中。</string>
+    <string name="it_is_kept_here">它保存在这台手机上。</string>
+    <string name="back_online_may_be_sent">已恢复联网。%1$s可能已经发送：请查看“已发送”。</string>
+    <string name="back_online_not_sent">已恢复联网。%1$s无法发送。</string>
+    <plurals name="back_online_sent">
+        <item quantity="other">已恢复联网。%d 封等待中的邮件已发送。</item>
+    </plurals>
+    <string name="back_online">已恢复联网。</string>
+    <plurals name="scheduled_sent">
+        <item quantity="other">%d 封定时邮件已发送。</item>
+    </plurals>
+    <string name="scheduled_for">已定时于 %1$s。</string>
+    <string name="draft_gone">该草稿已不在 Gmail 中。</string>
+    <string name="finish_writing_first">请完成或关闭正在撰写的邮件，然后再次轻点“退订”。</string>
+    <string name="a_message">一封邮件</string>
+    <string name="quoted_subject">“%1$s”</string>
+    <plurals name="waiting_overline">
+        <item quantity="other">%d 封等待中</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="other">离线 · %d 封等待中</item>
+    </plurals>
+    <string name="time_to_undo">可撤销时间</string>
+    <plurals name="seconds_left">
+        <item quantity="other">%d 秒</item>
+    </plurals>
+    <string name="signature_edited">已编辑</string>
+    <string name="reset_to_saved_signature">恢复已保存的签名</string>
+    <string name="draft_deleted_elsewhere">此草稿已在另一台设备上删除。继续撰写即可将其存储为新草稿。</string>
+    <string name="draft_sent_elsewhere">此邮件已从另一台设备发送。继续撰写即可将你的更改存储为新草稿。</string>
+</resources>

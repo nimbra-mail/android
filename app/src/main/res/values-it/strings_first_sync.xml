@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="first_sync">Primo caricamento di %1$s…</string>
+    <string name="first_sync_mail">Primo caricamento della posta…</string>
+</resources>

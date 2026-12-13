@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">Stel uit tot</string>
+    <string name="snooze_later_today">Later vandaag</string>
+    <string name="snooze_in_three_hours">Over drie uur</string>
+    <string name="snooze_tomorrow">Morgen</string>
+    <string name="snooze_tomorrow_evening">Morgenavond</string>
+    <string name="snooze_this_weekend">Dit weekend</string>
+    <string name="snooze_next_week">Volgende week</string>
+    <string name="snooze_in_three_days">Over drie dagen</string>
+    <string name="snooze_in_a_week">Over een week</string>
+    <string name="pick_date_and_time">Kies een datum en tijd</string>
+    <string name="shown">Getoond</string>
+    <string name="hidden">Verborgen</string>
+    <string name="only_if_nobody_replies">Alleen als niemand antwoordt</string>
+    <string name="snooze_day">Dag</string>
+    <string name="snooze_time">Tijd</string>
+    <string name="snooze_time_hint">Een tijd zoals 4:30 PM, 16:30 of 12:00</string>
+    <string name="not_a_time">Dat is geen tijd.</string>
+    <string name="time_has_passed">Die tijd is voorbij. Kies een latere.</string>
+</resources>

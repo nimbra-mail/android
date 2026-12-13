@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">スヌーズの期限</string>
+    <string name="snooze_later_today">今日の後ほど</string>
+    <string name="snooze_in_three_hours">3時間後</string>
+    <string name="snooze_tomorrow">明日</string>
+    <string name="snooze_tomorrow_evening">明日の晩</string>
+    <string name="snooze_this_weekend">今週末</string>
+    <string name="snooze_next_week">来週</string>
+    <string name="snooze_in_three_days">3日後</string>
+    <string name="snooze_in_a_week">1週間後</string>
+    <string name="pick_date_and_time">日時を選択</string>
+    <string name="shown">表示中</string>
+    <string name="hidden">非表示</string>
+    <string name="only_if_nobody_replies">返信がない場合のみ</string>
+    <string name="snooze_day">日付</string>
+    <string name="snooze_time">時刻</string>
+    <string name="snooze_time_hint">4:30 PM、16:30などの時刻</string>
+    <string name="not_a_time">時刻ではありません。</string>
+    <string name="time_has_passed">その時刻は過ぎています。もっと後の時刻を選んでください。</string>
+</resources>

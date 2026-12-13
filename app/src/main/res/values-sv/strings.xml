@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Anslut din inkorg</string>
+    <string name="connect_your_inbox_word">inkorg</string>
+    <string name="welcome_subtitle">Nimbra loggar in hos din leverantör. Din e-post stannar på den här telefonen, krypterad.</string>
+    <string name="continue_with_google">Fortsätt med Google</string>
+    <string name="continue_with_microsoft">Fortsätt med Microsoft</string>
+    <string name="use_another_address">Använd en annan adress</string>
+    <string name="private_by_default">Privat som standard. Ingen reklam, ingen spårning.</string>
+    <string name="inbox">Inkorg</string>
+    <string name="split_primary">Primärt</string>
+    <string name="split_updates">Uppdateringar</string>
+    <string name="split_promotions">Kampanjer</string>
+    <string name="split_social">Socialt</string>
+    <string name="yesterday">I går</string>
+    <string name="unread">Olästa</string>
+    <string name="unknown_sender">Okänd avsändare</string>
+    <string name="no_subject">(inget ämne)</string>
+    <string name="back">Bakåt</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Utloggad</string>
+    <string name="error_title_not_configured">Inloggning är inte konfigurerad</string>
+    <string name="error_title_offline">Du är offline</string>
+    <string name="error_title_failed">Det fungerade inte</string>
+    <string name="error_signed_out">Kontot loggades ut. Logga in igen för att fortsätta få e-post.</string>
+    <string name="error_offline">Du är offline. Nimbra visar det som finns på den här telefonen och kommer ikapp när du är tillbaka.</string>
+    <string name="error_not_found">Det finns inte kvar.</string>
+    <string name="error_history_expired">Brevlådan listas igen.</string>
+    <string name="error_needs_full_access">Att radera för alltid kräver ytterligare en behörighet från Google.</string>
+    <string name="error_busy">Din e-posttjänst är upptagen just nu. Försök igen om en minut.</string>
+    <string name="error_secret_store">Nimbra kunde inte läsa sin säkra lagring. Lås upp telefonen och försök igen.</string>
+    <string name="error_needs_consent">Logga in på kontot igen för att få ny e-post så fort den kommer.</string>
+    <string name="error_unsupported">Det här kontot kan inte göra det.</string>
+    <string name="error_failed">Något gick fel. Försök igen.</string>
+    <string name="sign_in_google_not_set_up">Inloggning med Google är inte konfigurerad i den här versionen av Nimbra.</string>
+    <string name="sign_in_microsoft_not_set_up">Inloggning med Microsoft är inte konfigurerad i den här versionen av Nimbra.</string>
+    <string name="sign_in_page_failed">Inloggningssidan kunde inte öppnas. Försök igen.</string>
+    <string name="still_opening">Nimbra håller fortfarande på att öppnas. Försök igen.</string>
+</resources>

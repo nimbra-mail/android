@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">バックアップ</string>
+    <string name="backup_export">書き出す…</string>
+    <string name="backup_import">読み込む…</string>
+    <string name="backup_footnote">環境設定、アカウント、署名、アドレス、ラベルのカラーを1つのファイルにまとめます。パスワード、サインイン情報、メールは含まれません。ファイルは暗号化されません。</string>
+    <string name="backup_saved_as">「%1$s」として保存しました。安全な場所に保管してください。</string>
+    <string name="backup_could_not_save">「%1$s」を保存できませんでした：%2$s</string>
+    <string name="backup_could_not_open">開けませんでした：%1$s</string>
+    <string name="backup_too_large">このファイルはNimbraの設定バックアップとしては大きすぎます。</string>
+    <string name="backup_imported">「%1$s」から読み込みました。</string>
+    <string name="backup_imported_add_one">「%1$s」から読み込みました。署名を復元するには、%2$sを追加してから、もう一度読み込んでください。</string>
+    <string name="backup_imported_add_many">「%1$s」から読み込みました。署名を復元するには、%2$sを追加してから、もう一度読み込んでください。</string>
+    <string name="backup_sign_in_to">「設定 › アカウント」で%1$sにサインインしてください。</string>
+    <string name="backup_review_title">設定を置き換えますか？</string>
+    <string name="backup_review_summary">環境設定が「%1$s」の内容になります。</string>
+    <string name="backup_review_summary_accounts">環境設定が「%1$s」の内容になり、%2$sの署名、アドレス、ラベルのカラーも同様に置き換わります。</string>
+    <string name="backup_accounts_here_header">このスマートフォンにあるアカウント</string>
+    <string name="backup_added_header">追加済み、サインアウト中</string>
+    <string name="backup_not_here_header">このスマートフォンにないもの</string>
+    <string name="backup_added_footnote">%1$sもサインアウトした状態で追加されます。完了したらサインインしてください。</string>
+    <string name="backup_missing_one_footnote">%1$sはこのスマートフォンにありません。署名を復元するには、追加してからもう一度読み込んでください。</string>
+    <string name="backup_missing_many_footnote">%1$sはこのスマートフォンにありません。署名を復元するには、追加してからもう一度読み込んでください。</string>
+    <string name="backup_replace">置き換える</string>
+</resources>

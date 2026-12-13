@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">AD</string>
+    <string name="account_name">Ad</string>
+    <string name="account_name_footnote">Posta Kutuları’nda ve Ayarlar’da alan adı yerine gösterilir. Asla gönderilmez.</string>
+    <string name="color_header">RENK</string>
+    <string name="account_color_footnote">Bu hesap gösterilirken Posta Kutuları’ndaki seçimi renklendirir.</string>
+    <string name="label_color_gmail_footnote">Gmail rengini saklar, bu yüzden orada da görünür.</string>
+    <string name="label_color_here_footnote">Rengi bu telefonda saklanır.</string>
+    <string name="color_none">Yok</string>
+    <string name="color_red">Kırmızı</string>
+    <string name="color_orange">Turuncu</string>
+    <string name="color_yellow">Sarı</string>
+    <string name="color_green">Yeşil</string>
+    <string name="color_mint">Nane</string>
+    <string name="color_teal">Deniz mavisi</string>
+    <string name="color_blue">Mavi</string>
+    <string name="color_purple">Mor</string>
+    <string name="color_pink">Pembe</string>
+    <string name="color_gray">Gri</string>
+    <string name="storage_header">DEPOLAMA</string>
+    <string name="storage_on_this_phone">Bu telefonda</string>
+    <string name="clear_account_mail">Bu hesabın postalarını temizle</string>
+    <string name="clear_account_mail_title">Bu hesabın postaları temizlensin mi?</string>
+    <string name="clear_account_mail_message">Yaklaşık %1$s yer açar. Postaları sunucuda kalır ve gerektiğinde yeniden indirilir. Hesabın oturumu açık kalır.</string>
+    <string name="clear_account_mail_footnote">Postaları sunucuda kalır ve gerektiğinde yeniden indirilir. Hesabın oturumu açık kalır.</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">Hledat v poště</string>
+    <string name="search_clear">Vymazat</string>
+    <string name="search_people_header">LIDÉ</string>
+    <string name="search_conversations_header">KONVERZACE</string>
+    <string name="search_tips_header">TIPY K HLEDÁNÍ</string>
+    <string name="searching_gmail">Prohledávání Gmailu</string>
+    <string name="searching">Hledání</string>
+    <string name="no_results">Žádné výsledky</string>
+    <string name="nothing_matches">Výrazu „%1$s“ nic neodpovídá.</string>
+    <string name="search_person_hint">Veškerá pošta s touto osobou</string>
+    <string name="search_tip_from">Od určité osoby</string>
+    <string name="search_tip_cc">V kopii určité osobě</string>
+    <string name="search_tip_bcc">Skrytě odesláno určité osobě</string>
+    <string name="search_tip_attachment">S přílohami</string>
+    <string name="search_tip_unread">Jen nepřečtené</string>
+    <string name="search_tip_week">Za poslední týden</string>
+    <string name="trash_and_spam">Koš a spam</string>
+    <string name="search_trash_and_spam_too">Hledat i v koši a ve spamu</string>
+    <string name="related_mail_from">Pošta od %1$s</string>
+    <string name="related_all_mail_with">Veškerá pošta s adresou %1$s</string>
+    <string name="related_subject">Pošta s tímto předmětem</string>
+</resources>

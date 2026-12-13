@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message">Melding</string>
+    <string name="untitled">Uten emne</string>
+    <string name="sender_me">Meg</string>
+    <string name="you">deg</string>
+    <plurals name="message_count">
+        <item quantity="one">%1$d melding</item>
+        <item quantity="other">%1$d meldinger</item>
+    </plurals>
+    <string name="names_and_count">%1$s · %2$s</string>
+    <string name="to_recipients">til %1$s</string>
+    <plurals name="to_recipients_and_more">
+        <item quantity="one">til %1$s og %2$d til</item>
+        <item quantity="other">til %1$s og %2$d til</item>
+    </plurals>
+    <string name="shows_whole_message">Viser hele meldingen</string>
+    <string name="fold">Fold sammen</string>
+    <string name="open">Åpne</string>
+    <string name="shows_details">Viser detaljene</string>
+    <string name="hides_details">Skjuler detaljene</string>
+    <string name="no_content">Uten innhold</string>
+    <string name="could_not_load_message">Denne meldingen kunne ikke lastes inn.</string>
+    <string name="try_again">Prøv igjen</string>
+    <string name="loading_message">Laster inn melding</string>
+    <string name="hide">Skjul</string>
+    <plurals name="aside_not_in_trash">
+        <item quantity="one">%1$d melding utenfor Papirkurv</item>
+        <item quantity="other">%1$d meldinger utenfor Papirkurv</item>
+    </plurals>
+    <plurals name="aside_not_in_spam">
+        <item quantity="one">%1$d melding utenfor Søppelpost</item>
+        <item quantity="other">%1$d meldinger utenfor Søppelpost</item>
+    </plurals>
+    <plurals name="aside_deleted">
+        <item quantity="one">%1$d slettet melding</item>
+        <item quantity="other">%1$d slettede meldinger</item>
+    </plurals>
+    <plurals name="aside_in_spam">
+        <item quantity="one">%1$d melding i Søppelpost</item>
+        <item quantity="other">%1$d meldinger i Søppelpost</item>
+    </plurals>
+    <plurals name="aside_in_trash_or_spam">
+        <item quantity="one">%1$d melding i Papirkurv eller Søppelpost</item>
+        <item quantity="other">%1$d meldinger i Papirkurv eller Søppelpost</item>
+    </plurals>
+    <string name="detail_from">Fra</string>
+    <string name="detail_to">Til</string>
+    <string name="detail_cc">Kopi</string>
+    <string name="detail_bcc">Blindkopi</string>
+    <string name="detail_reply_to">Svar til</string>
+    <string name="detail_date">Dato</string>
+    <string name="detail_you">(deg)</string>
+    <string name="copy_address">Kopier adresse</string>
+    <string name="image">Bilde</string>
+    <string name="image_alt">Bilde: %1$s</string>
+    <string name="remote_images_hidden">Eksterne bilder er skjult for å beskytte personvernet ditt.</string>
+    <string name="reader_images_hidden">Bilder er skjult i lesevisning.</string>
+    <string name="reader_images_shown">Bilder vises i lesevisning.</string>
+    <string name="show_images">Vis bilder</string>
+    <string name="hide_images">Skjul bilder</string>
+    <string name="load_images">Last inn bilder</string>
+    <string name="this_message_only">Bare denne meldingen</string>
+    <string name="always_from">Alltid fra %1$s</string>
+    <string name="has_attachments">Har vedlegg</string>
+    <string name="opens_the_file">Åpner filen</string>
+    <string name="open_file">Åpne</string>
+    <string name="add_to_calendar">Legg til i kalender</string>
+    <string name="adds_event_to_calendar">Legger til hendelsen i kalenderen din</string>
+    <string name="share">Del</string>
+    <string name="attachment">Vedlegg</string>
+    <string name="attachment_not_opened">Vedlegget kunne ikke åpnes.</string>
+    <string name="no_app_for_file">Ingen app på denne telefonen kan åpne denne filen.</string>
+    <string name="star">Stjernemerk</string>
+    <string name="unstar">Fjern stjerne</string>
+    <string name="reply">Svar</string>
+    <string name="reply_all">Svar alle</string>
+    <string name="forward">Videresend</string>
+    <string name="forward_as_attachment">Videresend som vedlegg</string>
+    <string name="mark_as_unread">Marker som ulest</string>
+    <string name="label_action">Etikett</string>
+    <string name="remove_star">Fjern stjerne</string>
+    <string name="block_sender">Blokker avsender</string>
+    <string name="unblock_sender">Opphev blokkering av avsender</string>
+    <string name="switch_to_reader">Bytt til lesevisning</string>
+    <string name="switch_to_original">Bytt til original</string>
+    <string name="unsubscribe">Avslutt abonnement</string>
+    <string name="move_to_inbox">Flytt til innboksen</string>
+    <string name="open_in_gmail">Åpne i Gmail</string>
+    <string name="move_to_trash">Flytt til papirkurven</string>
+    <string name="delete_forever">Slett permanent</string>
+    <string name="snooze">Slumre</string>
+    <string name="open_in_browser">Åpne i nettleseren</string>
+    <string name="copy_link">Kopier lenke</string>
+    <string name="open_host">Åpne %1$s</string>
+    <string name="opens_host_to_unsubscribe">Åpner %1$s i nettleseren for å avslutte abonnementet.</string>
+    <string name="invalid_unsubscribe">Avmeldingsadressen til denne listen er ikke gyldig.</string>
+    <string name="delete_forever_title">Vil du slette permanent?</string>
+    <string name="delete_forever_message">Den slettes permanent fra tjeneren. Dette kan ikke angres.</string>
+    <string name="continue_word">Fortsett</string>
+    <string name="one_more_permission">Én tillatelse til</string>
+    <string name="full_access_message">Permanent sletting krever full e-posttilgang fra Google, som Nimbra ikke ber om før det trengs. Ingenting slettes før du tillater det.</string>
+    <string name="marked_done">Markert som ferdig</string>
+    <string name="moved_to_trash">Flyttet til papirkurven</string>
+    <string name="reported_as_spam">Rapportert som søppelpost</string>
+    <string name="restored">Gjenopprettet</string>
+    <string name="moved_to_inbox">Flyttet til innboksen</string>
+    <string name="deleted_forever">Slettet permanent</string>
+    <string name="snoozed_until">Slumrer til %1$s</string>
+    <string name="reminder_if_nobody_replies">Påminnelse %1$s hvis ingen svarer</string>
+    <string name="swipe_done">Ferdig</string>
+    <string name="swipe_mark_done">Marker som ferdig</string>
+    <string name="swipe_snooze">Slumre</string>
+    <string name="swipe_snooze_more">Slumre…</string>
+    <string name="swipe_trash">Papirkurv</string>
+    <string name="swipe_inbox">Innboks</string>
+    <string name="swipe_read">Lest</string>
+    <string name="swipe_mark_read">Marker som lest</string>
+    <string name="swipe_unread">Uleste</string>
+    <string name="swipe_mark_unread">Marker som ulest</string>
+    <string name="swipe_star">Stjernemerk</string>
+    <string name="swipe_unstar">Fjern stjerne</string>
+    <plurals name="hidden_messages">
+        <item quantity="one">%1$d skjult melding</item>
+        <item quantity="other">%1$d skjulte meldinger</item>
+    </plurals>
+    <string name="hidden_from">fra %1$s</string>
+    <string name="names_two">%1$s og %2$s</string>
+    <string name="names_three">%1$s, %2$s og %3$s</string>
+    <plurals name="names_others">
+        <item quantity="one">%1$s, %2$s og %3$d annen</item>
+        <item quantity="other">%1$s, %2$s og %3$d andre</item>
+    </plurals>
+    <string name="shows_hidden_messages">Viser de skjulte meldingene</string>
+</resources>

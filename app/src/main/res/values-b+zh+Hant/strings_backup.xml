@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">備份</string>
+    <string name="backup_export">輸出…</string>
+    <string name="backup_import">輸入…</string>
+    <string name="backup_footnote">偏好設定、帳號、簽名、地址和標籤顏色，全部存成一個檔案。不包含密碼、登入資訊和郵件。檔案未加密。</string>
+    <string name="backup_saved_as">已儲存為「%1$s」。請將它存放在安全的地方。</string>
+    <string name="backup_could_not_save">無法儲存「%1$s」：%2$s</string>
+    <string name="backup_could_not_open">無法打開：%1$s</string>
+    <string name="backup_too_large">此檔案太大，不可能是 Nimbra 設定備份。</string>
+    <string name="backup_imported">已從「%1$s」輸入。</string>
+    <string name="backup_imported_add_one">已從「%1$s」輸入。請加入 %2$s，然後再次輸入以取回其簽名。</string>
+    <string name="backup_imported_add_many">已從「%1$s」輸入。請加入 %2$s，然後再次輸入以取回其簽名。</string>
+    <string name="backup_sign_in_to">請在「設定 › 帳號」中登入 %1$s。</string>
+    <string name="backup_review_title">要取代你的設定嗎？</string>
+    <string name="backup_review_summary">你的偏好設定會變成「%1$s」中的設定。</string>
+    <string name="backup_review_summary_accounts">你的偏好設定會變成「%1$s」中的設定，%2$s 的簽名、地址和標籤顏色也一樣。</string>
+    <string name="backup_accounts_here_header">這部手機上的帳號</string>
+    <string name="backup_added_header">已加入，未登入</string>
+    <string name="backup_not_here_header">不在這部手機上</string>
+    <string name="backup_added_footnote">也會加入 %1$s（未登入）：輸入完成後請登入。</string>
+    <string name="backup_missing_one_footnote">%1$s 不在這部手機上：請加入該地址，然後再次匯入以取回其簽名。</string>
+    <string name="backup_missing_many_footnote">%1$s 不在這部手機上：請加入這些地址，然後再次匯入以取回其簽名。</string>
+    <string name="backup_replace">取代</string>
+</resources>

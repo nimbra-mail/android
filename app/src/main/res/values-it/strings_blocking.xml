@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Mittenti bloccati</string>
+    <string name="blocked_footnote">La loro posta va direttamente nell’etichetta Bloccati, segnata come letta, senza notifiche.</string>
+    <string name="blocked_how">Per bloccare qualcuno, apri un suo messaggio e scegli Blocca mittente nel menu ⋯.</string>
+    <string name="unblock">Sblocca</string>
+    <string name="unblock_address">Sblocca %1$s</string>
+    <string name="unblock_title">Sbloccare questo mittente?</string>
+    <string name="unblock_message">La posta da %1$s torna nella tua Posta in arrivo e invia notifiche. La posta già bloccata resta nell’etichetta Bloccati.</string>
+    <string name="no_address_to_block">Quel mittente non ha un indirizzo da bloccare.</string>
+    <string name="sender_blocked">%1$s è bloccato.</string>
+    <string name="sender_unblocked">%1$s è sbloccato.</string>
+</resources>

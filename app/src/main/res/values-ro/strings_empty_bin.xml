@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Golește coșul de gunoi</string>
+    <string name="empty_spam">Golește Spam</string>
+    <string name="empty_trash_question">Goliți coșul de gunoi?</string>
+    <string name="empty_spam_question">Goliți Spam?</string>
+    <string name="empty_trash_message">Tot ce este în coșul de gunoi se șterge definitiv de pe server. Acțiunea nu poate fi anulată.</string>
+    <string name="empty_spam_message">Tot ce este în Spam se șterge definitiv de pe server. Acțiunea nu poate fi anulată.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Tot ce este în coșul de gunoi se șterge definitiv de pe server, în toate cele %1$d conturi. Acțiunea nu poate fi anulată.</item>
+        <item quantity="few">Tot ce este în coșul de gunoi se șterge definitiv de pe server, în toate cele %1$d conturi. Acțiunea nu poate fi anulată.</item>
+        <item quantity="other">Tot ce este în coșul de gunoi se șterge definitiv de pe server, în toate cele %1$d de conturi. Acțiunea nu poate fi anulată.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Tot ce este în Spam se șterge definitiv de pe server, în toate cele %1$d conturi. Acțiunea nu poate fi anulată.</item>
+        <item quantity="few">Tot ce este în Spam se șterge definitiv de pe server, în toate cele %1$d conturi. Acțiunea nu poate fi anulată.</item>
+        <item quantity="other">Tot ce este în Spam se șterge definitiv de pe server, în toate cele %1$d de conturi. Acțiunea nu poate fi anulată.</item>
+    </plurals>
+    <string name="emptying_bin">Se golește %1$s…</string>
+    <string name="bin_already_empty">%1$s era deja gol.</string>
+    <string name="bin_not_emptied">%1$s nu a fost golit</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">%1$d mesaj șters definitiv din %2$s.</item>
+        <item quantity="few">%1$d mesaje șterse definitiv din %2$s.</item>
+        <item quantity="other">%1$d de mesaje șterse definitiv din %2$s.</item>
+    </plurals>
+</resources>

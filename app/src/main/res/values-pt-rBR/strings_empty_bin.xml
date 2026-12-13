@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Esvaziar Lixeira</string>
+    <string name="empty_spam">Esvaziar Spam</string>
+    <string name="empty_trash_question">Esvaziar a Lixeira?</string>
+    <string name="empty_spam_question">Esvaziar o Spam?</string>
+    <string name="empty_trash_message">Tudo na Lixeira é excluído do servidor para sempre. Não é possível desfazer.</string>
+    <string name="empty_spam_message">Tudo no Spam é excluído do servidor para sempre. Não é possível desfazer.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Tudo na Lixeira é excluído do servidor para sempre, em %1$d conta. Não é possível desfazer.</item>
+        <item quantity="many">Tudo na Lixeira é excluído do servidor para sempre, nas %1$d contas. Não é possível desfazer.</item>
+        <item quantity="other">Tudo na Lixeira é excluído do servidor para sempre, nas %1$d contas. Não é possível desfazer.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Tudo no Spam é excluído do servidor para sempre, em %1$d conta. Não é possível desfazer.</item>
+        <item quantity="many">Tudo no Spam é excluído do servidor para sempre, nas %1$d contas. Não é possível desfazer.</item>
+        <item quantity="other">Tudo no Spam é excluído do servidor para sempre, nas %1$d contas. Não é possível desfazer.</item>
+    </plurals>
+    <string name="emptying_bin">Esvaziando: %1$s…</string>
+    <string name="bin_already_empty">%1$s: já estava vazio.</string>
+    <string name="bin_not_emptied">%1$s não foi esvaziado</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">%2$s: %1$d mensagem excluída para sempre.</item>
+        <item quantity="many">%2$s: %1$d mensagens excluídas para sempre.</item>
+        <item quantity="other">%2$s: %1$d mensagens excluídas para sempre.</item>
+    </plurals>
+</resources>

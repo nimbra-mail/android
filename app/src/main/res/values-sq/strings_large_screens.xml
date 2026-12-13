@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Fshih shiritin anësor</string>
+    <string name="show_sidebar">Shfaq shiritin anësor</string>
+    <string name="hide_sidebar_and_list">Fshih shiritin anësor dhe listën</string>
+    <string name="back_to_inbox">Kthehu te Kutia hyrëse</string>
+    <string name="previous_thread">Biseda e mëparshme</string>
+    <string name="next_thread">Biseda e radhës</string>
+    <string name="mark_all_as_read">Shëno të gjitha si të lexuara</string>
+    <string name="reply_to">Përgjigju te %1$s</string>
+    <string name="hide_list">Fshih listën</string>
+    <string name="show_list">Shfaq listën</string>
+    <string name="welcome_subtitle_tablet">Nimbra hyn përmes ofruesit tuaj. Posta juaj mbetet në këtë tablet, e enkriptuar.</string>
+    <string name="keyboard_file">Skedari</string>
+    <string name="keyboard_message">Mesazhi</string>
+    <string name="keyboard_mailbox">Kutia postare</string>
+    <string name="mark_as_read">Shëno si të lexuar</string>
+    <string name="check_for_new_mail">Kontrollo për postë të re</string>
+</resources>

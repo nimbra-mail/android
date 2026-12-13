@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Tunnisteet</string>
+    <string name="move_to">Siirrä</string>
+    <string name="no_labels_yet">Sinulla ei ole vielä tunnisteita.</string>
+    <string name="nowhere_to_move">Tätä ei voi vielä siirtää minnekään.</string>
+    <string name="new_label">Uusi tunniste</string>
+    <string name="new_folder">Uusi kansio</string>
+    <string name="labels_belong_to">Tunnisteet kuuluvat tilille %1$s. Sijoita tunniste toisen alle muodolla ”Yläkohta/Alakohta”.</string>
+    <string name="folders_belong_to">Kansiot kuuluvat tilille %1$s. Sijoita kansio toisen alle muodolla ”Yläkohta/Alakohta”.</string>
+    <string name="edit_label">Muokkaa tunnistetta</string>
+    <string name="edit_folder">Muokkaa kansiota</string>
+    <string name="label_name">Tunnisteen nimi</string>
+    <string name="folder_name">Kansion nimi</string>
+    <string name="nest_under_header">SIJOITA KOHTEEN ALLE</string>
+    <string name="top_level">Ylin taso</string>
+    <string name="cancel">Peruuta</string>
+    <string name="create">Luo</string>
+    <string name="save">Tallenna</string>
+    <string name="label_in">Kohteessa %1$s</string>
+    <string name="renamed_in_gmail">Nimetty uudelleen ja siirretty myös Gmailissa.</string>
+    <string name="renamed_on_server">Nimetty uudelleen ja siirretty myös sähköpostipalvelimellasi.</string>
+    <string name="label_inside_moves">%1$s, sen sisällä oleva tunniste, siirtyy mukana taitettuna tai avattuna. %2$s</string>
+    <string name="folder_inside_moves">%1$s, sen sisällä oleva kansio, siirtyy mukana taitettuna tai avattuna. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">Sen sisällä oleva %1$d tunniste siirtyy mukana taitettuna tai avattuna. %2$s</item>
+        <item quantity="other">Sen sisällä olevat %1$d tunnistetta siirtyvät mukana taitettuina tai avattuina. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">Sen sisällä oleva %1$d kansio siirtyy mukana taitettuna tai avattuna. %2$s</item>
+        <item quantity="other">Sen sisällä olevat %1$d kansiota siirtyvät mukana taitettuina tai avattuina. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Luotu myös Gmailiin.</string>
+    <string name="made_on_server">Luotu myös sähköpostipalvelimellesi.</string>
+    <string name="made_in_gmail_inside">Luotu myös Gmailiin, kohteen %1$s sisälle.</string>
+    <string name="made_on_server_inside">Luotu myös sähköpostipalvelimellesi, kohteen %1$s sisälle.</string>
+    <string name="goes_on_conversation">Se lisätään tähän keskusteluun. %1$s</string>
+    <string name="delete_label_title">Poistetaanko ”%1$s”?</string>
+    <string name="delete_label">Poista tunniste</string>
+    <string name="delete_folder">Poista kansio</string>
+    <string name="delete_label_gmail">Tunniste poistetaan Gmailista. Viestit, joissa se oli, pysyvät paikallaan.</string>
+    <string name="delete_label_jmap">Tunniste poistetaan sähköpostipalvelimeltasi. Viestit, joissa se oli, pysyvät paikallaan.</string>
+    <string name="delete_folder_server">Kansio poistetaan sähköpostipalvelimeltasi. Siinä olleet viestit pysyvät paikallaan.</string>
+    <string name="label_edit_ellipsis">Muokkaa…</string>
+    <string name="new_label_inside">Uusi tunniste tämän alle…</string>
+    <string name="new_folder_inside">Uusi kansio tämän sisään…</string>
+    <string name="delete_label_ellipsis">Poista tunniste…</string>
+    <string name="delete_folder_ellipsis">Poista kansio…</string>
+    <string name="labels_fold_footnote">Nuoli taittaa tunnisteen sisällä olevat tunnisteet. Paina tunnistetta pitkään muokataksesi sitä, sijoittaaksesi sen toisen alle tai luodaksesi tunnisteen sen sisälle.</string>
+    <string name="folders_fold_footnote">Nuoli taittaa kansion sisällä olevat kansiot. Paina kansiota pitkään muokataksesi sitä, sijoittaaksesi sen toisen alle tai luodaksesi kansion sen sisälle.</string>
+    <string name="labels_hold_footnote">Paina tunnistetta pitkään muokataksesi sitä, sijoittaaksesi sen toisen alle tai luodaksesi tunnisteen sen sisälle.</string>
+    <string name="folders_hold_footnote">Paina kansiota pitkään muokataksesi sitä, sijoittaaksesi sen toisen alle tai luodaksesi kansion sen sisälle.</string>
+    <string name="label_folded">Taitettu</string>
+    <string name="label_open">Avaa</string>
+    <string name="label_fold">Taita</string>
+    <string name="label_unfold">Avaa</string>
+    <string name="label_created">Luotu ”%1$s”.</string>
+    <string name="moved_to_label">Siirretty kohteeseen ”%1$s”.</string>
+    <string name="label_deleted">Tunniste poistettiin. Viestit, joissa se oli, ovat yhä tallessa.</string>
+    <string name="folder_deleted">Kansio poistettiin. Siinä olleet viestit ovat yhä tallessa.</string>
+    <string name="undo">Kumoa</string>
+</resources>

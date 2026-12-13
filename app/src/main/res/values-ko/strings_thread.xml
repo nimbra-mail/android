@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message">메시지</string>
+    <string name="untitled">제목 없음</string>
+    <string name="sender_me">나</string>
+    <string name="you">나</string>
+    <plurals name="message_count">
+        <item quantity="other">메시지 %1$d개</item>
+    </plurals>
+    <string name="names_and_count">%1$s · %2$s</string>
+    <string name="to_recipients">받는 사람: %1$s</string>
+    <plurals name="to_recipients_and_more">
+        <item quantity="other">받는 사람: %1$s 외 %2$d명</item>
+    </plurals>
+    <string name="shows_whole_message">전체 메시지를 표시합니다</string>
+    <string name="fold">접기</string>
+    <string name="open">열기</string>
+    <string name="shows_details">세부 사항을 표시합니다</string>
+    <string name="hides_details">세부 사항을 가립니다</string>
+    <string name="no_content">내용 없음</string>
+    <string name="could_not_load_message">이 메시지를 불러올 수 없습니다.</string>
+    <string name="try_again">다시 시도</string>
+    <string name="loading_message">메시지 불러오는 중</string>
+    <string name="hide">가리기</string>
+    <plurals name="aside_not_in_trash">
+        <item quantity="other">휴지통에 없는 메시지 %1$d개</item>
+    </plurals>
+    <plurals name="aside_not_in_spam">
+        <item quantity="other">스팸에 없는 메시지 %1$d개</item>
+    </plurals>
+    <plurals name="aside_deleted">
+        <item quantity="other">삭제된 메시지 %1$d개</item>
+    </plurals>
+    <plurals name="aside_in_spam">
+        <item quantity="other">스팸에 있는 메시지 %1$d개</item>
+    </plurals>
+    <plurals name="aside_in_trash_or_spam">
+        <item quantity="other">휴지통 또는 스팸에 있는 메시지 %1$d개</item>
+    </plurals>
+    <string name="detail_from">보낸 사람</string>
+    <string name="detail_to">받는 사람</string>
+    <string name="detail_cc">참조</string>
+    <string name="detail_bcc">숨은 참조</string>
+    <string name="detail_reply_to">회신 주소</string>
+    <string name="detail_date">날짜</string>
+    <string name="detail_you">(나)</string>
+    <string name="copy_address">주소 복사</string>
+    <string name="image">이미지</string>
+    <string name="image_alt">이미지: %1$s</string>
+    <string name="remote_images_hidden">개인 정보 보호를 위해 원격 이미지를 숨겼습니다.</string>
+    <string name="reader_images_hidden">읽기 도우미에서 이미지를 숨겼습니다.</string>
+    <string name="reader_images_shown">읽기 도우미에서 이미지를 표시합니다.</string>
+    <string name="show_images">이미지 보기</string>
+    <string name="hide_images">이미지 숨기기</string>
+    <string name="load_images">이미지 불러오기</string>
+    <string name="this_message_only">이 메시지만</string>
+    <string name="always_from">%1$s 항상 허용</string>
+    <string name="has_attachments">첨부 파일 있음</string>
+    <string name="opens_the_file">파일을 엽니다</string>
+    <string name="open_file">열기</string>
+    <string name="add_to_calendar">캘린더에 추가</string>
+    <string name="adds_event_to_calendar">캘린더에 이벤트를 추가합니다</string>
+    <string name="share">공유</string>
+    <string name="attachment">첨부 파일</string>
+    <string name="attachment_not_opened">첨부 파일을 열 수 없습니다.</string>
+    <string name="no_app_for_file">이 휴대전화에 이 파일을 열 수 있는 앱이 없습니다.</string>
+    <string name="star">별표</string>
+    <string name="unstar">별표 해제</string>
+    <string name="reply">답장</string>
+    <string name="reply_all">전체 답장</string>
+    <string name="forward">전달</string>
+    <string name="forward_as_attachment">첨부 파일로 전달</string>
+    <string name="mark_as_unread">읽지 않음으로 표시</string>
+    <string name="label_action">라벨</string>
+    <string name="remove_star">별표 제거</string>
+    <string name="block_sender">발신자 차단</string>
+    <string name="unblock_sender">발신자 차단 해제</string>
+    <string name="switch_to_reader">읽기 도우미로 전환</string>
+    <string name="switch_to_original">원본으로 전환</string>
+    <string name="unsubscribe">구독 취소</string>
+    <string name="move_to_inbox">받은 편지함으로 이동</string>
+    <string name="open_in_gmail">Gmail에서 열기</string>
+    <string name="move_to_trash">휴지통으로 이동</string>
+    <string name="delete_forever">영구적으로 삭제</string>
+    <string name="snooze">다시 알림</string>
+    <string name="open_in_browser">브라우저에서 열기</string>
+    <string name="copy_link">링크 복사</string>
+    <string name="open_host">%1$s 열기</string>
+    <string name="opens_host_to_unsubscribe">구독을 취소하려면 브라우저에서 %1$s을(를) 엽니다.</string>
+    <string name="invalid_unsubscribe">이 메일링 리스트의 구독 취소 주소가 유효하지 않습니다.</string>
+    <string name="delete_forever_title">영구적으로 삭제하겠습니까?</string>
+    <string name="delete_forever_message">서버에서 영구적으로 삭제됩니다. 이 작업은 실행 취소할 수 없습니다.</string>
+    <string name="continue_word">계속</string>
+    <string name="one_more_permission">권한이 하나 더 필요합니다</string>
+    <string name="full_access_message">영구적으로 삭제하려면 Google의 전체 메일 접근 권한이 필요합니다. Nimbra는 필요할 때까지 이 권한을 요청하지 않습니다. 허용하기 전에는 아무것도 삭제되지 않습니다.</string>
+    <string name="marked_done">완료로 표시됨</string>
+    <string name="moved_to_trash">휴지통으로 이동됨</string>
+    <string name="reported_as_spam">스팸으로 신고됨</string>
+    <string name="restored">복원됨</string>
+    <string name="moved_to_inbox">받은 편지함으로 이동됨</string>
+    <string name="deleted_forever">영구적으로 삭제됨</string>
+    <string name="snoozed_until">%1$s까지 다시 알림 설정됨</string>
+    <string name="reminder_if_nobody_replies">답장이 없으면 %1$s에 리마인더</string>
+    <string name="swipe_done">완료</string>
+    <string name="swipe_mark_done">완료로 표시</string>
+    <string name="swipe_snooze">다시 알림</string>
+    <string name="swipe_snooze_more">다시 알림…</string>
+    <string name="swipe_trash">휴지통</string>
+    <string name="swipe_inbox">받은 편지함</string>
+    <string name="swipe_read">읽음</string>
+    <string name="swipe_mark_read">읽음으로 표시</string>
+    <string name="swipe_unread">읽지 않음</string>
+    <string name="swipe_mark_unread">읽지 않음으로 표시</string>
+    <string name="swipe_star">별표</string>
+    <string name="swipe_unstar">별표 해제</string>
+    <plurals name="hidden_messages">
+        <item quantity="other">숨겨진 메시지 %1$d개</item>
+    </plurals>
+    <string name="hidden_from">보낸 사람: %1$s</string>
+    <string name="names_two">%1$s 및 %2$s</string>
+    <string name="names_three">%1$s, %2$s 및 %3$s</string>
+    <plurals name="names_others">
+        <item quantity="other">%1$s, %2$s 외 %3$d명</item>
+    </plurals>
+    <string name="shows_hidden_messages">숨겨진 메시지를 표시합니다</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Συνδέστε τα εισερχόμενα</string>
+    <string name="connect_your_inbox_word">εισερχόμενα</string>
+    <string name="welcome_subtitle">Το Nimbra συνδέεται μέσω του παρόχου σας. Η αλληλογραφία σας μένει σε αυτό το τηλέφωνο, κρυπτογραφημένη.</string>
+    <string name="continue_with_google">Συνέχεια με Google</string>
+    <string name="continue_with_microsoft">Συνέχεια με Microsoft</string>
+    <string name="use_another_address">Χρήση άλλης διεύθυνσης</string>
+    <string name="private_by_default">Ιδιωτικό από προεπιλογή. Χωρίς διαφημίσεις, χωρίς παρακολούθηση.</string>
+    <string name="inbox">Εισερχόμενα</string>
+    <string name="split_primary">Κύρια</string>
+    <string name="split_updates">Ενημερώσεις</string>
+    <string name="split_promotions">Προωθήσεις</string>
+    <string name="split_social">Κοινωνικά</string>
+    <string name="yesterday">Χθες</string>
+    <string name="unread">Μη αναγνωσμένο</string>
+    <string name="unknown_sender">Άγνωστος αποστολέας</string>
+    <string name="no_subject">(χωρίς θέμα)</string>
+    <string name="back">Πίσω</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Αποσυνδεδεμένος</string>
+    <string name="error_title_not_configured">Η σύνδεση δεν έχει ρυθμιστεί</string>
+    <string name="error_title_offline">Είστε εκτός σύνδεσης</string>
+    <string name="error_title_failed">Δεν πέτυχε</string>
+    <string name="error_signed_out">Αυτός ο λογαριασμός αποσυνδέθηκε. Συνδεθείτε ξανά για να συνεχίσετε να λαμβάνετε αλληλογραφία.</string>
+    <string name="error_offline">Είστε εκτός σύνδεσης. Το Nimbra δείχνει ό,τι υπάρχει σε αυτό το τηλέφωνο και ενημερώνεται όταν επανέλθει η σύνδεση.</string>
+    <string name="error_not_found">Δεν υπάρχει πια εκεί.</string>
+    <string name="error_history_expired">Το γραμματοκιβώτιο καταγράφεται ξανά.</string>
+    <string name="error_needs_full_access">Η οριστική διαγραφή χρειάζεται ακόμη μία άδεια από τη Google.</string>
+    <string name="error_busy">Η υπηρεσία αλληλογραφίας σας είναι απασχολημένη αυτή τη στιγμή. Δοκιμάστε ξανά σε ένα λεπτό.</string>
+    <string name="error_secret_store">Το Nimbra δεν μπόρεσε να διαβάσει τον ασφαλή χώρο αποθήκευσής του. Ξεκλειδώστε το τηλέφωνο και δοκιμάστε ξανά.</string>
+    <string name="error_needs_consent">Συνδεθείτε ξανά σε αυτόν τον λογαριασμό για να λαμβάνετε τη νέα αλληλογραφία μόλις φτάνει.</string>
+    <string name="error_unsupported">Αυτός ο λογαριασμός δεν μπορεί να το κάνει αυτό.</string>
+    <string name="error_failed">Κάτι πήγε στραβά. Δοκιμάστε ξανά.</string>
+    <string name="sign_in_google_not_set_up">Η σύνδεση με Google δεν έχει ρυθμιστεί σε αυτή την έκδοση του Nimbra.</string>
+    <string name="sign_in_microsoft_not_set_up">Η σύνδεση με Microsoft δεν έχει ρυθμιστεί σε αυτή την έκδοση του Nimbra.</string>
+    <string name="sign_in_page_failed">Δεν ήταν δυνατό να ανοίξει η σελίδα σύνδεσης. Δοκιμάστε ξανά.</string>
+    <string name="still_opening">Το Nimbra ανοίγει ακόμη. Δοκιμάστε ξανά.</string>
+</resources>

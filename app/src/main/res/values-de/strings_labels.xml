@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Labels</string>
+    <string name="move_to">Verschieben nach</string>
+    <string name="no_labels_yet">Du hast noch keine Labels.</string>
+    <string name="nowhere_to_move">Noch kein Ziel zum Verschieben.</string>
+    <string name="new_label">Neues Label</string>
+    <string name="new_folder">Neuer Ordner</string>
+    <string name="labels_belong_to">Labels gehören zu %1$s. Nutze „Eltern/Kind“, um eines zu verschachteln.</string>
+    <string name="folders_belong_to">Ordner gehören zu %1$s. Nutze „Eltern/Kind“, um einen zu verschachteln.</string>
+    <string name="edit_label">Label bearbeiten</string>
+    <string name="edit_folder">Ordner bearbeiten</string>
+    <string name="label_name">Name des Labels</string>
+    <string name="folder_name">Ordnername</string>
+    <string name="nest_under_header">VERSCHACHTELN UNTER</string>
+    <string name="top_level">Oberste Ebene</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="create">Erstellen</string>
+    <string name="save">Speichern</string>
+    <string name="label_in">In %1$s</string>
+    <string name="renamed_in_gmail">Wird auch in Gmail umbenannt und verschoben.</string>
+    <string name="renamed_on_server">Wird auch auf deinem Mailserver umbenannt und verschoben.</string>
+    <string name="label_inside_moves">%1$s, das Label darin, wird komplett mitverschoben. %2$s</string>
+    <string name="folder_inside_moves">%1$s, der Ordner darin, wird komplett mitverschoben. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">Das Label darin wird komplett mitverschoben. %1$d</item>
+        <item quantity="other">Die %1$d Labels darin werden komplett mitverschoben. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">Der Ordner darin wird komplett mitverschoben. %1$d</item>
+        <item quantity="other">Die %1$d Ordner darin werden komplett mitverschoben. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Wird auch in Gmail angelegt.</string>
+    <string name="made_on_server">Wird auch auf deinem Mailserver angelegt.</string>
+    <string name="made_in_gmail_inside">Wird auch in Gmail angelegt, in %1$s.</string>
+    <string name="made_on_server_inside">Wird auch auf deinem Mailserver angelegt, in %1$s.</string>
+    <string name="goes_on_conversation">Es wird dieser Konversation hinzugefügt. %1$s</string>
+    <string name="delete_label_title">„%1$s“ löschen?</string>
+    <string name="delete_label">Label löschen</string>
+    <string name="delete_folder">Ordner löschen</string>
+    <string name="delete_label_gmail">Das Label wird aus Gmail entfernt. Die E-Mails damit bleiben, wo sie sind.</string>
+    <string name="delete_label_jmap">Das Label wird von deinem Mailserver entfernt. Die E-Mails damit bleiben, wo sie sind.</string>
+    <string name="delete_folder_server">Der Ordner wird von deinem Mailserver entfernt. Die E-Mails darin bleiben, wo sie sind.</string>
+    <string name="label_edit_ellipsis">Bearbeiten …</string>
+    <string name="new_label_inside">Neues Label darin …</string>
+    <string name="new_folder_inside">Neuer Ordner darin …</string>
+    <string name="delete_label_ellipsis">Label löschen …</string>
+    <string name="delete_folder_ellipsis">Ordner löschen …</string>
+    <string name="labels_fold_footnote">Der Pfeil klappt die Labels in einem Label ein. Halte ein Label gedrückt, um es zu bearbeiten, zu verschachteln oder ein Label darin anzulegen.</string>
+    <string name="folders_fold_footnote">Der Pfeil klappt die Ordner in einem Ordner ein. Halte einen Ordner gedrückt, um ihn zu bearbeiten, zu verschachteln oder einen Ordner darin anzulegen.</string>
+    <string name="labels_hold_footnote">Halte ein Label gedrückt, um es zu bearbeiten, zu verschachteln oder ein Label darin anzulegen.</string>
+    <string name="folders_hold_footnote">Halte einen Ordner gedrückt, um ihn zu bearbeiten, zu verschachteln oder einen Ordner darin anzulegen.</string>
+    <string name="label_folded">Eingeklappt</string>
+    <string name="label_open">Öffnen</string>
+    <string name="label_fold">Einklappen</string>
+    <string name="label_unfold">Ausklappen</string>
+    <string name="label_created">„%1$s“ erstellt.</string>
+    <string name="moved_to_label">Nach „%1$s“ verschoben.</string>
+    <string name="label_deleted">Label gelöscht. Die E-Mails damit sind noch da.</string>
+    <string name="folder_deleted">Ordner gelöscht. Die E-Mails darin sind noch da.</string>
+    <string name="undo">Rückgängig</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Skrýt postranní panel</string>
+    <string name="show_sidebar">Zobrazit postranní panel</string>
+    <string name="hide_sidebar_and_list">Skrýt postranní panel a seznam</string>
+    <string name="back_to_inbox">Zpět do doručené pošty</string>
+    <string name="previous_thread">Předchozí vlákno</string>
+    <string name="next_thread">Další vlákno</string>
+    <string name="mark_all_as_read">Označit vše jako přečtené</string>
+    <string name="reply_to">Odpovědět: %1$s</string>
+    <string name="hide_list">Skrýt seznam</string>
+    <string name="show_list">Zobrazit seznam</string>
+    <string name="welcome_subtitle_tablet">Nimbra se přihlašuje u tvého poskytovatele. Tvá pošta zůstane v tomto tabletu, zašifrovaná.</string>
+    <string name="keyboard_file">Soubor</string>
+    <string name="keyboard_message">Zpráva</string>
+    <string name="keyboard_mailbox">Schránka</string>
+    <string name="mark_as_read">Označit jako přečtené</string>
+    <string name="check_for_new_mail">Kontrolovat novou poštu</string>
+</resources>

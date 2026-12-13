@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">メールボックス</string>
+    <string name="compose">作成</string>
+    <string name="search">検索</string>
+</resources>

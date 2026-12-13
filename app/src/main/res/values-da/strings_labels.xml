@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Etiketter</string>
+    <string name="move_to">Flyt til</string>
+    <string name="no_labels_yet">Du har ingen etiketter endnu.</string>
+    <string name="nowhere_to_move">Der er ikke noget sted at flytte dette til endnu.</string>
+    <string name="new_label">Ny etiket</string>
+    <string name="new_folder">Ny mappe</string>
+    <string name="labels_belong_to">Etiketter hører til %1$s. Brug “Forælder/Barn” for at placere en under en anden.</string>
+    <string name="folders_belong_to">Mapper hører til %1$s. Brug “Forælder/Barn” for at placere en under en anden.</string>
+    <string name="edit_label">Rediger etiket</string>
+    <string name="edit_folder">Rediger mappe</string>
+    <string name="label_name">Etiketnavn</string>
+    <string name="folder_name">Mappenavn</string>
+    <string name="nest_under_header">PLACER UNDER</string>
+    <string name="top_level">Øverste niveau</string>
+    <string name="cancel">Annuller</string>
+    <string name="create">Opret</string>
+    <string name="save">Gem</string>
+    <string name="label_in">I %1$s</string>
+    <string name="renamed_in_gmail">Også omdøbt og flyttet i Gmail.</string>
+    <string name="renamed_on_server">Også omdøbt og flyttet på din mailserver.</string>
+    <string name="label_inside_moves">%1$s, etiketten i den, flytter med, foldet eller ej. %2$s</string>
+    <string name="folder_inside_moves">%1$s, mappen i den, flytter med, foldet eller ej. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">Den %1$d etiket i den flytter med, foldet eller ej. %2$s</item>
+        <item quantity="other">De %1$d etiketter i den flytter med, foldet eller ej. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">Den %1$d mappe i den flytter med, foldet eller ej. %2$s</item>
+        <item quantity="other">De %1$d mapper i den flytter med, foldet eller ej. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Også oprettet i Gmail.</string>
+    <string name="made_on_server">Også oprettet på din mailserver.</string>
+    <string name="made_in_gmail_inside">Også oprettet i Gmail, i %1$s.</string>
+    <string name="made_on_server_inside">Også oprettet på din mailserver, i %1$s.</string>
+    <string name="goes_on_conversation">Den sættes på denne samtale. %1$s</string>
+    <string name="delete_label_title">Slet “%1$s”?</string>
+    <string name="delete_label">Slet etiket</string>
+    <string name="delete_folder">Slet mappe</string>
+    <string name="delete_label_gmail">Etiketten fjernes fra Gmail. Mailen, den sad på, bliver, hvor den er.</string>
+    <string name="delete_label_jmap">Etiketten fjernes fra din mailserver. Mailen, den sad på, bliver, hvor den er.</string>
+    <string name="delete_folder_server">Mappen fjernes fra din mailserver. Mailen, der lå i den, bliver, hvor den er.</string>
+    <string name="label_edit_ellipsis">Rediger…</string>
+    <string name="new_label_inside">Ny etiket heri…</string>
+    <string name="new_folder_inside">Ny mappe heri…</string>
+    <string name="delete_label_ellipsis">Slet etiket…</string>
+    <string name="delete_folder_ellipsis">Slet mappe…</string>
+    <string name="labels_fold_footnote">Pilen folder etiketterne i en etiket sammen. Hold fingeren på en etiket for at redigere den, placere den under en anden eller lave en etiket i den.</string>
+    <string name="folders_fold_footnote">Pilen folder mapperne i en mappe sammen. Hold fingeren på en mappe for at redigere den, placere den under en anden eller lave en mappe i den.</string>
+    <string name="labels_hold_footnote">Hold fingeren på en etiket for at redigere den, placere den under en anden eller lave en etiket i den.</string>
+    <string name="folders_hold_footnote">Hold fingeren på en mappe for at redigere den, placere den under en anden eller lave en mappe i den.</string>
+    <string name="label_folded">Foldet sammen</string>
+    <string name="label_open">Åbn</string>
+    <string name="label_fold">Fold sammen</string>
+    <string name="label_unfold">Fold ud</string>
+    <string name="label_created">“%1$s” er oprettet.</string>
+    <string name="moved_to_label">Flyttet til “%1$s”.</string>
+    <string name="label_deleted">Etiketten er slettet. Mailen, den sad på, er der stadig.</string>
+    <string name="folder_deleted">Mappen er slettet. Mailen, der lå i den, er der stadig.</string>
+    <string name="undo">Fortryd</string>
+</resources>

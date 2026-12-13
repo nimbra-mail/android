@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message">Mesazhi</string>
+    <string name="untitled">Pa titull</string>
+    <string name="sender_me">Unë</string>
+    <string name="you">ju</string>
+    <plurals name="message_count">
+        <item quantity="one">%1$d mesazh</item>
+        <item quantity="other">%1$d mesazhe</item>
+    </plurals>
+    <string name="names_and_count">%1$s · %2$s</string>
+    <string name="to_recipients">për %1$s</string>
+    <plurals name="to_recipients_and_more">
+        <item quantity="one">për %1$s dhe %2$d tjetër</item>
+        <item quantity="other">për %1$s dhe %2$d të tjerë</item>
+    </plurals>
+    <string name="shows_whole_message">Shfaq të gjithë mesazhin</string>
+    <string name="fold">Palos</string>
+    <string name="open">Hap</string>
+    <string name="shows_details">Shfaq detajet</string>
+    <string name="hides_details">Fsheh detajet</string>
+    <string name="no_content">Pa përmbajtje</string>
+    <string name="could_not_load_message">Ky mesazh nuk u ngarkua dot.</string>
+    <string name="try_again">Provo përsëri</string>
+    <string name="loading_message">Po ngarkohet mesazhi</string>
+    <string name="hide">Fshih</string>
+    <plurals name="aside_not_in_trash">
+        <item quantity="one">%1$d mesazh jashtë Koshit</item>
+        <item quantity="other">%1$d mesazhe jashtë Koshit</item>
+    </plurals>
+    <plurals name="aside_not_in_spam">
+        <item quantity="one">%1$d mesazh jashtë Spam</item>
+        <item quantity="other">%1$d mesazhe jashtë Spam</item>
+    </plurals>
+    <plurals name="aside_deleted">
+        <item quantity="one">%1$d mesazh i fshirë</item>
+        <item quantity="other">%1$d mesazhe të fshira</item>
+    </plurals>
+    <plurals name="aside_in_spam">
+        <item quantity="one">%1$d mesazh në Spam</item>
+        <item quantity="other">%1$d mesazhe në Spam</item>
+    </plurals>
+    <plurals name="aside_in_trash_or_spam">
+        <item quantity="one">%1$d mesazh në Kosh ose në Spam</item>
+        <item quantity="other">%1$d mesazhe në Kosh ose në Spam</item>
+    </plurals>
+    <string name="detail_from">Nga</string>
+    <string name="detail_to">Për</string>
+    <string name="detail_cc">Cc</string>
+    <string name="detail_bcc">Bcc</string>
+    <string name="detail_reply_to">Përgjigje te</string>
+    <string name="detail_date">Data</string>
+    <string name="detail_you">(ju)</string>
+    <string name="copy_address">Kopjo adresën</string>
+    <string name="image">Imazh</string>
+    <string name="image_alt">Imazh: %1$s</string>
+    <string name="remote_images_hidden">Imazhet e largëta janë fshehur për të mbrojtur privatësinë tuaj.</string>
+    <string name="reader_images_hidden">Imazhet janë fshehur në pamjen e leximit.</string>
+    <string name="reader_images_shown">Imazhet shfaqen në pamjen e leximit.</string>
+    <string name="show_images">Shfaq imazhet</string>
+    <string name="hide_images">Fshih imazhet</string>
+    <string name="load_images">Ngarko imazhet</string>
+    <string name="this_message_only">Vetëm ky mesazh</string>
+    <string name="always_from">Gjithmonë nga %1$s</string>
+    <string name="has_attachments">Ka bashkëngjitje</string>
+    <string name="opens_the_file">Hap skedarin</string>
+    <string name="open_file">Hap</string>
+    <string name="add_to_calendar">Shto në kalendar</string>
+    <string name="adds_event_to_calendar">Shton ngjarjen në kalendarin tuaj</string>
+    <string name="share">Ndaj</string>
+    <string name="attachment">Bashkëngjitje</string>
+    <string name="attachment_not_opened">Bashkëngjitja nuk u hap dot.</string>
+    <string name="no_app_for_file">Asnjë aplikacion në këtë telefon nuk e hap këtë skedar.</string>
+    <string name="star">Vendos yll</string>
+    <string name="unstar">Pa yll</string>
+    <string name="reply">Përgjigju</string>
+    <string name="reply_all">Përgjigju të gjithëve</string>
+    <string name="forward">Përcill</string>
+    <string name="forward_as_attachment">Përcill si bashkëngjitje</string>
+    <string name="mark_as_unread">Shëno si të palexuar</string>
+    <string name="label_action">Etiketë</string>
+    <string name="remove_star">Hiq yllin</string>
+    <string name="block_sender">Blloko dërguesin</string>
+    <string name="unblock_sender">Zhblloko dërguesin</string>
+    <string name="switch_to_reader">Kalo te pamja e leximit</string>
+    <string name="switch_to_original">Kalo te origjinali</string>
+    <string name="unsubscribe">Çabonohu</string>
+    <string name="move_to_inbox">Zhvendos te Kutia hyrëse</string>
+    <string name="open_in_gmail">Hap në Gmail</string>
+    <string name="move_to_trash">Zhvendos në kosh</string>
+    <string name="delete_forever">Fshi përgjithmonë</string>
+    <string name="snooze">Shtyj</string>
+    <string name="open_in_browser">Hap në shfletues</string>
+    <string name="copy_link">Kopjo lidhjen</string>
+    <string name="open_host">Hap %1$s</string>
+    <string name="opens_host_to_unsubscribe">Hap %1$s në shfletues për t’u çabonuar.</string>
+    <string name="invalid_unsubscribe">Adresa e çabonimit e kësaj liste nuk është e vlefshme.</string>
+    <string name="delete_forever_title">Të fshihet përgjithmonë?</string>
+    <string name="delete_forever_message">Fshihet nga serveri përgjithmonë. Ky veprim nuk mund të zhbëhet.</string>
+    <string name="continue_word">Vazhdo</string>
+    <string name="one_more_permission">Edhe një leje</string>
+    <string name="full_access_message">Fshirja përgjithmonë kërkon qasje të plotë në postën e Google, të cilën Nimbra nuk e kërkon derisa të duhet. Asgjë nuk fshihet derisa ta lejoni.</string>
+    <string name="marked_done">U shënua si e kryer</string>
+    <string name="moved_to_trash">U zhvendos në kosh</string>
+    <string name="reported_as_spam">U raportua si spam</string>
+    <string name="restored">U rikthye</string>
+    <string name="moved_to_inbox">U zhvendos te kutia hyrëse</string>
+    <string name="deleted_forever">U fshi përgjithmonë</string>
+    <string name="snoozed_until">E shtyrë deri më %1$s</string>
+    <string name="reminder_if_nobody_replies">Kujtesë për %1$s nëse askush nuk përgjigjet</string>
+    <string name="swipe_done">Kryer</string>
+    <string name="swipe_mark_done">Shëno si të kryer</string>
+    <string name="swipe_snooze">Shtyj</string>
+    <string name="swipe_snooze_more">Shtyj…</string>
+    <string name="swipe_trash">Kosh</string>
+    <string name="swipe_inbox">Kutia hyrëse</string>
+    <string name="swipe_read">Lexuar</string>
+    <string name="swipe_mark_read">Shëno si të lexuar</string>
+    <string name="swipe_unread">Palexuar</string>
+    <string name="swipe_mark_unread">Shëno si të palexuar</string>
+    <string name="swipe_star">Vendos yll</string>
+    <string name="swipe_unstar">Pa yll</string>
+    <plurals name="hidden_messages">
+        <item quantity="one">%1$d mesazh i fshehur</item>
+        <item quantity="other">%1$d mesazhe të fshehura</item>
+    </plurals>
+    <string name="hidden_from">nga %1$s</string>
+    <string name="names_two">%1$s dhe %2$s</string>
+    <string name="names_three">%1$s, %2$s dhe %3$s</string>
+    <plurals name="names_others">
+        <item quantity="one">%1$s, %2$s dhe %3$d tjetër</item>
+        <item quantity="other">%1$s, %2$s dhe %3$d të tjerë</item>
+    </plurals>
+    <string name="shows_hidden_messages">Shfaq mesazhet e fshehura</string>
+</resources>

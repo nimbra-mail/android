@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Připoj svou schránku</string>
+    <string name="connect_your_inbox_word">schránku</string>
+    <string name="welcome_subtitle">Nimbra se přihlašuje u tvého poskytovatele. Tvá pošta zůstane v tomto telefonu, zašifrovaná.</string>
+    <string name="continue_with_google">Pokračovat přes Google</string>
+    <string name="continue_with_microsoft">Pokračovat přes Microsoft</string>
+    <string name="use_another_address">Použít jinou adresu</string>
+    <string name="private_by_default">Soukromé už od začátku. Žádné reklamy, žádné sledování.</string>
+    <string name="inbox">Doručená pošta</string>
+    <string name="split_primary">Primární</string>
+    <string name="split_updates">Aktualizace</string>
+    <string name="split_promotions">Promo akce</string>
+    <string name="split_social">Sociální sítě</string>
+    <string name="yesterday">Včera</string>
+    <string name="unread">Nepřečtené</string>
+    <string name="unknown_sender">Neznámý odesílatel</string>
+    <string name="no_subject">(bez předmětu)</string>
+    <string name="back">Zpět</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Odhlášeno</string>
+    <string name="error_title_not_configured">Přihlášení není nastavené</string>
+    <string name="error_title_offline">Jsi offline</string>
+    <string name="error_title_failed">To nevyšlo</string>
+    <string name="error_signed_out">Tento účet byl odhlášen. Přihlas se znovu, ať ti pošta dál chodí.</string>
+    <string name="error_offline">Jsi offline. Nimbra ukazuje, co je v tomto telefonu, a až budeš zpět, vše dožene.</string>
+    <string name="error_not_found">Už tam není.</string>
+    <string name="error_history_expired">Schránka se znovu načítá.</string>
+    <string name="error_needs_full_access">Trvalé mazání potřebuje od Googlu ještě jedno oprávnění.</string>
+    <string name="error_busy">Tvá poštovní služba je teď vytížená. Zkus to za minutu znovu.</string>
+    <string name="error_secret_store">Nimbra nemohla přečíst své zabezpečené úložiště. Odemkni telefon a zkus to znovu.</string>
+    <string name="error_needs_consent">Přihlas se k tomuto účtu znovu a nová pošta ti bude chodit hned, jak dorazí.</string>
+    <string name="error_unsupported">Tento účet to neumí.</string>
+    <string name="error_failed">Něco se pokazilo. Zkus to znovu.</string>
+    <string name="sign_in_google_not_set_up">Přihlášení přes Google není v tomto sestavení Nimbry nastavené.</string>
+    <string name="sign_in_microsoft_not_set_up">Přihlášení přes Microsoft není v tomto sestavení Nimbry nastavené.</string>
+    <string name="sign_in_page_failed">Přihlašovací stránku nešlo otevřít. Zkus to znovu.</string>
+    <string name="still_opening">Nimbra se ještě otevírá. Zkus to znovu.</string>
+</resources>

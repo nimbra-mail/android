@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select">Auswählen</string>
+    <string name="select_conversations">Konversationen auswählen</string>
+    <plurals name="selected_count">
+        <item quantity="one">%d ausgewählt</item>
+        <item quantity="other">%d ausgewählt</item>
+    </plurals>
+    <string name="select_all">Alle auswählen</string>
+    <string name="deselect_all">Auswahl aufheben</string>
+    <string name="selection_actions">Aktionen für ausgewählte Konversationen</string>
+    <string name="progress">Fortschritt</string>
+    <plurals name="delete_many_forever_title">
+        <item quantity="one">%d endgültig löschen?</item>
+        <item quantity="other">%d endgültig löschen?</item>
+    </plurals>
+    <string name="delete_many_forever_message">Sie werden endgültig vom Server gelöscht. Das kann nicht rückgängig gemacht werden.</string>
+    <plurals name="selected_the_first">
+        <item quantity="one">Die erste %d ausgewählt.</item>
+        <item quantity="other">Die ersten %d ausgewählt.</item>
+    </plurals>
+    <plurals name="bulk_undoing">
+        <item quantity="one">Wird für %d rückgängig gemacht …</item>
+        <item quantity="other">Wird für %d rückgängig gemacht …</item>
+    </plurals>
+    <plurals name="bulk_marking_done">
+        <item quantity="one">%d wird als erledigt markiert …</item>
+        <item quantity="other">%d werden als erledigt markiert …</item>
+    </plurals>
+    <plurals name="bulk_moving_to_trash">
+        <item quantity="one">%d wird in den Papierkorb gelegt …</item>
+        <item quantity="other">%d werden in den Papierkorb gelegt …</item>
+    </plurals>
+    <plurals name="bulk_reporting_spam">
+        <item quantity="one">%d wird als Spam gemeldet …</item>
+        <item quantity="other">%d werden als Spam gemeldet …</item>
+    </plurals>
+    <plurals name="bulk_marking_read">
+        <item quantity="one">%d wird als gelesen markiert …</item>
+        <item quantity="other">%d werden als gelesen markiert …</item>
+    </plurals>
+    <plurals name="bulk_marking_unread">
+        <item quantity="one">%d wird als ungelesen markiert …</item>
+        <item quantity="other">%d werden als ungelesen markiert …</item>
+    </plurals>
+    <plurals name="bulk_starring">
+        <item quantity="one">%d wird mit Stern markiert …</item>
+        <item quantity="other">%d werden mit Stern markiert …</item>
+    </plurals>
+    <plurals name="bulk_unstarring">
+        <item quantity="one">Stern wird von %d entfernt …</item>
+        <item quantity="other">Stern wird von %d entfernt …</item>
+    </plurals>
+    <plurals name="bulk_restoring">
+        <item quantity="one">%d wird wiederhergestellt …</item>
+        <item quantity="other">%d werden wiederhergestellt …</item>
+    </plurals>
+    <plurals name="bulk_moving_to_inbox">
+        <item quantity="one">%d wird in den Posteingang verschoben …</item>
+        <item quantity="other">%d werden in den Posteingang verschoben …</item>
+    </plurals>
+    <plurals name="bulk_labelling">
+        <item quantity="one">%1$d wird mit „%2$s“ gelabelt …</item>
+        <item quantity="other">%1$d werden mit „%2$s“ gelabelt …</item>
+    </plurals>
+    <plurals name="bulk_unlabelling">
+        <item quantity="one">„%2$s“ wird von %1$d entfernt …</item>
+        <item quantity="other">„%2$s“ wird von %1$d entfernt …</item>
+    </plurals>
+    <plurals name="bulk_moving_to_label">
+        <item quantity="one">%1$d wird nach „%2$s“ verschoben …</item>
+        <item quantity="other">%1$d werden nach „%2$s“ verschoben …</item>
+    </plurals>
+    <plurals name="bulk_snoozing">
+        <item quantity="one">%d wird zurückgestellt …</item>
+        <item quantity="other">%d werden zurückgestellt …</item>
+    </plurals>
+    <plurals name="bulk_marked_done">
+        <item quantity="one">%d als erledigt markiert</item>
+        <item quantity="other">%d als erledigt markiert</item>
+    </plurals>
+    <plurals name="bulk_moved_to_trash">
+        <item quantity="one">%d in den Papierkorb gelegt</item>
+        <item quantity="other">%d in den Papierkorb gelegt</item>
+    </plurals>
+    <plurals name="bulk_reported_spam">
+        <item quantity="one">%d als Spam gemeldet</item>
+        <item quantity="other">%d als Spam gemeldet</item>
+    </plurals>
+    <plurals name="bulk_marked_read">
+        <item quantity="one">%d als gelesen markiert</item>
+        <item quantity="other">%d als gelesen markiert</item>
+    </plurals>
+    <plurals name="bulk_marked_unread">
+        <item quantity="one">%d als ungelesen markiert</item>
+        <item quantity="other">%d als ungelesen markiert</item>
+    </plurals>
+    <plurals name="bulk_starred">
+        <item quantity="one">%d mit Stern markiert</item>
+        <item quantity="other">%d mit Stern markiert</item>
+    </plurals>
+    <plurals name="bulk_unstarred">
+        <item quantity="one">Stern von %d entfernt</item>
+        <item quantity="other">Stern von %d entfernt</item>
+    </plurals>
+    <plurals name="bulk_restored">
+        <item quantity="one">%d wiederhergestellt</item>
+        <item quantity="other">%d wiederhergestellt</item>
+    </plurals>
+    <plurals name="bulk_moved_to_inbox">
+        <item quantity="one">%d in den Posteingang verschoben</item>
+        <item quantity="other">%d in den Posteingang verschoben</item>
+    </plurals>
+    <plurals name="bulk_labelled">
+        <item quantity="one">%1$d mit „%2$s“ gelabelt</item>
+        <item quantity="other">%1$d mit „%2$s“ gelabelt</item>
+    </plurals>
+    <plurals name="bulk_unlabelled">
+        <item quantity="one">„%2$s“ von %1$d entfernt</item>
+        <item quantity="other">„%2$s“ von %1$d entfernt</item>
+    </plurals>
+    <plurals name="bulk_moved_to_label">
+        <item quantity="one">%1$d nach „%2$s“ verschoben</item>
+        <item quantity="other">%1$d nach „%2$s“ verschoben</item>
+    </plurals>
+    <plurals name="bulk_reminders">
+        <item quantity="one">%1$d Erinnerung für %2$s, falls niemand antwortet</item>
+        <item quantity="other">%1$d Erinnerungen für %2$s, falls niemand antwortet</item>
+    </plurals>
+    <plurals name="bulk_snoozed">
+        <item quantity="one">%1$d zurückgestellt bis %2$s</item>
+        <item quantity="other">%1$d zurückgestellt bis %2$s</item>
+    </plurals>
+    <string name="bulk_undone">Rückgängig gemacht</string>
+    <plurals name="bulk_undone_count">
+        <item quantity="one">%d rückgängig gemacht</item>
+        <item quantity="other">%d rückgängig gemacht</item>
+    </plurals>
+    <plurals name="bulk_stopped">
+        <item quantity="one">%d gestoppt, bevor sie gesendet wurde</item>
+        <item quantity="other">%d gestoppt, bevor sie gesendet wurden</item>
+    </plurals>
+    <plurals name="bulk_refused">
+        <item quantity="one">%1$d konnte nicht geändert werden: %2$s</item>
+        <item quantity="other">%1$d konnten nicht geändert werden: %2$s</item>
+    </plurals>
+    <plurals name="bulk_deleted_forever">
+        <item quantity="one">%d endgültig gelöscht</item>
+        <item quantity="other">%d endgültig gelöscht</item>
+    </plurals>
+    <plurals name="conversations_count">
+        <item quantity="one">%d Konversation</item>
+        <item quantity="other">%d Konversationen</item>
+    </plurals>
+</resources>

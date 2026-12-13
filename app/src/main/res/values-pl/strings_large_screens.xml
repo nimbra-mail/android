@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Ukryj pasek boczny</string>
+    <string name="show_sidebar">Pokaż pasek boczny</string>
+    <string name="hide_sidebar_and_list">Ukryj pasek boczny i listę</string>
+    <string name="back_to_inbox">Wróć do Odebranych</string>
+    <string name="previous_thread">Poprzedni wątek</string>
+    <string name="next_thread">Następny wątek</string>
+    <string name="mark_all_as_read">Oznacz wszystko jako przeczytane</string>
+    <string name="reply_to">Odpowiedz: %1$s</string>
+    <string name="hide_list">Ukryj listę</string>
+    <string name="show_list">Pokaż listę</string>
+    <string name="welcome_subtitle_tablet">Nimbra loguje się u twojego dostawcy. Twoja poczta zostaje na tym tablecie, zaszyfrowana.</string>
+    <string name="keyboard_file">Plik</string>
+    <string name="keyboard_message">Wiadomość</string>
+    <string name="keyboard_mailbox">Skrzynka</string>
+    <string name="mark_as_read">Oznaczaj jako przeczytane</string>
+    <string name="check_for_new_mail">Sprawdzaj nową pocztę</string>
+</resources>

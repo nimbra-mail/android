@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">계정</string>
+    <string name="all_inboxes">모든 받은 편지함</string>
+    <string name="add_account">계정 추가</string>
+    <string name="settings">설정</string>
+    <string name="more">더 보기</string>
+    <string name="show">보기</string>
+    <string name="filter_all">전체</string>
+    <string name="filter_unread">읽지 않음</string>
+    <string name="offline_overline">오프라인</string>
+    <string name="no_unread_mail">읽지 않은 메일 없음</string>
+    <string name="loading_mail">메일 불러오는 중</string>
+    <string name="pull_to_check_mail">당겨서 메일 확인</string>
+    <string name="release_to_check_mail">놓으면 메일 확인</string>
+    <string name="checking_mail">메일 확인 중</string>
+    <plurals name="n_new">
+        <item quantity="other">새 메시지 %1$d개</item>
+    </plurals>
+    <string name="up_to_date">최신 상태</string>
+    <string name="group_starred">별표 표시됨</string>
+    <string name="group_everything_else">그 외 모두</string>
+</resources>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message">İleti</string>
+    <string name="untitled">Adsız</string>
+    <string name="sender_me">Ben</string>
+    <string name="you">siz</string>
+    <plurals name="message_count">
+        <item quantity="one">%1$d ileti</item>
+        <item quantity="other">%1$d ileti</item>
+    </plurals>
+    <string name="names_and_count">%1$s · %2$s</string>
+    <string name="to_recipients">alıcı: %1$s</string>
+    <plurals name="to_recipients_and_more">
+        <item quantity="one">alıcı: %1$s ve %2$d kişi daha</item>
+        <item quantity="other">alıcı: %1$s ve %2$d kişi daha</item>
+    </plurals>
+    <string name="shows_whole_message">İletinin tamamını gösterir</string>
+    <string name="fold">Katla</string>
+    <string name="open">Aç</string>
+    <string name="shows_details">Ayrıntıları gösterir</string>
+    <string name="hides_details">Ayrıntıları gizler</string>
+    <string name="no_content">İçerik yok</string>
+    <string name="could_not_load_message">Bu ileti yüklenemedi.</string>
+    <string name="try_again">Yeniden dene</string>
+    <string name="loading_message">İleti yükleniyor</string>
+    <string name="hide">Gizle</string>
+    <plurals name="aside_not_in_trash">
+        <item quantity="one">Çöp Kutusu dışında %1$d ileti</item>
+        <item quantity="other">Çöp Kutusu dışında %1$d ileti</item>
+    </plurals>
+    <plurals name="aside_not_in_spam">
+        <item quantity="one">Spam dışında %1$d ileti</item>
+        <item quantity="other">Spam dışında %1$d ileti</item>
+    </plurals>
+    <plurals name="aside_deleted">
+        <item quantity="one">%1$d silinmiş ileti</item>
+        <item quantity="other">%1$d silinmiş ileti</item>
+    </plurals>
+    <plurals name="aside_in_spam">
+        <item quantity="one">Spam’de %1$d ileti</item>
+        <item quantity="other">Spam’de %1$d ileti</item>
+    </plurals>
+    <plurals name="aside_in_trash_or_spam">
+        <item quantity="one">Çöp Kutusu’nda veya Spam’de %1$d ileti</item>
+        <item quantity="other">Çöp Kutusu’nda veya Spam’de %1$d ileti</item>
+    </plurals>
+    <string name="detail_from">Kimden</string>
+    <string name="detail_to">Kime</string>
+    <string name="detail_cc">Bilgi</string>
+    <string name="detail_bcc">Gizli</string>
+    <string name="detail_reply_to">Yanıt adresi</string>
+    <string name="detail_date">Tarih</string>
+    <string name="detail_you">(siz)</string>
+    <string name="copy_address">Adresi kopyala</string>
+    <string name="image">Resim</string>
+    <string name="image_alt">Resim: %1$s</string>
+    <string name="remote_images_hidden">Gizliliğinizi korumak için uzak resimler gizlendi.</string>
+    <string name="reader_images_hidden">Okuyucu görünümünde resimler gizli.</string>
+    <string name="reader_images_shown">Okuyucu görünümünde resimler gösteriliyor.</string>
+    <string name="show_images">Resimleri göster</string>
+    <string name="hide_images">Resimleri gizle</string>
+    <string name="load_images">Resimleri yükle</string>
+    <string name="this_message_only">Yalnızca bu ileti</string>
+    <string name="always_from">Her zaman şu adresten: %1$s</string>
+    <string name="has_attachments">Ekleri var</string>
+    <string name="opens_the_file">Dosyayı açar</string>
+    <string name="open_file">Aç</string>
+    <string name="add_to_calendar">Takvime ekle</string>
+    <string name="adds_event_to_calendar">Etkinliği takviminize ekler</string>
+    <string name="share">Paylaş</string>
+    <string name="attachment">Ek</string>
+    <string name="attachment_not_opened">Ek açılamadı.</string>
+    <string name="no_app_for_file">Bu telefonda bu dosyayı açabilen bir uygulama yok.</string>
+    <string name="star">Yıldızla</string>
+    <string name="unstar">Yıldızı kaldır</string>
+    <string name="reply">Yanıtla</string>
+    <string name="reply_all">Tümünü yanıtla</string>
+    <string name="forward">İlet</string>
+    <string name="forward_as_attachment">Ek olarak ilet</string>
+    <string name="mark_as_unread">Okunmadı olarak işaretle</string>
+    <string name="label_action">Etiket</string>
+    <string name="remove_star">Yıldızı kaldır</string>
+    <string name="block_sender">Göndereni engelle</string>
+    <string name="unblock_sender">Gönderenin engelini kaldır</string>
+    <string name="switch_to_reader">Okuyucu görünümüne geç</string>
+    <string name="switch_to_original">Orijinale geç</string>
+    <string name="unsubscribe">Abonelikten çık</string>
+    <string name="move_to_inbox">Gelen Kutusu’na taşı</string>
+    <string name="open_in_gmail">Gmail’de aç</string>
+    <string name="move_to_trash">Çöp kutusuna taşı</string>
+    <string name="delete_forever">Kalıcı olarak sil</string>
+    <string name="snooze">Ertele</string>
+    <string name="open_in_browser">Tarayıcıda aç</string>
+    <string name="copy_link">Bağlantıyı kopyala</string>
+    <string name="open_host">Aç: %1$s</string>
+    <string name="opens_host_to_unsubscribe">Abonelikten çıkmak için %1$s adresini tarayıcınızda açar.</string>
+    <string name="invalid_unsubscribe">Bu listenin abonelikten çıkma adresi geçerli değil.</string>
+    <string name="delete_forever_title">Kalıcı olarak silinsin mi?</string>
+    <string name="delete_forever_message">Sunucudan kalıcı olarak silinir. Bu işlem geri alınamaz.</string>
+    <string name="continue_word">Devam</string>
+    <string name="one_more_permission">Bir izin daha</string>
+    <string name="full_access_message">Kalıcı silme, Google’ın tam posta erişimini gerektirir; Nimbra bu erişimi gerekene kadar istemez. Siz izin verene kadar hiçbir şey silinmez.</string>
+    <string name="marked_done">Bitti olarak işaretlendi</string>
+    <string name="moved_to_trash">Çöp kutusuna taşındı</string>
+    <string name="reported_as_spam">Spam olarak bildirildi</string>
+    <string name="restored">Geri yüklendi</string>
+    <string name="moved_to_inbox">Gelen kutusuna taşındı</string>
+    <string name="deleted_forever">Kalıcı olarak silindi</string>
+    <string name="snoozed_until">%1$s tarihine kadar ertelendi</string>
+    <string name="reminder_if_nobody_replies">Kimse yanıtlamazsa %1$s için anımsatıcı</string>
+    <string name="swipe_done">Bitti</string>
+    <string name="swipe_mark_done">Bitti olarak işaretle</string>
+    <string name="swipe_snooze">Ertele</string>
+    <string name="swipe_snooze_more">Ertele…</string>
+    <string name="swipe_trash">Çöp Kutusu</string>
+    <string name="swipe_inbox">Gelen Kutusu</string>
+    <string name="swipe_read">Okundu</string>
+    <string name="swipe_mark_read">Okundu olarak işaretle</string>
+    <string name="swipe_unread">Okunmadı</string>
+    <string name="swipe_mark_unread">Okunmadı olarak işaretle</string>
+    <string name="swipe_star">Yıldızla</string>
+    <string name="swipe_unstar">Yıldızı kaldır</string>
+    <plurals name="hidden_messages">
+        <item quantity="one">%1$d gizli ileti</item>
+        <item quantity="other">%1$d gizli ileti</item>
+    </plurals>
+    <string name="hidden_from">gönderen: %1$s</string>
+    <string name="names_two">%1$s ve %2$s</string>
+    <string name="names_three">%1$s, %2$s ve %3$s</string>
+    <plurals name="names_others">
+        <item quantity="one">%1$s, %2$s ve %3$d kişi daha</item>
+        <item quantity="other">%1$s, %2$s ve %3$d kişi daha</item>
+    </plurals>
+    <string name="shows_hidden_messages">Gizli iletileri gösterir</string>
+</resources>

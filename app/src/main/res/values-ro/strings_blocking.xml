@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Expeditori blocați</string>
+    <string name="blocked_footnote">Mesajele lor merg direct la eticheta Blocați, marcate ca citite, fără notificări.</string>
+    <string name="blocked_how">Pentru a bloca pe cineva, deschideți un mesaj de la acea persoană și alegeți Blochează expeditorul din meniul ⋯.</string>
+    <string name="unblock">Deblochează</string>
+    <string name="unblock_address">Deblochează %1$s</string>
+    <string name="unblock_title">Deblocați acest expeditor?</string>
+    <string name="unblock_message">E-mailurile de la %1$s ajung din nou în Inbox și trimit notificări. E-mailurile deja blocate rămân la eticheta Blocați.</string>
+    <string name="no_address_to_block">Acest expeditor nu are o adresă care să poată fi blocată.</string>
+    <string name="sender_blocked">%1$s este blocat.</string>
+    <string name="sender_unblocked">%1$s este deblocat.</string>
+</resources>

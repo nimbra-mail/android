@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Connectez votre boîte de réception</string>
+    <string name="connect_your_inbox_word">boîte de réception</string>
+    <string name="welcome_subtitle">Nimbra se connecte auprès de votre fournisseur. Votre courrier reste sur ce téléphone, chiffré.</string>
+    <string name="continue_with_google">Continuer avec Google</string>
+    <string name="continue_with_microsoft">Continuer avec Microsoft</string>
+    <string name="use_another_address">Utiliser une autre adresse</string>
+    <string name="private_by_default">Privé par défaut. Pas de publicité, pas de pistage.</string>
+    <string name="inbox">Boîte de réception</string>
+    <string name="split_primary">Principale</string>
+    <string name="split_updates">Notifications</string>
+    <string name="split_promotions">Promotions</string>
+    <string name="split_social">Réseaux sociaux</string>
+    <string name="yesterday">Hier</string>
+    <string name="unread">Non lus</string>
+    <string name="unknown_sender">Expéditeur inconnu</string>
+    <string name="no_subject">(sans objet)</string>
+    <string name="back">Retour</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Déconnecté</string>
+    <string name="error_title_not_configured">La connexion n’est pas configurée</string>
+    <string name="error_title_offline">Vous êtes hors ligne</string>
+    <string name="error_title_failed">Cela n’a pas fonctionné</string>
+    <string name="error_signed_out">Ce compte a été déconnecté. Reconnectez-vous pour continuer à recevoir du courrier.</string>
+    <string name="error_offline">Vous êtes hors ligne. Nimbra affiche ce qui se trouve sur ce téléphone et se met à jour à votre retour en ligne.</string>
+    <string name="error_not_found">Il n’existe plus.</string>
+    <string name="error_history_expired">La boîte aux lettres est en cours de réindexation.</string>
+    <string name="error_needs_full_access">La suppression définitive demande une autorisation de plus à Google.</string>
+    <string name="error_busy">Votre service de messagerie est occupé. Réessayez dans une minute.</string>
+    <string name="error_secret_store">Nimbra n’a pas pu lire son stockage sécurisé. Déverrouillez votre téléphone et réessayez.</string>
+    <string name="error_needs_consent">Reconnectez-vous à ce compte pour recevoir son nouveau courrier dès qu’il arrive.</string>
+    <string name="error_unsupported">Ce compte ne permet pas cette action.</string>
+    <string name="error_failed">Un problème est survenu. Réessayez.</string>
+    <string name="sign_in_google_not_set_up">La connexion avec Google n’est pas configurée dans cette version de Nimbra.</string>
+    <string name="sign_in_microsoft_not_set_up">La connexion avec Microsoft n’est pas configurée dans cette version de Nimbra.</string>
+    <string name="sign_in_page_failed">La page de connexion n’a pas pu s’ouvrir. Réessayez.</string>
+    <string name="still_opening">Nimbra est encore en cours d’ouverture. Réessayez.</string>
+</resources>

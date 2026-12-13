@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inbox_zero_title">Inbox zero.</string>
+    <string name="inbox_zero_title_word">zero.</string>
+    <string-array name="daily_lines">
+        <item>Cele mai bune idei rareori sosesc pe e-mail.</item>
+        <item>Priviți cerul. Lucrează la ceva.</item>
+        <item>Sunați pe cineva căruia de obicei îi scrieți.</item>
+        <item>Luați drumul lung până la cafea.</item>
+        <item>Urmați gândul pentru care n-ați avut timp.</item>
+        <item>Începeți prost. Reparați mai târziu.</item>
+        <item>Citiți zece pagini din ceva ce nu v-a trimis nimeni.</item>
+        <item>Mergeți până nu mai scrieți răspunsuri în gând.</item>
+        <item>Desenați înainte să explicați.</item>
+        <item>Udați plantele. Nu scriu niciodată, dar observă.</item>
+        <item>Deschideți o fereastră și nu faceți nimic un minut.</item>
+        <item>Aflați numele unui copac de pe strada dvs.</item>
+        <item>Fiți greu de găsit o vreme.</item>
+        <item>Undeva aproape, un câine ar fi încântat să vă cunoască.</item>
+        <item>Scrieți primul rând. Doar primul rând.</item>
+        <item>Învățați să faceți bine un cocktail, cu sau fără alcool.</item>
+        <item>Mergeți la înot sau măcar lângă apă.</item>
+        <item>Vorbiți cu planta dvs. Știe să asculte.</item>
+        <item>Cumpărați pâinea cea bună.</item>
+        <item>Dezabonați-vă de la ceva ce nu ajută niciodată.</item>
+        <item>Fotografiați frumos ceva obișnuit.</item>
+        <item>Aflați cum îl cheamă pe vecinul dvs.</item>
+        <item>Spuneți prost o glumă. Tot merge.</item>
+        <item>Simțiți mirosul aerului după ploaie.</item>
+        <item>Mergeți la muzeu și opriți-vă în fața unui singur lucru.</item>
+        <item>Priviți ploaia, dacă plouă.</item>
+        <item>Aflați numele unei flori înflorite din apropiere.</item>
+        <item>Citiți poezia pe care ați sărit-o la școală.</item>
+        <item>Faceți o listă de melodii pentru drumul zilnic.</item>
+        <item>Ce ați face dacă n-ar trebui să fie perfect?</item>
+        <item>Cereți o recomandare unui necunoscut.</item>
+        <item>Stați pe podea, pentru altă perspectivă.</item>
+        <item>“Nu există farmec egal cu bunătatea inimii.” Jane Austen</item>
+        <item>Lăsați geanta acasă și plimbați-vă fără țintă.</item>
+        <item>Beți un pahar cu apă. Apoi încă unul.</item>
+        <item>Lăsați pe altcineva să aleagă muzica azi.</item>
+        <item>Întrebați pe cineva cum îi merge cu adevărat.</item>
+        <item>Lăsați o oră liniștită să rămână liniștită.</item>
+        <item>Priviți cerul nopții și găsiți o planetă.</item>
+        <item>Aflați povestea din spatele numelui dvs.</item>
+        <item>Faceți puțin timp pentru nimic anume.</item>
+        <item>Faceți-i un sandviș viitorului dvs.</item>
+        <item>Faceți cafeaua pe îndelete.</item>
+        <item>Citiți despre un loc de care n-ați auzit niciodată.</item>
+        <item>Treziți-vă și nu verificați nimic timp de o oră.</item>
+        <item>Scrieți un haiku despre dimineața dvs.</item>
+        <item>“Cuprind mulțimi.” Walt Whitman</item>
+        <item>Mergeți la piață și vorbiți cu un vânzător.</item>
+        <item>Citiți ceva scris acum o sută de ani.</item>
+        <item>Lăsați o problemă nerezolvată până mâine.</item>
+        <item>Scrieți-vă o scrisoare pentru peste un an.</item>
+        <item>Faceți patul și întindeți-vă pe el, mulțumit de sine.</item>
+        <item>Observați primul miros de afară.</item>
+        <item>Întrebați-vă viitorul eu ce contează.</item>
+        <item>Observați cât drum ați făcut anul acesta.</item>
+        <item>Încercați un nou fel de pâine.</item>
+        <item>Nu planificați nimic pentru seara aceasta.</item>
+        <item>Întindeți-vă și priviți tavanul o vreme.</item>
+        <item>Cereți-i unui prieten o melodie pe care s-o ascultați.</item>
+        <item>Culcați-vă înainte să vă fie somn.</item>
+        <item>Intrați într-o librărie și cumpărați coperta preferată.</item>
+        <item>Învățați constelațiile de deasupra dvs. diseară.</item>
+        <item>Priviți un răsărit luna aceasta.</item>
+        <item>Mergeți la fereastră și faceți cu mâna nimănui.</item>
+        <item>Încercați să scrieți cu cealaltă mână.</item>
+        <item>Mergeți la marginea orașului și priviți înapoi.</item>
+        <item>Umblați desculț prin casă o seară.</item>
+        <item>Faceți ceva cu mâinile dvs. azi.</item>
+        <item>Respirați adânc de cinci ori înainte de ședință.</item>
+        <item>Priviți o lumânare timp de un minut.</item>
+        <item>Luați-vă prânzul în parc.</item>
+        <item>Stați afară până vi se răcește cafeaua.</item>
+        <item>Faceți o listă cu ce a mers bine azi.</item>
+        <item>Lăsați o floare într-un loc neașteptat.</item>
+        <item>Mulțumiți cuiva care repară lucruri.</item>
+        <item>Faceți un prânz pe care v-ar plăcea să-l împărțiți.</item>
+        <item>Spuneți-i cuiva că munca lui v-a ușurat-o pe a dvs.</item>
+        <item>Puneți un disc și ascultați fața A.</item>
+        <item>Mergeți spre casă pe altă stradă.</item>
+        <item>Vedeți un film într-un cinematograf adevărat.</item>
+        <item>Scrieți un bilet de mulțumire pe hârtie adevărată.</item>
+        <item>Întindeți-vă gâtul. V-a ținut capul toată ziua.</item>
+        <item>Îmbrățișați pe cineva care are nevoie.</item>
+        <item>Învățați să gătiți ceva de la bunici.</item>
+        <item>Spuneți-i unei pisici că se descurcă grozav. Știe deja.</item>
+        <item>Căutați luna în timpul zilei.</item>
+        <item>Faceți un singur lucru încet și cum trebuie.</item>
+        <item>Coaceți ceva și dăruiți jumătate.</item>
+        <item>Priviți apa, orice apă.</item>
+        <item>Citiți comentariile din codul dvs. vechi. Fiți blând.</item>
+        <item>Scrieți e-mailul pe care îl tot amânați, apoi trimiteți-l.</item>
+        <item>Petreceți seara cu oameni buni.</item>
+        <item>Găsiți o fântână și ascultați-o.</item>
+        <item>Mâzgăliți pe margini. Tot gândire se cheamă.</item>
+        <item>Scrieți diseară pe hârtie prima sarcină de mâine.</item>
+        <item>Citiți primul capitol din ceva nou.</item>
+        <item>Spuneți-i cuiva ce v-a învățat.</item>
+        <item>Curățați fereastra pe care o priviți cel mai des.</item>
+        <item>Încercați alt loc la masă.</item>
+        <item>Priviți norii cât ține o melodie întreagă.</item>
+        <item>Tastatura are nevoie de un pui de somn. Poate și dvs.</item>
+        <item>Citiți cu voce tare cuiva sau dvs. înșivă.</item>
+        <item>Priviți trenurile, bărcile sau avioanele.</item>
+        <item>“Bine făcut e mai bun decât bine spus.” Benjamin Franklin</item>
+        <item>“Fă-l să meargă, fă-l corect, fă-l rapid.” Kent Beck</item>
+        <item>Rezolvați integrame sau măcar încercați.</item>
+        <item>Priviți luna diseară.</item>
+        <item>Ascultați sunetul străzii dvs.</item>
+        <item>Faceți o hrănitoare pentru păsări sau găsiți una de privit.</item>
+        <item>Vizitați un prieten fără motiv.</item>
+        <item>“Mai puțin înseamnă mai mult.” Ludwig Mies van der Rohe</item>
+        <item>Fotografiați lumina din camera dvs.</item>
+        <item>Admirați un minut ceva bine făcut.</item>
+        <item>Dansați puțin. Nu e nimeni în ședința asta.</item>
+        <item>Scrieți o carte poștală și trimiteți-o.</item>
+        <item>Cumpărați un caiet pe care nu vă temeți să-l stricați.</item>
+        <item>Stați într-un loc nou și vedeți ce observați.</item>
+        <item>Fredonați în timp ce lucrați. Nu deranjează pe nimeni.</item>
+        <item>Încheiați ziua puțin mai devreme.</item>
+        <item>Ieșiți afară înainte să apună soarele.</item>
+        <item>Priviți de aproape o frunză.</item>
+        <item>Scrieți o propoziție de care să fiți mândru.</item>
+        <item>Mergeți devreme la piață și vedeți-o cum se trezește.</item>
+        <item>Scrieți trei propoziții despre ziua de azi.</item>
+        <item>Spuneți da la ceva mic și nou.</item>
+        <item>Desenați-vă mâna. Pozează oricând.</item>
+        <item>Găsiți o melodie într-o limbă pe care n-o vorbiți.</item>
+        <item>Încercați să fluierați o melodie întreagă.</item>
+        <item>Stați zece minute la soare.</item>
+        <item>Desenați din memorie harta unui loc drag.</item>
+        <item>Faceți un avion de hârtie și lansați-l o dată.</item>
+        <item>Găsiți cea mai liniștită cameră și stați în ea.</item>
+        <item>Trimiteți-i unui prieten poza unui lucru ciudat.</item>
+        <item>Petreceți timp cu cineva mai în vârstă decât dvs.</item>
+        <item>Lăsați munca la serviciu diseară.</item>
+        <item>Ieșiți la amurg și priviți cum se aprind luminile.</item>
+        <item>Sunați-vă bunicii sau pe cineva care și-i amintește.</item>
+        <item>Ascultați pe cineva spunând o poveste lungă.</item>
+        <item>Găsiți cel mai bătrân copac și salutați-l.</item>
+        <item>Prefaceți-vă că lumina din frigider e aplauze.</item>
+        <item>Priviți apusul dintr-un loc nou.</item>
+        <item>Gătiți ceva care durează toată după-amiaza.</item>
+        <item>“Odihna nu e lene.” John Lubbock</item>
+        <item>Încercați să schițați priveliștea de la fereastră.</item>
+        <item>Luați mâine un mic dejun fără grabă.</item>
+        <item>Scrieți-i unui scriitor pe care îl iubiți.</item>
+        <item>Terminați un lucru mic pe care l-ați început.</item>
+        <item>Scrieți o poezie scurtă. Nu trebuie s-o citească nimeni.</item>
+        <item>Culcați-vă diseară cu zece minute mai devreme.</item>
+        <item>Întrebați-vă ce puteți înceta să faceți.</item>
+        <item>Ridicați-vă și întindeți-vă spre tavan.</item>
+        <item>Priviți cinci minute pe fereastră.</item>
+        <item>Citiți dintr-o suflare o carte de poezii scurte.</item>
+        <item>Citiți până vi se răcește ceaiul.</item>
+        <item>Stați la geam în autobuz.</item>
+        <item>Inventați o poveste despre ziua unui necunoscut.</item>
+        <item>Intrați undeva pe lângă care ați trecut de o sută de ori.</item>
+        <item>Închideți ecranul cu zece minute mai devreme.</item>
+        <item>“Nu e de ajuns să știi; trebuie să și aplici.” Goethe</item>
+        <item>Inspirați patru timpi, expirați șase. De două ori.</item>
+        <item>Admirați un minut propria muncă.</item>
+        <item>Undeva, un capsator e mândru de dvs.</item>
+        <item>Întrebați un copil ce ar inventa.</item>
+        <item>Culcați-vă cu o carte, nu cu un ecran.</item>
+        <item>Scaunul dvs. și-ar dori câteva minute libere.</item>
+        <item>Adormiți gândindu-vă la micul dejun de mâine.</item>
+        <item>Sunați la un număr pe care nu l-ați mai sunat demult.</item>
+        <item>Ieșiți afară și găsiți trei nuanțe de verde.</item>
+        <item>Rezolvați un mic neajuns cu care trăiți.</item>
+        <item>Faceți un compliment pe care de obicei îl păstrați.</item>
+        <item>Lăsați telefonul în altă cameră timp de o oră.</item>
+        <item>Lăsați problema grea să fiarbă la o plimbare.</item>
+        <item>Cumpărați un măr de la cine l-a crescut.</item>
+        <item>Terminați cartea de pe noptieră.</item>
+        <item>Adunați pozele din telefon într-un album drag.</item>
+        <item>Eliberați un raft de lucrurile nefolosite.</item>
+        <item>Întrebați pe cineva unde ar călători mâine.</item>
+        <item>Faceți-vă ceva cald de băut și țineți cana în mâini.</item>
+        <item>Învățați pe cineva un lucru pe care îl știți bine.</item>
+        <item>Întrebați pe cineva care e cartea lui preferată.</item>
+        <item>Întoarceți pagina. Mâine e una nouă.</item>
+        <item>“Esențialul este invizibil pentru ochi.” Saint-Exupéry</item>
+        <item>Stați cu cafeaua până o terminați.</item>
+        <item>Recitiți cartea preferată din copilărie.</item>
+        <item>Jucați un joc pe care nu l-ați mai jucat din copilărie.</item>
+        <item>Faceți o listă de melodii pentru un prieten.</item>
+        <item>Faceți turul blocului între sarcini.</item>
+        <item>Alegeți un fruct pe care nu l-ați gustat niciodată.</item>
+        <item>Faceți o grădină mică într-un ghiveci.</item>
+        <item>Urcați undeva sus și priviți în jur.</item>
+        <item>Fiți atent la o masă de la început până la sfârșit.</item>
+        <item>Lăsați o recenzie frumoasă unui loc mic și drag.</item>
+        <item>Odihniți-vă ochii un minut. Serios.</item>
+        <item>Priviți oameni jucând un joc pe care nu-l știți.</item>
+        <item>Ascuțiți un creion și folosiți-l.</item>
+        <item>Găsiți cea mai frumoasă priveliște din cartier.</item>
+        <item>Aflați unde e cea mai apropiată brutărie.</item>
+        <item>Răsfățați-vă cu stiloul cel elegant.</item>
+        <item>Dați o a doua viață unui lucru vechi.</item>
+        <item>Notați cum a fost ziua de azi.</item>
+        <item>Luminați camera diseară cu ceva cald.</item>
+        <item>Plimbați-vă și numărați câinii.</item>
+        <item>Învățați un truc cu cărți de joc.</item>
+        <item>“Nu toți cei care rătăcesc sunt pierduți.” J.R.R. Tolkien</item>
+        <item>Inbox zero. Mulțimea aplaudă discret.</item>
+        <item>Puneți de un ceai pentru altcineva.</item>
+        <item>Găsiți un colț liniștit și faceți-l al dvs.</item>
+        <item>Vizitați locul unde mergeați în copilărie.</item>
+        <item>Lăsați după-amiaza să treacă încet.</item>
+        <item>Petreceți o oră reparând ceva cu mâna.</item>
+        <item>Bateți-vă singur palma, mic și demn.</item>
+        <item>Învățați un cuvânt într-o limbă pe care n-o vorbiți.</item>
+        <item>Plimbați-vă încet printr-un loc frumos.</item>
+        <item>Mergeți la bibliotecă și luați a treia carte atinsă.</item>
+        <item>Aflați numele păsării de la fereastra dvs.</item>
+        <item>Undeva, un e-mail încă vă caută. Ascundeți-vă.</item>
+        <item>Notați ce ați face cu o zi liberă.</item>
+        <item>Curățați biroul și vedeți ce vă sugerează.</item>
+        <item>Începeți o listă de cuvinte îndrăgite.</item>
+        <item>Întrebați un fost coleg ce mai face.</item>
+        <item>Plantați ierburi aromatice pe pervaz.</item>
+        <item>Întindeți-vă ca și cum n-ar fi nimeni în ședință.</item>
+        <item>Puneți o întrebare care vi se pare prea simplă.</item>
+        <item>Mâncați de prânz departe de orice ecran.</item>
+        <item>“Adoptă ritmul naturii: secretul ei e răbdarea.” Emerson</item>
+        <item>Notați o idee înainte să plece.</item>
+        <item>Faceți un ceai și chiar beți-l cald.</item>
+        <item>Notați ceva despre care v-ați schimbat părerea.</item>
+        <item>Învățați să împăturiți perfect un lucru.</item>
+        <item>Spuneți cu voce tare pentru ce sunteți recunoscător.</item>
+        <item>Notați o întrebare la care încă nu aveți răspuns.</item>
+        <item>Zâmbiți cuiva în timpul plimbării.</item>
+        <item>Trageți un pui de somn fără să vă scuzați.</item>
+        <item>Scrieți o grijă pe hârtie. Apoi închideți caietul.</item>
+        <item>“Zilele sunt lungi, dar anii sunt scurți.” Gretchen Rubin</item>
+        <item>“Speranța e lucrul cu pene.” Emily Dickinson</item>
+        <item>Faceți o listă de melodii pentru un drum lung.</item>
+        <item>Sunați pe cineva doar ca să-i auziți vocea.</item>
+        <item>Faceți loc azi ideii unui prieten.</item>
+        <item>Stați lângă apă și lăsați-o pe ea să vorbească.</item>
+        <item>Întrebați pe cineva ce îl entuziasmează.</item>
+        <item>Faceți un plan cu un prieten și respectați-l.</item>
+        <item>Stingeți luminile și ascultați casa.</item>
+        <item>Citiți întâi ultima pagină, doar de data asta.</item>
+        <item>Lăsați un bilet într-o carte pentru următorul cititor.</item>
+        <item>Salutați pe nume persoana de la casă.</item>
+        <item>Citiți o povestire scurtă la prânz.</item>
+        <item>Lăsați-vă un bilet drăguț pentru luni.</item>
+        <item>Mergeți la mare sau visați-o cum se cuvine.</item>
+        <item>“Nu intrați în panică.” Douglas Adams</item>
+        <item>Căutați bunătatea azi. E peste tot.</item>
+        <item>Lăsați un bilet pentru cine vine după dvs.</item>
+        <item>Priviți poze vechi și amintiți-vă o zi bună.</item>
+        <item>Mergeți pe jos unde de obicei mergeți cu mașina.</item>
+        <item>Puneți melodia pe care o iubeați la șaisprezece ani.</item>
+        <item>Lăsați-vă mintea să hoinărească, intenționat.</item>
+        <item>Citiți mai puține știri azi.</item>
+        <item>Faceți-vă o promisiune pe care o puteți ține.</item>
+        <item>Ieșiți afară și simțiți temperatura.</item>
+        <item>Faceți loc în calendar pentru un prânz lung.</item>
+        <item>Spuneți nu unui singur lucru, cu blândețe.</item>
+        <item>Odihniți-vă ochii. Priviți ceva departe.</item>
+        <item>Gândiți-vă la un profesor care a contat.</item>
+        <item>Plănuiți o mică aventură pentru weekend.</item>
+        <item>Învățați o frază de încurajare în limba cuiva.</item>
+        <item>Faceți-vă biroul ceva mai al dvs.</item>
+        <item>Goliți inboxul, apoi închideți-l. A, ați făcut-o.</item>
+        <item>Aflați un lucru despre orașul în care locuiți.</item>
+        <item>Încercați ceaiul pe care nu l-ați comandat niciodată.</item>
+        <item>Scrieți-i un mulțumesc eului dvs. din trecut.</item>
+        <item>Intrați într-un magazin de bricolaj și admirați uneltele.</item>
+        <item>Rugați pe cineva să vă învețe rețeta lui.</item>
+        <item>Plimbați-vă cu bicicleta, chiar și puțin.</item>
+        <item>Mergeți undeva fără plan timp de o oră.</item>
+        <item>Gătiți ceva ce n-ați mai făcut niciodată.</item>
+        <item>Ascultați un album de la cap la coadă.</item>
+        <item>Încercați un traseu nou pentru plimbare.</item>
+        <item>Faceți un desen prost după o amintire bună.</item>
+        <item>Aflați ce e de sezon acum.</item>
+        <item>Faceți o pauză înainte să răspundeți la următorul mesaj.</item>
+        <item>Notați trei lucruri care v-au făcut să râdeți.</item>
+        <item>Faceți o listă cu ce vreți să învățați anul acesta.</item>
+        <item>Faceți o listă cu oamenii care v-au format.</item>
+        <item>Puneți lenjerie curată pe pat.</item>
+        <item>Căutați forme în nori.</item>
+        <item>Prognoza de azi: fără e-mailuri noi, gustări izolate.</item>
+        <item>Scrieți cuiva aflat departe.</item>
+        <item>Fotografiați cana preferată.</item>
+        <item>Ridicați un gunoi de pe drum.</item>
+        <item>Numărați culorile pe care le vedeți de unde stați.</item>
+        <item>Notați cel mai frumos lucru spus săptămâna aceasta.</item>
+        <item>Fiți curios. Nu e încă un citat celebru. Dați-i timp.</item>
+        <item>Sunați un prieten în timp ce vă plimbați.</item>
+        <item>Invitați pe cineva la cină.</item>
+        <item>“Lumea întreagă e o scenă.” Shakespeare</item>
+        <item>Scoateți-vă pantofii și mai stați puțin.</item>
+        <item>Cumpărați flori fără niciun motiv.</item>
+        <item>Plantați o sămânță și vedeți ce se întâmplă.</item>
+        <item>“Simplificați, simplificați.” Henry David Thoreau</item>
+        <item>Luați-vă după-amiaza liberă, dacă puteți.</item>
+        <item>Aflați care e cea mai veche clădire din apropiere.</item>
+        <item>Ați meritat un biscuit. Poate chiar doi.</item>
+        <item>Dăruiți o carte care v-a plăcut.</item>
+        <item>“Drumul de o mie de mile începe sub tălpile tale.” Lao Tse</item>
+        <item>Întrebați cum funcționează ceva și ascultați cu adevărat.</item>
+        <item>Priviți un tablou și alegeți-vă colțul preferat.</item>
+        <item>Dați un nume unui nor. Nu spuneți nimănui care.</item>
+        <item>Faceți cu mâna unui porumbel. Porumbeii adoră asta.</item>
+        <item>Plecați puțin mai devreme, ca să mergeți încet.</item>
+        <item>Citiți o hartă doar de plăcere.</item>
+        <item>Găsiți o bancă și împrumutați-o zece minute.</item>
+        <item>Învățați să spuneți mulțumesc în cinci limbi.</item>
+        <item>Faceți o oală de supă destul de mare ca s-o împărțiți.</item>
+        <item>Scrieți lista de sarcini cu creionul.</item>
+        <item>Curățați tastatura. A trecut prin multe.</item>
+        <item>Culcați-vă și chiar dormiți.</item>
+        <item>Aflați încotro bate vântul azi.</item>
+        <item>Lăsați ultima parte a zilei neplanificată.</item>
+        <item>Găsiți un deal și urcați-l.</item>
+        <item>Reparați lucrul care tot scârțâie.</item>
+        <item>Învățați un nod nou.</item>
+        <item>Priviți copacii cum își schimbă culoarea.</item>
+        <item>Cântați la duș. Tare.</item>
+        <item>Mergeți la un concert, chiar și unul mic.</item>
+        <item>Purtați șosete desperecheate. Trăiți puțin.</item>
+        <item>Aflați ce era orașul dvs. înainte să fie oraș.</item>
+        <item>Cântați o melodie la orice instrument, prost.</item>
+        <item>Întrebați-vă ce ar face ziua de azi bună.</item>
+        <item>Cereți ajutor la lucrul la care v-ați blocat.</item>
+        <item>Scrieți întâi paragraful greu.</item>
+        <item>Urcați pe scări și numărați treptele.</item>
+        <item>“Fii atent. Fii uimit. Povestește.” Mary Oliver</item>
+        <item>Aprindeți o lumânare la cină.</item>
+        <item>Priviți orizontul un minut.</item>
+        <item>Priviți ceva foarte vechi.</item>
+        <item>Faceți o listă cu locurile pe care vreți să le vedeți.</item>
+        <item>Ieșiți fără căști și ascultați.</item>
+        <item>Căutați istoria străzii dvs.</item>
+        <item>Luați drumul pitoresc, chiar dacă e mai lung.</item>
+        <item>“Rămâneți flămânzi. Rămâneți nebuni.” The Whole Earth Catalog</item>
+        <item>Faceți ordine într-un sertar. Doar unul.</item>
+        <item>Citiți ceva care vă face să râdeți.</item>
+        <item>Puneți-vă picioarele în iarbă.</item>
+        <item>Lăsați vasele să aștepte. Ieșiți afară.</item>
+        <item>Recitiți un mesaj care v-a făcut cândva să zâmbiți.</item>
+        <item>Puneți o plantă unde o vedeți de la birou.</item>
+        <item>Fiți omul care planta dvs. crede că sunteți.</item>
+        <item>Faceți patul. Și victoriile mici contează.</item>
+        <item>Împărțiți o masă cu cineva nou.</item>
+        <item>Scrieți din timp o felicitare de ziua cuiva.</item>
+        <item>Învățați numele norilor.</item>
+        <item>Ieșiți afară noaptea și ascultați.</item>
+        <item>Curățați o fereastră și bucurați-vă de priveliște.</item>
+        <item>Faceți loc unei idei care nu e urgentă.</item>
+        <item>Faceți o listă de bucurii mărunte.</item>
+        <item>Plimbați-vă fără destinație.</item>
+        <item>Undeva, o rață are o zi minunată. Alăturați-vă ei.</item>
+        <item>Gătiți-vă la cină mâncarea preferată.</item>
+        <item>Găsiți prin casă ceva ce uitaserăți că aveți.</item>
+        <item>Aflați cum se face un lucru pe care îl folosiți zilnic.</item>
+        <item>“Cea mai bună ieșire e mereu prin mijloc.” Robert Frost</item>
+        <item>Scrieți o poveste în șase cuvinte.</item>
+        <item>Faceți un duș lung și nu vă gândiți la nimic.</item>
+        <item>Învățați o scurtătură nouă. Apoi odihniți-vă.</item>
+        <item>Citiți o rețetă și imaginați-vă bucătăria.</item>
+    </string-array>
+</resources>

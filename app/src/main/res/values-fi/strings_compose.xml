@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Uusi viesti</string>
+    <string name="compose_title_reply">Vastaa</string>
+    <string name="compose_title_forward">Välitä</string>
+    <string name="compose_title_draft">Luonnos</string>
+    <string name="send">Lähetä</string>
+    <string name="compose_from">Lähettäjä</string>
+    <string name="compose_from_hint">Valitsee osoitteen, josta viesti lähetetään</string>
+    <string name="compose_to">Vastaanottaja</string>
+    <string name="compose_cc">Kopio</string>
+    <string name="compose_bcc">Piilokopio</string>
+    <string name="compose_subject">Aihe</string>
+    <string name="compose_cc_bcc">Kopiot</string>
+    <string name="show_cc_and_bcc">Näytä kopio ja piilokopio</string>
+    <string name="hide_cc_and_bcc">Piilota kopio ja piilokopio</string>
+    <string name="remove_named">Poista %1$s</string>
+    <string name="remove">Poista</string>
+    <string name="suggestions">Ehdotukset</string>
+    <string name="add_signature">Lisää allekirjoitus</string>
+    <string name="show_the_quoted_message">Näytä lainattu viesti</string>
+    <string name="signature">Allekirjoitus</string>
+    <string name="save_this_draft">Tallennetaanko luonnos?</string>
+    <string name="save_draft">Tallenna luonnos</string>
+    <string name="delete_draft">Poista luonnos</string>
+    <string name="keep_writing">Jatka kirjoittamista</string>
+    <string name="attach">Liitä</string>
+    <string name="photos">Kuvat</string>
+    <string name="files">Tiedostot</string>
+    <string name="bold">Lihavointi</string>
+    <string name="italic">Kursivointi</string>
+    <string name="underline">Alleviivaus</string>
+    <string name="bulleted_list">Luettelomerkit</string>
+    <string name="link">Linkki</string>
+    <string name="send_later">Lähetä myöhemmin</string>
+    <string name="link_hint">Liitä tai kirjoita linkki. Osoitteesta tulee sähköpostilinkki.</string>
+    <string name="remove_link">Poista linkki</string>
+    <string name="add">Lisää</string>
+    <string name="photo">Kuva</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d tiedosto</item>
+        <item quantity="other">%d tiedostoa</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d tiedosto · %2$s / 25 Mt</item>
+        <item quantity="other">%1$d tiedostoa · %2$s / 25 Mt</item>
+    </plurals>
+    <string name="attachments_limit">Liitteiden enimmäiskoko on yhteensä 25 Mt.</string>
+    <string name="no_signature">Ei allekirjoitusta</string>
+    <string name="send_later_in_an_hour">Tunnin päästä</string>
+    <string name="send_later_this_evening">Tänä iltana</string>
+    <string name="send_later_tomorrow_morning">Huomenna aamulla</string>
+    <string name="send_later_monday_morning">Maanantaiaamuna</string>
+    <string name="send_at">Lähetä</string>
+    <string name="send_later_note">Nimbra lähettää sen tästä puhelimesta silloin, tai heti kun se voi sen jälkeen. Siihen asti se odottaa luonnoksissa.</string>
+    <string name="not_sent_because">Ei lähetetty: %1$s</string>
+    <string name="sending">Lähetetään…</string>
+    <string name="message_sent">Viesti lähetetty.</string>
+    <string name="offline_sent_when_back">Olet offline-tilassa. Viesti lähtee, kun yhteys palaa.</string>
+    <string name="offline_keep_open">Olet offline-tilassa. Pidä Nimbra auki, kunnes viesti on lähetetty: sitä ei voi säilyttää tässä puhelimessa.</string>
+    <string name="may_already_be_sent">%1$s on ehkä jo lähetetty: tarkista Lähetetyt ennen kuin lähetät sen uudelleen.</string>
+    <string name="was_not_sent">%1$s jäi lähettämättä.</string>
+    <string name="not_sent_signed_out">%1$s jäi lähettämättä: sen tililtä kirjauduttiin ulos. Kirjaudu uudelleen lähettääksesi sen.</string>
+    <string name="sent_which_was_waiting">Odottanut viesti %1$s lähetettiin.</string>
+    <string name="still_being_written">%1$s oli vielä kesken, kun Nimbra lopetettiin.</string>
+    <string name="quit_before_keeping">%1$s piti lähettää myöhemmin, ja Nimbra lopetettiin ennen kuin se ehti tallentaa sen.</string>
+    <string name="it_is_in_drafts">Se on luonnoksissa.</string>
+    <string name="it_is_kept_here">Se säilytetään tässä puhelimessa.</string>
+    <string name="back_online_may_be_sent">Taas verkossa. %1$s on ehkä jo lähetetty: tarkista Lähetetyt.</string>
+    <string name="back_online_not_sent">Taas verkossa. %1$s jäi lähettämättä.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Taas verkossa. %d odottanut viesti lähetettiin.</item>
+        <item quantity="other">Taas verkossa. %d odottanutta viestiä lähetettiin.</item>
+    </plurals>
+    <string name="back_online">Taas verkossa.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">%d ajastettu viesti lähetettiin.</item>
+        <item quantity="other">%d ajastettua viestiä lähetettiin.</item>
+    </plurals>
+    <string name="scheduled_for">Ajastettu: %1$s.</string>
+    <string name="draft_gone">Luonnosta ei ole enää Gmailissa.</string>
+    <string name="finish_writing_first">Viimeistele tai sulje kirjoittamasi viesti ja napauta sitten Peru tilaus uudelleen.</string>
+    <string name="a_message">Viesti</string>
+    <string name="quoted_subject">”%1$s”</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">%d ODOTTAA</item>
+        <item quantity="other">%d ODOTTAA</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">OFFLINE · %d ODOTTAA</item>
+        <item quantity="other">OFFLINE · %d ODOTTAA</item>
+    </plurals>
+    <string name="time_to_undo">Aikaa kumota</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d sekunti</item>
+        <item quantity="other">%d sekuntia</item>
+    </plurals>
+    <string name="signature_edited">Muokattu</string>
+    <string name="reset_to_saved_signature">Palauta tallennettu allekirjoitus</string>
+    <string name="draft_deleted_elsewhere">Tämä luonnos poistettiin toisella laitteella. Jatka kirjoittamista, niin se tallennetaan uutena luonnoksena.</string>
+    <string name="draft_sent_elsewhere">Tämä viesti lähetettiin jo toisella laitteella. Jatka kirjoittamista, niin muutoksesi tallennetaan uutena luonnoksena.</string>
+</resources>

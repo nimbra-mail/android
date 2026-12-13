@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">新規メッセージ</string>
+    <string name="compose_title_reply">返信</string>
+    <string name="compose_title_forward">転送</string>
+    <string name="compose_title_draft">下書き</string>
+    <string name="send">送信</string>
+    <string name="compose_from">差出人</string>
+    <string name="compose_from_hint">送信元のアドレスを選びます</string>
+    <string name="compose_to">宛先</string>
+    <string name="compose_cc">Cc</string>
+    <string name="compose_bcc">Bcc</string>
+    <string name="compose_subject">件名</string>
+    <string name="compose_cc_bcc">Cc Bcc</string>
+    <string name="show_cc_and_bcc">CcとBccを表示</string>
+    <string name="hide_cc_and_bcc">CcとBccを隠す</string>
+    <string name="remove_named">%1$sを削除</string>
+    <string name="remove">削除</string>
+    <string name="suggestions">候補</string>
+    <string name="add_signature">署名を追加</string>
+    <string name="show_the_quoted_message">引用されたメッセージを表示</string>
+    <string name="signature">署名</string>
+    <string name="save_this_draft">この下書きを保存しますか？</string>
+    <string name="save_draft">下書きを保存</string>
+    <string name="delete_draft">下書きを削除</string>
+    <string name="keep_writing">作成を続ける</string>
+    <string name="attach">添付</string>
+    <string name="photos">写真</string>
+    <string name="files">ファイル</string>
+    <string name="bold">太字</string>
+    <string name="italic">斜体</string>
+    <string name="underline">下線</string>
+    <string name="bulleted_list">箇条書き</string>
+    <string name="link">リンク</string>
+    <string name="send_later">あとで送信</string>
+    <string name="link_hint">リンクをペーストまたは入力します。アドレスはメールのリンクになります。</string>
+    <string name="remove_link">リンクを削除</string>
+    <string name="add">追加</string>
+    <string name="photo">写真</string>
+    <plurals name="attachment_count">
+        <item quantity="other">%d個のファイル</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="other">%1$d個のファイル · 25 MB中%2$s</item>
+    </plurals>
+    <string name="attachments_limit">添付ファイルは合計25 MBまでです。</string>
+    <string name="no_signature">署名なし</string>
+    <string name="send_later_in_an_hour">1時間後</string>
+    <string name="send_later_this_evening">今晩</string>
+    <string name="send_later_tomorrow_morning">明日の朝</string>
+    <string name="send_later_monday_morning">月曜日の朝</string>
+    <string name="send_at">送信日時</string>
+    <string name="send_later_note">Nimbraはそのときにこのスマートフォンから送信します。できない場合は、その後できるだけ早く送信します。それまでは下書きで待機します。</string>
+    <string name="not_sent_because">送信されませんでした：%1$s</string>
+    <string name="sending">送信中…</string>
+    <string name="message_sent">メッセージを送信しました。</string>
+    <string name="offline_sent_when_back">オフラインです。オンラインに戻ると送信されます。</string>
+    <string name="offline_keep_open">オフラインです。送信されるまでNimbraを開いたままにしてください。このスマートフォンには保存できません。</string>
+    <string name="may_already_be_sent">%1$sはすでに送信された可能性があります。もう一度送信する前に送信済みを確認してください。</string>
+    <string name="was_not_sent">%1$sは送信されませんでした。</string>
+    <string name="not_sent_signed_out">%1$sは送信されませんでした。アカウントからサインアウトされています。送信するにはもう一度サインインしてください。</string>
+    <string name="sent_which_was_waiting">待機中だった%1$sを送信しました。</string>
+    <string name="still_being_written">%1$sはNimbraの終了時に作成中でした。</string>
+    <string name="quit_before_keeping">%1$sは後で送信する予定でしたが、保存する前にNimbraが終了しました。</string>
+    <string name="it_is_in_drafts">下書きにあります。</string>
+    <string name="it_is_kept_here">このスマートフォンに保存されています。</string>
+    <string name="back_online_may_be_sent">オンラインに戻りました。%1$sはすでに送信された可能性があります。送信済みを確認してください。</string>
+    <string name="back_online_not_sent">オンラインに戻りました。%1$sを送信できませんでした。</string>
+    <plurals name="back_online_sent">
+        <item quantity="other">オンラインに戻りました。待機中の%d件のメッセージを送信しました。</item>
+    </plurals>
+    <string name="back_online">オンラインに戻りました。</string>
+    <plurals name="scheduled_sent">
+        <item quantity="other">予約した%d件のメッセージが送信されました。</item>
+    </plurals>
+    <string name="scheduled_for">%1$sに予約しました。</string>
+    <string name="draft_gone">その下書きはGmailにもうありません。</string>
+    <string name="finish_writing_first">作成中のメッセージを完了するか閉じてから、もう一度「登録解除」をタップしてください。</string>
+    <string name="a_message">メッセージ</string>
+    <string name="quoted_subject">「%1$s」</string>
+    <plurals name="waiting_overline">
+        <item quantity="other">%d件待機中</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="other">オフライン · %d件待機中</item>
+    </plurals>
+    <string name="time_to_undo">取り消しまでの残り時間</string>
+    <plurals name="seconds_left">
+        <item quantity="other">%d秒</item>
+    </plurals>
+    <string name="signature_edited">編集済み</string>
+    <string name="reset_to_saved_signature">保存した署名に戻す</string>
+    <string name="draft_deleted_elsewhere">この下書きは別のデバイスで削除されました。入力を続けると新しい下書きとして保存されます。</string>
+    <string name="draft_sent_elsewhere">このメッセージはすでに別のデバイスから送信されました。入力を続けると、変更は新しい下書きとして保存されます。</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Verberg navigatiekolom</string>
+    <string name="show_sidebar">Toon navigatiekolom</string>
+    <string name="hide_sidebar_and_list">Verberg navigatiekolom en lijst</string>
+    <string name="back_to_inbox">Terug naar Inbox</string>
+    <string name="previous_thread">Vorig gesprek</string>
+    <string name="next_thread">Volgend gesprek</string>
+    <string name="mark_all_as_read">Markeer alles als gelezen</string>
+    <string name="reply_to">Antwoord aan %1$s</string>
+    <string name="hide_list">Verberg lijst</string>
+    <string name="show_list">Toon lijst</string>
+    <string name="welcome_subtitle_tablet">Nimbra logt in bij je provider. Je e-mail blijft versleuteld op deze tablet.</string>
+    <string name="keyboard_file">Bestand</string>
+    <string name="keyboard_message">Bericht</string>
+    <string name="keyboard_mailbox">Postbus</string>
+    <string name="mark_as_read">Markeer als gelezen</string>
+    <string name="check_for_new_mail">Haal nieuwe e-mail op</string>
+</resources>

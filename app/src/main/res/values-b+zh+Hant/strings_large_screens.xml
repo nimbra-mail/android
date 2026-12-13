@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">隱藏側邊欄</string>
+    <string name="show_sidebar">顯示側邊欄</string>
+    <string name="hide_sidebar_and_list">隱藏側邊欄和列表</string>
+    <string name="back_to_inbox">返回收件匣</string>
+    <string name="previous_thread">上一個對話</string>
+    <string name="next_thread">下一個對話</string>
+    <string name="mark_all_as_read">全部標示為已讀</string>
+    <string name="reply_to">回覆 %1$s</string>
+    <string name="hide_list">隱藏列表</string>
+    <string name="show_list">顯示列表</string>
+    <string name="welcome_subtitle_tablet">Nimbra 透過你的服務供應商登入。你的郵件會加密保存在這部平板電腦上。</string>
+    <string name="keyboard_file">檔案</string>
+    <string name="keyboard_message">郵件</string>
+    <string name="keyboard_mailbox">信箱</string>
+    <string name="mark_as_read">標示為已讀</string>
+    <string name="check_for_new_mail">收取新郵件</string>
+</resources>

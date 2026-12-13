@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Címkék</string>
+    <string name="move_to">Áthelyezés</string>
+    <string name="no_labels_yet">Még nincsenek címkéi.</string>
+    <string name="nowhere_to_move">Még nincs hová áthelyezni.</string>
+    <string name="new_label">Új címke</string>
+    <string name="new_folder">Új mappa</string>
+    <string name="labels_belong_to">A címkék ehhez a fiókhoz tartoznak: %1$s. Beágyazáshoz használja a „Szülő/Gyermek” formát.</string>
+    <string name="folders_belong_to">A mappák ehhez a fiókhoz tartoznak: %1$s. Beágyazáshoz használja a „Szülő/Gyermek” formát.</string>
+    <string name="edit_label">Címke szerkesztése</string>
+    <string name="edit_folder">Mappa szerkesztése</string>
+    <string name="label_name">Címke neve</string>
+    <string name="folder_name">Mappa neve</string>
+    <string name="nest_under_header">SZÜLŐ</string>
+    <string name="top_level">Legfelső szint</string>
+    <string name="cancel">Mégsem</string>
+    <string name="create">Létrehozás</string>
+    <string name="save">Mentés</string>
+    <string name="label_in">Helye: %1$s</string>
+    <string name="renamed_in_gmail">A Gmailben is átnevezve és áthelyezve.</string>
+    <string name="renamed_on_server">A levelezőszerveren is átnevezve és áthelyezve.</string>
+    <string name="label_inside_moves">%1$s, a benne lévő címke, mindenestül vele együtt mozog. %2$s</string>
+    <string name="folder_inside_moves">%1$s, a benne lévő mappa, mindenestül vele együtt mozog. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">A benne lévő %1$d címke mindenestül vele együtt mozog. %2$s</item>
+        <item quantity="other">A benne lévő %1$d címke mindenestül vele együtt mozog. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">A benne lévő %1$d mappa mindenestül vele együtt mozog. %2$s</item>
+        <item quantity="other">A benne lévő %1$d mappa mindenestül vele együtt mozog. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">A Gmailben is létrejön.</string>
+    <string name="made_on_server">A levelezőszerveren is létrejön.</string>
+    <string name="made_in_gmail_inside">A Gmailben is létrejön, ezen belül: %1$s.</string>
+    <string name="made_on_server_inside">A levelezőszerveren is létrejön, ezen belül: %1$s.</string>
+    <string name="goes_on_conversation">Rákerül erre a beszélgetésre. %1$s</string>
+    <string name="delete_label_title">Törli ezt: „%1$s”?</string>
+    <string name="delete_label">Címke törlése</string>
+    <string name="delete_folder">Mappa törlése</string>
+    <string name="delete_label_gmail">A címke törlődik a Gmailből. A levelek, amelyeken rajta volt, a helyükön maradnak.</string>
+    <string name="delete_label_jmap">A címke törlődik a levelezőszerverről. A levelek, amelyeken rajta volt, a helyükön maradnak.</string>
+    <string name="delete_folder_server">A mappa törlődik a levelezőszerverről. A levelek, amelyek benne voltak, a helyükön maradnak.</string>
+    <string name="label_edit_ellipsis">Szerkesztés…</string>
+    <string name="new_label_inside">Új címke ezen belül…</string>
+    <string name="new_folder_inside">Új mappa ezen belül…</string>
+    <string name="delete_label_ellipsis">Címke törlése…</string>
+    <string name="delete_folder_ellipsis">Mappa törlése…</string>
+    <string name="labels_fold_footnote">A nyíl összecsukja a címkén belüli címkéket. Egy címke szerkesztéséhez, beágyazásához vagy egy benne lévő címke létrehozásához tartsa rajta az ujját.</string>
+    <string name="folders_fold_footnote">A nyíl összecsukja a mappán belüli mappákat. Egy mappa szerkesztéséhez, beágyazásához vagy egy benne lévő mappa létrehozásához tartsa rajta az ujját.</string>
+    <string name="labels_hold_footnote">Egy címke szerkesztéséhez, beágyazásához vagy egy benne lévő címke létrehozásához tartsa rajta az ujját.</string>
+    <string name="folders_hold_footnote">Egy mappa szerkesztéséhez, beágyazásához vagy egy benne lévő mappa létrehozásához tartsa rajta az ujját.</string>
+    <string name="label_folded">Összecsukva</string>
+    <string name="label_open">Megnyitás</string>
+    <string name="label_fold">Összecsukás</string>
+    <string name="label_unfold">Kibontás</string>
+    <string name="label_created">Létrehozva: „%1$s”.</string>
+    <string name="moved_to_label">Áthelyezve ide: „%1$s”.</string>
+    <string name="label_deleted">Címke törölve. A levelek, amelyeken rajta volt, megmaradtak.</string>
+    <string name="folder_deleted">Mappa törölve. A levelek, amelyek benne voltak, megmaradtak.</string>
+    <string name="undo">Visszavonás</string>
+</resources>

@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inbox_zero_title">Inbox zero.</string>
+    <string name="inbox_zero_title_word">zero.</string>
+    <string-array name="daily_lines">
+        <item>De beste ideeën komen zelden per e-mail.</item>
+        <item>Kijk eens naar de lucht. Daar wordt aan iets gewerkt.</item>
+        <item>Bel iemand die je normaal zou mailen.</item>
+        <item>Neem de lange weg naar de koffie.</item>
+        <item>Volg de gedachte waar je geen tijd voor had.</item>
+        <item>Begin er slecht aan. Verbeteren kan later.</item>
+        <item>Lees tien bladzijden van iets wat niemand je stuurde.</item>
+        <item>Wandel tot je in je hoofd geen antwoorden meer schrijft.</item>
+        <item>Teken het voordat je het uitlegt.</item>
+        <item>Geef de planten water. Ze schrijven nooit, maar merken het wel.</item>
+        <item>Zet een raam open en doe een minuut niets.</item>
+        <item>Leer de naam van één boom in je straat.</item>
+        <item>Wees een tijdje slecht bereikbaar.</item>
+        <item>Ergens in de buurt wil een hond je graag ontmoeten.</item>
+        <item>Schrijf de eerste zin. Alleen de eerste zin.</item>
+        <item>Leer één cocktail of mocktail goed maken.</item>
+        <item>Ga zwemmen, of ga in elk geval bij het water zitten.</item>
+        <item>Praat tegen je plant. Die luistert goed.</item>
+        <item>Ga het lekkere brood kopen.</item>
+        <item>Meld je af voor één ding dat nooit helpt.</item>
+        <item>Maak een mooie foto van iets gewoons.</item>
+        <item>Leer de naam van je buren.</item>
+        <item>Vertel slecht een mop. Het werkt toch.</item>
+        <item>Ruik hoe de lucht ruikt na de regen.</item>
+        <item>Ga naar een museum en blijf voor één ding staan.</item>
+        <item>Kijk naar de regen, als die er is.</item>
+        <item>Leer de naam van een bloeiende bloem in de buurt.</item>
+        <item>Lees het gedicht dat je op school oversloeg.</item>
+        <item>Maak een mixtape voor onderweg.</item>
+        <item>Vraag je af wat je zou doen als het niet perfect hoefde.</item>
+        <item>Vraag een vreemde om een tip.</item>
+        <item>Ga op de grond zitten voor een ander uitzicht.</item>
+        <item>“Geen charme evenaart de tederheid van het hart.” Jane Austen</item>
+        <item>Laat je tas thuis en ga een eindje dwalen.</item>
+        <item>Drink een glas water. En nog een.</item>
+        <item>Laat vandaag iemand anders de muziek kiezen.</item>
+        <item>Vraag iemand hoe het deze week echt gaat.</item>
+        <item>Laat een stil uur stil blijven.</item>
+        <item>Kijk naar de sterrenhemel en vind één planeet.</item>
+        <item>Zoek uit waar je naam vandaan komt.</item>
+        <item>Maak wat tijd vrij voor niets in het bijzonder.</item>
+        <item>Maak een boterham voor je toekomstige zelf.</item>
+        <item>Zet koffie op de langzame manier.</item>
+        <item>Lees over een plek waar je nooit van hebt gehoord.</item>
+        <item>Word wakker en kijk een uur lang nergens op.</item>
+        <item>Schrijf een haiku over je ochtend.</item>
+        <item>“Ik bevat menigten.” Walt Whitman</item>
+        <item>Ga naar een markt en praat met één verkoper.</item>
+        <item>Lees iets wat honderd jaar geleden is geschreven.</item>
+        <item>Laat een probleem tot morgen onopgelost.</item>
+        <item>Schrijf een brief aan jezelf over een jaar.</item>
+        <item>Maak je bed op en ga er zelfvoldaan op liggen.</item>
+        <item>Let op het eerste wat je buiten ruikt.</item>
+        <item>Vraag je toekomstige zelf wat ertoe doet.</item>
+        <item>Zie hoe ver je dit jaar bent gekomen.</item>
+        <item>Probeer een nieuw soort brood.</item>
+        <item>Plan niets voor vanavond.</item>
+        <item>Ga liggen en kijk een tijdje naar het plafond.</item>
+        <item>Vraag een vriend welk liedje je moet horen.</item>
+        <item>Ga slapen voordat je moe bent.</item>
+        <item>Ga naar een boekwinkel en koop de mooiste kaft.</item>
+        <item>Leer de sterrenbeelden boven je vannacht.</item>
+        <item>Zie deze maand één keer de zon opkomen.</item>
+        <item>Ga naar het raam en zwaai naar niemand.</item>
+        <item>Probeer te schrijven met je andere hand.</item>
+        <item>Ga naar de rand van de stad en kijk achterom.</item>
+        <item>Loop een avond op blote voeten door het huis.</item>
+        <item>Maak vandaag iets met je handen.</item>
+        <item>Haal vijf keer diep adem voor je volgende vergadering.</item>
+        <item>Kijk een minuut naar een kaars.</item>
+        <item>Neem je lunch mee naar een park.</item>
+        <item>Zit buiten tot je koffie koud is.</item>
+        <item>Maak een lijst van wat vandaag goed ging.</item>
+        <item>Laat ergens onverwacht een bloem achter.</item>
+        <item>Bedank iemand die dingen repareert.</item>
+        <item>Maak een lunch die je trots zou delen.</item>
+        <item>Vertel iemand dat hun werk het jouwe makkelijker maakte.</item>
+        <item>Zet een plaat op en luister naar kant A.</item>
+        <item>Neem een andere straat naar huis.</item>
+        <item>Ga naar een film in een echte bioscoop.</item>
+        <item>Schrijf een bedankje op echt papier.</item>
+        <item>Rek je nek. Die houdt de hele dag je hoofd vast.</item>
+        <item>Knuffel iemand die dat kan gebruiken.</item>
+        <item>Leer één gerecht van je grootouders koken.</item>
+        <item>Zeg tegen een kat dat ze het geweldig doet. Ze weet het al.</item>
+        <item>Zoek overdag naar de maan.</item>
+        <item>Doe één ding langzaam en goed.</item>
+        <item>Bak iets en geef de helft weg.</item>
+        <item>Ga naar het water kijken, welk water dan ook.</item>
+        <item>Lees het commentaar in je eigen oude code. Wees mild.</item>
+        <item>Schrijf de e-mail die je steeds uitstelt, en verstuur hem.</item>
+        <item>Breng de avond door met goede mensen.</item>
+        <item>Zoek een fontein en luister ernaar.</item>
+        <item>Krabbel in de kantlijn. Dat telt als denken.</item>
+        <item>Schrijf vanavond de eerste taak van morgen op papier.</item>
+        <item>Lees het eerste hoofdstuk van iets nieuws.</item>
+        <item>Vertel iemand wat die je heeft geleerd.</item>
+        <item>Lap het raam waar je het vaakst uit kijkt.</item>
+        <item>Kies eens een andere plek aan tafel.</item>
+        <item>Kijk naar de wolken, één heel liedje lang.</item>
+        <item>Je toetsenbord is toe aan een dutje. Jij misschien ook.</item>
+        <item>Lees iemand voor, of jezelf.</item>
+        <item>Ga naar de treinen kijken, of de boten, of de vliegtuigen.</item>
+        <item>“Goed gedaan is beter dan goed gezegd.” Benjamin Franklin</item>
+        <item>“Laat het werken, maak het goed, maak het snel.” Kent Beck</item>
+        <item>Maak de kruiswoordpuzzel, of probeer het in elk geval.</item>
+        <item>Kijk vanavond naar de maan.</item>
+        <item>Luister naar het geluid van je eigen straat.</item>
+        <item>Maak een vogelvoederhuisje, of zoek er een om naar te kijken.</item>
+        <item>Zoek een vriend op zonder reden.</item>
+        <item>“Minder is meer.” Ludwig Mies van der Rohe</item>
+        <item>Maak een foto van het licht in je kamer.</item>
+        <item>Bewonder een minuut lang iets wat goed gemaakt is.</item>
+        <item>Doe een dansje. Er zit niemand in deze vergadering.</item>
+        <item>Schrijf een ansichtkaart en post hem.</item>
+        <item>Koop een notitieboek dat je durft te verpesten.</item>
+        <item>Ga ergens anders zitten en kijk wat je opvalt.</item>
+        <item>Neurie tijdens het werk. Niemand vindt het erg.</item>
+        <item>Stop er vandaag wat eerder mee.</item>
+        <item>Ga naar buiten voordat de zon ondergaat.</item>
+        <item>Bekijk een blad van dichtbij.</item>
+        <item>Schrijf een zin waar je trots op bent.</item>
+        <item>Ga vroeg naar de markt en zie hem wakker worden.</item>
+        <item>Schrijf drie zinnen over vandaag.</item>
+        <item>Zeg ja tegen iets kleins en nieuws.</item>
+        <item>Teken je hand. Die staat altijd klaar om te poseren.</item>
+        <item>Zoek een liedje in een taal die je niet spreekt.</item>
+        <item>Probeer een heel liedje te fluiten.</item>
+        <item>Zit tien minuten in de zon.</item>
+        <item>Teken uit je hoofd een kaart van een plek waar je van houdt.</item>
+        <item>Vouw een papieren vliegtuigje en laat het één keer vliegen.</item>
+        <item>Zoek de stilste kamer op en ga erin zitten.</item>
+        <item>App een vriend een foto van iets geks dat je zag.</item>
+        <item>Breng tijd door met iemand die ouder is dan jij.</item>
+        <item>Laat het werk vanavond op het werk.</item>
+        <item>Ga in de schemering naar buiten en zie de lichten aangaan.</item>
+        <item>Bel je grootouders, of iemand die hen nog kent.</item>
+        <item>Luister naar iemand die een lang verhaal vertelt.</item>
+        <item>Zoek de oudste boom die je kunt vinden en zeg hallo.</item>
+        <item>Doe alsof het licht in de koelkast applaus is.</item>
+        <item>Kijk naar de zonsondergang vanaf een nieuwe plek.</item>
+        <item>Maak een maaltijd die de hele middag duurt.</item>
+        <item>“Rust is geen luiheid.” John Lubbock</item>
+        <item>Probeer het uitzicht uit je raam te schetsen.</item>
+        <item>Ontbijt morgen op je gemak.</item>
+        <item>Schrijf naar een schrijver van wie je het werk geweldig vindt.</item>
+        <item>Maak één klein ding af waar je aan begon.</item>
+        <item>Schrijf een kort gedicht. Niemand hoeft het te lezen.</item>
+        <item>Ga vanavond tien minuten eerder naar bed.</item>
+        <item>Vraag je af waar je mee kunt stoppen.</item>
+        <item>Sta op en rek je uit naar het plafond.</item>
+        <item>Kijk vijf minuten uit een raam.</item>
+        <item>Lees een bundel korte gedichten in één keer uit.</item>
+        <item>Lees tot je thee koud is.</item>
+        <item>Ga in de bus bij het raam zitten.</item>
+        <item>Verzin een verhaal over de dag van een vreemde.</item>
+        <item>Ga naar een plek waar je al honderd keer langs liep.</item>
+        <item>Zet het scherm tien minuten eerder uit.</item>
+        <item>“Weten is niet genoeg; we moeten het toepassen.” Goethe</item>
+        <item>Adem vier tellen in, zes tellen uit. Twee keer.</item>
+        <item>Neem een minuut om je eigen werk te bewonderen.</item>
+        <item>Ergens is een nietmachine trots op je.</item>
+        <item>Vraag een kind wat het zou uitvinden.</item>
+        <item>Ga naar bed met een boek, niet met een scherm.</item>
+        <item>Je stoel wil graag een paar minuten vrij.</item>
+        <item>Ga naar bed met de gedachte aan het ontbijt van morgen.</item>
+        <item>Bel een nummer dat je al een tijd niet hebt gebeld.</item>
+        <item>Ga naar buiten en vind drie verschillende groenen.</item>
+        <item>Los één kleine ergernis op waarmee je leeft.</item>
+        <item>Geef een compliment dat je meestal voor je houdt.</item>
+        <item>Laat je telefoon een uur in een andere kamer.</item>
+        <item>Laat het lastige probleem sudderen tijdens een wandeling.</item>
+        <item>Koop een appel van iemand die hem zelf heeft gekweekt.</item>
+        <item>Lees het boek op je nachtkastje uit.</item>
+        <item>Zet de foto’s op je telefoon in één album waar je van houdt.</item>
+        <item>Ruim één plank op met dingen die je niet gebruikt.</item>
+        <item>Vraag iemand waar die morgen heen zou reizen.</item>
+        <item>Maak iets warms te drinken en houd het vast.</item>
+        <item>Leer iemand iets wat je goed kent.</item>
+        <item>Vraag iemand om een boekentip.</item>
+        <item>Sla de bladzijde om. Morgen is een nieuwe.</item>
+        <item>“Het wezenlijke is onzichtbaar voor de ogen.” Saint-Exupéry</item>
+        <item>Blijf bij je koffie zitten tot die op is.</item>
+        <item>Lees je lievelingsboek uit je jeugd nog eens.</item>
+        <item>Speel een spel dat je sinds je jeugd niet meer speelde.</item>
+        <item>Maak een afspeellijst voor een vriend.</item>
+        <item>Loop een blokje om tussen taken door.</item>
+        <item>Kies een vrucht die je nog nooit hebt geproefd.</item>
+        <item>Maak een piepklein tuintje in een pot.</item>
+        <item>Ga ergens hoog staan en bekijk het uitzicht.</item>
+        <item>Let op één maaltijd, van begin tot eind.</item>
+        <item>Schrijf een lieve review voor je favoriete kleine zaak.</item>
+        <item>Laat je ogen een minuut rusten. Echt.</item>
+        <item>Kijk naar mensen die een spel spelen dat je niet kent.</item>
+        <item>Slijp een potlood en gebruik het.</item>
+        <item>Zoek het mooiste uitzicht in je buurt.</item>
+        <item>Zoek uit waar de dichtstbijzijnde bakker is.</item>
+        <item>Trakteer jezelf op de mooie pen.</item>
+        <item>Geef een oud ding een tweede leven.</item>
+        <item>Schrijf op hoe vandaag voelde.</item>
+        <item>Verlicht de kamer vanavond met iets warms.</item>
+        <item>Maak een wandeling en tel de honden.</item>
+        <item>Leer een kaarttruc.</item>
+        <item>“Niet al wie dwaalt, is verloren.” J.R.R. Tolkien</item>
+        <item>Inbox zero. Het publiek reageert gematigd.</item>
+        <item>Zet water op voor iemand anders.</item>
+        <item>Zoek een rustig hoekje en maak het van jou.</item>
+        <item>Ga naar de plek waar je als kind kwam.</item>
+        <item>Laat de middag traag zijn.</item>
+        <item>Besteed een uur aan iets met de hand repareren.</item>
+        <item>Geef jezelf een kleine, waardige high five.</item>
+        <item>Leer één woord in een taal die je niet spreekt.</item>
+        <item>Wandel langzaam door iets moois.</item>
+        <item>Ga naar de bibliotheek en neem het derde boek dat je aanraakt.</item>
+        <item>Leer de naam van de vogel voor je raam.</item>
+        <item>Ergens zoekt een e-mail je nog. Verstop je.</item>
+        <item>Schrijf op wat je met een vrije dag zou doen.</item>
+        <item>Ruim je bureau op en kijk wat het je ingeeft.</item>
+        <item>Begin een lijst met woorden waar je van houdt.</item>
+        <item>Vraag een oud-collega hoe het gaat.</item>
+        <item>Zet kruiden op je vensterbank.</item>
+        <item>Rek je uit alsof er niemand in de vergadering zit.</item>
+        <item>Stel een vraag die je te simpel vindt.</item>
+        <item>Lunch zonder enig scherm.</item>
+        <item>“Volg het tempo van de natuur: haar geheim is geduld.” Emerson</item>
+        <item>Schrijf één idee op voordat het verdwijnt.</item>
+        <item>Zet thee en drink die echt warm op.</item>
+        <item>Schrijf iets op waarover je van gedachten bent veranderd.</item>
+        <item>Leer één ding perfect opvouwen.</item>
+        <item>Zeg hardop waar je dankbaar voor bent.</item>
+        <item>Schrijf een vraag op die je nog niet kunt beantwoorden.</item>
+        <item>Glimlach naar iemand tijdens je wandeling.</item>
+        <item>Doe een dutje zonder je te verontschuldigen.</item>
+        <item>Schrijf één zorg op. Sluit dan het schrift.</item>
+        <item>“De dagen zijn lang, maar de jaren zijn kort.” Gretchen Rubin</item>
+        <item>“Hoop is het ding met veren.” Emily Dickinson</item>
+        <item>Maak een lijst met liedjes voor een lange rit.</item>
+        <item>Bel iemand gewoon om even hun stem te horen.</item>
+        <item>Maak vandaag ruimte voor het idee van een vriend.</item>
+        <item>Ga bij het water zitten en laat het water praten.</item>
+        <item>Vraag iemand waar die enthousiast over is.</item>
+        <item>Maak een afspraak met een vriend en houd je eraan.</item>
+        <item>Doe de lichten uit en luister naar het huis.</item>
+        <item>Lees eerst de laatste bladzijde, alleen deze keer.</item>
+        <item>Leg een briefje in een boek voor de volgende lezer.</item>
+        <item>Groet de persoon achter de toonbank bij naam.</item>
+        <item>Lees tijdens de lunch een kort verhaal.</item>
+        <item>Laat een leuk briefje voor jezelf achter voor maandag.</item>
+        <item>Ga naar zee, of droom er goed over.</item>
+        <item>“Geen paniek.” Douglas Adams</item>
+        <item>Let vandaag op vriendelijkheid. Het is overal.</item>
+        <item>Laat een briefje achter voor wie na je komt.</item>
+        <item>Bekijk oude foto’s en denk terug aan één goede dag.</item>
+        <item>Loop ergens heen waar je normaal naartoe rijdt.</item>
+        <item>Zet het liedje op waar je op je zestiende van hield.</item>
+        <item>Laat je gedachten met opzet afdwalen.</item>
+        <item>Lees vandaag minder nieuws.</item>
+        <item>Doe jezelf een belofte die je kunt houden.</item>
+        <item>Ga naar buiten en voel de temperatuur.</item>
+        <item>Maak ruimte in je agenda voor een lange lunch.</item>
+        <item>Zeg vriendelijk nee tegen één ding.</item>
+        <item>Gun je ogen rust. Kijk naar iets in de verte.</item>
+        <item>Denk aan een leraar die ertoe deed.</item>
+        <item>Plan een klein avontuur voor het weekend.</item>
+        <item>Leer een opbeurende zin in de taal van een ander.</item>
+        <item>Maak je bureau een beetje meer van jou.</item>
+        <item>Leeg je inbox en sluit hem dan. O, dat deed je al.</item>
+        <item>Leer één ding over de stad waar je woont.</item>
+        <item>Probeer de thee die je nog nooit hebt besteld.</item>
+        <item>Schrijf een bedankje aan je vroegere zelf.</item>
+        <item>Ga naar een bouwmarkt en bewonder het gereedschap.</item>
+        <item>Vraag iemand om je een recept te leren.</item>
+        <item>Maak een fietstocht, al is het een korte.</item>
+        <item>Ga een uur ergens heen zonder plan.</item>
+        <item>Kook iets wat je nog nooit hebt gemaakt.</item>
+        <item>Luister een album van begin tot eind.</item>
+        <item>Probeer een nieuwe route voor je wandeling.</item>
+        <item>Maak een slechte tekening van een goede herinnering.</item>
+        <item>Zoek uit wat er nu in het seizoen is.</item>
+        <item>Wacht even voordat je het volgende bericht beantwoordt.</item>
+        <item>Schrijf drie dingen op waar je om moest lachen.</item>
+        <item>Schrijf op wat je dit jaar wilt leren.</item>
+        <item>Schrijf op wie jou hebben gemaakt tot wie je bent.</item>
+        <item>Leg schone lakens op het bed.</item>
+        <item>Zoek naar vormen in de wolken.</item>
+        <item>Weerbericht: geen nieuwe e-mail, hier en daar een snack.</item>
+        <item>Schrijf naar iemand ver weg.</item>
+        <item>Maak een foto van je lievelingsmok.</item>
+        <item>Raap onderweg één stuk zwerfafval op.</item>
+        <item>Tel de kleuren die je ziet vanaf waar je zit.</item>
+        <item>Schrijf het mooiste op wat iemand deze week zei.</item>
+        <item>Wees nieuwsgierig. Nog geen beroemd citaat. Geef het tijd.</item>
+        <item>Bel een vriend terwijl je wandelt.</item>
+        <item>Nodig iemand uit voor het eten.</item>
+        <item>“De hele wereld is een schouwtoneel.” Shakespeare</item>
+        <item>Doe je schoenen uit en blijf even.</item>
+        <item>Koop bloemen zonder enige reden.</item>
+        <item>Plant een zaadje en kijk wat er gebeurt.</item>
+        <item>“Vereenvoudig, vereenvoudig.” Henry David Thoreau</item>
+        <item>Neem de middag vrij, als dat kan.</item>
+        <item>Zoek uit wat het oudste gebouw bij jou in de buurt is.</item>
+        <item>Je hebt een koekje verdiend. Misschien twee.</item>
+        <item>Geef een boek weg waar je van hield.</item>
+        <item>“Een reis van duizend mijl begint met één stap.” Lao Tse</item>
+        <item>Vraag hoe iets werkt en luister echt.</item>
+        <item>Bekijk een schilderij en kies een lievelingshoekje.</item>
+        <item>Geef een wolk een naam. Vertel niemand welke.</item>
+        <item>Zwaai naar een duif. Duiven vinden dat geweldig.</item>
+        <item>Vertrek wat eerder, zodat je rustig kunt lopen.</item>
+        <item>Lees een kaart, gewoon voor de lol.</item>
+        <item>Zoek een bankje en leen het tien minuten.</item>
+        <item>Leer dankjewel zeggen in vijf talen.</item>
+        <item>Maak een pan soep die groot genoeg is om te delen.</item>
+        <item>Schrijf je takenlijst met potlood.</item>
+        <item>Maak je toetsenbord schoon. Het heeft veel meegemaakt.</item>
+        <item>Ga naar bed en slaap echt.</item>
+        <item>Kijk uit welke hoek de wind vandaag waait.</item>
+        <item>Laat het laatste stukje van de dag ongepland.</item>
+        <item>Zoek een heuvel en loop hem op.</item>
+        <item>Repareer wat al een tijd piept.</item>
+        <item>Leer een nieuwe knoop leggen.</item>
+        <item>Ga kijken hoe de bomen verkleuren.</item>
+        <item>Zing onder de douche. Luid.</item>
+        <item>Ga naar een concert, al is het een klein.</item>
+        <item>Trek sokken aan die niet bij elkaar passen. Leef een beetje.</item>
+        <item>Zoek uit wat je stad was voordat het een stad was.</item>
+        <item>Speel een liedje op welk instrument dan ook, slecht.</item>
+        <item>Vraag je af wat vandaag een goede dag zou maken.</item>
+        <item>Vraag hulp bij waar je al een tijd op vastzit.</item>
+        <item>Schrijf de moeilijke alinea eerst.</item>
+        <item>Neem de trap en tel de treden.</item>
+        <item>“Let op. Sta versteld. Vertel erover.” Mary Oliver</item>
+        <item>Steek bij het eten een kaars aan.</item>
+        <item>Kijk een minuut naar de horizon.</item>
+        <item>Ga naar iets heel ouds kijken.</item>
+        <item>Schrijf een lijst van plekken die je wilt zien.</item>
+        <item>Ga zonder koptelefoon naar buiten en luister.</item>
+        <item>Zoek de geschiedenis van je straat op.</item>
+        <item>Neem de mooie route, ook al is die langer.</item>
+        <item>“Blijf hongerig. Blijf dwaas.” The Whole Earth Catalog</item>
+        <item>Ruim één la op. Maar één.</item>
+        <item>Lees iets waar je om moet lachen.</item>
+        <item>Zet je voeten in het gras.</item>
+        <item>Laat de afwas wachten. Ga naar buiten.</item>
+        <item>Lees een bericht terug dat je ooit liet glimlachen.</item>
+        <item>Zet een plant waar je hem vanaf je bureau ziet.</item>
+        <item>Wees de persoon die je kamerplant denkt dat je bent.</item>
+        <item>Maak je bed op. Kleine overwinningen tellen.</item>
+        <item>Deel een maaltijd met iemand nieuws.</item>
+        <item>Schrijf ruim op tijd een verjaardagskaart.</item>
+        <item>Leer de namen van de wolken.</item>
+        <item>Ga ’s nachts naar buiten en luister.</item>
+        <item>Lap één raam en geniet van het uitzicht.</item>
+        <item>Maak ruimte voor een idee dat niet dringend is.</item>
+        <item>Maak een lijst van kleine geneugten.</item>
+        <item>Maak een wandeling zonder bestemming.</item>
+        <item>Ergens heeft een eend een heerlijke dag. Doe mee.</item>
+        <item>Maak je lievelingseten voor het avondeten.</item>
+        <item>Vind iets in huis waarvan je vergeten was dat je het had.</item>
+        <item>Zoek op hoe iets wat je elke dag gebruikt, wordt gemaakt.</item>
+        <item>“De beste uitweg is altijd erdoorheen.” Robert Frost</item>
+        <item>Schrijf een verhaal in zes woorden.</item>
+        <item>Neem een lange douche en denk aan niets.</item>
+        <item>Leer jezelf één nieuwe sneltoets. Rust dan uit.</item>
+        <item>Lees een recept en stel je de keuken voor.</item>
+    </string-array>
+</resources>

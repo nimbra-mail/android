@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Skjul indholdsoversigten</string>
+    <string name="show_sidebar">Vis indholdsoversigten</string>
+    <string name="hide_sidebar_and_list">Skjul indholdsoversigt og liste</string>
+    <string name="back_to_inbox">Tilbage til Indbakke</string>
+    <string name="previous_thread">Forrige tråd</string>
+    <string name="next_thread">Næste tråd</string>
+    <string name="mark_all_as_read">Marker alle som læst</string>
+    <string name="reply_to">Svar %1$s</string>
+    <string name="hide_list">Skjul listen</string>
+    <string name="show_list">Vis listen</string>
+    <string name="welcome_subtitle_tablet">Nimbra logger ind hos din udbyder. Din mail bliver på denne tablet, krypteret.</string>
+    <string name="keyboard_file">Fil</string>
+    <string name="keyboard_message">Besked</string>
+    <string name="keyboard_mailbox">Postkasse</string>
+    <string name="mark_as_read">Marker som læst</string>
+    <string name="check_for_new_mail">Tjek for ny mail</string>
+</resources>

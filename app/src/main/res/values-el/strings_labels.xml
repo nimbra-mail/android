@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Ετικέτες</string>
+    <string name="move_to">Μετακίνηση σε</string>
+    <string name="no_labels_yet">Δεν έχετε ακόμη ετικέτες.</string>
+    <string name="nowhere_to_move">Δεν υπάρχει ακόμη πού να μετακινηθεί.</string>
+    <string name="new_label">Νέα ετικέτα</string>
+    <string name="new_folder">Νέος φάκελος</string>
+    <string name="labels_belong_to">Οι ετικέτες ανήκουν στο %1$s. Χρησιμοποιήστε «Γονική/Θυγατρική» για να τοποθετήσετε μία μέσα σε άλλη.</string>
+    <string name="folders_belong_to">Οι φάκελοι ανήκουν στο %1$s. Χρησιμοποιήστε «Γονικός/Θυγατρικός» για να τοποθετήσετε έναν μέσα σε άλλον.</string>
+    <string name="edit_label">Επεξεργασία ετικέτας</string>
+    <string name="edit_folder">Επεξεργασία φακέλου</string>
+    <string name="label_name">Όνομα ετικέτας</string>
+    <string name="folder_name">Όνομα φακέλου</string>
+    <string name="nest_under_header">ΜΕΣΑ ΣΕ</string>
+    <string name="top_level">Ανώτατο επίπεδο</string>
+    <string name="cancel">Ακύρωση</string>
+    <string name="create">Δημιουργία</string>
+    <string name="save">Αποθήκευση</string>
+    <string name="label_in">Μέσα σε %1$s</string>
+    <string name="renamed_in_gmail">Μετονομάζεται και μετακινείται και στο Gmail.</string>
+    <string name="renamed_on_server">Μετονομάζεται και μετακινείται και στον διακομιστή αλληλογραφίας σας.</string>
+    <string name="label_inside_moves">Η ετικέτα «%1$s» μέσα της μετακινείται μαζί της, με τις αναδιπλώσεις της. %2$s</string>
+    <string name="folder_inside_moves">Ο φάκελος «%1$s» μέσα του μετακινείται μαζί του, με τις αναδιπλώσεις του. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">Η %1$d ετικέτα μέσα της μετακινείται μαζί της, με τις αναδιπλώσεις της. %2$s</item>
+        <item quantity="other">Οι %1$d ετικέτες μέσα της μετακινούνται μαζί της, με τις αναδιπλώσεις τους. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">Ο %1$d φάκελος μέσα του μετακινείται μαζί του, με τις αναδιπλώσεις του. %2$s</item>
+        <item quantity="other">Οι %1$d φάκελοι μέσα του μετακινούνται μαζί του, με τις αναδιπλώσεις τους. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Δημιουργείται και στο Gmail.</string>
+    <string name="made_on_server">Δημιουργείται και στον διακομιστή αλληλογραφίας σας.</string>
+    <string name="made_in_gmail_inside">Δημιουργείται και στο Gmail, μέσα σε %1$s.</string>
+    <string name="made_on_server_inside">Δημιουργείται και στον διακομιστή αλληλογραφίας σας, μέσα σε %1$s.</string>
+    <string name="goes_on_conversation">Μπαίνει σε αυτή τη συζήτηση. %1$s</string>
+    <string name="delete_label_title">Διαγραφή του «%1$s»;</string>
+    <string name="delete_label">Διαγραφή ετικέτας</string>
+    <string name="delete_folder">Διαγραφή φακέλου</string>
+    <string name="delete_label_gmail">Η ετικέτα αφαιρείται από το Gmail. Τα μηνύματα που την είχαν μένουν εκεί που είναι.</string>
+    <string name="delete_label_jmap">Η ετικέτα αφαιρείται από τον διακομιστή αλληλογραφίας σας. Τα μηνύματα που την είχαν μένουν εκεί που είναι.</string>
+    <string name="delete_folder_server">Ο φάκελος αφαιρείται από τον διακομιστή αλληλογραφίας σας. Τα μηνύματα που ήταν μέσα του μένουν εκεί που είναι.</string>
+    <string name="label_edit_ellipsis">Επεξεργασία…</string>
+    <string name="new_label_inside">Νέα ετικέτα μέσα…</string>
+    <string name="new_folder_inside">Νέος φάκελος μέσα…</string>
+    <string name="delete_label_ellipsis">Διαγραφή ετικέτας…</string>
+    <string name="delete_folder_ellipsis">Διαγραφή φακέλου…</string>
+    <string name="labels_fold_footnote">Το βέλος συμπτύσσει τις ετικέτες μέσα σε μια ετικέτα. Αγγίξτε παρατεταμένα μια ετικέτα για να την επεξεργαστείτε, να την τοποθετήσετε μέσα σε άλλη ή να δημιουργήσετε μία μέσα της.</string>
+    <string name="folders_fold_footnote">Το βέλος συμπτύσσει τους φακέλους μέσα σε έναν φάκελο. Αγγίξτε παρατεταμένα έναν φάκελο για να τον επεξεργαστείτε, να τον τοποθετήσετε μέσα σε άλλον ή να δημιουργήσετε έναν μέσα του.</string>
+    <string name="labels_hold_footnote">Αγγίξτε παρατεταμένα μια ετικέτα για να την επεξεργαστείτε, να την τοποθετήσετε μέσα σε άλλη ή να δημιουργήσετε μία μέσα της.</string>
+    <string name="folders_hold_footnote">Αγγίξτε παρατεταμένα έναν φάκελο για να τον επεξεργαστείτε, να τον τοποθετήσετε μέσα σε άλλον ή να δημιουργήσετε έναν μέσα του.</string>
+    <string name="label_folded">Συμπτυγμένη</string>
+    <string name="label_open">Άνοιγμα</string>
+    <string name="label_fold">Σύμπτυξη</string>
+    <string name="label_unfold">Ανάπτυξη</string>
+    <string name="label_created">Δημιουργήθηκε το «%1$s».</string>
+    <string name="moved_to_label">Μετακινήθηκε στο «%1$s».</string>
+    <string name="label_deleted">Η ετικέτα διαγράφηκε. Η αλληλογραφία που την είχε είναι ακόμη εκεί.</string>
+    <string name="folder_deleted">Ο φάκελος διαγράφηκε. Η αλληλογραφία που ήταν μέσα του είναι ακόμη εκεί.</string>
+    <string name="undo">Αναίρεση</string>
+</resources>

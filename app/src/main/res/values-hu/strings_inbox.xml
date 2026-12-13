@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Fiókok</string>
+    <string name="all_inboxes">Összes bejövő</string>
+    <string name="add_account">Fiók hozzáadása</string>
+    <string name="settings">Beállítások</string>
+    <string name="more">Továbbiak</string>
+    <string name="show">Mutatás</string>
+    <string name="filter_all">Összes</string>
+    <string name="filter_unread">Olvasatlan</string>
+    <string name="offline_overline">OFFLINE</string>
+    <string name="no_unread_mail">Nincs olvasatlan levél</string>
+    <string name="loading_mail">Levelek betöltése</string>
+    <string name="pull_to_check_mail">Húzza le a levelek ellenőrzéséhez</string>
+    <string name="release_to_check_mail">Engedje el a levelek ellenőrzéséhez</string>
+    <string name="checking_mail">Levelek ellenőrzése</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d új</item>
+        <item quantity="other">%1$d új</item>
+    </plurals>
+    <string name="up_to_date">Naprakész</string>
+    <string name="group_starred">CSILLAGOZOTT</string>
+    <string name="group_everything_else">MINDEN MÁS</string>
+</resources>

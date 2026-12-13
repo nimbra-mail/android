@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Ny besked</string>
+    <string name="compose_title_reply">Svar</string>
+    <string name="compose_title_forward">Videresend</string>
+    <string name="compose_title_draft">Kladde</string>
+    <string name="send">Send</string>
+    <string name="compose_from">Fra</string>
+    <string name="compose_from_hint">Vælger den adresse, den sendes fra</string>
+    <string name="compose_to">Til</string>
+    <string name="compose_cc">Cc</string>
+    <string name="compose_bcc">Bcc</string>
+    <string name="compose_subject">Emne</string>
+    <string name="compose_cc_bcc">Cc Bcc</string>
+    <string name="show_cc_and_bcc">Vis Cc og Bcc</string>
+    <string name="hide_cc_and_bcc">Skjul Cc og Bcc</string>
+    <string name="remove_named">Fjern %1$s</string>
+    <string name="remove">Fjern</string>
+    <string name="suggestions">Forslag</string>
+    <string name="add_signature">Tilføj signatur</string>
+    <string name="show_the_quoted_message">Vis den citerede besked</string>
+    <string name="signature">Signatur</string>
+    <string name="save_this_draft">Gem denne kladde?</string>
+    <string name="save_draft">Gem kladde</string>
+    <string name="delete_draft">Slet kladde</string>
+    <string name="keep_writing">Skriv videre</string>
+    <string name="attach">Vedhæft</string>
+    <string name="photos">Billeder</string>
+    <string name="files">Filer</string>
+    <string name="bold">Fed</string>
+    <string name="italic">Kursiv</string>
+    <string name="underline">Understreget</string>
+    <string name="bulleted_list">Punktopstilling</string>
+    <string name="link">Link</string>
+    <string name="send_later">Send senere</string>
+    <string name="link_hint">Indsæt eller skriv et link. En adresse bliver et maillink.</string>
+    <string name="remove_link">Fjern link</string>
+    <string name="add">Tilføj</string>
+    <string name="photo">Foto</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d fil</item>
+        <item quantity="other">%d filer</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d fil · %2$s af 25 MB</item>
+        <item quantity="other">%1$d filer · %2$s af 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">Bilag må i alt fylde 25 MB.</string>
+    <string name="no_signature">Ingen signatur</string>
+    <string name="send_later_in_an_hour">Om en time</string>
+    <string name="send_later_this_evening">I aften</string>
+    <string name="send_later_tomorrow_morning">I morgen tidlig</string>
+    <string name="send_later_monday_morning">Mandag morgen</string>
+    <string name="send_at">Send kl.</string>
+    <string name="send_later_note">Nimbra sender den fra denne telefon på det tidspunkt, eller så snart den kan køre bagefter. Indtil da venter den i Kladder.</string>
+    <string name="not_sent_because">Ikke sendt: %1$s</string>
+    <string name="sending">Sender…</string>
+    <string name="message_sent">Beskeden er sendt.</string>
+    <string name="offline_sent_when_back">Du er offline. Den sendes, når du er tilbage.</string>
+    <string name="offline_keep_open">Du er offline. Hold Nimbra åben, til den er sendt: den kan ikke gemmes på denne telefon.</string>
+    <string name="may_already_be_sent">%1$s er måske allerede sendt: tjek Sendt, før du sender den igen.</string>
+    <string name="was_not_sent">%1$s blev ikke sendt.</string>
+    <string name="not_sent_signed_out">%1$s blev ikke sendt: kontoen blev logget ud. Log ind igen for at sende den.</string>
+    <string name="sent_which_was_waiting">%1$s, som ventede, er sendt.</string>
+    <string name="still_being_written">%1$s var stadig ved at blive skrevet, da Nimbra blev afsluttet.</string>
+    <string name="quit_before_keeping">%1$s skulle sendes senere, og Nimbra blev afsluttet, før den blev gemt.</string>
+    <string name="it_is_in_drafts">Den ligger i Kladder.</string>
+    <string name="it_is_kept_here">Den gemmes på denne telefon.</string>
+    <string name="back_online_may_be_sent">Online igen. %1$s er måske allerede sendt: tjek Sendt.</string>
+    <string name="back_online_not_sent">Online igen. %1$s kunne ikke sendes.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Online igen. %d ventende besked blev sendt.</item>
+        <item quantity="other">Online igen. %d ventende beskeder blev sendt.</item>
+    </plurals>
+    <string name="back_online">Online igen.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">%d planlagt besked blev sendt.</item>
+        <item quantity="other">%d planlagte beskeder blev sendt.</item>
+    </plurals>
+    <string name="scheduled_for">Planlagt til %1$s.</string>
+    <string name="draft_gone">Den kladde findes ikke længere i Gmail.</string>
+    <string name="finish_writing_first">Gør det, du skriver, færdigt, eller luk det, og tryk så på Afmeld igen.</string>
+    <string name="a_message">En besked</string>
+    <string name="quoted_subject">“%1$s”</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">%d VENTER</item>
+        <item quantity="other">%d VENTER</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">OFFLINE · %d VENTER</item>
+        <item quantity="other">OFFLINE · %d VENTER</item>
+    </plurals>
+    <string name="time_to_undo">Tid til at fortryde</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d sekund</item>
+        <item quantity="other">%d sekunder</item>
+    </plurals>
+    <string name="signature_edited">Redigeret</string>
+    <string name="reset_to_saved_signature">Gendan den gemte signatur</string>
+    <string name="draft_deleted_elsewhere">Denne kladde blev slettet fra en anden enhed. Skriv videre for at gemme den som en ny kladde.</string>
+    <string name="draft_sent_elsewhere">Denne besked er allerede sendt fra en anden enhed. Skriv videre for at gemme dine ændringer som en ny kladde.</string>
+</resources>

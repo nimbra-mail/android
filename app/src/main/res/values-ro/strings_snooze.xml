@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">Amână până la</string>
+    <string name="snooze_later_today">Mai târziu azi</string>
+    <string name="snooze_in_three_hours">Peste trei ore</string>
+    <string name="snooze_tomorrow">Mâine</string>
+    <string name="snooze_tomorrow_evening">Mâine seară</string>
+    <string name="snooze_this_weekend">Weekendul acesta</string>
+    <string name="snooze_next_week">Săptămâna viitoare</string>
+    <string name="snooze_in_three_days">Peste trei zile</string>
+    <string name="snooze_in_a_week">Peste o săptămână</string>
+    <string name="pick_date_and_time">Alegeți data și ora</string>
+    <string name="shown">Afișat</string>
+    <string name="hidden">Ascuns</string>
+    <string name="only_if_nobody_replies">Doar dacă nu răspunde nimeni</string>
+    <string name="snooze_day">Zi</string>
+    <string name="snooze_time">Ora</string>
+    <string name="snooze_time_hint">O oră, de exemplu 16:30 sau 4:30 PM</string>
+    <string name="not_a_time">Aceasta nu este o oră.</string>
+    <string name="time_has_passed">Ora a trecut deja. Alegeți una mai târzie.</string>
+</resources>

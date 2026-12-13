@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Štítky</string>
+    <string name="move_to">Přesunout do</string>
+    <string name="no_labels_yet">Zatím nemáš žádné štítky.</string>
+    <string name="nowhere_to_move">Zatím to není kam přesunout.</string>
+    <string name="new_label">Nový štítek</string>
+    <string name="new_folder">Nová složka</string>
+    <string name="labels_belong_to">Štítky patří k účtu %1$s. Vnořený štítek vytvoříš zápisem „Nadřazený/Podřízený“.</string>
+    <string name="folders_belong_to">Složky patří k účtu %1$s. Vnořenou složku vytvoříš zápisem „Nadřazená/Podřízená“.</string>
+    <string name="edit_label">Upravit štítek</string>
+    <string name="edit_folder">Upravit složku</string>
+    <string name="label_name">Název štítku</string>
+    <string name="folder_name">Název složky</string>
+    <string name="nest_under_header">VNOŘIT POD</string>
+    <string name="top_level">Nejvyšší úroveň</string>
+    <string name="cancel">Zrušit</string>
+    <string name="create">Vytvořit</string>
+    <string name="save">Uložit</string>
+    <string name="label_in">Umístění: %1$s</string>
+    <string name="renamed_in_gmail">Přejmenuje a přesune se i v Gmailu.</string>
+    <string name="renamed_on_server">Přejmenuje a přesune se i na tvém poštovním serveru.</string>
+    <string name="label_inside_moves">Vnořený štítek %1$s se přesune s ním, i se sbalením. %2$s</string>
+    <string name="folder_inside_moves">Vnořená složka %1$s se přesune s ní, i se sbalením. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">%1$d vnořený štítek se přesune s ním, i se sbalením. %2$s</item>
+        <item quantity="few">%1$d vnořené štítky se přesunou s ním, i se sbalením. %2$s</item>
+        <item quantity="many">%1$d vnořeného štítku se přesune s ním, i se sbalením. %2$s</item>
+        <item quantity="other">%1$d vnořených štítků se přesune s ním, i se sbalením. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">%1$d vnořená složka se přesune s ní, i se sbalením. %2$s</item>
+        <item quantity="few">%1$d vnořené složky se přesunou s ní, i se sbalením. %2$s</item>
+        <item quantity="many">%1$d vnořené složky se přesune s ní, i se sbalením. %2$s</item>
+        <item quantity="other">%1$d vnořených složek se přesune s ní, i se sbalením. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Vytvoří se i v Gmailu.</string>
+    <string name="made_on_server">Vytvoří se i na tvém poštovním serveru.</string>
+    <string name="made_in_gmail_inside">Vytvoří se i v Gmailu, ve štítku %1$s.</string>
+    <string name="made_on_server_inside">Vytvoří se i na tvém poštovním serveru, ve složce %1$s.</string>
+    <string name="goes_on_conversation">Přidá se k této konverzaci. %1$s</string>
+    <string name="delete_label_title">Smazat „%1$s“?</string>
+    <string name="delete_label">Smazat štítek</string>
+    <string name="delete_folder">Smazat složku</string>
+    <string name="delete_label_gmail">Štítek se z Gmailu odstraní. Pošta, která ho měla, zůstane, kde je.</string>
+    <string name="delete_label_jmap">Štítek se odstraní z tvého poštovního serveru. Pošta, která ho měla, zůstane, kde je.</string>
+    <string name="delete_folder_server">Složka se odstraní z tvého poštovního serveru. Pošta, která v ní byla, zůstane, kde je.</string>
+    <string name="label_edit_ellipsis">Upravit…</string>
+    <string name="new_label_inside">Nový vnořený štítek…</string>
+    <string name="new_folder_inside">Nová podsložka…</string>
+    <string name="delete_label_ellipsis">Smazat štítek…</string>
+    <string name="delete_folder_ellipsis">Smazat složku…</string>
+    <string name="labels_fold_footnote">Šipka sbalí štítky vnořené ve štítku. Podržením štítku ho upravíš, vnoříš nebo v něm vytvoříš nový.</string>
+    <string name="folders_fold_footnote">Šipka sbalí složky vnořené ve složce. Podržením složky ji upravíš, vnoříš nebo v ní vytvoříš novou.</string>
+    <string name="labels_hold_footnote">Podržením štítku ho upravíš, vnoříš nebo v něm vytvoříš nový.</string>
+    <string name="folders_hold_footnote">Podržením složky ji upravíš, vnoříš nebo v ní vytvoříš novou.</string>
+    <string name="label_folded">Sbaleno</string>
+    <string name="label_open">Otevřít</string>
+    <string name="label_fold">Sbalit</string>
+    <string name="label_unfold">Rozbalit</string>
+    <string name="label_created">Vytvořeno „%1$s“.</string>
+    <string name="moved_to_label">Přesunuto do „%1$s“.</string>
+    <string name="label_deleted">Štítek smazán. Pošta, která ho měla, zůstává.</string>
+    <string name="folder_deleted">Složka smazána. Pošta, která v ní byla, zůstává.</string>
+    <string name="undo">Zpět</string>
+</resources>

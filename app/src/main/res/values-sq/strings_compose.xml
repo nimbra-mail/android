@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Mesazh i ri</string>
+    <string name="compose_title_reply">Përgjigju</string>
+    <string name="compose_title_forward">Përcill</string>
+    <string name="compose_title_draft">Skicë</string>
+    <string name="send">Dërgo</string>
+    <string name="compose_from">Nga</string>
+    <string name="compose_from_hint">Zgjedh adresën nga e cila dërgohet</string>
+    <string name="compose_to">Për</string>
+    <string name="compose_cc">Cc</string>
+    <string name="compose_bcc">Bcc</string>
+    <string name="compose_subject">Subjekti</string>
+    <string name="compose_cc_bcc">Cc Bcc</string>
+    <string name="show_cc_and_bcc">Shfaq Cc dhe Bcc</string>
+    <string name="hide_cc_and_bcc">Fshih Cc dhe Bcc</string>
+    <string name="remove_named">Hiq %1$s</string>
+    <string name="remove">Hiq</string>
+    <string name="suggestions">Sugjerime</string>
+    <string name="add_signature">Shto nënshkrim</string>
+    <string name="show_the_quoted_message">Shfaq mesazhin e cituar</string>
+    <string name="signature">Nënshkrimi</string>
+    <string name="save_this_draft">Ta ruajmë këtë skicë?</string>
+    <string name="save_draft">Ruaj skicën</string>
+    <string name="delete_draft">Fshi skicën</string>
+    <string name="keep_writing">Vazhdo të shkruash</string>
+    <string name="attach">Bashkëngjit</string>
+    <string name="photos">Fotot</string>
+    <string name="files">Skedarët</string>
+    <string name="bold">I trashë</string>
+    <string name="italic">I pjerrët</string>
+    <string name="underline">I nënvizuar</string>
+    <string name="bulleted_list">Listë me pika</string>
+    <string name="link">Lidhje</string>
+    <string name="send_later">Dërgo më vonë</string>
+    <string name="link_hint">Ngjitni ose shkruani një lidhje. Një adresë bëhet lidhje emaili.</string>
+    <string name="remove_link">Hiq lidhjen</string>
+    <string name="add">Shto</string>
+    <string name="photo">Foto</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d skedar</item>
+        <item quantity="other">%d skedarë</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d skedar · %2$s nga 25 MB</item>
+        <item quantity="other">%1$d skedarë · %2$s nga 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">Bashkëngjitjet mund të jenë gjithsej deri në 25 MB.</string>
+    <string name="no_signature">Pa nënshkrim</string>
+    <string name="send_later_in_an_hour">Pas një ore</string>
+    <string name="send_later_this_evening">Sonte</string>
+    <string name="send_later_tomorrow_morning">Nesër në mëngjes</string>
+    <string name="send_later_monday_morning">Të hënën në mëngjes</string>
+    <string name="send_at">Dërgo në</string>
+    <string name="send_later_note">Nimbra e dërgon nga ky telefon në atë orë, ose sapo të mund të punojë më pas. Deri atëherë pret te Skicat.</string>
+    <string name="not_sent_because">Nuk u dërgua: %1$s</string>
+    <string name="sending">Po dërgohet…</string>
+    <string name="message_sent">Mesazhi u dërgua.</string>
+    <string name="offline_sent_when_back">Jeni jashtë linje. Do të dërgohet kur të ktheheni.</string>
+    <string name="offline_keep_open">Jeni jashtë linje. Mbajeni Nimbra të hapur derisa të dërgohet: nuk mund të mbahet në këtë telefon.</string>
+    <string name="may_already_be_sent">%1$s mund të jetë dërguar tashmë: kontrolloni Të dërguarat para se ta dërgoni përsëri.</string>
+    <string name="was_not_sent">%1$s nuk u dërgua.</string>
+    <string name="not_sent_signed_out">%1$s nuk u dërgua: llogaria e tij doli. Hyni përsëri për ta dërguar.</string>
+    <string name="sent_which_was_waiting">U dërgua %1$s, që ishte në pritje.</string>
+    <string name="still_being_written">%1$s ende po shkruhej kur Nimbra u mbyll.</string>
+    <string name="quit_before_keeping">%1$s do të dërgohej më vonë, dhe Nimbra u mbyll para se ta ruante.</string>
+    <string name="it_is_in_drafts">Është te Skicat.</string>
+    <string name="it_is_kept_here">Mbahet në këtë telefon.</string>
+    <string name="back_online_may_be_sent">Jeni sërish në linjë. %1$s mund të jetë dërguar tashmë: kontrolloni Të dërguarat.</string>
+    <string name="back_online_not_sent">Jeni sërish në linjë. %1$s nuk u dërgua dot.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Jeni sërish në linjë. U dërgua %d mesazh në pritje.</item>
+        <item quantity="other">Jeni sërish në linjë. U dërguan %d mesazhe në pritje.</item>
+    </plurals>
+    <string name="back_online">Jeni sërish në linjë.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">U dërgua %d mesazh i planifikuar.</item>
+        <item quantity="other">U dërguan %d mesazhe të planifikuara.</item>
+    </plurals>
+    <string name="scheduled_for">U planifikua për %1$s.</string>
+    <string name="draft_gone">Ajo skicë nuk është më në Gmail.</string>
+    <string name="finish_writing_first">Përfundoni ose mbyllni atë që po shkruani, pastaj prekni përsëri Çabonohu.</string>
+    <string name="a_message">Një mesazh</string>
+    <string name="quoted_subject">“%1$s”</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">%d NË PRITJE</item>
+        <item quantity="other">%d NË PRITJE</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">JASHTË LINJE · %d NË PRITJE</item>
+        <item quantity="other">JASHTË LINJE · %d NË PRITJE</item>
+    </plurals>
+    <string name="time_to_undo">Koha për zhbërje</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d sekondë</item>
+        <item quantity="other">%d sekonda</item>
+    </plurals>
+    <string name="signature_edited">E ndryshuar</string>
+    <string name="reset_to_saved_signature">Rikthe nënshkrimin e ruajtur</string>
+    <string name="draft_deleted_elsewhere">Kjo skicë u fshi nga një pajisje tjetër. Vazhdoni të shkruani për ta ruajtur si skicë të re.</string>
+    <string name="draft_sent_elsewhere">Ky mesazh është dërguar tashmë nga një pajisje tjetër. Vazhdoni të shkruani për t’i ruajtur ndryshimet si skicë të re.</string>
+</resources>

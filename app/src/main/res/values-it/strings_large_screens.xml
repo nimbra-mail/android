@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Nascondi barra laterale</string>
+    <string name="show_sidebar">Mostra barra laterale</string>
+    <string name="hide_sidebar_and_list">Nascondi barra laterale ed elenco</string>
+    <string name="back_to_inbox">Torna a Posta in arrivo</string>
+    <string name="previous_thread">Conversazione precedente</string>
+    <string name="next_thread">Conversazione successiva</string>
+    <string name="mark_all_as_read">Segna tutto come letto</string>
+    <string name="reply_to">Rispondi a %1$s</string>
+    <string name="hide_list">Nascondi elenco</string>
+    <string name="show_list">Mostra elenco</string>
+    <string name="welcome_subtitle_tablet">Nimbra accede tramite il tuo provider. La tua posta resta su questo tablet, crittografata.</string>
+    <string name="keyboard_file">File</string>
+    <string name="keyboard_message">Messaggio</string>
+    <string name="keyboard_mailbox">Casella</string>
+    <string name="mark_as_read">Segna come letto</string>
+    <string name="check_for_new_mail">Controlla nuova posta</string>
+</resources>

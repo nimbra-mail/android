@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select">Επιλογή</string>
+    <string name="select_conversations">Επιλογή συζητήσεων</string>
+    <plurals name="selected_count">
+        <item quantity="one">%d επιλεγμένη</item>
+        <item quantity="other">%d επιλεγμένες</item>
+    </plurals>
+    <string name="select_all">Επιλογή όλων</string>
+    <string name="deselect_all">Αποεπιλογή όλων</string>
+    <string name="selection_actions">Ενέργειες στις επιλεγμένες συζητήσεις</string>
+    <string name="progress">Πρόοδος</string>
+    <plurals name="delete_many_forever_title">
+        <item quantity="one">Οριστική διαγραφή %d συζήτησης;</item>
+        <item quantity="other">Οριστική διαγραφή %d συζητήσεων;</item>
+    </plurals>
+    <string name="delete_many_forever_message">Διαγράφονται οριστικά από τον διακομιστή. Αυτό δεν αναιρείται.</string>
+    <plurals name="selected_the_first">
+        <item quantity="one">Επιλέχθηκε η πρώτη %d συζήτηση.</item>
+        <item quantity="other">Επιλέχθηκαν οι πρώτες %d συζητήσεις.</item>
+    </plurals>
+    <plurals name="bulk_undoing">
+        <item quantity="one">Αναίρεση %d…</item>
+        <item quantity="other">Αναίρεση %d…</item>
+    </plurals>
+    <plurals name="bulk_marking_done">
+        <item quantity="one">Ολοκλήρωση %d…</item>
+        <item quantity="other">Ολοκλήρωση %d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_trash">
+        <item quantity="one">Μετακίνηση %d στον Κάδο…</item>
+        <item quantity="other">Μετακίνηση %d στον Κάδο…</item>
+    </plurals>
+    <plurals name="bulk_reporting_spam">
+        <item quantity="one">Αναφορά %d ως ανεπιθύμητης…</item>
+        <item quantity="other">Αναφορά %d ως ανεπιθύμητων…</item>
+    </plurals>
+    <plurals name="bulk_marking_read">
+        <item quantity="one">Σήμανση %d ως αναγνωσμένης…</item>
+        <item quantity="other">Σήμανση %d ως αναγνωσμένων…</item>
+    </plurals>
+    <plurals name="bulk_marking_unread">
+        <item quantity="one">Σήμανση %d ως μη αναγνωσμένης…</item>
+        <item quantity="other">Σήμανση %d ως μη αναγνωσμένων…</item>
+    </plurals>
+    <plurals name="bulk_starring">
+        <item quantity="one">Προσθήκη αστεριού σε %d…</item>
+        <item quantity="other">Προσθήκη αστεριού σε %d…</item>
+    </plurals>
+    <plurals name="bulk_unstarring">
+        <item quantity="one">Αφαίρεση αστεριού από %d…</item>
+        <item quantity="other">Αφαίρεση αστεριού από %d…</item>
+    </plurals>
+    <plurals name="bulk_restoring">
+        <item quantity="one">Επαναφορά %d…</item>
+        <item quantity="other">Επαναφορά %d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_inbox">
+        <item quantity="one">Μετακίνηση %d στα Εισερχόμενα…</item>
+        <item quantity="other">Μετακίνηση %d στα Εισερχόμενα…</item>
+    </plurals>
+    <plurals name="bulk_labelling">
+        <item quantity="one">Προσθήκη ετικέτας «%2$s» σε %1$d…</item>
+        <item quantity="other">Προσθήκη ετικέτας «%2$s» σε %1$d…</item>
+    </plurals>
+    <plurals name="bulk_unlabelling">
+        <item quantity="one">Αφαίρεση «%2$s» από %1$d…</item>
+        <item quantity="other">Αφαίρεση «%2$s» από %1$d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_label">
+        <item quantity="one">Μετακίνηση %1$d στο «%2$s»…</item>
+        <item quantity="other">Μετακίνηση %1$d στο «%2$s»…</item>
+    </plurals>
+    <plurals name="bulk_snoozing">
+        <item quantity="one">Αναβολή %d…</item>
+        <item quantity="other">Αναβολή %d…</item>
+    </plurals>
+    <plurals name="bulk_marked_done">
+        <item quantity="one">%d ολοκληρώθηκε</item>
+        <item quantity="other">%d ολοκληρώθηκαν</item>
+    </plurals>
+    <plurals name="bulk_moved_to_trash">
+        <item quantity="one">%d μετακινήθηκε στον Κάδο</item>
+        <item quantity="other">%d μετακινήθηκαν στον Κάδο</item>
+    </plurals>
+    <plurals name="bulk_reported_spam">
+        <item quantity="one">%d αναφέρθηκε ως ανεπιθύμητη</item>
+        <item quantity="other">%d αναφέρθηκαν ως ανεπιθύμητες</item>
+    </plurals>
+    <plurals name="bulk_marked_read">
+        <item quantity="one">%d σημάνθηκε ως αναγνωσμένη</item>
+        <item quantity="other">%d σημάνθηκαν ως αναγνωσμένες</item>
+    </plurals>
+    <plurals name="bulk_marked_unread">
+        <item quantity="one">%d σημάνθηκε ως μη αναγνωσμένη</item>
+        <item quantity="other">%d σημάνθηκαν ως μη αναγνωσμένες</item>
+    </plurals>
+    <plurals name="bulk_starred">
+        <item quantity="one">%d πήρε αστέρι</item>
+        <item quantity="other">%d πήραν αστέρι</item>
+    </plurals>
+    <plurals name="bulk_unstarred">
+        <item quantity="one">Αφαιρέθηκε το αστέρι από %d</item>
+        <item quantity="other">Αφαιρέθηκε το αστέρι από %d</item>
+    </plurals>
+    <plurals name="bulk_restored">
+        <item quantity="one">%d επαναφέρθηκε</item>
+        <item quantity="other">%d επαναφέρθηκαν</item>
+    </plurals>
+    <plurals name="bulk_moved_to_inbox">
+        <item quantity="one">%d μετακινήθηκε στα Εισερχόμενα</item>
+        <item quantity="other">%d μετακινήθηκαν στα Εισερχόμενα</item>
+    </plurals>
+    <plurals name="bulk_labelled">
+        <item quantity="one">%1$d πήρε την ετικέτα «%2$s»</item>
+        <item quantity="other">%1$d πήραν την ετικέτα «%2$s»</item>
+    </plurals>
+    <plurals name="bulk_unlabelled">
+        <item quantity="one">Η ετικέτα «%2$s» αφαιρέθηκε από %1$d</item>
+        <item quantity="other">Η ετικέτα «%2$s» αφαιρέθηκε από %1$d</item>
+    </plurals>
+    <plurals name="bulk_moved_to_label">
+        <item quantity="one">%1$d μετακινήθηκε στο «%2$s»</item>
+        <item quantity="other">%1$d μετακινήθηκαν στο «%2$s»</item>
+    </plurals>
+    <plurals name="bulk_reminders">
+        <item quantity="one">%1$d υπενθύμιση για %2$s αν δεν απαντήσει κανείς</item>
+        <item quantity="other">%1$d υπενθυμίσεις για %2$s αν δεν απαντήσει κανείς</item>
+    </plurals>
+    <plurals name="bulk_snoozed">
+        <item quantity="one">%1$d σε αναβολή έως %2$s</item>
+        <item quantity="other">%1$d σε αναβολή έως %2$s</item>
+    </plurals>
+    <string name="bulk_undone">Αναιρέθηκε</string>
+    <plurals name="bulk_undone_count">
+        <item quantity="one">%d αναιρέθηκε</item>
+        <item quantity="other">%d αναιρέθηκαν</item>
+    </plurals>
+    <plurals name="bulk_stopped">
+        <item quantity="one">%d σταμάτησε πριν σταλεί</item>
+        <item quantity="other">%d σταμάτησαν πριν σταλούν</item>
+    </plurals>
+    <plurals name="bulk_refused">
+        <item quantity="one">%1$d δεν άλλαξε: %2$s</item>
+        <item quantity="other">%1$d δεν άλλαξαν: %2$s</item>
+    </plurals>
+    <plurals name="bulk_deleted_forever">
+        <item quantity="one">%d διαγράφηκε οριστικά</item>
+        <item quantity="other">%d διαγράφηκαν οριστικά</item>
+    </plurals>
+    <plurals name="conversations_count">
+        <item quantity="one">%d συζήτηση</item>
+        <item quantity="other">%d συζητήσεις</item>
+    </plurals>
+</resources>

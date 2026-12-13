@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Weet wanneer er mail komt</string>
+    <string name="notifications_ask_title_words">er mail komt</string>
+    <string name="notifications_ask_body">Eén rustige melding voor elk nieuw gesprek, met de afzender en het onderwerp. Markeer het daar meteen als klaar of gelezen. Geblokkeerde afzenders geven nooit een melding.</string>
+    <string name="turn_on_notifications">Zet meldingen aan</string>
+    <string name="not_now">Niet nu</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">Nog %d nieuw bericht</item>
+        <item quantity="other">Nog %d nieuwe berichten</item>
+    </plurals>
+    <string name="back_from_snooze">Terug van uitstel</string>
+    <string name="no_reply_yet">Nog geen antwoord</string>
+    <string name="notification_done">Klaar</string>
+    <string name="notification_mark_read">Markeer als gelezen</string>
+    <string name="notification_delete">Verwijder</string>
+    <string name="notification_channel_mail">Nieuwe e-mail</string>
+    <string name="notification_channel_mail_about">Eén rustige melding voor elk nieuw gesprek, met de afzender en het onderwerp.</string>
+</resources>

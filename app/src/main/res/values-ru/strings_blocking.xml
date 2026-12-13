@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Заблокированные отправители</string>
+    <string name="blocked_footnote">Их письма сразу попадают под ярлык «Заблокированные», помечаются прочитанными и никогда не вызывают уведомлений.</string>
+    <string name="blocked_how">Чтобы заблокировать кого-то, откройте его письмо и выберите «Заблокировать отправителя» в меню ⋯.</string>
+    <string name="unblock">Разблокировать</string>
+    <string name="unblock_address">Разблокировать %1$s</string>
+    <string name="unblock_title">Разблокировать этого отправителя?</string>
+    <string name="unblock_message">Письма от %1$s снова будут приходить во входящие и вызывать уведомления. Уже заблокированные письма останутся под ярлыком «Заблокированные».</string>
+    <string name="no_address_to_block">У этого отправителя нет адреса, который можно заблокировать.</string>
+    <string name="sender_blocked">%1$s заблокирован.</string>
+    <string name="sender_unblocked">%1$s разблокирован.</string>
+</resources>

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select">Selectează</string>
+    <string name="select_conversations">Selectați conversații</string>
+    <plurals name="selected_count">
+        <item quantity="one">%d selectată</item>
+        <item quantity="few">%d selectate</item>
+        <item quantity="other">%d selectate</item>
+    </plurals>
+    <string name="select_all">Selectează tot</string>
+    <string name="deselect_all">Deselectează tot</string>
+    <string name="selection_actions">Acțiuni pentru conversațiile selectate</string>
+    <string name="progress">Progres</string>
+    <plurals name="delete_many_forever_title">
+        <item quantity="one">Ștergeți definitiv %d conversație?</item>
+        <item quantity="few">Ștergeți definitiv %d conversații?</item>
+        <item quantity="other">Ștergeți definitiv %d de conversații?</item>
+    </plurals>
+    <string name="delete_many_forever_message">Sunt șterse definitiv de pe server. Acțiunea nu poate fi anulată.</string>
+    <plurals name="selected_the_first">
+        <item quantity="one">S-a selectat prima conversație.</item>
+        <item quantity="few">S-au selectat primele %d conversații.</item>
+        <item quantity="other">S-au selectat primele %d de conversații.</item>
+    </plurals>
+    <plurals name="bulk_undoing">
+        <item quantity="one">Se anulează %d…</item>
+        <item quantity="few">Se anulează %d…</item>
+        <item quantity="other">Se anulează %d…</item>
+    </plurals>
+    <plurals name="bulk_marking_done">
+        <item quantity="one">Se marchează %d ca finalizată…</item>
+        <item quantity="few">Se marchează %d ca finalizate…</item>
+        <item quantity="other">Se marchează %d ca finalizate…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_trash">
+        <item quantity="one">Se mută %d în coș…</item>
+        <item quantity="few">Se mută %d în coș…</item>
+        <item quantity="other">Se mută %d în coș…</item>
+    </plurals>
+    <plurals name="bulk_reporting_spam">
+        <item quantity="one">Se raportează %d ca spam…</item>
+        <item quantity="few">Se raportează %d ca spam…</item>
+        <item quantity="other">Se raportează %d ca spam…</item>
+    </plurals>
+    <plurals name="bulk_marking_read">
+        <item quantity="one">Se marchează %d ca citită…</item>
+        <item quantity="few">Se marchează %d ca citite…</item>
+        <item quantity="other">Se marchează %d ca citite…</item>
+    </plurals>
+    <plurals name="bulk_marking_unread">
+        <item quantity="one">Se marchează %d ca necitită…</item>
+        <item quantity="few">Se marchează %d ca necitite…</item>
+        <item quantity="other">Se marchează %d ca necitite…</item>
+    </plurals>
+    <plurals name="bulk_starring">
+        <item quantity="one">Se adaugă stea la %d…</item>
+        <item quantity="few">Se adaugă stea la %d…</item>
+        <item quantity="other">Se adaugă stea la %d…</item>
+    </plurals>
+    <plurals name="bulk_unstarring">
+        <item quantity="one">Se elimină steaua de la %d…</item>
+        <item quantity="few">Se elimină steaua de la %d…</item>
+        <item quantity="other">Se elimină steaua de la %d…</item>
+    </plurals>
+    <plurals name="bulk_restoring">
+        <item quantity="one">Se restaurează %d…</item>
+        <item quantity="few">Se restaurează %d…</item>
+        <item quantity="other">Se restaurează %d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_inbox">
+        <item quantity="one">Se mută %d în Inbox…</item>
+        <item quantity="few">Se mută %d în Inbox…</item>
+        <item quantity="other">Se mută %d în Inbox…</item>
+    </plurals>
+    <plurals name="bulk_labelling">
+        <item quantity="one">Se adaugă eticheta „%2$s” la %1$d…</item>
+        <item quantity="few">Se adaugă eticheta „%2$s” la %1$d…</item>
+        <item quantity="other">Se adaugă eticheta „%2$s” la %1$d…</item>
+    </plurals>
+    <plurals name="bulk_unlabelling">
+        <item quantity="one">Se elimină „%2$s” de la %1$d…</item>
+        <item quantity="few">Se elimină „%2$s” de la %1$d…</item>
+        <item quantity="other">Se elimină „%2$s” de la %1$d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_label">
+        <item quantity="one">Se mută %1$d în „%2$s”…</item>
+        <item quantity="few">Se mută %1$d în „%2$s”…</item>
+        <item quantity="other">Se mută %1$d în „%2$s”…</item>
+    </plurals>
+    <plurals name="bulk_snoozing">
+        <item quantity="one">Se amână %d…</item>
+        <item quantity="few">Se amână %d…</item>
+        <item quantity="other">Se amână %d…</item>
+    </plurals>
+    <plurals name="bulk_marked_done">
+        <item quantity="one">%d marcată ca finalizată</item>
+        <item quantity="few">%d marcate ca finalizate</item>
+        <item quantity="other">%d marcate ca finalizate</item>
+    </plurals>
+    <plurals name="bulk_moved_to_trash">
+        <item quantity="one">%d mutată în coș</item>
+        <item quantity="few">%d mutate în coș</item>
+        <item quantity="other">%d mutate în coș</item>
+    </plurals>
+    <plurals name="bulk_reported_spam">
+        <item quantity="one">%d raportată ca spam</item>
+        <item quantity="few">%d raportate ca spam</item>
+        <item quantity="other">%d raportate ca spam</item>
+    </plurals>
+    <plurals name="bulk_marked_read">
+        <item quantity="one">%d marcată ca citită</item>
+        <item quantity="few">%d marcate ca citite</item>
+        <item quantity="other">%d marcate ca citite</item>
+    </plurals>
+    <plurals name="bulk_marked_unread">
+        <item quantity="one">%d marcată ca necitită</item>
+        <item quantity="few">%d marcate ca necitite</item>
+        <item quantity="other">%d marcate ca necitite</item>
+    </plurals>
+    <plurals name="bulk_starred">
+        <item quantity="one">%d marcată cu stea</item>
+        <item quantity="few">%d marcate cu stea</item>
+        <item quantity="other">%d marcate cu stea</item>
+    </plurals>
+    <plurals name="bulk_unstarred">
+        <item quantity="one">Stea eliminată de la %d</item>
+        <item quantity="few">Stea eliminată de la %d</item>
+        <item quantity="other">Stea eliminată de la %d</item>
+    </plurals>
+    <plurals name="bulk_restored">
+        <item quantity="one">%d restaurată</item>
+        <item quantity="few">%d restaurate</item>
+        <item quantity="other">%d restaurate</item>
+    </plurals>
+    <plurals name="bulk_moved_to_inbox">
+        <item quantity="one">%d mutată în Inbox</item>
+        <item quantity="few">%d mutate în Inbox</item>
+        <item quantity="other">%d mutate în Inbox</item>
+    </plurals>
+    <plurals name="bulk_labelled">
+        <item quantity="one">%1$d etichetată „%2$s”</item>
+        <item quantity="few">%1$d etichetate „%2$s”</item>
+        <item quantity="other">%1$d etichetate „%2$s”</item>
+    </plurals>
+    <plurals name="bulk_unlabelled">
+        <item quantity="one">„%2$s” eliminată de la %1$d</item>
+        <item quantity="few">„%2$s” eliminată de la %1$d</item>
+        <item quantity="other">„%2$s” eliminată de la %1$d</item>
+    </plurals>
+    <plurals name="bulk_moved_to_label">
+        <item quantity="one">%1$d mutată în „%2$s”</item>
+        <item quantity="few">%1$d mutate în „%2$s”</item>
+        <item quantity="other">%1$d mutate în „%2$s”</item>
+    </plurals>
+    <plurals name="bulk_reminders">
+        <item quantity="one">%1$d memento pentru %2$s dacă nu răspunde nimeni</item>
+        <item quantity="few">%1$d mementouri pentru %2$s dacă nu răspunde nimeni</item>
+        <item quantity="other">%1$d de mementouri pentru %2$s dacă nu răspunde nimeni</item>
+    </plurals>
+    <plurals name="bulk_snoozed">
+        <item quantity="one">%1$d amânată până la %2$s</item>
+        <item quantity="few">%1$d amânate până la %2$s</item>
+        <item quantity="other">%1$d amânate până la %2$s</item>
+    </plurals>
+    <string name="bulk_undone">Anulat</string>
+    <plurals name="bulk_undone_count">
+        <item quantity="one">%d anulată</item>
+        <item quantity="few">%d anulate</item>
+        <item quantity="other">%d anulate</item>
+    </plurals>
+    <plurals name="bulk_stopped">
+        <item quantity="one">%d oprită înainte de trimitere</item>
+        <item quantity="few">%d oprite înainte de trimitere</item>
+        <item quantity="other">%d oprite înainte de trimitere</item>
+    </plurals>
+    <plurals name="bulk_refused">
+        <item quantity="one">%1$d nu a putut fi modificată: %2$s</item>
+        <item quantity="few">%1$d nu au putut fi modificate: %2$s</item>
+        <item quantity="other">%1$d nu au putut fi modificate: %2$s</item>
+    </plurals>
+    <plurals name="bulk_deleted_forever">
+        <item quantity="one">%d ștearsă definitiv</item>
+        <item quantity="few">%d șterse definitiv</item>
+        <item quantity="other">%d șterse definitiv</item>
+    </plurals>
+    <plurals name="conversations_count">
+        <item quantity="one">%d conversație</item>
+        <item quantity="few">%d conversații</item>
+        <item quantity="other">%d de conversații</item>
+    </plurals>
+</resources>

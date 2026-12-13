@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">账户</string>
+    <string name="all_inboxes">所有收件箱</string>
+    <string name="add_account">添加账户</string>
+    <string name="settings">设置</string>
+    <string name="more">更多</string>
+    <string name="show">显示</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_unread">未读</string>
+    <string name="offline_overline">离线</string>
+    <string name="no_unread_mail">没有未读邮件</string>
+    <string name="loading_mail">正在载入邮件</string>
+    <string name="pull_to_check_mail">下拉以检查邮件</string>
+    <string name="release_to_check_mail">松开以检查邮件</string>
+    <string name="checking_mail">正在检查邮件</string>
+    <plurals name="n_new">
+        <item quantity="other">%1$d 封新邮件</item>
+    </plurals>
+    <string name="up_to_date">已是最新</string>
+    <string name="group_starred">已加星标</string>
+    <string name="group_everything_else">其他所有</string>
+</resources>

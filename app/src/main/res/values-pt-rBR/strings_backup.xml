@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">BACKUP</string>
+    <string name="backup_export">Exportar…</string>
+    <string name="backup_import">Importar…</string>
+    <string name="backup_footnote">Preferências, contas, assinaturas, endereços e cores dos marcadores, em um só arquivo. Senhas, logins e e-mails ficam de fora. O arquivo não é criptografado.</string>
+    <string name="backup_saved_as">Salvo como “%1$s”. Guarde-o em um lugar seguro.</string>
+    <string name="backup_could_not_save">Não foi possível salvar “%1$s”: %2$s</string>
+    <string name="backup_could_not_open">Não foi possível abri-lo: %1$s</string>
+    <string name="backup_too_large">Este arquivo é grande demais para ser um backup dos ajustes do Nimbra.</string>
+    <string name="backup_imported">Importado de “%1$s”.</string>
+    <string name="backup_imported_add_one">Importado de “%1$s”. Adicione %2$s e importe de novo para recuperar as assinaturas dele.</string>
+    <string name="backup_imported_add_many">Importado de “%1$s”. Adicione %2$s e importe de novo para recuperar as assinaturas deles.</string>
+    <string name="backup_sign_in_to">Entre em %1$s em Ajustes › Contas.</string>
+    <string name="backup_review_title">Substituir seus ajustes?</string>
+    <string name="backup_review_summary">Suas preferências passam a ser as de “%1$s”.</string>
+    <string name="backup_review_summary_accounts">Suas preferências passam a ser as de “%1$s”, assim como as assinaturas, os endereços e as cores dos marcadores de %2$s.</string>
+    <string name="backup_accounts_here_header">CONTAS NESTE CELULAR</string>
+    <string name="backup_added_header">ADICIONADAS, SEM LOGIN</string>
+    <string name="backup_not_here_header">FORA DESTE CELULAR</string>
+    <string name="backup_added_footnote">Também adiciona %1$s, sem login: entre quando terminar.</string>
+    <string name="backup_missing_one_footnote">%1$s não está neste celular: adicione-o e importe de novo para recuperar as assinaturas dele.</string>
+    <string name="backup_missing_many_footnote">%1$s não estão neste celular: adicione-os e importe de novo para recuperar as assinaturas deles.</string>
+    <string name="backup_replace">Substituir</string>
+</resources>

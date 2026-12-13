@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select">Zaznacz</string>
+    <string name="select_conversations">Zaznacz wątki</string>
+    <plurals name="selected_count">
+        <item quantity="one">Zaznaczono: %d</item>
+        <item quantity="few">Zaznaczono: %d</item>
+        <item quantity="many">Zaznaczono: %d</item>
+        <item quantity="other">Zaznaczono: %d</item>
+    </plurals>
+    <string name="select_all">Zaznacz wszystko</string>
+    <string name="deselect_all">Odznacz wszystko</string>
+    <string name="selection_actions">Czynności na zaznaczonych wątkach</string>
+    <string name="progress">Postęp</string>
+    <plurals name="delete_many_forever_title">
+        <item quantity="one">Usunąć %d wątek na zawsze?</item>
+        <item quantity="few">Usunąć %d wątki na zawsze?</item>
+        <item quantity="many">Usunąć %d wątków na zawsze?</item>
+        <item quantity="other">Usunąć %d wątku na zawsze?</item>
+    </plurals>
+    <string name="delete_many_forever_message">Zostaną trwale usunięte z serwera. Tego nie można cofnąć.</string>
+    <plurals name="selected_the_first">
+        <item quantity="one">Zaznaczono pierwszy %d wątek.</item>
+        <item quantity="few">Zaznaczono pierwsze %d wątki.</item>
+        <item quantity="many">Zaznaczono pierwszych %d wątków.</item>
+        <item quantity="other">Zaznaczono pierwsze %d wątku.</item>
+    </plurals>
+    <plurals name="bulk_undoing">
+        <item quantity="one">Cofanie: %d…</item>
+        <item quantity="few">Cofanie: %d…</item>
+        <item quantity="many">Cofanie: %d…</item>
+        <item quantity="other">Cofanie: %d…</item>
+    </plurals>
+    <plurals name="bulk_marking_done">
+        <item quantity="one">Oznaczanie jako gotowe: %d…</item>
+        <item quantity="few">Oznaczanie jako gotowe: %d…</item>
+        <item quantity="many">Oznaczanie jako gotowe: %d…</item>
+        <item quantity="other">Oznaczanie jako gotowe: %d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_trash">
+        <item quantity="one">Przenoszenie do kosza: %d…</item>
+        <item quantity="few">Przenoszenie do kosza: %d…</item>
+        <item quantity="many">Przenoszenie do kosza: %d…</item>
+        <item quantity="other">Przenoszenie do kosza: %d…</item>
+    </plurals>
+    <plurals name="bulk_reporting_spam">
+        <item quantity="one">Zgłaszanie jako spam: %d…</item>
+        <item quantity="few">Zgłaszanie jako spam: %d…</item>
+        <item quantity="many">Zgłaszanie jako spam: %d…</item>
+        <item quantity="other">Zgłaszanie jako spam: %d…</item>
+    </plurals>
+    <plurals name="bulk_marking_read">
+        <item quantity="one">Oznaczanie jako przeczytane: %d…</item>
+        <item quantity="few">Oznaczanie jako przeczytane: %d…</item>
+        <item quantity="many">Oznaczanie jako przeczytane: %d…</item>
+        <item quantity="other">Oznaczanie jako przeczytane: %d…</item>
+    </plurals>
+    <plurals name="bulk_marking_unread">
+        <item quantity="one">Oznaczanie jako nieprzeczytane: %d…</item>
+        <item quantity="few">Oznaczanie jako nieprzeczytane: %d…</item>
+        <item quantity="many">Oznaczanie jako nieprzeczytane: %d…</item>
+        <item quantity="other">Oznaczanie jako nieprzeczytane: %d…</item>
+    </plurals>
+    <plurals name="bulk_starring">
+        <item quantity="one">Oznaczanie gwiazdką: %d…</item>
+        <item quantity="few">Oznaczanie gwiazdką: %d…</item>
+        <item quantity="many">Oznaczanie gwiazdką: %d…</item>
+        <item quantity="other">Oznaczanie gwiazdką: %d…</item>
+    </plurals>
+    <plurals name="bulk_unstarring">
+        <item quantity="one">Usuwanie gwiazdki: %d…</item>
+        <item quantity="few">Usuwanie gwiazdki: %d…</item>
+        <item quantity="many">Usuwanie gwiazdki: %d…</item>
+        <item quantity="other">Usuwanie gwiazdki: %d…</item>
+    </plurals>
+    <plurals name="bulk_restoring">
+        <item quantity="one">Przywracanie: %d…</item>
+        <item quantity="few">Przywracanie: %d…</item>
+        <item quantity="many">Przywracanie: %d…</item>
+        <item quantity="other">Przywracanie: %d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_inbox">
+        <item quantity="one">Przenoszenie do Odebranych: %d…</item>
+        <item quantity="few">Przenoszenie do Odebranych: %d…</item>
+        <item quantity="many">Przenoszenie do Odebranych: %d…</item>
+        <item quantity="other">Przenoszenie do Odebranych: %d…</item>
+    </plurals>
+    <plurals name="bulk_labelling">
+        <item quantity="one">Oznaczanie etykietą „%2$s”: %1$d…</item>
+        <item quantity="few">Oznaczanie etykietą „%2$s”: %1$d…</item>
+        <item quantity="many">Oznaczanie etykietą „%2$s”: %1$d…</item>
+        <item quantity="other">Oznaczanie etykietą „%2$s”: %1$d…</item>
+    </plurals>
+    <plurals name="bulk_unlabelling">
+        <item quantity="one">Zdejmowanie etykiety „%2$s”: %1$d…</item>
+        <item quantity="few">Zdejmowanie etykiety „%2$s”: %1$d…</item>
+        <item quantity="many">Zdejmowanie etykiety „%2$s”: %1$d…</item>
+        <item quantity="other">Zdejmowanie etykiety „%2$s”: %1$d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_label">
+        <item quantity="one">Przenoszenie do „%2$s”: %1$d…</item>
+        <item quantity="few">Przenoszenie do „%2$s”: %1$d…</item>
+        <item quantity="many">Przenoszenie do „%2$s”: %1$d…</item>
+        <item quantity="other">Przenoszenie do „%2$s”: %1$d…</item>
+    </plurals>
+    <plurals name="bulk_snoozing">
+        <item quantity="one">Odkładanie: %d…</item>
+        <item quantity="few">Odkładanie: %d…</item>
+        <item quantity="many">Odkładanie: %d…</item>
+        <item quantity="other">Odkładanie: %d…</item>
+    </plurals>
+    <plurals name="bulk_marked_done">
+        <item quantity="one">Gotowe: %d</item>
+        <item quantity="few">Gotowe: %d</item>
+        <item quantity="many">Gotowe: %d</item>
+        <item quantity="other">Gotowe: %d</item>
+    </plurals>
+    <plurals name="bulk_moved_to_trash">
+        <item quantity="one">Do kosza: %d</item>
+        <item quantity="few">Do kosza: %d</item>
+        <item quantity="many">Do kosza: %d</item>
+        <item quantity="other">Do kosza: %d</item>
+    </plurals>
+    <plurals name="bulk_reported_spam">
+        <item quantity="one">Zgłoszono jako spam: %d</item>
+        <item quantity="few">Zgłoszono jako spam: %d</item>
+        <item quantity="many">Zgłoszono jako spam: %d</item>
+        <item quantity="other">Zgłoszono jako spam: %d</item>
+    </plurals>
+    <plurals name="bulk_marked_read">
+        <item quantity="one">Oznaczono jako przeczytane: %d</item>
+        <item quantity="few">Oznaczono jako przeczytane: %d</item>
+        <item quantity="many">Oznaczono jako przeczytane: %d</item>
+        <item quantity="other">Oznaczono jako przeczytane: %d</item>
+    </plurals>
+    <plurals name="bulk_marked_unread">
+        <item quantity="one">Oznaczono jako nieprzeczytane: %d</item>
+        <item quantity="few">Oznaczono jako nieprzeczytane: %d</item>
+        <item quantity="many">Oznaczono jako nieprzeczytane: %d</item>
+        <item quantity="other">Oznaczono jako nieprzeczytane: %d</item>
+    </plurals>
+    <plurals name="bulk_starred">
+        <item quantity="one">Oznaczono gwiazdką: %d</item>
+        <item quantity="few">Oznaczono gwiazdką: %d</item>
+        <item quantity="many">Oznaczono gwiazdką: %d</item>
+        <item quantity="other">Oznaczono gwiazdką: %d</item>
+    </plurals>
+    <plurals name="bulk_unstarred">
+        <item quantity="one">Usunięto gwiazdkę: %d</item>
+        <item quantity="few">Usunięto gwiazdkę: %d</item>
+        <item quantity="many">Usunięto gwiazdkę: %d</item>
+        <item quantity="other">Usunięto gwiazdkę: %d</item>
+    </plurals>
+    <plurals name="bulk_restored">
+        <item quantity="one">Przywrócono: %d</item>
+        <item quantity="few">Przywrócono: %d</item>
+        <item quantity="many">Przywrócono: %d</item>
+        <item quantity="other">Przywrócono: %d</item>
+    </plurals>
+    <plurals name="bulk_moved_to_inbox">
+        <item quantity="one">Do Odebranych: %d</item>
+        <item quantity="few">Do Odebranych: %d</item>
+        <item quantity="many">Do Odebranych: %d</item>
+        <item quantity="other">Do Odebranych: %d</item>
+    </plurals>
+    <plurals name="bulk_labelled">
+        <item quantity="one">Oznaczono etykietą „%2$s”: %1$d</item>
+        <item quantity="few">Oznaczono etykietą „%2$s”: %1$d</item>
+        <item quantity="many">Oznaczono etykietą „%2$s”: %1$d</item>
+        <item quantity="other">Oznaczono etykietą „%2$s”: %1$d</item>
+    </plurals>
+    <plurals name="bulk_unlabelled">
+        <item quantity="one">Zdjęto etykietę „%2$s”: %1$d</item>
+        <item quantity="few">Zdjęto etykietę „%2$s”: %1$d</item>
+        <item quantity="many">Zdjęto etykietę „%2$s”: %1$d</item>
+        <item quantity="other">Zdjęto etykietę „%2$s”: %1$d</item>
+    </plurals>
+    <plurals name="bulk_moved_to_label">
+        <item quantity="one">Przeniesiono do „%2$s”: %1$d</item>
+        <item quantity="few">Przeniesiono do „%2$s”: %1$d</item>
+        <item quantity="many">Przeniesiono do „%2$s”: %1$d</item>
+        <item quantity="other">Przeniesiono do „%2$s”: %1$d</item>
+    </plurals>
+    <plurals name="bulk_reminders">
+        <item quantity="one">%1$d przypomnienie: %2$s, jeśli nikt nie odpowie</item>
+        <item quantity="few">%1$d przypomnienia: %2$s, jeśli nikt nie odpowie</item>
+        <item quantity="many">%1$d przypomnień: %2$s, jeśli nikt nie odpowie</item>
+        <item quantity="other">%1$d przypomnienia: %2$s, jeśli nikt nie odpowie</item>
+    </plurals>
+    <plurals name="bulk_snoozed">
+        <item quantity="one">Odłożono do %2$s: %1$d</item>
+        <item quantity="few">Odłożono do %2$s: %1$d</item>
+        <item quantity="many">Odłożono do %2$s: %1$d</item>
+        <item quantity="other">Odłożono do %2$s: %1$d</item>
+    </plurals>
+    <string name="bulk_undone">Cofnięto</string>
+    <plurals name="bulk_undone_count">
+        <item quantity="one">Cofnięto: %d</item>
+        <item quantity="few">Cofnięto: %d</item>
+        <item quantity="many">Cofnięto: %d</item>
+        <item quantity="other">Cofnięto: %d</item>
+    </plurals>
+    <plurals name="bulk_stopped">
+        <item quantity="one">Zatrzymano przed wysłaniem: %d</item>
+        <item quantity="few">Zatrzymano przed wysłaniem: %d</item>
+        <item quantity="many">Zatrzymano przed wysłaniem: %d</item>
+        <item quantity="other">Zatrzymano przed wysłaniem: %d</item>
+    </plurals>
+    <plurals name="bulk_refused">
+        <item quantity="one">Nie udało się zmienić: %1$d (%2$s)</item>
+        <item quantity="few">Nie udało się zmienić: %1$d (%2$s)</item>
+        <item quantity="many">Nie udało się zmienić: %1$d (%2$s)</item>
+        <item quantity="other">Nie udało się zmienić: %1$d (%2$s)</item>
+    </plurals>
+    <plurals name="bulk_deleted_forever">
+        <item quantity="one">Usunięto na zawsze: %d</item>
+        <item quantity="few">Usunięto na zawsze: %d</item>
+        <item quantity="many">Usunięto na zawsze: %d</item>
+        <item quantity="other">Usunięto na zawsze: %d</item>
+    </plurals>
+    <plurals name="conversations_count">
+        <item quantity="one">%d wątek</item>
+        <item quantity="few">%d wątki</item>
+        <item quantity="many">%d wątków</item>
+        <item quantity="other">%d wątku</item>
+    </plurals>
+</resources>

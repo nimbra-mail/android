@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Remetentes bloqueados</string>
+    <string name="blocked_footnote">Os e-mails deles vão direto para o marcador Bloqueados, marcados como lidos, e nunca notificam.</string>
+    <string name="blocked_how">Para bloquear alguém, abra a mensagem da pessoa e escolha Bloquear remetente no menu ⋯.</string>
+    <string name="unblock">Desbloquear</string>
+    <string name="unblock_address">Desbloquear %1$s</string>
+    <string name="unblock_title">Desbloquear este remetente?</string>
+    <string name="unblock_message">Os e-mails de %1$s voltam para a sua Caixa de Entrada e notificam. Os e-mails já bloqueados ficam no marcador Bloqueados.</string>
+    <string name="no_address_to_block">Esse remetente não tem um endereço para bloquear.</string>
+    <string name="sender_blocked">%1$s foi bloqueado.</string>
+    <string name="sender_unblocked">%1$s foi desbloqueado.</string>
+</resources>

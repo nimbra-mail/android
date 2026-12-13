@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">ΟΝΟΜΑ</string>
+    <string name="account_name">Όνομα</string>
+    <string name="account_name_footnote">Εμφανίζεται στα Γραμματοκιβώτια και στις Ρυθμίσεις αντί για τον τομέα. Δεν στέλνεται ποτέ.</string>
+    <string name="color_header">ΧΡΩΜΑ</string>
+    <string name="account_color_footnote">Χρωματίζει την επιλογή στα Γραμματοκιβώτια όσο εμφανίζεται αυτός ο λογαριασμός.</string>
+    <string name="label_color_gmail_footnote">Το Gmail κρατά το χρώμα της, οπότε εμφανίζεται και εκεί.</string>
+    <string name="label_color_here_footnote">Το χρώμα της φυλάσσεται σε αυτό το τηλέφωνο.</string>
+    <string name="color_none">Καμία</string>
+    <string name="color_red">Κόκκινο</string>
+    <string name="color_orange">Πορτοκαλί</string>
+    <string name="color_yellow">Κίτρινο</string>
+    <string name="color_green">Πράσινο</string>
+    <string name="color_mint">Μέντα</string>
+    <string name="color_teal">Γαλαζοπράσινο</string>
+    <string name="color_blue">Μπλε</string>
+    <string name="color_purple">Μωβ</string>
+    <string name="color_pink">Ροζ</string>
+    <string name="color_gray">Γκρι</string>
+    <string name="storage_header">ΑΠΟΘΗΚΕΥΣΗ</string>
+    <string name="storage_on_this_phone">Σε αυτό το τηλέφωνο</string>
+    <string name="clear_account_mail">Απαλοιφή αλληλογραφίας αυτού του λογαριασμού</string>
+    <string name="clear_account_mail_title">Απαλοιφή αλληλογραφίας αυτού του λογαριασμού;</string>
+    <string name="clear_account_mail_message">Ελευθερώνει περίπου %1$s. Η αλληλογραφία του μένει στον διακομιστή και κατεβαίνει ξανά όταν χρειάζεται. Ο λογαριασμός μένει συνδεδεμένος.</string>
+    <string name="clear_account_mail_footnote">Η αλληλογραφία του μένει στον διακομιστή και κατεβαίνει ξανά όταν χρειάζεται. Ο λογαριασμός μένει συνδεδεμένος.</string>
+</resources>

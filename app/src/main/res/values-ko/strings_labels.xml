@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">라벨</string>
+    <string name="move_to">이동할 위치</string>
+    <string name="no_labels_yet">아직 라벨이 없습니다.</string>
+    <string name="nowhere_to_move">아직 이동할 곳이 없습니다.</string>
+    <string name="new_label">새로운 라벨</string>
+    <string name="new_folder">새로운 폴더</string>
+    <string name="labels_belong_to">라벨은 %1$s에 속합니다. 중첩하려면 ‘상위/하위’ 형식을 사용하십시오.</string>
+    <string name="folders_belong_to">폴더는 %1$s에 속합니다. 중첩하려면 ‘상위/하위’ 형식을 사용하십시오.</string>
+    <string name="edit_label">라벨 편집</string>
+    <string name="edit_folder">폴더 편집</string>
+    <string name="label_name">라벨 이름</string>
+    <string name="folder_name">폴더 이름</string>
+    <string name="nest_under_header">상위 항목</string>
+    <string name="top_level">최상위</string>
+    <string name="cancel">취소</string>
+    <string name="create">생성</string>
+    <string name="save">저장</string>
+    <string name="label_in">%1$s 안</string>
+    <string name="renamed_in_gmail">Gmail에서도 이름이 변경되고 이동됩니다.</string>
+    <string name="renamed_on_server">메일 서버에서도 이름이 변경되고 이동됩니다.</string>
+    <string name="label_inside_moves">안에 있는 라벨 %1$s도 접힘 상태 그대로 함께 이동합니다. %2$s</string>
+    <string name="folder_inside_moves">안에 있는 폴더 %1$s도 접힘 상태 그대로 함께 이동합니다. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="other">안에 있는 라벨 %1$d개도 접힘 상태 그대로 함께 이동합니다. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="other">안에 있는 폴더 %1$d개도 접힘 상태 그대로 함께 이동합니다. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Gmail에도 만들어집니다.</string>
+    <string name="made_on_server">메일 서버에도 만들어집니다.</string>
+    <string name="made_in_gmail_inside">Gmail의 %1$s 안에도 만들어집니다.</string>
+    <string name="made_on_server_inside">메일 서버의 %1$s 안에도 만들어집니다.</string>
+    <string name="goes_on_conversation">이 대화에 추가됩니다. %1$s</string>
+    <string name="delete_label_title">“%1$s”을(를) 삭제하겠습니까?</string>
+    <string name="delete_label">라벨 삭제</string>
+    <string name="delete_folder">폴더 삭제</string>
+    <string name="delete_label_gmail">라벨이 Gmail에서 제거됩니다. 라벨이 붙은 메일은 그대로 남습니다.</string>
+    <string name="delete_label_jmap">라벨이 메일 서버에서 제거됩니다. 라벨이 붙어 있던 메일은 그대로 있습니다.</string>
+    <string name="delete_folder_server">폴더가 메일 서버에서 제거됩니다. 안에 있던 메일은 그대로 있습니다.</string>
+    <string name="label_edit_ellipsis">편집…</string>
+    <string name="new_label_inside">하위 라벨 만들기…</string>
+    <string name="new_folder_inside">하위 폴더 만들기…</string>
+    <string name="delete_label_ellipsis">라벨 삭제…</string>
+    <string name="delete_folder_ellipsis">폴더 삭제…</string>
+    <string name="labels_fold_footnote">화살표를 누르면 라벨 안의 라벨이 접힙니다. 라벨을 길게 누르면 편집하거나, 다른 라벨 아래로 옮기거나, 그 안에 라벨을 만들 수 있습니다.</string>
+    <string name="folders_fold_footnote">화살표를 누르면 폴더 안의 폴더가 접힙니다. 폴더를 길게 누르면 편집하거나, 다른 폴더 아래로 옮기거나, 그 안에 폴더를 만들 수 있습니다.</string>
+    <string name="labels_hold_footnote">라벨을 길게 누르면 편집하거나, 다른 라벨 아래로 옮기거나, 그 안에 라벨을 만들 수 있습니다.</string>
+    <string name="folders_hold_footnote">폴더를 길게 누르면 편집하거나, 다른 폴더 아래로 옮기거나, 그 안에 폴더를 만들 수 있습니다.</string>
+    <string name="label_folded">접힘</string>
+    <string name="label_open">열기</string>
+    <string name="label_fold">접기</string>
+    <string name="label_unfold">펼치기</string>
+    <string name="label_created">“%1$s”을(를) 만들었습니다.</string>
+    <string name="moved_to_label">“%1$s”(으)로 이동했습니다.</string>
+    <string name="label_deleted">라벨이 삭제되었습니다. 라벨이 붙어 있던 메일은 그대로 있습니다.</string>
+    <string name="folder_deleted">폴더가 삭제되었습니다. 안에 있던 메일은 그대로 있습니다.</string>
+    <string name="undo">실행 취소</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">ZÁLOHA</string>
+    <string name="backup_export">Exportovat…</string>
+    <string name="backup_import">Importovat…</string>
+    <string name="backup_footnote">Předvolby, účty, podpisy, adresy a barvy štítků v jednom souboru. Hesla, přihlášení a pošta zůstanou mimo. Soubor není šifrovaný.</string>
+    <string name="backup_saved_as">Uloženo jako „%1$s“. Uschovej ho na bezpečném místě.</string>
+    <string name="backup_could_not_save">„%1$s“ nešlo uložit: %2$s</string>
+    <string name="backup_could_not_open">Soubor nešlo otevřít: %1$s</string>
+    <string name="backup_too_large">Tento soubor je příliš velký na to, aby byl zálohou nastavení Nimbry.</string>
+    <string name="backup_imported">Importováno z „%1$s“.</string>
+    <string name="backup_imported_add_one">Importováno z „%1$s“. Přidej %2$s a pak importuj znovu, aby se vrátily jeho podpisy.</string>
+    <string name="backup_imported_add_many">Importováno z „%1$s“. Přidej %2$s a pak importuj znovu, aby se vrátily jejich podpisy.</string>
+    <string name="backup_sign_in_to">Přihlas se k %1$s v Nastavení › Účty.</string>
+    <string name="backup_review_title">Nahradit tvá nastavení?</string>
+    <string name="backup_review_summary">Tvé předvolby budou ty ze souboru „%1$s“.</string>
+    <string name="backup_review_summary_accounts">Tvé předvolby budou ty ze souboru „%1$s“ a stejně tak podpisy, adresy a barvy štítků účtů %2$s.</string>
+    <string name="backup_accounts_here_header">ÚČTY V TOMTO TELEFONU</string>
+    <string name="backup_added_header">PŘIDANÉ, ODHLÁŠENÉ</string>
+    <string name="backup_not_here_header">NEJSOU V TOMTO TELEFONU</string>
+    <string name="backup_added_footnote">Přidá také %1$s, odhlášené: po dokončení se přihlas.</string>
+    <string name="backup_missing_one_footnote">%1$s v tomto telefonu není: přidej tento účet a pak importuj znovu, aby se vrátily jeho podpisy.</string>
+    <string name="backup_missing_many_footnote">%1$s v tomto telefonu nejsou: přidej je a pak importuj znovu, aby se vrátily jejich podpisy.</string>
+    <string name="backup_replace">Nahradit</string>
+</resources>

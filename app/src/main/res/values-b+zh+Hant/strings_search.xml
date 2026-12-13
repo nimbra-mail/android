@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">搜尋郵件</string>
+    <string name="search_clear">清除</string>
+    <string name="search_people_header">聯絡人</string>
+    <string name="search_conversations_header">對話</string>
+    <string name="search_tips_header">搜尋技巧</string>
+    <string name="searching_gmail">正在搜尋 Gmail</string>
+    <string name="searching">正在搜尋</string>
+    <string name="no_results">沒有結果</string>
+    <string name="nothing_matches">沒有符合「%1$s」的項目。</string>
+    <string name="search_person_hint">與此人往來的所有郵件</string>
+    <string name="search_tip_from">來自某人</string>
+    <string name="search_tip_cc">副本給某人</string>
+    <string name="search_tip_bcc">密件副本給某人</string>
+    <string name="search_tip_attachment">含有附件</string>
+    <string name="search_tip_unread">僅限未讀</string>
+    <string name="search_tip_week">過去一週</string>
+    <string name="trash_and_spam">垃圾桶和垃圾郵件</string>
+    <string name="search_trash_and_spam_too">也搜尋垃圾桶和垃圾郵件</string>
+    <string name="related_mail_from">來自 %1$s 的郵件</string>
+    <string name="related_all_mail_with">與 %1$s 的所有郵件</string>
+    <string name="related_subject">此主旨的郵件</string>
+</resources>

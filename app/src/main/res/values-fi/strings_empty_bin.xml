@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Tyhjennä roskakori</string>
+    <string name="empty_spam">Tyhjennä roskaposti</string>
+    <string name="empty_trash_question">Tyhjennetäänkö roskakori?</string>
+    <string name="empty_spam_question">Tyhjennetäänkö roskaposti?</string>
+    <string name="empty_trash_message">Kaikki roskakorissa poistetaan palvelimelta pysyvästi. Tätä ei voi kumota.</string>
+    <string name="empty_spam_message">Kaikki roskapostissa poistetaan palvelimelta pysyvästi. Tätä ei voi kumota.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Kaikki roskakorissa poistetaan palvelimelta pysyvästi, %1$d tilistä. Tätä ei voi kumota.</item>
+        <item quantity="other">Kaikki roskakorissa poistetaan palvelimelta pysyvästi, kaikista %1$d tilistä. Tätä ei voi kumota.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Kaikki roskapostissa poistetaan palvelimelta pysyvästi, %1$d tilistä. Tätä ei voi kumota.</item>
+        <item quantity="other">Kaikki roskapostissa poistetaan palvelimelta pysyvästi, kaikista %1$d tilistä. Tätä ei voi kumota.</item>
+    </plurals>
+    <string name="emptying_bin">Tyhjennetään: %1$s…</string>
+    <string name="bin_already_empty">%1$s oli jo tyhjä.</string>
+    <string name="bin_not_emptied">%1$s: tyhjennys epäonnistui</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">%2$s: %1$d viesti poistettiin pysyvästi.</item>
+        <item quantity="other">%2$s: %1$d viestiä poistettiin pysyvästi.</item>
+    </plurals>
+</resources>

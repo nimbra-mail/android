@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message">Nachricht</string>
+    <string name="untitled">Ohne Titel</string>
+    <string name="sender_me">Ich</string>
+    <string name="you">du</string>
+    <plurals name="message_count">
+        <item quantity="one">%1$d Nachricht</item>
+        <item quantity="other">%1$d Nachrichten</item>
+    </plurals>
+    <string name="names_and_count">%1$s · %2$s</string>
+    <string name="to_recipients">an %1$s</string>
+    <plurals name="to_recipients_and_more">
+        <item quantity="one">an %1$s und %2$d weitere Person</item>
+        <item quantity="other">an %1$s und %2$d weitere</item>
+    </plurals>
+    <string name="shows_whole_message">Zeigt die ganze Nachricht</string>
+    <string name="fold">Einklappen</string>
+    <string name="open">Öffnen</string>
+    <string name="shows_details">Zeigt die Details</string>
+    <string name="hides_details">Blendet die Details aus</string>
+    <string name="no_content">Kein Inhalt</string>
+    <string name="could_not_load_message">Diese Nachricht konnte nicht geladen werden.</string>
+    <string name="try_again">Erneut versuchen</string>
+    <string name="loading_message">Nachricht wird geladen</string>
+    <string name="hide">Ausblenden</string>
+    <plurals name="aside_not_in_trash">
+        <item quantity="one">%1$d Nachricht nicht im Papierkorb</item>
+        <item quantity="other">%1$d Nachrichten nicht im Papierkorb</item>
+    </plurals>
+    <plurals name="aside_not_in_spam">
+        <item quantity="one">%1$d Nachricht nicht in Spam</item>
+        <item quantity="other">%1$d Nachrichten nicht in Spam</item>
+    </plurals>
+    <plurals name="aside_deleted">
+        <item quantity="one">%1$d gelöschte Nachricht</item>
+        <item quantity="other">%1$d gelöschte Nachrichten</item>
+    </plurals>
+    <plurals name="aside_in_spam">
+        <item quantity="one">%1$d Nachricht in Spam</item>
+        <item quantity="other">%1$d Nachrichten in Spam</item>
+    </plurals>
+    <plurals name="aside_in_trash_or_spam">
+        <item quantity="one">%1$d Nachricht im Papierkorb oder in Spam</item>
+        <item quantity="other">%1$d Nachrichten im Papierkorb oder in Spam</item>
+    </plurals>
+    <string name="detail_from">Von</string>
+    <string name="detail_to">An</string>
+    <string name="detail_cc">Cc</string>
+    <string name="detail_bcc">Bcc</string>
+    <string name="detail_reply_to">Antwort an</string>
+    <string name="detail_date">Datum</string>
+    <string name="detail_you">(du)</string>
+    <string name="copy_address">Adresse kopieren</string>
+    <string name="image">Bild</string>
+    <string name="image_alt">Bild: %1$s</string>
+    <string name="remote_images_hidden">Externe Bilder sind ausgeblendet, um deine Privatsphäre zu schützen.</string>
+    <string name="reader_images_hidden">Bilder sind in der Leseansicht ausgeblendet.</string>
+    <string name="reader_images_shown">Bilder sind in der Leseansicht eingeblendet.</string>
+    <string name="show_images">Bilder zeigen</string>
+    <string name="hide_images">Bilder ausblenden</string>
+    <string name="load_images">Bilder laden</string>
+    <string name="this_message_only">Nur diese Nachricht</string>
+    <string name="always_from">Immer von %1$s</string>
+    <string name="has_attachments">Hat Anhänge</string>
+    <string name="opens_the_file">Öffnet die Datei</string>
+    <string name="open_file">Öffnen</string>
+    <string name="add_to_calendar">Zum Kalender hinzufügen</string>
+    <string name="adds_event_to_calendar">Fügt den Termin deinem Kalender hinzu</string>
+    <string name="share">Teilen</string>
+    <string name="attachment">Anhang</string>
+    <string name="attachment_not_opened">Der Anhang konnte nicht geöffnet werden.</string>
+    <string name="no_app_for_file">Keine App auf diesem Smartphone kann diese Datei öffnen.</string>
+    <string name="star">Mit Stern markieren</string>
+    <string name="unstar">Stern entfernen</string>
+    <string name="reply">Antworten</string>
+    <string name="reply_all">Allen antworten</string>
+    <string name="forward">Weiterleiten</string>
+    <string name="forward_as_attachment">Als Anhang weiterleiten</string>
+    <string name="mark_as_unread">Als ungelesen markieren</string>
+    <string name="label_action">Label</string>
+    <string name="remove_star">Stern entfernen</string>
+    <string name="block_sender">Absender blockieren</string>
+    <string name="unblock_sender">Absender nicht mehr blockieren</string>
+    <string name="switch_to_reader">Zur Leseansicht wechseln</string>
+    <string name="switch_to_original">Zum Original wechseln</string>
+    <string name="unsubscribe">Abbestellen</string>
+    <string name="move_to_inbox">In den Posteingang</string>
+    <string name="open_in_gmail">In Gmail öffnen</string>
+    <string name="move_to_trash">In den Papierkorb</string>
+    <string name="delete_forever">Endgültig löschen</string>
+    <string name="snooze">Zurückstellen</string>
+    <string name="open_in_browser">Im Browser öffnen</string>
+    <string name="copy_link">Link kopieren</string>
+    <string name="open_host">%1$s öffnen</string>
+    <string name="opens_host_to_unsubscribe">Öffnet %1$s in deinem Browser, um abzubestellen.</string>
+    <string name="invalid_unsubscribe">Die Abmeldeadresse dieser Liste ist ungültig.</string>
+    <string name="delete_forever_title">Endgültig löschen?</string>
+    <string name="delete_forever_message">Sie wird endgültig vom Server gelöscht. Das kann nicht rückgängig gemacht werden.</string>
+    <string name="continue_word">Weiter</string>
+    <string name="one_more_permission">Noch eine Berechtigung</string>
+    <string name="full_access_message">Endgültiges Löschen braucht den vollen E-Mail-Zugriff bei Google, den Nimbra erst anfragt, wenn er nötig ist. Bis du ihn erlaubst, wird nichts gelöscht.</string>
+    <string name="marked_done">Als erledigt markiert</string>
+    <string name="moved_to_trash">In den Papierkorb gelegt</string>
+    <string name="reported_as_spam">Als Spam gemeldet</string>
+    <string name="restored">Wiederhergestellt</string>
+    <string name="moved_to_inbox">In den Posteingang verschoben</string>
+    <string name="deleted_forever">Endgültig gelöscht</string>
+    <string name="snoozed_until">Zurückgestellt bis %1$s</string>
+    <string name="reminder_if_nobody_replies">Erinnerung für %1$s, falls niemand antwortet</string>
+    <string name="swipe_done">Erledigt</string>
+    <string name="swipe_mark_done">Als erledigt markieren</string>
+    <string name="swipe_snooze">Zurückstellen</string>
+    <string name="swipe_snooze_more">Zurückstellen …</string>
+    <string name="swipe_trash">Papierkorb</string>
+    <string name="swipe_inbox">Posteingang</string>
+    <string name="swipe_read">Gelesen</string>
+    <string name="swipe_mark_read">Als gelesen markieren</string>
+    <string name="swipe_unread">Ungelesen</string>
+    <string name="swipe_mark_unread">Als ungelesen markieren</string>
+    <string name="swipe_star">Mit Stern markieren</string>
+    <string name="swipe_unstar">Stern entfernen</string>
+    <plurals name="hidden_messages">
+        <item quantity="one">%1$d ausgeblendete Nachricht</item>
+        <item quantity="other">%1$d ausgeblendete Nachrichten</item>
+    </plurals>
+    <string name="hidden_from">von %1$s</string>
+    <string name="names_two">%1$s und %2$s</string>
+    <string name="names_three">%1$s, %2$s und %3$s</string>
+    <plurals name="names_others">
+        <item quantity="one">%1$s, %2$s und %3$d weitere Person</item>
+        <item quantity="other">%1$s, %2$s und %3$d weitere</item>
+    </plurals>
+    <string name="shows_hidden_messages">Zeigt die ausgeblendeten Nachrichten</string>
+</resources>

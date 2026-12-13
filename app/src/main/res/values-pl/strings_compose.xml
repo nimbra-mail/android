@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Nowa wiadomość</string>
+    <string name="compose_title_reply">Odpowiedz</string>
+    <string name="compose_title_forward">Przekaż dalej</string>
+    <string name="compose_title_draft">Wersja robocza</string>
+    <string name="send">Wyślij</string>
+    <string name="compose_from">Od</string>
+    <string name="compose_from_hint">Wybiera adres, z którego zostanie wysłana</string>
+    <string name="compose_to">Do</string>
+    <string name="compose_cc">DW</string>
+    <string name="compose_bcc">UDW</string>
+    <string name="compose_subject">Temat</string>
+    <string name="compose_cc_bcc">DW UDW</string>
+    <string name="show_cc_and_bcc">Pokaż DW i UDW</string>
+    <string name="hide_cc_and_bcc">Ukryj DW i UDW</string>
+    <string name="remove_named">Usuń %1$s</string>
+    <string name="remove">Usuń</string>
+    <string name="suggestions">Podpowiedzi</string>
+    <string name="add_signature">Dodaj podpis</string>
+    <string name="show_the_quoted_message">Pokaż cytowaną wiadomość</string>
+    <string name="signature">Podpis</string>
+    <string name="save_this_draft">Zapisać wersję roboczą?</string>
+    <string name="save_draft">Zapisz wersję roboczą</string>
+    <string name="delete_draft">Usuń wersję roboczą</string>
+    <string name="keep_writing">Pisz dalej</string>
+    <string name="attach">Załącz</string>
+    <string name="photos">Zdjęcia</string>
+    <string name="files">Pliki</string>
+    <string name="bold">Pogrubienie</string>
+    <string name="italic">Kursywa</string>
+    <string name="underline">Podkreślenie</string>
+    <string name="bulleted_list">Lista punktowana</string>
+    <string name="link">Link</string>
+    <string name="send_later">Wyślij później</string>
+    <string name="link_hint">Wklej lub wpisz link. Adres staje się linkiem pocztowym.</string>
+    <string name="remove_link">Usuń link</string>
+    <string name="add">Dodaj</string>
+    <string name="photo">Zdjęcie</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d plik</item>
+        <item quantity="few">%d pliki</item>
+        <item quantity="many">%d plików</item>
+        <item quantity="other">%d pliku</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d plik · %2$s z 25 MB</item>
+        <item quantity="few">%1$d pliki · %2$s z 25 MB</item>
+        <item quantity="many">%1$d plików · %2$s z 25 MB</item>
+        <item quantity="other">%1$d pliku · %2$s z 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">Załączniki mogą mieć łącznie 25 MB.</string>
+    <string name="no_signature">Bez podpisu</string>
+    <string name="send_later_in_an_hour">Za godzinę</string>
+    <string name="send_later_this_evening">Dziś wieczorem</string>
+    <string name="send_later_tomorrow_morning">Jutro rano</string>
+    <string name="send_later_monday_morning">W poniedziałek rano</string>
+    <string name="send_at">Wyślij o</string>
+    <string name="send_later_note">Nimbra wyśle ją z tego telefonu o tej porze lub zaraz potem, gdy będzie mogła działać. Do tego czasu czeka w wersjach roboczych.</string>
+    <string name="not_sent_because">Nie wysłano: %1$s</string>
+    <string name="sending">Wysyłanie…</string>
+    <string name="message_sent">Wiadomość wysłana.</string>
+    <string name="offline_sent_when_back">Jesteś offline. Wiadomość zostanie wysłana, gdy wrócisz do sieci.</string>
+    <string name="offline_keep_open">Jesteś offline. Nie zamykaj Nimbry, dopóki wiadomość nie zostanie wysłana: nie można jej zachować na tym telefonie.</string>
+    <string name="may_already_be_sent">%1$s mogła już zostać wysłana: sprawdź Wysłane, zanim wyślesz ją ponownie.</string>
+    <string name="was_not_sent">%1$s nie została wysłana.</string>
+    <string name="not_sent_signed_out">%1$s nie została wysłana: jej konto zostało wylogowane. Zaloguj się ponownie, aby ją wysłać.</string>
+    <string name="sent_which_was_waiting">Wysłano oczekującą wiadomość %1$s.</string>
+    <string name="still_being_written">%1$s była w trakcie pisania, gdy Nimbra została zamknięta.</string>
+    <string name="quit_before_keeping">%1$s miała zostać wysłana później, a Nimbra została zamknięta, zanim ją zachowała.</string>
+    <string name="it_is_in_drafts">Jest w wersjach roboczych.</string>
+    <string name="it_is_kept_here">Jest zachowana na tym telefonie.</string>
+    <string name="back_online_may_be_sent">Znowu online. %1$s mogła już zostać wysłana: sprawdź Wysłane.</string>
+    <string name="back_online_not_sent">Znowu online. Nie udało się wysłać: %1$s.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Znowu online. Wysłano %d oczekującą wiadomość.</item>
+        <item quantity="few">Znowu online. Wysłano %d oczekujące wiadomości.</item>
+        <item quantity="many">Znowu online. Wysłano %d oczekujących wiadomości.</item>
+        <item quantity="other">Znowu online. Wysłano %d oczekującej wiadomości.</item>
+    </plurals>
+    <string name="back_online">Znowu online.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">Wysłano %d zaplanowaną wiadomość.</item>
+        <item quantity="few">Wysłano %d zaplanowane wiadomości.</item>
+        <item quantity="many">Wysłano %d zaplanowanych wiadomości.</item>
+        <item quantity="other">Wysłano %d zaplanowanej wiadomości.</item>
+    </plurals>
+    <string name="scheduled_for">Zaplanowano na %1$s.</string>
+    <string name="draft_gone">Tej wersji roboczej nie ma już w Gmailu.</string>
+    <string name="finish_writing_first">Dokończ lub zamknij to, co piszesz, i ponownie stuknij Wypisz się.</string>
+    <string name="a_message">Wiadomość</string>
+    <string name="quoted_subject">„%1$s”</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">OCZEKUJE: %d</item>
+        <item quantity="few">OCZEKUJE: %d</item>
+        <item quantity="many">OCZEKUJE: %d</item>
+        <item quantity="other">OCZEKUJE: %d</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">OFFLINE · OCZEKUJE: %d</item>
+        <item quantity="few">OFFLINE · OCZEKUJE: %d</item>
+        <item quantity="many">OFFLINE · OCZEKUJE: %d</item>
+        <item quantity="other">OFFLINE · OCZEKUJE: %d</item>
+    </plurals>
+    <string name="time_to_undo">Czas na cofnięcie</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d sekunda</item>
+        <item quantity="few">%d sekundy</item>
+        <item quantity="many">%d sekund</item>
+        <item quantity="other">%d sekundy</item>
+    </plurals>
+    <string name="signature_edited">Edytowano</string>
+    <string name="reset_to_saved_signature">Przywróć zapisany podpis</string>
+    <string name="draft_deleted_elsewhere">Ta wersja robocza została usunięta na innym urządzeniu. Pisz dalej, aby zapisać ją jako nową.</string>
+    <string name="draft_sent_elsewhere">Ta wiadomość została już wysłana z innego urządzenia. Pisz dalej, aby zapisać zmiany jako nową wersję roboczą.</string>
+</resources>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message">Viesti</string>
+    <string name="untitled">Ei aihetta</string>
+    <string name="sender_me">Minä</string>
+    <string name="you">sinä</string>
+    <plurals name="message_count">
+        <item quantity="one">%1$d viesti</item>
+        <item quantity="other">%1$d viestiä</item>
+    </plurals>
+    <string name="names_and_count">%1$s · %2$s</string>
+    <string name="to_recipients">vastaanottaja: %1$s</string>
+    <plurals name="to_recipients_and_more">
+        <item quantity="one">vastaanottaja: %1$s ja %2$d muu</item>
+        <item quantity="other">vastaanottaja: %1$s ja %2$d muuta</item>
+    </plurals>
+    <string name="shows_whole_message">Näyttää koko viestin</string>
+    <string name="fold">Taita</string>
+    <string name="open">Avaa</string>
+    <string name="shows_details">Näyttää tiedot</string>
+    <string name="hides_details">Piilottaa tiedot</string>
+    <string name="no_content">Ei sisältöä</string>
+    <string name="could_not_load_message">Tätä viestiä ei voitu ladata.</string>
+    <string name="try_again">Yritä uudelleen</string>
+    <string name="loading_message">Ladataan viestiä</string>
+    <string name="hide">Piilota</string>
+    <plurals name="aside_not_in_trash">
+        <item quantity="one">%1$d viesti muualla kuin roskakorissa</item>
+        <item quantity="other">%1$d viestiä muualla kuin roskakorissa</item>
+    </plurals>
+    <plurals name="aside_not_in_spam">
+        <item quantity="one">%1$d viesti muualla kuin roskapostissa</item>
+        <item quantity="other">%1$d viestiä muualla kuin roskapostissa</item>
+    </plurals>
+    <plurals name="aside_deleted">
+        <item quantity="one">%1$d poistettu viesti</item>
+        <item quantity="other">%1$d poistettua viestiä</item>
+    </plurals>
+    <plurals name="aside_in_spam">
+        <item quantity="one">%1$d viesti roskapostissa</item>
+        <item quantity="other">%1$d viestiä roskapostissa</item>
+    </plurals>
+    <plurals name="aside_in_trash_or_spam">
+        <item quantity="one">%1$d viesti roskakorissa tai roskapostissa</item>
+        <item quantity="other">%1$d viestiä roskakorissa tai roskapostissa</item>
+    </plurals>
+    <string name="detail_from">Lähettäjä</string>
+    <string name="detail_to">Vastaanottaja</string>
+    <string name="detail_cc">Kopio</string>
+    <string name="detail_bcc">Piilokopio</string>
+    <string name="detail_reply_to">Vastausosoite</string>
+    <string name="detail_date">Päivämäärä</string>
+    <string name="detail_you">(sinä)</string>
+    <string name="copy_address">Kopioi osoite</string>
+    <string name="image">Kuva</string>
+    <string name="image_alt">Kuva: %1$s</string>
+    <string name="remote_images_hidden">Etäkuvat on piilotettu yksityisyytesi suojaamiseksi.</string>
+    <string name="reader_images_hidden">Kuvat on piilotettu lukunäkymässä.</string>
+    <string name="reader_images_shown">Kuvat näytetään lukunäkymässä.</string>
+    <string name="show_images">Näytä kuvat</string>
+    <string name="hide_images">Piilota kuvat</string>
+    <string name="load_images">Lataa kuvat</string>
+    <string name="this_message_only">Vain tämä viesti</string>
+    <string name="always_from">Aina lähettäjältä %1$s</string>
+    <string name="has_attachments">Sisältää liitteitä</string>
+    <string name="opens_the_file">Avaa tiedoston</string>
+    <string name="open_file">Avaa</string>
+    <string name="add_to_calendar">Lisää kalenteriin</string>
+    <string name="adds_event_to_calendar">Lisää tapahtuman kalenteriisi</string>
+    <string name="share">Jaa</string>
+    <string name="attachment">Liite</string>
+    <string name="attachment_not_opened">Liitettä ei voitu avata.</string>
+    <string name="no_app_for_file">Mikään tämän puhelimen sovellus ei avaa tätä tiedostoa.</string>
+    <string name="star">Tähti</string>
+    <string name="unstar">Poista tähti</string>
+    <string name="reply">Vastaa</string>
+    <string name="reply_all">Vastaa kaikille</string>
+    <string name="forward">Välitä</string>
+    <string name="forward_as_attachment">Välitä liitteenä</string>
+    <string name="mark_as_unread">Merkitse lukemattomaksi</string>
+    <string name="label_action">Tunniste</string>
+    <string name="remove_star">Poista tähti</string>
+    <string name="block_sender">Estä lähettäjä</string>
+    <string name="unblock_sender">Poista lähettäjän esto</string>
+    <string name="switch_to_reader">Vaihda lukunäkymään</string>
+    <string name="switch_to_original">Vaihda alkuperäiseen</string>
+    <string name="unsubscribe">Peru tilaus</string>
+    <string name="move_to_inbox">Siirrä saapuneisiin</string>
+    <string name="open_in_gmail">Avaa Gmailissa</string>
+    <string name="move_to_trash">Siirrä roskakoriin</string>
+    <string name="delete_forever">Poista pysyvästi</string>
+    <string name="snooze">Torkuta</string>
+    <string name="open_in_browser">Avaa selaimessa</string>
+    <string name="copy_link">Kopioi linkki</string>
+    <string name="open_host">Avaa %1$s</string>
+    <string name="opens_host_to_unsubscribe">Avaa sivuston %1$s selaimessa tilauksen perumista varten.</string>
+    <string name="invalid_unsubscribe">Tämän listan perumisosoite ei ole kelvollinen.</string>
+    <string name="delete_forever_title">Poistetaanko pysyvästi?</string>
+    <string name="delete_forever_message">Se poistetaan palvelimelta pysyvästi. Tätä ei voi kumota.</string>
+    <string name="continue_word">Jatka</string>
+    <string name="one_more_permission">Vielä yksi lupa</string>
+    <string name="full_access_message">Pysyvä poistaminen vaatii Googlen täyden pääsyn sähköpostiin, jota Nimbra pyytää vasta, kun sitä tarvitaan. Mitään ei poisteta ennen kuin sallit sen.</string>
+    <string name="marked_done">Merkitty valmiiksi</string>
+    <string name="moved_to_trash">Siirretty roskakoriin</string>
+    <string name="reported_as_spam">Ilmoitettu roskapostiksi</string>
+    <string name="restored">Palautettu</string>
+    <string name="moved_to_inbox">Siirretty saapuneisiin</string>
+    <string name="deleted_forever">Poistettu pysyvästi</string>
+    <string name="snoozed_until">Torkutettu, palaa %1$s</string>
+    <string name="reminder_if_nobody_replies">Muistutus %1$s, jos kukaan ei vastaa</string>
+    <string name="swipe_done">Valmis</string>
+    <string name="swipe_mark_done">Merkitse valmiiksi</string>
+    <string name="swipe_snooze">Torkuta</string>
+    <string name="swipe_snooze_more">Torkuta…</string>
+    <string name="swipe_trash">Roskakori</string>
+    <string name="swipe_inbox">Saapuneet</string>
+    <string name="swipe_read">Luettu</string>
+    <string name="swipe_mark_read">Merkitse luetuksi</string>
+    <string name="swipe_unread">Lukemattomat</string>
+    <string name="swipe_mark_unread">Merkitse lukemattomaksi</string>
+    <string name="swipe_star">Tähti</string>
+    <string name="swipe_unstar">Poista tähti</string>
+    <plurals name="hidden_messages">
+        <item quantity="one">%1$d piilotettu viesti</item>
+        <item quantity="other">%1$d piilotettua viestiä</item>
+    </plurals>
+    <string name="hidden_from">lähettäjä: %1$s</string>
+    <string name="names_two">%1$s ja %2$s</string>
+    <string name="names_three">%1$s, %2$s ja %3$s</string>
+    <plurals name="names_others">
+        <item quantity="one">%1$s, %2$s ja %3$d muu</item>
+        <item quantity="other">%1$s, %2$s ja %3$d muuta</item>
+    </plurals>
+    <string name="shows_hidden_messages">Näyttää piilotetut viestit</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Töm Papperskorgen</string>
+    <string name="empty_spam">Töm Skräppost</string>
+    <string name="empty_trash_question">Töm Papperskorgen?</string>
+    <string name="empty_spam_question">Töm Skräppost?</string>
+    <string name="empty_trash_message">Allt i Papperskorgen raderas från servern för alltid. Det går inte att ångra.</string>
+    <string name="empty_spam_message">Allt i Skräppost raderas från servern för alltid. Det går inte att ångra.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Allt i Papperskorgen raderas från servern för alltid, i %1$d konto. Det går inte att ångra.</item>
+        <item quantity="other">Allt i Papperskorgen raderas från servern för alltid, i alla %1$d konton. Det går inte att ångra.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Allt i Skräppost raderas från servern för alltid, i %1$d konto. Det går inte att ångra.</item>
+        <item quantity="other">Allt i Skräppost raderas från servern för alltid, i alla %1$d konton. Det går inte att ångra.</item>
+    </plurals>
+    <string name="emptying_bin">Tömmer %1$s…</string>
+    <string name="bin_already_empty">%1$s var redan tom.</string>
+    <string name="bin_not_emptied">%1$s tömdes inte</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">Raderade %1$d meddelande från %2$s för alltid.</item>
+        <item quantity="other">Raderade %1$d meddelanden från %2$s för alltid.</item>
+    </plurals>
+</resources>

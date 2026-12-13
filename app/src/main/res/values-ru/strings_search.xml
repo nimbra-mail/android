@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">Поиск в почте</string>
+    <string name="search_clear">Очистить</string>
+    <string name="search_people_header">ЛЮДИ</string>
+    <string name="search_conversations_header">ЦЕПОЧКИ</string>
+    <string name="search_tips_header">ПОДСКАЗКИ</string>
+    <string name="searching_gmail">Поиск в Gmail</string>
+    <string name="searching">Поиск</string>
+    <string name="no_results">Ничего не найдено</string>
+    <string name="nothing_matches">Нет совпадений с «%1$s».</string>
+    <string name="search_person_hint">Вся переписка с этим человеком</string>
+    <string name="search_tip_from">От кого-то</string>
+    <string name="search_tip_cc">В копии у кого-то</string>
+    <string name="search_tip_bcc">В скрытой копии у кого-то</string>
+    <string name="search_tip_attachment">С вложениями</string>
+    <string name="search_tip_unread">Только непрочитанные</string>
+    <string name="search_tip_week">За последнюю неделю</string>
+    <string name="trash_and_spam">Корзина и спам</string>
+    <string name="search_trash_and_spam_too">Искать также в корзине и спаме</string>
+    <string name="related_mail_from">Письма от %1$s</string>
+    <string name="related_all_mail_with">Вся переписка с %1$s</string>
+    <string name="related_subject">Письма с этой темой</string>
+</resources>

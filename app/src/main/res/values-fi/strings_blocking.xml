@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Estetyt lähettäjät</string>
+    <string name="blocked_footnote">Heidän viestinsä menevät suoraan Estetyt-tunnisteeseen luettuina, eivätkä ne koskaan aiheuta ilmoitusta.</string>
+    <string name="blocked_how">Jos haluat estää jonkun, avaa hänen viestinsä ja valitse ⋯-valikosta Estä lähettäjä.</string>
+    <string name="unblock">Poista esto</string>
+    <string name="unblock_address">Poista esto: %1$s</string>
+    <string name="unblock_title">Poistetaanko lähettäjän esto?</string>
+    <string name="unblock_message">Viestit lähettäjältä %1$s tulevat taas saapuneisiin ja aiheuttavat ilmoituksen. Jo estetyt viestit pysyvät Estetyt-tunnisteessa.</string>
+    <string name="no_address_to_block">Lähettäjällä ei ole osoitetta, jonka voisi estää.</string>
+    <string name="sender_blocked">%1$s on estetty.</string>
+    <string name="sender_unblocked">Esto poistettu: %1$s.</string>
+</resources>

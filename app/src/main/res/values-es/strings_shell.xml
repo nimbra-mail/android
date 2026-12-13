@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">Buzones</string>
+    <string name="compose">Redactar</string>
+    <string name="search">Búsqueda</string>
+</resources>

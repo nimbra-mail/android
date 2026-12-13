@@ -49,6 +49,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -244,7 +245,7 @@ private sealed interface PullLabel {
         Pull -> stringResource(R.string.pull_to_check_mail)
         Release -> stringResource(R.string.release_to_check_mail)
         Checking -> stringResource(R.string.checking_mail)
-        is New -> stringResource(R.string.n_new, count)
+        is New -> pluralStringResource(R.plurals.n_new, count, count)
         UpToDate -> stringResource(R.string.up_to_date)
     }
 }

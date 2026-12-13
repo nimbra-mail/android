@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">Postalarda ara</string>
+    <string name="search_clear">Temizle</string>
+    <string name="search_people_header">KİŞİLER</string>
+    <string name="search_conversations_header">GÖRÜŞMELER</string>
+    <string name="search_tips_header">ARAMA İPUÇLARI</string>
+    <string name="searching_gmail">Gmail’de aranıyor</string>
+    <string name="searching">Aranıyor</string>
+    <string name="no_results">Sonuç yok</string>
+    <string name="nothing_matches">“%1$s” ile eşleşen bir şey yok.</string>
+    <string name="search_person_hint">Bu kişiyle yazışılan tüm postalar</string>
+    <string name="search_tip_from">Birinden gelen</string>
+    <string name="search_tip_cc">Birine bilgi olarak gönderilen</string>
+    <string name="search_tip_bcc">Birine gizli olarak gönderilen</string>
+    <string name="search_tip_attachment">Ekli olanlar</string>
+    <string name="search_tip_unread">Yalnızca okunmamışlar</string>
+    <string name="search_tip_week">Son bir haftadan</string>
+    <string name="trash_and_spam">Çöp kutusu ve spam</string>
+    <string name="search_trash_and_spam_too">Çöp kutusunda ve spamde de ara</string>
+    <string name="related_mail_from">%1$s adresinden gelen postalar</string>
+    <string name="related_all_mail_with">%1$s ile tüm postalar</string>
+    <string name="related_subject">Bu konuya sahip postalar</string>
+</resources>

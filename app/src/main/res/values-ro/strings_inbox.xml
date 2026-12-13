@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Conturi</string>
+    <string name="all_inboxes">Toate inboxurile</string>
+    <string name="add_account">Adaugă un cont</string>
+    <string name="settings">Setări</string>
+    <string name="more">Mai multe</string>
+    <string name="show">Afișează</string>
+    <string name="filter_all">Toate</string>
+    <string name="filter_unread">Necitit</string>
+    <string name="offline_overline">OFFLINE</string>
+    <string name="no_unread_mail">Niciun e-mail necitit</string>
+    <string name="loading_mail">Se încarcă e-mailurile</string>
+    <string name="pull_to_check_mail">Trageți pentru a verifica e-mailurile</string>
+    <string name="release_to_check_mail">Eliberați pentru a verifica e-mailurile</string>
+    <string name="checking_mail">Se verifică e-mailurile</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d nou</item>
+        <item quantity="few">%1$d noi</item>
+        <item quantity="other">%1$d noi</item>
+    </plurals>
+    <string name="up_to_date">Actualizat</string>
+    <string name="group_starred">CU STEA</string>
+    <string name="group_everything_else">TOATE CELELALTE</string>
+</resources>

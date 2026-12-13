@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">KOPIA ZAPASOWA</string>
+    <string name="backup_export">Eksportuj…</string>
+    <string name="backup_import">Importuj…</string>
+    <string name="backup_footnote">Preferencje, konta, podpisy, adresy i kolory etykiet w jednym pliku. Hasła, logowania i poczta nie są w nim zapisywane. Plik nie jest zaszyfrowany.</string>
+    <string name="backup_saved_as">Zapisano jako „%1$s”. Przechowuj go w bezpiecznym miejscu.</string>
+    <string name="backup_could_not_save">Nie udało się zapisać „%1$s”: %2$s</string>
+    <string name="backup_could_not_open">Nie udało się go otworzyć: %1$s</string>
+    <string name="backup_too_large">Ten plik jest za duży, aby był kopią zapasową ustawień Nimbry.</string>
+    <string name="backup_imported">Zaimportowano z „%1$s”.</string>
+    <string name="backup_imported_add_one">Zaimportowano z „%1$s”. Dodaj %2$s, a potem zaimportuj ponownie, aby przywrócić jego podpisy.</string>
+    <string name="backup_imported_add_many">Zaimportowano z „%1$s”. Dodaj %2$s, a potem zaimportuj ponownie, aby przywrócić ich podpisy.</string>
+    <string name="backup_sign_in_to">Zaloguj się do kont %1$s w Ustawienia › Konta.</string>
+    <string name="backup_review_title">Zastąpić ustawienia?</string>
+    <string name="backup_review_summary">Twoje preferencje zostaną zastąpione tymi z „%1$s”.</string>
+    <string name="backup_review_summary_accounts">Twoje preferencje zostaną zastąpione tymi z „%1$s”, podobnie jak podpisy, adresy i kolory etykiet kont %2$s.</string>
+    <string name="backup_accounts_here_header">KONTA NA TYM TELEFONIE</string>
+    <string name="backup_added_header">DODANE, WYLOGOWANE</string>
+    <string name="backup_not_here_header">NIE MA NA TYM TELEFONIE</string>
+    <string name="backup_added_footnote">Doda też konta %1$s, bez zalogowania: zaloguj się po zakończeniu.</string>
+    <string name="backup_missing_one_footnote">%1$s nie ma na tym telefonie: dodaj to konto, a potem zaimportuj ponownie, aby przywrócić jego podpisy.</string>
+    <string name="backup_missing_many_footnote">%1$s nie ma na tym telefonie: dodaj te konta, a potem zaimportuj ponownie, aby przywrócić ich podpisy.</string>
+    <string name="backup_replace">Zastąp</string>
+</resources>

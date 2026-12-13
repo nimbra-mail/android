@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">BACKUP</string>
+    <string name="backup_export">Exportieren …</string>
+    <string name="backup_import">Importieren …</string>
+    <string name="backup_footnote">Einstellungen, Konten, Signaturen, Adressen und Labelfarben in einer Datei. Passwörter, Anmeldungen und E-Mails bleiben draußen. Die Datei ist nicht verschlüsselt.</string>
+    <string name="backup_saved_as">Gesichert als „%1$s“. Bewahre die Datei an einem sicheren Ort auf.</string>
+    <string name="backup_could_not_save">„%1$s“ konnte nicht gesichert werden: %2$s</string>
+    <string name="backup_could_not_open">Die Datei konnte nicht geöffnet werden: %1$s</string>
+    <string name="backup_too_large">Diese Datei ist zu groß für ein Einstellungsbackup von Nimbra.</string>
+    <string name="backup_imported">Aus „%1$s“ importiert.</string>
+    <string name="backup_imported_add_one">Aus „%1$s“ importiert. Füge %2$s hinzu und importiere dann erneut, um die zugehörigen Signaturen zurückzuholen.</string>
+    <string name="backup_imported_add_many">Aus „%1$s“ importiert. Füge %2$s hinzu und importiere dann erneut, um die zugehörigen Signaturen zurückzuholen.</string>
+    <string name="backup_sign_in_to">Melde dich unter Einstellungen › Konten bei %1$s an.</string>
+    <string name="backup_review_title">Deine Einstellungen ersetzen?</string>
+    <string name="backup_review_summary">Deine Einstellungen werden durch die in „%1$s“ ersetzt.</string>
+    <string name="backup_review_summary_accounts">Deine Einstellungen werden durch die in „%1$s“ ersetzt, ebenso die Signaturen, Adressen und Labelfarben von %2$s.</string>
+    <string name="backup_accounts_here_header">KONTEN AUF DIESEM SMARTPHONE</string>
+    <string name="backup_added_header">HINZUGEFÜGT, ABGEMELDET</string>
+    <string name="backup_not_here_header">NICHT AUF DIESEM SMARTPHONE</string>
+    <string name="backup_added_footnote">Außerdem wird %1$s hinzugefügt, abgemeldet: Melde dich danach an.</string>
+    <string name="backup_missing_one_footnote">%1$s ist nicht auf diesem Smartphone: Füge die Adresse hinzu und importiere dann erneut, um ihre Signaturen zurückzuholen.</string>
+    <string name="backup_missing_many_footnote">%1$s sind nicht auf diesem Smartphone: Füge sie hinzu und importiere dann erneut, um ihre Signaturen zurückzuholen.</string>
+    <string name="backup_replace">Ersetzen</string>
+</resources>

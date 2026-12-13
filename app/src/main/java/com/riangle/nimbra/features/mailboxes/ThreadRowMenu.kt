@@ -5,12 +5,15 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.ThreadRow
@@ -140,10 +143,12 @@ fun ThreadRowMenu(expanded: Boolean, onDismiss: () -> Unit, items: List<RowMenuI
             if (index > 0 && items[index - 1].group != item.group) HorizontalDivider(color = colors.borderSubtle)
             DropdownMenuItem(
                 text = {
+                    // Room above and below when it takes two lines (an address, or a language that says it at length).
                     Text(
                         item.words(),
                         style = NimbraTextStyle.Body.style,
                         color = if (item.destructive) colors.accentRose else colors.textPrimary,
+                        modifier = Modifier.padding(vertical = 8.dp),
                     )
                 },
                 onClick = {

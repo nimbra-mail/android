@@ -133,7 +133,7 @@ private fun Someone(person: Person, isOwn: (String) -> Boolean, findRelated: (Re
                 HorizontalDivider(color = colors.borderSubtle)
                 for (item in related) {
                     DropdownMenuItem(
-                        text = { Text(stringResource(item.title, RelatedMail.shown(person.address)), style = NimbraTextStyle.Body.style) },
+                        text = { Text(stringResource(item.title, RelatedMail.shown(person.address)), style = NimbraTextStyle.Body.style, modifier = Modifier.padding(vertical = 8.dp)) },
                         leadingIcon = { Icon(item.icon, size = 18.dp) },
                         onClick = {
                             menu = false

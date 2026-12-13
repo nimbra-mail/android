@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">Отложить до</string>
+    <string name="snooze_later_today">Сегодня позже</string>
+    <string name="snooze_in_three_hours">Через три часа</string>
+    <string name="snooze_tomorrow">Завтра</string>
+    <string name="snooze_tomorrow_evening">Завтра вечером</string>
+    <string name="snooze_this_weekend">В эти выходные</string>
+    <string name="snooze_next_week">На следующей неделе</string>
+    <string name="snooze_in_three_days">Через три дня</string>
+    <string name="snooze_in_a_week">Через неделю</string>
+    <string name="pick_date_and_time">Выберите дату и время</string>
+    <string name="shown">Показано</string>
+    <string name="hidden">Скрыто</string>
+    <string name="only_if_nobody_replies">Только если никто не ответит</string>
+    <string name="snooze_day">День</string>
+    <string name="snooze_time">Время</string>
+    <string name="snooze_time_hint">Время, например 4:30 PM или 16:30</string>
+    <string name="not_a_time">Это не время.</string>
+    <string name="time_has_passed">Это время уже прошло. Выберите более позднее.</string>
+</resources>

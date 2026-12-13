@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Llogaritë</string>
+    <string name="all_inboxes">Të gjitha kutitë hyrëse</string>
+    <string name="add_account">Shto llogari</string>
+    <string name="settings">Preferencat</string>
+    <string name="more">Më shumë</string>
+    <string name="show">Shfaq</string>
+    <string name="filter_all">Të gjitha</string>
+    <string name="filter_unread">Palexuar</string>
+    <string name="offline_overline">JASHTË LINJE</string>
+    <string name="no_unread_mail">Nuk ka postë të palexuar</string>
+    <string name="loading_mail">Po ngarkohet posta</string>
+    <string name="pull_to_check_mail">Tërhiqni për të kontrolluar postën</string>
+    <string name="release_to_check_mail">Lëshoni për të kontrolluar postën</string>
+    <string name="checking_mail">Po kontrollohet posta</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d i ri</item>
+        <item quantity="other">%1$d të reja</item>
+    </plurals>
+    <string name="up_to_date">I përditësuar</string>
+    <string name="group_starred">TË PREFERUARAT</string>
+    <string name="group_everything_else">GJITHÇKA TJETËR</string>
+</resources>

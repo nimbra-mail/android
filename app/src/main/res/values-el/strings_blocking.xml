@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Αποκλεισμένοι αποστολείς</string>
+    <string name="blocked_footnote">Τα μηνύματά τους πηγαίνουν κατευθείαν στην ετικέτα «Αποκλεισμένοι», σημειώνονται ως αναγνωσμένα και δεν δίνουν ποτέ γνωστοποίηση.</string>
+    <string name="blocked_how">Για να αποκλείσετε κάποιον, ανοίξτε το μήνυμά του και επιλέξτε «Αποκλεισμός αποστολέα» στο μενού ⋯.</string>
+    <string name="unblock">Άρση αποκλεισμού</string>
+    <string name="unblock_address">Άρση αποκλεισμού %1$s</string>
+    <string name="unblock_title">Άρση αποκλεισμού αυτού του αποστολέα;</string>
+    <string name="unblock_message">Η αλληλογραφία από %1$s έρχεται ξανά στα εισερχόμενα και δίνει γνωστοποιήσεις. Όση έχει ήδη αποκλειστεί μένει στην ετικέτα «Αποκλεισμένοι».</string>
+    <string name="no_address_to_block">Αυτός ο αποστολέας δεν έχει διεύθυνση για αποκλεισμό.</string>
+    <string name="sender_blocked">Ο αποστολέας %1$s αποκλείστηκε.</string>
+    <string name="sender_unblocked">Ο αποκλεισμός του αποστολέα %1$s άρθηκε.</string>
+</resources>

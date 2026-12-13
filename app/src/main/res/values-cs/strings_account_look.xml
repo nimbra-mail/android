@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">NÁZEV</string>
+    <string name="account_name">Jméno</string>
+    <string name="account_name_footnote">Zobrazuje se ve Schránkách a v Nastavení místo domény. Nikdy se neodesílá.</string>
+    <string name="color_header">BARVA</string>
+    <string name="account_color_footnote">Obarví výběr ve Schránkách, když je zobrazen tento účet.</string>
+    <string name="label_color_gmail_footnote">Gmail si barvu uchovává, takže se zobrazí i tam.</string>
+    <string name="label_color_here_footnote">Jeho barva se uchovává v tomto telefonu.</string>
+    <string name="color_none">Žádná</string>
+    <string name="color_red">Červená</string>
+    <string name="color_orange">Oranžová</string>
+    <string name="color_yellow">Žlutá</string>
+    <string name="color_green">Zelená</string>
+    <string name="color_mint">Mátová</string>
+    <string name="color_teal">Modrozelená</string>
+    <string name="color_blue">Modrá</string>
+    <string name="color_purple">Fialová</string>
+    <string name="color_pink">Růžová</string>
+    <string name="color_gray">Šedá</string>
+    <string name="storage_header">ÚLOŽIŠTĚ</string>
+    <string name="storage_on_this_phone">V tomto telefonu</string>
+    <string name="clear_account_mail">Vymazat poštu tohoto účtu</string>
+    <string name="clear_account_mail_title">Vymazat poštu tohoto účtu?</string>
+    <string name="clear_account_mail_message">Uvolní asi %1$s. Jeho pošta zůstane na serveru a podle potřeby se stáhne znovu. Účet zůstane přihlášený.</string>
+    <string name="clear_account_mail_footnote">Jeho pošta zůstane na serveru a podle potřeby se stáhne znovu. Účet zůstane přihlášený.</string>
+</resources>

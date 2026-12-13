@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">RESERVEKOPIE</string>
+    <string name="backup_export">Exporteer…</string>
+    <string name="backup_import">Importeer…</string>
+    <string name="backup_footnote">Voorkeuren, accounts, handtekeningen, adressen en labelkleuren, in één bestand. Wachtwoorden, inloggegevens en e-mail blijven erbuiten. Het bestand is niet versleuteld.</string>
+    <string name="backup_saved_as">Bewaard als “%1$s”. Bewaar het op een veilige plek.</string>
+    <string name="backup_could_not_save">“%1$s” kon niet worden bewaard: %2$s</string>
+    <string name="backup_could_not_open">Het kon niet worden geopend: %1$s</string>
+    <string name="backup_too_large">Dit bestand is te groot voor een reservekopie van de instellingen van Nimbra.</string>
+    <string name="backup_imported">Geïmporteerd uit “%1$s”.</string>
+    <string name="backup_imported_add_one">Geïmporteerd uit “%1$s”. Voeg %2$s toe en importeer opnieuw om de handtekeningen ervan terug te halen.</string>
+    <string name="backup_imported_add_many">Geïmporteerd uit “%1$s”. Voeg %2$s toe en importeer opnieuw om hun handtekeningen terug te halen.</string>
+    <string name="backup_sign_in_to">Log in bij %1$s in Instellingen › Accounts.</string>
+    <string name="backup_review_title">Je instellingen vervangen?</string>
+    <string name="backup_review_summary">Je voorkeuren worden die uit “%1$s”.</string>
+    <string name="backup_review_summary_accounts">Je voorkeuren worden die uit “%1$s”, en dat geldt ook voor de handtekeningen, adressen en labelkleuren van %2$s.</string>
+    <string name="backup_accounts_here_header">ACCOUNTS OP DEZE TELEFOON</string>
+    <string name="backup_added_header">TOEGEVOEGD, UITGELOGD</string>
+    <string name="backup_not_here_header">NIET OP DEZE TELEFOON</string>
+    <string name="backup_added_footnote">Het voegt ook %1$s toe, uitgelogd: log in zodra het klaar is.</string>
+    <string name="backup_missing_one_footnote">%1$s staat niet op deze telefoon: voeg het toe en importeer opnieuw om de handtekeningen ervan terug te halen.</string>
+    <string name="backup_missing_many_footnote">%1$s staan niet op deze telefoon: voeg ze toe en importeer opnieuw om hun handtekeningen terug te halen.</string>
+    <string name="backup_replace">Vervang</string>
+</resources>

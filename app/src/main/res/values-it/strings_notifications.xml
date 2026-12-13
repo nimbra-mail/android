@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Sappi quando arriva posta</string>
+    <string name="notifications_ask_title_words">arriva posta</string>
+    <string name="notifications_ask_body">Una notifica discreta per ogni nuova conversazione, con mittente e oggetto. Segna la conversazione come fatta o letta direttamente da lì. I mittenti bloccati non inviano mai notifiche.</string>
+    <string name="turn_on_notifications">Attiva le notifiche</string>
+    <string name="not_now">Non ora</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">Altro %d nuovo messaggio</item>
+        <item quantity="many">Altri %d nuovi messaggi</item>
+        <item quantity="other">Altri %d nuovi messaggi</item>
+    </plurals>
+    <string name="back_from_snooze">Di nuovo qui</string>
+    <string name="no_reply_yet">Ancora nessuna risposta</string>
+    <string name="notification_done">Fatto</string>
+    <string name="notification_mark_read">Segna come letto</string>
+    <string name="notification_delete">Elimina</string>
+    <string name="notification_channel_mail">Nuova posta</string>
+    <string name="notification_channel_mail_about">Una notifica discreta per ogni nuova conversazione, con mittente e oggetto.</string>
+</resources>

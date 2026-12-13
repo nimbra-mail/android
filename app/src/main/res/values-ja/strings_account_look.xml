@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">名前</string>
+    <string name="account_name">名前</string>
+    <string name="account_name_footnote">メールボックスと設定で、ドメインの代わりに表示されます。送信されることはありません。</string>
+    <string name="color_header">カラー</string>
+    <string name="account_color_footnote">このアカウントの表示中、メールボックスの選択をこの色で示します。</string>
+    <string name="label_color_gmail_footnote">Gmailがカラーを保存するため、Gmailにも表示されます。</string>
+    <string name="label_color_here_footnote">カラーはこのスマートフォンに保存されます。</string>
+    <string name="color_none">なし</string>
+    <string name="color_red">レッド</string>
+    <string name="color_orange">オレンジ</string>
+    <string name="color_yellow">イエロー</string>
+    <string name="color_green">グリーン</string>
+    <string name="color_mint">ミント</string>
+    <string name="color_teal">ティール</string>
+    <string name="color_blue">ブルー</string>
+    <string name="color_purple">パープル</string>
+    <string name="color_pink">ピンク</string>
+    <string name="color_gray">グレイ</string>
+    <string name="storage_header">ストレージ</string>
+    <string name="storage_on_this_phone">このスマートフォン上</string>
+    <string name="clear_account_mail">このアカウントのメールを消去</string>
+    <string name="clear_account_mail_title">このアカウントのメールを消去しますか？</string>
+    <string name="clear_account_mail_message">約%1$sの空き容量が増えます。メールはサーバーに残り、必要に応じて再度ダウンロードされます。アカウントはサインインしたままです。</string>
+    <string name="clear_account_mail_footnote">メールはサーバーに残り、必要に応じて再度ダウンロードされます。アカウントはサインインしたままです。</string>
+</resources>

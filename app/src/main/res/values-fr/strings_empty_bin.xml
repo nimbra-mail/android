@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Vider la corbeille</string>
+    <string name="empty_spam">Vider le spam</string>
+    <string name="empty_trash_question">Vider la corbeille ?</string>
+    <string name="empty_spam_question">Vider le spam ?</string>
+    <string name="empty_trash_message">Tout le contenu de la corbeille est supprimé du serveur pour de bon. Cette action est irréversible.</string>
+    <string name="empty_spam_message">Tout le contenu du spam est supprimé du serveur pour de bon. Cette action est irréversible.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Tout le contenu de la corbeille est supprimé du serveur pour de bon, dans %1$d compte. Cette action est irréversible.</item>
+        <item quantity="many">Tout le contenu de la corbeille est supprimé du serveur pour de bon, dans les %1$d comptes. Cette action est irréversible.</item>
+        <item quantity="other">Tout le contenu de la corbeille est supprimé du serveur pour de bon, dans les %1$d comptes. Cette action est irréversible.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Tout le contenu du spam est supprimé du serveur pour de bon, dans %1$d compte. Cette action est irréversible.</item>
+        <item quantity="many">Tout le contenu du spam est supprimé du serveur pour de bon, dans les %1$d comptes. Cette action est irréversible.</item>
+        <item quantity="other">Tout le contenu du spam est supprimé du serveur pour de bon, dans les %1$d comptes. Cette action est irréversible.</item>
+    </plurals>
+    <string name="emptying_bin">%1$s : vidage en cours…</string>
+    <string name="bin_already_empty">%1$s était déjà vide.</string>
+    <string name="bin_not_emptied">%1$s : échec du vidage</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">%2$s : %1$d message supprimé définitivement.</item>
+        <item quantity="many">%2$s : %1$d messages supprimés définitivement.</item>
+        <item quantity="other">%2$s : %1$d messages supprimés définitivement.</item>
+    </plurals>
+</resources>

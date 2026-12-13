@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Collega la tua casella di posta</string>
+    <string name="connect_your_inbox_word">casella di posta</string>
+    <string name="welcome_subtitle">Nimbra accede tramite il tuo provider. La tua posta resta su questo telefono, crittografata.</string>
+    <string name="continue_with_google">Continua con Google</string>
+    <string name="continue_with_microsoft">Continua con Microsoft</string>
+    <string name="use_another_address">Usa un altro indirizzo</string>
+    <string name="private_by_default">Privato per impostazione predefinita. Niente pubblicità, niente tracciamento.</string>
+    <string name="inbox">Posta in arrivo</string>
+    <string name="split_primary">Principale</string>
+    <string name="split_updates">Aggiornamenti</string>
+    <string name="split_promotions">Promozioni</string>
+    <string name="split_social">Social</string>
+    <string name="yesterday">Ieri</string>
+    <string name="unread">Da leggere</string>
+    <string name="unknown_sender">Mittente sconosciuto</string>
+    <string name="no_subject">(nessun oggetto)</string>
+    <string name="back">Indietro</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Disconnesso</string>
+    <string name="error_title_not_configured">L’accesso non è configurato</string>
+    <string name="error_title_offline">Sei offline</string>
+    <string name="error_title_failed">Non ha funzionato</string>
+    <string name="error_signed_out">Questo account è stato disconnesso. Accedi di nuovo per continuare a ricevere posta.</string>
+    <string name="error_offline">Sei offline. Nimbra mostra ciò che c’è su questo telefono e si aggiorna quando torni online.</string>
+    <string name="error_not_found">Non c’è più.</string>
+    <string name="error_history_expired">La casella viene di nuovo elencata.</string>
+    <string name="error_needs_full_access">Per eliminare definitivamente serve un’altra autorizzazione da Google.</string>
+    <string name="error_busy">Il tuo servizio di posta è occupato in questo momento. Riprova tra un minuto.</string>
+    <string name="error_secret_store">Nimbra non è riuscito a leggere il suo archivio sicuro. Sblocca il telefono e riprova.</string>
+    <string name="error_needs_consent">Accedi di nuovo a questo account per ricevere la nuova posta appena arriva.</string>
+    <string name="error_unsupported">Questo account non può farlo.</string>
+    <string name="error_failed">Qualcosa è andato storto. Riprova.</string>
+    <string name="sign_in_google_not_set_up">L’accesso con Google non è configurato in questa build di Nimbra.</string>
+    <string name="sign_in_microsoft_not_set_up">L’accesso con Microsoft non è configurato in questa build di Nimbra.</string>
+    <string name="sign_in_page_failed">Impossibile aprire la pagina di accesso. Riprova.</string>
+    <string name="still_opening">Nimbra si sta ancora aprendo. Riprova.</string>
+</resources>

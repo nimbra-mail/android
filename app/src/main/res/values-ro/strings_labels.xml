@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Etichete</string>
+    <string name="move_to">Mută în</string>
+    <string name="no_labels_yet">Nu aveți încă etichete.</string>
+    <string name="nowhere_to_move">Încă nu există unde să mutați asta.</string>
+    <string name="new_label">Etichetă nouă</string>
+    <string name="new_folder">Dosar nou</string>
+    <string name="labels_belong_to">Etichetele aparțin contului %1$s. Folosiți „Părinte/Copil” pentru a plasa una în alta.</string>
+    <string name="folders_belong_to">Dosarele aparțin contului %1$s. Folosiți „Părinte/Copil” pentru a plasa unul în altul.</string>
+    <string name="edit_label">Editează eticheta</string>
+    <string name="edit_folder">Editează dosarul</string>
+    <string name="label_name">Numele etichetei</string>
+    <string name="folder_name">Numele dosarului</string>
+    <string name="nest_under_header">PLASEAZĂ ÎN</string>
+    <string name="top_level">Nivel superior</string>
+    <string name="cancel">Anulează</string>
+    <string name="create">Creează</string>
+    <string name="save">Salvează</string>
+    <string name="label_in">În %1$s</string>
+    <string name="renamed_in_gmail">Redenumită și mutată și în Gmail.</string>
+    <string name="renamed_on_server">Redenumită și mutată și pe serverul de e-mail.</string>
+    <string name="label_inside_moves">%1$s, eticheta din interior, se mută odată cu ea, cu tot cu pliere. %2$s</string>
+    <string name="folder_inside_moves">%1$s, dosarul din interior, se mută odată cu el, cu tot cu pliere. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">Eticheta din interior se mută odată cu ea, cu tot cu pliere. %1$d</item>
+        <item quantity="few">Cele %1$d etichete din interior se mută odată cu ea, cu tot cu pliere. %2$s</item>
+        <item quantity="other">Cele %1$d de etichete din interior se mută odată cu ea, cu tot cu pliere. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">Dosarul din interior se mută odată cu el, cu tot cu pliere. %1$d</item>
+        <item quantity="few">Cele %1$d dosare din interior se mută odată cu el, cu tot cu pliere. %2$s</item>
+        <item quantity="other">Cele %1$d de dosare din interior se mută odată cu el, cu tot cu pliere. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Creată și în Gmail.</string>
+    <string name="made_on_server">Creată și pe serverul de e-mail.</string>
+    <string name="made_in_gmail_inside">Creată și în Gmail, în %1$s.</string>
+    <string name="made_on_server_inside">Creată și pe serverul de e-mail, în %1$s.</string>
+    <string name="goes_on_conversation">Se adaugă la această conversație. %1$s</string>
+    <string name="delete_label_title">Ștergeți „%1$s”?</string>
+    <string name="delete_label">Șterge eticheta</string>
+    <string name="delete_folder">Șterge dosarul</string>
+    <string name="delete_label_gmail">Eticheta este eliminată din Gmail. Mesajele care o aveau rămân unde sunt.</string>
+    <string name="delete_label_jmap">Eticheta este eliminată de pe serverul de e-mail. E-mailurile care o aveau rămân unde sunt.</string>
+    <string name="delete_folder_server">Dosarul este eliminat de pe serverul de e-mail. E-mailurile din el rămân unde sunt.</string>
+    <string name="label_edit_ellipsis">Editează…</string>
+    <string name="new_label_inside">Etichetă nouă în interior…</string>
+    <string name="new_folder_inside">Dosar nou în interior…</string>
+    <string name="delete_label_ellipsis">Șterge eticheta…</string>
+    <string name="delete_folder_ellipsis">Șterge dosarul…</string>
+    <string name="labels_fold_footnote">Săgeata pliază etichetele din interiorul unei etichete. Atingeți lung o etichetă pentru a o edita, a o plasa în alta sau a crea una în interiorul ei.</string>
+    <string name="folders_fold_footnote">Săgeata pliază dosarele din interiorul unui dosar. Atingeți lung un dosar pentru a-l edita, a-l plasa în altul sau a crea unul în interiorul lui.</string>
+    <string name="labels_hold_footnote">Atingeți lung o etichetă pentru a o edita, a o plasa în alta sau a crea una în interiorul ei.</string>
+    <string name="folders_hold_footnote">Atingeți lung un dosar pentru a-l edita, a-l plasa în altul sau a crea unul în interiorul lui.</string>
+    <string name="label_folded">Pliat</string>
+    <string name="label_open">Deschide</string>
+    <string name="label_fold">Pliază</string>
+    <string name="label_unfold">Desfășoară</string>
+    <string name="label_created">S-a creat „%1$s”.</string>
+    <string name="moved_to_label">Mutată în „%1$s”.</string>
+    <string name="label_deleted">Etichetă ștearsă. E-mailurile care o aveau sunt încă acolo.</string>
+    <string name="folder_deleted">Dosar șters. E-mailurile din el sunt încă acolo.</string>
+    <string name="undo">Anulează</string>
+</resources>

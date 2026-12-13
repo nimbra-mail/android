@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Csatlakoztasson egy postafiókot</string>
+    <string name="connect_your_inbox_word">postafiókot</string>
+    <string name="welcome_subtitle">A Nimbra a szolgáltatójánál jelentkezik be. A levelei ezen a telefonon maradnak, titkosítva.</string>
+    <string name="continue_with_google">Folytatás Google-lel</string>
+    <string name="continue_with_microsoft">Folytatás Microsofttal</string>
+    <string name="use_another_address">Másik cím használata</string>
+    <string name="private_by_default">Alapból privát. Nincs reklám, nincs követés.</string>
+    <string name="inbox">Bejövő</string>
+    <string name="split_primary">Elsődleges</string>
+    <string name="split_updates">Frissítések</string>
+    <string name="split_promotions">Promóciók</string>
+    <string name="split_social">Közösségi</string>
+    <string name="yesterday">Tegnap</string>
+    <string name="unread">Olvasatlan</string>
+    <string name="unknown_sender">Ismeretlen feladó</string>
+    <string name="no_subject">(nincs tárgy)</string>
+    <string name="back">Vissza</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Kijelentkezve</string>
+    <string name="error_title_not_configured">A bejelentkezés nincs beállítva</string>
+    <string name="error_title_offline">Nincs kapcsolat</string>
+    <string name="error_title_failed">Ez nem sikerült</string>
+    <string name="error_signed_out">Ez a fiók ki lett jelentkeztetve. Jelentkezzen be újra, hogy továbbra is kapjon leveleket.</string>
+    <string name="error_offline">Nincs kapcsolat. A Nimbra azt mutatja, ami ezen a telefonon van, és utoléri magát, amint újra online lesz.</string>
+    <string name="error_not_found">Már nincs ott.</string>
+    <string name="error_history_expired">A postafiók újralistázása folyamatban.</string>
+    <string name="error_needs_full_access">A végleges törléshez még egy engedély kell a Google-tól.</string>
+    <string name="error_busy">A levelezőszolgáltatás most túlterhelt. Próbálja újra egy perc múlva.</string>
+    <string name="error_secret_store">A Nimbra nem tudta beolvasni a biztonságos tárolóját. Oldja fel a telefont, és próbálja újra.</string>
+    <string name="error_needs_consent">Jelentkezzen be újra ebbe a fiókba, hogy az új levelek azonnal megérkezzenek.</string>
+    <string name="error_unsupported">Ez a fiók erre nem képes.</string>
+    <string name="error_failed">Valami hiba történt. Próbálja újra.</string>
+    <string name="sign_in_google_not_set_up">A Google-bejelentkezés nincs beállítva a Nimbra ezen buildjében.</string>
+    <string name="sign_in_microsoft_not_set_up">A Microsoft-bejelentkezés nincs beállítva a Nimbra ezen buildjében.</string>
+    <string name="sign_in_page_failed">A bejelentkezési oldalt nem sikerült megnyitni. Próbálja újra.</string>
+    <string name="still_opening">A Nimbra még nyílik. Próbálja újra.</string>
+</resources>

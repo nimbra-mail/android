@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">COPIA DE SEGURIDAD</string>
+    <string name="backup_export">Exportar…</string>
+    <string name="backup_import">Importar…</string>
+    <string name="backup_footnote">Preferencias, cuentas, firmas, direcciones y colores de etiquetas, en un solo archivo. Las contraseñas, los inicios de sesión y el correo quedan fuera. El archivo no está cifrado.</string>
+    <string name="backup_saved_as">Guardado como «%1$s». Guárdalo en un lugar seguro.</string>
+    <string name="backup_could_not_save">No se pudo guardar «%1$s»: %2$s</string>
+    <string name="backup_could_not_open">No se pudo abrir: %1$s</string>
+    <string name="backup_too_large">Este archivo es demasiado grande para ser una copia de seguridad de los ajustes de Nimbra.</string>
+    <string name="backup_imported">Importado desde «%1$s».</string>
+    <string name="backup_imported_add_one">Importado desde «%1$s». Añade %2$s y vuelve a importar para recuperar sus firmas.</string>
+    <string name="backup_imported_add_many">Importado desde «%1$s». Añade %2$s y vuelve a importar para recuperar sus firmas.</string>
+    <string name="backup_sign_in_to">Inicia sesión en %1$s en Ajustes › Cuentas.</string>
+    <string name="backup_review_title">¿Reemplazar tus ajustes?</string>
+    <string name="backup_review_summary">Tus preferencias pasan a ser las de «%1$s».</string>
+    <string name="backup_review_summary_accounts">Tus preferencias pasan a ser las de «%1$s», igual que las firmas, las direcciones y los colores de etiquetas de %2$s.</string>
+    <string name="backup_accounts_here_header">CUENTAS EN ESTE TELÉFONO</string>
+    <string name="backup_added_header">AÑADIDAS, SIN SESIÓN INICIADA</string>
+    <string name="backup_not_here_header">NO ESTÁN EN ESTE TELÉFONO</string>
+    <string name="backup_added_footnote">También añade %1$s, sin sesión iniciada: inicia sesión al terminar.</string>
+    <string name="backup_missing_one_footnote">%1$s no está en este teléfono: añádela y vuelve a importar para recuperar sus firmas.</string>
+    <string name="backup_missing_many_footnote">%1$s no están en este teléfono: añádelas y vuelve a importar para recuperar sus firmas.</string>
+    <string name="backup_replace">Reemplazar</string>
+</resources>

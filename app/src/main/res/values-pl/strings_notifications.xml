@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Dowiedz się, gdy przyjdzie poczta</string>
+    <string name="notifications_ask_title_words">przyjdzie poczta</string>
+    <string name="notifications_ask_body">Jedno dyskretne powiadomienie dla każdego nowego wątku, z nadawcą i tematem. Oznacz go jako gotowy lub przeczytany prosto z powiadomienia. Zablokowani nadawcy nigdy nie wywołują powiadomień.</string>
+    <string name="turn_on_notifications">Włącz powiadomienia</string>
+    <string name="not_now">Nie teraz</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">Jeszcze %d nowa wiadomość</item>
+        <item quantity="few">Jeszcze %d nowe wiadomości</item>
+        <item quantity="many">Jeszcze %d nowych wiadomości</item>
+        <item quantity="other">Jeszcze %d nowej wiadomości</item>
+    </plurals>
+    <string name="back_from_snooze">Wraca po odłożeniu</string>
+    <string name="no_reply_yet">Jeszcze bez odpowiedzi</string>
+    <string name="notification_done">Gotowe</string>
+    <string name="notification_mark_read">Oznaczaj jako przeczytane</string>
+    <string name="notification_delete">Usuń</string>
+    <string name="notification_channel_mail">Nowa poczta</string>
+    <string name="notification_channel_mail_about">Jedno dyskretne powiadomienie dla każdego nowego wątku, z nadawcą i tematem.</string>
+</resources>

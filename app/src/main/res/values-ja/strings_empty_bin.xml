@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">ゴミ箱を空にする</string>
+    <string name="empty_spam">迷惑メールを空にする</string>
+    <string name="empty_trash_question">ゴミ箱を空にしますか？</string>
+    <string name="empty_spam_question">迷惑メールを空にしますか？</string>
+    <string name="empty_trash_message">ゴミ箱内のすべてがサーバーから完全に削除されます。この操作は取り消せません。</string>
+    <string name="empty_spam_message">迷惑メール内のすべてがサーバーから完全に削除されます。この操作は取り消せません。</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="other">%1$d個すべてのアカウントで、ゴミ箱内のすべてがサーバーから完全に削除されます。この操作は取り消せません。</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="other">%1$d個すべてのアカウントで、迷惑メール内のすべてがサーバーから完全に削除されます。この操作は取り消せません。</item>
+    </plurals>
+    <string name="emptying_bin">%1$sを空にしています…</string>
+    <string name="bin_already_empty">%1$sはすでに空でした。</string>
+    <string name="bin_not_emptied">%1$sを空にできませんでした</string>
+    <plurals name="bin_emptied">
+        <item quantity="other">%2$sから%1$d件のメッセージを完全に削除しました。</item>
+    </plurals>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Zbraz Koshin</string>
+    <string name="empty_spam">Zbraz Spam</string>
+    <string name="empty_trash_question">Të zbrazet Koshi?</string>
+    <string name="empty_spam_question">Të zbrazet Spam?</string>
+    <string name="empty_trash_message">Gjithçka në Kosh fshihet nga serveri përgjithmonë. Ky veprim nuk mund të zhbëhet.</string>
+    <string name="empty_spam_message">Gjithçka në Spam fshihet nga serveri përgjithmonë. Ky veprim nuk mund të zhbëhet.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Gjithçka në Kosh fshihet nga serveri përgjithmonë, në të %1$d llogaritë. Ky veprim nuk mund të zhbëhet.</item>
+        <item quantity="other">Gjithçka në Kosh fshihet nga serveri përgjithmonë, në të %1$d llogaritë. Ky veprim nuk mund të zhbëhet.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Gjithçka në Spam fshihet nga serveri përgjithmonë, në të %1$d llogaritë. Ky veprim nuk mund të zhbëhet.</item>
+        <item quantity="other">Gjithçka në Spam fshihet nga serveri përgjithmonë, në të %1$d llogaritë. Ky veprim nuk mund të zhbëhet.</item>
+    </plurals>
+    <string name="emptying_bin">Po zbrazet %1$s…</string>
+    <string name="bin_already_empty">%1$s ishte tashmë bosh.</string>
+    <string name="bin_not_emptied">%1$s nuk u zbraz</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">U fshi përgjithmonë %1$d mesazh nga %2$s.</item>
+        <item quantity="other">U fshinë përgjithmonë %1$d mesazhe nga %2$s.</item>
+    </plurals>
+</resources>

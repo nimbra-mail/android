@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Nytt meddelande</string>
+    <string name="compose_title_reply">Svara</string>
+    <string name="compose_title_forward">Vidarebefordra</string>
+    <string name="compose_title_draft">Utkast</string>
+    <string name="send">Skicka</string>
+    <string name="compose_from">Från</string>
+    <string name="compose_from_hint">Väljer adressen det skickas från</string>
+    <string name="compose_to">Till</string>
+    <string name="compose_cc">Kopia</string>
+    <string name="compose_bcc">Dold kopia</string>
+    <string name="compose_subject">Ämne</string>
+    <string name="compose_cc_bcc">Kopior</string>
+    <string name="show_cc_and_bcc">Visa kopiefälten</string>
+    <string name="hide_cc_and_bcc">Göm kopiefälten</string>
+    <string name="remove_named">Ta bort %1$s</string>
+    <string name="remove">Ta bort</string>
+    <string name="suggestions">Förslag</string>
+    <string name="add_signature">Lägg till signatur</string>
+    <string name="show_the_quoted_message">Visa det citerade meddelandet</string>
+    <string name="signature">Signatur</string>
+    <string name="save_this_draft">Spara utkastet?</string>
+    <string name="save_draft">Spara utkast</string>
+    <string name="delete_draft">Radera utkast</string>
+    <string name="keep_writing">Fortsätt skriva</string>
+    <string name="attach">Bifoga</string>
+    <string name="photos">Bilder</string>
+    <string name="files">Filer</string>
+    <string name="bold">Fetstil</string>
+    <string name="italic">Kursiv</string>
+    <string name="underline">Understrykning</string>
+    <string name="bulleted_list">Punktlista</string>
+    <string name="link">Länk</string>
+    <string name="send_later">Skicka senare</string>
+    <string name="link_hint">Klistra in eller skriv en länk. En adress blir en e-postlänk.</string>
+    <string name="remove_link">Ta bort länk</string>
+    <string name="add">Lägg till</string>
+    <string name="photo">Foto</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d fil</item>
+        <item quantity="other">%d filer</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d fil · %2$s av 25 MB</item>
+        <item quantity="other">%1$d filer · %2$s av 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">Bilagorna får vara högst 25 MB totalt.</string>
+    <string name="no_signature">Ingen signatur</string>
+    <string name="send_later_in_an_hour">Om en timme</string>
+    <string name="send_later_this_evening">I kväll</string>
+    <string name="send_later_tomorrow_morning">I morgon bitti</string>
+    <string name="send_later_monday_morning">Måndag morgon</string>
+    <string name="send_at">Skicka</string>
+    <string name="send_later_note">Nimbra skickar det från den här telefonen vid den tiden, eller så snart den kan köras efteråt. Fram till dess väntar det i Utkast.</string>
+    <string name="not_sent_because">Inte skickat: %1$s</string>
+    <string name="sending">Skickar…</string>
+    <string name="message_sent">Meddelandet har skickats.</string>
+    <string name="offline_sent_when_back">Du är offline. Det skickas när du är tillbaka.</string>
+    <string name="offline_keep_open">Du är offline. Håll Nimbra öppen tills det har skickats: det kan inte sparas på den här telefonen.</string>
+    <string name="may_already_be_sent">%1$s kan redan ha skickats: titta i Skickat innan du skickar det igen.</string>
+    <string name="was_not_sent">%1$s skickades inte.</string>
+    <string name="not_sent_signed_out">%1$s skickades inte: kontot loggades ut. Logga in igen för att skicka det.</string>
+    <string name="sent_which_was_waiting">Skickade %1$s, som väntade.</string>
+    <string name="still_being_written">%1$s höll fortfarande på att skrivas när Nimbra avslutades.</string>
+    <string name="quit_before_keeping">%1$s skulle skickas senare, och Nimbra avslutades innan det sparades.</string>
+    <string name="it_is_in_drafts">Det ligger i Utkast.</string>
+    <string name="it_is_kept_here">Det sparas på den här telefonen.</string>
+    <string name="back_online_may_be_sent">Online igen. %1$s kan redan ha skickats: titta i Skickat.</string>
+    <string name="back_online_not_sent">Online igen. %1$s kunde inte skickas.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Online igen. %d väntande meddelande skickades.</item>
+        <item quantity="other">Online igen. %d väntande meddelanden skickades.</item>
+    </plurals>
+    <string name="back_online">Online igen.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">%d schemalagt meddelande skickades.</item>
+        <item quantity="other">%d schemalagda meddelanden skickades.</item>
+    </plurals>
+    <string name="scheduled_for">Schemalagt till %1$s.</string>
+    <string name="draft_gone">Utkastet finns inte längre i Gmail.</string>
+    <string name="finish_writing_first">Avsluta eller stäng det du skriver och tryck sedan på Avsluta prenumeration igen.</string>
+    <string name="a_message">Ett meddelande</string>
+    <string name="quoted_subject">”%1$s”</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">%d VÄNTAR</item>
+        <item quantity="other">%d VÄNTAR</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">OFFLINE · %d VÄNTAR</item>
+        <item quantity="other">OFFLINE · %d VÄNTAR</item>
+    </plurals>
+    <string name="time_to_undo">Tid att ångra</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d sekund</item>
+        <item quantity="other">%d sekunder</item>
+    </plurals>
+    <string name="signature_edited">Redigerad</string>
+    <string name="reset_to_saved_signature">Återställ den sparade signaturen</string>
+    <string name="draft_deleted_elsewhere">Utkastet raderades från en annan enhet. Fortsätt skriva för att spara det som ett nytt utkast.</string>
+    <string name="draft_sent_elsewhere">Meddelandet har redan skickats från en annan enhet. Fortsätt skriva för att spara dina ändringar som ett nytt utkast.</string>
+</resources>

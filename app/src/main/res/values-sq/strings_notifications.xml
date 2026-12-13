@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Mësoni kur vjen posta</string>
+    <string name="notifications_ask_title_words">vjen posta</string>
+    <string name="notifications_ask_body">Një njoftim i qetë për çdo bisedë të re, me dërguesin dhe subjektin. Shënojeni si të kryer ose të lexuar drejtpërdrejt prej andej. Dërguesit e bllokuar nuk njoftojnë kurrë.</string>
+    <string name="turn_on_notifications">Aktivizo njoftimet</string>
+    <string name="not_now">Jo tani</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">Edhe %d mesazh i ri</item>
+        <item quantity="other">Edhe %d mesazhe të reja</item>
+    </plurals>
+    <string name="back_from_snooze">U kthye nga shtyrja</string>
+    <string name="no_reply_yet">Ende pa përgjigje</string>
+    <string name="notification_done">Kryer</string>
+    <string name="notification_mark_read">Shëno si të lexuar</string>
+    <string name="notification_delete">Fshi</string>
+    <string name="notification_channel_mail">Postë e re</string>
+    <string name="notification_channel_mail_about">Një njoftim i qetë për çdo bisedë të re, me dërguesin dhe subjektin.</string>
+</resources>

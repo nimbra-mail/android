@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">KOPJA REZERVË</string>
+    <string name="backup_export">Eksporto…</string>
+    <string name="backup_import">Importo…</string>
+    <string name="backup_footnote">Preferencat, llogaritë, nënshkrimet, adresat dhe ngjyrat e etiketave, në një skedar. Fjalëkalimet, hyrjet dhe posta mbeten jashtë. Skedari nuk është i enkriptuar.</string>
+    <string name="backup_saved_as">U ruajt si “%1$s”. Mbajeni diku të sigurt.</string>
+    <string name="backup_could_not_save">“%1$s” nuk u ruajt dot: %2$s</string>
+    <string name="backup_could_not_open">Nuk u hap dot: %1$s</string>
+    <string name="backup_too_large">Ky skedar është shumë i madh për të qenë një kopje rezervë e preferencave të Nimbra.</string>
+    <string name="backup_imported">U importua nga “%1$s”.</string>
+    <string name="backup_imported_add_one">U importua nga “%1$s”. Shtoni %2$s, pastaj importoni përsëri për të rikthyer nënshkrimet e saj.</string>
+    <string name="backup_imported_add_many">U importua nga “%1$s”. Shtoni %2$s, pastaj importoni përsëri për të rikthyer nënshkrimet e tyre.</string>
+    <string name="backup_sign_in_to">Hyni në %1$s te Preferencat › Llogaritë.</string>
+    <string name="backup_review_title">Të zëvendësohen preferencat tuaja?</string>
+    <string name="backup_review_summary">Preferencat tuaja bëhen ato në “%1$s”.</string>
+    <string name="backup_review_summary_accounts">Preferencat tuaja bëhen ato në “%1$s”, po ashtu nënshkrimet, adresat dhe ngjyrat e etiketave të %2$s.</string>
+    <string name="backup_accounts_here_header">LLOGARITË NË KËTË TELEFON</string>
+    <string name="backup_added_header">TË SHTUARA, TË DALURA</string>
+    <string name="backup_not_here_header">NUK JANË NË KËTË TELEFON</string>
+    <string name="backup_added_footnote">Shton gjithashtu %1$s, të dalura: hyni pasi të përfundojë.</string>
+    <string name="backup_missing_one_footnote">%1$s nuk është në këtë telefon: shtojeni, pastaj importoni përsëri për të rikthyer nënshkrimet e saj.</string>
+    <string name="backup_missing_many_footnote">%1$s nuk janë në këtë telefon: shtojini, pastaj importoni përsëri për të rikthyer nënshkrimet e tyre.</string>
+    <string name="backup_replace">Zëvendëso</string>
+</resources>

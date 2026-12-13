@@ -155,7 +155,7 @@ fun AddAccountScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(NimbraIcon.Lock, size = 13.dp, tint = colors.textTertiary)
-                        Text(stringResource(R.string.private_by_default), style = NimbraTextStyle.Footnote.style, color = colors.textTertiary)
+                        Text(stringResource(R.string.private_by_default), style = NimbraTextStyle.Footnote.style, color = colors.textTertiary, textAlign = TextAlign.Center)
                     }
                 }
             }

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Libellés</string>
+    <string name="move_to">Déplacer vers</string>
+    <string name="no_labels_yet">Vous n’avez encore aucun libellé.</string>
+    <string name="nowhere_to_move">Aucun endroit où déplacer ceci pour l’instant.</string>
+    <string name="new_label">Nouveau libellé</string>
+    <string name="new_folder">Nouveau dossier</string>
+    <string name="labels_belong_to">Les libellés appartiennent à %1$s. Utilisez « Parent/Enfant » pour en imbriquer un.</string>
+    <string name="folders_belong_to">Les dossiers appartiennent à %1$s. Utilisez « Parent/Enfant » pour en imbriquer un.</string>
+    <string name="edit_label">Modifier le libellé</string>
+    <string name="edit_folder">Modifier le dossier</string>
+    <string name="label_name">Nom du libellé</string>
+    <string name="folder_name">Nom du dossier</string>
+    <string name="nest_under_header">IMBRIQUER SOUS</string>
+    <string name="top_level">Premier niveau</string>
+    <string name="cancel">Annuler</string>
+    <string name="create">Créer</string>
+    <string name="save">Enregistrer</string>
+    <string name="label_in">Dans %1$s</string>
+    <string name="renamed_in_gmail">Renommé et déplacé dans Gmail aussi.</string>
+    <string name="renamed_on_server">Renommé et déplacé sur votre serveur de messagerie aussi.</string>
+    <string name="label_inside_moves">%1$s, le libellé qu’il contient, le suit avec tout son contenu. %2$s</string>
+    <string name="folder_inside_moves">%1$s, le dossier qu’il contient, le suit avec tout son contenu. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">Le libellé qu’il contient le suit avec tout son contenu. %1$d</item>
+        <item quantity="many">Les %1$d libellés qu’il contient le suivent avec tout leur contenu. %2$s</item>
+        <item quantity="other">Les %1$d libellés qu’il contient le suivent avec tout leur contenu. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">Le dossier qu’il contient le suit avec tout son contenu. %1$d</item>
+        <item quantity="many">Les %1$d dossiers qu’il contient le suivent avec tout leur contenu. %2$s</item>
+        <item quantity="other">Les %1$d dossiers qu’il contient le suivent avec tout leur contenu. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Créé aussi dans Gmail.</string>
+    <string name="made_on_server">Créé aussi sur votre serveur de messagerie.</string>
+    <string name="made_in_gmail_inside">Créé aussi dans Gmail, dans %1$s.</string>
+    <string name="made_on_server_inside">Créé aussi sur votre serveur de messagerie, dans %1$s.</string>
+    <string name="goes_on_conversation">Il est appliqué à cette conversation. %1$s</string>
+    <string name="delete_label_title">Supprimer « %1$s » ?</string>
+    <string name="delete_label">Supprimer le libellé</string>
+    <string name="delete_folder">Supprimer le dossier</string>
+    <string name="delete_label_gmail">Le libellé est retiré de Gmail. Les messages qui le portaient restent où ils sont.</string>
+    <string name="delete_label_jmap">Le libellé est retiré de votre serveur de messagerie. Les messages qui le portaient restent où ils sont.</string>
+    <string name="delete_folder_server">Le dossier est retiré de votre serveur de messagerie. Les messages qu’il contenait restent où ils sont.</string>
+    <string name="label_edit_ellipsis">Modifier…</string>
+    <string name="new_label_inside">Nouveau libellé à l’intérieur…</string>
+    <string name="new_folder_inside">Nouveau dossier à l’intérieur…</string>
+    <string name="delete_label_ellipsis">Supprimer le libellé…</string>
+    <string name="delete_folder_ellipsis">Supprimer le dossier…</string>
+    <string name="labels_fold_footnote">La flèche replie les libellés contenus dans un libellé. Maintenez le doigt sur un libellé pour le modifier, l’imbriquer ou en créer un à l’intérieur.</string>
+    <string name="folders_fold_footnote">La flèche replie les dossiers contenus dans un dossier. Maintenez le doigt sur un dossier pour le modifier, l’imbriquer ou en créer un à l’intérieur.</string>
+    <string name="labels_hold_footnote">Maintenez le doigt sur un libellé pour le modifier, l’imbriquer ou en créer un à l’intérieur.</string>
+    <string name="folders_hold_footnote">Maintenez le doigt sur un dossier pour le modifier, l’imbriquer ou en créer un à l’intérieur.</string>
+    <string name="label_folded">Replié</string>
+    <string name="label_open">Ouvrir</string>
+    <string name="label_fold">Replier</string>
+    <string name="label_unfold">Déplier</string>
+    <string name="label_created">« %1$s » créé.</string>
+    <string name="moved_to_label">Déplacé vers « %1$s ».</string>
+    <string name="label_deleted">Libellé supprimé. Les messages qui le portaient sont toujours là.</string>
+    <string name="folder_deleted">Dossier supprimé. Les messages qu’il contenait sont toujours là.</string>
+    <string name="undo">Annuler</string>
+</resources>

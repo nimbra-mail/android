@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">다시 알림 시간</string>
+    <string name="snooze_later_today">오늘 나중에</string>
+    <string name="snooze_in_three_hours">3시간 후</string>
+    <string name="snooze_tomorrow">내일</string>
+    <string name="snooze_tomorrow_evening">내일 저녁</string>
+    <string name="snooze_this_weekend">이번 주말</string>
+    <string name="snooze_next_week">다음 주</string>
+    <string name="snooze_in_three_days">3일 후</string>
+    <string name="snooze_in_a_week">1주일 후</string>
+    <string name="pick_date_and_time">날짜 및 시간 선택</string>
+    <string name="shown">표시됨</string>
+    <string name="hidden">가려짐</string>
+    <string name="only_if_nobody_replies">아무도 답장하지 않은 경우에만</string>
+    <string name="snooze_day">날짜</string>
+    <string name="snooze_time">시간</string>
+    <string name="snooze_time_hint">4:30 PM 또는 16:30 같은 시간</string>
+    <string name="not_a_time">시간이 아닙니다.</string>
+    <string name="time_has_passed">이미 지난 시간입니다. 더 나중 시간을 선택하십시오.</string>
+</resources>

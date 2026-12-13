@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">Caselle</string>
+    <string name="compose">Scrivi</string>
+    <string name="search">Ricerca</string>
+</resources>

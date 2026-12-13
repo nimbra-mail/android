@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Połącz swoją skrzynkę</string>
+    <string name="connect_your_inbox_word">skrzynkę</string>
+    <string name="welcome_subtitle">Nimbra loguje się u twojego dostawcy. Twoja poczta zostaje na tym telefonie, zaszyfrowana.</string>
+    <string name="continue_with_google">Kontynuuj z Google</string>
+    <string name="continue_with_microsoft">Kontynuuj z Microsoftem</string>
+    <string name="use_another_address">Użyj innego adresu</string>
+    <string name="private_by_default">Domyślnie prywatnie. Bez reklam, bez śledzenia.</string>
+    <string name="inbox">Odebrane</string>
+    <string name="split_primary">Główne</string>
+    <string name="split_updates">Powiadomienia</string>
+    <string name="split_promotions">Oferty</string>
+    <string name="split_social">Społeczności</string>
+    <string name="yesterday">Wczoraj</string>
+    <string name="unread">Nieprzeczytane</string>
+    <string name="unknown_sender">Nieznany nadawca</string>
+    <string name="no_subject">(bez tematu)</string>
+    <string name="back">Wstecz</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Wylogowano</string>
+    <string name="error_title_not_configured">Logowanie nie jest skonfigurowane</string>
+    <string name="error_title_offline">Jesteś offline</string>
+    <string name="error_title_failed">To się nie udało</string>
+    <string name="error_signed_out">To konto zostało wylogowane. Zaloguj się ponownie, aby dalej otrzymywać pocztę.</string>
+    <string name="error_offline">Jesteś offline. Nimbra pokazuje to, co jest na tym telefonie, i nadrobi resztę, gdy wrócisz do sieci.</string>
+    <string name="error_not_found">Już tego nie ma.</string>
+    <string name="error_history_expired">Skrzynka jest ponownie wczytywana.</string>
+    <string name="error_needs_full_access">Trwałe usuwanie wymaga jeszcze jednego uprawnienia od Google.</string>
+    <string name="error_busy">Twoja usługa poczty jest teraz zajęta. Spróbuj ponownie za minutę.</string>
+    <string name="error_secret_store">Nimbra nie mogła odczytać bezpiecznej pamięci. Odblokuj telefon i spróbuj ponownie.</string>
+    <string name="error_needs_consent">Zaloguj się ponownie do tego konta, aby dostawać nową pocztę od razu po jej nadejściu.</string>
+    <string name="error_unsupported">To konto tego nie obsługuje.</string>
+    <string name="error_failed">Coś poszło nie tak. Spróbuj ponownie.</string>
+    <string name="sign_in_google_not_set_up">Logowanie przez Google nie jest skonfigurowane w tej wersji Nimbry.</string>
+    <string name="sign_in_microsoft_not_set_up">Logowanie przez Microsoft nie jest skonfigurowane w tej wersji Nimbry.</string>
+    <string name="sign_in_page_failed">Nie udało się otworzyć strony logowania. Spróbuj ponownie.</string>
+    <string name="still_opening">Nimbra wciąż się otwiera. Spróbuj ponownie.</string>
+</resources>

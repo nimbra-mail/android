@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Άδειασμα κάδου</string>
+    <string name="empty_spam">Άδειασμα ανεπιθύμητων</string>
+    <string name="empty_trash_question">Άδειασμα κάδου;</string>
+    <string name="empty_spam_question">Άδειασμα ανεπιθύμητων;</string>
+    <string name="empty_trash_message">Ό,τι υπάρχει στον Κάδο διαγράφεται οριστικά από τον διακομιστή. Αυτό δεν αναιρείται.</string>
+    <string name="empty_spam_message">Ό,τι υπάρχει στα Ανεπιθύμητα διαγράφεται οριστικά από τον διακομιστή. Αυτό δεν αναιρείται.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Ό,τι υπάρχει στον Κάδο διαγράφεται οριστικά από τον διακομιστή, και στους %1$d λογαριασμούς. Αυτό δεν αναιρείται.</item>
+        <item quantity="other">Ό,τι υπάρχει στον Κάδο διαγράφεται οριστικά από τον διακομιστή, και στους %1$d λογαριασμούς. Αυτό δεν αναιρείται.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Ό,τι υπάρχει στα Ανεπιθύμητα διαγράφεται οριστικά από τον διακομιστή, και στους %1$d λογαριασμούς. Αυτό δεν αναιρείται.</item>
+        <item quantity="other">Ό,τι υπάρχει στα Ανεπιθύμητα διαγράφεται οριστικά από τον διακομιστή, και στους %1$d λογαριασμούς. Αυτό δεν αναιρείται.</item>
+    </plurals>
+    <string name="emptying_bin">Άδειασμα «%1$s»…</string>
+    <string name="bin_already_empty">Ο φάκελος «%1$s» ήταν ήδη άδειος.</string>
+    <string name="bin_not_emptied">Ο φάκελος «%1$s» δεν άδειασε</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">Διαγράφηκε οριστικά %1$d μήνυμα από τον φάκελο «%2$s».</item>
+        <item quantity="other">Διαγράφηκαν οριστικά %1$d μηνύματα από τον φάκελο «%2$s».</item>
+    </plurals>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">E-Mails durchsuchen</string>
+    <string name="search_clear">Löschen</string>
+    <string name="search_people_header">PERSONEN</string>
+    <string name="search_conversations_header">KONVERSATIONEN</string>
+    <string name="search_tips_header">SUCHTIPPS</string>
+    <string name="searching_gmail">Durchsucht Gmail</string>
+    <string name="searching">Wird gesucht</string>
+    <string name="no_results">Keine Ergebnisse</string>
+    <string name="nothing_matches">Nichts passt zu „%1$s“.</string>
+    <string name="search_person_hint">Alle E-Mails mit dieser Person</string>
+    <string name="search_tip_from">Von jemandem</string>
+    <string name="search_tip_cc">Kopie an jemanden</string>
+    <string name="search_tip_bcc">Blindkopie an jemanden</string>
+    <string name="search_tip_attachment">Mit Anhängen</string>
+    <string name="search_tip_unread">Nur ungelesene</string>
+    <string name="search_tip_week">Aus der letzten Woche</string>
+    <string name="trash_and_spam">Papierkorb und Spam</string>
+    <string name="search_trash_and_spam_too">Auch Papierkorb und Spam durchsuchen</string>
+    <string name="related_mail_from">E-Mails von %1$s</string>
+    <string name="related_all_mail_with">Alle E-Mails mit %1$s</string>
+    <string name="related_subject">E-Mails mit diesem Betreff</string>
+</resources>

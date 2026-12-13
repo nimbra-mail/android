@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Ny melding</string>
+    <string name="compose_title_reply">Svar</string>
+    <string name="compose_title_forward">Videresend</string>
+    <string name="compose_title_draft">Utkast</string>
+    <string name="send">Send</string>
+    <string name="compose_from">Fra</string>
+    <string name="compose_from_hint">Velger adressen den sendes fra</string>
+    <string name="compose_to">Til</string>
+    <string name="compose_cc">Kopi</string>
+    <string name="compose_bcc">Blindkopi</string>
+    <string name="compose_subject">Emne</string>
+    <string name="compose_cc_bcc">Kopi/blindkopi</string>
+    <string name="show_cc_and_bcc">Vis kopi og blindkopi</string>
+    <string name="hide_cc_and_bcc">Skjul kopi og blindkopi</string>
+    <string name="remove_named">Fjern %1$s</string>
+    <string name="remove">Fjern</string>
+    <string name="suggestions">Forslag</string>
+    <string name="add_signature">Legg til signatur</string>
+    <string name="show_the_quoted_message">Vis den siterte meldingen</string>
+    <string name="signature">Signatur</string>
+    <string name="save_this_draft">Vil du lagre dette utkastet?</string>
+    <string name="save_draft">Lagre utkast</string>
+    <string name="delete_draft">Slett utkast</string>
+    <string name="keep_writing">Fortsett å skrive</string>
+    <string name="attach">Legg ved</string>
+    <string name="photos">Bilder</string>
+    <string name="files">Filer</string>
+    <string name="bold">Fet</string>
+    <string name="italic">Kursiv</string>
+    <string name="underline">Understreket</string>
+    <string name="bulleted_list">Punktliste</string>
+    <string name="link">Lenke</string>
+    <string name="send_later">Send senere</string>
+    <string name="link_hint">Lim inn eller skriv en lenke. En adresse blir en e-postlenke.</string>
+    <string name="remove_link">Fjern lenke</string>
+    <string name="add">Legg til</string>
+    <string name="photo">Bilde</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d fil</item>
+        <item quantity="other">%d filer</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d fil · %2$s av 25 MB</item>
+        <item quantity="other">%1$d filer · %2$s av 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">Vedlegg kan være på 25 MB til sammen.</string>
+    <string name="no_signature">Ingen signatur</string>
+    <string name="send_later_in_an_hour">Om en time</string>
+    <string name="send_later_this_evening">I kveld</string>
+    <string name="send_later_tomorrow_morning">I morgen tidlig</string>
+    <string name="send_later_monday_morning">Mandag morgen</string>
+    <string name="send_at">Send kl.</string>
+    <string name="send_later_note">Nimbra sender den fra denne telefonen på det tidspunktet, eller så snart den kan kjøre etterpå. Inntil da venter den i Utkast.</string>
+    <string name="not_sent_because">Ikke sendt: %1$s</string>
+    <string name="sending">Sender…</string>
+    <string name="message_sent">Meldingen er sendt.</string>
+    <string name="offline_sent_when_back">Du er frakoblet. Den sendes når du er tilbake.</string>
+    <string name="offline_keep_open">Du er frakoblet. Hold Nimbra åpen til den er sendt: den kan ikke lagres på denne telefonen.</string>
+    <string name="may_already_be_sent">%1$s kan allerede være sendt: sjekk Sendt før du sender den igjen.</string>
+    <string name="was_not_sent">%1$s ble ikke sendt.</string>
+    <string name="not_sent_signed_out">%1$s ble ikke sendt: kontoen ble logget av. Logg på igjen for å sende den.</string>
+    <string name="sent_which_was_waiting">Sendte %1$s, som ventet.</string>
+    <string name="still_being_written">%1$s var fortsatt under arbeid da Nimbra ble avsluttet.</string>
+    <string name="quit_before_keeping">%1$s skulle sendes senere, og Nimbra ble avsluttet før den ble lagret.</string>
+    <string name="it_is_in_drafts">Den ligger i Utkast.</string>
+    <string name="it_is_kept_here">Den er lagret på denne telefonen.</string>
+    <string name="back_online_may_be_sent">Tilkoblet igjen. %1$s kan allerede være sendt: sjekk Sendt.</string>
+    <string name="back_online_not_sent">Tilkoblet igjen. %1$s kunne ikke sendes.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Tilkoblet igjen. %d ventende melding ble sendt.</item>
+        <item quantity="other">Tilkoblet igjen. %d ventende meldinger ble sendt.</item>
+    </plurals>
+    <string name="back_online">Tilkoblet igjen.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">%d planlagt melding ble sendt.</item>
+        <item quantity="other">%d planlagte meldinger ble sendt.</item>
+    </plurals>
+    <string name="scheduled_for">Planlagt til %1$s.</string>
+    <string name="draft_gone">Det utkastet finnes ikke lenger i Gmail.</string>
+    <string name="finish_writing_first">Fullfør eller lukk det du skriver, og trykk så på Avslutt abonnement igjen.</string>
+    <string name="a_message">En melding</string>
+    <string name="quoted_subject">«%1$s»</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">%d VENTER</item>
+        <item quantity="other">%d VENTER</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">FRAKOBLET · %d VENTER</item>
+        <item quantity="other">FRAKOBLET · %d VENTER</item>
+    </plurals>
+    <string name="time_to_undo">Tid til å angre</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d sekund</item>
+        <item quantity="other">%d sekunder</item>
+    </plurals>
+    <string name="signature_edited">Redigert</string>
+    <string name="reset_to_saved_signature">Tilbakestill til lagret signatur</string>
+    <string name="draft_deleted_elsewhere">Dette utkastet ble slettet fra en annen enhet. Fortsett å skrive for å lagre det som et nytt utkast.</string>
+    <string name="draft_sent_elsewhere">Denne meldingen er allerede sendt fra en annen enhet. Fortsett å skrive for å lagre endringene som et nytt utkast.</string>
+</resources>

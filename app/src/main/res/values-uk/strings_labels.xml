@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Мітки</string>
+    <string name="move_to">Перемістити в</string>
+    <string name="no_labels_yet">У вас ще немає міток.</string>
+    <string name="nowhere_to_move">Поки немає куди це перемістити.</string>
+    <string name="new_label">Нова мітка</string>
+    <string name="new_folder">Нова папка</string>
+    <string name="labels_belong_to">Мітки належать до %1$s. Щоб вкласти мітку, використайте «Батьківська/Дочірня».</string>
+    <string name="folders_belong_to">Папки належать до %1$s. Щоб вкласти папку, використайте «Батьківська/Дочірня».</string>
+    <string name="edit_label">Змінити мітку</string>
+    <string name="edit_folder">Змінити папку</string>
+    <string name="label_name">Назва мітки</string>
+    <string name="folder_name">Назва папки</string>
+    <string name="nest_under_header">ВКЛАСТИ В</string>
+    <string name="top_level">Верхній рівень</string>
+    <string name="cancel">Скасувати</string>
+    <string name="create">Створити</string>
+    <string name="save">Зберегти</string>
+    <string name="label_in">У «%1$s»</string>
+    <string name="renamed_in_gmail">Перейменовується й переміщується і в Gmail.</string>
+    <string name="renamed_on_server">Перейменовується й переміщується і на вашому поштовому сервері.</string>
+    <string name="label_inside_moves">Вкладена мітка %1$s переміщується разом із нею, як є. %2$s</string>
+    <string name="folder_inside_moves">Вкладена папка %1$s переміщується разом із нею, як є. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">Вкладені мітки (%1$d) переміщуються разом із нею, як є. %2$s</item>
+        <item quantity="few">Вкладені мітки (%1$d) переміщуються разом із нею, як є. %2$s</item>
+        <item quantity="many">Вкладені мітки (%1$d) переміщуються разом із нею, як є. %2$s</item>
+        <item quantity="other">Вкладені мітки (%1$d) переміщуються разом із нею, як є. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">Вкладені папки (%1$d) переміщуються разом із нею, як є. %2$s</item>
+        <item quantity="few">Вкладені папки (%1$d) переміщуються разом із нею, як є. %2$s</item>
+        <item quantity="many">Вкладені папки (%1$d) переміщуються разом із нею, як є. %2$s</item>
+        <item quantity="other">Вкладені папки (%1$d) переміщуються разом із нею, як є. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Створюється і в Gmail.</string>
+    <string name="made_on_server">Створюється і на вашому поштовому сервері.</string>
+    <string name="made_in_gmail_inside">Створюється і в Gmail, усередині «%1$s».</string>
+    <string name="made_on_server_inside">Створюється і на вашому поштовому сервері, усередині «%1$s».</string>
+    <string name="goes_on_conversation">Її буде додано до цієї розмови. %1$s</string>
+    <string name="delete_label_title">Видалити «%1$s»?</string>
+    <string name="delete_label">Видалити мітку</string>
+    <string name="delete_folder">Видалити папку</string>
+    <string name="delete_label_gmail">Мітку буде вилучено з Gmail. Листи з нею залишаться там, де є.</string>
+    <string name="delete_label_jmap">Мітку буде вилучено з вашого поштового сервера. Листи, на яких вона була, залишаться на місці.</string>
+    <string name="delete_folder_server">Папку буде вилучено з вашого поштового сервера. Листи, що були в ній, залишаться на місці.</string>
+    <string name="label_edit_ellipsis">Змінити…</string>
+    <string name="new_label_inside">Нова вкладена мітка…</string>
+    <string name="new_folder_inside">Нова вкладена папка…</string>
+    <string name="delete_label_ellipsis">Видалити мітку…</string>
+    <string name="delete_folder_ellipsis">Видалити папку…</string>
+    <string name="labels_fold_footnote">Стрілка згортає вкладені мітки. Торкніться мітки й утримуйте, щоб змінити її, вкласти в іншу або створити мітку всередині неї.</string>
+    <string name="folders_fold_footnote">Стрілка згортає вкладені папки. Торкніться папки й утримуйте, щоб змінити її, вкласти в іншу або створити папку всередині неї.</string>
+    <string name="labels_hold_footnote">Торкніться мітки й утримуйте, щоб змінити її, вкласти в іншу або створити мітку всередині неї.</string>
+    <string name="folders_hold_footnote">Торкніться папки й утримуйте, щоб змінити її, вкласти в іншу або створити папку всередині неї.</string>
+    <string name="label_folded">Згорнуто</string>
+    <string name="label_open">Відкрити</string>
+    <string name="label_fold">Згорнути</string>
+    <string name="label_unfold">Розгорнути</string>
+    <string name="label_created">Створено «%1$s».</string>
+    <string name="moved_to_label">Переміщено в «%1$s».</string>
+    <string name="label_deleted">Мітку видалено. Листи, на яких вона була, залишилися на місці.</string>
+    <string name="folder_deleted">Папку видалено. Листи, що були в ній, залишилися на місці.</string>
+    <string name="undo">Скасувати</string>
+</resources>

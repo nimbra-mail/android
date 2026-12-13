@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="first_sync">Indlæser %1$s for første gang…</string>
+    <string name="first_sync_mail">Indlæser din mail for første gang…</string>
+</resources>

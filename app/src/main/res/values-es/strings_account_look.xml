@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">NOMBRE</string>
+    <string name="account_name">Nombre</string>
+    <string name="account_name_footnote">Se muestra en Buzones y en Ajustes en lugar del dominio. Nunca se envía.</string>
+    <string name="color_header">COLOR</string>
+    <string name="account_color_footnote">Tiñe lo seleccionado en Buzones mientras se muestra esta cuenta.</string>
+    <string name="label_color_gmail_footnote">Gmail guarda su color, así que también se ve allí.</string>
+    <string name="label_color_here_footnote">Su color se guarda en este teléfono.</string>
+    <string name="color_none">Ninguno</string>
+    <string name="color_red">Rojo</string>
+    <string name="color_orange">Naranja</string>
+    <string name="color_yellow">Amarillo</string>
+    <string name="color_green">Verde</string>
+    <string name="color_mint">Menta</string>
+    <string name="color_teal">Verde azulado</string>
+    <string name="color_blue">Azul</string>
+    <string name="color_purple">Morado</string>
+    <string name="color_pink">Rosa</string>
+    <string name="color_gray">Gris</string>
+    <string name="storage_header">ALMACENAMIENTO</string>
+    <string name="storage_on_this_phone">En este teléfono</string>
+    <string name="clear_account_mail">Borrar el correo de esta cuenta</string>
+    <string name="clear_account_mail_title">¿Borrar el correo de esta cuenta?</string>
+    <string name="clear_account_mail_message">Libera unos %1$s. Su correo se queda en el servidor y se vuelve a descargar cuando hace falta. La cuenta sigue con la sesión iniciada.</string>
+    <string name="clear_account_mail_footnote">Su correo se queda en el servidor y se vuelve a descargar cuando hace falta. La cuenta sigue con la sesión iniciada.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">Şu zamana kadar ertele</string>
+    <string name="snooze_later_today">Bugün daha sonra</string>
+    <string name="snooze_in_three_hours">Üç saat sonra</string>
+    <string name="snooze_tomorrow">Yarın</string>
+    <string name="snooze_tomorrow_evening">Yarın akşam</string>
+    <string name="snooze_this_weekend">Bu hafta sonu</string>
+    <string name="snooze_next_week">Gelecek hafta</string>
+    <string name="snooze_in_three_days">Üç gün sonra</string>
+    <string name="snooze_in_a_week">Bir hafta sonra</string>
+    <string name="pick_date_and_time">Tarih ve saat seçin</string>
+    <string name="shown">Gösteriliyor</string>
+    <string name="hidden">Gizli</string>
+    <string name="only_if_nobody_replies">Yalnızca kimse yanıt vermezse</string>
+    <string name="snooze_day">Gün</string>
+    <string name="snooze_time">Saat</string>
+    <string name="snooze_time_hint">16:30 veya 4:30 PM gibi bir saat</string>
+    <string name="not_a_time">Bu bir saat değil.</string>
+    <string name="time_has_passed">Bu saat geçti. Daha sonraki bir saat seçin.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Аккаунты</string>
+    <string name="all_inboxes">Все входящие</string>
+    <string name="add_account">Добавить аккаунт</string>
+    <string name="settings">Настройки</string>
+    <string name="more">Ещё</string>
+    <string name="show">Показать</string>
+    <string name="filter_all">Все</string>
+    <string name="filter_unread">Непрочитанные</string>
+    <string name="offline_overline">НЕ В СЕТИ</string>
+    <string name="no_unread_mail">Нет непрочитанных писем</string>
+    <string name="loading_mail">Загрузка почты</string>
+    <string name="pull_to_check_mail">Потяните, чтобы проверить почту</string>
+    <string name="release_to_check_mail">Отпустите, чтобы проверить почту</string>
+    <string name="checking_mail">Проверка почты</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d новое</item>
+        <item quantity="few">%1$d новых</item>
+        <item quantity="many">%1$d новых</item>
+        <item quantity="other">%1$d нового</item>
+    </plurals>
+    <string name="up_to_date">Новой почты нет</string>
+    <string name="group_starred">ПОМЕЧЕННЫЕ</string>
+    <string name="group_everything_else">ВСЁ ОСТАЛЬНОЕ</string>
+</resources>

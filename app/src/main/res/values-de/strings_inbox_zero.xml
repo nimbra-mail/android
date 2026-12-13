@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inbox_zero_title">Inbox zero.</string>
+    <string name="inbox_zero_title_word">zero.</string>
+    <string-array name="daily_lines">
+        <item>Die besten Ideen kommen selten per E-Mail.</item>
+        <item>Schau in den Himmel. Er arbeitet gerade an etwas.</item>
+        <item>Ruf jemanden an, dem du sonst mailen würdest.</item>
+        <item>Nimm den langen Weg zum Kaffee.</item>
+        <item>Folge dem Gedanken, für den keine Zeit war.</item>
+        <item>Fang schlecht an. Verbessern kannst du später.</item>
+        <item>Lies zehn Seiten von etwas, das dir niemand geschickt hat.</item>
+        <item>Geh, bis du im Kopf keine Antworten mehr schreibst.</item>
+        <item>Zeichne es, bevor du es erklärst.</item>
+        <item>Gieß die Pflanzen. Sie schreiben nie, aber sie merken es.</item>
+        <item>Öffne ein Fenster und tu eine Minute lang nichts.</item>
+        <item>Lern den Namen eines Baums in deiner Straße.</item>
+        <item>Sei eine Weile schwer erreichbar.</item>
+        <item>Ganz in der Nähe würde dich ein Hund gern kennenlernen.</item>
+        <item>Schreib den ersten Satz. Nur den ersten.</item>
+        <item>Lern, einen Cocktail oder Mocktail richtig gut zu mixen.</item>
+        <item>Geh schwimmen, oder wenigstens ans Wasser.</item>
+        <item>Sprich mit deiner Pflanze. Sie hört gut zu.</item>
+        <item>Kauf das gute Brot.</item>
+        <item>Melde dich von einer Sache ab, die nie hilft.</item>
+        <item>Fotografiere etwas Gewöhnliches, und zwar schön.</item>
+        <item>Lern den Namen deiner Nachbarin oder deines Nachbarn.</item>
+        <item>Erzähl einen Witz schlecht. Er funktioniert trotzdem.</item>
+        <item>Achte auf den Geruch der Luft nach dem Regen.</item>
+        <item>Geh ins Museum und bleib vor nur einem Werk stehen.</item>
+        <item>Schau dem Regen zu, falls es welchen gibt.</item>
+        <item>Lern den Namen einer Blume, die in der Nähe blüht.</item>
+        <item>Lies das Gedicht, das du in der Schule übersprungen hast.</item>
+        <item>Stell dir ein Mixtape für den Arbeitsweg zusammen.</item>
+        <item>Frag dich, was du tätest, wenn es nicht perfekt sein müsste.</item>
+        <item>Bitte einen Fremden um eine Empfehlung.</item>
+        <item>Setz dich auf den Boden, für einen neuen Blickwinkel.</item>
+        <item>“Kein Zauber gleicht der Zärtlichkeit des Herzens.” Jane Austen</item>
+        <item>Lass die Tasche zu Hause und zieh einfach los.</item>
+        <item>Trink ein Glas Wasser. Dann noch eins.</item>
+        <item>Lass heute jemand anderen die Musik aussuchen.</item>
+        <item>Frag jemanden, wie die Woche wirklich war.</item>
+        <item>Lass eine stille Stunde still bleiben.</item>
+        <item>Schau in den Nachthimmel und finde einen Planeten.</item>
+        <item>Finde heraus, welche Geschichte hinter deinem Namen steckt.</item>
+        <item>Nimm dir ein wenig Zeit für nichts Bestimmtes.</item>
+        <item>Mach deinem zukünftigen Ich ein Sandwich.</item>
+        <item>Koch Kaffee auf die langsame Art.</item>
+        <item>Lies über einen Ort, von dem du nie gehört hast.</item>
+        <item>Wach auf und schau eine Stunde lang auf nichts.</item>
+        <item>Schreib ein Haiku über deinen Morgen.</item>
+        <item>“Ich enthalte Vielheiten.” Walt Whitman</item>
+        <item>Geh auf den Markt und sprich mit einem Händler.</item>
+        <item>Lies etwas, das vor hundert Jahren geschrieben wurde.</item>
+        <item>Lass ein Problem bis morgen ungelöst.</item>
+        <item>Schreib dir selbst einen Brief für in einem Jahr.</item>
+        <item>Mach dein Bett und leg dich zufrieden obendrauf.</item>
+        <item>Achte darauf, was du draußen als Erstes riechst.</item>
+        <item>Frag dein zukünftiges Ich, was wichtig ist.</item>
+        <item>Sieh, wie weit du dieses Jahr gekommen bist.</item>
+        <item>Probier eine neue Brotsorte.</item>
+        <item>Plane nichts für den Abend.</item>
+        <item>Leg dich hin und schau eine Weile an die Decke.</item>
+        <item>Frag jemanden nach einem Lied, das du hören solltest.</item>
+        <item>Geh schlafen, bevor du müde bist.</item>
+        <item>Geh in eine Buchhandlung und kauf das schönste Cover.</item>
+        <item>Lern die Sternbilder über dir heute Nacht.</item>
+        <item>Sieh dir diesen Monat einmal einen Sonnenaufgang an.</item>
+        <item>Geh ans Fenster und wink niemandem zu.</item>
+        <item>Versuch, mit der anderen Hand zu schreiben.</item>
+        <item>Geh bis an den Stadtrand und schau zurück.</item>
+        <item>Lauf einen Abend lang barfuß durch die Wohnung.</item>
+        <item>Mach heute etwas mit deinen Händen.</item>
+        <item>Atme fünfmal tief durch vor deinem nächsten Meeting.</item>
+        <item>Schau eine Minute lang in eine Kerzenflamme.</item>
+        <item>Nimm dein Mittagessen mit in den Park.</item>
+        <item>Sitz draußen, bis dein Kaffee kalt ist.</item>
+        <item>Schreib auf, was heute gut gelaufen ist.</item>
+        <item>Lass eine Blume an einem unerwarteten Ort zurück.</item>
+        <item>Bedank dich bei jemandem, der Dinge repariert.</item>
+        <item>Mach ein Mittagessen, das du gern teilen würdest.</item>
+        <item>Sag jemandem, dass seine Arbeit deine leichter gemacht hat.</item>
+        <item>Leg eine Platte auf und hör dir Seite A an.</item>
+        <item>Nimm eine andere Straße nach Hause.</item>
+        <item>Sieh dir einen Film in einem echten Kino an.</item>
+        <item>Schreib eine Dankeskarte auf echtem Papier.</item>
+        <item>Dehn deinen Nacken. Er hält schon den ganzen Tag deinen Kopf.</item>
+        <item>Umarme jemanden, der es gebrauchen kann.</item>
+        <item>Lern ein Gericht deiner Großeltern zu kochen.</item>
+        <item>Sag einer Katze, dass sie toll ist. Sie weiß es schon.</item>
+        <item>Such tagsüber nach dem Mond.</item>
+        <item>Mach eine Sache langsam und richtig.</item>
+        <item>Back etwas und verschenk die Hälfte.</item>
+        <item>Geh und schau aufs Wasser, egal welches.</item>
+        <item>Lies die Kommentare in deinem alten Code. Sei nachsichtig.</item>
+        <item>Schreib die E-Mail, die du aufschiebst, und schick sie ab.</item>
+        <item>Verbring den Abend mit guten Menschen.</item>
+        <item>Such dir einen Brunnen und hör ihm zu.</item>
+        <item>Kritzel an den Rand. Das zählt als Denken.</item>
+        <item>Schreib die erste Aufgabe für morgen heute Abend auf Papier.</item>
+        <item>Lies das erste Kapitel von etwas Neuem.</item>
+        <item>Sag jemandem, was du von ihm gelernt hast.</item>
+        <item>Putz das Fenster, aus dem du am meisten schaust.</item>
+        <item>Setz dich mal auf einen anderen Platz am Tisch.</item>
+        <item>Schau den Wolken einen ganzen Song lang zu.</item>
+        <item>Deine Tastatur braucht ein Nickerchen. Du vielleicht auch.</item>
+        <item>Lies jemandem laut vor, oder dir selbst.</item>
+        <item>Schau den Zügen zu, oder den Booten, oder den Flugzeugen.</item>
+        <item>“Gut gemacht ist besser als gut gesagt.” Benjamin Franklin</item>
+        <item>“Mach es lauffähig, mach es richtig, mach es schnell.” Kent Beck</item>
+        <item>Löse das Kreuzworträtsel, oder versuch es zumindest.</item>
+        <item>Schau dir heute Abend den Mond an.</item>
+        <item>Achte auf die Geräusche deiner eigenen Straße.</item>
+        <item>Bau ein Vogelhäuschen, oder such dir eins zum Zuschauen.</item>
+        <item>Besuch eine Freundin oder einen Freund, ohne Grund.</item>
+        <item>“Weniger ist mehr.” Ludwig Mies van der Rohe</item>
+        <item>Fotografiere das Licht in deinem Zimmer.</item>
+        <item>Bewundere eine Minute lang etwas gut Gemachtes.</item>
+        <item>Tanz ein bisschen. Niemand ist in diesem Meeting.</item>
+        <item>Schreib eine Postkarte und schick sie ab.</item>
+        <item>Kauf ein Notizbuch, das du ruhig ruinieren darfst.</item>
+        <item>Setz dich an einen neuen Ort und schau, was dir auffällt.</item>
+        <item>Summ bei der Arbeit. Es stört niemanden.</item>
+        <item>Mach heute etwas früher Feierabend.</item>
+        <item>Geh raus, bevor die Sonne untergeht.</item>
+        <item>Schau dir ein Blatt ganz genau an.</item>
+        <item>Schreib einen Satz, auf den du stolz bist.</item>
+        <item>Geh früh auf den Markt und sieh ihm beim Aufwachen zu.</item>
+        <item>Schreib drei Sätze über den heutigen Tag.</item>
+        <item>Sag Ja zu etwas Kleinem und Neuem.</item>
+        <item>Zeichne deine Hand. Sie steht immer Modell.</item>
+        <item>Such dir ein Lied in einer Sprache, die du nicht sprichst.</item>
+        <item>Versuch, ein ganzes Lied zu pfeifen.</item>
+        <item>Verbring zehn Minuten in der Sonne.</item>
+        <item>Zeichne aus dem Kopf eine Karte von einem Lieblingsort.</item>
+        <item>Falte einen Papierflieger und lass ihn einmal fliegen.</item>
+        <item>Such dir den stillsten Raum und setz dich hinein.</item>
+        <item>Schick jemandem ein Foto von etwas Seltsamem.</item>
+        <item>Verbring Zeit mit jemandem, der älter ist als du.</item>
+        <item>Lass die Arbeit heute Abend bei der Arbeit.</item>
+        <item>Geh in der Dämmerung raus und sieh die Lichter angehen.</item>
+        <item>Ruf deine Großeltern an, oder wen, der sich an sie erinnert.</item>
+        <item>Hör jemandem zu, der eine lange Geschichte erzählt.</item>
+        <item>Such den ältesten Baum, den du finden kannst, und sag Hallo.</item>
+        <item>Stell dir vor, das Kühlschranklicht sei Applaus.</item>
+        <item>Sieh dir den Sonnenuntergang von einem neuen Ort aus an.</item>
+        <item>Koch etwas, das den ganzen Nachmittag dauert.</item>
+        <item>“Ruhe ist nicht Müßiggang.” John Lubbock</item>
+        <item>Versuch, die Aussicht aus deinem Fenster zu skizzieren.</item>
+        <item>Frühstücke morgen in aller Ruhe.</item>
+        <item>Schreib einer Autorin oder einem Autor, die du liebst.</item>
+        <item>Bring eine kleine Sache zu Ende, die du angefangen hast.</item>
+        <item>Schreib ein kurzes Gedicht. Niemand muss es lesen.</item>
+        <item>Geh heute zehn Minuten früher ins Bett.</item>
+        <item>Frag dich, womit du aufhören kannst.</item>
+        <item>Steh auf und streck dich bis zur Decke.</item>
+        <item>Schau fünf Minuten lang aus dem Fenster.</item>
+        <item>Lies einen Band kurzer Gedichte in einem Zug.</item>
+        <item>Lies, bis dein Tee kalt ist.</item>
+        <item>Setz dich im Bus ans Fenster.</item>
+        <item>Denk dir eine Geschichte über den Tag eines Fremden aus.</item>
+        <item>Geh dorthin, wo du schon hundertmal vorbeigelaufen bist.</item>
+        <item>Schalte den Bildschirm zehn Minuten früher aus.</item>
+        <item>“Es ist nicht genug, zu wissen, man muss auch anwenden.” Goethe</item>
+        <item>Atme vier Takte ein, sechs aus. Zweimal.</item>
+        <item>Nimm dir eine Minute, um deine eigene Arbeit zu bewundern.</item>
+        <item>Irgendwo ist ein Tacker stolz auf dich.</item>
+        <item>Frag ein Kind, was es erfinden würde.</item>
+        <item>Geh mit einem Buch ins Bett, nicht mit einem Bildschirm.</item>
+        <item>Dein Stuhl hätte gern ein paar Minuten frei.</item>
+        <item>Geh schlafen und denk an das Frühstück von morgen.</item>
+        <item>Ruf eine Nummer an, die du lange nicht gewählt hast.</item>
+        <item>Geh raus und finde drei verschiedene Grüntöne.</item>
+        <item>Behebe ein kleines Ärgernis, mit dem du lebst.</item>
+        <item>Mach ein Kompliment, das du sonst für dich behalten würdest.</item>
+        <item>Lass dein Handy eine Stunde lang in einem anderen Raum.</item>
+        <item>Lass das schwierige Problem bei einem Spaziergang köcheln.</item>
+        <item>Kauf einen Apfel bei jemandem, der ihn selbst angebaut hat.</item>
+        <item>Lies das Buch auf deinem Nachttisch zu Ende.</item>
+        <item>Sammle die Fotos auf deinem Handy in einem Lieblingsalbum.</item>
+        <item>Räum ein Regalbrett mit Dingen frei, die du nicht benutzt.</item>
+        <item>Frag jemanden, wohin er morgen reisen würde.</item>
+        <item>Mach dir etwas Warmes und halt die Tasse in den Händen.</item>
+        <item>Bring jemandem etwas bei, das du gut kannst.</item>
+        <item>Frag jemanden nach seinem Lieblingsbuch.</item>
+        <item>Blätter um. Morgen ist eine neue Seite.</item>
+        <item>“Das Wesentliche ist für die Augen unsichtbar.” Saint-Exupéry</item>
+        <item>Bleib bei deinem Kaffee sitzen, bis er leer ist.</item>
+        <item>Lies dein Lieblingsbuch aus der Kindheit noch einmal.</item>
+        <item>Spiel ein Spiel, das du seit der Kindheit nicht gespielt hast.</item>
+        <item>Stell eine Playlist für jemanden zusammen, den du magst.</item>
+        <item>Geh zwischen zwei Aufgaben einmal um den Block.</item>
+        <item>Probier eine Frucht, die du noch nie gegessen hast.</item>
+        <item>Leg einen winzigen Garten in einem Topf an.</item>
+        <item>Geh irgendwo hoch hinauf und genieß die Aussicht.</item>
+        <item>Achte auf eine Mahlzeit, vom ersten bis zum letzten Bissen.</item>
+        <item>Schreib eine nette Bewertung für einen kleinen Lieblingsort.</item>
+        <item>Schließ die Augen für eine Minute. Wirklich.</item>
+        <item>Schau Leuten bei einem Spiel zu, das du nicht kennst.</item>
+        <item>Spitz einen Bleistift und benutz ihn.</item>
+        <item>Such dir die schönste Aussicht in deiner Gegend.</item>
+        <item>Finde heraus, wo die nächste Bäckerei ist.</item>
+        <item>Gönn dir den schönen Stift.</item>
+        <item>Schenk einem alten Ding ein zweites Leben.</item>
+        <item>Schreib auf, wie sich der Tag heute angefühlt hat.</item>
+        <item>Mach heute Abend warmes Licht im Zimmer.</item>
+        <item>Mach einen Spaziergang und zähl die Hunde.</item>
+        <item>Lern einen Kartentrick.</item>
+        <item>“Nicht alle, die wandern, sind verloren.” J.R.R. Tolkien</item>
+        <item>Inbox Zero. Das Publikum tobt verhalten.</item>
+        <item>Setz Wasser für jemand anderen auf.</item>
+        <item>Such dir eine ruhige Ecke und nimm sie in Beschlag.</item>
+        <item>Besuch den Ort, an den du als Kind gegangen bist.</item>
+        <item>Lass den Nachmittag langsam sein.</item>
+        <item>Verbring eine Stunde damit, etwas von Hand zu reparieren.</item>
+        <item>Gib dir selbst ein kleines, würdevolles High Five.</item>
+        <item>Lern ein Wort in einer Sprache, die du nicht sprichst.</item>
+        <item>Geh langsam durch einen schönen Ort.</item>
+        <item>Geh in die Bibliothek und nimm das dritte Buch, das du berührst.</item>
+        <item>Lern den Namen des Vogels vor deinem Fenster.</item>
+        <item>Irgendwo sucht dich noch eine E-Mail. Versteck dich.</item>
+        <item>Schreib auf, was du mit einem freien Tag machen würdest.</item>
+        <item>Räum deinen Schreibtisch auf und schau, was er dir sagt.</item>
+        <item>Beginn eine Liste mit Wörtern, die du liebst.</item>
+        <item>Frag eine alte Kollegin oder einen Kollegen, wie es geht.</item>
+        <item>Pflanz Kräuter auf deiner Fensterbank.</item>
+        <item>Streck dich, als wäre niemand im Meeting.</item>
+        <item>Stell eine Frage, die dir zu einfach vorkommt.</item>
+        <item>Iss zu Mittag, fern von jedem Bildschirm.</item>
+        <item>“Nimm das Tempo der Natur an: Ihr Geheimnis ist Geduld.” Emerson</item>
+        <item>Schreib eine Idee auf, bevor sie verschwindet.</item>
+        <item>Mach dir Tee und trink ihn wirklich, solange er warm ist.</item>
+        <item>Schreib etwas auf, worüber du deine Meinung geändert hast.</item>
+        <item>Lern, eine Sache perfekt zu falten.</item>
+        <item>Sag laut, wofür du dankbar bist.</item>
+        <item>Schreib eine Frage auf, die du noch nicht beantworten kannst.</item>
+        <item>Lächle jemanden auf deinem Spaziergang an.</item>
+        <item>Mach ein Nickerchen, ohne dich zu entschuldigen.</item>
+        <item>Schreib eine Sorge auf. Dann klapp das Notizbuch zu.</item>
+        <item>“Die Tage sind lang, aber die Jahre sind kurz.” Gretchen Rubin</item>
+        <item>“Hoffnung ist das Ding mit Federn.” Emily Dickinson</item>
+        <item>Stell eine Liste mit Liedern für eine lange Fahrt zusammen.</item>
+        <item>Ruf jemanden an, nur um die Stimme zu hören.</item>
+        <item>Mach heute Platz für die Idee von jemand anderem.</item>
+        <item>Setz dich ans Wasser und lass es reden.</item>
+        <item>Frag jemanden, worauf er sich gerade freut.</item>
+        <item>Verabrede dich und halte die Verabredung ein.</item>
+        <item>Mach das Licht aus und hör dem Haus zu.</item>
+        <item>Lies die letzte Seite zuerst, nur dieses eine Mal.</item>
+        <item>Leg einen Zettel für den nächsten Leser in ein Buch.</item>
+        <item>Grüß die Person an der Theke mit ihrem Namen.</item>
+        <item>Lies in der Mittagspause eine Kurzgeschichte.</item>
+        <item>Hinterlass dir eine nette Notiz für Montag.</item>
+        <item>Fahr ans Meer, oder träum richtig davon.</item>
+        <item>“Keine Panik.” Douglas Adams</item>
+        <item>Halt heute Ausschau nach Freundlichkeit. Sie ist überall.</item>
+        <item>Hinterlass eine Notiz für die Person nach dir.</item>
+        <item>Schau alte Fotos an und erinnere dich an einen guten Tag.</item>
+        <item>Geh zu Fuß, wohin du sonst fahren würdest.</item>
+        <item>Hör das Lied, das du mit sechzehn geliebt hast.</item>
+        <item>Lass deine Gedanken absichtlich schweifen.</item>
+        <item>Lies heute weniger Nachrichten.</item>
+        <item>Gib dir ein Versprechen, das du halten kannst.</item>
+        <item>Geh raus und spür die Temperatur.</item>
+        <item>Mach in deinem Kalender Platz für ein langes Mittagessen.</item>
+        <item>Sag zu einer Sache freundlich Nein.</item>
+        <item>Gönn deinen Augen eine Pause. Schau in die Ferne.</item>
+        <item>Denk an eine Lehrerin oder einen Lehrer, die wichtig waren.</item>
+        <item>Plane ein kleines Abenteuer fürs Wochenende.</item>
+        <item>Lern einen aufmunternden Satz in einer anderen Sprache.</item>
+        <item>Mach deinen Schreibtisch ein bisschen mehr zu deinem.</item>
+        <item>Leere deinen Posteingang, dann schließ ihn. Oh, schon passiert.</item>
+        <item>Lern eine Sache über die Stadt, in der du lebst.</item>
+        <item>Probier den Tee, den du noch nie bestellt hast.</item>
+        <item>Schreib deinem früheren Ich ein Dankeschön.</item>
+        <item>Geh in einen Baumarkt und bewundere das Werkzeug.</item>
+        <item>Bitte jemanden, dir sein Rezept beizubringen.</item>
+        <item>Mach eine Radtour, auch eine kurze.</item>
+        <item>Geh eine Stunde lang irgendwohin, ohne Plan.</item>
+        <item>Koch etwas, das du noch nie gemacht hast.</item>
+        <item>Hör ein Album von Anfang bis Ende.</item>
+        <item>Probier einen neuen Weg für deinen Spaziergang.</item>
+        <item>Mach eine schlechte Zeichnung einer guten Erinnerung.</item>
+        <item>Finde heraus, was gerade Saison hat.</item>
+        <item>Halt kurz inne, bevor du auf die nächste Nachricht antwortest.</item>
+        <item>Schreib drei Dinge auf, die dich zum Lachen gebracht haben.</item>
+        <item>Schreib auf, was du dieses Jahr lernen willst.</item>
+        <item>Schreib auf, wer dich zu dem gemacht hat, der du bist.</item>
+        <item>Bezieh das Bett frisch.</item>
+        <item>Such nach Formen in den Wolken.</item>
+        <item>Vorhersage für heute: keine neuen E-Mails, vereinzelt Snacks.</item>
+        <item>Schreib jemandem, der weit weg ist.</item>
+        <item>Fotografiere deine Lieblingstasse.</item>
+        <item>Heb unterwegs ein Stück Müll auf.</item>
+        <item>Zähl die Farben, die du von deinem Platz aus siehst.</item>
+        <item>Schreib das Schönste auf, was diese Woche jemand gesagt hat.</item>
+        <item>Sei neugierig. Noch kein berühmtes Zitat. Gib ihm Zeit.</item>
+        <item>Ruf beim Spazierengehen jemanden an, den du magst.</item>
+        <item>Lade jemanden zum Abendessen ein.</item>
+        <item>“Die ganze Welt ist Bühne.” Shakespeare</item>
+        <item>Zieh die Schuhe aus und bleib ein Weilchen.</item>
+        <item>Kauf Blumen, ganz ohne Grund.</item>
+        <item>Pflanz einen Samen und schau, was passiert.</item>
+        <item>“Vereinfache, vereinfache.” Henry David Thoreau</item>
+        <item>Nimm dir den Nachmittag frei, wenn du kannst.</item>
+        <item>Finde heraus, welches das älteste Gebäude in deiner Nähe ist.</item>
+        <item>Du hast dir einen Keks verdient. Vielleicht zwei.</item>
+        <item>Verschenk ein Buch, das du geliebt hast.</item>
+        <item>“Auch die längste Reise beginnt unter deinen Füßen.” Laotse</item>
+        <item>Frag, wie etwas funktioniert, und hör wirklich zu.</item>
+        <item>Schau dir ein Gemälde an und wähl deine Lieblingsecke.</item>
+        <item>Gib einer Wolke einen Namen. Verrat niemandem, welcher.</item>
+        <item>Wink einer Taube zu. Tauben lieben das.</item>
+        <item>Geh etwas früher los, damit du langsam gehen kannst.</item>
+        <item>Lies eine Landkarte, einfach so.</item>
+        <item>Such dir eine Bank und leih sie dir für zehn Minuten.</item>
+        <item>Lern, in fünf Sprachen Danke zu sagen.</item>
+        <item>Koch einen Topf Suppe, groß genug zum Teilen.</item>
+        <item>Schreib deine To-do-Liste mit Bleistift.</item>
+        <item>Putz deine Tastatur. Sie hat viel durchgemacht.</item>
+        <item>Geh ins Bett und schlaf wirklich.</item>
+        <item>Finde heraus, woher heute der Wind weht.</item>
+        <item>Lass das letzte Stück des Tages ungeplant.</item>
+        <item>Such dir einen Hügel und geh hinauf.</item>
+        <item>Repariere das, was schon länger quietscht.</item>
+        <item>Lern einen neuen Knoten.</item>
+        <item>Schau dir an, wie sich die Bäume verfärben.</item>
+        <item>Sing unter der Dusche. Laut.</item>
+        <item>Geh auf ein Konzert, auch auf ein kleines.</item>
+        <item>Zieh zwei verschiedene Socken an. Gönn dir was.</item>
+        <item>Finde heraus, was dein Ort war, bevor er ein Ort war.</item>
+        <item>Spiel ein Lied auf irgendeinem Instrument, ruhig schlecht.</item>
+        <item>Frag dich, was den heutigen Tag gut machen würde.</item>
+        <item>Bitte um Hilfe bei dem, woran du festhängst.</item>
+        <item>Schreib den schwierigen Absatz zuerst.</item>
+        <item>Nimm die Treppe und zähl die Stufen.</item>
+        <item>“Gib acht. Sei erstaunt. Erzähl davon.” Mary Oliver</item>
+        <item>Zünde beim Abendessen eine Kerze an.</item>
+        <item>Schau eine Minute lang zum Horizont.</item>
+        <item>Sieh dir etwas sehr Altes an.</item>
+        <item>Schreib eine Liste mit Orten, die du sehen willst.</item>
+        <item>Geh ohne Kopfhörer raus und hör zu.</item>
+        <item>Schlag die Geschichte deiner Straße nach.</item>
+        <item>Nimm die schöne Strecke, auch wenn sie länger ist.</item>
+        <item>“Bleib hungrig. Bleib verrückt.” The Whole Earth Catalog</item>
+        <item>Räum eine Schublade auf. Nur eine.</item>
+        <item>Lies etwas, das dich zum Lachen bringt.</item>
+        <item>Stell deine Füße ins Gras.</item>
+        <item>Lass den Abwasch warten. Geh raus.</item>
+        <item>Lies eine Nachricht noch mal, die dich mal lächeln ließ.</item>
+        <item>Stell eine Pflanze dorthin, wo du sie vom Schreibtisch siehst.</item>
+        <item>Sei der Mensch, für den deine Zimmerpflanze dich hält.</item>
+        <item>Mach dein Bett. Kleine Erfolge zählen.</item>
+        <item>Iss mit jemandem, den du noch nicht kennst.</item>
+        <item>Schreib eine Geburtstagskarte mal rechtzeitig.</item>
+        <item>Lern die Namen der Wolken.</item>
+        <item>Geh nachts raus und hör zu.</item>
+        <item>Putz ein Fenster und genieß die Aussicht.</item>
+        <item>Mach Platz für eine Idee, die nicht dringend ist.</item>
+        <item>Schreib eine Liste kleiner Freuden.</item>
+        <item>Geh spazieren, ohne Ziel.</item>
+        <item>Irgendwo hat eine Ente einen herrlichen Tag. Mach mit.</item>
+        <item>Koch dir dein Lieblingsessen zum Abendbrot.</item>
+        <item>Finde etwas zu Hause, das du vergessen hattest.</item>
+        <item>Schlag nach, wie etwas hergestellt wird, das du täglich nutzt.</item>
+        <item>“Der beste Ausweg ist immer hindurch.” Robert Frost</item>
+        <item>Schreib eine Geschichte in sechs Wörtern.</item>
+        <item>Dusch lange und denk an nichts.</item>
+        <item>Bring dir einen neuen Tastaturkurzbefehl bei. Dann ruh dich aus.</item>
+        <item>Lies ein Rezept und stell dir die Küche vor.</item>
+    </string-array>
+</resources>

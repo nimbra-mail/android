@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">Schránky</string>
+    <string name="compose">Nová zpráva</string>
+    <string name="search">Hledat</string>
+</resources>

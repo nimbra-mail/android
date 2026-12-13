@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">Snooza till</string>
+    <string name="snooze_later_today">Senare i dag</string>
+    <string name="snooze_in_three_hours">Om tre timmar</string>
+    <string name="snooze_tomorrow">I morgon</string>
+    <string name="snooze_tomorrow_evening">I morgon kväll</string>
+    <string name="snooze_this_weekend">I helgen</string>
+    <string name="snooze_next_week">Nästa vecka</string>
+    <string name="snooze_in_three_days">Om tre dagar</string>
+    <string name="snooze_in_a_week">Om en vecka</string>
+    <string name="pick_date_and_time">Välj datum och tid</string>
+    <string name="shown">Visas</string>
+    <string name="hidden">Dold</string>
+    <string name="only_if_nobody_replies">Bara om ingen svarar</string>
+    <string name="snooze_day">Dag</string>
+    <string name="snooze_time">Tid</string>
+    <string name="snooze_time_hint">En tid som 4:30 PM, 16:30 eller 12:00</string>
+    <string name="not_a_time">Det är ingen tid.</string>
+    <string name="time_has_passed">Den tiden har passerat. Välj en senare.</string>
+</resources>

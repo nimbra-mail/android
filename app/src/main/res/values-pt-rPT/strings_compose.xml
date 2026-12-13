@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Nova mensagem</string>
+    <string name="compose_title_reply">Responder</string>
+    <string name="compose_title_forward">Reencaminhar</string>
+    <string name="compose_title_draft">Rascunho</string>
+    <string name="send">Enviar</string>
+    <string name="compose_from">De</string>
+    <string name="compose_from_hint">Escolhe o endereço de envio</string>
+    <string name="compose_to">Para</string>
+    <string name="compose_cc">Cc</string>
+    <string name="compose_bcc">Bcc</string>
+    <string name="compose_subject">Assunto</string>
+    <string name="compose_cc_bcc">Cc Bcc</string>
+    <string name="show_cc_and_bcc">Mostrar Cc e Bcc</string>
+    <string name="hide_cc_and_bcc">Ocultar Cc e Bcc</string>
+    <string name="remove_named">Remover %1$s</string>
+    <string name="remove">Remover</string>
+    <string name="suggestions">Sugestões</string>
+    <string name="add_signature">Adicionar assinatura</string>
+    <string name="show_the_quoted_message">Mostrar a mensagem citada</string>
+    <string name="signature">Assinatura</string>
+    <string name="save_this_draft">Guardar este rascunho?</string>
+    <string name="save_draft">Guardar rascunho</string>
+    <string name="delete_draft">Eliminar rascunho</string>
+    <string name="keep_writing">Continuar a escrever</string>
+    <string name="attach">Anexar</string>
+    <string name="photos">Fotos</string>
+    <string name="files">Ficheiros</string>
+    <string name="bold">Negrito</string>
+    <string name="italic">Itálico</string>
+    <string name="underline">Sublinhado</string>
+    <string name="bulleted_list">Lista com marcas</string>
+    <string name="link">Ligação</string>
+    <string name="send_later">Enviar mais tarde</string>
+    <string name="link_hint">Cole ou escreva uma ligação. Um endereço passa a ser uma ligação de e-mail.</string>
+    <string name="remove_link">Remover ligação</string>
+    <string name="add">Adicionar</string>
+    <string name="photo">Foto</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d ficheiro</item>
+        <item quantity="many">%d ficheiros</item>
+        <item quantity="other">%d ficheiros</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d ficheiro · %2$s de 25 MB</item>
+        <item quantity="many">%1$d ficheiros · %2$s de 25 MB</item>
+        <item quantity="other">%1$d ficheiros · %2$s de 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">Os anexos podem ter 25 MB no total.</string>
+    <string name="no_signature">Sem assinatura</string>
+    <string name="send_later_in_an_hour">Daqui a uma hora</string>
+    <string name="send_later_this_evening">Esta noite</string>
+    <string name="send_later_tomorrow_morning">Amanhã de manhã</string>
+    <string name="send_later_monday_morning">Segunda de manhã</string>
+    <string name="send_at">Enviar às</string>
+    <string name="send_later_note">O Nimbra envia-a deste telemóvel a essa hora, ou assim que puder ser executado depois. Até lá, fica à espera em Rascunhos.</string>
+    <string name="not_sent_because">Não enviada: %1$s</string>
+    <string name="sending">A enviar…</string>
+    <string name="message_sent">Mensagem enviada.</string>
+    <string name="offline_sent_when_back">Está sem ligação. A mensagem é enviada quando a ligação voltar.</string>
+    <string name="offline_keep_open">Está sem ligação. Mantenha o Nimbra aberto até a mensagem ser enviada: não pode ficar guardada neste telemóvel.</string>
+    <string name="may_already_be_sent">%1$s pode já ter sido enviada: veja em Enviados antes de a enviar novamente.</string>
+    <string name="was_not_sent">%1$s não foi enviada.</string>
+    <string name="not_sent_signed_out">%1$s não foi enviada: a sessão da conta foi terminada. Inicie sessão novamente para a enviar.</string>
+    <string name="sent_which_was_waiting">%1$s, que estava em espera, foi enviada.</string>
+    <string name="still_being_written">%1$s ainda estava a ser escrita quando o Nimbra fechou.</string>
+    <string name="quit_before_keeping">%1$s era para ser enviada mais tarde, e o Nimbra fechou antes de a guardar.</string>
+    <string name="it_is_in_drafts">Está em Rascunhos.</string>
+    <string name="it_is_kept_here">Está guardada neste telemóvel.</string>
+    <string name="back_online_may_be_sent">Ligação restabelecida. %1$s pode já ter sido enviada: veja em Enviados.</string>
+    <string name="back_online_not_sent">Ligação restabelecida. Não foi possível enviar %1$s.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Ligação restabelecida. Foi enviada %d mensagem em espera.</item>
+        <item quantity="many">Ligação restabelecida. Foram enviadas %d mensagens em espera.</item>
+        <item quantity="other">Ligação restabelecida. Foram enviadas %d mensagens em espera.</item>
+    </plurals>
+    <string name="back_online">Ligação restabelecida.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">Foi enviada %d mensagem agendada.</item>
+        <item quantity="many">Foram enviadas %d mensagens agendadas.</item>
+        <item quantity="other">Foram enviadas %d mensagens agendadas.</item>
+    </plurals>
+    <string name="scheduled_for">Agendada para %1$s.</string>
+    <string name="draft_gone">Esse rascunho já não está no Gmail.</string>
+    <string name="finish_writing_first">Termine ou feche o que está a escrever e toque novamente em Cancelar subscrição.</string>
+    <string name="a_message">Uma mensagem</string>
+    <string name="quoted_subject">«%1$s»</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">%d EM ESPERA</item>
+        <item quantity="many">%d EM ESPERA</item>
+        <item quantity="other">%d EM ESPERA</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">SEM LIGAÇÃO · %d EM ESPERA</item>
+        <item quantity="many">SEM LIGAÇÃO · %d EM ESPERA</item>
+        <item quantity="other">SEM LIGAÇÃO · %d EM ESPERA</item>
+    </plurals>
+    <string name="time_to_undo">Tempo para desfazer</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d segundo</item>
+        <item quantity="many">%d segundos</item>
+        <item quantity="other">%d segundos</item>
+    </plurals>
+    <string name="signature_edited">Editada</string>
+    <string name="reset_to_saved_signature">Repor a assinatura guardada</string>
+    <string name="draft_deleted_elsewhere">Este rascunho foi eliminado noutro dispositivo. Continue a escrever para o guardar como novo rascunho.</string>
+    <string name="draft_sent_elsewhere">Esta mensagem já foi enviada noutro dispositivo. Continue a escrever para guardar as alterações como novo rascunho.</string>
+</resources>

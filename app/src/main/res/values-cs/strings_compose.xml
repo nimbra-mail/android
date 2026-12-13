@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Nová zpráva</string>
+    <string name="compose_title_reply">Odpovědět</string>
+    <string name="compose_title_forward">Přeposlat</string>
+    <string name="compose_title_draft">Koncept</string>
+    <string name="send">Odeslat</string>
+    <string name="compose_from">Od</string>
+    <string name="compose_from_hint">Vybere adresu, ze které se odešle</string>
+    <string name="compose_to">Komu</string>
+    <string name="compose_cc">Kopie</string>
+    <string name="compose_bcc">Skrytá kopie</string>
+    <string name="compose_subject">Předmět</string>
+    <string name="compose_cc_bcc">Kopie a skrytá</string>
+    <string name="show_cc_and_bcc">Zobrazit kopii a skrytou kopii</string>
+    <string name="hide_cc_and_bcc">Skrýt kopii a skrytou kopii</string>
+    <string name="remove_named">Odstranit %1$s</string>
+    <string name="remove">Odstranit</string>
+    <string name="suggestions">Návrhy</string>
+    <string name="add_signature">Přidat podpis</string>
+    <string name="show_the_quoted_message">Zobrazit citovanou zprávu</string>
+    <string name="signature">Podpis</string>
+    <string name="save_this_draft">Uložit tento koncept?</string>
+    <string name="save_draft">Uložit koncept</string>
+    <string name="delete_draft">Smazat koncept</string>
+    <string name="keep_writing">Psát dál</string>
+    <string name="attach">Přiložit</string>
+    <string name="photos">Fotky</string>
+    <string name="files">Soubory</string>
+    <string name="bold">Tučné</string>
+    <string name="italic">Kurzíva</string>
+    <string name="underline">Podtržené</string>
+    <string name="bulleted_list">Seznam s odrážkami</string>
+    <string name="link">Odkaz</string>
+    <string name="send_later">Odeslat později</string>
+    <string name="link_hint">Vlož nebo napiš odkaz. Z adresy se stane odkaz na e-mail.</string>
+    <string name="remove_link">Odstranit odkaz</string>
+    <string name="add">Přidat</string>
+    <string name="photo">Fotka</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d soubor</item>
+        <item quantity="few">%d soubory</item>
+        <item quantity="many">%d souboru</item>
+        <item quantity="other">%d souborů</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d soubor · %2$s z 25 MB</item>
+        <item quantity="few">%1$d soubory · %2$s z 25 MB</item>
+        <item quantity="many">%1$d souboru · %2$s z 25 MB</item>
+        <item quantity="other">%1$d souborů · %2$s z 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">Přílohy mohou mít celkem 25 MB.</string>
+    <string name="no_signature">Bez podpisu</string>
+    <string name="send_later_in_an_hour">Za hodinu</string>
+    <string name="send_later_this_evening">Dnes večer</string>
+    <string name="send_later_tomorrow_morning">Zítra ráno</string>
+    <string name="send_later_monday_morning">V pondělí ráno</string>
+    <string name="send_at">Odeslat v</string>
+    <string name="send_later_note">Nimbra ji odešle z tohoto telefonu v daný čas, nebo hned, jak to potom půjde. Do té doby čeká v Konceptech.</string>
+    <string name="not_sent_because">Neodesláno: %1$s</string>
+    <string name="sending">Odesílání…</string>
+    <string name="message_sent">Zpráva odeslána.</string>
+    <string name="offline_sent_when_back">Jsi offline. Odešle se, až budeš zase online.</string>
+    <string name="offline_keep_open">Jsi offline. Nech Nimbru otevřenou, dokud se zpráva neodešle: v tomto telefonu ji nelze uchovat.</string>
+    <string name="may_already_be_sent">Zpráva %1$s už možná byla odeslána: před dalším odesláním zkontroluj Odeslané.</string>
+    <string name="was_not_sent">Zpráva %1$s nebyla odeslána.</string>
+    <string name="not_sent_signed_out">Zpráva %1$s nebyla odeslána: její účet byl odhlášen. Přihlas se znovu a odešli ji.</string>
+    <string name="sent_which_was_waiting">Čekající zpráva %1$s byla odeslána.</string>
+    <string name="still_being_written">Zpráva %1$s se ještě psala, když se Nimbra ukončila.</string>
+    <string name="quit_before_keeping">Zpráva %1$s se měla odeslat později a Nimbra se ukončila dřív, než ji uložila.</string>
+    <string name="it_is_in_drafts">Je v Konceptech.</string>
+    <string name="it_is_kept_here">Je uložená v tomto telefonu.</string>
+    <string name="back_online_may_be_sent">Opět online. Zpráva %1$s už možná byla odeslána: zkontroluj Odeslané.</string>
+    <string name="back_online_not_sent">Opět online. Zprávu %1$s nešlo odeslat.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Opět online. Odeslala se %d čekající zpráva.</item>
+        <item quantity="few">Opět online. Odeslaly se %d čekající zprávy.</item>
+        <item quantity="many">Opět online. Odeslalo se %d čekající zprávy.</item>
+        <item quantity="other">Opět online. Odeslalo se %d čekajících zpráv.</item>
+    </plurals>
+    <string name="back_online">Opět online.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">Byla odeslána %d naplánovaná zpráva.</item>
+        <item quantity="few">Byly odeslány %d naplánované zprávy.</item>
+        <item quantity="many">Bylo odesláno %d naplánované zprávy.</item>
+        <item quantity="other">Bylo odesláno %d naplánovaných zpráv.</item>
+    </plurals>
+    <string name="scheduled_for">Naplánováno na %1$s.</string>
+    <string name="draft_gone">Tento koncept už v Gmailu není.</string>
+    <string name="finish_writing_first">Dokonči nebo zavři, co právě píšeš, a pak znovu klepni na Odhlásit odběr.</string>
+    <string name="a_message">Zpráva</string>
+    <string name="quoted_subject">„%1$s“</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">ČEKÁ: %d</item>
+        <item quantity="few">ČEKÁ: %d</item>
+        <item quantity="many">ČEKÁ: %d</item>
+        <item quantity="other">ČEKÁ: %d</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">OFFLINE · ČEKÁ: %d</item>
+        <item quantity="few">OFFLINE · ČEKÁ: %d</item>
+        <item quantity="many">OFFLINE · ČEKÁ: %d</item>
+        <item quantity="other">OFFLINE · ČEKÁ: %d</item>
+    </plurals>
+    <string name="time_to_undo">Čas na vrácení</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d sekunda</item>
+        <item quantity="few">%d sekundy</item>
+        <item quantity="many">%d sekundy</item>
+        <item quantity="other">%d sekund</item>
+    </plurals>
+    <string name="signature_edited">Upraveno</string>
+    <string name="reset_to_saved_signature">Obnovit uložený podpis</string>
+    <string name="draft_deleted_elsewhere">Tento koncept byl smazán z jiného zařízení. Piš dál a uloží se jako nový koncept.</string>
+    <string name="draft_sent_elsewhere">Tato zpráva už byla odeslána z jiného zařízení. Piš dál a změny se uloží jako nový koncept.</string>
+</resources>

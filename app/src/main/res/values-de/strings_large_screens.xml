@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Seitenleiste ausblenden</string>
+    <string name="show_sidebar">Seitenleiste einblenden</string>
+    <string name="hide_sidebar_and_list">Seitenleiste und Liste ausblenden</string>
+    <string name="back_to_inbox">Zurück zum Posteingang</string>
+    <string name="previous_thread">Vorherige Konversation</string>
+    <string name="next_thread">Nächste Konversation</string>
+    <string name="mark_all_as_read">Alle als gelesen markieren</string>
+    <string name="reply_to">Antworten an %1$s</string>
+    <string name="hide_list">Liste ausblenden</string>
+    <string name="show_list">Liste einblenden</string>
+    <string name="welcome_subtitle_tablet">Nimbra meldet sich bei deinem Anbieter an. Deine E-Mails bleiben verschlüsselt auf diesem Tablet.</string>
+    <string name="keyboard_file">Datei</string>
+    <string name="keyboard_message">Nachricht</string>
+    <string name="keyboard_mailbox">Postfach</string>
+    <string name="mark_as_read">Als gelesen markieren</string>
+    <string name="check_for_new_mail">Nach neuen E-Mails sehen</string>
+</resources>

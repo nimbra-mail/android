@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Tøm papirkurven</string>
+    <string name="empty_spam">Tøm Spam</string>
+    <string name="empty_trash_question">Tøm papirkurven?</string>
+    <string name="empty_spam_question">Tøm Spam?</string>
+    <string name="empty_trash_message">Alt i papirkurven slettes permanent fra serveren. Det kan ikke fortrydes.</string>
+    <string name="empty_spam_message">Alt i Spam slettes permanent fra serveren. Det kan ikke fortrydes.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Alt i papirkurven slettes permanent fra serveren, i %1$d konto. Det kan ikke fortrydes.</item>
+        <item quantity="other">Alt i papirkurven slettes permanent fra serveren, i alle %1$d konti. Det kan ikke fortrydes.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Alt i Spam slettes permanent fra serveren, i %1$d konto. Det kan ikke fortrydes.</item>
+        <item quantity="other">Alt i Spam slettes permanent fra serveren, i alle %1$d konti. Det kan ikke fortrydes.</item>
+    </plurals>
+    <string name="emptying_bin">Tømmer %1$s…</string>
+    <string name="bin_already_empty">%1$s var allerede tom.</string>
+    <string name="bin_not_emptied">%1$s blev ikke tømt</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">Slettede %1$d besked fra %2$s permanent.</item>
+        <item quantity="other">Slettede %1$d beskeder fra %2$s permanent.</item>
+    </plurals>
+</resources>

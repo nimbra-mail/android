@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">Postafiókok</string>
+    <string name="compose">Levélírás</string>
+    <string name="search">Keresés</string>
+</resources>

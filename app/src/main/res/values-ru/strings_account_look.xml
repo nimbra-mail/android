@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">НАЗВАНИЕ</string>
+    <string name="account_name">Имя</string>
+    <string name="account_name_footnote">Показывается в «Почтовых ящиках» и Настройках вместо домена. Никогда не отправляется.</string>
+    <string name="color_header">ЦВЕТ</string>
+    <string name="account_color_footnote">Окрашивает выделение в «Почтовых ящиках», пока показан этот аккаунт.</string>
+    <string name="label_color_gmail_footnote">Gmail хранит его цвет, поэтому он виден и там.</string>
+    <string name="label_color_here_footnote">Его цвет хранится на этом телефоне.</string>
+    <string name="color_none">Нет</string>
+    <string name="color_red">Красный</string>
+    <string name="color_orange">Оранжевый</string>
+    <string name="color_yellow">Жёлтый</string>
+    <string name="color_green">Зелёный</string>
+    <string name="color_mint">Мятный</string>
+    <string name="color_teal">Бирюзовый</string>
+    <string name="color_blue">Синий</string>
+    <string name="color_purple">Фиолетовый</string>
+    <string name="color_pink">Розовый</string>
+    <string name="color_gray">Серый</string>
+    <string name="storage_header">ХРАНИЛИЩЕ</string>
+    <string name="storage_on_this_phone">На этом телефоне</string>
+    <string name="clear_account_mail">Очистить почту аккаунта</string>
+    <string name="clear_account_mail_title">Очистить почту аккаунта?</string>
+    <string name="clear_account_mail_message">Освободится около %1$s. Почта аккаунта остаётся на сервере и загружается снова по мере надобности. Вход в аккаунт сохраняется.</string>
+    <string name="clear_account_mail_footnote">Почта аккаунта остаётся на сервере и загружается снова по мере надобности. Вход в аккаунт сохраняется.</string>
+</resources>

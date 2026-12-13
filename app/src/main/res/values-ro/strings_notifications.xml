@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Aflați când sosesc e-mailuri</string>
+    <string name="notifications_ask_title_words">sosesc e-mailuri</string>
+    <string name="notifications_ask_body">O notificare discretă pentru fiecare conversație nouă, cu expeditorul și subiectul. O puteți marca finalizată sau citită direct de acolo. Expeditorii blocați nu trimit niciodată notificări.</string>
+    <string name="turn_on_notifications">Activează notificările</string>
+    <string name="not_now">Nu acum</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">Încă %d mesaj nou</item>
+        <item quantity="few">Încă %d mesaje noi</item>
+        <item quantity="other">Încă %d de mesaje noi</item>
+    </plurals>
+    <string name="back_from_snooze">Revenită după amânare</string>
+    <string name="no_reply_yet">Încă niciun răspuns</string>
+    <string name="notification_done">Finalizat</string>
+    <string name="notification_mark_read">Marchează ca citit</string>
+    <string name="notification_delete">Șterge</string>
+    <string name="notification_channel_mail">E-mailuri noi</string>
+    <string name="notification_channel_mail_about">O notificare discretă pentru fiecare conversație nouă, cu expeditorul și subiectul.</string>
+</resources>

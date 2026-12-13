@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">NÉV</string>
+    <string name="account_name">Név</string>
+    <string name="account_name_footnote">A Postafiókokban és a Beállításokban jelenik meg a domain helyett. Sosem kerül elküldésre.</string>
+    <string name="color_header">SZÍN</string>
+    <string name="account_color_footnote">Ezzel a színnel jelöli a kijelölést a Postafiókokban, amíg ez a fiók látható.</string>
+    <string name="label_color_gmail_footnote">A Gmail megőrzi a színét, így ott is megjelenik.</string>
+    <string name="label_color_here_footnote">A színe ezen a telefonon tárolódik.</string>
+    <string name="color_none">Nincs</string>
+    <string name="color_red">Piros</string>
+    <string name="color_orange">Narancs</string>
+    <string name="color_yellow">Sárga</string>
+    <string name="color_green">Zöld</string>
+    <string name="color_mint">Menta</string>
+    <string name="color_teal">Kékeszöld</string>
+    <string name="color_blue">Kék</string>
+    <string name="color_purple">Lila</string>
+    <string name="color_pink">Rózsaszín</string>
+    <string name="color_gray">Szürke</string>
+    <string name="storage_header">TÁRHELY</string>
+    <string name="storage_on_this_phone">Ezen a telefonon</string>
+    <string name="clear_account_mail">A fiók leveleinek törlése</string>
+    <string name="clear_account_mail_title">Törli a fiók leveleit?</string>
+    <string name="clear_account_mail_message">Körülbelül %1$s szabadul fel. A fiók levelei a szerveren maradnak, és szükség szerint újra letöltődnek. A fiók bejelentkezve marad.</string>
+    <string name="clear_account_mail_footnote">A fiók levelei a szerveren maradnak, és szükség szerint újra letöltődnek. A fiók bejelentkezve marad.</string>
+</resources>

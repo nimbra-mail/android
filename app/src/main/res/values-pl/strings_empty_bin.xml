@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Opróżnij kosz</string>
+    <string name="empty_spam">Opróżnij spam</string>
+    <string name="empty_trash_question">Opróżnić kosz?</string>
+    <string name="empty_spam_question">Opróżnić spam?</string>
+    <string name="empty_trash_message">Wszystko w koszu zostanie trwale usunięte z serwera. Tego nie można cofnąć.</string>
+    <string name="empty_spam_message">Wszystko w spamie zostanie trwale usunięte z serwera. Tego nie można cofnąć.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Wszystko w koszu zostanie trwale usunięte z serwera, na %1$d koncie. Tego nie można cofnąć.</item>
+        <item quantity="few">Wszystko w koszu zostanie trwale usunięte z serwera, na wszystkich %1$d kontach. Tego nie można cofnąć.</item>
+        <item quantity="many">Wszystko w koszu zostanie trwale usunięte z serwera, na wszystkich %1$d kontach. Tego nie można cofnąć.</item>
+        <item quantity="other">Wszystko w koszu zostanie trwale usunięte z serwera, na wszystkich %1$d konta. Tego nie można cofnąć.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Wszystko w spamie zostanie trwale usunięte z serwera, na %1$d koncie. Tego nie można cofnąć.</item>
+        <item quantity="few">Wszystko w spamie zostanie trwale usunięte z serwera, na wszystkich %1$d kontach. Tego nie można cofnąć.</item>
+        <item quantity="many">Wszystko w spamie zostanie trwale usunięte z serwera, na wszystkich %1$d kontach. Tego nie można cofnąć.</item>
+        <item quantity="other">Wszystko w spamie zostanie trwale usunięte z serwera, na wszystkich %1$d konta. Tego nie można cofnąć.</item>
+    </plurals>
+    <string name="emptying_bin">Opróżnianie: %1$s…</string>
+    <string name="bin_already_empty">%1$s był już pusty.</string>
+    <string name="bin_not_emptied">Nie opróżniono: %1$s</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">%2$s: trwale usunięto %1$d wiadomość.</item>
+        <item quantity="few">%2$s: trwale usunięto %1$d wiadomości.</item>
+        <item quantity="many">%2$s: trwale usunięto %1$d wiadomości.</item>
+        <item quantity="other">%2$s: trwale usunięto %1$d wiadomości.</item>
+    </plurals>
+</resources>

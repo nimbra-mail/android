@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Ocultar barra lateral</string>
+    <string name="show_sidebar">Mostrar barra lateral</string>
+    <string name="hide_sidebar_and_list">Ocultar barra lateral y lista</string>
+    <string name="back_to_inbox">Volver a Recibidos</string>
+    <string name="previous_thread">Conversación anterior</string>
+    <string name="next_thread">Conversación siguiente</string>
+    <string name="mark_all_as_read">Marcar todo como leído</string>
+    <string name="reply_to">Responder a %1$s</string>
+    <string name="hide_list">Ocultar lista</string>
+    <string name="show_list">Mostrar lista</string>
+    <string name="welcome_subtitle_tablet">Nimbra inicia sesión con tu proveedor. Tu correo se queda en esta tablet, cifrado.</string>
+    <string name="keyboard_file">Archivo</string>
+    <string name="keyboard_message">Mensaje</string>
+    <string name="keyboard_mailbox">Buzón</string>
+    <string name="mark_as_read">Marcar como leído</string>
+    <string name="check_for_new_mail">Comprobar correo nuevo</string>
+</resources>

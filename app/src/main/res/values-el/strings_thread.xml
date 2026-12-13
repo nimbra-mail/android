@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message">Μήνυμα</string>
+    <string name="untitled">Χωρίς τίτλο</string>
+    <string name="sender_me">Εγώ</string>
+    <string name="you">εσείς</string>
+    <plurals name="message_count">
+        <item quantity="one">%1$d μήνυμα</item>
+        <item quantity="other">%1$d μηνύματα</item>
+    </plurals>
+    <string name="names_and_count">%1$s · %2$s</string>
+    <string name="to_recipients">προς %1$s</string>
+    <plurals name="to_recipients_and_more">
+        <item quantity="one">προς %1$s και %2$d ακόμη</item>
+        <item quantity="other">προς %1$s και %2$d ακόμη</item>
+    </plurals>
+    <string name="shows_whole_message">Εμφανίζει ολόκληρο το μήνυμα</string>
+    <string name="fold">Σύμπτυξη</string>
+    <string name="open">Άνοιγμα</string>
+    <string name="shows_details">Εμφανίζει τις λεπτομέρειες</string>
+    <string name="hides_details">Αποκρύπτει τις λεπτομέρειες</string>
+    <string name="no_content">Χωρίς περιεχόμενο</string>
+    <string name="could_not_load_message">Δεν ήταν δυνατή η φόρτωση αυτού του μηνύματος.</string>
+    <string name="try_again">Δοκιμάστε ξανά</string>
+    <string name="loading_message">Φόρτωση μηνύματος</string>
+    <string name="hide">Απόκρυψη</string>
+    <plurals name="aside_not_in_trash">
+        <item quantity="one">%1$d μήνυμα εκτός Κάδου</item>
+        <item quantity="other">%1$d μηνύματα εκτός Κάδου</item>
+    </plurals>
+    <plurals name="aside_not_in_spam">
+        <item quantity="one">%1$d μήνυμα εκτός Ανεπιθύμητων</item>
+        <item quantity="other">%1$d μηνύματα εκτός Ανεπιθύμητων</item>
+    </plurals>
+    <plurals name="aside_deleted">
+        <item quantity="one">%1$d διαγραμμένο μήνυμα</item>
+        <item quantity="other">%1$d διαγραμμένα μηνύματα</item>
+    </plurals>
+    <plurals name="aside_in_spam">
+        <item quantity="one">%1$d μήνυμα στα Ανεπιθύμητα</item>
+        <item quantity="other">%1$d μηνύματα στα Ανεπιθύμητα</item>
+    </plurals>
+    <plurals name="aside_in_trash_or_spam">
+        <item quantity="one">%1$d μήνυμα στον Κάδο ή στα Ανεπιθύμητα</item>
+        <item quantity="other">%1$d μηνύματα στον Κάδο ή στα Ανεπιθύμητα</item>
+    </plurals>
+    <string name="detail_from">Από</string>
+    <string name="detail_to">Προς</string>
+    <string name="detail_cc">Κοιν.</string>
+    <string name="detail_bcc">Κρυφή κοιν.</string>
+    <string name="detail_reply_to">Απάντηση σε</string>
+    <string name="detail_date">Ημερομηνία</string>
+    <string name="detail_you">(εσείς)</string>
+    <string name="copy_address">Αντιγραφή διεύθυνσης</string>
+    <string name="image">Εικόνα</string>
+    <string name="image_alt">Εικόνα: %1$s</string>
+    <string name="remote_images_hidden">Οι απομακρυσμένες εικόνες αποκρύπτονται για την προστασία του απορρήτου σας.</string>
+    <string name="reader_images_hidden">Οι εικόνες αποκρύπτονται στην προβολή ανάγνωσης.</string>
+    <string name="reader_images_shown">Οι εικόνες εμφανίζονται στην προβολή ανάγνωσης.</string>
+    <string name="show_images">Εμφάνιση εικόνων</string>
+    <string name="hide_images">Απόκρυψη εικόνων</string>
+    <string name="load_images">Φόρτωση εικόνων</string>
+    <string name="this_message_only">Μόνο αυτό το μήνυμα</string>
+    <string name="always_from">Πάντα από %1$s</string>
+    <string name="has_attachments">Έχει συνημμένα</string>
+    <string name="opens_the_file">Ανοίγει το αρχείο</string>
+    <string name="open_file">Άνοιγμα</string>
+    <string name="add_to_calendar">Προσθήκη στο ημερολόγιο</string>
+    <string name="adds_event_to_calendar">Προσθέτει το συμβάν στο ημερολόγιό σας</string>
+    <string name="share">Κοινοποίηση</string>
+    <string name="attachment">Συνημμένο</string>
+    <string name="attachment_not_opened">Δεν ήταν δυνατό το άνοιγμα του συνημμένου.</string>
+    <string name="no_app_for_file">Καμία εφαρμογή σε αυτό το τηλέφωνο δεν ανοίγει αυτό το αρχείο.</string>
+    <string name="star">Αστέρι</string>
+    <string name="unstar">Χωρίς αστέρι</string>
+    <string name="reply">Απάντηση</string>
+    <string name="reply_all">Απάντηση σε όλους</string>
+    <string name="forward">Προώθηση</string>
+    <string name="forward_as_attachment">Προώθηση ως συνημμένο</string>
+    <string name="mark_as_unread">Σήμανση ως μη αναγνωσμένου</string>
+    <string name="label_action">Ετικέτα</string>
+    <string name="remove_star">Αφαίρεση αστεριού</string>
+    <string name="block_sender">Αποκλεισμός αποστολέα</string>
+    <string name="unblock_sender">Άρση αποκλεισμού αποστολέα</string>
+    <string name="switch_to_reader">Μετάβαση σε προβολή ανάγνωσης</string>
+    <string name="switch_to_original">Μετάβαση στο πρωτότυπο</string>
+    <string name="unsubscribe">Κατάργηση εγγραφής</string>
+    <string name="move_to_inbox">Μετακίνηση στα Εισερχόμενα</string>
+    <string name="open_in_gmail">Άνοιγμα στο Gmail</string>
+    <string name="move_to_trash">Μετακίνηση στον Κάδο</string>
+    <string name="delete_forever">Οριστική διαγραφή</string>
+    <string name="snooze">Αναβολή</string>
+    <string name="open_in_browser">Άνοιγμα στο πρόγραμμα περιήγησης</string>
+    <string name="copy_link">Αντιγραφή συνδέσμου</string>
+    <string name="open_host">Άνοιγμα %1$s</string>
+    <string name="opens_host_to_unsubscribe">Ανοίγει το %1$s στο πρόγραμμα περιήγησης για κατάργηση εγγραφής.</string>
+    <string name="invalid_unsubscribe">Η διεύθυνση κατάργησης εγγραφής αυτής της λίστας δεν είναι έγκυρη.</string>
+    <string name="delete_forever_title">Οριστική διαγραφή;</string>
+    <string name="delete_forever_message">Διαγράφεται οριστικά από τον διακομιστή. Αυτό δεν αναιρείται.</string>
+    <string name="continue_word">Συνέχεια</string>
+    <string name="one_more_permission">Μία ακόμη άδεια</string>
+    <string name="full_access_message">Η οριστική διαγραφή χρειάζεται πλήρη πρόσβαση στην αλληλογραφία Google, την οποία το Nimbra δεν ζητά μέχρι να χρειαστεί. Τίποτα δεν διαγράφεται μέχρι να την επιτρέψετε.</string>
+    <string name="marked_done">Ολοκληρώθηκε</string>
+    <string name="moved_to_trash">Μετακινήθηκε στον Κάδο</string>
+    <string name="reported_as_spam">Αναφέρθηκε ως ανεπιθύμητο</string>
+    <string name="restored">Επαναφέρθηκε</string>
+    <string name="moved_to_inbox">Μετακινήθηκε στα Εισερχόμενα</string>
+    <string name="deleted_forever">Διαγράφηκε οριστικά</string>
+    <string name="snoozed_until">Σε αναβολή έως %1$s</string>
+    <string name="reminder_if_nobody_replies">Υπενθύμιση για %1$s αν δεν απαντήσει κανείς</string>
+    <string name="swipe_done">Ολοκλήρωση</string>
+    <string name="swipe_mark_done">Ολοκλήρωση</string>
+    <string name="swipe_snooze">Αναβολή</string>
+    <string name="swipe_snooze_more">Αναβολή…</string>
+    <string name="swipe_trash">Κάδος</string>
+    <string name="swipe_inbox">Εισερχόμενα</string>
+    <string name="swipe_read">Αναγνωσμένο</string>
+    <string name="swipe_mark_read">Σήμανση ως αναγνωσμένου</string>
+    <string name="swipe_unread">Μη αναγνωσμένο</string>
+    <string name="swipe_mark_unread">Σήμανση ως μη αναγνωσμένου</string>
+    <string name="swipe_star">Αστέρι</string>
+    <string name="swipe_unstar">Χωρίς αστέρι</string>
+    <plurals name="hidden_messages">
+        <item quantity="one">%1$d κρυμμένο μήνυμα</item>
+        <item quantity="other">%1$d κρυμμένα μηνύματα</item>
+    </plurals>
+    <string name="hidden_from">από %1$s</string>
+    <string name="names_two">%1$s και %2$s</string>
+    <string name="names_three">%1$s, %2$s και %3$s</string>
+    <plurals name="names_others">
+        <item quantity="one">%1$s, %2$s και %3$d ακόμη</item>
+        <item quantity="other">%1$s, %2$s και %3$d ακόμη</item>
+    </plurals>
+    <string name="shows_hidden_messages">Εμφανίζει τα κρυμμένα μηνύματα</string>
+</resources>

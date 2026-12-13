@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Účty</string>
+    <string name="all_inboxes">Všechny doručené</string>
+    <string name="add_account">Přidat účet</string>
+    <string name="settings">Nastavení</string>
+    <string name="more">Další</string>
+    <string name="show">Zobrazit</string>
+    <string name="filter_all">Vše</string>
+    <string name="filter_unread">Nepřečtené</string>
+    <string name="offline_overline">OFFLINE</string>
+    <string name="no_unread_mail">Žádná nepřečtená pošta</string>
+    <string name="loading_mail">Načítání pošty</string>
+    <string name="pull_to_check_mail">Stáhni dolů pro kontrolu pošty</string>
+    <string name="release_to_check_mail">Pusť pro kontrolu pošty</string>
+    <string name="checking_mail">Kontrola pošty</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d nová</item>
+        <item quantity="few">%1$d nové</item>
+        <item quantity="many">%1$d nové</item>
+        <item quantity="other">%1$d nových</item>
+    </plurals>
+    <string name="up_to_date">Aktuální</string>
+    <string name="group_starred">S HVĚZDIČKOU</string>
+    <string name="group_everything_else">VŠE OSTATNÍ</string>
+</resources>

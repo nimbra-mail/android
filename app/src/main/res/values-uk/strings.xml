@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Підключіть свою скриньку</string>
+    <string name="connect_your_inbox_word">скриньку</string>
+    <string name="welcome_subtitle">Nimbra входить через вашого провайдера. Ваша пошта зберігається на цьому телефоні у зашифрованому вигляді.</string>
+    <string name="continue_with_google">Продовжити з Google</string>
+    <string name="continue_with_microsoft">Продовжити з Microsoft</string>
+    <string name="use_another_address">Використати іншу адресу</string>
+    <string name="private_by_default">Приватно за замовчуванням. Без реклами, без стеження.</string>
+    <string name="inbox">Вхідні</string>
+    <string name="split_primary">Основні</string>
+    <string name="split_updates">Оновлення</string>
+    <string name="split_promotions">Промоакції</string>
+    <string name="split_social">Соцмережі</string>
+    <string name="yesterday">Учора</string>
+    <string name="unread">Непрочитані</string>
+    <string name="unknown_sender">Невідомий відправник</string>
+    <string name="no_subject">(без теми)</string>
+    <string name="back">Назад</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Вихід виконано</string>
+    <string name="error_title_not_configured">Вхід не налаштовано</string>
+    <string name="error_title_offline">Ви не в мережі</string>
+    <string name="error_title_failed">Не вдалося</string>
+    <string name="error_signed_out">З цього облікового запису виконано вихід. Увійдіть знову, щоб і далі отримувати пошту.</string>
+    <string name="error_offline">Ви не в мережі. Nimbra показує те, що є на цьому телефоні, і наздожене, щойно з’явиться зв’язок.</string>
+    <string name="error_not_found">Цього більше немає.</string>
+    <string name="error_history_expired">Скринька завантажується наново.</string>
+    <string name="error_needs_full_access">Для остаточного видалення потрібен ще один дозвіл від Google.</string>
+    <string name="error_busy">Ваш поштовий сервіс зараз зайнятий. Спробуйте ще раз за хвилину.</string>
+    <string name="error_secret_store">Nimbra не вдалося прочитати своє захищене сховище. Розблокуйте телефон і спробуйте ще раз.</string>
+    <string name="error_needs_consent">Увійдіть у цей обліковий запис знову, щоб отримувати нову пошту одразу, щойно вона надходить.</string>
+    <string name="error_unsupported">Цей обліковий запис цього не підтримує.</string>
+    <string name="error_failed">Щось пішло не так. Спробуйте ще раз.</string>
+    <string name="sign_in_google_not_set_up">Вхід через Google не налаштовано в цій збірці Nimbra.</string>
+    <string name="sign_in_microsoft_not_set_up">Вхід через Microsoft не налаштовано в цій збірці Nimbra.</string>
+    <string name="sign_in_page_failed">Не вдалося відкрити сторінку входу. Спробуйте ще раз.</string>
+    <string name="still_opening">Nimbra ще відкривається. Спробуйте ще раз.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">Поштові скриньки</string>
+    <string name="compose">Написати</string>
+    <string name="search">Пошук</string>
+</resources>

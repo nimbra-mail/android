@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message">Üzenet</string>
+    <string name="untitled">Névtelen</string>
+    <string name="sender_me">Én</string>
+    <string name="you">Ön</string>
+    <plurals name="message_count">
+        <item quantity="one">%1$d üzenet</item>
+        <item quantity="other">%1$d üzenet</item>
+    </plurals>
+    <string name="names_and_count">%1$s · %2$s</string>
+    <string name="to_recipients">címzett: %1$s</string>
+    <plurals name="to_recipients_and_more">
+        <item quantity="one">címzett: %1$s és még %2$d</item>
+        <item quantity="other">címzett: %1$s és még %2$d</item>
+    </plurals>
+    <string name="shows_whole_message">Megjeleníti a teljes üzenetet</string>
+    <string name="fold">Összecsukás</string>
+    <string name="open">Megnyitás</string>
+    <string name="shows_details">Megjeleníti a részleteket</string>
+    <string name="hides_details">Elrejti a részleteket</string>
+    <string name="no_content">Nincs tartalom</string>
+    <string name="could_not_load_message">Ezt az üzenetet nem sikerült betölteni.</string>
+    <string name="try_again">Újra</string>
+    <string name="loading_message">Üzenet betöltése</string>
+    <string name="hide">Elrejtés</string>
+    <plurals name="aside_not_in_trash">
+        <item quantity="one">%1$d üzenet a kukán kívül</item>
+        <item quantity="other">%1$d üzenet a kukán kívül</item>
+    </plurals>
+    <plurals name="aside_not_in_spam">
+        <item quantity="one">%1$d üzenet a spamen kívül</item>
+        <item quantity="other">%1$d üzenet a spamen kívül</item>
+    </plurals>
+    <plurals name="aside_deleted">
+        <item quantity="one">%1$d törölt üzenet</item>
+        <item quantity="other">%1$d törölt üzenet</item>
+    </plurals>
+    <plurals name="aside_in_spam">
+        <item quantity="one">%1$d üzenet a spamben</item>
+        <item quantity="other">%1$d üzenet a spamben</item>
+    </plurals>
+    <plurals name="aside_in_trash_or_spam">
+        <item quantity="one">%1$d üzenet a kukában vagy a spamben</item>
+        <item quantity="other">%1$d üzenet a kukában vagy a spamben</item>
+    </plurals>
+    <string name="detail_from">Feladó</string>
+    <string name="detail_to">Címzett</string>
+    <string name="detail_cc">Másolat</string>
+    <string name="detail_bcc">Titkos másolat</string>
+    <string name="detail_reply_to">Válaszcím</string>
+    <string name="detail_date">Dátum</string>
+    <string name="detail_you">(Ön)</string>
+    <string name="copy_address">Cím másolása</string>
+    <string name="image">Kép</string>
+    <string name="image_alt">Kép: %1$s</string>
+    <string name="remote_images_hidden">A távoli képek az adatvédelem érdekében rejtve vannak.</string>
+    <string name="reader_images_hidden">A képek rejtve vannak olvasónézetben.</string>
+    <string name="reader_images_shown">A képek láthatók olvasónézetben.</string>
+    <string name="show_images">Képek mutatása</string>
+    <string name="hide_images">Képek elrejtése</string>
+    <string name="load_images">Képek betöltése</string>
+    <string name="this_message_only">Csak ez az üzenet</string>
+    <string name="always_from">Mindig ettől: %1$s</string>
+    <string name="has_attachments">Mellékletei vannak</string>
+    <string name="opens_the_file">Megnyitja a fájlt</string>
+    <string name="open_file">Megnyitás</string>
+    <string name="add_to_calendar">Hozzáadás a naptárhoz</string>
+    <string name="adds_event_to_calendar">Hozzáadja az eseményt a naptárához</string>
+    <string name="share">Megosztás</string>
+    <string name="attachment">Melléklet</string>
+    <string name="attachment_not_opened">A mellékletet nem sikerült megnyitni.</string>
+    <string name="no_app_for_file">Ezen a telefonon egyik alkalmazás sem tudja megnyitni ezt a fájlt.</string>
+    <string name="star">Csillagozás</string>
+    <string name="unstar">Csillag le</string>
+    <string name="reply">Válasz</string>
+    <string name="reply_all">Válasz mindenkinek</string>
+    <string name="forward">Továbbítás</string>
+    <string name="forward_as_attachment">Továbbítás mellékletként</string>
+    <string name="mark_as_unread">Megjelölés olvasatlanként</string>
+    <string name="label_action">Címke</string>
+    <string name="remove_star">Csillag eltávolítása</string>
+    <string name="block_sender">Feladó letiltása</string>
+    <string name="unblock_sender">Feladó tiltásának feloldása</string>
+    <string name="switch_to_reader">Váltás olvasónézetre</string>
+    <string name="switch_to_original">Váltás az eredetire</string>
+    <string name="unsubscribe">Leiratkozás</string>
+    <string name="move_to_inbox">Áthelyezés a Bejövőbe</string>
+    <string name="open_in_gmail">Megnyitás a Gmailben</string>
+    <string name="move_to_trash">Áthelyezés a Kukába</string>
+    <string name="delete_forever">Végleges törlés</string>
+    <string name="snooze">Halasztás</string>
+    <string name="open_in_browser">Megnyitás böngészőben</string>
+    <string name="copy_link">Hivatkozás másolása</string>
+    <string name="open_host">%1$s megnyitása</string>
+    <string name="opens_host_to_unsubscribe">Megnyitja a(z) %1$s oldalt a böngészőben a leiratkozáshoz.</string>
+    <string name="invalid_unsubscribe">A lista leiratkozási címe nem érvényes.</string>
+    <string name="delete_forever_title">Végleges törlés?</string>
+    <string name="delete_forever_message">Véglegesen törlődik a szerverről. Ez nem vonható vissza.</string>
+    <string name="continue_word">Folytatás</string>
+    <string name="one_more_permission">Még egy engedély</string>
+    <string name="full_access_message">A végleges törléshez teljes Google-levélhozzáférés kell, amelyet a Nimbra csak akkor kér, amikor szükség van rá. Semmi sem törlődik, amíg nem engedélyezi.</string>
+    <string name="marked_done">Késznek jelölve</string>
+    <string name="moved_to_trash">A Kukába helyezve</string>
+    <string name="reported_as_spam">Spamként bejelentve</string>
+    <string name="restored">Visszaállítva</string>
+    <string name="moved_to_inbox">A Bejövőbe helyezve</string>
+    <string name="deleted_forever">Véglegesen törölve</string>
+    <string name="snoozed_until">Elhalasztva eddig: %1$s</string>
+    <string name="reminder_if_nobody_replies">Emlékeztető erre: %1$s, ha senki sem válaszol</string>
+    <string name="swipe_done">Kész</string>
+    <string name="swipe_mark_done">Késznek jelölés</string>
+    <string name="swipe_snooze">Halasztás</string>
+    <string name="swipe_snooze_more">Halasztás…</string>
+    <string name="swipe_trash">Kuka</string>
+    <string name="swipe_inbox">Bejövő</string>
+    <string name="swipe_read">Olvasott</string>
+    <string name="swipe_mark_read">Megjelölés olvasottként</string>
+    <string name="swipe_unread">Olvasatlan</string>
+    <string name="swipe_mark_unread">Megjelölés olvasatlanként</string>
+    <string name="swipe_star">Csillagozás</string>
+    <string name="swipe_unstar">Csillag le</string>
+    <plurals name="hidden_messages">
+        <item quantity="one">%1$d rejtett üzenet</item>
+        <item quantity="other">%1$d rejtett üzenet</item>
+    </plurals>
+    <string name="hidden_from">feladó: %1$s</string>
+    <string name="names_two">%1$s és %2$s</string>
+    <string name="names_three">%1$s, %2$s és %3$s</string>
+    <plurals name="names_others">
+        <item quantity="one">%1$s, %2$s és még %3$d személy</item>
+        <item quantity="other">%1$s, %2$s és még %3$d személy</item>
+    </plurals>
+    <string name="shows_hidden_messages">Megjeleníti a rejtett üzeneteket</string>
+</resources>

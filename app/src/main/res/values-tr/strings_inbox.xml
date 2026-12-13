@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Hesaplar</string>
+    <string name="all_inboxes">Tüm gelen kutuları</string>
+    <string name="add_account">Hesap ekle</string>
+    <string name="settings">Ayarlar</string>
+    <string name="more">Diğer</string>
+    <string name="show">Göster</string>
+    <string name="filter_all">Tümü</string>
+    <string name="filter_unread">Okunmadı</string>
+    <string name="offline_overline">ÇEVRİMDIŞI</string>
+    <string name="no_unread_mail">Okunmamış posta yok</string>
+    <string name="loading_mail">Postalar yükleniyor</string>
+    <string name="pull_to_check_mail">Postayı kontrol etmek için çekin</string>
+    <string name="release_to_check_mail">Postayı kontrol etmek için bırakın</string>
+    <string name="checking_mail">Posta kontrol ediliyor</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d yeni</item>
+        <item quantity="other">%1$d yeni</item>
+    </plurals>
+    <string name="up_to_date">Güncel</string>
+    <string name="group_starred">YILDIZLI</string>
+    <string name="group_everything_else">DİĞER HER ŞEY</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Заблоковані відправники</string>
+    <string name="blocked_footnote">Їхні листи потрапляють одразу до мітки «Заблоковані», позначені прочитаними, і ніколи не надсилають сповіщень.</string>
+    <string name="blocked_how">Щоб когось заблокувати, відкрийте його лист і виберіть «Заблокувати відправника» в меню ⋯.</string>
+    <string name="unblock">Розблокувати</string>
+    <string name="unblock_address">Розблокувати %1$s</string>
+    <string name="unblock_title">Розблокувати цього відправника?</string>
+    <string name="unblock_message">Листи від %1$s знову надходитимуть у «Вхідні» й надсилатимуть сповіщення. Уже заблоковані листи залишаться з міткою «Заблоковані».</string>
+    <string name="no_address_to_block">У цього відправника немає адреси, яку можна заблокувати.</string>
+    <string name="sender_blocked">%1$s заблоковано.</string>
+    <string name="sender_unblocked">%1$s розблоковано.</string>
+</resources>

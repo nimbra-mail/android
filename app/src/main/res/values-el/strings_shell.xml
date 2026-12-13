@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">Γραμματοκιβώτια</string>
+    <string name="compose">Σύνταξη</string>
+    <string name="search">Αναζήτηση</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">Căsuțe poștale</string>
+    <string name="compose">Compune</string>
+    <string name="search">Caută</string>
+</resources>

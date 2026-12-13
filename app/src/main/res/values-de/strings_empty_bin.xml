@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Papierkorb leeren</string>
+    <string name="empty_spam">Spam leeren</string>
+    <string name="empty_trash_question">Papierkorb leeren?</string>
+    <string name="empty_spam_question">Spam leeren?</string>
+    <string name="empty_trash_message">Alles im Papierkorb wird endgültig vom Server gelöscht. Das kann nicht rückgängig gemacht werden.</string>
+    <string name="empty_spam_message">Alles in Spam wird endgültig vom Server gelöscht. Das kann nicht rückgängig gemacht werden.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Alles im Papierkorb wird endgültig vom Server gelöscht, in %1$d Konto. Das kann nicht rückgängig gemacht werden.</item>
+        <item quantity="other">Alles im Papierkorb wird endgültig vom Server gelöscht, in allen %1$d Konten. Das kann nicht rückgängig gemacht werden.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Alles in Spam wird endgültig vom Server gelöscht, in %1$d Konto. Das kann nicht rückgängig gemacht werden.</item>
+        <item quantity="other">Alles in Spam wird endgültig vom Server gelöscht, in allen %1$d Konten. Das kann nicht rückgängig gemacht werden.</item>
+    </plurals>
+    <string name="emptying_bin">%1$s wird geleert …</string>
+    <string name="bin_already_empty">%1$s war bereits leer.</string>
+    <string name="bin_not_emptied">%1$s wurde nicht geleert</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">%2$s: %1$d Nachricht endgültig gelöscht.</item>
+        <item quantity="other">%2$s: %1$d Nachrichten endgültig gelöscht.</item>
+    </plurals>
+</resources>

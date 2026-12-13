@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Yeni ileti</string>
+    <string name="compose_title_reply">Yanıtla</string>
+    <string name="compose_title_forward">İlet</string>
+    <string name="compose_title_draft">Taslak</string>
+    <string name="send">Gönder</string>
+    <string name="compose_from">Kimden</string>
+    <string name="compose_from_hint">Gönderileceği adresi seçer</string>
+    <string name="compose_to">Kime</string>
+    <string name="compose_cc">Bilgi</string>
+    <string name="compose_bcc">Gizli</string>
+    <string name="compose_subject">Konu</string>
+    <string name="compose_cc_bcc">Bilgi Gizli</string>
+    <string name="show_cc_and_bcc">Bilgi ve Gizli’yi göster</string>
+    <string name="hide_cc_and_bcc">Bilgi ve Gizli’yi gizle</string>
+    <string name="remove_named">Kaldır: %1$s</string>
+    <string name="remove">Kaldır</string>
+    <string name="suggestions">Öneriler</string>
+    <string name="add_signature">İmza ekle</string>
+    <string name="show_the_quoted_message">Alıntılanan iletiyi göster</string>
+    <string name="signature">İmza</string>
+    <string name="save_this_draft">Bu taslak kaydedilsin mi?</string>
+    <string name="save_draft">Taslağı kaydet</string>
+    <string name="delete_draft">Taslağı sil</string>
+    <string name="keep_writing">Yazmaya devam et</string>
+    <string name="attach">Ekle</string>
+    <string name="photos">Fotoğraflar</string>
+    <string name="files">Dosyalar</string>
+    <string name="bold">Kalın</string>
+    <string name="italic">İtalik</string>
+    <string name="underline">Altı çizili</string>
+    <string name="bulleted_list">Madde işaretli liste</string>
+    <string name="link">Bağlantı</string>
+    <string name="send_later">Daha sonra gönder</string>
+    <string name="link_hint">Bir bağlantı yapıştırın veya yazın. Bir adres, posta bağlantısına dönüşür.</string>
+    <string name="remove_link">Bağlantıyı kaldır</string>
+    <string name="add">Ekle</string>
+    <string name="photo">Fotoğraf</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d dosya</item>
+        <item quantity="other">%d dosya</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d dosya · %2$s / 25 MB</item>
+        <item quantity="other">%1$d dosya · %2$s / 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">Eklerin toplamı en fazla 25 MB olabilir.</string>
+    <string name="no_signature">İmza yok</string>
+    <string name="send_later_in_an_hour">Bir saat sonra</string>
+    <string name="send_later_this_evening">Bu akşam</string>
+    <string name="send_later_tomorrow_morning">Yarın sabah</string>
+    <string name="send_later_monday_morning">Pazartesi sabahı</string>
+    <string name="send_at">Gönderme zamanı</string>
+    <string name="send_later_note">Nimbra bunu o saatte veya ardından çalışabildiği ilk anda bu telefondan gönderir. O zamana kadar Taslaklar’da bekler.</string>
+    <string name="not_sent_because">Gönderilmedi: %1$s</string>
+    <string name="sending">Gönderiliyor…</string>
+    <string name="message_sent">İleti gönderildi.</string>
+    <string name="offline_sent_when_back">Çevrimdışısınız. Yeniden bağlandığınızda gönderilir.</string>
+    <string name="offline_keep_open">Çevrimdışısınız. Gönderilene kadar Nimbra’yı açık tutun: bu telefonda saklanamaz.</string>
+    <string name="may_already_be_sent">%1$s zaten gönderilmiş olabilir: yeniden göndermeden önce Gönderilenler’e bakın.</string>
+    <string name="was_not_sent">%1$s gönderilmedi.</string>
+    <string name="not_sent_signed_out">%1$s gönderilmedi: hesabının oturumu kapatıldı. Göndermek için yeniden oturum açın.</string>
+    <string name="sent_which_was_waiting">Bekleyen %1$s gönderildi.</string>
+    <string name="still_being_written">Nimbra kapandığında %1$s hâlâ yazılıyordu.</string>
+    <string name="quit_before_keeping">%1$s daha sonra gönderilecekti ve Nimbra onu saklayamadan kapandı.</string>
+    <string name="it_is_in_drafts">Taslaklar’da.</string>
+    <string name="it_is_kept_here">Bu telefonda saklanıyor.</string>
+    <string name="back_online_may_be_sent">Yeniden çevrimiçi. %1$s zaten gönderilmiş olabilir: Gönderilenler’e bakın.</string>
+    <string name="back_online_not_sent">Yeniden çevrimiçi. %1$s gönderilemedi.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Yeniden çevrimiçi. Bekleyen %d ileti gönderildi.</item>
+        <item quantity="other">Yeniden çevrimiçi. Bekleyen %d ileti gönderildi.</item>
+    </plurals>
+    <string name="back_online">Yeniden çevrimiçi.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">%d zamanlanmış ileti gönderildi.</item>
+        <item quantity="other">%d zamanlanmış ileti gönderildi.</item>
+    </plurals>
+    <string name="scheduled_for">%1$s için zamanlandı.</string>
+    <string name="draft_gone">Bu taslak artık Gmail’de değil.</string>
+    <string name="finish_writing_first">Yazdığınızı bitirin veya kapatın, sonra Abonelikten çık’a yeniden dokunun.</string>
+    <string name="a_message">Bir ileti</string>
+    <string name="quoted_subject">“%1$s”</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">%d BEKLİYOR</item>
+        <item quantity="other">%d BEKLİYOR</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">ÇEVRİMDIŞI · %d BEKLİYOR</item>
+        <item quantity="other">ÇEVRİMDIŞI · %d BEKLİYOR</item>
+    </plurals>
+    <string name="time_to_undo">Geri alma süresi</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d saniye</item>
+        <item quantity="other">%d saniye</item>
+    </plurals>
+    <string name="signature_edited">Düzenlendi</string>
+    <string name="reset_to_saved_signature">Kayıtlı imzaya geri dön</string>
+    <string name="draft_deleted_elsewhere">Bu taslak başka bir cihazdan silindi. Yeni bir taslak olarak kaydetmek için yazmaya devam edin.</string>
+    <string name="draft_sent_elsewhere">Bu ileti başka bir cihazdan zaten gönderildi. Değişikliklerinizi yeni bir taslak olarak kaydetmek için yazmaya devam edin.</string>
+</resources>

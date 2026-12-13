@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Konton</string>
+    <string name="all_inboxes">Alla inkorgar</string>
+    <string name="add_account">Lägg till konto</string>
+    <string name="settings">Inställningar</string>
+    <string name="more">Mer</string>
+    <string name="show">Visa</string>
+    <string name="filter_all">Alla</string>
+    <string name="filter_unread">Olästa</string>
+    <string name="offline_overline">OFFLINE</string>
+    <string name="no_unread_mail">Ingen oläst e-post</string>
+    <string name="loading_mail">Läser in e-post</string>
+    <string name="pull_to_check_mail">Dra för att hämta e-post</string>
+    <string name="release_to_check_mail">Släpp för att hämta e-post</string>
+    <string name="checking_mail">Hämtar e-post</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d nytt</item>
+        <item quantity="other">%1$d nya</item>
+    </plurals>
+    <string name="up_to_date">Uppdaterad</string>
+    <string name="group_starred">STJÄRNMÄRKT</string>
+    <string name="group_everything_else">ALLT ANNAT</string>
+</resources>

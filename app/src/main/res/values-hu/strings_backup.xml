@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">BIZTONSÁGI MENTÉS</string>
+    <string name="backup_export">Exportálás…</string>
+    <string name="backup_import">Importálás…</string>
+    <string name="backup_footnote">Beállítások, fiókok, aláírások, címek és címkeszínek egyetlen fájlban. A jelszavak, a bejelentkezések és a levelek nem kerülnek bele. A fájl nincs titkosítva.</string>
+    <string name="backup_saved_as">Mentve ezen a néven: „%1$s”. Tartsa biztonságos helyen.</string>
+    <string name="backup_could_not_save">Nem sikerült menteni: „%1$s”. %2$s</string>
+    <string name="backup_could_not_open">Nem sikerült megnyitni: %1$s</string>
+    <string name="backup_too_large">Ez a fájl túl nagy ahhoz, hogy Nimbra-beállításmentés legyen.</string>
+    <string name="backup_imported">Importálva innen: „%1$s”.</string>
+    <string name="backup_imported_add_one">Importálva innen: „%1$s”. Adja hozzá ezt: %2$s, majd importáljon újra, hogy visszakerüljenek az aláírásai.</string>
+    <string name="backup_imported_add_many">Importálva innen: „%1$s”. Adja hozzá ezeket: %2$s, majd importáljon újra, hogy visszakerüljenek az aláírásaik.</string>
+    <string name="backup_sign_in_to">Jelentkezzen be a Beállítások › Fiókok részben: %1$s.</string>
+    <string name="backup_review_title">Lecseréli a beállításait?</string>
+    <string name="backup_review_summary">A beállításai a(z) „%1$s” fájlban lévők lesznek.</string>
+    <string name="backup_review_summary_accounts">A beállításai a(z) „%1$s” fájlban lévők lesznek, és ezeknek az aláírásai, címei és címkeszínei is: %2$s.</string>
+    <string name="backup_accounts_here_header">FIÓKOK EZEN A TELEFONON</string>
+    <string name="backup_added_header">HOZZÁADVA, KIJELENTKEZVE</string>
+    <string name="backup_not_here_header">NINCSENEK EZEN A TELEFONON</string>
+    <string name="backup_added_footnote">Ezeket is hozzáadja, kijelentkezve: %1$s. Ha kész, jelentkezzen be.</string>
+    <string name="backup_missing_one_footnote">Ez nincs ezen a telefonon: %1$s. Adja hozzá, majd importáljon újra, hogy visszakerüljenek az aláírásai.</string>
+    <string name="backup_missing_many_footnote">Ezek nincsenek ezen a telefonon: %1$s. Adja hozzá őket, majd importáljon újra, hogy visszakerüljenek az aláírásaik.</string>
+    <string name="backup_replace">Csere</string>
+</resources>

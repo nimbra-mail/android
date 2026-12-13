@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Tiedä heti, kun posti saapuu</string>
+    <string name="notifications_ask_title_words">posti saapuu</string>
+    <string name="notifications_ask_body">Yksi hillitty ilmoitus jokaisesta uudesta keskustelusta, lähettäjän ja aiheen kanssa. Merkitse se valmiiksi tai luetuksi suoraan siitä. Estetyt lähettäjät eivät koskaan ilmoita.</string>
+    <string name="turn_on_notifications">Ota ilmoitukset käyttöön</string>
+    <string name="not_now">Ei nyt</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">Vielä %d uusi viesti</item>
+        <item quantity="other">Vielä %d uutta viestiä</item>
+    </plurals>
+    <string name="back_from_snooze">Palasi torkusta</string>
+    <string name="no_reply_yet">Ei vielä vastausta</string>
+    <string name="notification_done">Valmis</string>
+    <string name="notification_mark_read">Merkitse luetuksi</string>
+    <string name="notification_delete">Poista</string>
+    <string name="notification_channel_mail">Uusi sähköposti</string>
+    <string name="notification_channel_mail_about">Yksi hillitty ilmoitus jokaisesta uudesta keskustelusta, lähettäjän ja aiheen kanssa.</string>
+</resources>

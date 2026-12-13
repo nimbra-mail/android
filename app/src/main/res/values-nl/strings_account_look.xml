@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">NAAM</string>
+    <string name="account_name">Naam</string>
+    <string name="account_name_footnote">Staat in Mailboxen en Instellingen in plaats van het domein. Wordt nooit verstuurd.</string>
+    <string name="color_header">KLEUR</string>
+    <string name="account_color_footnote">Kleurt de selectie in Mailboxen zolang dit account getoond wordt.</string>
+    <string name="label_color_gmail_footnote">Gmail bewaart de kleur, dus die is daar ook te zien.</string>
+    <string name="label_color_here_footnote">De kleur wordt op deze telefoon bewaard.</string>
+    <string name="color_none">Geen</string>
+    <string name="color_red">Rood</string>
+    <string name="color_orange">Oranje</string>
+    <string name="color_yellow">Geel</string>
+    <string name="color_green">Groen</string>
+    <string name="color_mint">Mint</string>
+    <string name="color_teal">Blauwgroen</string>
+    <string name="color_blue">Blauw</string>
+    <string name="color_purple">Paars</string>
+    <string name="color_pink">Roze</string>
+    <string name="color_gray">Grijs</string>
+    <string name="storage_header">OPSLAG</string>
+    <string name="storage_on_this_phone">Op deze telefoon</string>
+    <string name="clear_account_mail">Wis e-mail van dit account</string>
+    <string name="clear_account_mail_title">E-mail van dit account wissen?</string>
+    <string name="clear_account_mail_message">Maakt ongeveer %1$s vrij. De e-mail blijft op de server en wordt opnieuw gedownload wanneer nodig. Het account blijft ingelogd.</string>
+    <string name="clear_account_mail_footnote">De e-mail blijft op de server en wordt opnieuw gedownload wanneer nodig. Het account blijft ingelogd.</string>
+</resources>

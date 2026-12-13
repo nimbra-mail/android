@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">清空废纸篓</string>
+    <string name="empty_spam">清空垃圾邮件</string>
+    <string name="empty_trash_question">要清空废纸篓吗？</string>
+    <string name="empty_spam_question">要清空垃圾邮件吗？</string>
+    <string name="empty_trash_message">废纸篓中的所有内容都将从服务器上永久删除。此操作无法撤销。</string>
+    <string name="empty_spam_message">垃圾邮件中的所有内容都将从服务器上永久删除。此操作无法撤销。</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="other">所有 %1$d 个账户中废纸篓里的内容都将从服务器上永久删除。此操作无法撤销。</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="other">所有 %1$d 个账户中的垃圾邮件都将从服务器上永久删除。此操作无法撤销。</item>
+    </plurals>
+    <string name="emptying_bin">正在清空%1$s…</string>
+    <string name="bin_already_empty">%1$s已经是空的。</string>
+    <string name="bin_not_emptied">未能清空%1$s</string>
+    <plurals name="bin_emptied">
+        <item quantity="other">已从%2$s中永久删除 %1$d 封邮件。</item>
+    </plurals>
+</resources>

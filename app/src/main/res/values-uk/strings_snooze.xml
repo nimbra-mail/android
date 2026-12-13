@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">Відкласти до</string>
+    <string name="snooze_later_today">Пізніше сьогодні</string>
+    <string name="snooze_in_three_hours">За три години</string>
+    <string name="snooze_tomorrow">Завтра</string>
+    <string name="snooze_tomorrow_evening">Завтра ввечері</string>
+    <string name="snooze_this_weekend">Цими вихідними</string>
+    <string name="snooze_next_week">Наступного тижня</string>
+    <string name="snooze_in_three_days">Через три дні</string>
+    <string name="snooze_in_a_week">Через тиждень</string>
+    <string name="pick_date_and_time">Виберіть дату й час</string>
+    <string name="shown">Показано</string>
+    <string name="hidden">Приховано</string>
+    <string name="only_if_nobody_replies">Лише якщо ніхто не відповість</string>
+    <string name="snooze_day">День</string>
+    <string name="snooze_time">Час</string>
+    <string name="snooze_time_hint">Час, як-от 4:30 PM або 16:30</string>
+    <string name="not_a_time">Це не час.</string>
+    <string name="time_has_passed">Цей час уже минув. Виберіть пізніший.</string>
+</resources>

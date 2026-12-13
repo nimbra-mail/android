@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">Keresés a levelekben</string>
+    <string name="search_clear">Törlés</string>
+    <string name="search_people_header">SZEMÉLYEK</string>
+    <string name="search_conversations_header">BESZÉLGETÉSEK</string>
+    <string name="search_tips_header">KERESÉSI TIPPEK</string>
+    <string name="searching_gmail">Keresés a Gmailben</string>
+    <string name="searching">Keresés…</string>
+    <string name="no_results">Nincs találat</string>
+    <string name="nothing_matches">Nincs találat erre: „%1$s”.</string>
+    <string name="search_person_hint">Minden levél, amelyet vele váltott</string>
+    <string name="search_tip_from">Valakitől</string>
+    <string name="search_tip_cc">Másolatban valakinek</string>
+    <string name="search_tip_bcc">Titkos másolatban valakinek</string>
+    <string name="search_tip_attachment">Melléklettel</string>
+    <string name="search_tip_unread">Csak olvasatlan</string>
+    <string name="search_tip_week">Az elmúlt hétről</string>
+    <string name="trash_and_spam">Kuka és spam</string>
+    <string name="search_trash_and_spam_too">Keresés a kukában és a spamben is</string>
+    <string name="related_mail_from">Levelek tőle: %1$s</string>
+    <string name="related_all_mail_with">Minden levél ezzel: %1$s</string>
+    <string name="related_subject">Levelek ezzel a tárggyal</string>
+</resources>

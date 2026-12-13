@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">BACKUP</string>
+    <string name="backup_export">Esporta…</string>
+    <string name="backup_import">Importa…</string>
+    <string name="backup_footnote">Preferenze, account, firme, indirizzi e colori delle etichette, in un unico file. Password, accessi e posta restano fuori. Il file non è crittografato.</string>
+    <string name="backup_saved_as">Salvato come «%1$s». Conservalo in un posto sicuro.</string>
+    <string name="backup_could_not_save">Impossibile salvare «%1$s»: %2$s</string>
+    <string name="backup_could_not_open">Impossibile aprirlo: %1$s</string>
+    <string name="backup_too_large">Questo file è troppo grande per essere un backup delle impostazioni di Nimbra.</string>
+    <string name="backup_imported">Importato da «%1$s».</string>
+    <string name="backup_imported_add_one">Importato da «%1$s». Aggiungi %2$s, poi importa di nuovo per recuperare le sue firme.</string>
+    <string name="backup_imported_add_many">Importato da «%1$s». Aggiungi %2$s, poi importa di nuovo per recuperare le loro firme.</string>
+    <string name="backup_sign_in_to">Accedi a %1$s in Impostazioni › Account.</string>
+    <string name="backup_review_title">Sostituire le tue impostazioni?</string>
+    <string name="backup_review_summary">Le tue preferenze diventano quelle di «%1$s».</string>
+    <string name="backup_review_summary_accounts">Le tue preferenze diventano quelle di «%1$s», e così le firme, gli indirizzi e i colori delle etichette di %2$s.</string>
+    <string name="backup_accounts_here_header">ACCOUNT SU QUESTO TELEFONO</string>
+    <string name="backup_added_header">AGGIUNTI, SENZA ACCESSO</string>
+    <string name="backup_not_here_header">NON SU QUESTO TELEFONO</string>
+    <string name="backup_added_footnote">Aggiunge anche %1$s, senza accesso: accedi al termine.</string>
+    <string name="backup_missing_one_footnote">%1$s non è su questo telefono: aggiungilo, poi importa di nuovo per recuperare le sue firme.</string>
+    <string name="backup_missing_many_footnote">%1$s non sono su questo telefono: aggiungili, poi importa di nuovo per recuperare le loro firme.</string>
+    <string name="backup_replace">Sostituisci</string>
+</resources>

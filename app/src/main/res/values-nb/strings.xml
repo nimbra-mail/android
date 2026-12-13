@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Koble til din innboks</string>
+    <string name="connect_your_inbox_word">innboks</string>
+    <string name="welcome_subtitle">Nimbra logger på hos leverandøren din. E-posten din blir på denne telefonen, kryptert.</string>
+    <string name="continue_with_google">Fortsett med Google</string>
+    <string name="continue_with_microsoft">Fortsett med Microsoft</string>
+    <string name="use_another_address">Bruk en annen adresse</string>
+    <string name="private_by_default">Privat som standard. Ingen reklame, ingen sporing.</string>
+    <string name="inbox">Innboks</string>
+    <string name="split_primary">Primær</string>
+    <string name="split_updates">Oppdateringer</string>
+    <string name="split_promotions">Kampanjer</string>
+    <string name="split_social">Sosialt</string>
+    <string name="yesterday">I går</string>
+    <string name="unread">Uleste</string>
+    <string name="unknown_sender">Ukjent avsender</string>
+    <string name="no_subject">(uten emne)</string>
+    <string name="back">Tilbake</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Logget av</string>
+    <string name="error_title_not_configured">Pålogging er ikke satt opp</string>
+    <string name="error_title_offline">Du er frakoblet</string>
+    <string name="error_title_failed">Det virket ikke</string>
+    <string name="error_signed_out">Denne kontoen ble logget av. Logg på igjen for å fortsette å få e-post.</string>
+    <string name="error_offline">Du er frakoblet. Nimbra viser det som er på denne telefonen, og tar igjen resten når du er tilbake.</string>
+    <string name="error_not_found">Den finnes ikke lenger.</string>
+    <string name="error_history_expired">Postboksen hentes på nytt.</string>
+    <string name="error_needs_full_access">Permanent sletting krever én tillatelse til fra Google.</string>
+    <string name="error_busy">E-posttjenesten din er opptatt akkurat nå. Prøv igjen om et minutt.</string>
+    <string name="error_secret_store">Nimbra kunne ikke lese den sikre lagringen. Lås opp telefonen og prøv igjen.</string>
+    <string name="error_needs_consent">Logg på denne kontoen igjen for å få ny e-post med en gang den kommer.</string>
+    <string name="error_unsupported">Denne kontoen kan ikke gjøre det.</string>
+    <string name="error_failed">Noe gikk galt. Prøv igjen.</string>
+    <string name="sign_in_google_not_set_up">Pålogging med Google er ikke satt opp i denne versjonen av Nimbra.</string>
+    <string name="sign_in_microsoft_not_set_up">Pålogging med Microsoft er ikke satt opp i denne versjonen av Nimbra.</string>
+    <string name="sign_in_page_failed">Påloggingssiden kunne ikke åpnes. Prøv igjen.</string>
+    <string name="still_opening">Nimbra åpnes fortsatt. Prøv igjen.</string>
+</resources>

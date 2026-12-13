@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">メールが届いたときに通知</string>
+    <string name="notifications_ask_title_words">メールが届いた</string>
+    <string name="notifications_ask_body">新しい会話ごとに、送信者と件名を添えた控えめな通知を1件届けます。そこから直接、完了や既読にできます。ブロックした送信者からは通知されません。</string>
+    <string name="turn_on_notifications">通知をオンにする</string>
+    <string name="not_now">今はしない</string>
+    <plurals name="more_new_messages">
+        <item quantity="other">ほかに新しいメッセージ%d件</item>
+    </plurals>
+    <string name="back_from_snooze">スヌーズから戻りました</string>
+    <string name="no_reply_yet">まだ返信がありません</string>
+    <string name="notification_done">完了</string>
+    <string name="notification_mark_read">既読にする</string>
+    <string name="notification_delete">削除</string>
+    <string name="notification_channel_mail">新着メール</string>
+    <string name="notification_channel_mail_about">新しい会話ごとに、送信者と件名を添えた控えめな通知を1件届けます。</string>
+</resources>

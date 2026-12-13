@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Geblokkeerde afzenders</string>
+    <string name="blocked_footnote">Hun e-mail gaat direct naar het label Geblokkeerd, gemarkeerd als gelezen, en geeft nooit een melding.</string>
+    <string name="blocked_how">Om iemand te blokkeren, open je een bericht van die persoon en kies je Blokkeer afzender in het ⋯-menu.</string>
+    <string name="unblock">Deblokkeer</string>
+    <string name="unblock_address">Deblokkeer %1$s</string>
+    <string name="unblock_title">Deze afzender deblokkeren?</string>
+    <string name="unblock_message">E-mail van %1$s komt weer in je inbox en geeft weer meldingen. Al geblokkeerde e-mail blijft in het label Geblokkeerd.</string>
+    <string name="no_address_to_block">Die afzender heeft geen adres om te blokkeren.</string>
+    <string name="sender_blocked">%1$s is geblokkeerd.</string>
+    <string name="sender_unblocked">%1$s is gedeblokkeerd.</string>
+</resources>

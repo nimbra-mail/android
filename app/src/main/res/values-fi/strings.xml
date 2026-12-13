@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Yhdistä postilaatikko</string>
+    <string name="connect_your_inbox_word">postilaatikko</string>
+    <string name="welcome_subtitle">Nimbra kirjautuu palveluntarjoajasi kautta. Sähköpostisi pysyy salattuna tässä puhelimessa.</string>
+    <string name="continue_with_google">Jatka Googlella</string>
+    <string name="continue_with_microsoft">Jatka Microsoftilla</string>
+    <string name="use_another_address">Käytä toista osoitetta</string>
+    <string name="private_by_default">Yksityinen oletuksena. Ei mainoksia, ei seurantaa.</string>
+    <string name="inbox">Saapuneet</string>
+    <string name="split_primary">Ensisijainen</string>
+    <string name="split_updates">Päivitykset</string>
+    <string name="split_promotions">Tarjoukset</string>
+    <string name="split_social">Sosiaalinen</string>
+    <string name="yesterday">Eilen</string>
+    <string name="unread">Lukemattomat</string>
+    <string name="unknown_sender">Tuntematon lähettäjä</string>
+    <string name="no_subject">(ei aihetta)</string>
+    <string name="back">Takaisin</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Kirjauduttu ulos</string>
+    <string name="error_title_not_configured">Kirjautumista ei ole määritetty</string>
+    <string name="error_title_offline">Olet offline-tilassa</string>
+    <string name="error_title_failed">Se ei onnistunut</string>
+    <string name="error_signed_out">Tililtä kirjauduttiin ulos. Kirjaudu uudelleen, jotta saat edelleen viestejä.</string>
+    <string name="error_offline">Olet offline-tilassa. Nimbra näyttää tähän puhelimeen tallennetut viestit ja päivittyy, kun yhteys palaa.</string>
+    <string name="error_not_found">Sitä ei ole enää.</string>
+    <string name="error_history_expired">Postilaatikkoa luetellaan uudelleen.</string>
+    <string name="error_needs_full_access">Pysyvä poistaminen vaatii Googlelta vielä yhden luvan.</string>
+    <string name="error_busy">Sähköpostipalvelusi on juuri nyt kiireinen. Yritä uudelleen hetken päästä.</string>
+    <string name="error_secret_store">Nimbra ei voinut lukea suojattua tallennustilaansa. Avaa puhelimen lukitus ja yritä uudelleen.</string>
+    <string name="error_needs_consent">Kirjaudu tälle tilille uudelleen saadaksesi uudet viestit heti, kun ne saapuvat.</string>
+    <string name="error_unsupported">Tämä tili ei pysty siihen.</string>
+    <string name="error_failed">Jokin meni vikaan. Yritä uudelleen.</string>
+    <string name="sign_in_google_not_set_up">Googlella kirjautumista ei ole määritetty tähän Nimbran versioon.</string>
+    <string name="sign_in_microsoft_not_set_up">Microsoftilla kirjautumista ei ole määritetty tähän Nimbran versioon.</string>
+    <string name="sign_in_page_failed">Kirjautumissivua ei voitu avata. Yritä uudelleen.</string>
+    <string name="still_opening">Nimbra avautuu vielä. Yritä uudelleen.</string>
+</resources>

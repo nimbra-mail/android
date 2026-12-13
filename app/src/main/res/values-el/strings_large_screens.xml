@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Απόκρυψη πλαϊνής στήλης</string>
+    <string name="show_sidebar">Εμφάνιση πλαϊνής στήλης</string>
+    <string name="hide_sidebar_and_list">Απόκρυψη πλαϊνής στήλης και λίστας</string>
+    <string name="back_to_inbox">Πίσω στα Εισερχόμενα</string>
+    <string name="previous_thread">Προηγούμενη συζήτηση</string>
+    <string name="next_thread">Επόμενη συζήτηση</string>
+    <string name="mark_all_as_read">Σήμανση όλων ως αναγνωσμένων</string>
+    <string name="reply_to">Απάντηση σε %1$s</string>
+    <string name="hide_list">Απόκρυψη λίστας</string>
+    <string name="show_list">Εμφάνιση λίστας</string>
+    <string name="welcome_subtitle_tablet">Το Nimbra συνδέεται μέσω του παρόχου σας. Η αλληλογραφία σας μένει σε αυτό το tablet, κρυπτογραφημένη.</string>
+    <string name="keyboard_file">Αρχείο</string>
+    <string name="keyboard_message">Μήνυμα</string>
+    <string name="keyboard_mailbox">Γραμματοκιβώτιο</string>
+    <string name="mark_as_read">Σήμανση ως αναγνωσμένου</string>
+    <string name="check_for_new_mail">Έλεγχος για νέα μηνύματα</string>
+</resources>

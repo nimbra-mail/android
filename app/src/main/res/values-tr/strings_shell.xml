@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">Posta Kutuları</string>
+    <string name="compose">Oluştur</string>
+    <string name="search">Ara</string>
+</resources>

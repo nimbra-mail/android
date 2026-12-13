@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">已封鎖的寄件人</string>
+    <string name="blocked_footnote">他們的郵件會直接進入「已封鎖」標籤，標示為已讀，且永遠不會通知你。</string>
+    <string name="blocked_how">若要封鎖某人，請打開他的郵件，然後在 ⋯ 選單中選擇「封鎖寄件人」。</string>
+    <string name="unblock">解除封鎖</string>
+    <string name="unblock_address">解除封鎖 %1$s</string>
+    <string name="unblock_title">要解除封鎖此寄件人嗎？</string>
+    <string name="unblock_message">來自 %1$s 的郵件會再次進入收件匣並發出通知。已封鎖的郵件會留在「已封鎖」標籤中。</string>
+    <string name="no_address_to_block">此寄件人沒有可封鎖的地址。</string>
+    <string name="sender_blocked">已封鎖 %1$s。</string>
+    <string name="sender_unblocked">已解除封鎖 %1$s。</string>
+</resources>

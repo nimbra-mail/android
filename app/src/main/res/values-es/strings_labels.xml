@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Etiquetas</string>
+    <string name="move_to">Mover a</string>
+    <string name="no_labels_yet">Aún no tienes etiquetas.</string>
+    <string name="nowhere_to_move">Aún no hay adónde moverlo.</string>
+    <string name="new_label">Nueva etiqueta</string>
+    <string name="new_folder">Nueva carpeta</string>
+    <string name="labels_belong_to">Las etiquetas pertenecen a %1$s. Usa «Padre/Hija» para anidar una.</string>
+    <string name="folders_belong_to">Las carpetas pertenecen a %1$s. Usa «Padre/Hija» para anidar una.</string>
+    <string name="edit_label">Editar etiqueta</string>
+    <string name="edit_folder">Editar carpeta</string>
+    <string name="label_name">Nombre de la etiqueta</string>
+    <string name="folder_name">Nombre de la carpeta</string>
+    <string name="nest_under_header">ANIDAR EN</string>
+    <string name="top_level">Nivel superior</string>
+    <string name="cancel">Cancelar</string>
+    <string name="create">Crear</string>
+    <string name="save">Guardar</string>
+    <string name="label_in">En %1$s</string>
+    <string name="renamed_in_gmail">También se renombra y se mueve en Gmail.</string>
+    <string name="renamed_on_server">También se renombra y se mueve en tu servidor de correo.</string>
+    <string name="label_inside_moves">%1$s, la etiqueta que contiene, se mueve con ella, con todo lo que tiene dentro. %2$s</string>
+    <string name="folder_inside_moves">%1$s, la carpeta que contiene, se mueve con ella, con todo lo que tiene dentro. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">La etiqueta que contiene se mueve con ella, con todo lo que tiene dentro. %1$d</item>
+        <item quantity="many">Las %1$d etiquetas que contiene se mueven con ella, con todo lo que tienen dentro. %2$s</item>
+        <item quantity="other">Las %1$d etiquetas que contiene se mueven con ella, con todo lo que tienen dentro. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">La carpeta que contiene se mueve con ella, con todo lo que tiene dentro. %1$d</item>
+        <item quantity="many">Las %1$d carpetas que contiene se mueven con ella, con todo lo que tienen dentro. %2$s</item>
+        <item quantity="other">Las %1$d carpetas que contiene se mueven con ella, con todo lo que tienen dentro. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">También se crea en Gmail.</string>
+    <string name="made_on_server">También se crea en tu servidor de correo.</string>
+    <string name="made_in_gmail_inside">También se crea en Gmail, dentro de %1$s.</string>
+    <string name="made_on_server_inside">También se crea en tu servidor de correo, dentro de %1$s.</string>
+    <string name="goes_on_conversation">Se aplica a esta conversación. %1$s</string>
+    <string name="delete_label_title">¿Eliminar «%1$s»?</string>
+    <string name="delete_label">Eliminar etiqueta</string>
+    <string name="delete_folder">Eliminar carpeta</string>
+    <string name="delete_label_gmail">La etiqueta se quita de Gmail. El correo que la tenía se queda donde está.</string>
+    <string name="delete_label_jmap">La etiqueta se quita de tu servidor de correo. El correo que la tenía se queda donde está.</string>
+    <string name="delete_folder_server">La carpeta se quita de tu servidor de correo. El correo que tenía se queda donde está.</string>
+    <string name="label_edit_ellipsis">Editar…</string>
+    <string name="new_label_inside">Nueva etiqueta dentro…</string>
+    <string name="new_folder_inside">Nueva carpeta dentro…</string>
+    <string name="delete_label_ellipsis">Eliminar etiqueta…</string>
+    <string name="delete_folder_ellipsis">Eliminar carpeta…</string>
+    <string name="labels_fold_footnote">La flecha contrae las etiquetas que hay dentro de una etiqueta. Mantén pulsada una etiqueta para editarla, anidarla o crear otra dentro.</string>
+    <string name="folders_fold_footnote">La flecha contrae las carpetas que hay dentro de una carpeta. Mantén pulsada una carpeta para editarla, anidarla o crear otra dentro.</string>
+    <string name="labels_hold_footnote">Mantén pulsada una etiqueta para editarla, anidarla o crear otra dentro.</string>
+    <string name="folders_hold_footnote">Mantén pulsada una carpeta para editarla, anidarla o crear otra dentro.</string>
+    <string name="label_folded">Contraída</string>
+    <string name="label_open">Abrir</string>
+    <string name="label_fold">Contraer</string>
+    <string name="label_unfold">Expandir</string>
+    <string name="label_created">Se creó «%1$s».</string>
+    <string name="moved_to_label">Movida a «%1$s».</string>
+    <string name="label_deleted">Etiqueta eliminada. El correo que la tenía sigue ahí.</string>
+    <string name="folder_deleted">Carpeta eliminada. El correo que tenía sigue ahí.</string>
+    <string name="undo">Deshacer</string>
+</resources>

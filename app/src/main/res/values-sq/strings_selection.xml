@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select">Zgjidh</string>
+    <string name="select_conversations">Zgjidh bisedat</string>
+    <plurals name="selected_count">
+        <item quantity="one">%d e zgjedhur</item>
+        <item quantity="other">%d të zgjedhura</item>
+    </plurals>
+    <string name="select_all">Përzgjidh të gjitha</string>
+    <string name="deselect_all">Hiq përzgjedhjen</string>
+    <string name="selection_actions">Veprimet për bisedat e zgjedhura</string>
+    <string name="progress">Ecuria</string>
+    <plurals name="delete_many_forever_title">
+        <item quantity="one">Të fshihet përgjithmonë %d bisedë?</item>
+        <item quantity="other">Të fshihen përgjithmonë %d biseda?</item>
+    </plurals>
+    <string name="delete_many_forever_message">Fshihen nga serveri përgjithmonë. Ky veprim nuk mund të zhbëhet.</string>
+    <plurals name="selected_the_first">
+        <item quantity="one">U zgjodh biseda e parë (%d).</item>
+        <item quantity="other">U zgjodhën %d bisedat e para.</item>
+    </plurals>
+    <plurals name="bulk_undoing">
+        <item quantity="one">Po zhbëhet %d…</item>
+        <item quantity="other">Po zhbëhen %d…</item>
+    </plurals>
+    <plurals name="bulk_marking_done">
+        <item quantity="one">Po shënohet si e kryer %d…</item>
+        <item quantity="other">Po shënohen si të kryera %d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_trash">
+        <item quantity="one">Po zhvendoset në kosh %d…</item>
+        <item quantity="other">Po zhvendosen në kosh %d…</item>
+    </plurals>
+    <plurals name="bulk_reporting_spam">
+        <item quantity="one">Po raportohet si spam %d…</item>
+        <item quantity="other">Po raportohen si spam %d…</item>
+    </plurals>
+    <plurals name="bulk_marking_read">
+        <item quantity="one">Po shënohet si e lexuar %d…</item>
+        <item quantity="other">Po shënohen si të lexuara %d…</item>
+    </plurals>
+    <plurals name="bulk_marking_unread">
+        <item quantity="one">Po shënohet si e palexuar %d…</item>
+        <item quantity="other">Po shënohen si të palexuara %d…</item>
+    </plurals>
+    <plurals name="bulk_starring">
+        <item quantity="one">Po shënohet me yll %d…</item>
+        <item quantity="other">Po shënohen me yll %d…</item>
+    </plurals>
+    <plurals name="bulk_unstarring">
+        <item quantity="one">Po hiqet ylli nga %d…</item>
+        <item quantity="other">Po hiqet ylli nga %d…</item>
+    </plurals>
+    <plurals name="bulk_restoring">
+        <item quantity="one">Po rikthehet %d…</item>
+        <item quantity="other">Po rikthehen %d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_inbox">
+        <item quantity="one">Po zhvendoset te kutia hyrëse %d…</item>
+        <item quantity="other">Po zhvendosen te kutia hyrëse %d…</item>
+    </plurals>
+    <plurals name="bulk_labelling">
+        <item quantity="one">Po etiketohet “%2$s” %1$d…</item>
+        <item quantity="other">Po etiketohen “%2$s” %1$d…</item>
+    </plurals>
+    <plurals name="bulk_unlabelling">
+        <item quantity="one">Po hiqet “%2$s” nga %1$d…</item>
+        <item quantity="other">Po hiqet “%2$s” nga %1$d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_label">
+        <item quantity="one">Po zhvendoset %1$d te “%2$s”…</item>
+        <item quantity="other">Po zhvendosen %1$d te “%2$s”…</item>
+    </plurals>
+    <plurals name="bulk_snoozing">
+        <item quantity="one">Po shtyhet %d…</item>
+        <item quantity="other">Po shtyhen %d…</item>
+    </plurals>
+    <plurals name="bulk_marked_done">
+        <item quantity="one">%d u shënua si e kryer</item>
+        <item quantity="other">%d u shënuan si të kryera</item>
+    </plurals>
+    <plurals name="bulk_moved_to_trash">
+        <item quantity="one">%d u zhvendos në kosh</item>
+        <item quantity="other">%d u zhvendosën në kosh</item>
+    </plurals>
+    <plurals name="bulk_reported_spam">
+        <item quantity="one">%d u raportua si spam</item>
+        <item quantity="other">%d u raportuan si spam</item>
+    </plurals>
+    <plurals name="bulk_marked_read">
+        <item quantity="one">%d u shënua si e lexuar</item>
+        <item quantity="other">%d u shënuan si të lexuara</item>
+    </plurals>
+    <plurals name="bulk_marked_unread">
+        <item quantity="one">%d u shënua si e palexuar</item>
+        <item quantity="other">%d u shënuan si të palexuara</item>
+    </plurals>
+    <plurals name="bulk_starred">
+        <item quantity="one">%d u shënua me yll</item>
+        <item quantity="other">%d u shënuan me yll</item>
+    </plurals>
+    <plurals name="bulk_unstarred">
+        <item quantity="one">U hoq ylli nga %d</item>
+        <item quantity="other">U hoq ylli nga %d</item>
+    </plurals>
+    <plurals name="bulk_restored">
+        <item quantity="one">%d u rikthye</item>
+        <item quantity="other">%d u rikthyen</item>
+    </plurals>
+    <plurals name="bulk_moved_to_inbox">
+        <item quantity="one">%d u zhvendos te kutia hyrëse</item>
+        <item quantity="other">%d u zhvendosën te kutia hyrëse</item>
+    </plurals>
+    <plurals name="bulk_labelled">
+        <item quantity="one">%1$d u etiketua “%2$s”</item>
+        <item quantity="other">%1$d u etiketuan “%2$s”</item>
+    </plurals>
+    <plurals name="bulk_unlabelled">
+        <item quantity="one">“%2$s” u hoq nga %1$d</item>
+        <item quantity="other">“%2$s” u hoq nga %1$d</item>
+    </plurals>
+    <plurals name="bulk_moved_to_label">
+        <item quantity="one">%1$d u zhvendos te “%2$s”</item>
+        <item quantity="other">%1$d u zhvendosën te “%2$s”</item>
+    </plurals>
+    <plurals name="bulk_reminders">
+        <item quantity="one">%1$d kujtesë për %2$s nëse askush nuk përgjigjet</item>
+        <item quantity="other">%1$d kujtesa për %2$s nëse askush nuk përgjigjet</item>
+    </plurals>
+    <plurals name="bulk_snoozed">
+        <item quantity="one">%1$d u shty deri më %2$s</item>
+        <item quantity="other">%1$d u shtynë deri më %2$s</item>
+    </plurals>
+    <string name="bulk_undone">U zhbë</string>
+    <plurals name="bulk_undone_count">
+        <item quantity="one">%d u zhbë</item>
+        <item quantity="other">%d u zhbënë</item>
+    </plurals>
+    <plurals name="bulk_stopped">
+        <item quantity="one">%d u ndal para se të dërgohej</item>
+        <item quantity="other">%d u ndalën para se të dërgoheshin</item>
+    </plurals>
+    <plurals name="bulk_refused">
+        <item quantity="one">%1$d nuk u ndryshua dot: %2$s</item>
+        <item quantity="other">%1$d nuk u ndryshuan dot: %2$s</item>
+    </plurals>
+    <plurals name="bulk_deleted_forever">
+        <item quantity="one">%d u fshi përgjithmonë</item>
+        <item quantity="other">%d u fshinë përgjithmonë</item>
+    </plurals>
+    <plurals name="conversations_count">
+        <item quantity="one">%d bisedë</item>
+        <item quantity="other">%d biseda</item>
+    </plurals>
+</resources>

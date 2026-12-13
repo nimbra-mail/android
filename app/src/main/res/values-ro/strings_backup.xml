@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">BACKUP</string>
+    <string name="backup_export">Exportă…</string>
+    <string name="backup_import">Importă…</string>
+    <string name="backup_footnote">Preferințe, conturi, semnături, adrese și culori de etichete, într-un singur fișier. Parolele, conectările și e-mailurile rămân în afara lui. Fișierul nu este criptat.</string>
+    <string name="backup_saved_as">Salvat ca „%1$s”. Păstrați-l într-un loc sigur.</string>
+    <string name="backup_could_not_save">„%1$s” nu a putut fi salvat: %2$s</string>
+    <string name="backup_could_not_open">Nu a putut fi deschis: %1$s</string>
+    <string name="backup_too_large">Fișierul este prea mare pentru a fi un backup al setărilor Nimbra.</string>
+    <string name="backup_imported">Importat din „%1$s”.</string>
+    <string name="backup_imported_add_one">Importat din „%1$s”. Adăugați %2$s, apoi importați din nou pentru a recupera semnăturile sale.</string>
+    <string name="backup_imported_add_many">Importat din „%1$s”. Adăugați %2$s, apoi importați din nou pentru a recupera semnăturile lor.</string>
+    <string name="backup_sign_in_to">Conectați-vă la %1$s în Setări › Conturi.</string>
+    <string name="backup_review_title">Înlocuiți setările?</string>
+    <string name="backup_review_summary">Preferințele dvs. devin cele din „%1$s”.</string>
+    <string name="backup_review_summary_accounts">Preferințele dvs. devin cele din „%1$s”, la fel și semnăturile, adresele și culorile de etichete pentru %2$s.</string>
+    <string name="backup_accounts_here_header">CONTURI PE ACEST TELEFON</string>
+    <string name="backup_added_header">ADĂUGATE, DECONECTATE</string>
+    <string name="backup_not_here_header">NU SUNT PE ACEST TELEFON</string>
+    <string name="backup_added_footnote">Adaugă și %1$s, deconectate: conectați-vă după ce se termină.</string>
+    <string name="backup_missing_one_footnote">%1$s nu este pe acest telefon: adăugați-o, apoi importați din nou pentru a recupera semnăturile sale.</string>
+    <string name="backup_missing_many_footnote">%1$s nu sunt pe acest telefon: adăugați-le, apoi importați din nou pentru a recupera semnăturile lor.</string>
+    <string name="backup_replace">Înlocuiește</string>
+</resources>

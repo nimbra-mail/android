@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
@@ -336,7 +337,7 @@ private fun Recipients(message: MailMessage, showsDetails: Boolean, switchDetail
     val names = message.recipients.map { it.firstName }
     val shown = names.take(2).joinToString(", ")
     val text = if (names.size > 2) {
-        stringResource(R.string.to_recipients_and_more, shown, names.size - 2)
+        pluralStringResource(R.plurals.to_recipients_and_more, names.size - 2, shown, names.size - 2)
     } else {
         stringResource(R.string.to_recipients, shown)
     }

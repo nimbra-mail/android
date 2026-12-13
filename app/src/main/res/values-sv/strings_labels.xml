@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Etiketter</string>
+    <string name="move_to">Flytta till</string>
+    <string name="no_labels_yet">Du har inga etiketter än.</string>
+    <string name="nowhere_to_move">Det finns ingenstans att flytta det här än.</string>
+    <string name="new_label">Ny etikett</string>
+    <string name="new_folder">Ny mapp</string>
+    <string name="labels_belong_to">Etiketter hör till %1$s. Använd ”Förälder/Barn” för att placera en under en annan.</string>
+    <string name="folders_belong_to">Mappar hör till %1$s. Använd ”Förälder/Barn” för att placera en under en annan.</string>
+    <string name="edit_label">Redigera etikett</string>
+    <string name="edit_folder">Redigera mapp</string>
+    <string name="label_name">Etikettnamn</string>
+    <string name="folder_name">Mappnamn</string>
+    <string name="nest_under_header">PLACERA UNDER</string>
+    <string name="top_level">Översta nivån</string>
+    <string name="cancel">Avbryt</string>
+    <string name="create">Skapa</string>
+    <string name="save">Spara</string>
+    <string name="label_in">I %1$s</string>
+    <string name="renamed_in_gmail">Namnbytt och flyttad i Gmail också.</string>
+    <string name="renamed_on_server">Namnbytt och flyttad på din e-postserver också.</string>
+    <string name="label_inside_moves">%1$s, etiketten i den, följer med, hopfälld eller inte. %2$s</string>
+    <string name="folder_inside_moves">%1$s, mappen i den, följer med, hopfälld eller inte. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">Den %1$d etiketten i den följer med, hopfälld eller inte. %2$s</item>
+        <item quantity="other">De %1$d etiketterna i den följer med, hopfällda eller inte. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">Den %1$d mappen i den följer med, hopfälld eller inte. %2$s</item>
+        <item quantity="other">De %1$d mapparna i den följer med, hopfällda eller inte. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Skapad i Gmail också.</string>
+    <string name="made_on_server">Skapad på din e-postserver också.</string>
+    <string name="made_in_gmail_inside">Skapad i Gmail också, i %1$s.</string>
+    <string name="made_on_server_inside">Skapad på din e-postserver också, i %1$s.</string>
+    <string name="goes_on_conversation">Den läggs på den här konversationen. %1$s</string>
+    <string name="delete_label_title">Radera ”%1$s”?</string>
+    <string name="delete_label">Radera etikett</string>
+    <string name="delete_folder">Radera mapp</string>
+    <string name="delete_label_gmail">Etiketten tas bort från Gmail. E-posten som hade den ligger kvar där den är.</string>
+    <string name="delete_label_jmap">Etiketten tas bort från din e-postserver. E-posten som hade den ligger kvar där den är.</string>
+    <string name="delete_folder_server">Mappen tas bort från din e-postserver. E-posten som låg i den ligger kvar där den är.</string>
+    <string name="label_edit_ellipsis">Redigera…</string>
+    <string name="new_label_inside">Ny etikett i den…</string>
+    <string name="new_folder_inside">Ny mapp i den…</string>
+    <string name="delete_label_ellipsis">Radera etikett…</string>
+    <string name="delete_folder_ellipsis">Radera mapp…</string>
+    <string name="labels_fold_footnote">Pilen fäller ihop etiketterna i en etikett. Håll ned en etikett för att redigera den, placera den under en annan eller skapa en etikett i den.</string>
+    <string name="folders_fold_footnote">Pilen fäller ihop mapparna i en mapp. Håll ned en mapp för att redigera den, placera den under en annan eller skapa en mapp i den.</string>
+    <string name="labels_hold_footnote">Håll ned en etikett för att redigera den, placera den under en annan eller skapa en etikett i den.</string>
+    <string name="folders_hold_footnote">Håll ned en mapp för att redigera den, placera den under en annan eller skapa en mapp i den.</string>
+    <string name="label_folded">Hopfälld</string>
+    <string name="label_open">Öppna</string>
+    <string name="label_fold">Fäll ihop</string>
+    <string name="label_unfold">Fäll ut</string>
+    <string name="label_created">Skapade ”%1$s”.</string>
+    <string name="moved_to_label">Flyttad till ”%1$s”.</string>
+    <string name="label_deleted">Etiketten raderades. E-posten som hade den finns kvar.</string>
+    <string name="folder_deleted">Mappen raderades. E-posten som låg i den finns kvar.</string>
+    <string name="undo">Ångra</string>
+</resources>

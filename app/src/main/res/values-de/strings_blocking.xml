@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Blockierte Absender</string>
+    <string name="blocked_footnote">Ihre E-Mails landen direkt im Label „Blockiert“, als gelesen markiert und ohne Benachrichtigung.</string>
+    <string name="blocked_how">Um jemanden zu blockieren, öffne eine Nachricht der Person und wähle „Absender blockieren“ im Menü ⋯.</string>
+    <string name="unblock">Freigeben</string>
+    <string name="unblock_address">%1$s freigeben</string>
+    <string name="unblock_title">Diesen Absender freigeben?</string>
+    <string name="unblock_message">E-Mails von %1$s kommen wieder in deinen Posteingang und benachrichtigen dich. Bereits blockierte E-Mails bleiben im Label „Blockiert“.</string>
+    <string name="no_address_to_block">Dieser Absender hat keine Adresse, die sich blockieren lässt.</string>
+    <string name="sender_blocked">%1$s ist blockiert.</string>
+    <string name="sender_unblocked">%1$s ist freigegeben.</string>
+</resources>

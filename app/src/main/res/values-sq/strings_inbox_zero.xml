@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inbox_zero_title">Inbox zero.</string>
+    <string name="inbox_zero_title_word">zero.</string>
+    <string-array name="daily_lines">
+        <item>Idetë më të mira rrallë vijnë me email.</item>
+        <item>Shikoni qiellin. Po punon për diçka.</item>
+        <item>Telefononi dikë të cilit zakonisht i shkruani.</item>
+        <item>Merrni rrugën e gjatë për te kafeja.</item>
+        <item>Ndiqni mendimin për të cilin s’patët kohë.</item>
+        <item>Filloni keq. Mund ta rregulloni më vonë.</item>
+        <item>Lexoni dhjetë faqe nga diçka që s’jua dërgoi askush.</item>
+        <item>Ecni derisa të mos shkruani më përgjigje në mendje.</item>
+        <item>Vizatojeni para se ta shpjegoni.</item>
+        <item>Ujitni bimët. S’shkruajnë kurrë, por e vënë re.</item>
+        <item>Hapni një dritare dhe mos bëni asgjë për një minutë.</item>
+        <item>Mësoni emrin e një peme në rrugën tuaj.</item>
+        <item>Bëhuni pak të paarritshëm për një kohë.</item>
+        <item>Diku afër, një qen do të donte t’ju njihte.</item>
+        <item>Shkruani rreshtin e parë. Vetëm rreshtin e parë.</item>
+        <item>Mësoni të bëni mirë një koktej, me ose pa alkool.</item>
+        <item>Shkoni të notoni, ose të paktën pranë ujit.</item>
+        <item>Flisni me bimën tuaj. Di të dëgjojë.</item>
+        <item>Shkoni blini bukën e mirë.</item>
+        <item>Çregjistrohuni nga diçka që s’ndihmon kurrë.</item>
+        <item>Fotografoni bukur diçka të zakonshme.</item>
+        <item>Mësoni emrin e fqinjit tuaj.</item>
+        <item>Tregoni keq një shaka. Prapë funksionon.</item>
+        <item>Vini re erën e ajrit pas shiut.</item>
+        <item>Shkoni në një muze dhe ndaluni para një gjëje të vetme.</item>
+        <item>Shikoni shiun, nëse bie.</item>
+        <item>Mësoni emrin e një luleje që ka çelur afër.</item>
+        <item>Lexoni poezinë që e kapërcyet në shkollë.</item>
+        <item>Bëni një listë këngësh për rrugën e përditshme.</item>
+        <item>Çfarë do të bënit po të mos duhej të ishte e përsosur?</item>
+        <item>Kërkojini një të panjohuri një rekomandim.</item>
+        <item>Uluni në dysheme për të parë ndryshe.</item>
+        <item>“Nuk ka hijeshi të barabartë me butësinë e zemrës.” Jane Austen</item>
+        <item>Lëreni çantën në shtëpi dhe dilni të endeni.</item>
+        <item>Pini një gotë ujë. Pastaj edhe një.</item>
+        <item>Lëreni dikë tjetër të zgjedhë muzikën sot.</item>
+        <item>Pyetni dikë si i shkon vërtet java.</item>
+        <item>Lëreni një orë të qetë të mbetet e qetë.</item>
+        <item>Shikoni qiellin e natës dhe gjeni një planet.</item>
+        <item>Mësoni historinë pas emrit tuaj.</item>
+        <item>Lini pak kohë për asgjë në veçanti.</item>
+        <item>Përgatitini vetes së ardhshme një sanduiç.</item>
+        <item>Bëni kafenë ngadalë.</item>
+        <item>Lexoni për një vend që s’e keni dëgjuar kurrë.</item>
+        <item>Zgjohuni dhe mos kontrolloni asgjë për një orë.</item>
+        <item>Shkruani një haiku për mëngjesin tuaj.</item>
+        <item>“Unë përmbaj shumësi.” Walt Whitman</item>
+        <item>Vizitoni një treg dhe flisni me një shitës.</item>
+        <item>Lexoni diçka të shkruar njëqind vjet më parë.</item>
+        <item>Lëreni një problem të pazgjidhur deri nesër.</item>
+        <item>Shkruajini vetes një letër për pas një viti.</item>
+        <item>Rregulloni shtratin dhe shtrihuni sipër, të kënaqur.</item>
+        <item>Vini re erën e parë që ndieni jashtë.</item>
+        <item>Pyetni veten e ardhshme çfarë ka rëndësi.</item>
+        <item>Vini re sa larg keni arritur këtë vit.</item>
+        <item>Provoni një lloj të ri buke.</item>
+        <item>Mos planifikoni asgjë për mbrëmjen.</item>
+        <item>Shtrihuni dhe shikoni tavanin për pak kohë.</item>
+        <item>Kërkojini një shoku një këngë që duhet ta dëgjoni.</item>
+        <item>Shkoni të flini para se të lodheni.</item>
+        <item>Vizitoni një librari dhe blini kopertinën që ju pëlqen më shumë.</item>
+        <item>Mësoni yjësitë mbi ju sonte.</item>
+        <item>Shikoni një lindje dielli këtë muaj.</item>
+        <item>Shkoni te dritarja dhe përshëndetni askënd.</item>
+        <item>Provoni të shkruani me dorën tjetër.</item>
+        <item>Shkoni në skaj të qytetit dhe shikoni prapa.</item>
+        <item>Ecni zbathur në shtëpi për një mbrëmje.</item>
+        <item>Bëni diçka me duart tuaja sot.</item>
+        <item>Merrni pesë frymë thellë para takimit të radhës.</item>
+        <item>Shikoni një qiri për një minutë.</item>
+        <item>Hani drekën në një park.</item>
+        <item>Rrini jashtë derisa t’ju ftohet kafeja.</item>
+        <item>Bëni një listë të gjërave që shkuan mirë sot.</item>
+        <item>Lini një lule diku ku s’e pret njeri.</item>
+        <item>Falënderoni dikë që rregullon gjëra.</item>
+        <item>Përgatitni një drekë që do ta ndanit me krenari.</item>
+        <item>Thojini dikujt se puna e tij jua lehtësoi tuajën.</item>
+        <item>Vini një pllakë dhe dëgjoni anën A.</item>
+        <item>Kthehuni në shtëpi nga një rrugë tjetër.</item>
+        <item>Shkoni shihni një film në një kinema të vërtetë.</item>
+        <item>Shkruani një shënim falënderimi në letër të vërtetë.</item>
+        <item>Shtrini qafën. Ju ka mbajtur kokën gjithë ditën.</item>
+        <item>Përqafoni dikë që ka nevojë.</item>
+        <item>Mësoni të gatuani një gjë nga gjyshërit.</item>
+        <item>Thojini një maceje që po ia del mbanë. E di.</item>
+        <item>Kërkoni hënën gjatë ditës.</item>
+        <item>Bëni një gjë ngadalë dhe si duhet.</item>
+        <item>Piqni diçka dhe dhuroni gjysmën.</item>
+        <item>Shkoni shikoni ujin, çfarëdo uji.</item>
+        <item>Lexoni komentet në kodin tuaj të vjetër. Jini të butë.</item>
+        <item>Shkruani emailin që e shtyni prej kohësh, pastaj dërgojeni.</item>
+        <item>Kalojeni mbrëmjen me njerëz të mirë.</item>
+        <item>Gjeni një shatërvan dhe dëgjojeni.</item>
+        <item>Vizatoni në anë të faqes. Edhe kjo është të menduarit.</item>
+        <item>Shkruani sonte në letër detyrën e parë të nesërme.</item>
+        <item>Lexoni kapitullin e parë të diçkaje të re.</item>
+        <item>Thojini dikujt çfarë ju mësoi.</item>
+        <item>Pastroni dritaren nga e cila shikoni më shpesh.</item>
+        <item>Provoni një vend të ri në tryezë.</item>
+        <item>Shikoni retë për një këngë të tërë.</item>
+        <item>Tastiera juaj ka nevojë për një sy gjumë. Ndoshta edhe ju.</item>
+        <item>Lexojini me zë dikujt, ose vetes.</item>
+        <item>Shkoni shikoni trenat, anijet ose aeroplanët.</item>
+        <item>“Bërë mirë është më mirë se thënë mirë.” Benjamin Franklin</item>
+        <item>“Bëje të punojë, bëje të saktë, bëje të shpejtë.” Kent Beck</item>
+        <item>Zgjidhni fjalëkryqin, ose të paktën provoni.</item>
+        <item>Shikoni hënën sonte.</item>
+        <item>Vini re tingullin e rrugës suaj.</item>
+        <item>Bëni një ushqyese zogjsh, ose gjeni një për ta vëzhguar.</item>
+        <item>Vizitoni një shok pa ndonjë arsye.</item>
+        <item>“Më pak është më shumë.” Ludwig Mies van der Rohe</item>
+        <item>Fotografoni dritën në dhomën tuaj.</item>
+        <item>Kaloni një minutë duke admiruar diçka të bërë mirë.</item>
+        <item>Kërceni pak. S’ka njeri në këtë takim.</item>
+        <item>Shkruani një kartolinë dhe postojeni.</item>
+        <item>Blini një fletore që s’keni frikë ta prishni.</item>
+        <item>Uluni diku të ri dhe shihni çfarë vini re.</item>
+        <item>Këndoni me vete ndërsa punoni. S’shqetësohet njeri.</item>
+        <item>Mbylleni ditën pak më herët.</item>
+        <item>Dilni jashtë para se të perëndojë dielli.</item>
+        <item>Shikoni nga afër një gjethe.</item>
+        <item>Shkruani një fjali për të cilën jeni krenarë.</item>
+        <item>Shkoni herët në treg dhe shihni si zgjohet.</item>
+        <item>Shkruani tri fjali për ditën e sotme.</item>
+        <item>Thoni po për diçka të vogël dhe të re.</item>
+        <item>Vizatoni dorën tuaj. Është gjithmonë gati të pozojë.</item>
+        <item>Gjeni një këngë në një gjuhë që nuk e flisni.</item>
+        <item>Provoni të fishkëllëni një këngë të tërë.</item>
+        <item>Kaloni dhjetë minuta në diell.</item>
+        <item>Vizatoni përmendsh hartën e një vendi që e doni.</item>
+        <item>Palosni një aeroplan letre dhe fluturojeni një herë.</item>
+        <item>Gjeni dhomën më të qetë dhe uluni në të.</item>
+        <item>Dërgojini një shoku foton e diçkaje të çuditshme.</item>
+        <item>Kaloni kohë me dikë më të moshuar se ju.</item>
+        <item>Lëreni punën në punë sonte.</item>
+        <item>Dilni në muzg dhe shihni si ndizen dritat.</item>
+        <item>Telefononi gjyshërit, ose dikë që i kujton.</item>
+        <item>Dëgjoni dikë të tregojë një histori të gjatë.</item>
+        <item>Gjeni pemën më të vjetër që mundeni dhe përshëndeteni.</item>
+        <item>Bëni sikur drita e frigoriferit është duartrokitje.</item>
+        <item>Shikoni perëndimin nga një vend i ri.</item>
+        <item>Gatuani një vakt që zgjat gjithë pasditen.</item>
+        <item>“Pushimi nuk është përtaci.” John Lubbock</item>
+        <item>Provoni të skiconi pamjen nga dritarja juaj.</item>
+        <item>Hani nesër një mëngjes të ngadaltë.</item>
+        <item>Shkruajini një shkrimtari që e doni.</item>
+        <item>Përfundoni një gjë të vogël që e keni nisur.</item>
+        <item>Shkruani një poezi të shkurtër. S’ka nevojë ta lexojë njeri.</item>
+        <item>Shtrihuni dhjetë minuta më herët sonte.</item>
+        <item>Pyetni veten çfarë mund të ndaloni së bëri.</item>
+        <item>Ngrihuni dhe shtrihuni drejt tavanit.</item>
+        <item>Kaloni pesë minuta duke parë nga dritarja.</item>
+        <item>Lexoni një libër me poezi të shkurtra me një frymë.</item>
+        <item>Lexoni derisa t’ju ftohet çaji.</item>
+        <item>Uluni pranë dritares në autobus.</item>
+        <item>Sajoni një histori për ditën e një të panjohuri.</item>
+        <item>Shkoni diku pranë të cilit keni kaluar njëqind herë.</item>
+        <item>Fikeni ekranin dhjetë minuta më herët.</item>
+        <item>“Nuk mjafton të dish, duhet edhe të zbatosh.” Goethe</item>
+        <item>Merrni frymë për katër, nxirreni për gjashtë. Dy herë.</item>
+        <item>Merrni një minutë për të admiruar punën tuaj.</item>
+        <item>Diku, një kapëse letrash është krenare për ju.</item>
+        <item>Pyetni një fëmijë çfarë do të shpikte.</item>
+        <item>Shkoni në shtrat me një libër, jo me një ekran.</item>
+        <item>Karrigia juaj do të donte pak minuta pushim.</item>
+        <item>Flini duke menduar për mëngjesin e nesërm.</item>
+        <item>Telefononi një numër që s’e keni thirrur prej kohësh.</item>
+        <item>Dilni jashtë dhe gjeni tri ngjyra të ndryshme jeshile.</item>
+        <item>Rregulloni një bezdi të vogël me të cilën jetoni.</item>
+        <item>Bëni një kompliment që zakonisht e mbani për vete.</item>
+        <item>Lëreni telefonin në një dhomë tjetër për një orë.</item>
+        <item>Lëreni problemin e vështirë të ziejë gjatë një shëtitjeje.</item>
+        <item>Blini një mollë nga dikush që e ka rritur vetë.</item>
+        <item>Përfundoni librin në komodinë.</item>
+        <item>Mblidhni fotot e telefonit në një album që e doni.</item>
+        <item>Lironi një raft nga gjërat që s’i përdorni.</item>
+        <item>Pyetni dikë ku do të udhëtonte nesër.</item>
+        <item>Bëni një filxhan me diçka të ngrohtë dhe mbajeni në duar.</item>
+        <item>Mësojini dikujt diçka që e njihni mirë.</item>
+        <item>Pyetni dikë për librin e tij të preferuar.</item>
+        <item>Ktheni faqen. E nesërmja është e re.</item>
+        <item>“Thelbësorja është e padukshme për sytë.” Saint-Exupéry</item>
+        <item>Rrini me kafen tuaj derisa të mbarojë.</item>
+        <item>Rilexoni librin tuaj të preferuar të fëmijërisë.</item>
+        <item>Provoni një lojë që s’e keni luajtur që në fëmijëri.</item>
+        <item>Bëni një listë këngësh për një shok.</item>
+        <item>Bëni një xhiro rreth bllokut mes detyrave.</item>
+        <item>Zgjidhni një frut që s’e keni provuar kurrë.</item>
+        <item>Bëni një kopsht të vogël në një vazo.</item>
+        <item>Ngjituni diku lart dhe shikoni pamjen.</item>
+        <item>Kushtojini vëmendje një vakti nga fillimi në fund.</item>
+        <item>Lini një vlerësim të mirë për një vend të vogël që e doni.</item>
+        <item>Pushoni sytë për një minutë. Seriozisht.</item>
+        <item>Shikoni njerëz që luajnë një lojë që s’e njihni.</item>
+        <item>Mprehni një laps dhe përdoreni.</item>
+        <item>Gjeni pamjen më të bukur në lagjen tuaj.</item>
+        <item>Zbuloni ku është furra e bukës më e afërt.</item>
+        <item>Kënaquni me stilolapsin e shtrenjtë.</item>
+        <item>Jepini një sendi të vjetër një jetë të dytë.</item>
+        <item>Shkruani si u ndie dita e sotme.</item>
+        <item>Ndriçojeni dhomën sonte me diçka të ngrohtë.</item>
+        <item>Bëni një shëtitje dhe numëroni qentë.</item>
+        <item>Mësoni një marifet me letra.</item>
+        <item>“Jo të gjithë ata që enden kanë humbur.” J.R.R. Tolkien</item>
+        <item>Inbox zero. Publiku duartroket me masë.</item>
+        <item>Vini ujin të ziejë për dikë tjetër.</item>
+        <item>Gjeni një qoshe të qetë dhe bëjeni tuajën.</item>
+        <item>Vizitoni vendin ku shkonit si fëmijë.</item>
+        <item>Lëreni pasditen të jetë e ngadaltë.</item>
+        <item>Kaloni një orë duke rregulluar diçka me dorë.</item>
+        <item>Jepini vetes një “high five” të vogël e dinjitoz.</item>
+        <item>Mësoni një fjalë në një gjuhë që nuk e flisni.</item>
+        <item>Ecni ngadalë nëpër një vend të bukur.</item>
+        <item>Shkoni në bibliotekë dhe merrni librin e tretë që prekni.</item>
+        <item>Mësoni emrin e zogut jashtë dritares suaj.</item>
+        <item>Diku, një email ende ju kërkon. Fshihuni.</item>
+        <item>Shkruani çfarë do të bënit me një ditë të lirë.</item>
+        <item>Pastroni tryezën dhe shihni çfarë ju sugjeron.</item>
+        <item>Nisni një listë me fjalë që i doni.</item>
+        <item>Pyetni një ish-koleg si është.</item>
+        <item>Mbillni erëza në parvazin e dritares.</item>
+        <item>Shtriqni trupin sikur s’ka njeri në takim.</item>
+        <item>Bëni një pyetje që ju duket shumë e thjeshtë.</item>
+        <item>Hani drekën larg çdo ekrani.</item>
+        <item>“Ndiqni ritmin e natyrës: sekreti i saj është durimi.” Emerson</item>
+        <item>Shkruani një ide para se t’ju ikë.</item>
+        <item>Bëni çaj dhe pijeni vërtet të ngrohtë.</item>
+        <item>Shkruani diçka për të cilën ndryshuat mendje.</item>
+        <item>Mësoni të palosni në mënyrë të përsosur një gjë.</item>
+        <item>Thoni me zë për çfarë jeni mirënjohës.</item>
+        <item>Shkruani një pyetje që s’mund t’i përgjigjeni ende.</item>
+        <item>Buzëqeshini dikujt gjatë shëtitjes.</item>
+        <item>Bëni një sy gjumë pa kërkuar falje.</item>
+        <item>Shkruani një shqetësim. Pastaj mbylleni fletoren.</item>
+        <item>“Ditët janë të gjata, por vitet të shkurtra.” Gretchen Rubin</item>
+        <item>“Shpresa është ajo gjë me pupla.” Emily Dickinson</item>
+        <item>Bëni një listë këngësh për një udhëtim të gjatë.</item>
+        <item>Telefononi dikë vetëm për t’i dëgjuar zërin.</item>
+        <item>Bëni vend sot për idenë e një shoku.</item>
+        <item>Uluni pranë ujit dhe lëreni atë të flasë.</item>
+        <item>Pyetni dikë për çfarë është i entuziazmuar.</item>
+        <item>Bëni një plan me një shok dhe mbajeni.</item>
+        <item>Fikni dritat dhe dëgjoni shtëpinë.</item>
+        <item>Lexoni faqen e fundit të parën, vetëm këtë herë.</item>
+        <item>Lini një shënim në një libër për lexuesin e radhës.</item>
+        <item>Përshëndeteni me emër personin në banak.</item>
+        <item>Lexoni një tregim të shkurtër në drekë.</item>
+        <item>Lini për vete një shënim të bukur për të hënën.</item>
+        <item>Shkoni te deti, ose ëndërrojeni si duhet.</item>
+        <item>“Mos u frikësoni.” Douglas Adams</item>
+        <item>Kërkoni mirësinë sot. Është kudo.</item>
+        <item>Lini një shënim për atë që vjen pas jush.</item>
+        <item>Shikoni foto të vjetra dhe kujtoni një ditë të mirë.</item>
+        <item>Shkoni në këmbë diku ku zakonisht shkoni me makinë.</item>
+        <item>Vini këngën që e donit në moshën gjashtëmbëdhjetë.</item>
+        <item>Lëreni mendjen të endet qëllimisht.</item>
+        <item>Lexoni më pak lajme sot.</item>
+        <item>Jepini vetes një premtim që mund ta mbani.</item>
+        <item>Dilni jashtë dhe ndieni temperaturën.</item>
+        <item>Lini vend në kalendar për një drekë të gjatë.</item>
+        <item>Thoni jo për një gjë, me mirësjellje.</item>
+        <item>Pushoni sytë. Shikoni diçka larg.</item>
+        <item>Mendoni për një mësues që la gjurmë.</item>
+        <item>Planifikoni një aventurë të vogël për fundjavën.</item>
+        <item>Mësoni një frazë për të gëzuar dikë në gjuhën e tij.</item>
+        <item>Bëjeni tryezën pak më shumë tuajën.</item>
+        <item>Pastroni kutinë hyrëse, pastaj mbylleni. Oh, e bëtë.</item>
+        <item>Mësoni një gjë për qytetin ku jetoni.</item>
+        <item>Provoni çajin që s’e keni porositur kurrë.</item>
+        <item>Shkruajini një falënderim vetes së dikurshme.</item>
+        <item>Shkoni në një dyqan hekurishtesh dhe admironi veglat.</item>
+        <item>Kërkojini dikujt t’ju mësojë recetën e tij.</item>
+        <item>Bëni një xhiro me biçikletë, qoftë edhe të shkurtër.</item>
+        <item>Shkoni diku pa plan për një orë.</item>
+        <item>Gatuani diçka që s’e keni bërë kurrë.</item>
+        <item>Dëgjoni një album nga fillimi në fund.</item>
+        <item>Provoni një rrugë të re për shëtitjen.</item>
+        <item>Vizatoni keq një kujtim të mirë.</item>
+        <item>Zbuloni çfarë rritet këtë stinë.</item>
+        <item>Ndaluni pak para se t’i përgjigjeni mesazhit tjetër.</item>
+        <item>Shkruani tri gjëra që ju bënë të qeshni.</item>
+        <item>Shkruani një listë të asaj që doni të mësoni këtë vit.</item>
+        <item>Shkruani një listë të njerëzve që ju bënë kush jeni.</item>
+        <item>Vini çarçafë të pastër në shtrat.</item>
+        <item>Kërkoni forma në re.</item>
+        <item>Parashikimi i sotëm: pa postë të re, ushqime të shpërndara.</item>
+        <item>Shkruajini dikujt që është larg.</item>
+        <item>Fotografoni filxhanin tuaj të preferuar.</item>
+        <item>Mblidhni një copë mbeturinë gjatë rrugës.</item>
+        <item>Numëroni ngjyrat që shihni nga vendi ku jeni ulur.</item>
+        <item>Shkruani gjënë më të mirë që tha dikush këtë javë.</item>
+        <item>Jini kureshtarë. S’është ende citat i famshëm. Jepini kohë.</item>
+        <item>Telefononi një shok ndërsa ecni.</item>
+        <item>Ftoni dikë për darkë.</item>
+        <item>“Gjithë bota është një skenë.” Shakespeare</item>
+        <item>Hiqni këpucët dhe rrini pak.</item>
+        <item>Blini lule pa asnjë arsye.</item>
+        <item>Mbillni një farë dhe shihni çfarë ndodh.</item>
+        <item>“Thjeshtoni, thjeshtoni.” Henry David Thoreau</item>
+        <item>Merrni pasditen të lirë, nëse mundeni.</item>
+        <item>Zbuloni cila është ndërtesa më e vjetër pranë jush.</item>
+        <item>E keni merituar një biskotë. Ndoshta dy.</item>
+        <item>Dhuroni një libër që e keni dashur.</item>
+        <item>“Udhëtimi i një mijë miljeve nis me një hap.” Laozi</item>
+        <item>Pyetni si funksionon diçka dhe dëgjoni vërtet.</item>
+        <item>Shikoni një pikturë dhe zgjidhni një cep të preferuar.</item>
+        <item>Vëreni emër një reje. Mos i tregoni askujt cilës.</item>
+        <item>Përshëndetni një pëllumb. Pëllumbave u pëlqen.</item>
+        <item>Nisuni pak më herët që të ecni ngadalë.</item>
+        <item>Lexoni një hartë vetëm për qejf.</item>
+        <item>Gjeni një stol dhe huazojeni për dhjetë minuta.</item>
+        <item>Mësoni të thoni faleminderit në pesë gjuhë.</item>
+        <item>Gatuani një tenxhere supë aq të madhe sa ta ndani.</item>
+        <item>Shkruajeni listën e detyrave me laps.</item>
+        <item>Pastroni tastierën. Ka kaluar shumë.</item>
+        <item>Shkoni në shtrat dhe flini vërtet.</item>
+        <item>Mësoni nga fryn era sot.</item>
+        <item>Lëreni pjesën e fundit të ditës pa plan.</item>
+        <item>Gjeni një kodër dhe ngjituni.</item>
+        <item>Rregulloni atë që kërcet prej kohësh.</item>
+        <item>Mësoni të lidhni një nyjë të re.</item>
+        <item>Shikoni pemët teksa ndryshojnë ngjyrë.</item>
+        <item>Këndoni në dush. Me zë të lartë.</item>
+        <item>Shkoni në një koncert, qoftë edhe të vogël.</item>
+        <item>Vishni çorape që nuk përputhen. Jetoni pak.</item>
+        <item>Zbuloni çfarë ishte qyteti juaj para se të bëhej qytet.</item>
+        <item>Luani një këngë në çfarëdo instrumenti, keq.</item>
+        <item>Pyetni veten çfarë do ta bënte të mirë ditën e sotme.</item>
+        <item>Kërkoni ndihmë për atë ku keni ngecur.</item>
+        <item>Shkruani së pari paragrafin e vështirë.</item>
+        <item>Ngjituni me shkallë dhe numërojini.</item>
+        <item>“Kushtoni vëmendje. Mahnituni. Tregojeni.” Mary Oliver</item>
+        <item>Ndizni një qiri në darkë.</item>
+        <item>Shikoni horizontin për një minutë.</item>
+        <item>Shkoni shikoni diçka shumë të vjetër.</item>
+        <item>Shkruani një listë vendesh që doni të shihni.</item>
+        <item>Dilni pa kufje dhe dëgjoni.</item>
+        <item>Kërkoni historinë e rrugës suaj.</item>
+        <item>Merrni rrugën piktoreske, edhe nëse është më e gjatë.</item>
+        <item>“Mbetuni të uritur. Mbetuni të çmendur.” The Whole Earth Catalog</item>
+        <item>Rregulloni një sirtar. Vetëm një.</item>
+        <item>Lexoni diçka që ju bën të qeshni.</item>
+        <item>Vini këmbët në bar.</item>
+        <item>Lërini enët të presin. Dilni jashtë.</item>
+        <item>Rilexoni një mesazh që dikur ju bëri të buzëqeshni.</item>
+        <item>Vini një bimë ku ta shihni nga tryeza.</item>
+        <item>Bëhuni personi që bima juaj mendon se jeni.</item>
+        <item>Rregulloni shtratin. Fitoret e vogla kanë vlerë.</item>
+        <item>Ndani një vakt me dikë të ri.</item>
+        <item>Shkruani herët një kartolinë për ditëlindjen e dikujt.</item>
+        <item>Mësoni emrat e reve.</item>
+        <item>Dilni jashtë natën dhe dëgjoni.</item>
+        <item>Pastroni një dritare dhe shijoni pamjen.</item>
+        <item>Lini vend për një ide që nuk është urgjente.</item>
+        <item>Bëni një listë me gëzime të vogla.</item>
+        <item>Bëni një shëtitje pa destinacion.</item>
+        <item>Diku një rosë po kalon një ditë të bukur. Bashkojuni.</item>
+        <item>Gatuani për darkë gjënë tuaj të preferuar.</item>
+        <item>Gjeni në shtëpi diçka që e kishit harruar.</item>
+        <item>Zbuloni si bëhet diçka që përdorni çdo ditë.</item>
+        <item>“Rruga më e mirë për të dalë është përmes.” Robert Frost</item>
+        <item>Shkruani një histori me gjashtë fjalë.</item>
+        <item>Bëni një dush të gjatë dhe mos mendoni për asgjë.</item>
+        <item>Mësoni një shkurtore të re tastiere. Pastaj pushoni.</item>
+        <item>Lexoni një recetë dhe përfytyroni kuzhinën.</item>
+    </string-array>
+</resources>

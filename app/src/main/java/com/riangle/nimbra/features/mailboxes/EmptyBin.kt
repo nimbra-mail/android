@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Mailbox
@@ -69,9 +70,9 @@ fun EmptyBinDialogs(model: AppModel, state: AppState, key: ListingKey?, done: ()
         val spam = key.mailbox == Mailbox.Spam
         val accounts = state.binAccounts(key).size
         val message = when {
-            spam && accounts > 1 -> stringResource(R.string.empty_spam_message_all, accounts)
+            spam && accounts > 1 -> pluralStringResource(R.plurals.empty_spam_message_all, accounts, accounts)
             spam -> stringResource(R.string.empty_spam_message)
-            accounts > 1 -> stringResource(R.string.empty_trash_message_all, accounts)
+            accounts > 1 -> pluralStringResource(R.plurals.empty_trash_message_all, accounts, accounts)
             else -> stringResource(R.string.empty_trash_message)
         }
         AlertDialog(

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">CÓPIA DE SEGURANÇA</string>
+    <string name="backup_export">Exportar…</string>
+    <string name="backup_import">Importar…</string>
+    <string name="backup_footnote">Preferências, contas, assinaturas, endereços e cores das etiquetas, num só ficheiro. Palavras-passe, credenciais e e-mail ficam de fora. O ficheiro não está encriptado.</string>
+    <string name="backup_saved_as">Guardado como “%1$s”. Mantenha-o num local seguro.</string>
+    <string name="backup_could_not_save">Não foi possível guardar “%1$s”: %2$s</string>
+    <string name="backup_could_not_open">Não foi possível abri-lo: %1$s</string>
+    <string name="backup_too_large">Este ficheiro é demasiado grande para ser uma cópia de segurança das definições do Nimbra.</string>
+    <string name="backup_imported">Importado de “%1$s”.</string>
+    <string name="backup_imported_add_one">Importado de “%1$s”. Adicione %2$s e volte a importar para recuperar as respetivas assinaturas.</string>
+    <string name="backup_imported_add_many">Importado de “%1$s”. Adicione %2$s e volte a importar para recuperar as respetivas assinaturas.</string>
+    <string name="backup_sign_in_to">Inicie sessão em %1$s em Definições › Contas.</string>
+    <string name="backup_review_title">Substituir as definições?</string>
+    <string name="backup_review_summary">As suas preferências passam a ser as de “%1$s”.</string>
+    <string name="backup_review_summary_accounts">As suas preferências passam a ser as de “%1$s”, tal como as assinaturas, os endereços e as cores das etiquetas de %2$s.</string>
+    <string name="backup_accounts_here_header">CONTAS NESTE TELEMÓVEL</string>
+    <string name="backup_added_header">ADICIONADAS, SEM SESSÃO INICIADA</string>
+    <string name="backup_not_here_header">FORA DESTE TELEMÓVEL</string>
+    <string name="backup_added_footnote">Também adiciona %1$s, sem sessão iniciada: inicie sessão quando terminar.</string>
+    <string name="backup_missing_one_footnote">%1$s não está neste telemóvel: adicione-o e volte a importar para recuperar as respetivas assinaturas.</string>
+    <string name="backup_missing_many_footnote">%1$s não estão neste telemóvel: adicione-os e volte a importar para recuperar as respetivas assinaturas.</string>
+    <string name="backup_replace">Substituir</string>
+</resources>

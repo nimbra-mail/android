@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Sachez quand du courrier arrive</string>
+    <string name="notifications_ask_title_words">du courrier arrive</string>
+    <string name="notifications_ask_body">Une notification discrète pour chaque nouvelle conversation, avec l’expéditeur et l’objet. Marquez-la comme terminée ou lue directement depuis la notification. Les expéditeurs bloqués ne déclenchent jamais de notification.</string>
+    <string name="turn_on_notifications">Activer les notifications</string>
+    <string name="not_now">Plus tard</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">%d autre nouveau message</item>
+        <item quantity="many">%d autres nouveaux messages</item>
+        <item quantity="other">%d autres nouveaux messages</item>
+    </plurals>
+    <string name="back_from_snooze">De retour après report</string>
+    <string name="no_reply_yet">Pas encore de réponse</string>
+    <string name="notification_done">Terminé</string>
+    <string name="notification_mark_read">Marquer comme lu</string>
+    <string name="notification_delete">Supprimer</string>
+    <string name="notification_channel_mail">Nouveau courrier</string>
+    <string name="notification_channel_mail_about">Une notification discrète pour chaque nouvelle conversation, avec l’expéditeur et l’objet.</string>
+</resources>

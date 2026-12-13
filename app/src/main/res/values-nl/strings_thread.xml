@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message">Bericht</string>
+    <string name="untitled">Zonder onderwerp</string>
+    <string name="sender_me">Ik</string>
+    <string name="you">jij</string>
+    <plurals name="message_count">
+        <item quantity="one">%1$d bericht</item>
+        <item quantity="other">%1$d berichten</item>
+    </plurals>
+    <string name="names_and_count">%1$s · %2$s</string>
+    <string name="to_recipients">aan %1$s</string>
+    <plurals name="to_recipients_and_more">
+        <item quantity="one">aan %1$s en nog %2$d</item>
+        <item quantity="other">aan %1$s en nog %2$d</item>
+    </plurals>
+    <string name="shows_whole_message">Toont het hele bericht</string>
+    <string name="fold">Klap in</string>
+    <string name="open">Open</string>
+    <string name="shows_details">Toont de details</string>
+    <string name="hides_details">Verbergt de details</string>
+    <string name="no_content">Geen inhoud</string>
+    <string name="could_not_load_message">Dit bericht kon niet worden geladen.</string>
+    <string name="try_again">Probeer opnieuw</string>
+    <string name="loading_message">Bericht laden</string>
+    <string name="hide">Verberg</string>
+    <plurals name="aside_not_in_trash">
+        <item quantity="one">%1$d bericht niet in Prullenmand</item>
+        <item quantity="other">%1$d berichten niet in Prullenmand</item>
+    </plurals>
+    <plurals name="aside_not_in_spam">
+        <item quantity="one">%1$d bericht niet in Spam</item>
+        <item quantity="other">%1$d berichten niet in Spam</item>
+    </plurals>
+    <plurals name="aside_deleted">
+        <item quantity="one">%1$d verwijderd bericht</item>
+        <item quantity="other">%1$d verwijderde berichten</item>
+    </plurals>
+    <plurals name="aside_in_spam">
+        <item quantity="one">%1$d bericht in Spam</item>
+        <item quantity="other">%1$d berichten in Spam</item>
+    </plurals>
+    <plurals name="aside_in_trash_or_spam">
+        <item quantity="one">%1$d bericht in Prullenmand of Spam</item>
+        <item quantity="other">%1$d berichten in Prullenmand of Spam</item>
+    </plurals>
+    <string name="detail_from">Van</string>
+    <string name="detail_to">Aan</string>
+    <string name="detail_cc">Cc</string>
+    <string name="detail_bcc">Bcc</string>
+    <string name="detail_reply_to">Antwoord aan</string>
+    <string name="detail_date">Datum</string>
+    <string name="detail_you">(jij)</string>
+    <string name="copy_address">Kopieer adres</string>
+    <string name="image">Afbeelding</string>
+    <string name="image_alt">Afbeelding: %1$s</string>
+    <string name="remote_images_hidden">Externe afbeeldingen zijn verborgen om je privacy te beschermen.</string>
+    <string name="reader_images_hidden">Afbeeldingen zijn verborgen in de lezerweergave.</string>
+    <string name="reader_images_shown">Afbeeldingen worden getoond in de lezerweergave.</string>
+    <string name="show_images">Toon afbeeldingen</string>
+    <string name="hide_images">Verberg afbeeldingen</string>
+    <string name="load_images">Laad afbeeldingen</string>
+    <string name="this_message_only">Alleen dit bericht</string>
+    <string name="always_from">Altijd van %1$s</string>
+    <string name="has_attachments">Heeft bijlagen</string>
+    <string name="opens_the_file">Opent het bestand</string>
+    <string name="open_file">Open</string>
+    <string name="add_to_calendar">Aan agenda toevoegen</string>
+    <string name="adds_event_to_calendar">Voegt de afspraak toe aan je agenda</string>
+    <string name="share">Deel</string>
+    <string name="attachment">Bijlage</string>
+    <string name="attachment_not_opened">De bijlage kon niet worden geopend.</string>
+    <string name="no_app_for_file">Geen app op deze telefoon kan dit bestand openen.</string>
+    <string name="star">Ster</string>
+    <string name="unstar">Geen ster</string>
+    <string name="reply">Beantwoord</string>
+    <string name="reply_all">Beantwoord allen</string>
+    <string name="forward">Stuur door</string>
+    <string name="forward_as_attachment">Stuur door als bijlage</string>
+    <string name="mark_as_unread">Markeer als ongelezen</string>
+    <string name="label_action">Label</string>
+    <string name="remove_star">Verwijder ster</string>
+    <string name="block_sender">Blokkeer afzender</string>
+    <string name="unblock_sender">Deblokkeer afzender</string>
+    <string name="switch_to_reader">Schakel naar lezerweergave</string>
+    <string name="switch_to_original">Schakel naar origineel</string>
+    <string name="unsubscribe">Meld af</string>
+    <string name="move_to_inbox">Verplaats naar inbox</string>
+    <string name="open_in_gmail">Open in Gmail</string>
+    <string name="move_to_trash">Verplaats naar prullenmand</string>
+    <string name="delete_forever">Verwijder definitief</string>
+    <string name="snooze">Stel uit</string>
+    <string name="open_in_browser">Open in browser</string>
+    <string name="copy_link">Kopieer link</string>
+    <string name="open_host">Open %1$s</string>
+    <string name="opens_host_to_unsubscribe">Opent %1$s in je browser om je af te melden.</string>
+    <string name="invalid_unsubscribe">Het afmeldadres van deze lijst is niet geldig.</string>
+    <string name="delete_forever_title">Definitief verwijderen?</string>
+    <string name="delete_forever_message">Het wordt definitief van de server verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="continue_word">Ga door</string>
+    <string name="one_more_permission">Nog één toestemming</string>
+    <string name="full_access_message">Definitief verwijderen vereist volledige e-mailtoegang van Google, en daar vraagt Nimbra pas om als het nodig is. Er wordt niets verwijderd tot je het toestaat.</string>
+    <string name="marked_done">Gemarkeerd als klaar</string>
+    <string name="moved_to_trash">Naar prullenmand verplaatst</string>
+    <string name="reported_as_spam">Gemeld als spam</string>
+    <string name="restored">Teruggezet</string>
+    <string name="moved_to_inbox">Naar inbox verplaatst</string>
+    <string name="deleted_forever">Definitief verwijderd</string>
+    <string name="snoozed_until">Uitgesteld tot %1$s</string>
+    <string name="reminder_if_nobody_replies">Herinnering voor %1$s als niemand antwoordt</string>
+    <string name="swipe_done">Klaar</string>
+    <string name="swipe_mark_done">Markeer als klaar</string>
+    <string name="swipe_snooze">Stel uit</string>
+    <string name="swipe_snooze_more">Stel uit…</string>
+    <string name="swipe_trash">Prullenmand</string>
+    <string name="swipe_inbox">Inbox</string>
+    <string name="swipe_read">Gelezen</string>
+    <string name="swipe_mark_read">Markeer als gelezen</string>
+    <string name="swipe_unread">Ongelezen</string>
+    <string name="swipe_mark_unread">Markeer als ongelezen</string>
+    <string name="swipe_star">Ster</string>
+    <string name="swipe_unstar">Geen ster</string>
+    <plurals name="hidden_messages">
+        <item quantity="one">%1$d verborgen bericht</item>
+        <item quantity="other">%1$d verborgen berichten</item>
+    </plurals>
+    <string name="hidden_from">van %1$s</string>
+    <string name="names_two">%1$s en %2$s</string>
+    <string name="names_three">%1$s, %2$s en %3$s</string>
+    <plurals name="names_others">
+        <item quantity="one">%1$s, %2$s en %3$d ander</item>
+        <item quantity="other">%1$s, %2$s en %3$d anderen</item>
+    </plurals>
+    <string name="shows_hidden_messages">Toont de verborgen berichten</string>
+</resources>

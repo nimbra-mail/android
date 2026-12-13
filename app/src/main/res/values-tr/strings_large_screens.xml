@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Kenar çubuğunu gizle</string>
+    <string name="show_sidebar">Kenar çubuğunu göster</string>
+    <string name="hide_sidebar_and_list">Kenar çubuğunu ve listeyi gizle</string>
+    <string name="back_to_inbox">Gelen Kutusu’na dön</string>
+    <string name="previous_thread">Önceki görüşme</string>
+    <string name="next_thread">Sonraki görüşme</string>
+    <string name="mark_all_as_read">Tümünü okundu olarak işaretle</string>
+    <string name="reply_to">Yanıtla: %1$s</string>
+    <string name="hide_list">Listeyi gizle</string>
+    <string name="show_list">Listeyi göster</string>
+    <string name="welcome_subtitle_tablet">Nimbra, sağlayıcınız üzerinden oturum açar. Postanız bu tablette şifreli olarak kalır.</string>
+    <string name="keyboard_file">Dosya</string>
+    <string name="keyboard_message">İleti</string>
+    <string name="keyboard_mailbox">Posta Kutusu</string>
+    <string name="mark_as_read">Okundu olarak işaretle</string>
+    <string name="check_for_new_mail">Yeni postaları denetle</string>
+</resources>

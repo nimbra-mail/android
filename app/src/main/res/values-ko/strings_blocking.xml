@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">차단된 발신자</string>
+    <string name="blocked_footnote">이들의 메일은 읽음으로 표시되어 바로 차단됨 라벨로 이동하며, 알림이 표시되지 않습니다.</string>
+    <string name="blocked_how">차단하려면 해당 사람의 메시지를 열고 ⋯ 메뉴에서 발신자 차단을 선택하십시오.</string>
+    <string name="unblock">차단 해제</string>
+    <string name="unblock_address">%1$s 차단 해제</string>
+    <string name="unblock_title">이 발신자의 차단을 해제하겠습니까?</string>
+    <string name="unblock_message">%1$s에게서 오는 메일이 다시 받은 편지함으로 들어오고 알림이 옵니다. 이미 차단된 메일은 차단됨 라벨에 그대로 남습니다.</string>
+    <string name="no_address_to_block">이 발신자에게는 차단할 주소가 없습니다.</string>
+    <string name="sender_blocked">%1$s 차단됨.</string>
+    <string name="sender_unblocked">%1$s 차단 해제됨.</string>
+</resources>

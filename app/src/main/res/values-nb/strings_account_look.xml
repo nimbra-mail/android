@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">NAVN</string>
+    <string name="account_name">Navn</string>
+    <string name="account_name_footnote">Vises i Postbokser og Innstillinger i stedet for domenet. Sendes aldri.</string>
+    <string name="color_header">FARGE</string>
+    <string name="account_color_footnote">Farger det valgte i Postbokser mens denne kontoen vises.</string>
+    <string name="label_color_gmail_footnote">Gmail beholder fargen, så den vises der også.</string>
+    <string name="label_color_here_footnote">Fargen lagres på denne telefonen.</string>
+    <string name="color_none">Ingen</string>
+    <string name="color_red">Rød</string>
+    <string name="color_orange">Oransje</string>
+    <string name="color_yellow">Gul</string>
+    <string name="color_green">Grønn</string>
+    <string name="color_mint">Mint</string>
+    <string name="color_teal">Blågrønn</string>
+    <string name="color_blue">Blå</string>
+    <string name="color_purple">Lilla</string>
+    <string name="color_pink">Rosa</string>
+    <string name="color_gray">Grå</string>
+    <string name="storage_header">LAGRING</string>
+    <string name="storage_on_this_phone">På denne telefonen</string>
+    <string name="clear_account_mail">Tøm e-posten til denne kontoen</string>
+    <string name="clear_account_mail_title">Vil du tømme e-posten til denne kontoen?</string>
+    <string name="clear_account_mail_message">Frigjør omtrent %1$s. E-posten blir på tjeneren og lastes ned igjen ved behov. Kontoen forblir pålogget.</string>
+    <string name="clear_account_mail_footnote">E-posten blir på tjeneren og lastes ned igjen ved behov. Kontoen forblir pålogget.</string>
+</resources>

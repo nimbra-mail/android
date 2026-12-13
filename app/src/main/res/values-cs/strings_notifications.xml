@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Věz, kdy přijde pošta</string>
+    <string name="notifications_ask_title_words">přijde pošta</string>
+    <string name="notifications_ask_body">Jedno tiché oznámení pro každou novou konverzaci, s odesílatelem a předmětem. Přímo z něj ji označíš jako hotovou nebo přečtenou. Blokovaní odesílatelé nikdy neupozorňují.</string>
+    <string name="turn_on_notifications">Zapnout oznámení</string>
+    <string name="not_now">Teď ne</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">%d další nová zpráva</item>
+        <item quantity="few">%d další nové zprávy</item>
+        <item quantity="many">%d další nové zprávy</item>
+        <item quantity="other">%d dalších nových zpráv</item>
+    </plurals>
+    <string name="back_from_snooze">Zpět z odložení</string>
+    <string name="no_reply_yet">Zatím bez odpovědi</string>
+    <string name="notification_done">Hotovo</string>
+    <string name="notification_mark_read">Označit jako přečtené</string>
+    <string name="notification_delete">Smazat</string>
+    <string name="notification_channel_mail">Nová pošta</string>
+    <string name="notification_channel_mail_about">Jedno tiché oznámení pro každou novou konverzaci, s odesílatelem a předmětem.</string>
+</resources>

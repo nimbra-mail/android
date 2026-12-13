@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Nieuw bericht</string>
+    <string name="compose_title_reply">Beantwoord</string>
+    <string name="compose_title_forward">Stuur door</string>
+    <string name="compose_title_draft">Concept</string>
+    <string name="send">Verstuur</string>
+    <string name="compose_from">Van</string>
+    <string name="compose_from_hint">Kiest het adres waarvandaan het wordt verstuurd</string>
+    <string name="compose_to">Aan</string>
+    <string name="compose_cc">Cc</string>
+    <string name="compose_bcc">Bcc</string>
+    <string name="compose_subject">Onderwerp</string>
+    <string name="compose_cc_bcc">Cc Bcc</string>
+    <string name="show_cc_and_bcc">Toon Cc en Bcc</string>
+    <string name="hide_cc_and_bcc">Verberg Cc en Bcc</string>
+    <string name="remove_named">Verwijder %1$s</string>
+    <string name="remove">Verwijder</string>
+    <string name="suggestions">Suggesties</string>
+    <string name="add_signature">Voeg handtekening toe</string>
+    <string name="show_the_quoted_message">Toon het geciteerde bericht</string>
+    <string name="signature">Handtekening</string>
+    <string name="save_this_draft">Dit concept bewaren?</string>
+    <string name="save_draft">Bewaar concept</string>
+    <string name="delete_draft">Verwijder concept</string>
+    <string name="keep_writing">Schrijf verder</string>
+    <string name="attach">Voeg toe</string>
+    <string name="photos">Foto’s</string>
+    <string name="files">Bestanden</string>
+    <string name="bold">Vet</string>
+    <string name="italic">Cursief</string>
+    <string name="underline">Onderstreept</string>
+    <string name="bulleted_list">Lijst met opsommingstekens</string>
+    <string name="link">Link</string>
+    <string name="send_later">Verstuur later</string>
+    <string name="link_hint">Plak of typ een link. Een adres wordt een maillink.</string>
+    <string name="remove_link">Verwijder link</string>
+    <string name="add">Voeg toe</string>
+    <string name="photo">Foto</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d bestand</item>
+        <item quantity="other">%d bestanden</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d bestand · %2$s van 25 MB</item>
+        <item quantity="other">%1$d bestanden · %2$s van 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">Bijlagen mogen samen 25 MB zijn.</string>
+    <string name="no_signature">Geen handtekening</string>
+    <string name="send_later_in_an_hour">Over een uur</string>
+    <string name="send_later_this_evening">Vanavond</string>
+    <string name="send_later_tomorrow_morning">Morgenochtend</string>
+    <string name="send_later_monday_morning">Maandagochtend</string>
+    <string name="send_at">Verstuur om</string>
+    <string name="send_later_note">Nimbra verstuurt het vanaf deze telefoon op dat moment, of zodra het daarna kan. Tot die tijd wacht het in Concepten.</string>
+    <string name="not_sent_because">Niet verstuurd: %1$s</string>
+    <string name="sending">Versturen…</string>
+    <string name="message_sent">Bericht verstuurd.</string>
+    <string name="offline_sent_when_back">Je bent offline. Het wordt verstuurd zodra je weer online bent.</string>
+    <string name="offline_keep_open">Je bent offline. Houd Nimbra open tot het verstuurd is: het kan niet op deze telefoon worden bewaard.</string>
+    <string name="may_already_be_sent">%1$s is misschien al verstuurd: kijk in Verstuurd voordat je het opnieuw verstuurt.</string>
+    <string name="was_not_sent">%1$s is niet verstuurd.</string>
+    <string name="not_sent_signed_out">%1$s is niet verstuurd: het account is uitgelogd. Log opnieuw in om het te versturen.</string>
+    <string name="sent_which_was_waiting">%1$s verstuurd, dat stond te wachten.</string>
+    <string name="still_being_written">%1$s werd nog geschreven toen Nimbra stopte.</string>
+    <string name="quit_before_keeping">%1$s zou later worden verstuurd, en Nimbra stopte voordat het werd bewaard.</string>
+    <string name="it_is_in_drafts">Het staat in Concepten.</string>
+    <string name="it_is_kept_here">Het wordt bewaard op deze telefoon.</string>
+    <string name="back_online_may_be_sent">Weer online. %1$s is misschien al verstuurd: kijk in Verstuurd.</string>
+    <string name="back_online_not_sent">Weer online. %1$s kon niet worden verstuurd.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Weer online. %d wachtend bericht is verstuurd.</item>
+        <item quantity="other">Weer online. %d wachtende berichten zijn verstuurd.</item>
+    </plurals>
+    <string name="back_online">Weer online.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">%d gepland bericht is verstuurd.</item>
+        <item quantity="other">%d geplande berichten zijn verstuurd.</item>
+    </plurals>
+    <string name="scheduled_for">Gepland voor %1$s.</string>
+    <string name="draft_gone">Dat concept staat niet meer in Gmail.</string>
+    <string name="finish_writing_first">Maak af of sluit wat je schrijft, en tik dan opnieuw op Meld af.</string>
+    <string name="a_message">Een bericht</string>
+    <string name="quoted_subject">“%1$s”</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">%d WACHTEND</item>
+        <item quantity="other">%d WACHTEND</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">OFFLINE · %d WACHTEND</item>
+        <item quantity="other">OFFLINE · %d WACHTEND</item>
+    </plurals>
+    <string name="time_to_undo">Tijd om te herstellen</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d seconde</item>
+        <item quantity="other">%d seconden</item>
+    </plurals>
+    <string name="signature_edited">Bewerkt</string>
+    <string name="reset_to_saved_signature">Opgeslagen handtekening herstellen</string>
+    <string name="draft_deleted_elsewhere">Dit concept is op een ander apparaat verwijderd. Schrijf verder om het als nieuw concept te bewaren.</string>
+    <string name="draft_sent_elsewhere">Dit bericht is al vanaf een ander apparaat verstuurd. Schrijf verder om je wijzigingen als nieuw concept te bewaren.</string>
+</resources>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Etiketat</string>
+    <string name="move_to">Zhvendos te</string>
+    <string name="no_labels_yet">Nuk keni ende etiketa.</string>
+    <string name="nowhere_to_move">Ende s’ka ku të zhvendoset.</string>
+    <string name="new_label">Etiketë e re</string>
+    <string name="new_folder">Dosje e re</string>
+    <string name="labels_belong_to">Etiketat i përkasin %1$s. Përdorni “Prind/Fëmijë” për të vendosur njërën brenda tjetrës.</string>
+    <string name="folders_belong_to">Dosjet i përkasin %1$s. Përdorni “Prind/Fëmijë” për të vendosur njërën brenda tjetrës.</string>
+    <string name="edit_label">Redakto etiketën</string>
+    <string name="edit_folder">Redakto dosjen</string>
+    <string name="label_name">Emri i etiketës</string>
+    <string name="folder_name">Emri i dosjes</string>
+    <string name="nest_under_header">VENDOS BRENDA</string>
+    <string name="top_level">Niveli i sipërm</string>
+    <string name="cancel">Anulo</string>
+    <string name="create">Krijo</string>
+    <string name="save">Ruaj</string>
+    <string name="label_in">Te %1$s</string>
+    <string name="renamed_in_gmail">Riemërtohet dhe zhvendoset edhe në Gmail.</string>
+    <string name="renamed_on_server">Riemërtohet dhe zhvendoset edhe në serverin tuaj të postës.</string>
+    <string name="label_inside_moves">%1$s, etiketa brenda saj, zhvendoset bashkë me të, me palosjet e veta. %2$s</string>
+    <string name="folder_inside_moves">%1$s, dosja brenda saj, zhvendoset bashkë me të, me palosjet e veta. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">%1$d etiketë brenda saj zhvendoset bashkë me të, me palosjet. %2$s</item>
+        <item quantity="other">%1$d etiketa brenda saj zhvendosen bashkë me të, me palosjet. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">%1$d dosje brenda saj zhvendoset bashkë me të, me palosjet. %2$s</item>
+        <item quantity="other">%1$d dosje brenda saj zhvendosen bashkë me të, me palosjet. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Krijohet edhe në Gmail.</string>
+    <string name="made_on_server">Krijohet edhe në serverin tuaj të postës.</string>
+    <string name="made_in_gmail_inside">Krijohet edhe në Gmail, brenda %1$s.</string>
+    <string name="made_on_server_inside">Krijohet edhe në serverin tuaj të postës, brenda %1$s.</string>
+    <string name="goes_on_conversation">Vendoset në këtë bisedë. %1$s</string>
+    <string name="delete_label_title">Të fshihet “%1$s”?</string>
+    <string name="delete_label">Fshi etiketën</string>
+    <string name="delete_folder">Fshi dosjen</string>
+    <string name="delete_label_gmail">Etiketa hiqet nga Gmail. Posta ku ishte mbetet ku është.</string>
+    <string name="delete_label_jmap">Etiketa hiqet nga serveri juaj i postës. Posta ku ishte mbetet ku është.</string>
+    <string name="delete_folder_server">Dosja hiqet nga serveri juaj i postës. Posta që ishte në të mbetet ku është.</string>
+    <string name="label_edit_ellipsis">Redakto…</string>
+    <string name="new_label_inside">Etiketë e re brenda…</string>
+    <string name="new_folder_inside">Dosje e re brenda…</string>
+    <string name="delete_label_ellipsis">Fshi etiketën…</string>
+    <string name="delete_folder_ellipsis">Fshi dosjen…</string>
+    <string name="labels_fold_footnote">Shigjeta palos etiketat brenda një etikete. Prekni dhe mbani një etiketë për ta redaktuar, për ta vendosur brenda një tjetre ose për të krijuar një brenda saj.</string>
+    <string name="folders_fold_footnote">Shigjeta palos dosjet brenda një dosjeje. Prekni dhe mbani një dosje për ta redaktuar, për ta vendosur brenda një tjetre ose për të krijuar një brenda saj.</string>
+    <string name="labels_hold_footnote">Prekni dhe mbani një etiketë për ta redaktuar, për ta vendosur brenda një tjetre ose për të krijuar një brenda saj.</string>
+    <string name="folders_hold_footnote">Prekni dhe mbani një dosje për ta redaktuar, për ta vendosur brenda një tjetre ose për të krijuar një brenda saj.</string>
+    <string name="label_folded">E palosur</string>
+    <string name="label_open">Hap</string>
+    <string name="label_fold">Palos</string>
+    <string name="label_unfold">Shpalos</string>
+    <string name="label_created">U krijua “%1$s”.</string>
+    <string name="moved_to_label">U zhvendos te “%1$s”.</string>
+    <string name="label_deleted">Etiketa u fshi. Posta që e kishte është ende atje.</string>
+    <string name="folder_deleted">Dosja u fshi. Posta që ishte në të është ende atje.</string>
+    <string name="undo">Zhbëj</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Облікові записи</string>
+    <string name="all_inboxes">Усі вхідні</string>
+    <string name="add_account">Додати обліковий запис</string>
+    <string name="settings">Параметри</string>
+    <string name="more">Більше</string>
+    <string name="show">Показати</string>
+    <string name="filter_all">Усі</string>
+    <string name="filter_unread">Непрочитані</string>
+    <string name="offline_overline">НЕ В МЕРЕЖІ</string>
+    <string name="no_unread_mail">Немає непрочитаних листів</string>
+    <string name="loading_mail">Завантаження пошти</string>
+    <string name="pull_to_check_mail">Потягніть, щоб перевірити пошту</string>
+    <string name="release_to_check_mail">Відпустіть, щоб перевірити пошту</string>
+    <string name="checking_mail">Перевірка пошти</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d новий</item>
+        <item quantity="few">%1$d нові</item>
+        <item quantity="many">%1$d нових</item>
+        <item quantity="other">%1$d нового</item>
+    </plurals>
+    <string name="up_to_date">Нової пошти немає</string>
+    <string name="group_starred">ІЗ ЗІРОЧКОЮ</string>
+    <string name="group_everything_else">РЕШТА</string>
+</resources>

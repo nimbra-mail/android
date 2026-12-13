@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Etiketler</string>
+    <string name="move_to">Taşı</string>
+    <string name="no_labels_yet">Henüz etiketiniz yok.</string>
+    <string name="nowhere_to_move">Henüz taşınacak bir yer yok.</string>
+    <string name="new_label">Yeni etiket</string>
+    <string name="new_folder">Yeni klasör</string>
+    <string name="labels_belong_to">Etiketler %1$s hesabına aittir. Birini iç içe koymak için “Üst/Alt” biçimini kullanın.</string>
+    <string name="folders_belong_to">Klasörler %1$s hesabına aittir. Birini iç içe koymak için “Üst/Alt” biçimini kullanın.</string>
+    <string name="edit_label">Etiketi düzenle</string>
+    <string name="edit_folder">Klasörü düzenle</string>
+    <string name="label_name">Etiket adı</string>
+    <string name="folder_name">Klasör adı</string>
+    <string name="nest_under_header">ŞUNUN ALTINA YERLEŞTİR</string>
+    <string name="top_level">En üst düzey</string>
+    <string name="cancel">Vazgeç</string>
+    <string name="create">Oluştur</string>
+    <string name="save">Kaydet</string>
+    <string name="label_in">Konum: %1$s</string>
+    <string name="renamed_in_gmail">Gmail’de de yeniden adlandırılır ve taşınır.</string>
+    <string name="renamed_on_server">Posta sunucunuzda da yeniden adlandırılır ve taşınır.</string>
+    <string name="label_inside_moves">İçindeki etiket olan %1$s da katlanma durumuyla birlikte onunla taşınır. %2$s</string>
+    <string name="folder_inside_moves">İçindeki klasör olan %1$s da katlanma durumuyla birlikte onunla taşınır. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">İçindeki %1$d etiket de katlanma durumuyla birlikte onunla taşınır. %2$s</item>
+        <item quantity="other">İçindeki %1$d etiket de katlanma durumuyla birlikte onunla taşınır. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">İçindeki %1$d klasör de katlanma durumuyla birlikte onunla taşınır. %2$s</item>
+        <item quantity="other">İçindeki %1$d klasör de katlanma durumuyla birlikte onunla taşınır. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Gmail’de de oluşturulur.</string>
+    <string name="made_on_server">Posta sunucunuzda da oluşturulur.</string>
+    <string name="made_in_gmail_inside">Gmail’de de oluşturulur, şunun içinde: %1$s.</string>
+    <string name="made_on_server_inside">Posta sunucunuzda da oluşturulur, şunun içinde: %1$s.</string>
+    <string name="goes_on_conversation">Bu görüşmeye eklenir. %1$s</string>
+    <string name="delete_label_title">“%1$s” silinsin mi?</string>
+    <string name="delete_label">Etiketi sil</string>
+    <string name="delete_folder">Klasörü sil</string>
+    <string name="delete_label_gmail">Etiket Gmail’den kaldırılır. Etiketin olduğu postalar yerinde kalır.</string>
+    <string name="delete_label_jmap">Etiket posta sunucunuzdan kaldırılır. Etiketin olduğu postalar yerinde kalır.</string>
+    <string name="delete_folder_server">Klasör posta sunucunuzdan kaldırılır. İçindeki postalar yerinde kalır.</string>
+    <string name="label_edit_ellipsis">Düzenle…</string>
+    <string name="new_label_inside">İçinde yeni etiket…</string>
+    <string name="new_folder_inside">İçinde yeni klasör…</string>
+    <string name="delete_label_ellipsis">Etiketi sil…</string>
+    <string name="delete_folder_ellipsis">Klasörü sil…</string>
+    <string name="labels_fold_footnote">Ok, bir etiketin içindeki etiketleri katlar. Bir etiketi düzenlemek, başka birinin altına yerleştirmek veya içinde yeni bir etiket oluşturmak için ona dokunup basılı tutun.</string>
+    <string name="folders_fold_footnote">Ok, bir klasörün içindeki klasörleri katlar. Bir klasörü düzenlemek, başka birinin altına yerleştirmek veya içinde yeni bir klasör oluşturmak için ona dokunup basılı tutun.</string>
+    <string name="labels_hold_footnote">Bir etiketi düzenlemek, başka birinin altına yerleştirmek veya içinde yeni bir etiket oluşturmak için ona dokunup basılı tutun.</string>
+    <string name="folders_hold_footnote">Bir klasörü düzenlemek, başka birinin altına yerleştirmek veya içinde yeni bir klasör oluşturmak için ona dokunup basılı tutun.</string>
+    <string name="label_folded">Katlandı</string>
+    <string name="label_open">Aç</string>
+    <string name="label_fold">Katla</string>
+    <string name="label_unfold">Aç</string>
+    <string name="label_created">“%1$s” oluşturuldu.</string>
+    <string name="moved_to_label">“%1$s” konumuna taşındı.</string>
+    <string name="label_deleted">Etiket silindi. Etiketin olduğu postalar hâlâ yerinde.</string>
+    <string name="folder_deleted">Klasör silindi. İçindeki postalar hâlâ yerinde.</string>
+    <string name="undo">Geri al</string>
+</resources>

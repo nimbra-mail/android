@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">휴지통 비우기</string>
+    <string name="empty_spam">스팸 비우기</string>
+    <string name="empty_trash_question">휴지통을 비우겠습니까?</string>
+    <string name="empty_spam_question">스팸을 비우겠습니까?</string>
+    <string name="empty_trash_message">휴지통에 있는 모든 항목이 서버에서 영구적으로 삭제됩니다. 이 작업은 실행 취소할 수 없습니다.</string>
+    <string name="empty_spam_message">스팸에 있는 모든 항목이 서버에서 영구적으로 삭제됩니다. 이 작업은 실행 취소할 수 없습니다.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="other">계정 %1$d개 모두에서 휴지통에 있는 모든 항목이 서버에서 영구적으로 삭제됩니다. 이 작업은 실행 취소할 수 없습니다.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="other">계정 %1$d개 모두에서 스팸에 있는 모든 항목이 서버에서 영구적으로 삭제됩니다. 이 작업은 실행 취소할 수 없습니다.</item>
+    </plurals>
+    <string name="emptying_bin">%1$s 비우는 중…</string>
+    <string name="bin_already_empty">%1$s은(는) 이미 비어 있습니다.</string>
+    <string name="bin_not_emptied">%1$s을(를) 비우지 못했습니다</string>
+    <plurals name="bin_emptied">
+        <item quantity="other">%2$s에서 메시지 %1$d개를 영구적으로 삭제했습니다.</item>
+    </plurals>
+</resources>

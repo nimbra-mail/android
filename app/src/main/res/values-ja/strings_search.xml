@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">メールを検索</string>
+    <string name="search_clear">消去</string>
+    <string name="search_people_header">人</string>
+    <string name="search_conversations_header">会話</string>
+    <string name="search_tips_header">検索のヒント</string>
+    <string name="searching_gmail">Gmailを検索中</string>
+    <string name="searching">検索中</string>
+    <string name="no_results">結果なし</string>
+    <string name="nothing_matches">「%1$s」に一致するものはありません。</string>
+    <string name="search_person_hint">この人とやり取りしたすべてのメール</string>
+    <string name="search_tip_from">特定の人から</string>
+    <string name="search_tip_cc">特定の人にCc</string>
+    <string name="search_tip_bcc">特定の人にBcc</string>
+    <string name="search_tip_attachment">添付ファイルあり</string>
+    <string name="search_tip_unread">未読のみ</string>
+    <string name="search_tip_week">過去1週間</string>
+    <string name="trash_and_spam">ゴミ箱と迷惑メール</string>
+    <string name="search_trash_and_spam_too">ゴミ箱と迷惑メールも検索</string>
+    <string name="related_mail_from">%1$sからのメール</string>
+    <string name="related_all_mail_with">%1$sとのすべてのメール</string>
+    <string name="related_subject">この件名のメール</string>
+</resources>

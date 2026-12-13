@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Ярлыки</string>
+    <string name="move_to">Переместить в</string>
+    <string name="no_labels_yet">У вас пока нет ярлыков.</string>
+    <string name="nowhere_to_move">Пока некуда переместить.</string>
+    <string name="new_label">Новый ярлык</string>
+    <string name="new_folder">Новая папка</string>
+    <string name="labels_belong_to">Ярлыки принадлежат аккаунту %1$s. Чтобы вложить ярлык, используйте «Родитель/Потомок».</string>
+    <string name="folders_belong_to">Папки принадлежат аккаунту %1$s. Чтобы вложить папку, используйте «Родитель/Потомок».</string>
+    <string name="edit_label">Изменить ярлык</string>
+    <string name="edit_folder">Изменить папку</string>
+    <string name="label_name">Название ярлыка</string>
+    <string name="folder_name">Название папки</string>
+    <string name="nest_under_header">ВЛОЖИТЬ В</string>
+    <string name="top_level">Верхний уровень</string>
+    <string name="cancel">Отменить</string>
+    <string name="create">Создать</string>
+    <string name="save">Сохранить</string>
+    <string name="label_in">В «%1$s»</string>
+    <string name="renamed_in_gmail">Переименовывается и перемещается также в Gmail.</string>
+    <string name="renamed_on_server">Переименовывается и перемещается также на вашем почтовом сервере.</string>
+    <string name="label_inside_moves">Вложенный ярлык %1$s перемещается вместе с ним, как есть. %2$s</string>
+    <string name="folder_inside_moves">Вложенная папка %1$s перемещается вместе с ней, как есть. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">Вложенные ярлыки (%1$d) перемещаются вместе с ним, как есть. %2$s</item>
+        <item quantity="few">Вложенные ярлыки (%1$d) перемещаются вместе с ним, как есть. %2$s</item>
+        <item quantity="many">Вложенные ярлыки (%1$d) перемещаются вместе с ним, как есть. %2$s</item>
+        <item quantity="other">Вложенные ярлыки (%1$d) перемещаются вместе с ним, как есть. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">Вложенные папки (%1$d) перемещаются вместе с ней, как есть. %2$s</item>
+        <item quantity="few">Вложенные папки (%1$d) перемещаются вместе с ней, как есть. %2$s</item>
+        <item quantity="many">Вложенные папки (%1$d) перемещаются вместе с ней, как есть. %2$s</item>
+        <item quantity="other">Вложенные папки (%1$d) перемещаются вместе с ней, как есть. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Создаётся и в Gmail.</string>
+    <string name="made_on_server">Создаётся и на вашем почтовом сервере.</string>
+    <string name="made_in_gmail_inside">Создаётся и в Gmail, внутри «%1$s».</string>
+    <string name="made_on_server_inside">Создаётся и на вашем почтовом сервере, внутри «%1$s».</string>
+    <string name="goes_on_conversation">Он будет добавлен к этой цепочке. %1$s</string>
+    <string name="delete_label_title">Удалить «%1$s»?</string>
+    <string name="delete_label">Удалить ярлык</string>
+    <string name="delete_folder">Удалить папку</string>
+    <string name="delete_label_gmail">Ярлык будет удалён из Gmail. Письма с ним останутся на своих местах.</string>
+    <string name="delete_label_jmap">Ярлык будет удалён с вашего почтового сервера. Письма, на которых он был, останутся на месте.</string>
+    <string name="delete_folder_server">Папка будет удалена с вашего почтового сервера. Письма, которые в ней были, останутся на месте.</string>
+    <string name="label_edit_ellipsis">Изменить…</string>
+    <string name="new_label_inside">Новый вложенный ярлык…</string>
+    <string name="new_folder_inside">Новая вложенная папка…</string>
+    <string name="delete_label_ellipsis">Удалить ярлык…</string>
+    <string name="delete_folder_ellipsis">Удалить папку…</string>
+    <string name="labels_fold_footnote">Стрелка сворачивает вложенные ярлыки. Коснитесь ярлыка и удерживайте, чтобы изменить его, вложить в другой или создать ярлык внутри него.</string>
+    <string name="folders_fold_footnote">Стрелка сворачивает вложенные папки. Коснитесь папки и удерживайте, чтобы изменить её, вложить в другую или создать папку внутри неё.</string>
+    <string name="labels_hold_footnote">Коснитесь ярлыка и удерживайте, чтобы изменить его, вложить в другой или создать ярлык внутри него.</string>
+    <string name="folders_hold_footnote">Коснитесь папки и удерживайте, чтобы изменить её, вложить в другую или создать папку внутри неё.</string>
+    <string name="label_folded">Свёрнут</string>
+    <string name="label_open">Открыть</string>
+    <string name="label_fold">Свернуть</string>
+    <string name="label_unfold">Развернуть</string>
+    <string name="label_created">Создан ярлык «%1$s».</string>
+    <string name="moved_to_label">Перемещено в «%1$s».</string>
+    <string name="label_deleted">Ярлык удалён. Письма, на которых он был, остались на месте.</string>
+    <string name="folder_deleted">Папка удалена. Письма, которые в ней были, остались на месте.</string>
+    <string name="undo">Отменить</string>
+</resources>

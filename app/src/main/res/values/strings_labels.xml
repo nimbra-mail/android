@@ -25,8 +25,14 @@
     <string name="renamed_on_server">Renamed and moved on your mail server too.</string>
     <string name="label_inside_moves">%1$s, the label inside it, moves along, folds and all. %2$s</string>
     <string name="folder_inside_moves">%1$s, the folder inside it, moves along, folds and all. %2$s</string>
-    <string name="labels_inside_move">The %1$d labels inside it move along, folds and all. %2$s</string>
-    <string name="folders_inside_move">The %1$d folders inside it move along, folds and all. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">The %1$d labels inside it move along, folds and all. %2$s</item>
+        <item quantity="other">The %1$d labels inside it move along, folds and all. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">The %1$d folders inside it move along, folds and all. %2$s</item>
+        <item quantity="other">The %1$d folders inside it move along, folds and all. %2$s</item>
+    </plurals>
     <string name="made_in_gmail">Made in Gmail too.</string>
     <string name="made_on_server">Made on your mail server too.</string>
     <string name="made_in_gmail_inside">Made in Gmail too, inside %1$s.</string>

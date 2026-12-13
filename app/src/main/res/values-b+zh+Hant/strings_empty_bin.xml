@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">清空垃圾桶</string>
+    <string name="empty_spam">清空垃圾郵件</string>
+    <string name="empty_trash_question">要清空垃圾桶嗎？</string>
+    <string name="empty_spam_question">要清空垃圾郵件嗎？</string>
+    <string name="empty_trash_message">「垃圾桶」中的所有內容都會從伺服器上永久刪除。此動作無法還原。</string>
+    <string name="empty_spam_message">「垃圾郵件」中的所有內容都會從伺服器上永久刪除。此動作無法還原。</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="other">全部 %1$d 個帳號中「垃圾桶」的所有內容，都會從伺服器上永久刪除。此動作無法還原。</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="other">全部 %1$d 個帳號中「垃圾郵件」的所有內容，都會從伺服器上永久刪除。此動作無法還原。</item>
+    </plurals>
+    <string name="emptying_bin">正在清空%1$s…</string>
+    <string name="bin_already_empty">%1$s原本就是空的。</string>
+    <string name="bin_not_emptied">%1$s未清空</string>
+    <plurals name="bin_emptied">
+        <item quantity="other">已從%2$s永久刪除 %1$d 封郵件。</item>
+    </plurals>
+</resources>

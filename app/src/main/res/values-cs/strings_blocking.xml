@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Blokovaní odesílatelé</string>
+    <string name="blocked_footnote">Jejich pošta jde rovnou pod štítek Blokované, označená jako přečtená, a nikdy neupozorní.</string>
+    <string name="blocked_how">Chceš-li někoho zablokovat, otevři jeho zprávu a v nabídce ⋯ vyber Blokovat odesílatele.</string>
+    <string name="unblock">Odblokovat</string>
+    <string name="unblock_address">Odblokovat %1$s</string>
+    <string name="unblock_title">Odblokovat tohoto odesílatele?</string>
+    <string name="unblock_message">Pošta od %1$s bude znovu chodit do doručené pošty a upozorňovat. Už zablokovaná pošta zůstane pod štítkem Blokované.</string>
+    <string name="no_address_to_block">Tento odesílatel nemá adresu, kterou by šlo zablokovat.</string>
+    <string name="sender_blocked">%1$s je zablokován.</string>
+    <string name="sender_unblocked">%1$s je odblokován.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Få veta när e-post kommer</string>
+    <string name="notifications_ask_title_words">e-post kommer</string>
+    <string name="notifications_ask_body">En lugn notis för varje ny konversation, med avsändare och ämne. Markera den som klar eller läst direkt därifrån. Blockerade avsändare ger aldrig notiser.</string>
+    <string name="turn_on_notifications">Slå på notiser</string>
+    <string name="not_now">Inte nu</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">%d nytt meddelande till</item>
+        <item quantity="other">%d nya meddelanden till</item>
+    </plurals>
+    <string name="back_from_snooze">Tillbaka från snooze</string>
+    <string name="no_reply_yet">Inget svar än</string>
+    <string name="notification_done">Klart</string>
+    <string name="notification_mark_read">Markera som läst</string>
+    <string name="notification_delete">Radera</string>
+    <string name="notification_channel_mail">Ny e-post</string>
+    <string name="notification_channel_mail_about">En lugn notis för varje ny konversation, med avsändare och ämne.</string>
+</resources>

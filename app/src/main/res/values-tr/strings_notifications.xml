@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Posta geldiğinde haberiniz olsun</string>
+    <string name="notifications_ask_title_words">Posta geldiğinde</string>
+    <string name="notifications_ask_body">Her yeni görüşme için gönderen ve konuyla birlikte sessiz bir bildirim. Oradan doğrudan bitti veya okundu olarak işaretleyin. Engellenen gönderenler asla bildirim göndermez.</string>
+    <string name="turn_on_notifications">Bildirimleri aç</string>
+    <string name="not_now">Şimdi değil</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">%d yeni ileti daha</item>
+        <item quantity="other">%d yeni ileti daha</item>
+    </plurals>
+    <string name="back_from_snooze">Ertelemeden döndü</string>
+    <string name="no_reply_yet">Henüz yanıt yok</string>
+    <string name="notification_done">Bitti</string>
+    <string name="notification_mark_read">Okundu olarak işaretle</string>
+    <string name="notification_delete">Sil</string>
+    <string name="notification_channel_mail">Yeni posta</string>
+    <string name="notification_channel_mail_about">Her yeni görüşme için gönderen ve konuyla birlikte sessiz bir bildirim.</string>
+</resources>

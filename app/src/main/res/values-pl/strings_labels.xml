@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Etykiety</string>
+    <string name="move_to">Przenieś do</string>
+    <string name="no_labels_yet">Nie masz jeszcze etykiet.</string>
+    <string name="nowhere_to_move">Na razie nie ma dokąd tego przenieść.</string>
+    <string name="new_label">Nowa etykieta</string>
+    <string name="new_folder">Nowy folder</string>
+    <string name="labels_belong_to">Etykiety należą do konta %1$s. Użyj „Nadrzędna/Podrzędna”, aby umieścić jedną w innej.</string>
+    <string name="folders_belong_to">Foldery należą do konta %1$s. Użyj „Nadrzędny/Podrzędny”, aby umieścić jeden w innym.</string>
+    <string name="edit_label">Edytuj etykietę</string>
+    <string name="edit_folder">Edytuj folder</string>
+    <string name="label_name">Nazwa etykiety</string>
+    <string name="folder_name">Nazwa folderu</string>
+    <string name="nest_under_header">UMIEŚĆ W</string>
+    <string name="top_level">Najwyższy poziom</string>
+    <string name="cancel">Anuluj</string>
+    <string name="create">Utwórz</string>
+    <string name="save">Zapisz</string>
+    <string name="label_in">W %1$s</string>
+    <string name="renamed_in_gmail">Zmieniono nazwę i przeniesiono też w Gmailu.</string>
+    <string name="renamed_on_server">Zmieniono nazwę i przeniesiono też na twoim serwerze poczty.</string>
+    <string name="label_inside_moves">%1$s, etykieta w środku, przenosi się razem z nią, zwinięta lub rozwinięta. %2$s</string>
+    <string name="folder_inside_moves">%1$s, folder w środku, przenosi się razem z nim, zwinięty lub rozwinięty. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">%1$d etykieta w środku przenosi się razem z nią, zwinięta lub rozwinięta. %2$s</item>
+        <item quantity="few">%1$d etykiety w środku przenoszą się razem z nią, zwinięte lub rozwinięte. %2$s</item>
+        <item quantity="many">%1$d etykiet w środku przenosi się razem z nią, zwiniętych lub rozwiniętych. %2$s</item>
+        <item quantity="other">%1$d etykiety w środku przenoszą się razem z nią, zwinięte lub rozwinięte. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">%1$d folder w środku przenosi się razem z nim, zwinięty lub rozwinięty. %2$s</item>
+        <item quantity="few">%1$d foldery w środku przenoszą się razem z nim, zwinięte lub rozwinięte. %2$s</item>
+        <item quantity="many">%1$d folderów w środku przenosi się razem z nim, zwiniętych lub rozwiniętych. %2$s</item>
+        <item quantity="other">%1$d folderu w środku przenosi się razem z nim, zwinięte lub rozwinięte. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Utworzono też w Gmailu.</string>
+    <string name="made_on_server">Utworzono też na twoim serwerze poczty.</string>
+    <string name="made_in_gmail_inside">Utworzono też w Gmailu, w %1$s.</string>
+    <string name="made_on_server_inside">Utworzono też na twoim serwerze poczty, w %1$s.</string>
+    <string name="goes_on_conversation">Zostanie dodana do tego wątku. %1$s</string>
+    <string name="delete_label_title">Usunąć „%1$s”?</string>
+    <string name="delete_label">Usuń etykietę</string>
+    <string name="delete_folder">Usuń folder</string>
+    <string name="delete_label_gmail">Etykieta zostanie usunięta z Gmaila. Poczta, na której była, zostanie tam, gdzie jest.</string>
+    <string name="delete_label_jmap">Etykieta zostanie usunięta z twojego serwera poczty. Poczta, na której była, zostanie tam, gdzie jest.</string>
+    <string name="delete_folder_server">Folder zostanie usunięty z twojego serwera poczty. Poczta, która w nim była, zostanie tam, gdzie jest.</string>
+    <string name="label_edit_ellipsis">Edytuj…</string>
+    <string name="new_label_inside">Nowa etykieta w środku…</string>
+    <string name="new_folder_inside">Nowy folder w środku…</string>
+    <string name="delete_label_ellipsis">Usuń etykietę…</string>
+    <string name="delete_folder_ellipsis">Usuń folder…</string>
+    <string name="labels_fold_footnote">Strzałka zwija etykiety w środku etykiety. Przytrzymaj etykietę, aby ją edytować, umieścić w innej lub utworzyć w niej nową.</string>
+    <string name="folders_fold_footnote">Strzałka zwija foldery w środku folderu. Przytrzymaj folder, aby go edytować, umieścić w innym lub utworzyć w nim nowy.</string>
+    <string name="labels_hold_footnote">Przytrzymaj etykietę, aby ją edytować, umieścić w innej lub utworzyć w niej nową.</string>
+    <string name="folders_hold_footnote">Przytrzymaj folder, aby go edytować, umieścić w innym lub utworzyć w nim nowy.</string>
+    <string name="label_folded">Zwinięta</string>
+    <string name="label_open">Otwórz</string>
+    <string name="label_fold">Zwiń</string>
+    <string name="label_unfold">Rozwiń</string>
+    <string name="label_created">Utworzono „%1$s”.</string>
+    <string name="moved_to_label">Przeniesiono do „%1$s”.</string>
+    <string name="label_deleted">Usunięto etykietę. Poczta, na której była, nadal istnieje.</string>
+    <string name="folder_deleted">Usunięto folder. Poczta, która w nim była, nadal istnieje.</string>
+    <string name="undo">Cofnij</string>
+</resources>

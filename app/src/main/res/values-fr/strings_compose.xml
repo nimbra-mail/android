@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Nouveau message</string>
+    <string name="compose_title_reply">Répondre</string>
+    <string name="compose_title_forward">Transférer</string>
+    <string name="compose_title_draft">Brouillon</string>
+    <string name="send">Envoyer</string>
+    <string name="compose_from">De</string>
+    <string name="compose_from_hint">Choisit l’adresse d’envoi</string>
+    <string name="compose_to">À</string>
+    <string name="compose_cc">Cc</string>
+    <string name="compose_bcc">Cci</string>
+    <string name="compose_subject">Objet</string>
+    <string name="compose_cc_bcc">Cc Cci</string>
+    <string name="show_cc_and_bcc">Afficher Cc et Cci</string>
+    <string name="hide_cc_and_bcc">Masquer Cc et Cci</string>
+    <string name="remove_named">Retirer %1$s</string>
+    <string name="remove">Retirer</string>
+    <string name="suggestions">Suggestions</string>
+    <string name="add_signature">Ajouter une signature</string>
+    <string name="show_the_quoted_message">Afficher le message cité</string>
+    <string name="signature">Signature</string>
+    <string name="save_this_draft">Enregistrer ce brouillon ?</string>
+    <string name="save_draft">Enregistrer le brouillon</string>
+    <string name="delete_draft">Supprimer le brouillon</string>
+    <string name="keep_writing">Continuer à écrire</string>
+    <string name="attach">Joindre</string>
+    <string name="photos">Photos</string>
+    <string name="files">Fichiers</string>
+    <string name="bold">Gras</string>
+    <string name="italic">Italique</string>
+    <string name="underline">Souligné</string>
+    <string name="bulleted_list">Liste à puces</string>
+    <string name="link">Lien</string>
+    <string name="send_later">Envoyer plus tard</string>
+    <string name="link_hint">Collez ou saisissez un lien. Une adresse devient un lien e-mail.</string>
+    <string name="remove_link">Retirer le lien</string>
+    <string name="add">Ajouter</string>
+    <string name="photo">Photo</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d fichier</item>
+        <item quantity="many">%d fichiers</item>
+        <item quantity="other">%d fichiers</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d fichier · %2$s sur 25 Mo</item>
+        <item quantity="many">%1$d fichiers · %2$s sur 25 Mo</item>
+        <item quantity="other">%1$d fichiers · %2$s sur 25 Mo</item>
+    </plurals>
+    <string name="attachments_limit">Les pièces jointes sont limitées à 25 Mo au total.</string>
+    <string name="no_signature">Aucune signature</string>
+    <string name="send_later_in_an_hour">Dans une heure</string>
+    <string name="send_later_this_evening">Ce soir</string>
+    <string name="send_later_tomorrow_morning">Demain matin</string>
+    <string name="send_later_monday_morning">Lundi matin</string>
+    <string name="send_at">Envoyer à</string>
+    <string name="send_later_note">Nimbra l’envoie depuis ce téléphone à ce moment-là, ou dès qu’il peut s’exécuter ensuite. D’ici là, il attend dans Brouillons.</string>
+    <string name="not_sent_because">Non envoyé : %1$s</string>
+    <string name="sending">Envoi…</string>
+    <string name="message_sent">Message envoyé.</string>
+    <string name="offline_sent_when_back">Vous êtes hors ligne. Il sera envoyé à votre retour en ligne.</string>
+    <string name="offline_keep_open">Vous êtes hors ligne. Gardez Nimbra ouvert jusqu’à l’envoi : il ne peut pas être conservé sur ce téléphone.</string>
+    <string name="may_already_be_sent">%1$s a peut-être déjà été envoyé : vérifiez Envoyés avant de le renvoyer.</string>
+    <string name="was_not_sent">%1$s n’a pas été envoyé.</string>
+    <string name="not_sent_signed_out">%1$s n’a pas été envoyé : son compte a été déconnecté. Reconnectez-vous pour l’envoyer.</string>
+    <string name="sent_which_was_waiting">%1$s, en attente, a été envoyé.</string>
+    <string name="still_being_written">%1$s était encore en cours de rédaction quand Nimbra s’est fermé.</string>
+    <string name="quit_before_keeping">%1$s devait être envoyé plus tard, et Nimbra s’est fermé avant de le conserver.</string>
+    <string name="it_is_in_drafts">Il est dans Brouillons.</string>
+    <string name="it_is_kept_here">Il est conservé sur ce téléphone.</string>
+    <string name="back_online_may_be_sent">De nouveau en ligne. %1$s a peut-être déjà été envoyé : vérifiez Envoyés.</string>
+    <string name="back_online_not_sent">De nouveau en ligne. %1$s n’a pas pu être envoyé.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">De nouveau en ligne. %d message en attente a été envoyé.</item>
+        <item quantity="many">De nouveau en ligne. %d messages en attente ont été envoyés.</item>
+        <item quantity="other">De nouveau en ligne. %d messages en attente ont été envoyés.</item>
+    </plurals>
+    <string name="back_online">De nouveau en ligne.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">%d message programmé a été envoyé.</item>
+        <item quantity="many">%d messages programmés ont été envoyés.</item>
+        <item quantity="other">%d messages programmés ont été envoyés.</item>
+    </plurals>
+    <string name="scheduled_for">Programmé pour %1$s.</string>
+    <string name="draft_gone">Ce brouillon n’est plus dans Gmail.</string>
+    <string name="finish_writing_first">Terminez ou fermez ce que vous rédigez, puis touchez de nouveau Se désabonner.</string>
+    <string name="a_message">Un message</string>
+    <string name="quoted_subject">« %1$s »</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">%d EN ATTENTE</item>
+        <item quantity="many">%d EN ATTENTE</item>
+        <item quantity="other">%d EN ATTENTE</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">HORS LIGNE · %d EN ATTENTE</item>
+        <item quantity="many">HORS LIGNE · %d EN ATTENTE</item>
+        <item quantity="other">HORS LIGNE · %d EN ATTENTE</item>
+    </plurals>
+    <string name="time_to_undo">Temps pour annuler</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d seconde</item>
+        <item quantity="many">%d secondes</item>
+        <item quantity="other">%d secondes</item>
+    </plurals>
+    <string name="signature_edited">Modifiée</string>
+    <string name="reset_to_saved_signature">Rétablir la signature enregistrée</string>
+    <string name="draft_deleted_elsewhere">Ce brouillon a été supprimé depuis un autre appareil. Continuez à écrire pour l’enregistrer comme nouveau brouillon.</string>
+    <string name="draft_sent_elsewhere">Ce message a déjà été envoyé depuis un autre appareil. Continuez à écrire pour enregistrer vos modifications comme nouveau brouillon.</string>
+</resources>

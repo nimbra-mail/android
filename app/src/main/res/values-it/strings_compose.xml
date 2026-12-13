@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Nuovo messaggio</string>
+    <string name="compose_title_reply">Rispondi</string>
+    <string name="compose_title_forward">Inoltra</string>
+    <string name="compose_title_draft">Bozza</string>
+    <string name="send">Invia</string>
+    <string name="compose_from">Da</string>
+    <string name="compose_from_hint">Sceglie l’indirizzo da cui viene inviato</string>
+    <string name="compose_to">A</string>
+    <string name="compose_cc">Cc</string>
+    <string name="compose_bcc">Ccn</string>
+    <string name="compose_subject">Oggetto</string>
+    <string name="compose_cc_bcc">Cc Ccn</string>
+    <string name="show_cc_and_bcc">Mostra Cc e Ccn</string>
+    <string name="hide_cc_and_bcc">Nascondi Cc e Ccn</string>
+    <string name="remove_named">Rimuovi %1$s</string>
+    <string name="remove">Rimuovi</string>
+    <string name="suggestions">Suggerimenti</string>
+    <string name="add_signature">Aggiungi firma</string>
+    <string name="show_the_quoted_message">Mostra il messaggio citato</string>
+    <string name="signature">Firma</string>
+    <string name="save_this_draft">Salvare questa bozza?</string>
+    <string name="save_draft">Salva bozza</string>
+    <string name="delete_draft">Elimina bozza</string>
+    <string name="keep_writing">Continua a scrivere</string>
+    <string name="attach">Allega</string>
+    <string name="photos">Foto</string>
+    <string name="files">File</string>
+    <string name="bold">Grassetto</string>
+    <string name="italic">Corsivo</string>
+    <string name="underline">Sottolineato</string>
+    <string name="bulleted_list">Elenco puntato</string>
+    <string name="link">Link</string>
+    <string name="send_later">Invia più tardi</string>
+    <string name="link_hint">Incolla o scrivi un link. Un indirizzo diventa un link email.</string>
+    <string name="remove_link">Rimuovi link</string>
+    <string name="add">Aggiungi</string>
+    <string name="photo">Foto</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d file</item>
+        <item quantity="many">%d file</item>
+        <item quantity="other">%d file</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d file · %2$s di 25 MB</item>
+        <item quantity="many">%1$d file · %2$s di 25 MB</item>
+        <item quantity="other">%1$d file · %2$s di 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">Gli allegati possono essere al massimo 25 MB in totale.</string>
+    <string name="no_signature">Nessuna firma</string>
+    <string name="send_later_in_an_hour">Tra un’ora</string>
+    <string name="send_later_this_evening">Stasera</string>
+    <string name="send_later_tomorrow_morning">Domattina</string>
+    <string name="send_later_monday_morning">Lunedì mattina</string>
+    <string name="send_at">Invia alle</string>
+    <string name="send_later_note">Nimbra lo invia da questo telefono a quell’ora, o appena può farlo dopo. Fino ad allora resta in Bozze.</string>
+    <string name="not_sent_because">Non inviato: %1$s</string>
+    <string name="sending">Invio…</string>
+    <string name="message_sent">Messaggio inviato.</string>
+    <string name="offline_sent_when_back">Sei offline. Verrà inviato quando torni online.</string>
+    <string name="offline_keep_open">Sei offline. Tieni Nimbra aperto finché non viene inviato: non può essere salvato su questo telefono.</string>
+    <string name="may_already_be_sent">%1$s potrebbe essere già stato inviato: controlla Inviati prima di inviarlo di nuovo.</string>
+    <string name="was_not_sent">%1$s non è stato inviato.</string>
+    <string name="not_sent_signed_out">%1$s non è stato inviato: il suo account è stato disconnesso. Accedi di nuovo per inviarlo.</string>
+    <string name="sent_which_was_waiting">%1$s, che era in attesa, è stato inviato.</string>
+    <string name="still_being_written">%1$s era ancora in scrittura quando Nimbra si è chiuso.</string>
+    <string name="quit_before_keeping">%1$s doveva essere inviato più tardi, e Nimbra si è chiuso prima di salvarlo.</string>
+    <string name="it_is_in_drafts">È in Bozze.</string>
+    <string name="it_is_kept_here">È salvato su questo telefono.</string>
+    <string name="back_online_may_be_sent">Di nuovo online. %1$s potrebbe essere già stato inviato: controlla Inviati.</string>
+    <string name="back_online_not_sent">Di nuovo online. Impossibile inviare %1$s.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Di nuovo online. È stato inviato %d messaggio in attesa.</item>
+        <item quantity="many">Di nuovo online. Sono stati inviati %d messaggi in attesa.</item>
+        <item quantity="other">Di nuovo online. Sono stati inviati %d messaggi in attesa.</item>
+    </plurals>
+    <string name="back_online">Di nuovo online.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">È stato inviato %d messaggio programmato.</item>
+        <item quantity="many">Sono stati inviati %d messaggi programmati.</item>
+        <item quantity="other">Sono stati inviati %d messaggi programmati.</item>
+    </plurals>
+    <string name="scheduled_for">Programmato per %1$s.</string>
+    <string name="draft_gone">Quella bozza non è più in Gmail.</string>
+    <string name="finish_writing_first">Finisci o chiudi ciò che stai scrivendo, poi tocca di nuovo Annulla iscrizione.</string>
+    <string name="a_message">Un messaggio</string>
+    <string name="quoted_subject">«%1$s»</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">%d IN ATTESA</item>
+        <item quantity="many">%d IN ATTESA</item>
+        <item quantity="other">%d IN ATTESA</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">OFFLINE · %d IN ATTESA</item>
+        <item quantity="many">OFFLINE · %d IN ATTESA</item>
+        <item quantity="other">OFFLINE · %d IN ATTESA</item>
+    </plurals>
+    <string name="time_to_undo">Tempo per annullare</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d secondo</item>
+        <item quantity="many">%d secondi</item>
+        <item quantity="other">%d secondi</item>
+    </plurals>
+    <string name="signature_edited">Modificata</string>
+    <string name="reset_to_saved_signature">Ripristina la firma salvata</string>
+    <string name="draft_deleted_elsewhere">Questa bozza è stata eliminata da un altro dispositivo. Continua a scrivere per salvarla come nuova bozza.</string>
+    <string name="draft_sent_elsewhere">Questo messaggio è già stato inviato da un altro dispositivo. Continua a scrivere per salvare le modifiche come nuova bozza.</string>
+</resources>

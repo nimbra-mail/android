@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Kuka ürítése</string>
+    <string name="empty_spam">Spam ürítése</string>
+    <string name="empty_trash_question">Üríti a Kukát?</string>
+    <string name="empty_spam_question">Üríti a Spam mappát?</string>
+    <string name="empty_trash_message">A Kukában lévő összes üzenet véglegesen törlődik a szerverről. Ez nem vonható vissza.</string>
+    <string name="empty_spam_message">A Spam mappában lévő összes üzenet véglegesen törlődik a szerverről. Ez nem vonható vissza.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">A Kukában lévő összes üzenet véglegesen törlődik a szerverről, mind a(z) %1$d fiókban. Ez nem vonható vissza.</item>
+        <item quantity="other">A Kukában lévő összes üzenet véglegesen törlődik a szerverről, mind a(z) %1$d fiókban. Ez nem vonható vissza.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">A Spam mappában lévő összes üzenet véglegesen törlődik a szerverről, mind a(z) %1$d fiókban. Ez nem vonható vissza.</item>
+        <item quantity="other">A Spam mappában lévő összes üzenet véglegesen törlődik a szerverről, mind a(z) %1$d fiókban. Ez nem vonható vissza.</item>
+    </plurals>
+    <string name="emptying_bin">Ürítés: %1$s…</string>
+    <string name="bin_already_empty">Már üres volt: %1$s.</string>
+    <string name="bin_not_emptied">Nem sikerült üríteni: %1$s</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">%1$d üzenet véglegesen törölve innen: %2$s.</item>
+        <item quantity="other">%1$d üzenet véglegesen törölve innen: %2$s.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Forbind din indbakke</string>
+    <string name="connect_your_inbox_word">indbakke</string>
+    <string name="welcome_subtitle">Nimbra logger ind hos din udbyder. Din mail bliver på denne telefon, krypteret.</string>
+    <string name="continue_with_google">Fortsæt med Google</string>
+    <string name="continue_with_microsoft">Fortsæt med Microsoft</string>
+    <string name="use_another_address">Brug en anden adresse</string>
+    <string name="private_by_default">Privat som standard. Ingen reklamer, ingen sporing.</string>
+    <string name="inbox">Indbakke</string>
+    <string name="split_primary">Primær</string>
+    <string name="split_updates">Opdateringer</string>
+    <string name="split_promotions">Kampagner</string>
+    <string name="split_social">Socialt</string>
+    <string name="yesterday">I går</string>
+    <string name="unread">Ulæste</string>
+    <string name="unknown_sender">Ukendt afsender</string>
+    <string name="no_subject">(intet emne)</string>
+    <string name="back">Tilbage</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Logget ud</string>
+    <string name="error_title_not_configured">Login er ikke sat op</string>
+    <string name="error_title_offline">Du er offline</string>
+    <string name="error_title_failed">Det virkede ikke</string>
+    <string name="error_signed_out">Kontoen blev logget ud. Log ind igen for at blive ved med at få mail.</string>
+    <string name="error_offline">Du er offline. Nimbra viser det, der er på denne telefon, og indhenter resten, når du er tilbage.</string>
+    <string name="error_not_found">Den findes ikke længere.</string>
+    <string name="error_history_expired">Postkassen hentes igen.</string>
+    <string name="error_needs_full_access">Permanent sletning kræver én tilladelse mere fra Google.</string>
+    <string name="error_busy">Din mailtjeneste har travlt lige nu. Prøv igen om et minut.</string>
+    <string name="error_secret_store">Nimbra kunne ikke læse sit sikre lager. Lås din telefon op, og prøv igen.</string>
+    <string name="error_needs_consent">Log ind på denne konto igen for at få ny mail, så snart den kommer.</string>
+    <string name="error_unsupported">Denne konto kan ikke gøre det.</string>
+    <string name="error_failed">Noget gik galt. Prøv igen.</string>
+    <string name="sign_in_google_not_set_up">Login med Google er ikke sat op i denne version af Nimbra.</string>
+    <string name="sign_in_microsoft_not_set_up">Login med Microsoft er ikke sat op i denne version af Nimbra.</string>
+    <string name="sign_in_page_failed">Loginsiden kunne ikke åbnes. Prøv igen.</string>
+    <string name="still_opening">Nimbra er stadig ved at åbne. Prøv igen.</string>
+</resources>

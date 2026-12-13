@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select">選取</string>
+    <string name="select_conversations">選取對話</string>
+    <plurals name="selected_count">
+        <item quantity="other">已選取 %d 個</item>
+    </plurals>
+    <string name="select_all">全選</string>
+    <string name="deselect_all">取消全選</string>
+    <string name="selection_actions">對所選對話執行的動作</string>
+    <string name="progress">進度</string>
+    <plurals name="delete_many_forever_title">
+        <item quantity="other">要永久刪除 %d 個對話嗎？</item>
+    </plurals>
+    <string name="delete_many_forever_message">它們會從伺服器上永久刪除。此動作無法還原。</string>
+    <plurals name="selected_the_first">
+        <item quantity="other">已選取前 %d 個。</item>
+    </plurals>
+    <plurals name="bulk_undoing">
+        <item quantity="other">正在還原 %d 個…</item>
+    </plurals>
+    <plurals name="bulk_marking_done">
+        <item quantity="other">正在將 %d 個標示為完成…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_trash">
+        <item quantity="other">正在將 %d 個移到垃圾桶…</item>
+    </plurals>
+    <plurals name="bulk_reporting_spam">
+        <item quantity="other">正在將 %d 個回報為垃圾郵件…</item>
+    </plurals>
+    <plurals name="bulk_marking_read">
+        <item quantity="other">正在將 %d 個標示為已讀…</item>
+    </plurals>
+    <plurals name="bulk_marking_unread">
+        <item quantity="other">正在將 %d 個標示為未讀…</item>
+    </plurals>
+    <plurals name="bulk_starring">
+        <item quantity="other">正在為 %d 個加上星號…</item>
+    </plurals>
+    <plurals name="bulk_unstarring">
+        <item quantity="other">正在為 %d 個取消星號…</item>
+    </plurals>
+    <plurals name="bulk_restoring">
+        <item quantity="other">正在復原 %d 個…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_inbox">
+        <item quantity="other">正在將 %d 個移到收件匣…</item>
+    </plurals>
+    <plurals name="bulk_labelling">
+        <item quantity="other">正在為 %1$d 個加上標籤「%2$s」…</item>
+    </plurals>
+    <plurals name="bulk_unlabelling">
+        <item quantity="other">正在從 %1$d 個移除「%2$s」…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_label">
+        <item quantity="other">正在將 %1$d 個移到「%2$s」…</item>
+    </plurals>
+    <plurals name="bulk_snoozing">
+        <item quantity="other">正在延後 %d 個…</item>
+    </plurals>
+    <plurals name="bulk_marked_done">
+        <item quantity="other">已將 %d 個標示為完成</item>
+    </plurals>
+    <plurals name="bulk_moved_to_trash">
+        <item quantity="other">已將 %d 個移到垃圾桶</item>
+    </plurals>
+    <plurals name="bulk_reported_spam">
+        <item quantity="other">已將 %d 個回報為垃圾郵件</item>
+    </plurals>
+    <plurals name="bulk_marked_read">
+        <item quantity="other">已將 %d 個標示為已讀</item>
+    </plurals>
+    <plurals name="bulk_marked_unread">
+        <item quantity="other">已將 %d 個標示為未讀</item>
+    </plurals>
+    <plurals name="bulk_starred">
+        <item quantity="other">已為 %d 個加上星號</item>
+    </plurals>
+    <plurals name="bulk_unstarred">
+        <item quantity="other">已為 %d 個取消星號</item>
+    </plurals>
+    <plurals name="bulk_restored">
+        <item quantity="other">已復原 %d 個</item>
+    </plurals>
+    <plurals name="bulk_moved_to_inbox">
+        <item quantity="other">已將 %d 個移到收件匣</item>
+    </plurals>
+    <plurals name="bulk_labelled">
+        <item quantity="other">已為 %1$d 個加上標籤「%2$s」</item>
+    </plurals>
+    <plurals name="bulk_unlabelled">
+        <item quantity="other">已從 %1$d 個移除「%2$s」</item>
+    </plurals>
+    <plurals name="bulk_moved_to_label">
+        <item quantity="other">已將 %1$d 個移到「%2$s」</item>
+    </plurals>
+    <plurals name="bulk_reminders">
+        <item quantity="other">已設定 %1$d 個提醒：如果沒人回覆，會在 %2$s 提醒</item>
+    </plurals>
+    <plurals name="bulk_snoozed">
+        <item quantity="other">已將 %1$d 個延後至 %2$s</item>
+    </plurals>
+    <string name="bulk_undone">已還原</string>
+    <plurals name="bulk_undone_count">
+        <item quantity="other">已還原 %d 個</item>
+    </plurals>
+    <plurals name="bulk_stopped">
+        <item quantity="other">已在寄出前停止 %d 個</item>
+    </plurals>
+    <plurals name="bulk_refused">
+        <item quantity="other">%1$d 個無法更改：%2$s</item>
+    </plurals>
+    <plurals name="bulk_deleted_forever">
+        <item quantity="other">已永久刪除 %d 個</item>
+    </plurals>
+    <plurals name="conversations_count">
+        <item quantity="other">%d 個對話</item>
+    </plurals>
+</resources>

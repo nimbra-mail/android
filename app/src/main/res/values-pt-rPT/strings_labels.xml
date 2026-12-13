@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Etiquetas</string>
+    <string name="move_to">Mover para</string>
+    <string name="no_labels_yet">Ainda não há etiquetas.</string>
+    <string name="nowhere_to_move">Ainda não há para onde mover isto.</string>
+    <string name="new_label">Nova etiqueta</string>
+    <string name="new_folder">Nova pasta</string>
+    <string name="labels_belong_to">As etiquetas pertencem a %1$s. Use “Pai/Filho” para colocar uma dentro de outra.</string>
+    <string name="folders_belong_to">As pastas pertencem a %1$s. Use “Pai/Filho” para colocar uma dentro de outra.</string>
+    <string name="edit_label">Editar etiqueta</string>
+    <string name="edit_folder">Editar pasta</string>
+    <string name="label_name">Nome da etiqueta</string>
+    <string name="folder_name">Nome da pasta</string>
+    <string name="nest_under_header">COLOCAR DENTRO DE</string>
+    <string name="top_level">Nível superior</string>
+    <string name="cancel">Cancelar</string>
+    <string name="create">Criar</string>
+    <string name="save">Guardar</string>
+    <string name="label_in">Em %1$s</string>
+    <string name="renamed_in_gmail">O nome e a localização também mudam no Gmail.</string>
+    <string name="renamed_on_server">O nome e a localização também mudam no servidor de e-mail.</string>
+    <string name="label_inside_moves">%1$s, a etiqueta dentro dela, vai com ela, com tudo o que contém. %2$s</string>
+    <string name="folder_inside_moves">%1$s, a pasta dentro dela, vai com ela, com tudo o que contém. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">A etiqueta dentro dela vai com ela, com tudo o que contém. %1$d</item>
+        <item quantity="many">As %1$d etiquetas dentro dela vão com ela, com tudo o que contêm. %2$s</item>
+        <item quantity="other">As %1$d etiquetas dentro dela vão com ela, com tudo o que contêm. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">A pasta dentro dela vai com ela, com tudo o que contém. %1$d</item>
+        <item quantity="many">As %1$d pastas dentro dela vão com ela, com tudo o que contêm. %2$s</item>
+        <item quantity="other">As %1$d pastas dentro dela vão com ela, com tudo o que contêm. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Também criada no Gmail.</string>
+    <string name="made_on_server">Também criada no seu servidor de e-mail.</string>
+    <string name="made_in_gmail_inside">Também criada no Gmail, dentro de %1$s.</string>
+    <string name="made_on_server_inside">Também criada no seu servidor de e-mail, dentro de %1$s.</string>
+    <string name="goes_on_conversation">É aplicada a esta conversa. %1$s</string>
+    <string name="delete_label_title">Eliminar “%1$s”?</string>
+    <string name="delete_label">Eliminar etiqueta</string>
+    <string name="delete_folder">Eliminar pasta</string>
+    <string name="delete_label_gmail">A etiqueta é removida do Gmail. O correio que a tinha fica onde está.</string>
+    <string name="delete_label_jmap">A etiqueta é removida do seu servidor de e-mail. O e-mail que a tinha fica onde está.</string>
+    <string name="delete_folder_server">A pasta é removida do seu servidor de e-mail. O e-mail que estava nela fica onde está.</string>
+    <string name="label_edit_ellipsis">Editar…</string>
+    <string name="new_label_inside">Nova etiqueta dentro…</string>
+    <string name="new_folder_inside">Nova pasta dentro…</string>
+    <string name="delete_label_ellipsis">Eliminar etiqueta…</string>
+    <string name="delete_folder_ellipsis">Eliminar pasta…</string>
+    <string name="labels_fold_footnote">A seta recolhe as etiquetas dentro de uma etiqueta. Mantenha premida uma etiqueta para a editar, a colocar dentro de outra ou criar uma dentro dela.</string>
+    <string name="folders_fold_footnote">A seta recolhe as pastas dentro de uma pasta. Mantenha premida uma pasta para a editar, a colocar dentro de outra ou criar uma dentro dela.</string>
+    <string name="labels_hold_footnote">Mantenha premida uma etiqueta para a editar, a colocar dentro de outra ou criar uma dentro dela.</string>
+    <string name="folders_hold_footnote">Mantenha premida uma pasta para a editar, a colocar dentro de outra ou criar uma dentro dela.</string>
+    <string name="label_folded">Recolhida</string>
+    <string name="label_open">Abrir</string>
+    <string name="label_fold">Recolher</string>
+    <string name="label_unfold">Expandir</string>
+    <string name="label_created">“%1$s” criada.</string>
+    <string name="moved_to_label">Movida para “%1$s”.</string>
+    <string name="label_deleted">Etiqueta eliminada. O e-mail que a tinha continua lá.</string>
+    <string name="folder_deleted">Pasta eliminada. O e-mail que estava nela continua lá.</string>
+    <string name="undo">Desfazer</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Konti</string>
+    <string name="all_inboxes">Alle indbakker</string>
+    <string name="add_account">Tilføj konto</string>
+    <string name="settings">Indstillinger</string>
+    <string name="more">Mere</string>
+    <string name="show">Vis</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_unread">Ulæste</string>
+    <string name="offline_overline">OFFLINE</string>
+    <string name="no_unread_mail">Ingen ulæst mail</string>
+    <string name="loading_mail">Indlæser mail</string>
+    <string name="pull_to_check_mail">Træk for at hente mail</string>
+    <string name="release_to_check_mail">Slip for at hente mail</string>
+    <string name="checking_mail">Henter mail</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d ny</item>
+        <item quantity="other">%1$d nye</item>
+    </plurals>
+    <string name="up_to_date">Opdateret</string>
+    <string name="group_starred">STJERNEMARKERET</string>
+    <string name="group_everything_else">ALT ANDET</string>
+</resources>

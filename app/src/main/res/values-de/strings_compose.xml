@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Neue E-Mail</string>
+    <string name="compose_title_reply">Antworten</string>
+    <string name="compose_title_forward">Weiterleiten</string>
+    <string name="compose_title_draft">Entwurf</string>
+    <string name="send">Senden</string>
+    <string name="compose_from">Von</string>
+    <string name="compose_from_hint">Wählt die Absenderadresse</string>
+    <string name="compose_to">An</string>
+    <string name="compose_cc">Cc</string>
+    <string name="compose_bcc">Bcc</string>
+    <string name="compose_subject">Betreff</string>
+    <string name="compose_cc_bcc">Cc Bcc</string>
+    <string name="show_cc_and_bcc">Cc und Bcc einblenden</string>
+    <string name="hide_cc_and_bcc">Cc und Bcc ausblenden</string>
+    <string name="remove_named">%1$s entfernen</string>
+    <string name="remove">Entfernen</string>
+    <string name="suggestions">Vorschläge</string>
+    <string name="add_signature">Signatur hinzufügen</string>
+    <string name="show_the_quoted_message">Zitierte Nachricht zeigen</string>
+    <string name="signature">Signatur</string>
+    <string name="save_this_draft">Entwurf speichern?</string>
+    <string name="save_draft">Entwurf speichern</string>
+    <string name="delete_draft">Entwurf löschen</string>
+    <string name="keep_writing">Weiterschreiben</string>
+    <string name="attach">Anhängen</string>
+    <string name="photos">Fotos</string>
+    <string name="files">Dateien</string>
+    <string name="bold">Fett</string>
+    <string name="italic">Kursiv</string>
+    <string name="underline">Unterstrichen</string>
+    <string name="bulleted_list">Aufzählung</string>
+    <string name="link">Link</string>
+    <string name="send_later">Später senden</string>
+    <string name="link_hint">Füge einen Link ein oder tippe ihn. Aus einer Adresse wird ein Mail-Link.</string>
+    <string name="remove_link">Link entfernen</string>
+    <string name="add">Hinzufügen</string>
+    <string name="photo">Foto</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d Datei</item>
+        <item quantity="other">%d Dateien</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d Datei · %2$s von 25 MB</item>
+        <item quantity="other">%1$d Dateien · %2$s von 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">Anhänge dürfen insgesamt 25 MB groß sein.</string>
+    <string name="no_signature">Keine Signatur</string>
+    <string name="send_later_in_an_hour">In einer Stunde</string>
+    <string name="send_later_this_evening">Heute Abend</string>
+    <string name="send_later_tomorrow_morning">Morgen früh</string>
+    <string name="send_later_monday_morning">Montag früh</string>
+    <string name="send_at">Senden um</string>
+    <string name="send_later_note">Nimbra sendet sie zu diesem Zeitpunkt von diesem Smartphone, oder sobald es danach laufen kann. Bis dahin wartet sie in den Entwürfen.</string>
+    <string name="not_sent_because">Nicht gesendet: %1$s</string>
+    <string name="sending">Wird gesendet …</string>
+    <string name="message_sent">Nachricht gesendet.</string>
+    <string name="offline_sent_when_back">Du bist offline. Die Nachricht wird gesendet, sobald du wieder online bist.</string>
+    <string name="offline_keep_open">Du bist offline. Lass Nimbra geöffnet, bis die Nachricht gesendet ist: Sie kann nicht auf diesem Smartphone behalten werden.</string>
+    <string name="may_already_be_sent">%1$s wurde eventuell schon gesendet: Sieh in Gesendet nach, bevor du sie erneut sendest.</string>
+    <string name="was_not_sent">%1$s wurde nicht gesendet.</string>
+    <string name="not_sent_signed_out">%1$s wurde nicht gesendet: Ihr Konto wurde abgemeldet. Melde dich erneut an, um sie zu senden.</string>
+    <string name="sent_which_was_waiting">%1$s gesendet, die gewartet hat.</string>
+    <string name="still_being_written">%1$s wurde noch geschrieben, als Nimbra beendet wurde.</string>
+    <string name="quit_before_keeping">%1$s sollte später gesendet werden, aber Nimbra wurde beendet, bevor die Nachricht gespeichert war.</string>
+    <string name="it_is_in_drafts">Sie liegt in den Entwürfen.</string>
+    <string name="it_is_kept_here">Sie wird auf diesem Smartphone behalten.</string>
+    <string name="back_online_may_be_sent">Wieder online. %1$s wurde eventuell schon gesendet: Sieh in Gesendet nach.</string>
+    <string name="back_online_not_sent">Wieder online. %1$s konnte nicht gesendet werden.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Wieder online. %d wartende Nachricht wurde gesendet.</item>
+        <item quantity="other">Wieder online. %d wartende Nachrichten wurden gesendet.</item>
+    </plurals>
+    <string name="back_online">Wieder online.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">%d geplante Nachricht wurde gesendet.</item>
+        <item quantity="other">%d geplante Nachrichten wurden gesendet.</item>
+    </plurals>
+    <string name="scheduled_for">Geplant für %1$s.</string>
+    <string name="draft_gone">Dieser Entwurf ist nicht mehr in Gmail.</string>
+    <string name="finish_writing_first">Beende oder schließe, was du gerade schreibst, und tippe dann erneut auf Abbestellen.</string>
+    <string name="a_message">Eine Nachricht</string>
+    <string name="quoted_subject">„%1$s“</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">%d WARTEND</item>
+        <item quantity="other">%d WARTEND</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">OFFLINE · %d WARTEND</item>
+        <item quantity="other">OFFLINE · %d WARTEND</item>
+    </plurals>
+    <string name="time_to_undo">Zeit zum Rückgängigmachen</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d Sekunde</item>
+        <item quantity="other">%d Sekunden</item>
+    </plurals>
+    <string name="signature_edited">Bearbeitet</string>
+    <string name="reset_to_saved_signature">Gespeicherte Signatur wiederherstellen</string>
+    <string name="draft_deleted_elsewhere">Dieser Entwurf wurde auf einem anderen Gerät gelöscht. Schreib weiter, um ihn als neuen Entwurf zu speichern.</string>
+    <string name="draft_sent_elsewhere">Diese Nachricht wurde bereits von einem anderen Gerät gesendet. Schreib weiter, um deine Änderungen als neuen Entwurf zu speichern.</string>
+</resources>

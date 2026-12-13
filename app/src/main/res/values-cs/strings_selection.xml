@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select">Vybrat</string>
+    <string name="select_conversations">Vybrat konverzace</string>
+    <plurals name="selected_count">
+        <item quantity="one">Vybráno: %d</item>
+        <item quantity="few">Vybráno: %d</item>
+        <item quantity="many">Vybráno: %d</item>
+        <item quantity="other">Vybráno: %d</item>
+    </plurals>
+    <string name="select_all">Vybrat vše</string>
+    <string name="deselect_all">Zrušit výběr</string>
+    <string name="selection_actions">Akce s vybranými konverzacemi</string>
+    <string name="progress">Průběh</string>
+    <plurals name="delete_many_forever_title">
+        <item quantity="one">Smazat %d navždy?</item>
+        <item quantity="few">Smazat %d navždy?</item>
+        <item quantity="many">Smazat %d navždy?</item>
+        <item quantity="other">Smazat %d navždy?</item>
+    </plurals>
+    <string name="delete_many_forever_message">Ze serveru se smažou natrvalo. Tuto akci nelze vrátit.</string>
+    <plurals name="selected_the_first">
+        <item quantity="one">Vybrána první %d konverzace.</item>
+        <item quantity="few">Vybrány první %d konverzace.</item>
+        <item quantity="many">Vybráno prvních %d konverzace.</item>
+        <item quantity="other">Vybráno prvních %d konverzací.</item>
+    </plurals>
+    <plurals name="bulk_undoing">
+        <item quantity="one">Vracení zpět: %d…</item>
+        <item quantity="few">Vracení zpět: %d…</item>
+        <item quantity="many">Vracení zpět: %d…</item>
+        <item quantity="other">Vracení zpět: %d…</item>
+    </plurals>
+    <plurals name="bulk_marking_done">
+        <item quantity="one">Označování jako hotové: %d…</item>
+        <item quantity="few">Označování jako hotové: %d…</item>
+        <item quantity="many">Označování jako hotové: %d…</item>
+        <item quantity="other">Označování jako hotové: %d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_trash">
+        <item quantity="one">Přesouvání do koše: %d…</item>
+        <item quantity="few">Přesouvání do koše: %d…</item>
+        <item quantity="many">Přesouvání do koše: %d…</item>
+        <item quantity="other">Přesouvání do koše: %d…</item>
+    </plurals>
+    <plurals name="bulk_reporting_spam">
+        <item quantity="one">Nahlašování jako spam: %d…</item>
+        <item quantity="few">Nahlašování jako spam: %d…</item>
+        <item quantity="many">Nahlašování jako spam: %d…</item>
+        <item quantity="other">Nahlašování jako spam: %d…</item>
+    </plurals>
+    <plurals name="bulk_marking_read">
+        <item quantity="one">Označování jako přečtené: %d…</item>
+        <item quantity="few">Označování jako přečtené: %d…</item>
+        <item quantity="many">Označování jako přečtené: %d…</item>
+        <item quantity="other">Označování jako přečtené: %d…</item>
+    </plurals>
+    <plurals name="bulk_marking_unread">
+        <item quantity="one">Označování jako nepřečtené: %d…</item>
+        <item quantity="few">Označování jako nepřečtené: %d…</item>
+        <item quantity="many">Označování jako nepřečtené: %d…</item>
+        <item quantity="other">Označování jako nepřečtené: %d…</item>
+    </plurals>
+    <plurals name="bulk_starring">
+        <item quantity="one">Označování hvězdičkou: %d…</item>
+        <item quantity="few">Označování hvězdičkou: %d…</item>
+        <item quantity="many">Označování hvězdičkou: %d…</item>
+        <item quantity="other">Označování hvězdičkou: %d…</item>
+    </plurals>
+    <plurals name="bulk_unstarring">
+        <item quantity="one">Odebírání hvězdičky: %d…</item>
+        <item quantity="few">Odebírání hvězdičky: %d…</item>
+        <item quantity="many">Odebírání hvězdičky: %d…</item>
+        <item quantity="other">Odebírání hvězdičky: %d…</item>
+    </plurals>
+    <plurals name="bulk_restoring">
+        <item quantity="one">Obnovování: %d…</item>
+        <item quantity="few">Obnovování: %d…</item>
+        <item quantity="many">Obnovování: %d…</item>
+        <item quantity="other">Obnovování: %d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_inbox">
+        <item quantity="one">Přesouvání do doručené pošty: %d…</item>
+        <item quantity="few">Přesouvání do doručené pošty: %d…</item>
+        <item quantity="many">Přesouvání do doručené pošty: %d…</item>
+        <item quantity="other">Přesouvání do doručené pošty: %d…</item>
+    </plurals>
+    <plurals name="bulk_labelling">
+        <item quantity="one">Přidávání štítku „%2$s“: %1$d…</item>
+        <item quantity="few">Přidávání štítku „%2$s“: %1$d…</item>
+        <item quantity="many">Přidávání štítku „%2$s“: %1$d…</item>
+        <item quantity="other">Přidávání štítku „%2$s“: %1$d…</item>
+    </plurals>
+    <plurals name="bulk_unlabelling">
+        <item quantity="one">Odebírání štítku „%2$s“: %1$d…</item>
+        <item quantity="few">Odebírání štítku „%2$s“: %1$d…</item>
+        <item quantity="many">Odebírání štítku „%2$s“: %1$d…</item>
+        <item quantity="other">Odebírání štítku „%2$s“: %1$d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_label">
+        <item quantity="one">Přesouvání do „%2$s“: %1$d…</item>
+        <item quantity="few">Přesouvání do „%2$s“: %1$d…</item>
+        <item quantity="many">Přesouvání do „%2$s“: %1$d…</item>
+        <item quantity="other">Přesouvání do „%2$s“: %1$d…</item>
+    </plurals>
+    <plurals name="bulk_snoozing">
+        <item quantity="one">Odkládání: %d…</item>
+        <item quantity="few">Odkládání: %d…</item>
+        <item quantity="many">Odkládání: %d…</item>
+        <item quantity="other">Odkládání: %d…</item>
+    </plurals>
+    <plurals name="bulk_marked_done">
+        <item quantity="one">Označeno jako hotové: %d</item>
+        <item quantity="few">Označeno jako hotové: %d</item>
+        <item quantity="many">Označeno jako hotové: %d</item>
+        <item quantity="other">Označeno jako hotové: %d</item>
+    </plurals>
+    <plurals name="bulk_moved_to_trash">
+        <item quantity="one">Přesunuto do koše: %d</item>
+        <item quantity="few">Přesunuto do koše: %d</item>
+        <item quantity="many">Přesunuto do koše: %d</item>
+        <item quantity="other">Přesunuto do koše: %d</item>
+    </plurals>
+    <plurals name="bulk_reported_spam">
+        <item quantity="one">Nahlášeno jako spam: %d</item>
+        <item quantity="few">Nahlášeno jako spam: %d</item>
+        <item quantity="many">Nahlášeno jako spam: %d</item>
+        <item quantity="other">Nahlášeno jako spam: %d</item>
+    </plurals>
+    <plurals name="bulk_marked_read">
+        <item quantity="one">Označeno jako přečtené: %d</item>
+        <item quantity="few">Označeno jako přečtené: %d</item>
+        <item quantity="many">Označeno jako přečtené: %d</item>
+        <item quantity="other">Označeno jako přečtené: %d</item>
+    </plurals>
+    <plurals name="bulk_marked_unread">
+        <item quantity="one">Označeno jako nepřečtené: %d</item>
+        <item quantity="few">Označeno jako nepřečtené: %d</item>
+        <item quantity="many">Označeno jako nepřečtené: %d</item>
+        <item quantity="other">Označeno jako nepřečtené: %d</item>
+    </plurals>
+    <plurals name="bulk_starred">
+        <item quantity="one">Označeno hvězdičkou: %d</item>
+        <item quantity="few">Označeno hvězdičkou: %d</item>
+        <item quantity="many">Označeno hvězdičkou: %d</item>
+        <item quantity="other">Označeno hvězdičkou: %d</item>
+    </plurals>
+    <plurals name="bulk_unstarred">
+        <item quantity="one">Hvězdička odebrána: %d</item>
+        <item quantity="few">Hvězdička odebrána: %d</item>
+        <item quantity="many">Hvězdička odebrána: %d</item>
+        <item quantity="other">Hvězdička odebrána: %d</item>
+    </plurals>
+    <plurals name="bulk_restored">
+        <item quantity="one">Obnoveno: %d</item>
+        <item quantity="few">Obnoveno: %d</item>
+        <item quantity="many">Obnoveno: %d</item>
+        <item quantity="other">Obnoveno: %d</item>
+    </plurals>
+    <plurals name="bulk_moved_to_inbox">
+        <item quantity="one">Přesunuto do doručené pošty: %d</item>
+        <item quantity="few">Přesunuto do doručené pošty: %d</item>
+        <item quantity="many">Přesunuto do doručené pošty: %d</item>
+        <item quantity="other">Přesunuto do doručené pošty: %d</item>
+    </plurals>
+    <plurals name="bulk_labelled">
+        <item quantity="one">Štítek „%2$s“ přidán: %1$d</item>
+        <item quantity="few">Štítek „%2$s“ přidán: %1$d</item>
+        <item quantity="many">Štítek „%2$s“ přidán: %1$d</item>
+        <item quantity="other">Štítek „%2$s“ přidán: %1$d</item>
+    </plurals>
+    <plurals name="bulk_unlabelled">
+        <item quantity="one">Štítek „%2$s“ odebrán: %1$d</item>
+        <item quantity="few">Štítek „%2$s“ odebrán: %1$d</item>
+        <item quantity="many">Štítek „%2$s“ odebrán: %1$d</item>
+        <item quantity="other">Štítek „%2$s“ odebrán: %1$d</item>
+    </plurals>
+    <plurals name="bulk_moved_to_label">
+        <item quantity="one">Přesunuto do „%2$s“: %1$d</item>
+        <item quantity="few">Přesunuto do „%2$s“: %1$d</item>
+        <item quantity="many">Přesunuto do „%2$s“: %1$d</item>
+        <item quantity="other">Přesunuto do „%2$s“: %1$d</item>
+    </plurals>
+    <plurals name="bulk_reminders">
+        <item quantity="one">%1$d připomenutí na %2$s, pokud nikdo neodpoví</item>
+        <item quantity="few">%1$d připomenutí na %2$s, pokud nikdo neodpoví</item>
+        <item quantity="many">%1$d připomenutí na %2$s, pokud nikdo neodpoví</item>
+        <item quantity="other">%1$d připomenutí na %2$s, pokud nikdo neodpoví</item>
+    </plurals>
+    <plurals name="bulk_snoozed">
+        <item quantity="one">Odloženo do %2$s: %1$d</item>
+        <item quantity="few">Odloženo do %2$s: %1$d</item>
+        <item quantity="many">Odloženo do %2$s: %1$d</item>
+        <item quantity="other">Odloženo do %2$s: %1$d</item>
+    </plurals>
+    <string name="bulk_undone">Vráceno zpět</string>
+    <plurals name="bulk_undone_count">
+        <item quantity="one">Vráceno zpět: %d</item>
+        <item quantity="few">Vráceno zpět: %d</item>
+        <item quantity="many">Vráceno zpět: %d</item>
+        <item quantity="other">Vráceno zpět: %d</item>
+    </plurals>
+    <plurals name="bulk_stopped">
+        <item quantity="one">Zastaveno před odesláním: %d</item>
+        <item quantity="few">Zastaveno před odesláním: %d</item>
+        <item quantity="many">Zastaveno před odesláním: %d</item>
+        <item quantity="other">Zastaveno před odesláním: %d</item>
+    </plurals>
+    <plurals name="bulk_refused">
+        <item quantity="one">%1$d konverzaci nešlo změnit: %2$s</item>
+        <item quantity="few">%1$d konverzace nešlo změnit: %2$s</item>
+        <item quantity="many">%1$d konverzace nešlo změnit: %2$s</item>
+        <item quantity="other">%1$d konverzací nešlo změnit: %2$s</item>
+    </plurals>
+    <plurals name="bulk_deleted_forever">
+        <item quantity="one">Smazáno navždy: %d</item>
+        <item quantity="few">Smazáno navždy: %d</item>
+        <item quantity="many">Smazáno navždy: %d</item>
+        <item quantity="other">Smazáno navždy: %d</item>
+    </plurals>
+    <plurals name="conversations_count">
+        <item quantity="one">%d konverzace</item>
+        <item quantity="few">%d konverzace</item>
+        <item quantity="many">%d konverzace</item>
+        <item quantity="other">%d konverzací</item>
+    </plurals>
+</resources>

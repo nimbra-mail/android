@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">메일 검색</string>
+    <string name="search_clear">지우기</string>
+    <string name="search_people_header">사람</string>
+    <string name="search_conversations_header">대화</string>
+    <string name="search_tips_header">검색 팁</string>
+    <string name="searching_gmail">Gmail 검색 중</string>
+    <string name="searching">검색 중</string>
+    <string name="no_results">결과 없음</string>
+    <string name="nothing_matches">“%1$s”와(과) 일치하는 항목이 없습니다.</string>
+    <string name="search_person_hint">이 사람과 주고받은 모든 메일</string>
+    <string name="search_tip_from">특정인이 보낸 메일</string>
+    <string name="search_tip_cc">특정인을 참조한 메일</string>
+    <string name="search_tip_bcc">특정인에게 숨은 참조로 보낸 메일</string>
+    <string name="search_tip_attachment">첨부 파일 있음</string>
+    <string name="search_tip_unread">읽지 않은 메일만</string>
+    <string name="search_tip_week">지난 일주일</string>
+    <string name="trash_and_spam">휴지통 및 스팸</string>
+    <string name="search_trash_and_spam_too">휴지통과 스팸도 검색</string>
+    <string name="related_mail_from">%1$s에게서 받은 메일</string>
+    <string name="related_all_mail_with">%1$s와(과) 주고받은 모든 메일</string>
+    <string name="related_subject">이 제목의 메일</string>
+</resources>

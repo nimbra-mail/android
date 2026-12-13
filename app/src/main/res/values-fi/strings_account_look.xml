@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">NIMI</string>
+    <string name="account_name">Nimi</string>
+    <string name="account_name_footnote">Näkyy Postilaatikoissa ja Asetuksissa verkkotunnuksen sijaan. Ei lähde koskaan viestien mukana.</string>
+    <string name="color_header">VÄRI</string>
+    <string name="account_color_footnote">Värittää Postilaatikoiden valinnan, kun tämä tili on näkyvissä.</string>
+    <string name="label_color_gmail_footnote">Gmail säilyttää värin, joten se näkyy myös siellä.</string>
+    <string name="label_color_here_footnote">Sen väri säilytetään tässä puhelimessa.</string>
+    <string name="color_none">Ei yhtään</string>
+    <string name="color_red">Punainen</string>
+    <string name="color_orange">Oranssi</string>
+    <string name="color_yellow">Keltainen</string>
+    <string name="color_green">Vihreä</string>
+    <string name="color_mint">Minttu</string>
+    <string name="color_teal">Sinivihreä</string>
+    <string name="color_blue">Sininen</string>
+    <string name="color_purple">Violetti</string>
+    <string name="color_pink">Vaaleanpunainen</string>
+    <string name="color_gray">Harmaa</string>
+    <string name="storage_header">TALLENNUSTILA</string>
+    <string name="storage_on_this_phone">Tässä puhelimessa</string>
+    <string name="clear_account_mail">Tyhjennä tilin viestit</string>
+    <string name="clear_account_mail_title">Tyhjennetäänkö tilin viestit?</string>
+    <string name="clear_account_mail_message">Vapauttaa noin %1$s. Tilin viestit pysyvät palvelimella ja ladataan uudelleen tarvittaessa. Tili pysyy kirjautuneena.</string>
+    <string name="clear_account_mail_footnote">Tilin viestit pysyvät palvelimella ja ladataan uudelleen tarvittaessa. Tili pysyy kirjautuneena.</string>
+</resources>

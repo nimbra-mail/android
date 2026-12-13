@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Очистить корзину</string>
+    <string name="empty_spam">Очистить «Спам»</string>
+    <string name="empty_trash_question">Очистить корзину?</string>
+    <string name="empty_spam_question">Очистить «Спам»?</string>
+    <string name="empty_trash_message">Всё в корзине будет удалено с сервера навсегда. Это действие нельзя отменить.</string>
+    <string name="empty_spam_message">Всё в папке «Спам» будет удалено с сервера навсегда. Это действие нельзя отменить.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Всё в корзине будет удалено с сервера навсегда, во всех аккаунтах (%1$d). Это действие нельзя отменить.</item>
+        <item quantity="few">Всё в корзине будет удалено с сервера навсегда, во всех %1$d аккаунтах. Это действие нельзя отменить.</item>
+        <item quantity="many">Всё в корзине будет удалено с сервера навсегда, во всех %1$d аккаунтах. Это действие нельзя отменить.</item>
+        <item quantity="other">Всё в корзине будет удалено с сервера навсегда, во всех аккаунтах (%1$d). Это действие нельзя отменить.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Всё в папке «Спам» будет удалено с сервера навсегда, во всех аккаунтах (%1$d). Это действие нельзя отменить.</item>
+        <item quantity="few">Всё в папке «Спам» будет удалено с сервера навсегда, во всех %1$d аккаунтах. Это действие нельзя отменить.</item>
+        <item quantity="many">Всё в папке «Спам» будет удалено с сервера навсегда, во всех %1$d аккаунтах. Это действие нельзя отменить.</item>
+        <item quantity="other">Всё в папке «Спам» будет удалено с сервера навсегда, во всех аккаунтах (%1$d). Это действие нельзя отменить.</item>
+    </plurals>
+    <string name="emptying_bin">Очистка папки «%1$s»…</string>
+    <string name="bin_already_empty">Папка «%1$s» уже пуста.</string>
+    <string name="bin_not_emptied">Папка «%1$s» не очищена</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">Из папки «%2$s» навсегда удалено %1$d письмо.</item>
+        <item quantity="few">Из папки «%2$s» навсегда удалено %1$d письма.</item>
+        <item quantity="many">Из папки «%2$s» навсегда удалено %1$d писем.</item>
+        <item quantity="other">Из папки «%2$s» навсегда удалено %1$d письма.</item>
+    </plurals>
+</resources>

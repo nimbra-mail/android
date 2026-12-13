@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">邮箱</string>
+    <string name="compose">撰写</string>
+    <string name="search">搜索</string>
+</resources>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select">Vælg</string>
+    <string name="select_conversations">Vælg samtaler</string>
+    <plurals name="selected_count">
+        <item quantity="one">%d valgt</item>
+        <item quantity="other">%d valgt</item>
+    </plurals>
+    <string name="select_all">Vælg alle</string>
+    <string name="deselect_all">Fravælg alle</string>
+    <string name="selection_actions">Handlinger for valgte samtaler</string>
+    <string name="progress">Status</string>
+    <plurals name="delete_many_forever_title">
+        <item quantity="one">Slet %d permanent?</item>
+        <item quantity="other">Slet %d permanent?</item>
+    </plurals>
+    <string name="delete_many_forever_message">De slettes permanent fra serveren. Det kan ikke fortrydes.</string>
+    <plurals name="selected_the_first">
+        <item quantity="one">Den første %d samtale er valgt.</item>
+        <item quantity="other">De første %d samtaler er valgt.</item>
+    </plurals>
+    <plurals name="bulk_undoing">
+        <item quantity="one">Fortryder %d…</item>
+        <item quantity="other">Fortryder %d…</item>
+    </plurals>
+    <plurals name="bulk_marking_done">
+        <item quantity="one">Markerer %d som færdig…</item>
+        <item quantity="other">Markerer %d som færdige…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_trash">
+        <item quantity="one">Flytter %d til papirkurven…</item>
+        <item quantity="other">Flytter %d til papirkurven…</item>
+    </plurals>
+    <plurals name="bulk_reporting_spam">
+        <item quantity="one">Rapporterer %d som spam…</item>
+        <item quantity="other">Rapporterer %d som spam…</item>
+    </plurals>
+    <plurals name="bulk_marking_read">
+        <item quantity="one">Markerer %d som læst…</item>
+        <item quantity="other">Markerer %d som læst…</item>
+    </plurals>
+    <plurals name="bulk_marking_unread">
+        <item quantity="one">Markerer %d som ulæst…</item>
+        <item quantity="other">Markerer %d som ulæst…</item>
+    </plurals>
+    <plurals name="bulk_starring">
+        <item quantity="one">Stjernemarkerer %d…</item>
+        <item quantity="other">Stjernemarkerer %d…</item>
+    </plurals>
+    <plurals name="bulk_unstarring">
+        <item quantity="one">Fjerner stjernen fra %d…</item>
+        <item quantity="other">Fjerner stjernen fra %d…</item>
+    </plurals>
+    <plurals name="bulk_restoring">
+        <item quantity="one">Gendanner %d…</item>
+        <item quantity="other">Gendanner %d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_inbox">
+        <item quantity="one">Flytter %d til indbakken…</item>
+        <item quantity="other">Flytter %d til indbakken…</item>
+    </plurals>
+    <plurals name="bulk_labelling">
+        <item quantity="one">Sætter etiketten “%2$s” på %1$d…</item>
+        <item quantity="other">Sætter etiketten “%2$s” på %1$d…</item>
+    </plurals>
+    <plurals name="bulk_unlabelling">
+        <item quantity="one">Fjerner “%2$s” fra %1$d…</item>
+        <item quantity="other">Fjerner “%2$s” fra %1$d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_label">
+        <item quantity="one">Flytter %1$d til “%2$s”…</item>
+        <item quantity="other">Flytter %1$d til “%2$s”…</item>
+    </plurals>
+    <plurals name="bulk_snoozing">
+        <item quantity="one">Udsætter %d…</item>
+        <item quantity="other">Udsætter %d…</item>
+    </plurals>
+    <plurals name="bulk_marked_done">
+        <item quantity="one">%d markeret som færdig</item>
+        <item quantity="other">%d markeret som færdige</item>
+    </plurals>
+    <plurals name="bulk_moved_to_trash">
+        <item quantity="one">%d flyttet til papirkurven</item>
+        <item quantity="other">%d flyttet til papirkurven</item>
+    </plurals>
+    <plurals name="bulk_reported_spam">
+        <item quantity="one">%d rapporteret som spam</item>
+        <item quantity="other">%d rapporteret som spam</item>
+    </plurals>
+    <plurals name="bulk_marked_read">
+        <item quantity="one">%d markeret som læst</item>
+        <item quantity="other">%d markeret som læst</item>
+    </plurals>
+    <plurals name="bulk_marked_unread">
+        <item quantity="one">%d markeret som ulæst</item>
+        <item quantity="other">%d markeret som ulæst</item>
+    </plurals>
+    <plurals name="bulk_starred">
+        <item quantity="one">%d stjernemarkeret</item>
+        <item quantity="other">%d stjernemarkeret</item>
+    </plurals>
+    <plurals name="bulk_unstarred">
+        <item quantity="one">Stjerne fjernet fra %d</item>
+        <item quantity="other">Stjerne fjernet fra %d</item>
+    </plurals>
+    <plurals name="bulk_restored">
+        <item quantity="one">%d gendannet</item>
+        <item quantity="other">%d gendannet</item>
+    </plurals>
+    <plurals name="bulk_moved_to_inbox">
+        <item quantity="one">%d flyttet til indbakken</item>
+        <item quantity="other">%d flyttet til indbakken</item>
+    </plurals>
+    <plurals name="bulk_labelled">
+        <item quantity="one">Etiketten “%2$s” sat på %1$d</item>
+        <item quantity="other">Etiketten “%2$s” sat på %1$d</item>
+    </plurals>
+    <plurals name="bulk_unlabelled">
+        <item quantity="one">“%2$s” fjernet fra %1$d</item>
+        <item quantity="other">“%2$s” fjernet fra %1$d</item>
+    </plurals>
+    <plurals name="bulk_moved_to_label">
+        <item quantity="one">%1$d flyttet til “%2$s”</item>
+        <item quantity="other">%1$d flyttet til “%2$s”</item>
+    </plurals>
+    <plurals name="bulk_reminders">
+        <item quantity="one">%1$d påmindelse %2$s, hvis ingen svarer</item>
+        <item quantity="other">%1$d påmindelser %2$s, hvis ingen svarer</item>
+    </plurals>
+    <plurals name="bulk_snoozed">
+        <item quantity="one">%1$d udsat til %2$s</item>
+        <item quantity="other">%1$d udsat til %2$s</item>
+    </plurals>
+    <string name="bulk_undone">Fortrudt</string>
+    <plurals name="bulk_undone_count">
+        <item quantity="one">%d fortrudt</item>
+        <item quantity="other">%d fortrudt</item>
+    </plurals>
+    <plurals name="bulk_stopped">
+        <item quantity="one">%d stoppet, før den blev sendt</item>
+        <item quantity="other">%d stoppet, før de blev sendt</item>
+    </plurals>
+    <plurals name="bulk_refused">
+        <item quantity="one">%1$d kunne ikke ændres: %2$s</item>
+        <item quantity="other">%1$d kunne ikke ændres: %2$s</item>
+    </plurals>
+    <plurals name="bulk_deleted_forever">
+        <item quantity="one">%d slettet permanent</item>
+        <item quantity="other">%d slettet permanent</item>
+    </plurals>
+    <plurals name="conversations_count">
+        <item quantity="one">%d samtale</item>
+        <item quantity="other">%d samtaler</item>
+    </plurals>
+</resources>

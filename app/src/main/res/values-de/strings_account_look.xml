@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">NAME</string>
+    <string name="account_name">Name</string>
+    <string name="account_name_footnote">Wird in Postfächern und Einstellungen statt der Domain angezeigt. Wird nie gesendet.</string>
+    <string name="color_header">FARBE</string>
+    <string name="account_color_footnote">Färbt die Auswahl in Postfächern, während dieses Konto angezeigt wird.</string>
+    <string name="label_color_gmail_footnote">Gmail speichert die Farbe, daher erscheint sie auch dort.</string>
+    <string name="label_color_here_footnote">Die Farbe wird auf diesem Smartphone gespeichert.</string>
+    <string name="color_none">Keine</string>
+    <string name="color_red">Rot</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_yellow">Gelb</string>
+    <string name="color_green">Grün</string>
+    <string name="color_mint">Mint</string>
+    <string name="color_teal">Blaugrün</string>
+    <string name="color_blue">Blau</string>
+    <string name="color_purple">Lila</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_gray">Grau</string>
+    <string name="storage_header">SPEICHER</string>
+    <string name="storage_on_this_phone">Auf diesem Smartphone</string>
+    <string name="clear_account_mail">Gespeicherte E-Mails dieses Kontos löschen</string>
+    <string name="clear_account_mail_title">Gespeicherte E-Mails dieses Kontos löschen?</string>
+    <string name="clear_account_mail_message">Gibt etwa %1$s frei. Die E-Mails bleiben auf dem Server und werden bei Bedarf neu geladen. Das Konto bleibt angemeldet.</string>
+    <string name="clear_account_mail_footnote">Die E-Mails bleiben auf dem Server und werden bei Bedarf neu geladen. Das Konto bleibt angemeldet.</string>
+</resources>

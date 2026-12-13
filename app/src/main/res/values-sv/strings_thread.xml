@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message">Meddelande</string>
+    <string name="untitled">Inget ämne</string>
+    <string name="sender_me">Jag</string>
+    <string name="you">du</string>
+    <plurals name="message_count">
+        <item quantity="one">%1$d meddelande</item>
+        <item quantity="other">%1$d meddelanden</item>
+    </plurals>
+    <string name="names_and_count">%1$s · %2$s</string>
+    <string name="to_recipients">till %1$s</string>
+    <plurals name="to_recipients_and_more">
+        <item quantity="one">till %1$s och %2$d till</item>
+        <item quantity="other">till %1$s och %2$d till</item>
+    </plurals>
+    <string name="shows_whole_message">Visar hela meddelandet</string>
+    <string name="fold">Fäll ihop</string>
+    <string name="open">Öppna</string>
+    <string name="shows_details">Visar detaljerna</string>
+    <string name="hides_details">Döljer detaljerna</string>
+    <string name="no_content">Inget innehåll</string>
+    <string name="could_not_load_message">Meddelandet kunde inte läsas in.</string>
+    <string name="try_again">Försök igen</string>
+    <string name="loading_message">Läser in meddelande</string>
+    <string name="hide">Göm</string>
+    <plurals name="aside_not_in_trash">
+        <item quantity="one">%1$d meddelande utanför Papperskorg</item>
+        <item quantity="other">%1$d meddelanden utanför Papperskorg</item>
+    </plurals>
+    <plurals name="aside_not_in_spam">
+        <item quantity="one">%1$d meddelande utanför Skräppost</item>
+        <item quantity="other">%1$d meddelanden utanför Skräppost</item>
+    </plurals>
+    <plurals name="aside_deleted">
+        <item quantity="one">%1$d raderat meddelande</item>
+        <item quantity="other">%1$d raderade meddelanden</item>
+    </plurals>
+    <plurals name="aside_in_spam">
+        <item quantity="one">%1$d meddelande i Skräppost</item>
+        <item quantity="other">%1$d meddelanden i Skräppost</item>
+    </plurals>
+    <plurals name="aside_in_trash_or_spam">
+        <item quantity="one">%1$d meddelande i Papperskorg eller Skräppost</item>
+        <item quantity="other">%1$d meddelanden i Papperskorg eller Skräppost</item>
+    </plurals>
+    <string name="detail_from">Från</string>
+    <string name="detail_to">Till</string>
+    <string name="detail_cc">Kopia</string>
+    <string name="detail_bcc">Dold kopia</string>
+    <string name="detail_reply_to">Svar till</string>
+    <string name="detail_date">Datum</string>
+    <string name="detail_you">(du)</string>
+    <string name="copy_address">Kopiera adress</string>
+    <string name="image">Bild</string>
+    <string name="image_alt">Bild: %1$s</string>
+    <string name="remote_images_hidden">Fjärrbilder döljs för att skydda din integritet.</string>
+    <string name="reader_images_hidden">Bilder är dolda i läsläge.</string>
+    <string name="reader_images_shown">Bilder visas i läsläge.</string>
+    <string name="show_images">Visa bilder</string>
+    <string name="hide_images">Dölj bilder</string>
+    <string name="load_images">Läs in bilder</string>
+    <string name="this_message_only">Bara det här meddelandet</string>
+    <string name="always_from">Alltid från %1$s</string>
+    <string name="has_attachments">Har bilagor</string>
+    <string name="opens_the_file">Öppnar filen</string>
+    <string name="open_file">Öppna</string>
+    <string name="add_to_calendar">Lägg till i kalender</string>
+    <string name="adds_event_to_calendar">Lägger till händelsen i din kalender</string>
+    <string name="share">Dela</string>
+    <string name="attachment">Bilaga</string>
+    <string name="attachment_not_opened">Bilagan kunde inte öppnas.</string>
+    <string name="no_app_for_file">Ingen app på den här telefonen kan öppna filen.</string>
+    <string name="star">Stjärnmärk</string>
+    <string name="unstar">Ingen stjärna</string>
+    <string name="reply">Svara</string>
+    <string name="reply_all">Svara alla</string>
+    <string name="forward">Vidarebefordra</string>
+    <string name="forward_as_attachment">Vidarebefordra som bilaga</string>
+    <string name="mark_as_unread">Markera som oläst</string>
+    <string name="label_action">Etikett</string>
+    <string name="remove_star">Ta bort stjärna</string>
+    <string name="block_sender">Blockera avsändare</string>
+    <string name="unblock_sender">Avblockera avsändare</string>
+    <string name="switch_to_reader">Byt till läsläge</string>
+    <string name="switch_to_original">Byt till original</string>
+    <string name="unsubscribe">Avsluta prenumeration</string>
+    <string name="move_to_inbox">Flytta till inkorgen</string>
+    <string name="open_in_gmail">Öppna i Gmail</string>
+    <string name="move_to_trash">Flytta till papperskorgen</string>
+    <string name="delete_forever">Radera för alltid</string>
+    <string name="snooze">Snooza</string>
+    <string name="open_in_browser">Öppna i webbläsaren</string>
+    <string name="copy_link">Kopiera länk</string>
+    <string name="open_host">Öppna %1$s</string>
+    <string name="opens_host_to_unsubscribe">Öppnar %1$s i webbläsaren för att avsluta prenumerationen.</string>
+    <string name="invalid_unsubscribe">Listans avregistreringsadress är inte giltig.</string>
+    <string name="delete_forever_title">Radera för alltid?</string>
+    <string name="delete_forever_message">Den raderas från servern för alltid. Det går inte att ångra.</string>
+    <string name="continue_word">Fortsätt</string>
+    <string name="one_more_permission">En behörighet till</string>
+    <string name="full_access_message">Att radera för alltid kräver full e-poståtkomst från Google, som Nimbra inte ber om förrän det behövs. Inget raderas förrän du tillåter det.</string>
+    <string name="marked_done">Markerad som klar</string>
+    <string name="moved_to_trash">Flyttad till papperskorgen</string>
+    <string name="reported_as_spam">Rapporterad som skräppost</string>
+    <string name="restored">Återställd</string>
+    <string name="moved_to_inbox">Flyttad till inkorgen</string>
+    <string name="deleted_forever">Raderad för alltid</string>
+    <string name="snoozed_until">Snoozad till %1$s</string>
+    <string name="reminder_if_nobody_replies">Påminnelse %1$s om ingen svarar</string>
+    <string name="swipe_done">Klart</string>
+    <string name="swipe_mark_done">Markera som klar</string>
+    <string name="swipe_snooze">Snooza</string>
+    <string name="swipe_snooze_more">Snooza…</string>
+    <string name="swipe_trash">Papperskorg</string>
+    <string name="swipe_inbox">Inkorg</string>
+    <string name="swipe_read">Läst</string>
+    <string name="swipe_mark_read">Markera som läst</string>
+    <string name="swipe_unread">Olästa</string>
+    <string name="swipe_mark_unread">Markera som oläst</string>
+    <string name="swipe_star">Stjärnmärk</string>
+    <string name="swipe_unstar">Ingen stjärna</string>
+    <plurals name="hidden_messages">
+        <item quantity="one">%1$d dolt meddelande</item>
+        <item quantity="other">%1$d dolda meddelanden</item>
+    </plurals>
+    <string name="hidden_from">från %1$s</string>
+    <string name="names_two">%1$s och %2$s</string>
+    <string name="names_three">%1$s, %2$s och %3$s</string>
+    <plurals name="names_others">
+        <item quantity="one">%1$s, %2$s och %3$d till</item>
+        <item quantity="other">%1$s, %2$s och %3$d till</item>
+    </plurals>
+    <string name="shows_hidden_messages">Visar de dolda meddelandena</string>
+</resources>

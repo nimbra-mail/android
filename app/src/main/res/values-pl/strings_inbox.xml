@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Konta</string>
+    <string name="all_inboxes">Wszystkie odebrane</string>
+    <string name="add_account">Dodaj konto</string>
+    <string name="settings">Ustawienia</string>
+    <string name="more">Więcej</string>
+    <string name="show">Pokaż</string>
+    <string name="filter_all">Wszystkie</string>
+    <string name="filter_unread">Nieprzeczytane</string>
+    <string name="offline_overline">OFFLINE</string>
+    <string name="no_unread_mail">Brak nieprzeczytanej poczty</string>
+    <string name="loading_mail">Wczytywanie poczty</string>
+    <string name="pull_to_check_mail">Pociągnij, aby sprawdzić pocztę</string>
+    <string name="release_to_check_mail">Puść, aby sprawdzić pocztę</string>
+    <string name="checking_mail">Sprawdzanie poczty</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d nowa</item>
+        <item quantity="few">%1$d nowe</item>
+        <item quantity="many">%1$d nowych</item>
+        <item quantity="other">%1$d nowej</item>
+    </plurals>
+    <string name="up_to_date">Aktualne</string>
+    <string name="group_starred">OZNACZONE GWIAZDKĄ</string>
+    <string name="group_everything_else">CAŁA RESZTA</string>
+</resources>

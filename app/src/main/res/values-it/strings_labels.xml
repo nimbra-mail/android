@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Etichette</string>
+    <string name="move_to">Sposta in</string>
+    <string name="no_labels_yet">Non hai ancora etichette.</string>
+    <string name="nowhere_to_move">Non c’è ancora un posto dove spostarla.</string>
+    <string name="new_label">Nuova etichetta</string>
+    <string name="new_folder">Nuova cartella</string>
+    <string name="labels_belong_to">Le etichette appartengono a %1$s. Usa «Genitore/Figlio» per nidificarne una.</string>
+    <string name="folders_belong_to">Le cartelle appartengono a %1$s. Usa «Genitore/Figlio» per nidificarne una.</string>
+    <string name="edit_label">Modifica etichetta</string>
+    <string name="edit_folder">Modifica cartella</string>
+    <string name="label_name">Nome etichetta</string>
+    <string name="folder_name">Nome cartella</string>
+    <string name="nest_under_header">NIDIFICA IN</string>
+    <string name="top_level">Livello principale</string>
+    <string name="cancel">Annulla</string>
+    <string name="create">Crea</string>
+    <string name="save">Salva</string>
+    <string name="label_in">In %1$s</string>
+    <string name="renamed_in_gmail">Rinominata e spostata anche in Gmail.</string>
+    <string name="renamed_on_server">Rinominata e spostata anche sul tuo server di posta.</string>
+    <string name="label_inside_moves">%1$s, l’etichetta al suo interno, si sposta con lei, con tutto il contenuto. %2$s</string>
+    <string name="folder_inside_moves">%1$s, la cartella al suo interno, si sposta con lei, con tutto il contenuto. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">L’etichetta al suo interno si sposta con lei, con tutto il contenuto. %1$d</item>
+        <item quantity="many">Le %1$d etichette al suo interno si spostano con lei, con tutto il contenuto. %2$s</item>
+        <item quantity="other">Le %1$d etichette al suo interno si spostano con lei, con tutto il contenuto. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">La cartella al suo interno si sposta con lei, con tutto il contenuto. %1$d</item>
+        <item quantity="many">Le %1$d cartelle al suo interno si spostano con lei, con tutto il contenuto. %2$s</item>
+        <item quantity="other">Le %1$d cartelle al suo interno si spostano con lei, con tutto il contenuto. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Creata anche in Gmail.</string>
+    <string name="made_on_server">Creata anche sul tuo server di posta.</string>
+    <string name="made_in_gmail_inside">Creata anche in Gmail, dentro %1$s.</string>
+    <string name="made_on_server_inside">Creata anche sul tuo server di posta, dentro %1$s.</string>
+    <string name="goes_on_conversation">Viene applicata a questa conversazione. %1$s</string>
+    <string name="delete_label_title">Eliminare «%1$s»?</string>
+    <string name="delete_label">Elimina etichetta</string>
+    <string name="delete_folder">Elimina cartella</string>
+    <string name="delete_label_gmail">L’etichetta viene rimossa da Gmail. La posta a cui era applicata resta dov’è.</string>
+    <string name="delete_label_jmap">L’etichetta viene rimossa dal tuo server di posta. La posta a cui era applicata resta dov’è.</string>
+    <string name="delete_folder_server">La cartella viene rimossa dal tuo server di posta. La posta che conteneva resta dov’è.</string>
+    <string name="label_edit_ellipsis">Modifica…</string>
+    <string name="new_label_inside">Nuova etichetta all’interno…</string>
+    <string name="new_folder_inside">Nuova cartella all’interno…</string>
+    <string name="delete_label_ellipsis">Elimina etichetta…</string>
+    <string name="delete_folder_ellipsis">Elimina cartella…</string>
+    <string name="labels_fold_footnote">La freccia comprime le etichette contenute in un’etichetta. Tieni premuta un’etichetta per modificarla, nidificarla o crearne una al suo interno.</string>
+    <string name="folders_fold_footnote">La freccia comprime le cartelle contenute in una cartella. Tieni premuta una cartella per modificarla, nidificarla o crearne una al suo interno.</string>
+    <string name="labels_hold_footnote">Tieni premuta un’etichetta per modificarla, nidificarla o crearne una al suo interno.</string>
+    <string name="folders_hold_footnote">Tieni premuta una cartella per modificarla, nidificarla o crearne una al suo interno.</string>
+    <string name="label_folded">Compressa</string>
+    <string name="label_open">Apri</string>
+    <string name="label_fold">Comprimi</string>
+    <string name="label_unfold">Espandi</string>
+    <string name="label_created">«%1$s» creata.</string>
+    <string name="moved_to_label">Spostata in «%1$s».</string>
+    <string name="label_deleted">Etichetta eliminata. La posta a cui era applicata è ancora lì.</string>
+    <string name="folder_deleted">Cartella eliminata. La posta che conteneva è ancora lì.</string>
+    <string name="undo">Annulla</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">Zurückstellen bis</string>
+    <string name="snooze_later_today">Später heute</string>
+    <string name="snooze_in_three_hours">In drei Stunden</string>
+    <string name="snooze_tomorrow">Morgen</string>
+    <string name="snooze_tomorrow_evening">Morgen Abend</string>
+    <string name="snooze_this_weekend">Dieses Wochenende</string>
+    <string name="snooze_next_week">Nächste Woche</string>
+    <string name="snooze_in_three_days">In drei Tagen</string>
+    <string name="snooze_in_a_week">In einer Woche</string>
+    <string name="pick_date_and_time">Datum und Uhrzeit wählen</string>
+    <string name="shown">Eingeblendet</string>
+    <string name="hidden">Ausgeblendet</string>
+    <string name="only_if_nobody_replies">Nur ohne Antwort</string>
+    <string name="snooze_day">Tag</string>
+    <string name="snooze_time">Uhrzeit</string>
+    <string name="snooze_time_hint">Eine Uhrzeit wie 16:30, 4:30 PM oder mittags</string>
+    <string name="not_a_time">Das ist keine Uhrzeit.</string>
+    <string name="time_has_passed">Diese Uhrzeit ist vorbei. Wähle eine spätere.</string>
+</resources>

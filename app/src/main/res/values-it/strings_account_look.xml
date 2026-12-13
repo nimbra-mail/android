@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">NOME</string>
+    <string name="account_name">Nome</string>
+    <string name="account_name_footnote">Mostrato in Caselle e Impostazioni al posto del dominio. Mai inviato.</string>
+    <string name="color_header">COLORE</string>
+    <string name="account_color_footnote">Colora la selezione in Caselle mentre è mostrato questo account.</string>
+    <string name="label_color_gmail_footnote">Gmail conserva il colore, quindi appare anche lì.</string>
+    <string name="label_color_here_footnote">Il colore è salvato su questo telefono.</string>
+    <string name="color_none">Nessuno</string>
+    <string name="color_red">Rosso</string>
+    <string name="color_orange">Arancione</string>
+    <string name="color_yellow">Giallo</string>
+    <string name="color_green">Verde</string>
+    <string name="color_mint">Menta</string>
+    <string name="color_teal">Verde acqua</string>
+    <string name="color_blue">Blu</string>
+    <string name="color_purple">Viola</string>
+    <string name="color_pink">Rosa</string>
+    <string name="color_gray">Grigio</string>
+    <string name="storage_header">SPAZIO</string>
+    <string name="storage_on_this_phone">Su questo telefono</string>
+    <string name="clear_account_mail">Cancella la posta di questo account</string>
+    <string name="clear_account_mail_title">Cancellare la posta di questo account?</string>
+    <string name="clear_account_mail_message">Libera circa %1$s. La sua posta resta sul server e viene scaricata di nuovo quando serve. L’account resta connesso.</string>
+    <string name="clear_account_mail_footnote">La sua posta resta sul server e viene scaricata di nuovo quando serve. L’account resta connesso.</string>
+</resources>

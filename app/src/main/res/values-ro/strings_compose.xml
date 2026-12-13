@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Mesaj nou</string>
+    <string name="compose_title_reply">Răspunde</string>
+    <string name="compose_title_forward">Redirecționează</string>
+    <string name="compose_title_draft">Ciornă</string>
+    <string name="send">Trimite</string>
+    <string name="compose_from">De la</string>
+    <string name="compose_from_hint">Alege adresa de la care se trimite</string>
+    <string name="compose_to">Către</string>
+    <string name="compose_cc">Cc</string>
+    <string name="compose_bcc">Bcc</string>
+    <string name="compose_subject">Subiect</string>
+    <string name="compose_cc_bcc">Cc Bcc</string>
+    <string name="show_cc_and_bcc">Afișează Cc și Bcc</string>
+    <string name="hide_cc_and_bcc">Ascunde Cc și Bcc</string>
+    <string name="remove_named">Elimină %1$s</string>
+    <string name="remove">Elimină</string>
+    <string name="suggestions">Sugestii</string>
+    <string name="add_signature">Adaugă semnătura</string>
+    <string name="show_the_quoted_message">Afișează mesajul citat</string>
+    <string name="signature">Semnătură</string>
+    <string name="save_this_draft">Salvați această ciornă?</string>
+    <string name="save_draft">Salvează ciorna</string>
+    <string name="delete_draft">Șterge ciorna</string>
+    <string name="keep_writing">Continuă să scrii</string>
+    <string name="attach">Atașează</string>
+    <string name="photos">Poze</string>
+    <string name="files">Fișiere</string>
+    <string name="bold">Aldin</string>
+    <string name="italic">Cursiv</string>
+    <string name="underline">Subliniat</string>
+    <string name="bulleted_list">Listă cu marcatori</string>
+    <string name="link">Link</string>
+    <string name="send_later">Trimite mai târziu</string>
+    <string name="link_hint">Lipiți sau introduceți un link. O adresă devine un link de e-mail.</string>
+    <string name="remove_link">Elimină linkul</string>
+    <string name="add">Adaugă</string>
+    <string name="photo">Fotografie</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d fișier</item>
+        <item quantity="few">%d fișiere</item>
+        <item quantity="other">%d de fișiere</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d fișier · %2$s din 25 MB</item>
+        <item quantity="few">%1$d fișiere · %2$s din 25 MB</item>
+        <item quantity="other">%1$d de fișiere · %2$s din 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">Atașamentele pot avea în total 25 MB.</string>
+    <string name="no_signature">Fără semnătură</string>
+    <string name="send_later_in_an_hour">Peste o oră</string>
+    <string name="send_later_this_evening">Diseară</string>
+    <string name="send_later_tomorrow_morning">Mâine dimineață</string>
+    <string name="send_later_monday_morning">Luni dimineață</string>
+    <string name="send_at">Trimite la</string>
+    <string name="send_later_note">Nimbra îl trimite de pe acest telefon la ora respectivă sau imediat ce poate rula după aceea. Până atunci așteaptă în Ciorne.</string>
+    <string name="not_sent_because">Netrimis: %1$s</string>
+    <string name="sending">Se trimite…</string>
+    <string name="message_sent">Mesaj trimis.</string>
+    <string name="offline_sent_when_back">Sunteți offline. Se trimite când reveniți online.</string>
+    <string name="offline_keep_open">Sunteți offline. Țineți Nimbra deschis până se trimite: nu poate fi păstrat pe acest telefon.</string>
+    <string name="may_already_be_sent">%1$s poate fi deja trimis: verificați Trimise înainte să-l trimiteți din nou.</string>
+    <string name="was_not_sent">%1$s nu a fost trimis.</string>
+    <string name="not_sent_signed_out">%1$s nu a fost trimis: contul său a fost deconectat. Conectați-vă din nou pentru a-l trimite.</string>
+    <string name="sent_which_was_waiting">%1$s, care aștepta, a fost trimis.</string>
+    <string name="still_being_written">%1$s era încă în lucru când Nimbra s-a închis.</string>
+    <string name="quit_before_keeping">%1$s urma să fie trimis mai târziu, iar Nimbra s-a închis înainte să-l păstreze.</string>
+    <string name="it_is_in_drafts">Este în Ciorne.</string>
+    <string name="it_is_kept_here">Este păstrat pe acest telefon.</string>
+    <string name="back_online_may_be_sent">Din nou online. %1$s poate fi deja trimis: verificați Trimise.</string>
+    <string name="back_online_not_sent">Din nou online. %1$s nu a putut fi trimis.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Din nou online. %d mesaj în așteptare a fost trimis.</item>
+        <item quantity="few">Din nou online. %d mesaje în așteptare au fost trimise.</item>
+        <item quantity="other">Din nou online. %d de mesaje în așteptare au fost trimise.</item>
+    </plurals>
+    <string name="back_online">Din nou online.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">%d mesaj programat a fost trimis.</item>
+        <item quantity="few">%d mesaje programate au fost trimise.</item>
+        <item quantity="other">%d de mesaje programate au fost trimise.</item>
+    </plurals>
+    <string name="scheduled_for">Programat pentru %1$s.</string>
+    <string name="draft_gone">Ciorna nu mai este în Gmail.</string>
+    <string name="finish_writing_first">Terminați sau închideți ce scrieți, apoi atingeți din nou Dezabonare.</string>
+    <string name="a_message">Un mesaj</string>
+    <string name="quoted_subject">„%1$s”</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">%d ÎN AȘTEPTARE</item>
+        <item quantity="few">%d ÎN AȘTEPTARE</item>
+        <item quantity="other">%d ÎN AȘTEPTARE</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">OFFLINE · %d ÎN AȘTEPTARE</item>
+        <item quantity="few">OFFLINE · %d ÎN AȘTEPTARE</item>
+        <item quantity="other">OFFLINE · %d ÎN AȘTEPTARE</item>
+    </plurals>
+    <string name="time_to_undo">Timp pentru anulare</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d secundă</item>
+        <item quantity="few">%d secunde</item>
+        <item quantity="other">%d de secunde</item>
+    </plurals>
+    <string name="signature_edited">Editată</string>
+    <string name="reset_to_saved_signature">Revino la semnătura salvată</string>
+    <string name="draft_deleted_elsewhere">Ciorna a fost ștearsă de pe alt dispozitiv. Continuați să scrieți pentru a o salva ca ciornă nouă.</string>
+    <string name="draft_sent_elsewhere">Mesajul a fost deja trimis de pe alt dispozitiv. Continuați să scrieți pentru a salva modificările ca ciornă nouă.</string>
+</resources>

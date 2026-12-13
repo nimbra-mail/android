@@ -155,7 +155,8 @@ private fun Buttons(isSigningIn: Boolean, onSignIn: (OAuthProvider) -> Unit, onO
                 .clickable(enabled = !isSigningIn, role = Role.Button, onClick = onOtherAddress)
                 .padding(8.dp),
         )
-        Text(stringResource(R.string.private_by_default), style = NimbraTextStyle.Footnote.style, color = colors.textTertiary)
+        // Centred like the lines above when a language takes two lines to say it (Russian).
+        Text(stringResource(R.string.private_by_default), style = NimbraTextStyle.Footnote.style, color = colors.textTertiary, textAlign = TextAlign.Center)
     }
 }
 

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">アカウント</string>
+    <string name="all_inboxes">すべての受信ボックス</string>
+    <string name="add_account">アカウントを追加</string>
+    <string name="settings">設定</string>
+    <string name="more">その他</string>
+    <string name="show">表示</string>
+    <string name="filter_all">すべて</string>
+    <string name="filter_unread">未読</string>
+    <string name="offline_overline">オフライン</string>
+    <string name="no_unread_mail">未読メールはありません</string>
+    <string name="loading_mail">メールを読み込み中</string>
+    <string name="pull_to_check_mail">引っ張ってメールを確認</string>
+    <string name="release_to_check_mail">指を離してメールを確認</string>
+    <string name="checking_mail">メールを確認中</string>
+    <plurals name="n_new">
+        <item quantity="other">新着%1$d件</item>
+    </plurals>
+    <string name="up_to_date">最新の状態です</string>
+    <string name="group_starred">スター付き</string>
+    <string name="group_everything_else">その他すべて</string>
+</resources>

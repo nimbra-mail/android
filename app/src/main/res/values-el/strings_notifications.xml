@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Μάθετε πότε φτάνει αλληλογραφία</string>
+    <string name="notifications_ask_title_words">φτάνει αλληλογραφία</string>
+    <string name="notifications_ask_body">Μία διακριτική γνωστοποίηση για κάθε νέα συζήτηση, με τον αποστολέα και το θέμα. Σημειώστε την ως ολοκληρωμένη ή αναγνωσμένη απευθείας από εκεί. Οι αποκλεισμένοι αποστολείς δεν στέλνουν ποτέ γνωστοποιήσεις.</string>
+    <string name="turn_on_notifications">Ενεργοποίηση γνωστοποιήσεων</string>
+    <string name="not_now">Όχι τώρα</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">%d ακόμη νέο μήνυμα</item>
+        <item quantity="other">%d ακόμη νέα μηνύματα</item>
+    </plurals>
+    <string name="back_from_snooze">Επιστροφή από αναβολή</string>
+    <string name="no_reply_yet">Καμία απάντηση ακόμη</string>
+    <string name="notification_done">Ολοκλήρωση</string>
+    <string name="notification_mark_read">Σήμανση ως αναγνωσμένου</string>
+    <string name="notification_delete">Διαγραφή</string>
+    <string name="notification_channel_mail">Νέα αλληλογραφία</string>
+    <string name="notification_channel_mail_about">Μία διακριτική γνωστοποίηση για κάθε νέα συζήτηση, με τον αποστολέα και το θέμα.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Svuota Cestino</string>
+    <string name="empty_spam">Svuota Spam</string>
+    <string name="empty_trash_question">Svuotare il Cestino?</string>
+    <string name="empty_spam_question">Svuotare Spam?</string>
+    <string name="empty_trash_message">Tutto ciò che è nel Cestino viene eliminato dal server per sempre. Non si può annullare.</string>
+    <string name="empty_spam_message">Tutto ciò che è in Spam viene eliminato dal server per sempre. Non si può annullare.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Tutto ciò che è nel Cestino viene eliminato dal server per sempre, in %1$d account. Non si può annullare.</item>
+        <item quantity="many">Tutto ciò che è nel Cestino viene eliminato dal server per sempre, in tutti i %1$d account. Non si può annullare.</item>
+        <item quantity="other">Tutto ciò che è nel Cestino viene eliminato dal server per sempre, in tutti i %1$d account. Non si può annullare.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Tutto ciò che è in Spam viene eliminato dal server per sempre, in %1$d account. Non si può annullare.</item>
+        <item quantity="many">Tutto ciò che è in Spam viene eliminato dal server per sempre, in tutti i %1$d account. Non si può annullare.</item>
+        <item quantity="other">Tutto ciò che è in Spam viene eliminato dal server per sempre, in tutti i %1$d account. Non si può annullare.</item>
+    </plurals>
+    <string name="emptying_bin">Svuotamento di %1$s…</string>
+    <string name="bin_already_empty">%1$s era già vuoto.</string>
+    <string name="bin_not_emptied">%1$s non è stato svuotato</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">%2$s: %1$d messaggio eliminato definitivamente.</item>
+        <item quantity="many">%2$s: %1$d messaggi eliminati definitivamente.</item>
+        <item quantity="other">%2$s: %1$d messaggi eliminati definitivamente.</item>
+    </plurals>
+</resources>

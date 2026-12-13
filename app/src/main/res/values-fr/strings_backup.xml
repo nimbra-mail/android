@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">SAUVEGARDE</string>
+    <string name="backup_export">Exporter…</string>
+    <string name="backup_import">Importer…</string>
+    <string name="backup_footnote">Préférences, comptes, signatures, adresses et couleurs des libellés, dans un seul fichier. Les mots de passe, les connexions et le courrier n’y sont pas. Le fichier n’est pas chiffré.</string>
+    <string name="backup_saved_as">Enregistrée sous « %1$s ». Conservez-la en lieu sûr.</string>
+    <string name="backup_could_not_save">« %1$s » n’a pas pu être enregistré : %2$s</string>
+    <string name="backup_could_not_open">Impossible de l’ouvrir : %1$s</string>
+    <string name="backup_too_large">Ce fichier est trop volumineux pour être une sauvegarde des réglages de Nimbra.</string>
+    <string name="backup_imported">Importé depuis « %1$s ».</string>
+    <string name="backup_imported_add_one">Importé depuis « %1$s ». Ajoutez %2$s, puis importez de nouveau pour récupérer ses signatures.</string>
+    <string name="backup_imported_add_many">Importé depuis « %1$s ». Ajoutez %2$s, puis importez de nouveau pour récupérer leurs signatures.</string>
+    <string name="backup_sign_in_to">Connectez-vous à %1$s dans Réglages › Comptes.</string>
+    <string name="backup_review_title">Remplacer vos réglages ?</string>
+    <string name="backup_review_summary">Vos préférences deviennent celles de « %1$s ».</string>
+    <string name="backup_review_summary_accounts">Vos préférences deviennent celles de « %1$s », de même que les signatures, adresses et couleurs des libellés de %2$s.</string>
+    <string name="backup_accounts_here_header">COMPTES SUR CE TÉLÉPHONE</string>
+    <string name="backup_added_header">AJOUTÉS, DÉCONNECTÉS</string>
+    <string name="backup_not_here_header">PAS SUR CE TÉLÉPHONE</string>
+    <string name="backup_added_footnote">Il ajoute aussi %1$s, déconnecté : connectez-vous une fois l’import terminé.</string>
+    <string name="backup_missing_one_footnote">%1$s n’est pas sur ce téléphone : ajoutez cette adresse, puis importez de nouveau pour récupérer ses signatures.</string>
+    <string name="backup_missing_many_footnote">%1$s ne sont pas sur ce téléphone : ajoutez-les, puis importez de nouveau pour récupérer leurs signatures.</string>
+    <string name="backup_replace">Remplacer</string>
+</resources>

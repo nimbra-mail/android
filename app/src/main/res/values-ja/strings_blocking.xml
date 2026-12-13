@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">ブロックした送信者</string>
+    <string name="blocked_footnote">その送信者からのメールは既読としてそのまま「ブロック中」ラベルに入り、通知されません。</string>
+    <string name="blocked_how">ブロックするには、その人のメッセージを開いて⋯メニューの「送信者をブロック」を選択します。</string>
+    <string name="unblock">ブロック解除</string>
+    <string name="unblock_address">%1$sのブロックを解除</string>
+    <string name="unblock_title">この送信者のブロックを解除しますか？</string>
+    <string name="unblock_message">%1$sからのメールは再び受信ボックスに届き、通知されます。すでにブロックされたメールは「ブロック済み」ラベルに残ります。</string>
+    <string name="no_address_to_block">この送信者にはブロックできるアドレスがありません。</string>
+    <string name="sender_blocked">%1$sをブロックしました。</string>
+    <string name="sender_unblocked">%1$sのブロックを解除しました。</string>
+</resources>

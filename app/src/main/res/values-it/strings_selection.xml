@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="select">Seleziona</string>
+    <string name="select_conversations">Seleziona conversazioni</string>
+    <plurals name="selected_count">
+        <item quantity="one">%d selezionata</item>
+        <item quantity="many">%d selezionate</item>
+        <item quantity="other">%d selezionate</item>
+    </plurals>
+    <string name="select_all">Seleziona tutto</string>
+    <string name="deselect_all">Deseleziona tutto</string>
+    <string name="selection_actions">Azioni sulle conversazioni selezionate</string>
+    <string name="progress">Avanzamento</string>
+    <plurals name="delete_many_forever_title">
+        <item quantity="one">Eliminare definitivamente %d conversazione?</item>
+        <item quantity="many">Eliminare definitivamente %d conversazioni?</item>
+        <item quantity="other">Eliminare definitivamente %d conversazioni?</item>
+    </plurals>
+    <string name="delete_many_forever_message">Verranno eliminate dal server per sempre. Non si può annullare.</string>
+    <plurals name="selected_the_first">
+        <item quantity="one">Selezionata la prima %d conversazione.</item>
+        <item quantity="many">Selezionate le prime %d conversazioni.</item>
+        <item quantity="other">Selezionate le prime %d conversazioni.</item>
+    </plurals>
+    <plurals name="bulk_undoing">
+        <item quantity="one">Annullamento di %d…</item>
+        <item quantity="many">Annullamento di %d…</item>
+        <item quantity="other">Annullamento di %d…</item>
+    </plurals>
+    <plurals name="bulk_marking_done">
+        <item quantity="one">%d segnata come fatta…</item>
+        <item quantity="many">%d segnate come fatte…</item>
+        <item quantity="other">%d segnate come fatte…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_trash">
+        <item quantity="one">%d spostata nel Cestino…</item>
+        <item quantity="many">%d spostate nel Cestino…</item>
+        <item quantity="other">%d spostate nel Cestino…</item>
+    </plurals>
+    <plurals name="bulk_reporting_spam">
+        <item quantity="one">%d segnalata come spam…</item>
+        <item quantity="many">%d segnalate come spam…</item>
+        <item quantity="other">%d segnalate come spam…</item>
+    </plurals>
+    <plurals name="bulk_marking_read">
+        <item quantity="one">%d segnata come letta…</item>
+        <item quantity="many">%d segnate come lette…</item>
+        <item quantity="other">%d segnate come lette…</item>
+    </plurals>
+    <plurals name="bulk_marking_unread">
+        <item quantity="one">%d segnata come da leggere…</item>
+        <item quantity="many">%d segnate come da leggere…</item>
+        <item quantity="other">%d segnate come da leggere…</item>
+    </plurals>
+    <plurals name="bulk_starring">
+        <item quantity="one">%d aggiunta a Speciali…</item>
+        <item quantity="many">%d aggiunte a Speciali…</item>
+        <item quantity="other">%d aggiunte a Speciali…</item>
+    </plurals>
+    <plurals name="bulk_unstarring">
+        <item quantity="one">%d rimossa da Speciali…</item>
+        <item quantity="many">%d rimosse da Speciali…</item>
+        <item quantity="other">%d rimosse da Speciali…</item>
+    </plurals>
+    <plurals name="bulk_restoring">
+        <item quantity="one">Ripristino di %d…</item>
+        <item quantity="many">Ripristino di %d…</item>
+        <item quantity="other">Ripristino di %d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_inbox">
+        <item quantity="one">%d spostata in Posta in arrivo…</item>
+        <item quantity="many">%d spostate in Posta in arrivo…</item>
+        <item quantity="other">%d spostate in Posta in arrivo…</item>
+    </plurals>
+    <plurals name="bulk_labelling">
+        <item quantity="one">Etichetta «%2$s» su %1$d…</item>
+        <item quantity="many">Etichetta «%2$s» su %1$d…</item>
+        <item quantity="other">Etichetta «%2$s» su %1$d…</item>
+    </plurals>
+    <plurals name="bulk_unlabelling">
+        <item quantity="one">Rimozione di «%2$s» da %1$d…</item>
+        <item quantity="many">Rimozione di «%2$s» da %1$d…</item>
+        <item quantity="other">Rimozione di «%2$s» da %1$d…</item>
+    </plurals>
+    <plurals name="bulk_moving_to_label">
+        <item quantity="one">%1$d spostata in «%2$s»…</item>
+        <item quantity="many">%1$d spostate in «%2$s»…</item>
+        <item quantity="other">%1$d spostate in «%2$s»…</item>
+    </plurals>
+    <plurals name="bulk_snoozing">
+        <item quantity="one">Posticipo di %d…</item>
+        <item quantity="many">Posticipo di %d…</item>
+        <item quantity="other">Posticipo di %d…</item>
+    </plurals>
+    <plurals name="bulk_marked_done">
+        <item quantity="one">%d segnata come fatta</item>
+        <item quantity="many">%d segnate come fatte</item>
+        <item quantity="other">%d segnate come fatte</item>
+    </plurals>
+    <plurals name="bulk_moved_to_trash">
+        <item quantity="one">%d spostata nel Cestino</item>
+        <item quantity="many">%d spostate nel Cestino</item>
+        <item quantity="other">%d spostate nel Cestino</item>
+    </plurals>
+    <plurals name="bulk_reported_spam">
+        <item quantity="one">%d segnalata come spam</item>
+        <item quantity="many">%d segnalate come spam</item>
+        <item quantity="other">%d segnalate come spam</item>
+    </plurals>
+    <plurals name="bulk_marked_read">
+        <item quantity="one">%d segnata come letta</item>
+        <item quantity="many">%d segnate come lette</item>
+        <item quantity="other">%d segnate come lette</item>
+    </plurals>
+    <plurals name="bulk_marked_unread">
+        <item quantity="one">%d segnata come da leggere</item>
+        <item quantity="many">%d segnate come da leggere</item>
+        <item quantity="other">%d segnate come da leggere</item>
+    </plurals>
+    <plurals name="bulk_starred">
+        <item quantity="one">%d aggiunta a Speciali</item>
+        <item quantity="many">%d aggiunte a Speciali</item>
+        <item quantity="other">%d aggiunte a Speciali</item>
+    </plurals>
+    <plurals name="bulk_unstarred">
+        <item quantity="one">%d rimossa da Speciali</item>
+        <item quantity="many">%d rimosse da Speciali</item>
+        <item quantity="other">%d rimosse da Speciali</item>
+    </plurals>
+    <plurals name="bulk_restored">
+        <item quantity="one">%d ripristinata</item>
+        <item quantity="many">%d ripristinate</item>
+        <item quantity="other">%d ripristinate</item>
+    </plurals>
+    <plurals name="bulk_moved_to_inbox">
+        <item quantity="one">%d spostata in Posta in arrivo</item>
+        <item quantity="many">%d spostate in Posta in arrivo</item>
+        <item quantity="other">%d spostate in Posta in arrivo</item>
+    </plurals>
+    <plurals name="bulk_labelled">
+        <item quantity="one">Etichetta «%2$s» applicata a %1$d</item>
+        <item quantity="many">Etichetta «%2$s» applicata a %1$d</item>
+        <item quantity="other">Etichetta «%2$s» applicata a %1$d</item>
+    </plurals>
+    <plurals name="bulk_unlabelled">
+        <item quantity="one">«%2$s» rimossa da %1$d</item>
+        <item quantity="many">«%2$s» rimossa da %1$d</item>
+        <item quantity="other">«%2$s» rimossa da %1$d</item>
+    </plurals>
+    <plurals name="bulk_moved_to_label">
+        <item quantity="one">%1$d spostata in «%2$s»</item>
+        <item quantity="many">%1$d spostate in «%2$s»</item>
+        <item quantity="other">%1$d spostate in «%2$s»</item>
+    </plurals>
+    <plurals name="bulk_reminders">
+        <item quantity="one">%1$d promemoria per %2$s se nessuno risponde</item>
+        <item quantity="many">%1$d promemoria per %2$s se nessuno risponde</item>
+        <item quantity="other">%1$d promemoria per %2$s se nessuno risponde</item>
+    </plurals>
+    <plurals name="bulk_snoozed">
+        <item quantity="one">%1$d posticipata a %2$s</item>
+        <item quantity="many">%1$d posticipate a %2$s</item>
+        <item quantity="other">%1$d posticipate a %2$s</item>
+    </plurals>
+    <string name="bulk_undone">Annullato</string>
+    <plurals name="bulk_undone_count">
+        <item quantity="one">%d annullata</item>
+        <item quantity="many">%d annullate</item>
+        <item quantity="other">%d annullate</item>
+    </plurals>
+    <plurals name="bulk_stopped">
+        <item quantity="one">%d fermata prima dell’invio</item>
+        <item quantity="many">%d fermate prima dell’invio</item>
+        <item quantity="other">%d fermate prima dell’invio</item>
+    </plurals>
+    <plurals name="bulk_refused">
+        <item quantity="one">Impossibile modificare %1$d: %2$s</item>
+        <item quantity="many">Impossibile modificarne %1$d: %2$s</item>
+        <item quantity="other">Impossibile modificarne %1$d: %2$s</item>
+    </plurals>
+    <plurals name="bulk_deleted_forever">
+        <item quantity="one">%d eliminata definitivamente</item>
+        <item quantity="many">%d eliminate definitivamente</item>
+        <item quantity="other">%d eliminate definitivamente</item>
+    </plurals>
+    <plurals name="conversations_count">
+        <item quantity="one">%d conversazione</item>
+        <item quantity="many">%d conversazioni</item>
+        <item quantity="other">%d conversazioni</item>
+    </plurals>
+</resources>

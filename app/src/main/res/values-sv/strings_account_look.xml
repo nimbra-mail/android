@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">NAMN</string>
+    <string name="account_name">Namn</string>
+    <string name="account_name_footnote">Visas i Brevlådor och Inställningar i stället för domänen. Skickas aldrig.</string>
+    <string name="color_header">FÄRG</string>
+    <string name="account_color_footnote">Färgar det markerade i Brevlådor medan det här kontot visas.</string>
+    <string name="label_color_gmail_footnote">Gmail behåller färgen, så den visas där också.</string>
+    <string name="label_color_here_footnote">Färgen sparas på den här telefonen.</string>
+    <string name="color_none">Inga</string>
+    <string name="color_red">Röd</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_yellow">Gul</string>
+    <string name="color_green">Grön</string>
+    <string name="color_mint">Mint</string>
+    <string name="color_teal">Blågrön</string>
+    <string name="color_blue">Blå</string>
+    <string name="color_purple">Lila</string>
+    <string name="color_pink">Rosa</string>
+    <string name="color_gray">Grå</string>
+    <string name="storage_header">LAGRING</string>
+    <string name="storage_on_this_phone">På den här telefonen</string>
+    <string name="clear_account_mail">Rensa kontots e-post</string>
+    <string name="clear_account_mail_title">Rensa kontots e-post?</string>
+    <string name="clear_account_mail_message">Frigör ungefär %1$s. Kontots e-post stannar på servern och hämtas igen vid behov. Kontot förblir inloggat.</string>
+    <string name="clear_account_mail_footnote">Kontots e-post stannar på servern och hämtas igen vid behov. Kontot förblir inloggat.</string>
+</resources>

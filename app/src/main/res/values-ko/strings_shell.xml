@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">메일상자</string>
+    <string name="compose">작성</string>
+    <string name="search">검색</string>
+</resources>

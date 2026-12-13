@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">Αναζήτηση μηνυμάτων</string>
+    <string name="search_clear">Απαλοιφή</string>
+    <string name="search_people_header">ΑΤΟΜΑ</string>
+    <string name="search_conversations_header">ΣΥΖΗΤΗΣΕΙΣ</string>
+    <string name="search_tips_header">ΣΥΜΒΟΥΛΕΣ ΑΝΑΖΗΤΗΣΗΣ</string>
+    <string name="searching_gmail">Αναζήτηση στο Gmail</string>
+    <string name="searching">Αναζήτηση</string>
+    <string name="no_results">Κανένα αποτέλεσμα</string>
+    <string name="nothing_matches">Τίποτα δεν ταιριάζει με «%1$s».</string>
+    <string name="search_person_hint">Όλα τα μηνύματα που έχετε ανταλλάξει μαζί του</string>
+    <string name="search_tip_from">Από κάποιον</string>
+    <string name="search_tip_cc">Σε κοινοποίηση προς κάποιον</string>
+    <string name="search_tip_bcc">Σε κρυφή κοινοποίηση προς κάποιον</string>
+    <string name="search_tip_attachment">Με συνημμένα</string>
+    <string name="search_tip_unread">Μόνο μη αναγνωσμένα</string>
+    <string name="search_tip_week">Από την τελευταία εβδομάδα</string>
+    <string name="trash_and_spam">Κάδος και ανεπιθύμητα</string>
+    <string name="search_trash_and_spam_too">Αναζήτηση και στον κάδο και στα ανεπιθύμητα</string>
+    <string name="related_mail_from">Αλληλογραφία από %1$s</string>
+    <string name="related_all_mail_with">Όλη η αλληλογραφία με %1$s</string>
+    <string name="related_subject">Μηνύματα με αυτό το θέμα</string>
+</resources>

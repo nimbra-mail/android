@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -73,12 +73,13 @@ private fun TabItem(item: TabBarItem, isSelected: Boolean, onClick: () -> Unit) 
     val tint by animateColorAsState(if (isSelected) colors.accent else colors.textPrimary, label = "tint")
     Column(
         Modifier
-            .width(TabBarMeasures.itemWidth)
+            .widthIn(min = TabBarMeasures.itemWidth)
             .height(TabBarMeasures.height - TabBarMeasures.inset * 2)
             .clip(RoundedCornerShape(50))
             .background(background)
             .clickable(role = Role.Tab, onClick = onClick)
-            .semantics { selected = isSelected },
+            .semantics { selected = isSelected }
+            .padding(horizontal = TabBarMeasures.itemPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
     ) {
@@ -113,7 +114,10 @@ private const val ComposeOpacity = 0.82f
 object TabBarMeasures {
     val height = 62.dp
     val inset = 4.dp
+    /** An item's width, or wider when its name needs it (Russian "Почтовые ящики"). */
     val itemWidth = 88.dp
+    /** Between an item's name and its edges when the name makes it wider. */
+    val itemPadding = 12.dp
     /** From the screen's sides. */
     val margin = 20.dp
     /** Above the system's navigation bar. */

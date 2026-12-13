@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Dölj sidofältet</string>
+    <string name="show_sidebar">Visa sidofältet</string>
+    <string name="hide_sidebar_and_list">Dölj sidofältet och listan</string>
+    <string name="back_to_inbox">Tillbaka till Inkorg</string>
+    <string name="previous_thread">Föregående tråd</string>
+    <string name="next_thread">Nästa tråd</string>
+    <string name="mark_all_as_read">Markera alla som lästa</string>
+    <string name="reply_to">Svara %1$s</string>
+    <string name="hide_list">Dölj listan</string>
+    <string name="show_list">Visa listan</string>
+    <string name="welcome_subtitle_tablet">Nimbra loggar in hos din leverantör. Din e-post stannar på den här surfplattan, krypterad.</string>
+    <string name="keyboard_file">Fil</string>
+    <string name="keyboard_message">Meddelande</string>
+    <string name="keyboard_mailbox">Brevlåda</string>
+    <string name="mark_as_read">Markera som läst</string>
+    <string name="check_for_new_mail">Hämta ny e-post</string>
+</resources>

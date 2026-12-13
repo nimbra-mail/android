@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">サイドバーを隠す</string>
+    <string name="show_sidebar">サイドバーを表示</string>
+    <string name="hide_sidebar_and_list">サイドバーとリストを隠す</string>
+    <string name="back_to_inbox">受信ボックスに戻る</string>
+    <string name="previous_thread">前のスレッド</string>
+    <string name="next_thread">次のスレッド</string>
+    <string name="mark_all_as_read">すべて既読にする</string>
+    <string name="reply_to">%1$sに返信</string>
+    <string name="hide_list">リストを隠す</string>
+    <string name="show_list">リストを表示</string>
+    <string name="welcome_subtitle_tablet">Nimbraはご利用のプロバイダでサインインします。メールは暗号化されてこのタブレットに保存されます。</string>
+    <string name="keyboard_file">ファイル</string>
+    <string name="keyboard_message">メッセージ</string>
+    <string name="keyboard_mailbox">メールボックス</string>
+    <string name="mark_as_read">既読にする</string>
+    <string name="check_for_new_mail">新着メールを確認</string>
+</resources>

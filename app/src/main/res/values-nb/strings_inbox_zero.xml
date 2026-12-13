@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inbox_zero_title">Tom innboks.</string>
+    <string name="inbox_zero_title_word">innboks.</string>
+    <string-array name="daily_lines">
+        <item>De beste ideene kommer sjelden på e-post.</item>
+        <item>Gå ut og se på himmelen. Den har jobbet med noe.</item>
+        <item>Ring noen du vanligvis ville sendt en e-post.</item>
+        <item>Ta omveien når du skal hente kaffe.</item>
+        <item>Følg tanken du ikke hadde tid til.</item>
+        <item>Begynn dårlig. Du kan fikse det senere.</item>
+        <item>Les ti sider av noe ingen har sendt deg.</item>
+        <item>Gå til du slutter å skrive svar i hodet.</item>
+        <item>Tegn det før du forklarer det.</item>
+        <item>Vann plantene. De skriver aldri, men de merker det.</item>
+        <item>Åpne et vindu og gjør ingenting i et minutt.</item>
+        <item>Lær navnet på ett tre i gaten din.</item>
+        <item>Vær vanskelig å nå en stund.</item>
+        <item>Et sted i nærheten vil en hund gjerne hilse på deg.</item>
+        <item>Skriv den første linjen. Bare den første.</item>
+        <item>Lær å lage én cocktail eller mocktail godt.</item>
+        <item>Ta en svømmetur, eller gå i det minste nær vann.</item>
+        <item>Snakk med planten din. Den er en god lytter.</item>
+        <item>Gå og kjøp det gode brødet.</item>
+        <item>Meld deg av én ting som aldri hjelper.</item>
+        <item>Ta et vakkert bilde av noe helt vanlig.</item>
+        <item>Lær navnet på naboen din.</item>
+        <item>Fortell en vits dårlig. Den virker likevel.</item>
+        <item>Legg merke til lukten av luften etter regn.</item>
+        <item>Gå på museum og stå foran bare én ting.</item>
+        <item>Se på regnet, hvis det regner.</item>
+        <item>Lær navnet på en blomst som blomstrer i nærheten.</item>
+        <item>Les diktet du hoppet over på skolen.</item>
+        <item>Lag en spilleliste til veien til jobben.</item>
+        <item>Spør hva du ville gjort hvis det ikke måtte være perfekt.</item>
+        <item>Be en fremmed om et tips.</item>
+        <item>Sett deg på gulvet for å se ting fra en ny vinkel.</item>
+        <item>“Ingen sjarm er lik et ømt hjerte.” Jane Austen</item>
+        <item>La vesken bli hjemme og gå en tur.</item>
+        <item>Drikk et glass vann. Så ett til.</item>
+        <item>La noen andre velge musikken i dag.</item>
+        <item>Spør noen hvordan uken deres egentlig er.</item>
+        <item>La en stille time få være stille.</item>
+        <item>Se på nattehimmelen og finn én planet.</item>
+        <item>Finn ut historien bak navnet ditt.</item>
+        <item>Sett av litt tid til ingenting spesielt.</item>
+        <item>Lag en brødskive til ditt fremtidige jeg.</item>
+        <item>Lag kaffe på den langsomme måten.</item>
+        <item>Les om et sted du aldri har hørt om.</item>
+        <item>Våkn opp og ikke sjekk noe på en time.</item>
+        <item>Skriv en haiku om morgenen din.</item>
+        <item>“Jeg rommer mangfoldigheter.” Walt Whitman</item>
+        <item>Besøk et marked og snakk med én selger.</item>
+        <item>Les noe som ble skrevet for hundre år siden.</item>
+        <item>La et problem være uløst til i morgen.</item>
+        <item>Skriv et brev til deg selv om et år.</item>
+        <item>Re opp sengen og legg deg på den, selvfornøyd.</item>
+        <item>Legg merke til det første du lukter ute.</item>
+        <item>Spør ditt fremtidige jeg hva som betyr noe.</item>
+        <item>Legg merke til hvor langt du har kommet i år.</item>
+        <item>Prøv en ny type brød.</item>
+        <item>Planlegg ingenting i kveld.</item>
+        <item>Legg deg ned og se i taket en stund.</item>
+        <item>Spør en venn om en sang du bør høre.</item>
+        <item>Legg deg før du blir trøtt.</item>
+        <item>Gå i en bokhandel og kjøp det omslaget du liker best.</item>
+        <item>Lær stjernebildene over deg i kveld.</item>
+        <item>Se en soloppgang én gang denne måneden.</item>
+        <item>Gå bort til vinduet og vink til ingen.</item>
+        <item>Prøv å skrive med den andre hånden.</item>
+        <item>Gå til utkanten av byen og se tilbake.</item>
+        <item>Gå barbeint hjemme en kveld.</item>
+        <item>Lag noe med hendene i dag.</item>
+        <item>Pust dypt fem ganger før neste møte.</item>
+        <item>Se på et stearinlys i et minutt.</item>
+        <item>Ta med lunsjen til en park.</item>
+        <item>Sitt ute til kaffen blir kald.</item>
+        <item>Skriv en liste over det som gikk bra i dag.</item>
+        <item>Legg igjen en blomst et uventet sted.</item>
+        <item>Si takk til noen som reparerer ting.</item>
+        <item>Lag en lunsj du ville vært stolt av å dele.</item>
+        <item>Si til noen at arbeidet deres gjorde ditt lettere.</item>
+        <item>Sett på en plate og hør side A.</item>
+        <item>Gå en annen gate hjem.</item>
+        <item>Se en film på en ekte kino.</item>
+        <item>Skriv en takkelapp på ekte papir.</item>
+        <item>Strekk på nakken. Den har holdt hodet ditt hele dagen.</item>
+        <item>Gi en klem til noen som trenger det.</item>
+        <item>Lær å lage én rett fra besteforeldrene dine.</item>
+        <item>Si til en katt at den gjør det bra. Den vet det.</item>
+        <item>Se etter månen på dagtid.</item>
+        <item>Gjør én ting sakte og ordentlig.</item>
+        <item>Bak noe og gi bort halvparten.</item>
+        <item>Gå og se på vann, hvilket som helst vann.</item>
+        <item>Les kommentarene i din egen gamle kode. Vær snill.</item>
+        <item>Skriv e-posten du har utsatt, og send den.</item>
+        <item>Tilbring kvelden med gode mennesker.</item>
+        <item>Finn en fontene og lytt til den.</item>
+        <item>Rabble i margen. Det teller som tenking.</item>
+        <item>Skriv morgendagens første oppgave på papir i kveld.</item>
+        <item>Les første kapittel av noe nytt.</item>
+        <item>Fortell noen hva de har lært deg.</item>
+        <item>Vask vinduet du ser mest ut av.</item>
+        <item>Prøv en ny plass ved bordet.</item>
+        <item>Se på skyene i en hel sang.</item>
+        <item>Tastaturet ditt trenger en lur. Kanskje du også.</item>
+        <item>Les høyt for noen, eller for deg selv.</item>
+        <item>Gå og se på togene, båtene eller flyene.</item>
+        <item>“Godt gjort er bedre enn godt sagt.” Benjamin Franklin</item>
+        <item>“Få det til å virke, gjør det riktig, gjør det raskt.” Kent Beck</item>
+        <item>Løs kryssordet, eller prøv i det minste.</item>
+        <item>Gå og se på månen i kveld.</item>
+        <item>Legg merke til lyden av din egen gate.</item>
+        <item>Lag en fuglekasse, eller finn en å se på.</item>
+        <item>Besøk en venn uten grunn.</item>
+        <item>“Mindre er mer.” Ludwig Mies van der Rohe</item>
+        <item>Ta et bilde av lyset i rommet ditt.</item>
+        <item>Bruk et minutt på å beundre noe godt laget.</item>
+        <item>Ta en liten dans. Ingen er med i dette møtet.</item>
+        <item>Skriv et postkort og send det.</item>
+        <item>Kjøp en notatbok du ikke er redd for å ødelegge.</item>
+        <item>Sett deg et nytt sted og se hva du legger merke til.</item>
+        <item>Nynn mens du jobber. Ingen bryr seg.</item>
+        <item>Gi deg for dagen litt tidligere.</item>
+        <item>Gå ut før solen går ned.</item>
+        <item>Se nøye på et blad.</item>
+        <item>Skriv en setning du er stolt av.</item>
+        <item>Gå tidlig på markedet og se det våkne.</item>
+        <item>Skriv tre setninger om i dag.</item>
+        <item>Si ja til noe lite og nytt.</item>
+        <item>Tegn hånden din. Den stiller alltid opp som modell.</item>
+        <item>Finn en sang på et språk du ikke snakker.</item>
+        <item>Prøv å plystre en hel sang.</item>
+        <item>Tilbring ti minutter i solen.</item>
+        <item>Tegn et kart over et sted du er glad i, etter hukommelsen.</item>
+        <item>Brett et papirfly og la det fly én gang.</item>
+        <item>Finn det stilleste rommet og sett deg der.</item>
+        <item>Send en venn et bilde av noe rart du så.</item>
+        <item>Tilbring tid med noen som er eldre enn deg.</item>
+        <item>La jobben bli igjen på jobben i kveld.</item>
+        <item>Gå ut i skumringen og se lysene tennes.</item>
+        <item>Ring besteforeldrene dine, eller noen som husker dem.</item>
+        <item>Lytt til noen som forteller en lang historie.</item>
+        <item>Finn det eldste treet du kan, og si hei.</item>
+        <item>Lat som lyset i kjøleskapet er applaus.</item>
+        <item>Se solnedgangen fra et nytt sted.</item>
+        <item>Lag et måltid som tar hele ettermiddagen.</item>
+        <item>“Hvile er ikke lediggang.” John Lubbock</item>
+        <item>Prøv å skissere utsikten fra vinduet ditt.</item>
+        <item>Ta deg god tid til frokost i morgen.</item>
+        <item>Skriv til en forfatter du er glad i.</item>
+        <item>Gjør ferdig én liten ting du har begynt på.</item>
+        <item>Skriv et kort dikt. Ingen trenger å lese det.</item>
+        <item>Legg deg ti minutter tidligere i kveld.</item>
+        <item>Spør hva du kan slutte med.</item>
+        <item>Reis deg og strekk deg mot taket.</item>
+        <item>Bruk fem minutter på å se ut av et vindu.</item>
+        <item>Les en bok med korte dikt i ett strekk.</item>
+        <item>Les til teen blir kald.</item>
+        <item>Sitt ved vinduet på bussen.</item>
+        <item>Dikt opp en historie om en fremmeds dag.</item>
+        <item>Gå inn et sted du har gått forbi hundre ganger.</item>
+        <item>Slå av skjermen ti minutter tidligere.</item>
+        <item>“Å vite er ikke nok; vi må anvende.” Goethe</item>
+        <item>Pust inn på fire, ut på seks. To ganger.</item>
+        <item>Ta et minutt til å beundre ditt eget arbeid.</item>
+        <item>Et sted er en stiftemaskin stolt av deg.</item>
+        <item>Spør et barn hva det ville funnet opp.</item>
+        <item>Legg deg med en bok, ikke en skjerm.</item>
+        <item>Stolen din vil gjerne ha noen minutter fri.</item>
+        <item>Legg deg og tenk på morgendagens frokost.</item>
+        <item>Ring et nummer du ikke har ringt på lenge.</item>
+        <item>Gå ut og finn tre forskjellige grønnfarger.</item>
+        <item>Fiks én liten irritasjon du lever med.</item>
+        <item>Gi et kompliment du vanligvis holder for deg selv.</item>
+        <item>La telefonen ligge i et annet rom i en time.</item>
+        <item>La det vanskelige problemet godgjøre seg på en tur.</item>
+        <item>Kjøp et eple av noen som har dyrket det.</item>
+        <item>Les ferdig boken på nattbordet.</item>
+        <item>Samle bildene på telefonen i ett album du elsker.</item>
+        <item>Tøm én hylle for ting du ikke bruker.</item>
+        <item>Spør noen hvor de ville reist i morgen.</item>
+        <item>Lag en kopp med noe varmt og hold rundt den.</item>
+        <item>Lær bort noe du kan godt.</item>
+        <item>Spør noen om favorittboken deres.</item>
+        <item>Bla om. Morgendagen er et blankt ark.</item>
+        <item>“Det vesentlige er usynlig for øynene.” Saint-Exupéry</item>
+        <item>Sitt med kaffen til den er borte.</item>
+        <item>Les favorittboken fra barndommen igjen.</item>
+        <item>Prøv et spill du ikke har spilt siden du var barn.</item>
+        <item>Lag en spilleliste til en venn.</item>
+        <item>Gå rundt kvartalet mellom oppgavene.</item>
+        <item>Velg en frukt du aldri har smakt.</item>
+        <item>Lag en bitteliten hage i en potte.</item>
+        <item>Gå et sted høyt og se på utsikten.</item>
+        <item>Vær oppmerksom på ett måltid fra start til slutt.</item>
+        <item>Skriv en hyggelig anmeldelse av et lite sted du liker.</item>
+        <item>Hvil øynene i et minutt. Seriøst.</item>
+        <item>Se folk spille et spill du ikke kan.</item>
+        <item>Spiss en blyant og bruk den.</item>
+        <item>Finn den fineste utsikten i nabolaget ditt.</item>
+        <item>Finn ut hvor nærmeste bakeri er.</item>
+        <item>Unn deg den fine pennen.</item>
+        <item>Gi en gammel ting et nytt liv.</item>
+        <item>Skriv ned hvordan dagen i dag føltes.</item>
+        <item>Lys opp rommet med noe varmt i kveld.</item>
+        <item>Gå en tur og tell hundene.</item>
+        <item>Lær et korttriks.</item>
+        <item>“Ikke alle som vandrer, har gått seg vill.” J.R.R. Tolkien</item>
+        <item>Tom innboks. Publikum jubler. Litt.</item>
+        <item>Sett på kjelen for noen andre.</item>
+        <item>Finn et stille hjørne og gjør det til ditt.</item>
+        <item>Besøk stedet du dro til som barn.</item>
+        <item>La ettermiddagen gå sakte.</item>
+        <item>Bruk en time på å reparere noe for hånd.</item>
+        <item>Gi deg selv en liten, verdig high five.</item>
+        <item>Lær ett ord på et språk du ikke snakker.</item>
+        <item>Gå sakte gjennom et vakkert sted.</item>
+        <item>Gå på biblioteket og ta den tredje boken du rører.</item>
+        <item>Lær navnet på fuglen utenfor vinduet ditt.</item>
+        <item>Et sted leter en e-post fortsatt etter deg. Gjem deg.</item>
+        <item>Skriv ned hva du ville gjort med en fri dag.</item>
+        <item>Rydd pulten og se hva den foreslår.</item>
+        <item>Begynn på en liste over ord du er glad i.</item>
+        <item>Spør en tidligere kollega hvordan det går.</item>
+        <item>Plant urter i vinduskarmen.</item>
+        <item>Strekk deg som om ingen var med i møtet.</item>
+        <item>Still et spørsmål du synes er for enkelt.</item>
+        <item>Spis lunsj borte fra alle skjermer.</item>
+        <item>“Følg naturens tempo: dens hemmelighet er tålmodighet.” Emerson</item>
+        <item>Skriv ned én idé før den forsvinner.</item>
+        <item>Lag te og drikk den faktisk mens den er varm.</item>
+        <item>Skriv ned noe du har ombestemt deg om.</item>
+        <item>Lær å brette én ting perfekt.</item>
+        <item>Legg merke til det du er takknemlig for, høyt.</item>
+        <item>Skriv ned et spørsmål du ikke kan svare på ennå.</item>
+        <item>Smil til noen på turen din.</item>
+        <item>Ta en lur uten å be om unnskyldning.</item>
+        <item>Skriv ned én bekymring. Lukk så notatboken.</item>
+        <item>“Dagene er lange, men årene er korte.” Gretchen Rubin</item>
+        <item>“Håpet er tingen med fjær.” Emily Dickinson</item>
+        <item>Lag en liste med sanger til en lang biltur.</item>
+        <item>Ring noen bare for å høre stemmen deres.</item>
+        <item>Gi rom for en venns idé i dag.</item>
+        <item>Sett deg ved vannet og la det snakke.</item>
+        <item>Spør hva noen gleder seg til.</item>
+        <item>Lag en avtale med en venn og hold den.</item>
+        <item>Slå av lyset og lytt til huset.</item>
+        <item>Les siste side først, bare denne ene gangen.</item>
+        <item>Legg en lapp i en bok til neste leser.</item>
+        <item>Hils på personen i kassen ved navn.</item>
+        <item>Les en novelle til lunsj.</item>
+        <item>Legg igjen en hyggelig lapp til deg selv til mandag.</item>
+        <item>Dra til sjøen, eller drøm ordentlig om den.</item>
+        <item>“Ikke få panikk.” Douglas Adams</item>
+        <item>Se etter vennlighet i dag. Den er overalt.</item>
+        <item>Legg igjen en lapp til den som kommer etter deg.</item>
+        <item>Se på gamle bilder og minnes én god dag.</item>
+        <item>Gå et sted du vanligvis ville kjørt.</item>
+        <item>Sett på sangen du elsket da du var seksten.</item>
+        <item>La tankene vandre med vilje.</item>
+        <item>Les mindre nyheter i dag.</item>
+        <item>Gi deg selv et løfte du kan holde.</item>
+        <item>Gå ut og kjenn på temperaturen.</item>
+        <item>Sett av plass i kalenderen til en lang lunsj.</item>
+        <item>Si nei til én ting, vennlig.</item>
+        <item>Gi øynene en pause. Se på noe langt borte.</item>
+        <item>Tenk på en lærer som betydde noe.</item>
+        <item>Planlegg et lite eventyr til helgen.</item>
+        <item>Lær en oppmuntrende frase på noens eget språk.</item>
+        <item>Gjør pulten litt mer til din.</item>
+        <item>Tøm innboksen, og lukk den. Å, det har du gjort.</item>
+        <item>Lær én ting om byen du bor i.</item>
+        <item>Prøv teen du aldri har bestilt.</item>
+        <item>Skriv en takk til fortidens deg.</item>
+        <item>Gå i en jernvarehandel og beundre verktøyet.</item>
+        <item>Be noen lære deg oppskriften sin.</item>
+        <item>Ta en sykkeltur, selv en kort en.</item>
+        <item>Gå et sted uten plan i en time.</item>
+        <item>Lag noe du aldri har laget.</item>
+        <item>Hør et album fra start til slutt.</item>
+        <item>Prøv en ny rute når du går tur.</item>
+        <item>Lag en dårlig tegning av et godt minne.</item>
+        <item>Finn ut hva som er i sesong nå.</item>
+        <item>Ta en pause før du svarer på neste melding.</item>
+        <item>Skriv ned tre ting som fikk deg til å le.</item>
+        <item>Skriv en liste over det du vil lære i år.</item>
+        <item>Skriv en liste over folk som gjorde deg til den du er.</item>
+        <item>Legg rent sengetøy på sengen.</item>
+        <item>Se etter figurer i skyene.</item>
+        <item>Dagens varsel: ingen ny e-post, spredte snacks.</item>
+        <item>Skriv til noen langt borte.</item>
+        <item>Ta et bilde av favorittkoppen din.</item>
+        <item>Plukk opp ett stykke søppel på veien.</item>
+        <item>Tell fargene du kan se fra der du sitter.</item>
+        <item>Skriv ned det beste noen sa denne uken.</item>
+        <item>Vær nysgjerrig. Ikke et kjent sitat ennå. Gi det tid.</item>
+        <item>Ring en venn mens du går.</item>
+        <item>Inviter noen på middag.</item>
+        <item>“Hele verden er en scene.” Shakespeare</item>
+        <item>Ta av deg skoene og bli en stund.</item>
+        <item>Kjøp blomster helt uten grunn.</item>
+        <item>Plant et frø og se hva som skjer.</item>
+        <item>“Forenkle, forenkle.” Henry David Thoreau</item>
+        <item>Ta fri resten av ettermiddagen, hvis du kan.</item>
+        <item>Finn ut hva som er den eldste bygningen nær deg.</item>
+        <item>Du har fortjent en kjeks. Kanskje to.</item>
+        <item>Gi bort en bok du elsket.</item>
+        <item>“En reise på tusen mil begynner under dine føtter.” Laozi</item>
+        <item>Spør hvordan noe fungerer, og lytt ordentlig.</item>
+        <item>Se på et maleri og velg et favoritthjørne.</item>
+        <item>Gi en sky et navn. Ikke si til noen hvilken.</item>
+        <item>Vink til en due. Duer elsker det.</item>
+        <item>Gå litt tidlig så du kan gå sakte.</item>
+        <item>Les et kart bare for moro skyld.</item>
+        <item>Finn en benk og lån den i ti minutter.</item>
+        <item>Lær å si takk på fem språk.</item>
+        <item>Lag en gryte suppe stor nok til å dele.</item>
+        <item>Skriv gjøremålslisten med blyant.</item>
+        <item>Rengjør tastaturet. Det har vært gjennom mye.</item>
+        <item>Legg deg og sov faktisk.</item>
+        <item>Finn ut hvilken vei vinden blåser i dag.</item>
+        <item>La den siste biten av dagen være uplanlagt.</item>
+        <item>Finn en bakke og gå opp den.</item>
+        <item>Fiks det som har knirket.</item>
+        <item>Lær å knyte en ny knute.</item>
+        <item>Gå og se på trærne som skifter farge.</item>
+        <item>Syng i dusjen. Høyt.</item>
+        <item>Gå på konsert, selv en liten en.</item>
+        <item>Ta på sokker som ikke passer sammen. Lev litt.</item>
+        <item>Finn ut hva byen din var før den ble en by.</item>
+        <item>Spill en sang på et hvilket som helst instrument, dårlig.</item>
+        <item>Spør deg selv hva som ville gjort dagen god.</item>
+        <item>Be om hjelp med det du har stått fast på.</item>
+        <item>Skriv det vanskelige avsnittet først.</item>
+        <item>Ta trappen og tell trinnene.</item>
+        <item>“Vær oppmerksom. Bli forbløffet. Fortell om det.” Mary Oliver</item>
+        <item>Tenn et lys til middagen.</item>
+        <item>Se på horisonten i et minutt.</item>
+        <item>Gå og se på noe veldig gammelt.</item>
+        <item>Skriv en liste over steder du vil se.</item>
+        <item>Gå ut uten hodetelefoner og lytt.</item>
+        <item>Slå opp historien til gaten din.</item>
+        <item>Ta den naturskjønne ruten, selv om den er lengre.</item>
+        <item>“Vær sulten. Vær tåpelig.” The Whole Earth Catalog</item>
+        <item>Rydd én skuff. Bare én.</item>
+        <item>Les noe som får deg til å le.</item>
+        <item>Sett føttene i gresset.</item>
+        <item>La oppvasken vente. Gå ut.</item>
+        <item>Les en melding som en gang fikk deg til å smile.</item>
+        <item>Sett en plante der du kan se den fra pulten.</item>
+        <item>Vær den personen stueplanten din tror du er.</item>
+        <item>Re opp sengen. Små seire teller.</item>
+        <item>Del et måltid med noen nye.</item>
+        <item>Skriv et bursdagskort til noen i god tid.</item>
+        <item>Lær navnene på skyene.</item>
+        <item>Gå ut om natten og lytt.</item>
+        <item>Vask ett vindu og nyt utsikten.</item>
+        <item>Gi rom for en idé som ikke haster.</item>
+        <item>Lag en liste over små gleder.</item>
+        <item>Gå en tur uten mål.</item>
+        <item>Et sted har en and en nydelig dag. Bli med.</item>
+        <item>Lag favorittretten din til middag.</item>
+        <item>Finn noe hjemme du hadde glemt at du hadde.</item>
+        <item>Slå opp hvordan noe du bruker hver dag, blir laget.</item>
+        <item>“Den beste veien ut er alltid gjennom.” Robert Frost</item>
+        <item>Skriv en historie på seks ord.</item>
+        <item>Ta en lang dusj og tenk på ingenting.</item>
+        <item>Lær deg én ny hurtigtast. Hvil så.</item>
+        <item>Les en oppskrift og forestill deg kjøkkenet.</item>
+    </string-array>
+</resources>

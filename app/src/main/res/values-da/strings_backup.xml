@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">SIKKERHEDSKOPI</string>
+    <string name="backup_export">Eksportér…</string>
+    <string name="backup_import">Importér…</string>
+    <string name="backup_footnote">Præferencer, konti, signaturer, adresser og etiketfarver i én fil. Adgangskoder, logins og mail er ikke med. Filen er ikke krypteret.</string>
+    <string name="backup_saved_as">Gemt som “%1$s”. Opbevar den et sikkert sted.</string>
+    <string name="backup_could_not_save">“%1$s” kunne ikke gemmes: %2$s</string>
+    <string name="backup_could_not_open">Den kunne ikke åbnes: %1$s</string>
+    <string name="backup_too_large">Filen er for stor til at være en sikkerhedskopi af Nimbras indstillinger.</string>
+    <string name="backup_imported">Importeret fra “%1$s”.</string>
+    <string name="backup_imported_add_one">Importeret fra “%1$s”. Tilføj %2$s, og importér igen for at få dens signaturer tilbage.</string>
+    <string name="backup_imported_add_many">Importeret fra “%1$s”. Tilføj %2$s, og importér igen for at få deres signaturer tilbage.</string>
+    <string name="backup_sign_in_to">Log ind på %1$s i Indstillinger › Konti.</string>
+    <string name="backup_review_title">Erstat dine indstillinger?</string>
+    <string name="backup_review_summary">Dine præferencer bliver dem i “%1$s”.</string>
+    <string name="backup_review_summary_accounts">Dine præferencer bliver dem i “%1$s”, og det samme gør signaturer, adresser og etiketfarver for %2$s.</string>
+    <string name="backup_accounts_here_header">KONTI PÅ DENNE TELEFON</string>
+    <string name="backup_added_header">TILFØJET, LOGGET UD</string>
+    <string name="backup_not_here_header">IKKE PÅ DENNE TELEFON</string>
+    <string name="backup_added_footnote">Den tilføjer også %1$s, logget ud: log ind, når den er færdig.</string>
+    <string name="backup_missing_one_footnote">%1$s er ikke på denne telefon: tilføj den, og importér igen for at få dens signaturer tilbage.</string>
+    <string name="backup_missing_many_footnote">%1$s er ikke på denne telefon: tilføj dem, og importér igen for at få deres signaturer tilbage.</string>
+    <string name="backup_replace">Erstat</string>
+</resources>

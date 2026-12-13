@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">Postilaatikot</string>
+    <string name="compose">Kirjoita</string>
+    <string name="search">Haku</string>
+</resources>

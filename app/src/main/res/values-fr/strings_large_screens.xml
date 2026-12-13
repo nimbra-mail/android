@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Masquer la barre latérale</string>
+    <string name="show_sidebar">Afficher la barre latérale</string>
+    <string name="hide_sidebar_and_list">Masquer la barre latérale et la liste</string>
+    <string name="back_to_inbox">Retour à la boîte de réception</string>
+    <string name="previous_thread">Conversation précédente</string>
+    <string name="next_thread">Conversation suivante</string>
+    <string name="mark_all_as_read">Tout marquer comme lu</string>
+    <string name="reply_to">Répondre à %1$s</string>
+    <string name="hide_list">Masquer la liste</string>
+    <string name="show_list">Afficher la liste</string>
+    <string name="welcome_subtitle_tablet">Nimbra se connecte auprès de votre fournisseur. Votre courrier reste sur cette tablette, chiffré.</string>
+    <string name="keyboard_file">Fichier</string>
+    <string name="keyboard_message">Message</string>
+    <string name="keyboard_mailbox">Boîte aux lettres</string>
+    <string name="mark_as_read">Marquer comme lu</string>
+    <string name="check_for_new_mail">Relever le courrier</string>
+</resources>

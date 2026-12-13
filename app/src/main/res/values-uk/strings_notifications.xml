@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Дізнавайтеся, коли надходить пошта</string>
+    <string name="notifications_ask_title_words">надходить пошта</string>
+    <string name="notifications_ask_body">Одне тихе сповіщення для кожної нової розмови, з відправником і темою. Позначте її готовою чи прочитаною просто звідти. Заблоковані відправники ніколи не надсилають сповіщень.</string>
+    <string name="turn_on_notifications">Увімкнути сповіщення</string>
+    <string name="not_now">Не зараз</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">Ще %d новий лист</item>
+        <item quantity="few">Ще %d нові листи</item>
+        <item quantity="many">Ще %d нових листів</item>
+        <item quantity="other">Ще %d нового листа</item>
+    </plurals>
+    <string name="back_from_snooze">Повернулося з відкладених</string>
+    <string name="no_reply_yet">Відповіді ще немає</string>
+    <string name="notification_done">Готово</string>
+    <string name="notification_mark_read">Позначити прочитаним</string>
+    <string name="notification_delete">Видалити</string>
+    <string name="notification_channel_mail">Нова пошта</string>
+    <string name="notification_channel_mail_about">Одне тихе сповіщення для кожної нової розмови, з відправником і темою.</string>
+</resources>

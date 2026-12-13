@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">받은 편지함 연결</string>
+    <string name="connect_your_inbox_word">받은 편지함</string>
+    <string name="welcome_subtitle">Nimbra는 사용 중인 제공업체로 로그인합니다. 메일은 암호화되어 이 휴대전화에 보관됩니다.</string>
+    <string name="continue_with_google">Google로 계속하기</string>
+    <string name="continue_with_microsoft">Microsoft로 계속하기</string>
+    <string name="use_another_address">다른 주소 사용</string>
+    <string name="private_by_default">기본적으로 비공개. 광고도 추적도 없습니다.</string>
+    <string name="inbox">받은 편지함</string>
+    <string name="split_primary">기본</string>
+    <string name="split_updates">업데이트</string>
+    <string name="split_promotions">프로모션</string>
+    <string name="split_social">소셜</string>
+    <string name="yesterday">어제</string>
+    <string name="unread">읽지 않음</string>
+    <string name="unknown_sender">알 수 없는 발신자</string>
+    <string name="no_subject">(제목 없음)</string>
+    <string name="back">뒤로</string>
+    <string name="ok">확인</string>
+    <string name="error_title_signed_out">로그아웃됨</string>
+    <string name="error_title_not_configured">로그인이 설정되지 않음</string>
+    <string name="error_title_offline">오프라인 상태</string>
+    <string name="error_title_failed">작업을 완료하지 못함</string>
+    <string name="error_signed_out">이 계정이 로그아웃되었습니다. 계속 메일을 받으려면 다시 로그인하십시오.</string>
+    <string name="error_offline">오프라인 상태입니다. Nimbra는 이 휴대전화에 있는 내용을 표시하고, 다시 연결되면 따라잡습니다.</string>
+    <string name="error_not_found">더 이상 존재하지 않습니다.</string>
+    <string name="error_history_expired">메일상자 목록을 다시 불러오는 중입니다.</string>
+    <string name="error_needs_full_access">영구적으로 삭제하려면 Google의 권한이 하나 더 필요합니다.</string>
+    <string name="error_busy">메일 서비스가 지금 바쁩니다. 1분 후에 다시 시도하십시오.</string>
+    <string name="error_secret_store">Nimbra가 보안 저장소를 읽을 수 없습니다. 휴대전화의 잠금을 해제하고 다시 시도하십시오.</string>
+    <string name="error_needs_consent">새로운 메일이 도착하는 즉시 받으려면 이 계정에 다시 로그인하십시오.</string>
+    <string name="error_unsupported">이 계정에서는 그 작업을 할 수 없습니다.</string>
+    <string name="error_failed">문제가 발생했습니다. 다시 시도하십시오.</string>
+    <string name="sign_in_google_not_set_up">이 Nimbra 빌드에는 Google 로그인이 설정되어 있지 않습니다.</string>
+    <string name="sign_in_microsoft_not_set_up">이 Nimbra 빌드에는 Microsoft 로그인이 설정되어 있지 않습니다.</string>
+    <string name="sign_in_page_failed">로그인 페이지를 열 수 없습니다. 다시 시도하십시오.</string>
+    <string name="still_opening">Nimbra가 아직 열리는 중입니다. 다시 시도하십시오.</string>
+</resources>

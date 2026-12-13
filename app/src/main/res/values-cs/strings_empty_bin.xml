@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Vysypat koš</string>
+    <string name="empty_spam">Vysypat spam</string>
+    <string name="empty_trash_question">Vysypat koš?</string>
+    <string name="empty_spam_question">Vysypat spam?</string>
+    <string name="empty_trash_message">Vše v koši se ze serveru smaže natrvalo. Tuto akci nelze vrátit.</string>
+    <string name="empty_spam_message">Vše ve spamu se ze serveru smaže natrvalo. Tuto akci nelze vrátit.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Vše v koši se ze serveru smaže natrvalo, ve všech %1$d účtech. Tuto akci nelze vrátit.</item>
+        <item quantity="few">Vše v koši se ze serveru smaže natrvalo, ve všech %1$d účtech. Tuto akci nelze vrátit.</item>
+        <item quantity="many">Vše v koši se ze serveru smaže natrvalo, ve všech %1$d účtech. Tuto akci nelze vrátit.</item>
+        <item quantity="other">Vše v koši se ze serveru smaže natrvalo, ve všech %1$d účtech. Tuto akci nelze vrátit.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Vše ve spamu se ze serveru smaže natrvalo, ve všech %1$d účtech. Tuto akci nelze vrátit.</item>
+        <item quantity="few">Vše ve spamu se ze serveru smaže natrvalo, ve všech %1$d účtech. Tuto akci nelze vrátit.</item>
+        <item quantity="many">Vše ve spamu se ze serveru smaže natrvalo, ve všech %1$d účtech. Tuto akci nelze vrátit.</item>
+        <item quantity="other">Vše ve spamu se ze serveru smaže natrvalo, ve všech %1$d účtech. Tuto akci nelze vrátit.</item>
+    </plurals>
+    <string name="emptying_bin">Vysypávání složky %1$s…</string>
+    <string name="bin_already_empty">Složka %1$s už byla prázdná.</string>
+    <string name="bin_not_emptied">Složka %1$s nebyla vysypána</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">Ze složky %2$s byla trvale smazána %1$d zpráva.</item>
+        <item quantity="few">Ze složky %2$s byly trvale smazány %1$d zprávy.</item>
+        <item quantity="many">Ze složky %2$s bylo trvale smazáno %1$d zprávy.</item>
+        <item quantity="other">Ze složky %2$s bylo trvale smazáno %1$d zpráv.</item>
+    </plurals>
+</resources>

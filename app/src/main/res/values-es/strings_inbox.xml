@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Cuentas</string>
+    <string name="all_inboxes">Todas las bandejas</string>
+    <string name="add_account">Añadir cuenta</string>
+    <string name="settings">Ajustes</string>
+    <string name="more">Más</string>
+    <string name="show">Mostrar</string>
+    <string name="filter_all">Todos</string>
+    <string name="filter_unread">No leídos</string>
+    <string name="offline_overline">SIN CONEXIÓN</string>
+    <string name="no_unread_mail">No hay correo sin leer</string>
+    <string name="loading_mail">Cargando correo</string>
+    <string name="pull_to_check_mail">Desliza para comprobar el correo</string>
+    <string name="release_to_check_mail">Suelta para comprobar el correo</string>
+    <string name="checking_mail">Comprobando el correo</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d nuevo</item>
+        <item quantity="many">%1$d nuevos</item>
+        <item quantity="other">%1$d nuevos</item>
+    </plurals>
+    <string name="up_to_date">Al día</string>
+    <string name="group_starred">DESTACADOS</string>
+    <string name="group_everything_else">TODO LO DEMÁS</string>
+</resources>

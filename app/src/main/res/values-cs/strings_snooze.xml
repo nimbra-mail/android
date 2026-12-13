@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">Odložit do</string>
+    <string name="snooze_later_today">Později dnes</string>
+    <string name="snooze_in_three_hours">Za tři hodiny</string>
+    <string name="snooze_tomorrow">Zítra</string>
+    <string name="snooze_tomorrow_evening">Zítra večer</string>
+    <string name="snooze_this_weekend">Tento víkend</string>
+    <string name="snooze_next_week">Příští týden</string>
+    <string name="snooze_in_three_days">Za tři dny</string>
+    <string name="snooze_in_a_week">Za týden</string>
+    <string name="pick_date_and_time">Vyber datum a čas</string>
+    <string name="shown">Zobrazeno</string>
+    <string name="hidden">Skryto</string>
+    <string name="only_if_nobody_replies">Jen pokud nikdo neodpoví</string>
+    <string name="snooze_day">Den</string>
+    <string name="snooze_time">Čas</string>
+    <string name="snooze_time_hint">Čas, například 16:30 nebo 4:30 PM</string>
+    <string name="not_a_time">To není čas.</string>
+    <string name="time_has_passed">Ten čas už minul. Vyber pozdější.</string>
+</resources>

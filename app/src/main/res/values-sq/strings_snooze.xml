@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">Shtyj deri më</string>
+    <string name="snooze_later_today">Më vonë sot</string>
+    <string name="snooze_in_three_hours">Pas tri orësh</string>
+    <string name="snooze_tomorrow">Nesër</string>
+    <string name="snooze_tomorrow_evening">Nesër në mbrëmje</string>
+    <string name="snooze_this_weekend">Këtë fundjavë</string>
+    <string name="snooze_next_week">Javën e ardhshme</string>
+    <string name="snooze_in_three_days">Pas tri ditësh</string>
+    <string name="snooze_in_a_week">Pas një jave</string>
+    <string name="pick_date_and_time">Zgjidhni datën dhe orën</string>
+    <string name="shown">E shfaqur</string>
+    <string name="hidden">E fshehur</string>
+    <string name="only_if_nobody_replies">Vetëm nëse nuk përgjigjet askush</string>
+    <string name="snooze_day">Dita</string>
+    <string name="snooze_time">Ora</string>
+    <string name="snooze_time_hint">Një orë, si 16:30 ose 4:30 PM</string>
+    <string name="not_a_time">Kjo nuk është orë.</string>
+    <string name="time_has_passed">Kjo orë ka kaluar. Zgjidhni një më të vonë.</string>
+</resources>

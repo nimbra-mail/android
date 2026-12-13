@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Очистити кошик</string>
+    <string name="empty_spam">Очистити «Спам»</string>
+    <string name="empty_trash_question">Очистити кошик?</string>
+    <string name="empty_spam_question">Очистити «Спам»?</string>
+    <string name="empty_trash_message">Усе в кошику буде остаточно видалено із сервера. Цю дію не можна скасувати.</string>
+    <string name="empty_spam_message">Усе в «Спамі» буде остаточно видалено із сервера. Цю дію не можна скасувати.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Усе в кошику буде остаточно видалено із сервера в усіх облікових записах (%1$d). Цю дію не можна скасувати.</item>
+        <item quantity="few">Усе в кошику буде остаточно видалено із сервера в усіх облікових записах (%1$d). Цю дію не можна скасувати.</item>
+        <item quantity="many">Усе в кошику буде остаточно видалено із сервера в усіх облікових записах (%1$d). Цю дію не можна скасувати.</item>
+        <item quantity="other">Усе в кошику буде остаточно видалено із сервера в усіх облікових записах (%1$d). Цю дію не можна скасувати.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Усе в «Спамі» буде остаточно видалено із сервера в усіх облікових записах (%1$d). Цю дію не можна скасувати.</item>
+        <item quantity="few">Усе в «Спамі» буде остаточно видалено із сервера в усіх облікових записах (%1$d). Цю дію не можна скасувати.</item>
+        <item quantity="many">Усе в «Спамі» буде остаточно видалено із сервера в усіх облікових записах (%1$d). Цю дію не можна скасувати.</item>
+        <item quantity="other">Усе в «Спамі» буде остаточно видалено із сервера в усіх облікових записах (%1$d). Цю дію не можна скасувати.</item>
+    </plurals>
+    <string name="emptying_bin">Очищення: %1$s…</string>
+    <string name="bin_already_empty">«%1$s» уже порожній.</string>
+    <string name="bin_not_emptied">«%1$s» не очищено</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">Остаточно видалено %1$d лист із «%2$s».</item>
+        <item quantity="few">Остаточно видалено %1$d листи з «%2$s».</item>
+        <item quantity="many">Остаточно видалено %1$d листів з «%2$s».</item>
+        <item quantity="other">Остаточно видалено %1$d листа з «%2$s».</item>
+    </plurals>
+</resources>

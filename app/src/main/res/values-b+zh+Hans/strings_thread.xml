@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="message">邮件</string>
+    <string name="untitled">未命名</string>
+    <string name="sender_me">我</string>
+    <string name="you">你</string>
+    <plurals name="message_count">
+        <item quantity="other">%1$d 封邮件</item>
+    </plurals>
+    <string name="names_and_count">%1$s · %2$s</string>
+    <string name="to_recipients">发给 %1$s</string>
+    <plurals name="to_recipients_and_more">
+        <item quantity="other">发给 %1$s 和另外 %2$d 人</item>
+    </plurals>
+    <string name="shows_whole_message">显示完整邮件</string>
+    <string name="fold">折叠</string>
+    <string name="open">打开</string>
+    <string name="shows_details">显示详细信息</string>
+    <string name="hides_details">隐藏详细信息</string>
+    <string name="no_content">无内容</string>
+    <string name="could_not_load_message">无法载入此邮件。</string>
+    <string name="try_again">重试</string>
+    <string name="loading_message">正在载入邮件内容</string>
+    <string name="hide">隐藏</string>
+    <plurals name="aside_not_in_trash">
+        <item quantity="other">不在废纸篓中的 %1$d 封邮件</item>
+    </plurals>
+    <plurals name="aside_not_in_spam">
+        <item quantity="other">不在垃圾邮件中的 %1$d 封邮件</item>
+    </plurals>
+    <plurals name="aside_deleted">
+        <item quantity="other">%1$d 封已删除的邮件</item>
+    </plurals>
+    <plurals name="aside_in_spam">
+        <item quantity="other">垃圾邮件中的 %1$d 封邮件</item>
+    </plurals>
+    <plurals name="aside_in_trash_or_spam">
+        <item quantity="other">废纸篓或垃圾邮件中的 %1$d 封邮件</item>
+    </plurals>
+    <string name="detail_from">发件人</string>
+    <string name="detail_to">收件人</string>
+    <string name="detail_cc">抄送</string>
+    <string name="detail_bcc">密送</string>
+    <string name="detail_reply_to">回复至</string>
+    <string name="detail_date">日期</string>
+    <string name="detail_you">（你）</string>
+    <string name="copy_address">拷贝地址</string>
+    <string name="image">图片</string>
+    <string name="image_alt">图片：%1$s</string>
+    <string name="remote_images_hidden">为保护你的隐私，远程图片已隐藏。</string>
+    <string name="reader_images_hidden">阅读器视图中的图片已隐藏。</string>
+    <string name="reader_images_shown">阅读器视图中的图片已显示。</string>
+    <string name="show_images">显示图片</string>
+    <string name="hide_images">隐藏图片</string>
+    <string name="load_images">载入图片</string>
+    <string name="this_message_only">仅此邮件</string>
+    <string name="always_from">始终载入 %1$s</string>
+    <string name="has_attachments">有附件</string>
+    <string name="opens_the_file">打开文件</string>
+    <string name="open_file">打开</string>
+    <string name="add_to_calendar">添加到日历</string>
+    <string name="adds_event_to_calendar">将活动添加到日历</string>
+    <string name="share">分享</string>
+    <string name="attachment">附件</string>
+    <string name="attachment_not_opened">无法打开附件。</string>
+    <string name="no_app_for_file">这台手机上没有可以打开此文件的 App。</string>
+    <string name="star">加星标</string>
+    <string name="unstar">取消星标</string>
+    <string name="reply">回复</string>
+    <string name="reply_all">全部回复</string>
+    <string name="forward">转发</string>
+    <string name="forward_as_attachment">作为附件转发</string>
+    <string name="mark_as_unread">标记为未读</string>
+    <string name="label_action">标签</string>
+    <string name="remove_star">移除星标</string>
+    <string name="block_sender">阻止发件人</string>
+    <string name="unblock_sender">取消阻止发件人</string>
+    <string name="switch_to_reader">切换到阅读器视图</string>
+    <string name="switch_to_original">切换到原始格式</string>
+    <string name="unsubscribe">退订</string>
+    <string name="move_to_inbox">移到收件箱</string>
+    <string name="open_in_gmail">在 Gmail 中打开</string>
+    <string name="move_to_trash">移到废纸篓</string>
+    <string name="delete_forever">永久删除</string>
+    <string name="snooze">延后</string>
+    <string name="open_in_browser">在浏览器中打开</string>
+    <string name="copy_link">拷贝链接</string>
+    <string name="open_host">打开 %1$s</string>
+    <string name="opens_host_to_unsubscribe">在浏览器中打开 %1$s 以退订。</string>
+    <string name="invalid_unsubscribe">此列表的退订地址无效。</string>
+    <string name="delete_forever_title">要永久删除吗？</string>
+    <string name="delete_forever_message">它将从服务器上永久删除。此操作无法撤销。</string>
+    <string name="continue_word">继续</string>
+    <string name="one_more_permission">还需要一项权限</string>
+    <string name="full_access_message">永久删除需要 Google 的完整邮件访问权限，Nimbra 在需要之前不会请求此权限。在你允许之前，不会删除任何内容。</string>
+    <string name="marked_done">已标记为完成</string>
+    <string name="moved_to_trash">已移到废纸篓</string>
+    <string name="reported_as_spam">已报告为垃圾邮件</string>
+    <string name="restored">已恢复</string>
+    <string name="moved_to_inbox">已移到收件箱</string>
+    <string name="deleted_forever">已永久删除</string>
+    <string name="snoozed_until">已延后至 %1$s</string>
+    <string name="reminder_if_nobody_replies">如无人回复，将于 %1$s 提醒</string>
+    <string name="swipe_done">完成</string>
+    <string name="swipe_mark_done">标记为完成</string>
+    <string name="swipe_snooze">延后</string>
+    <string name="swipe_snooze_more">延后…</string>
+    <string name="swipe_trash">废纸篓</string>
+    <string name="swipe_inbox">收件箱</string>
+    <string name="swipe_read">已读</string>
+    <string name="swipe_mark_read">标记为已读</string>
+    <string name="swipe_unread">未读</string>
+    <string name="swipe_mark_unread">标记为未读</string>
+    <string name="swipe_star">加星标</string>
+    <string name="swipe_unstar">取消星标</string>
+    <plurals name="hidden_messages">
+        <item quantity="other">%1$d 封隐藏的邮件</item>
+    </plurals>
+    <string name="hidden_from">来自 %1$s</string>
+    <string name="names_two">%1$s 和 %2$s</string>
+    <string name="names_three">%1$s、%2$s 和 %3$s</string>
+    <plurals name="names_others">
+        <item quantity="other">%1$s、%2$s 和另外 %3$d 人</item>
+    </plurals>
+    <string name="shows_hidden_messages">显示隐藏的邮件</string>
+</resources>

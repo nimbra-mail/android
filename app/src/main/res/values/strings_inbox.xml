@@ -17,7 +17,10 @@
     <string name="pull_to_check_mail">Pull to check mail</string>
     <string name="release_to_check_mail">Release to check mail</string>
     <string name="checking_mail">Checking mail</string>
-    <string name="n_new">%1$d new</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d new</item>
+        <item quantity="other">%1$d new</item>
+    </plurals>
     <string name="up_to_date">Up to date</string>
 
     <!-- Starred first (Settings › Appearance › Inbox type) -->

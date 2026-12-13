@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inbox_zero_title">Gelen kutusu sıfır.</string>
+    <string name="inbox_zero_title_word">sıfır.</string>
+    <string-array name="daily_lines">
+        <item>En iyi fikirler nadiren e-postayla gelir.</item>
+        <item>Gidip gökyüzüne bakın. Bir şeyler hazırlıyor.</item>
+        <item>Normalde e-posta atacağınız birini arayın.</item>
+        <item>Kahve almaya uzun yoldan gidin.</item>
+        <item>Vakit bulamadığınız o düşüncenin peşine düşün.</item>
+        <item>Kötü başlayın. Sonra düzeltirsiniz.</item>
+        <item>Kimsenin göndermediği bir şeyden on sayfa okuyun.</item>
+        <item>Kafanızda yanıt yazmayı bırakana kadar yürüyün.</item>
+        <item>Anlatmadan önce çizin.</item>
+        <item>Çiçekleri sulayın. Hiç yazmazlar ama fark ederler.</item>
+        <item>Bir pencere açın ve bir dakika hiçbir şey yapmayın.</item>
+        <item>Sokağınızdaki bir ağacın adını öğrenin.</item>
+        <item>Bir süre ulaşılması zor biri olun.</item>
+        <item>Yakınlarda bir köpek sizinle tanışmaya can atıyor.</item>
+        <item>İlk satırı yazın. Yalnızca ilk satırı.</item>
+        <item>Bir kokteyli ya da alkolsüz kokteyli iyi yapmayı öğrenin.</item>
+        <item>Yüzmeye gidin ya da en azından suya yakın olun.</item>
+        <item>Bitkinizle konuşun. İyi bir dinleyicidir.</item>
+        <item>Gidip güzel ekmekten alın.</item>
+        <item>Hiç işe yaramayan bir abonelikten çıkın.</item>
+        <item>Sıradan bir şeyin güzel bir fotoğrafını çekin.</item>
+        <item>Komşunuzun adını öğrenin.</item>
+        <item>Bir fıkrayı kötü anlatın. Yine de işe yarar.</item>
+        <item>Yağmurdan sonra havanın kokusunu fark edin.</item>
+        <item>Bir müzeye gidin ve tek bir eserin önünde durun.</item>
+        <item>Yağmur yağıyorsa izleyin.</item>
+        <item>Yakınlarda açan bir çiçeğin adını öğrenin.</item>
+        <item>Okulda atladığınız şiiri okuyun.</item>
+        <item>Yolculuğunuz için bir kaset derleyin.</item>
+        <item>Mükemmel olmak zorunda olmasa ne yapardınız?</item>
+        <item>Bir yabancıdan öneri isteyin.</item>
+        <item>Manzara değişsin diye yere oturun.</item>
+        <item>“Kalp inceliğine eşit bir cazibe yoktur.” Jane Austen</item>
+        <item>Çantanızı evde bırakıp biraz dolaşın.</item>
+        <item>Bir bardak su için. Sonra bir tane daha.</item>
+        <item>Bugün müziği bir başkası seçsin.</item>
+        <item>Birine haftasının gerçekte nasıl geçtiğini sorun.</item>
+        <item>Sessiz bir saat sessiz kalsın.</item>
+        <item>Gece gökyüzüne bakın ve bir gezegen bulun.</item>
+        <item>Adınızın ardındaki hikâyeyi öğrenin.</item>
+        <item>Belirli hiçbir şey için biraz zaman ayırın.</item>
+        <item>Gelecekteki kendinize bir sandviç hazırlayın.</item>
+        <item>Kahveyi yavaş yoldan yapın.</item>
+        <item>Hiç duymadığınız bir yer hakkında okuyun.</item>
+        <item>Uyanın ve bir saat hiçbir şeye bakmayın.</item>
+        <item>Sabahınız hakkında bir haiku yazın.</item>
+        <item>“Ben çokluklar barındırırım.” Walt Whitman</item>
+        <item>Bir pazara gidin ve bir satıcıyla sohbet edin.</item>
+        <item>Yüz yıl önce yazılmış bir şey okuyun.</item>
+        <item>Bir sorun yarına kadar çözülmeden kalsın.</item>
+        <item>Bir yıl sonraki kendinize bir mektup yazın.</item>
+        <item>Yatağınızı toplayın ve keyifle üstüne uzanın.</item>
+        <item>Dışarıda kokladığınız ilk şeyi fark edin.</item>
+        <item>Gelecekteki kendinize neyin önemli olduğunu sorun.</item>
+        <item>Bu yıl ne kadar yol aldığınızı fark edin.</item>
+        <item>Yeni bir ekmek türü deneyin.</item>
+        <item>Akşam için hiçbir şey planlamayın.</item>
+        <item>Uzanın ve bir süre tavana bakın.</item>
+        <item>Bir arkadaşınızdan dinlemeniz gereken bir şarkı isteyin.</item>
+        <item>Yorulmadan önce uyuyun.</item>
+        <item>Bir kitapçıya gidin ve en sevdiğiniz kapağı alın.</item>
+        <item>Bu gece üstünüzdeki takımyıldızları öğrenin.</item>
+        <item>Bu ay bir kez gün doğumunu izleyin.</item>
+        <item>Pencereye gidin ve hiç kimseye el sallayın.</item>
+        <item>Diğer elinizle yazmayı deneyin.</item>
+        <item>Şehrin kenarına gidin ve geriye bakın.</item>
+        <item>Bir akşam evde yalınayak dolaşın.</item>
+        <item>Bugün ellerinizle bir şey yapın.</item>
+        <item>Bir sonraki toplantıdan önce beş derin nefes alın.</item>
+        <item>Bir dakika boyunca bir mumu izleyin.</item>
+        <item>Öğle yemeğinizi bir parka götürün.</item>
+        <item>Kahveniz soğuyana kadar dışarıda oturun.</item>
+        <item>Bugün yolunda giden şeylerin listesini yapın.</item>
+        <item>Beklenmedik bir yere bir çiçek bırakın.</item>
+        <item>Bir şeyleri tamir eden birine teşekkür edin.</item>
+        <item>Paylaşmaktan gurur duyacağınız bir öğle yemeği hazırlayın.</item>
+        <item>Birine, emeğinin işinizi kolaylaştırdığını söyleyin.</item>
+        <item>Bir plak koyun ve A yüzünü dinleyin.</item>
+        <item>Eve başka bir sokaktan dönün.</item>
+        <item>Gerçek bir sinemada film izlemeye gidin.</item>
+        <item>Gerçek kâğıda bir teşekkür notu yazın.</item>
+        <item>Boynunuzu esnetin. Bütün gün başınızı taşıyor.</item>
+        <item>İhtiyacı olan birine sarılın.</item>
+        <item>Büyükanne ve büyükbabanızdan bir yemek öğrenin.</item>
+        <item>Bir kediye harika olduğunu söyleyin. Zaten biliyor.</item>
+        <item>Gündüz ayı arayın.</item>
+        <item>Bir işi yavaşça ve doğru dürüst yapın.</item>
+        <item>Bir şey pişirin ve yarısını dağıtın.</item>
+        <item>Gidip suya bakın, herhangi bir suya.</item>
+        <item>Kendi eski kodunuzdaki yorumları okuyun. Nazik olun.</item>
+        <item>Erteleyip durduğunuz e-postayı yazın ve gönderin.</item>
+        <item>Akşamı iyi insanlarla geçirin.</item>
+        <item>Bir çeşme bulun ve onu dinleyin.</item>
+        <item>Kenarlara karalayın. Bu da düşünmek sayılır.</item>
+        <item>Yarının ilk işini bu gece kâğıda yazın.</item>
+        <item>Yeni bir şeyin ilk bölümünü okuyun.</item>
+        <item>Birine size ne öğrettiğini söyleyin.</item>
+        <item>En çok baktığınız pencereyi silin.</item>
+        <item>Masada yeni bir yere oturun.</item>
+        <item>Bulutları tam bir şarkı boyunca izleyin.</item>
+        <item>Klavyenizin şekerlemeye ihtiyacı var. Belki sizin de.</item>
+        <item>Birine ya da kendinize sesli okuyun.</item>
+        <item>Gidip trenleri, tekneleri ya da uçakları izleyin.</item>
+        <item>“İyi yapılmış, iyi söylenmişten iyidir.” Benjamin Franklin</item>
+        <item>“Önce çalışsın, sonra doğru olsun, sonra hızlı olsun.” Kent Beck</item>
+        <item>Bulmaca çözün ya da en azından deneyin.</item>
+        <item>Bu gece gidip aya bakın.</item>
+        <item>Kendi sokağınızın sesini fark edin.</item>
+        <item>Bir kuş yemliği yapın ya da izleyecek bir tane bulun.</item>
+        <item>Bir arkadaşınızı sebepsiz yere ziyaret edin.</item>
+        <item>“Az, çoktur.” Ludwig Mies van der Rohe</item>
+        <item>Odanızdaki ışığın fotoğrafını çekin.</item>
+        <item>İyi yapılmış bir şeye bir dakika hayranlıkla bakın.</item>
+        <item>Küçük bir dans edin. Bu toplantıda kimse yok.</item>
+        <item>Bir kartpostal yazın ve postalayın.</item>
+        <item>Bozmaktan korkmayacağınız bir defter alın.</item>
+        <item>Yeni bir yere oturun ve neleri fark ettiğinize bakın.</item>
+        <item>Çalışırken mırıldanın. Kimse aldırmaz.</item>
+        <item>Bugün işi biraz erken bırakın.</item>
+        <item>Güneş batmadan dışarı çıkın.</item>
+        <item>Bir yaprağa yakından bakın.</item>
+        <item>Gurur duyacağınız bir cümle yazın.</item>
+        <item>Pazara erken gidin ve uyanışını izleyin.</item>
+        <item>Bugün hakkında üç cümle yazın.</item>
+        <item>Küçük ve yeni bir şeye evet deyin.</item>
+        <item>Elinizi çizin. Poz vermeye hep hazır.</item>
+        <item>Bilmediğiniz bir dilde bir şarkı bulun.</item>
+        <item>Bütün bir şarkıyı ıslıkla çalmayı deneyin.</item>
+        <item>On dakika güneşte durun.</item>
+        <item>Sevdiğiniz bir yerin haritasını ezberden çizin.</item>
+        <item>Kâğıttan bir uçak katlayın ve bir kez uçurun.</item>
+        <item>En sessiz odayı bulun ve orada oturun.</item>
+        <item>Bir arkadaşınıza gördüğünüz tuhaf bir şeyin fotoğrafını atın.</item>
+        <item>Sizden yaşlı biriyle vakit geçirin.</item>
+        <item>Bu akşam işi işte bırakın.</item>
+        <item>Alacakaranlıkta çıkın ve ışıkların yanışını izleyin.</item>
+        <item>Büyükannenizi, büyükbabanızı ya da onları hatırlayan birini arayın.</item>
+        <item>Uzun bir hikâye anlatan birini dinleyin.</item>
+        <item>Bulabildiğiniz en yaşlı ağacı bulun ve merhaba deyin.</item>
+        <item>Buzdolabının ışığını alkış sayın.</item>
+        <item>Gün batımını yeni bir yerden izleyin.</item>
+        <item>Bütün öğleden sonrayı alan bir yemek yapın.</item>
+        <item>“Dinlenmek tembellik değildir.” John Lubbock</item>
+        <item>Pencerenizden görünen manzarayı çizmeyi deneyin.</item>
+        <item>Yarın kahvaltıyı ağırdan alın.</item>
+        <item>Eserlerini sevdiğiniz bir yazara yazın.</item>
+        <item>Başladığınız küçük bir işi bitirin.</item>
+        <item>Kısa bir şiir yazın. Kimsenin okuması gerekmez.</item>
+        <item>Bu gece on dakika erken yatın.</item>
+        <item>Neyi yapmayı bırakabileceğinizi sorun.</item>
+        <item>Ayağa kalkın ve tavana doğru uzanın.</item>
+        <item>Beş dakika pencereden dışarı bakın.</item>
+        <item>Kısa şiirlerden oluşan bir kitabı bir oturuşta okuyun.</item>
+        <item>Çayınız soğuyana kadar okuyun.</item>
+        <item>Otobüste pencere kenarına oturun.</item>
+        <item>Bir yabancının günü hakkında bir hikâye uydurun.</item>
+        <item>Yüz kez önünden geçtiğiniz bir yere girin.</item>
+        <item>Ekranı on dakika erken kapatın.</item>
+        <item>“Bilmek yetmez, uygulamak gerekir.” Goethe</item>
+        <item>Dört sayarak nefes alın, altı sayarak verin. İki kez.</item>
+        <item>Kendi emeğinize bir dakika hayranlıkla bakın.</item>
+        <item>Bir yerlerde bir zımba sizinle gurur duyuyor.</item>
+        <item>Bir çocuğa ne icat edeceğini sorun.</item>
+        <item>Yatağa ekranla değil, kitapla girin.</item>
+        <item>Sandalyeniz birkaç dakika izin istiyor.</item>
+        <item>Yarının kahvaltısını düşünerek uyuyun.</item>
+        <item>Bir süredir aramadığınız bir numarayı arayın.</item>
+        <item>Dışarı çıkın ve üç farklı yeşil bulun.</item>
+        <item>Katlandığınız küçük bir sıkıntıyı giderin.</item>
+        <item>Normalde içinizde tutacağınız bir iltifatı söyleyin.</item>
+        <item>Telefonunuzu bir saatliğine başka bir odada bırakın.</item>
+        <item>Zor sorun bir yürüyüş boyunca demlensin.</item>
+        <item>Çıkın ve elmayı yetiştiren birinden bir elma alın.</item>
+        <item>Komodininizdeki kitabı bitirin.</item>
+        <item>Telefonunuzdaki fotoğraflardan sevdiğiniz bir albüm yapın.</item>
+        <item>Kullanmadığınız şeylerden bir rafı boşaltın.</item>
+        <item>Birine yarın nereye seyahat edeceğini sorun.</item>
+        <item>Sıcak bir şey hazırlayın ve fincanı avuçlarınızda tutun.</item>
+        <item>Birine iyi bildiğiniz bir şeyi öğretin.</item>
+        <item>Birine en sevdiği kitabı sorun.</item>
+        <item>Sayfayı çevirin. Yarın yepyeni bir sayfa.</item>
+        <item>“Asıl önemli olan gözle görülmez.” Saint-Exupéry</item>
+        <item>Kahveniz bitene kadar onunla oturun.</item>
+        <item>Çocukluğunuzun en sevdiğiniz kitabını yeniden okuyun.</item>
+        <item>Çocukluğunuzdan beri oynamadığınız bir oyunu deneyin.</item>
+        <item>Bir arkadaşınız için çalma listesi hazırlayın.</item>
+        <item>İşler arasında mahallede bir tur atın.</item>
+        <item>Hiç tatmadığınız bir meyve seçin.</item>
+        <item>Bir saksıda minik bir bahçe yapın.</item>
+        <item>Yüksek bir yere çıkın ve manzaraya bakın.</item>
+        <item>Bir öğüne baştan sona dikkatinizi verin.</item>
+        <item>Sevdiğiniz küçük bir mekâna güzel bir yorum bırakın.</item>
+        <item>Gözlerinizi bir dakika dinlendirin. Ciddiyim.</item>
+        <item>Bilmediğiniz bir oyunu oynayanları izlemeye gidin.</item>
+        <item>Bir kurşun kalem açın ve kullanın.</item>
+        <item>Mahallenizdeki en güzel manzarayı bulun.</item>
+        <item>En yakın fırının nerede olduğunu öğrenin.</item>
+        <item>Kendinize o güzel kalemi alın.</item>
+        <item>Eski bir şeye ikinci bir hayat verin.</item>
+        <item>Bugünün nasıl hissettirdiğini yazın.</item>
+        <item>Bu akşam odayı sıcak bir ışıkla aydınlatın.</item>
+        <item>Yürüyüşe çıkın ve köpekleri sayın.</item>
+        <item>Bir kart numarası öğrenin.</item>
+        <item>“Her gezen kaybolmuş değildir.” J.R.R. Tolkien</item>
+        <item>Gelen kutusu sıfır. Kalabalık hafifçe coşuyor.</item>
+        <item>Bir başkası için çaydanlığı ocağa koyun.</item>
+        <item>Sessiz bir köşe bulun ve orayı sahiplenin.</item>
+        <item>Çocukken gittiğiniz yeri ziyaret edin.</item>
+        <item>Öğleden sonra yavaş geçsin.</item>
+        <item>Bir saatinizi elle bir şey tamir etmeye ayırın.</item>
+        <item>Kendinize küçük ve ağırbaşlı bir beşlik çakın.</item>
+        <item>Bilmediğiniz bir dilde bir sözcük öğrenin.</item>
+        <item>Güzel bir yerde yavaşça yürüyün.</item>
+        <item>Bir kütüphaneye gidin ve dokunduğunuz üçüncü kitabı alın.</item>
+        <item>Pencerenizin dışındaki kuşun adını öğrenin.</item>
+        <item>Bir yerlerde bir e-posta hâlâ sizi arıyor. Saklanın.</item>
+        <item>Boş bir gününüz olsa ne yapacağınızı yazın.</item>
+        <item>Masanızı toplayın ve size ne önerdiğine bakın.</item>
+        <item>Sevdiğiniz sözcüklerin bir listesini başlatın.</item>
+        <item>Eski bir iş arkadaşınıza nasıl olduğunu sorun.</item>
+        <item>Pencere kenarınıza yeşillik ekin.</item>
+        <item>Toplantıda kimse yokmuş gibi gerinin.</item>
+        <item>Fazla basit bulduğunuz bir soruyu sorun.</item>
+        <item>Öğle yemeğini tüm ekranlardan uzakta yiyin.</item>
+        <item>“Doğanın temposunu benimseyin: sırrı sabırdır.” Emerson</item>
+        <item>Bir fikri uçup gitmeden önce yazın.</item>
+        <item>Çay demleyin ve gerçekten sıcakken için.</item>
+        <item>Fikrinizi değiştirdiğiniz bir şeyi yazın.</item>
+        <item>Bir şeyi kusursuzca katlamayı öğrenin.</item>
+        <item>Neye minnettar olduğunuzu sesli söyleyin.</item>
+        <item>Henüz yanıtlayamadığınız bir soruyu yazın.</item>
+        <item>Yürürken birine gülümseyin.</item>
+        <item>Özür dilemeden bir şekerleme yapın.</item>
+        <item>Bir endişenizi seçip yazın. Sonra defteri kapatın.</item>
+        <item>“Günler uzun, ama yıllar kısa.” Gretchen Rubin</item>
+        <item>“Umut, tüyleri olan bir şeydir.” Emily Dickinson</item>
+        <item>Uzun bir yolculuk için şarkı listesi yapın.</item>
+        <item>Birini sadece sesini duymak için arayın.</item>
+        <item>Bugün bir arkadaşınızın fikrine yer açın.</item>
+        <item>Suyun kenarına oturun ve bırakın o konuşsun.</item>
+        <item>Birine neyin onu heyecanlandırdığını sorun.</item>
+        <item>Bir arkadaşınızla plan yapın ve sözünüzü tutun.</item>
+        <item>Işıkları kapatın ve evi dinleyin.</item>
+        <item>Yalnızca bu seferlik son sayfayı önce okuyun.</item>
+        <item>Bir sonraki okur için kitabın arasına not bırakın.</item>
+        <item>Tezgâhtaki kişiye adıyla merhaba deyin.</item>
+        <item>Öğle yemeğinde kısa bir öykü okuyun.</item>
+        <item>Pazartesi için kendinize güzel bir not bırakın.</item>
+        <item>Denize gidin ya da onu doya doya hayal edin.</item>
+        <item>“Panik yapma.” Douglas Adams</item>
+        <item>Bugün iyiliğe dikkat edin. Her yerde.</item>
+        <item>Sizden sonra gelecek kişiye bir not bırakın.</item>
+        <item>Eski fotoğraflara bakın ve güzel bir günü hatırlayın.</item>
+        <item>Normalde arabayla gittiğiniz bir yere yürüyün.</item>
+        <item>On altı yaşında sevdiğiniz şarkıyı açın.</item>
+        <item>Zihninizi bilerek başıboş bırakın.</item>
+        <item>Bugün haberleri daha az okuyun.</item>
+        <item>Kendinize tutabileceğiniz bir söz verin.</item>
+        <item>Dışarı çıkın ve havanın sıcaklığını hissedin.</item>
+        <item>Takviminizde uzun bir öğle yemeğine yer açın.</item>
+        <item>Bir şeye nazikçe hayır deyin.</item>
+        <item>Gözlerinizi dinlendirin. Uzaktaki bir şeye bakın.</item>
+        <item>Sizin için önemli olmuş bir öğretmeni düşünün.</item>
+        <item>Hafta sonu için küçük bir macera planlayın.</item>
+        <item>Birini kendi dilinde neşelendirecek bir söz öğrenin.</item>
+        <item>Masanızı biraz daha sizin yapın.</item>
+        <item>Gelen kutunuzu boşaltın, sonra kapatın. Ah, zaten yaptınız.</item>
+        <item>Yaşadığınız şehir hakkında bir şey öğrenin.</item>
+        <item>Hiç sipariş etmediğiniz çayı deneyin.</item>
+        <item>Geçmişteki kendinize bir teşekkür yazın.</item>
+        <item>Bir hırdavatçıya gidin ve aletlere hayran olun.</item>
+        <item>Birinden tarifini size öğretmesini isteyin.</item>
+        <item>Kısa da olsa bisiklete binin.</item>
+        <item>Bir saatliğine plansızca bir yere gidin.</item>
+        <item>Hiç yapmadığınız bir yemek pişirin.</item>
+        <item>Bir albümü baştan sona dinleyin.</item>
+        <item>Yürüyüşünüz için yeni bir rota deneyin.</item>
+        <item>Güzel bir anının kötü bir resmini çizin.</item>
+        <item>Mevsiminde ne yetiştiğini öğrenin.</item>
+        <item>Bir sonraki iletiyi yanıtlamadan önce durun.</item>
+        <item>Sizi güldüren üç şeyi yazın.</item>
+        <item>Bu yıl öğrenmek istediklerinizin listesini yazın.</item>
+        <item>Sizi siz yapan insanların listesini yazın.</item>
+        <item>Yatağa temiz çarşaf serin.</item>
+        <item>Bulutlarda şekiller arayın.</item>
+        <item>Bugünün hava durumu: yeni posta yok, yer yer atıştırmalık.</item>
+        <item>Uzaktaki birine yazın.</item>
+        <item>En sevdiğiniz kupanın fotoğrafını çekin.</item>
+        <item>Yolunuzdaki bir çöpü yerden alın.</item>
+        <item>Oturduğunuz yerden görebildiğiniz renkleri sayın.</item>
+        <item>Bu hafta birinin söylediği en güzel şeyi yazın.</item>
+        <item>Meraklı olun. Henüz ünlü bir söz değil. Zaman verin.</item>
+        <item>Yürürken bir arkadaşınızı arayın.</item>
+        <item>Birini akşam yemeğine davet edin.</item>
+        <item>“Bütün dünya bir sahnedir.” Shakespeare</item>
+        <item>Ayakkabılarınızı çıkarın ve biraz kalın.</item>
+        <item>Hiçbir sebep yokken çiçek alın.</item>
+        <item>Bir tohum ekin ve ne olacağını görün.</item>
+        <item>“Sadeleştirin, sadeleştirin.” Henry David Thoreau</item>
+        <item>Yapabiliyorsanız öğleden sonrayı kendinize izin olarak verin.</item>
+        <item>Yakınınızdaki en eski binanın hangisi olduğunu öğrenin.</item>
+        <item>Bir bisküviyi hak ettiniz. Belki iki.</item>
+        <item>Sevdiğiniz bir kitabı birine hediye edin.</item>
+        <item>“Bin millik yolculuk tek bir adımla başlar.” Lao Tzu</item>
+        <item>Bir şeyin nasıl çalıştığını sorun ve gerçekten dinleyin.</item>
+        <item>Bir tabloya bakın ve en sevdiğiniz köşesini seçin.</item>
+        <item>Bir buluta ad verin. Hangisi olduğunu kimseye söylemeyin.</item>
+        <item>Bir güvercine el sallayın. Güvercinler buna bayılır.</item>
+        <item>Yavaş yürüyebilmek için biraz erken çıkın.</item>
+        <item>Sırf eğlence için bir harita okuyun.</item>
+        <item>Bir bank bulun ve on dakikalığına ödünç alın.</item>
+        <item>Beş dilde teşekkür etmeyi öğrenin.</item>
+        <item>Paylaşacak kadar büyük bir tencere çorba yapın.</item>
+        <item>Yapılacaklar listenizi kurşun kalemle yazın.</item>
+        <item>Klavyenizi temizleyin. Çok şey yaşadı.</item>
+        <item>Yatağa gidin ve gerçekten uyuyun.</item>
+        <item>Bugün rüzgârın ne yönden estiğini öğrenin.</item>
+        <item>Günün son kısmını plansız bırakın.</item>
+        <item>Bir tepe bulun ve tırmanın.</item>
+        <item>Gıcırdayıp duran şeyi tamir edin.</item>
+        <item>Yeni bir düğüm atmayı öğrenin.</item>
+        <item>Gidip renk değiştiren ağaçlara bakın.</item>
+        <item>Duşta şarkı söyleyin. Yüksek sesle.</item>
+        <item>Küçük de olsa bir konsere gidin.</item>
+        <item>Teki tekine uymayan çorap giyin. Biraz yaşayın.</item>
+        <item>Kasabanız kasaba olmadan önce ne olduğunu öğrenin.</item>
+        <item>Herhangi bir çalgıda kötü de olsa bir şarkı çalın.</item>
+        <item>Bugünü neyin güzel yapacağını kendinize sorun.</item>
+        <item>Takılıp kaldığınız konuda yardım isteyin.</item>
+        <item>Önce zor paragrafı yazın.</item>
+        <item>Merdivenleri kullanın ve basamakları sayın.</item>
+        <item>“Dikkat et. Hayret et. Anlat.” Mary Oliver</item>
+        <item>Akşam yemeğinde bir mum yakın.</item>
+        <item>Bir dakika ufka bakın.</item>
+        <item>Gidip çok eski bir şeye bakın.</item>
+        <item>Görmek istediğiniz yerlerin listesini yazın.</item>
+        <item>Kulaklıksız dışarı çıkın ve dinleyin.</item>
+        <item>Sokağınızın tarihini araştırın.</item>
+        <item>Daha uzun olsa da manzaralı yoldan gidin.</item>
+        <item>“Aç kalın. Budala kalın.” The Whole Earth Catalog</item>
+        <item>Bir çekmeceyi toplayın. Yalnızca bir tane.</item>
+        <item>Sizi güldüren bir şey okuyun.</item>
+        <item>Ayaklarınızı çimene basın.</item>
+        <item>Bulaşıklar beklesin. Dışarı çıkın.</item>
+        <item>Bir zamanlar sizi gülümseten bir iletiyi yeniden okuyun.</item>
+        <item>Masanızdan görebileceğiniz bir yere bir bitki koyun.</item>
+        <item>Saksı çiçeğinizin sandığı kişi olun.</item>
+        <item>Yatağınızı toplayın. Küçük zaferler de sayılır.</item>
+        <item>Yeni biriyle yemek paylaşın.</item>
+        <item>Birinin doğum günü kartını erkenden yazın.</item>
+        <item>Bulut türlerinin adlarını öğrenin.</item>
+        <item>Gece dışarı çıkın ve dinleyin.</item>
+        <item>Bir pencereyi silin ve manzaranın tadını çıkarın.</item>
+        <item>Acil olmayan bir fikre yer açın.</item>
+        <item>Küçük mutlulukların bir listesini yapın.</item>
+        <item>Varış noktası olmayan bir yürüyüşe çıkın.</item>
+        <item>Bir yerlerde bir ördek harika bir gün geçiriyor. Ona katılın.</item>
+        <item>Akşam yemeğine en sevdiğiniz şeyi yapın.</item>
+        <item>Evinizde olduğunu unuttuğunuz bir şey bulun.</item>
+        <item>Her gün kullandığınız bir şeyin nasıl yapıldığını araştırın.</item>
+        <item>“Çıkış yolu her zaman içinden geçer.” Robert Frost</item>
+        <item>Altı sözcükle bir öykü yazın.</item>
+        <item>Uzun bir duş alın ve hiçbir şey düşünmeyin.</item>
+        <item>Kendinize yeni bir klavye kısayolu öğretin. Sonra dinlenin.</item>
+        <item>Bir tarif okuyun ve mutfağı hayal edin.</item>
+    </string-array>
+</resources>

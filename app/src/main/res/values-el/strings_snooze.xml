@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">Αναβολή έως</string>
+    <string name="snooze_later_today">Αργότερα σήμερα</string>
+    <string name="snooze_in_three_hours">Σε τρεις ώρες</string>
+    <string name="snooze_tomorrow">Αύριο</string>
+    <string name="snooze_tomorrow_evening">Αύριο το βράδυ</string>
+    <string name="snooze_this_weekend">Αυτό το Σαββατοκύριακο</string>
+    <string name="snooze_next_week">Την επόμενη εβδομάδα</string>
+    <string name="snooze_in_three_days">Σε τρεις ημέρες</string>
+    <string name="snooze_in_a_week">Σε μία εβδομάδα</string>
+    <string name="pick_date_and_time">Επιλογή ημερομηνίας και ώρας</string>
+    <string name="shown">Εμφανίζεται</string>
+    <string name="hidden">Κρυφό</string>
+    <string name="only_if_nobody_replies">Μόνο αν δεν απαντήσει κανείς</string>
+    <string name="snooze_day">Ημέρα</string>
+    <string name="snooze_time">Ώρα</string>
+    <string name="snooze_time_hint">Μια ώρα, όπως 16:30 ή 4:30 PM</string>
+    <string name="not_a_time">Αυτό δεν είναι ώρα.</string>
+    <string name="time_has_passed">Αυτή η ώρα έχει περάσει. Επιλέξτε μεταγενέστερη.</string>
+</resources>

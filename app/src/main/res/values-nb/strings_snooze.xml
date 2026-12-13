@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">Slumre til</string>
+    <string name="snooze_later_today">Senere i dag</string>
+    <string name="snooze_in_three_hours">Om tre timer</string>
+    <string name="snooze_tomorrow">I morgen</string>
+    <string name="snooze_tomorrow_evening">I morgen kveld</string>
+    <string name="snooze_this_weekend">Denne helgen</string>
+    <string name="snooze_next_week">Neste uke</string>
+    <string name="snooze_in_three_days">Om tre dager</string>
+    <string name="snooze_in_a_week">Om en uke</string>
+    <string name="pick_date_and_time">Velg dato og klokkeslett</string>
+    <string name="shown">Vises</string>
+    <string name="hidden">Skjult</string>
+    <string name="only_if_nobody_replies">Bare hvis ingen svarer</string>
+    <string name="snooze_day">Dag</string>
+    <string name="snooze_time">Tid</string>
+    <string name="snooze_time_hint">Et klokkeslett som 4:30 PM, 16:30 eller 12:00</string>
+    <string name="not_a_time">Det er ikke et klokkeslett.</string>
+    <string name="time_has_passed">Det klokkeslettet har passert. Velg et senere.</string>
+</resources>

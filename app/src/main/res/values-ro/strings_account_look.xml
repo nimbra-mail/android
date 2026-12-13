@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">NUME</string>
+    <string name="account_name">Nume</string>
+    <string name="account_name_footnote">Afișat în Căsuțe poștale și Setări în locul domeniului. Nu se trimite niciodată.</string>
+    <string name="color_header">CULOARE</string>
+    <string name="account_color_footnote">Colorează selecția din Căsuțe poștale cât timp este afișat acest cont.</string>
+    <string name="label_color_gmail_footnote">Gmail păstrează culoarea, așa că apare și acolo.</string>
+    <string name="label_color_here_footnote">Culoarea sa este păstrată pe acest telefon.</string>
+    <string name="color_none">Niciuna</string>
+    <string name="color_red">Roșu</string>
+    <string name="color_orange">Portocaliu</string>
+    <string name="color_yellow">Galben</string>
+    <string name="color_green">Verde</string>
+    <string name="color_mint">Mentă</string>
+    <string name="color_teal">Turcoaz</string>
+    <string name="color_blue">Albastru</string>
+    <string name="color_purple">Mov</string>
+    <string name="color_pink">Roz</string>
+    <string name="color_gray">Gri</string>
+    <string name="storage_header">STOCARE</string>
+    <string name="storage_on_this_phone">Pe acest telefon</string>
+    <string name="clear_account_mail">Șterge e-mailurile acestui cont</string>
+    <string name="clear_account_mail_title">Ștergeți e-mailurile acestui cont?</string>
+    <string name="clear_account_mail_message">Eliberează aproximativ %1$s. E-mailurile sale rămân pe server și se descarcă din nou la nevoie. Contul rămâne conectat.</string>
+    <string name="clear_account_mail_footnote">E-mailurile sale rămân pe server și se descarcă din nou la nevoie. Contul rămâne conectat.</string>
+</resources>

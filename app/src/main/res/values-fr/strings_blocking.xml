@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Expéditeurs bloqués</string>
+    <string name="blocked_footnote">Leurs messages vont directement dans le libellé Bloqués, marqués comme lus, sans notification.</string>
+    <string name="blocked_how">Pour bloquer quelqu’un, ouvrez son message et choisissez Bloquer l’expéditeur dans le menu ⋯.</string>
+    <string name="unblock">Débloquer</string>
+    <string name="unblock_address">Débloquer %1$s</string>
+    <string name="unblock_title">Débloquer cet expéditeur ?</string>
+    <string name="unblock_message">Les messages de %1$s arrivent de nouveau dans votre boîte de réception et déclenchent des notifications. Les messages déjà bloqués restent dans le libellé Bloqués.</string>
+    <string name="no_address_to_block">Cet expéditeur n’a pas d’adresse à bloquer.</string>
+    <string name="sender_blocked">%1$s est bloqué.</string>
+    <string name="sender_unblocked">%1$s est débloqué.</string>
+</resources>

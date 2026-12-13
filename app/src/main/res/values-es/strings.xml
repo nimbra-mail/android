@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Conecta tu bandeja de entrada</string>
+    <string name="connect_your_inbox_word">bandeja de entrada</string>
+    <string name="welcome_subtitle">Nimbra inicia sesión con tu proveedor. Tu correo se queda en este teléfono, cifrado.</string>
+    <string name="continue_with_google">Continuar con Google</string>
+    <string name="continue_with_microsoft">Continuar con Microsoft</string>
+    <string name="use_another_address">Usar otra dirección</string>
+    <string name="private_by_default">Privado por defecto. Sin anuncios ni rastreo.</string>
+    <string name="inbox">Recibidos</string>
+    <string name="split_primary">Principal</string>
+    <string name="split_updates">Notificaciones</string>
+    <string name="split_promotions">Promociones</string>
+    <string name="split_social">Social</string>
+    <string name="yesterday">Ayer</string>
+    <string name="unread">No leídos</string>
+    <string name="unknown_sender">Remitente desconocido</string>
+    <string name="no_subject">(sin asunto)</string>
+    <string name="back">Atrás</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Sesión cerrada</string>
+    <string name="error_title_not_configured">El inicio de sesión no está configurado</string>
+    <string name="error_title_offline">No tienes conexión</string>
+    <string name="error_title_failed">Eso no funcionó</string>
+    <string name="error_signed_out">Se cerró la sesión de esta cuenta. Vuelve a iniciar sesión para seguir recibiendo correo.</string>
+    <string name="error_offline">No tienes conexión. Nimbra muestra lo que hay en este teléfono y se pone al día cuando vuelvas.</string>
+    <string name="error_not_found">Ya no está.</string>
+    <string name="error_history_expired">El buzón se está volviendo a listar.</string>
+    <string name="error_needs_full_access">Eliminar definitivamente requiere un permiso más de Google.</string>
+    <string name="error_busy">Tu servicio de correo está ocupado ahora. Vuelve a intentarlo en un minuto.</string>
+    <string name="error_secret_store">Nimbra no pudo leer su almacenamiento seguro. Desbloquea tu teléfono y vuelve a intentarlo.</string>
+    <string name="error_needs_consent">Vuelve a iniciar sesión en esta cuenta para recibir su correo nuevo en cuanto llegue.</string>
+    <string name="error_unsupported">Esta cuenta no puede hacer eso.</string>
+    <string name="error_failed">Algo salió mal. Vuelve a intentarlo.</string>
+    <string name="sign_in_google_not_set_up">El inicio de sesión con Google no está configurado en esta compilación de Nimbra.</string>
+    <string name="sign_in_microsoft_not_set_up">El inicio de sesión con Microsoft no está configurado en esta compilación de Nimbra.</string>
+    <string name="sign_in_page_failed">No se pudo abrir la página de inicio de sesión. Vuelve a intentarlo.</string>
+    <string name="still_opening">Nimbra aún se está abriendo. Vuelve a intentarlo.</string>
+</resources>

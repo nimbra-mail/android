@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Engellenen gönderenler</string>
+    <string name="blocked_footnote">Postaları doğrudan Engellenenler etiketine gider, okundu olarak işaretlenir ve hiç bildirim göndermez.</string>
+    <string name="blocked_how">Birini engellemek için iletisini açın ve ⋯ menüsünden Göndereni engelle’yi seçin.</string>
+    <string name="unblock">Engeli kaldır</string>
+    <string name="unblock_address">%1$s engelini kaldır</string>
+    <string name="unblock_title">Bu gönderenin engeli kaldırılsın mı?</string>
+    <string name="unblock_message">%1$s adresinden gelen postalar yeniden gelen kutunuza düşer ve bildirim gönderir. Zaten engellenmiş postalar Engellenenler etiketinde kalır.</string>
+    <string name="no_address_to_block">Bu gönderenin engellenecek bir adresi yok.</string>
+    <string name="sender_blocked">%1$s engellendi.</string>
+    <string name="sender_unblocked">%1$s engeli kaldırıldı.</string>
+</resources>

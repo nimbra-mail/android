@@ -11,7 +11,10 @@
     </plurals>
     <string name="names_and_count">%1$s · %2$s</string>
     <string name="to_recipients">to %1$s</string>
-    <string name="to_recipients_and_more">to %1$s and %2$d more</string>
+    <plurals name="to_recipients_and_more">
+        <item quantity="one">to %1$s and %2$d more</item>
+        <item quantity="other">to %1$s and %2$d more</item>
+    </plurals>
     <string name="shows_whole_message">Shows the whole message</string>
     <string name="fold">Fold</string>
     <string name="open">Open</string>

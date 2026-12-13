@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Dërguesit e bllokuar</string>
+    <string name="blocked_footnote">Posta e tyre shkon drejt e te etiketa Të bllokuarat, shënohet si e lexuar dhe nuk njofton kurrë.</string>
+    <string name="blocked_how">Për të bllokuar dikë, hapni mesazhin e tij dhe zgjidhni Blloko dërguesin te menyja ⋯.</string>
+    <string name="unblock">Zhblloko</string>
+    <string name="unblock_address">Zhblloko %1$s</string>
+    <string name="unblock_title">Të zhbllokohet ky dërgues?</string>
+    <string name="unblock_message">Posta nga %1$s vjen përsëri te kutia hyrëse dhe njofton. Posta e bllokuar tashmë mbetet te etiketa Të bllokuarat.</string>
+    <string name="no_address_to_block">Ky dërgues nuk ka adresë për t’u bllokuar.</string>
+    <string name="sender_blocked">%1$s u bllokua.</string>
+    <string name="sender_unblocked">%1$s u zhbllokua.</string>
+</resources>

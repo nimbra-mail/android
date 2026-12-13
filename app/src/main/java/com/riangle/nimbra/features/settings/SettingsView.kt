@@ -239,7 +239,8 @@ private fun SendFromRow(accounts: List<Account>, onPick: (String) -> Unit) {
         ) {
             AccountAvatar(current, size = 28.dp)
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.send_new_messages_from), style = NimbraTextStyle.Body.style, color = colors.textPrimary, maxLines = 1)
+                // Wraps where a language says it at length, as the switches' titles do; the address keeps to one line.
+                Text(stringResource(R.string.send_new_messages_from), style = NimbraTextStyle.Body.style, color = colors.textPrimary, maxLines = 2)
                 Text(current.email, style = NimbraTextStyle.Footnote.style, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Icon(NimbraIcon.UpDown, size = 16.dp, tint = colors.textFaint)

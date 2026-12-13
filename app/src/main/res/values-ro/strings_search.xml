@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">Caută în e-mailuri</string>
+    <string name="search_clear">Șterge</string>
+    <string name="search_people_header">PERSOANE</string>
+    <string name="search_conversations_header">CONVERSAȚII</string>
+    <string name="search_tips_header">SFATURI DE CĂUTARE</string>
+    <string name="searching_gmail">Se caută în Gmail</string>
+    <string name="searching">Se caută</string>
+    <string name="no_results">Niciun rezultat</string>
+    <string name="nothing_matches">Nimic nu corespunde cu „%1$s”.</string>
+    <string name="search_person_hint">Toate e-mailurile schimbate cu această persoană</string>
+    <string name="search_tip_from">De la cineva</string>
+    <string name="search_tip_cc">Trimise cuiva în Cc</string>
+    <string name="search_tip_bcc">Trimise cuiva în Bcc</string>
+    <string name="search_tip_attachment">Cu atașamente</string>
+    <string name="search_tip_unread">Doar necitite</string>
+    <string name="search_tip_week">Din ultima săptămână</string>
+    <string name="trash_and_spam">Coș și spam</string>
+    <string name="search_trash_and_spam_too">Caută și în coș și în spam</string>
+    <string name="related_mail_from">E-mailuri de la %1$s</string>
+    <string name="related_all_mail_with">Toate e-mailurile cu %1$s</string>
+    <string name="related_subject">E-mailuri cu acest subiect</string>
+</resources>

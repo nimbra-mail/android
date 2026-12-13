@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Νέο μήνυμα</string>
+    <string name="compose_title_reply">Απάντηση</string>
+    <string name="compose_title_forward">Προώθηση</string>
+    <string name="compose_title_draft">Πρόχειρο</string>
+    <string name="send">Αποστολή</string>
+    <string name="compose_from">Από</string>
+    <string name="compose_from_hint">Επιλέγει τη διεύθυνση από την οποία στέλνεται</string>
+    <string name="compose_to">Προς</string>
+    <string name="compose_cc">Κοιν.</string>
+    <string name="compose_bcc">Κρυφή κοιν.</string>
+    <string name="compose_subject">Θέμα</string>
+    <string name="compose_cc_bcc">Κοιν. Κρυφή</string>
+    <string name="show_cc_and_bcc">Εμφάνιση κοινοποίησης και κρυφής κοινοποίησης</string>
+    <string name="hide_cc_and_bcc">Απόκρυψη κοινοποίησης και κρυφής κοινοποίησης</string>
+    <string name="remove_named">Αφαίρεση %1$s</string>
+    <string name="remove">Αφαίρεση</string>
+    <string name="suggestions">Προτάσεις</string>
+    <string name="add_signature">Προσθήκη υπογραφής</string>
+    <string name="show_the_quoted_message">Εμφάνιση του μηνύματος σε παράθεση</string>
+    <string name="signature">Υπογραφή</string>
+    <string name="save_this_draft">Αποθήκευση αυτού του πρόχειρου;</string>
+    <string name="save_draft">Αποθήκευση πρόχειρου</string>
+    <string name="delete_draft">Διαγραφή πρόχειρου</string>
+    <string name="keep_writing">Συνέχεια γραφής</string>
+    <string name="attach">Επισύναψη</string>
+    <string name="photos">Φωτογραφίες</string>
+    <string name="files">Αρχεία</string>
+    <string name="bold">Έντονα</string>
+    <string name="italic">Πλάγια</string>
+    <string name="underline">Υπογράμμιση</string>
+    <string name="bulleted_list">Λίστα με κουκκίδες</string>
+    <string name="link">Σύνδεσμος</string>
+    <string name="send_later">Αποστολή αργότερα</string>
+    <string name="link_hint">Επικολλήστε ή πληκτρολογήστε έναν σύνδεσμο. Μια διεύθυνση γίνεται σύνδεσμος email.</string>
+    <string name="remove_link">Αφαίρεση συνδέσμου</string>
+    <string name="add">Προσθήκη</string>
+    <string name="photo">Φωτογραφία</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d αρχείο</item>
+        <item quantity="other">%d αρχεία</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d αρχείο · %2$s από 25 MB</item>
+        <item quantity="other">%1$d αρχεία · %2$s από 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">Τα συνημμένα μπορούν να είναι έως 25 MB συνολικά.</string>
+    <string name="no_signature">Χωρίς υπογραφή</string>
+    <string name="send_later_in_an_hour">Σε μία ώρα</string>
+    <string name="send_later_this_evening">Απόψε</string>
+    <string name="send_later_tomorrow_morning">Αύριο το πρωί</string>
+    <string name="send_later_monday_morning">Δευτέρα πρωί</string>
+    <string name="send_at">Αποστολή στις</string>
+    <string name="send_later_note">Το Nimbra το στέλνει από αυτό το τηλέφωνο εκείνη την ώρα ή μόλις μπορέσει να εκτελεστεί μετά. Μέχρι τότε περιμένει στα Πρόχειρα.</string>
+    <string name="not_sent_because">Δεν στάλθηκε: %1$s</string>
+    <string name="sending">Αποστολή…</string>
+    <string name="message_sent">Το μήνυμα στάλθηκε.</string>
+    <string name="offline_sent_when_back">Είστε εκτός σύνδεσης. Θα σταλεί όταν επανέλθει η σύνδεση.</string>
+    <string name="offline_keep_open">Είστε εκτός σύνδεσης. Κρατήστε το Nimbra ανοιχτό μέχρι να σταλεί: δεν μπορεί να φυλαχτεί σε αυτό το τηλέφωνο.</string>
+    <string name="may_already_be_sent">Το %1$s μπορεί να έχει ήδη σταλεί: ελέγξτε τα Απεσταλμένα πριν το στείλετε ξανά.</string>
+    <string name="was_not_sent">Το %1$s δεν στάλθηκε.</string>
+    <string name="not_sent_signed_out">Το %1$s δεν στάλθηκε: ο λογαριασμός του αποσυνδέθηκε. Συνδεθείτε ξανά για να το στείλετε.</string>
+    <string name="sent_which_was_waiting">Στάλθηκε το %1$s, που περίμενε.</string>
+    <string name="still_being_written">Το %1$s γραφόταν ακόμη όταν έκλεισε το Nimbra.</string>
+    <string name="quit_before_keeping">Το %1$s επρόκειτο να σταλεί αργότερα και το Nimbra έκλεισε πριν το φυλάξει.</string>
+    <string name="it_is_in_drafts">Βρίσκεται στα Πρόχειρα.</string>
+    <string name="it_is_kept_here">Φυλάσσεται σε αυτό το τηλέφωνο.</string>
+    <string name="back_online_may_be_sent">Η σύνδεση επανήλθε. Το %1$s μπορεί να έχει ήδη σταλεί: ελέγξτε τα Απεσταλμένα.</string>
+    <string name="back_online_not_sent">Η σύνδεση επανήλθε. Το %1$s δεν ήταν δυνατό να σταλεί.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Η σύνδεση επανήλθε. Στάλθηκε %d μήνυμα σε αναμονή.</item>
+        <item quantity="other">Η σύνδεση επανήλθε. Στάλθηκαν %d μηνύματα σε αναμονή.</item>
+    </plurals>
+    <string name="back_online">Η σύνδεση επανήλθε.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">Στάλθηκε %d προγραμματισμένο μήνυμα.</item>
+        <item quantity="other">Στάλθηκαν %d προγραμματισμένα μηνύματα.</item>
+    </plurals>
+    <string name="scheduled_for">Προγραμματίστηκε για %1$s.</string>
+    <string name="draft_gone">Αυτό το πρόχειρο δεν υπάρχει πια στο Gmail.</string>
+    <string name="finish_writing_first">Ολοκληρώστε ή κλείστε αυτό που γράφετε και πατήστε ξανά «Κατάργηση εγγραφής».</string>
+    <string name="a_message">Ένα μήνυμα</string>
+    <string name="quoted_subject">«%1$s»</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">%d ΣΕ ΑΝΑΜΟΝΗ</item>
+        <item quantity="other">%d ΣΕ ΑΝΑΜΟΝΗ</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ · %d ΣΕ ΑΝΑΜΟΝΗ</item>
+        <item quantity="other">ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ · %d ΣΕ ΑΝΑΜΟΝΗ</item>
+    </plurals>
+    <string name="time_to_undo">Χρόνος για αναίρεση</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d δευτερόλεπτο</item>
+        <item quantity="other">%d δευτερόλεπτα</item>
+    </plurals>
+    <string name="signature_edited">Επεξεργασμένη</string>
+    <string name="reset_to_saved_signature">Επαναφορά αποθηκευμένης υπογραφής</string>
+    <string name="draft_deleted_elsewhere">Αυτό το πρόχειρο διαγράφηκε από άλλη συσκευή. Συνεχίστε να γράφετε για να το αποθηκεύσετε ως νέο πρόχειρο.</string>
+    <string name="draft_sent_elsewhere">Αυτό το μήνυμα έχει ήδη σταλεί από άλλη συσκευή. Συνεχίστε να γράφετε για να αποθηκεύσετε τις αλλαγές σας ως νέο πρόχειρο.</string>
+</resources>

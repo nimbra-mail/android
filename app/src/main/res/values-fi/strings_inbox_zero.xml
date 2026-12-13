@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inbox_zero_title">Inbox Zero.</string>
+    <string name="inbox_zero_title_word">Zero.</string>
+    <string-array name="daily_lines">
+        <item>Parhaat ideat tulevat harvoin sähköpostilla.</item>
+        <item>Käy katsomassa taivasta. Se on puuhannut jotain.</item>
+        <item>Soita jollekulle, jolle yleensä kirjoittaisit.</item>
+        <item>Kulje kahville pidempää reittiä.</item>
+        <item>Seuraa ajatusta, jolle sinulla ei ollut aikaa.</item>
+        <item>Aloita huonosti. Voit korjata myöhemmin.</item>
+        <item>Lue kymmenen sivua jotain, mitä kukaan ei lähettänyt.</item>
+        <item>Kävele, kunnes lakkaat kirjoittamasta vastauksia päässäsi.</item>
+        <item>Piirrä se ennen kuin selität sen.</item>
+        <item>Kastele kasvit. Ne eivät kirjoita, mutta huomaavat.</item>
+        <item>Avaa ikkuna ja ole minuutti tekemättä mitään.</item>
+        <item>Opettele yhden kotikatusi puun nimi.</item>
+        <item>Ole hetki vaikeasti tavoitettavissa.</item>
+        <item>Jossain lähellä on koira, joka haluaisi tavata sinut.</item>
+        <item>Kirjoita ensimmäinen rivi. Vain ensimmäinen.</item>
+        <item>Opettele tekemään yksi drinkki tai mocktail hyvin.</item>
+        <item>Käy uimassa, tai edes veden äärellä.</item>
+        <item>Juttele kasvillesi. Se on hyvä kuuntelija.</item>
+        <item>Käy ostamassa sitä hyvää leipää.</item>
+        <item>Peru yksi tilaus, josta ei ole koskaan apua.</item>
+        <item>Valokuvaa jotain tavallista kauniisti.</item>
+        <item>Opettele naapurisi nimi.</item>
+        <item>Kerro vitsi huonosti. Se toimii silti.</item>
+        <item>Huomaa ilman tuoksu sateen jälkeen.</item>
+        <item>Mene museoon ja pysähdy vain yhden teoksen eteen.</item>
+        <item>Katsele sadetta, jos sataa.</item>
+        <item>Opettele lähellä kukkivan kukan nimi.</item>
+        <item>Lue runo, jonka ohitit koulussa.</item>
+        <item>Kokoa soittolista työmatkallesi.</item>
+        <item>Mitä tekisit, jos sen ei tarvitsisi olla täydellistä?</item>
+        <item>Pyydä vieraalta ihmiseltä suositusta.</item>
+        <item>Istu lattialla, niin näkökulma vaihtuu.</item>
+        <item>“Mikään viehätys ei vedä vertoja hellälle sydämelle.” Jane Austen</item>
+        <item>Jätä laukku kotiin ja lähde vaeltelemaan.</item>
+        <item>Juo lasillinen vettä. Sitten toinen.</item>
+        <item>Anna jonkun muun valita musiikki tänään.</item>
+        <item>Kysy joltakulta, millainen hänen viikkonsa oikeasti on.</item>
+        <item>Anna hiljaisen tunnin pysyä hiljaisena.</item>
+        <item>Katso yötaivasta ja etsi yksi planeetta.</item>
+        <item>Ota selvää nimesi tarinasta.</item>
+        <item>Varaa vähän aikaa ei millekään erityiselle.</item>
+        <item>Tee tulevalle itsellesi voileipä.</item>
+        <item>Keitä kahvi hitaasti.</item>
+        <item>Lue paikasta, josta et ole koskaan kuullut.</item>
+        <item>Herää äläkä tarkista mitään tuntiin.</item>
+        <item>Kirjoita haiku aamustasi.</item>
+        <item>“Minussa asuu paljous.” Walt Whitman</item>
+        <item>Käy torilla ja juttele yhden myyjän kanssa.</item>
+        <item>Lue jotain sata vuotta sitten kirjoitettua.</item>
+        <item>Anna ongelman jäädä ratkaisematta huomiseen.</item>
+        <item>Kirjoita kirje itsellesi vuoden päähän.</item>
+        <item>Pedaa sänky ja makoile sen päällä tyytyväisenä.</item>
+        <item>Huomaa ensimmäinen tuoksu, jonka ulkona haistat.</item>
+        <item>Kysy tulevalta itseltäsi, mikä on tärkeää.</item>
+        <item>Huomaa, kuinka pitkälle olet tänä vuonna päässyt.</item>
+        <item>Maista uudenlaista leipää.</item>
+        <item>Älä suunnittele illaksi mitään.</item>
+        <item>Käy makuulle ja katsele hetki kattoa.</item>
+        <item>Pyydä ystävältä kappale, joka sinun pitäisi kuulla.</item>
+        <item>Mene nukkumaan ennen kuin väsyttää.</item>
+        <item>Käy kirjakaupassa ja osta kirja, jonka kansi miellyttää eniten.</item>
+        <item>Opettele yllesi tänä yönä näkyvät tähdistöt.</item>
+        <item>Katso auringonnousu kerran tässä kuussa.</item>
+        <item>Mene ikkunaan ja vilkuta ei kenellekään.</item>
+        <item>Kokeile kirjoittaa toisella kädellä.</item>
+        <item>Mene kaupungin laidalle ja katso taaksesi.</item>
+        <item>Ole kotona yksi ilta paljain jaloin.</item>
+        <item>Tee tänään jotain käsilläsi.</item>
+        <item>Hengitä viisi kertaa syvään ennen seuraavaa palaveria.</item>
+        <item>Katsele kynttilää minuutin ajan.</item>
+        <item>Vie lounaasi puistoon.</item>
+        <item>Istu ulkona, kunnes kahvisi jäähtyy.</item>
+        <item>Listaa asiat, jotka menivät tänään hyvin.</item>
+        <item>Jätä kukka johonkin odottamattomaan paikkaan.</item>
+        <item>Kiitä jotakuta, joka korjaa asioita.</item>
+        <item>Tee lounas, jonka jakaisit ylpeänä.</item>
+        <item>Kerro jollekulle, että hänen työnsä helpotti sinun työtäsi.</item>
+        <item>Laita levy soimaan ja kuuntele A-puoli.</item>
+        <item>Kulje kotiin eri katua.</item>
+        <item>Käy katsomassa elokuva oikeassa elokuvateatterissa.</item>
+        <item>Kirjoita kiitoskortti oikealle paperille.</item>
+        <item>Venyttele niskaa. Se on kannatellut päätäsi koko päivän.</item>
+        <item>Halaa jotakuta, joka sitä kaipaa.</item>
+        <item>Opettele tekemään yksi isovanhempiesi ruoka.</item>
+        <item>Kerro kissalle, että se pärjää hienosti. Se tietää jo.</item>
+        <item>Etsi kuu päivän aikana.</item>
+        <item>Tee yksi asia hitaasti ja kunnolla.</item>
+        <item>Leivo jotain ja anna puolet pois.</item>
+        <item>Käy katsomassa vettä, mitä vettä tahansa.</item>
+        <item>Lue vanhan koodisi kommentit. Ole lempeä.</item>
+        <item>Kirjoita viesti, jota olet välttellyt, ja lähetä se.</item>
+        <item>Vietä ilta hyvien ihmisten kanssa.</item>
+        <item>Etsi suihkulähde ja kuuntele sitä.</item>
+        <item>Piirtele marginaaliin. Sekin on ajattelua.</item>
+        <item>Kirjoita huomisen ensimmäinen tehtävä paperille tänä iltana.</item>
+        <item>Lue jonkin uuden kirjan ensimmäinen luku.</item>
+        <item>Kerro jollekulle, mitä hän on sinulle opettanut.</item>
+        <item>Pese ikkuna, josta katsot useimmin ulos.</item>
+        <item>Kokeile uutta paikkaa pöydän ääressä.</item>
+        <item>Katsele pilviä yhden kokonaisen kappaleen ajan.</item>
+        <item>Näppäimistösi kaipaa päiväunia. Ehkä sinäkin.</item>
+        <item>Lue ääneen jollekulle, tai itsellesi.</item>
+        <item>Käy katsomassa junia, laivoja tai lentokoneita.</item>
+        <item>“Hyvin tehty on parempi kuin hyvin sanottu.” Benjamin Franklin</item>
+        <item>“Tee se toimivaksi, tee se oikein, tee se nopeaksi.” Kent Beck</item>
+        <item>Ratkaise ristikko, tai ainakin yritä.</item>
+        <item>Käy katsomassa kuuta tänä iltana.</item>
+        <item>Kuuntele, miltä oma katusi kuulostaa.</item>
+        <item>Tee lintulauta tai etsi sellainen katseltavaksi.</item>
+        <item>Käy ystävän luona ilman syytä.</item>
+        <item>“Vähemmän on enemmän.” Ludwig Mies van der Rohe</item>
+        <item>Valokuvaa huoneesi valo.</item>
+        <item>Ihaile minuutin ajan jotain hyvin tehtyä.</item>
+        <item>Tanssahtele vähän. Kukaan ei ole tässä palaverissa.</item>
+        <item>Kirjoita postikortti ja lähetä se.</item>
+        <item>Osta muistikirja, jota et pelkää pilata.</item>
+        <item>Istu uuteen paikkaan ja katso, mitä huomaat.</item>
+        <item>Hyräile työskennellessäsi. Kukaan ei pahastu.</item>
+        <item>Lopeta päivä vähän aikaisemmin.</item>
+        <item>Mene ulos ennen auringonlaskua.</item>
+        <item>Katso lehteä tarkasti.</item>
+        <item>Kirjoita lause, josta olet ylpeä.</item>
+        <item>Mene torille aikaisin ja katso, kun se herää.</item>
+        <item>Kirjoita kolme lausetta tästä päivästä.</item>
+        <item>Sano kyllä jollekin pienelle ja uudelle.</item>
+        <item>Piirrä kätesi. Se on aina valmis poseeraamaan.</item>
+        <item>Etsi kappale kielellä, jota et puhu.</item>
+        <item>Yritä viheltää kokonainen kappale.</item>
+        <item>Vietä kymmenen minuuttia auringossa.</item>
+        <item>Piirrä muistinvaraisesti kartta rakkaasta paikasta.</item>
+        <item>Taittele paperilennokki ja lennätä sitä kerran.</item>
+        <item>Etsi hiljaisin huone ja istu siellä.</item>
+        <item>Lähetä ystävälle kuva jostain oudosta, jonka näit.</item>
+        <item>Vietä aikaa itseäsi vanhemman ihmisen kanssa.</item>
+        <item>Jätä työt töihin tänä iltana.</item>
+        <item>Mene ulos hämärissä ja katso, kun valot syttyvät.</item>
+        <item>Soita isovanhemmillesi tai jollekulle, joka muistaa heidät.</item>
+        <item>Kuuntele, kun joku kertoo pitkän tarinan.</item>
+        <item>Etsi vanhin löytämäsi puu ja sano sille hei.</item>
+        <item>Kuvittele, että jääkaapin valo on aplodit.</item>
+        <item>Katso auringonlasku jostain uudesta paikasta.</item>
+        <item>Valmista ateria, johon menee koko iltapäivä.</item>
+        <item>“Lepo ei ole joutilaisuutta.” John Lubbock</item>
+        <item>Kokeile luonnostella näkymä ikkunastasi.</item>
+        <item>Syö huomenna aamiainen kiireettä.</item>
+        <item>Kirjoita kirjailijalle, jonka teoksia rakastat.</item>
+        <item>Saata loppuun yksi pieni aloittamasi asia.</item>
+        <item>Kirjoita lyhyt runo. Kenenkään ei tarvitse lukea sitä.</item>
+        <item>Mene tänään kymmenen minuuttia aiemmin nukkumaan.</item>
+        <item>Kysy, minkä voisit lopettaa.</item>
+        <item>Nouse ja kurottaudu kohti kattoa.</item>
+        <item>Katso viisi minuuttia ulos ikkunasta.</item>
+        <item>Lue lyhyiden runojen kirja yhdeltä istumalta.</item>
+        <item>Lue, kunnes teesi jäähtyy.</item>
+        <item>Istu bussissa ikkunapaikalla.</item>
+        <item>Keksi tarina vieraan ihmisen päivästä.</item>
+        <item>Käy paikassa, jonka ohi olet kävellyt sata kertaa.</item>
+        <item>Sammuta näyttö kymmenen minuuttia aiemmin.</item>
+        <item>“Ei riitä, että tietää, on myös sovellettava.” Goethe</item>
+        <item>Hengitä sisään neljään, ulos kuuteen. Kahdesti.</item>
+        <item>Ihaile hetki omaa työtäsi.</item>
+        <item>Jossain nitoja on sinusta ylpeä.</item>
+        <item>Kysy lapselta, mitä hän keksisi.</item>
+        <item>Mene nukkumaan kirjan, älä näytön kanssa.</item>
+        <item>Tuolisi haluaisi muutaman minuutin vapaata.</item>
+        <item>Mene nukkumaan huomisen aamiaista ajatellen.</item>
+        <item>Soita numeroon, johon et ole soittanut aikoihin.</item>
+        <item>Mene ulos ja etsi kolme eri vihreää.</item>
+        <item>Korjaa yksi pieni harmi, jonka kanssa elät.</item>
+        <item>Anna kehu, jonka yleensä pitäisit omana tietonasi.</item>
+        <item>Jätä puhelin toiseen huoneeseen tunniksi.</item>
+        <item>Anna vaikean ongelman hautua kävelyllä.</item>
+        <item>Osta omena siltä, joka sen kasvatti.</item>
+        <item>Lue loppuun yöpöytäsi kirja.</item>
+        <item>Kokoa puhelimesi kuvista yksi rakas albumi.</item>
+        <item>Tyhjennä yksi hylly tavaroista, joita et käytä.</item>
+        <item>Kysy joltakulta, minne hän matkustaisi huomenna.</item>
+        <item>Tee kupillinen jotain lämmintä ja pitele sitä.</item>
+        <item>Opeta jollekulle jotain, minkä osaat hyvin.</item>
+        <item>Kysy joltakulta hänen lempikirjaansa.</item>
+        <item>Käännä sivua. Huominen on puhdas.</item>
+        <item>“Olennainen on silmille näkymätöntä.” Saint-Exupéry</item>
+        <item>Istu kahvisi kanssa, kunnes se on juotu.</item>
+        <item>Lue lapsuutesi lempikirja uudelleen.</item>
+        <item>Kokeile peliä, jota et ole pelannut lapsuuden jälkeen.</item>
+        <item>Tee soittolista ystävälle.</item>
+        <item>Kierrä kortteli tehtävien välissä.</item>
+        <item>Valitse hedelmä, jota et ole koskaan maistanut.</item>
+        <item>Tee pieni puutarha ruukkuun.</item>
+        <item>Mene jonnekin korkealle ja katsele maisemaa.</item>
+        <item>Keskity yhteen ateriaan alusta loppuun.</item>
+        <item>Jätä ystävällinen arvio pienelle lempipaikallesi.</item>
+        <item>Lepuuta silmiäsi minuutti. Ihan oikeasti.</item>
+        <item>Käy katsomassa, kun pelataan peliä, jota et tunne.</item>
+        <item>Teroita lyijykynä ja käytä sitä.</item>
+        <item>Etsi lähiseutusi paras näköala.</item>
+        <item>Ota selvää, missä lähin leipomo on.</item>
+        <item>Hemmottele itseäsi sillä hienolla kynällä.</item>
+        <item>Anna vanhalle tavaralle toinen elämä.</item>
+        <item>Kirjoita ylös, miltä tämä päivä tuntui.</item>
+        <item>Valaise huone tänä iltana jollain lämpimällä.</item>
+        <item>Lähde kävelylle ja laske koirat.</item>
+        <item>Opettele korttitemppu.</item>
+        <item>“Ei kaikki vaeltajat eksyksissä ole.” J.R.R. Tolkien</item>
+        <item>Saapuneet tyhjä. Yleisö hurraa hillitysti.</item>
+        <item>Keitä vesi jonkun toisen teetä varten.</item>
+        <item>Etsi hiljainen nurkka ja ota se omaksesi.</item>
+        <item>Käy paikassa, jossa kävit lapsena.</item>
+        <item>Anna iltapäivän olla hidas.</item>
+        <item>Käytä tunti jonkin korjaamiseen käsin.</item>
+        <item>Anna itsellesi pieni, arvokas yläfemma.</item>
+        <item>Opettele yksi sana kielellä, jota et puhu.</item>
+        <item>Kävele hitaasti jonkin kauniin paikan läpi.</item>
+        <item>Käy kirjastossa ja ota kolmas kirja, johon kosket.</item>
+        <item>Opettele ikkunasi takana laulavan linnun nimi.</item>
+        <item>Jossain sähköposti etsii yhä sinua. Piiloudu.</item>
+        <item>Kirjoita ylös, mitä tekisit vapaapäivänä.</item>
+        <item>Siivoa työpöytäsi ja katso, mitä se ehdottaa.</item>
+        <item>Aloita lista sanoista, joita rakastat.</item>
+        <item>Kysy entiseltä työkaverilta, mitä hänelle kuuluu.</item>
+        <item>Istuta yrttejä ikkunalaudalle.</item>
+        <item>Venyttele kuin kukaan ei olisi palaverissa.</item>
+        <item>Kysy kysymys, joka tuntuu liian yksinkertaiselta.</item>
+        <item>Syö lounas kaukana kaikista näytöistä.</item>
+        <item>“Omaksu luonnon tahti: sen salaisuus on kärsivällisyys.” Emerson</item>
+        <item>Kirjoita yksi idea ylös ennen kuin se karkaa.</item>
+        <item>Keitä teetä ja juo se oikeasti lämpimänä.</item>
+        <item>Kirjoita ylös jotain, mistä olet muuttanut mielesi.</item>
+        <item>Opettele taittelemaan yksi asia täydellisesti.</item>
+        <item>Sano ääneen, mistä olet kiitollinen.</item>
+        <item>Kirjoita ylös kysymys, johon et vielä osaa vastata.</item>
+        <item>Hymyile jollekulle kävelylläsi.</item>
+        <item>Ota päiväunet pyytelemättä anteeksi.</item>
+        <item>Kirjoita yksi huoli ylös. Sulje sitten vihko.</item>
+        <item>“Päivät ovat pitkiä, mutta vuodet lyhyitä.” Gretchen Rubin</item>
+        <item>“Toivo on se, jolla on höyhenet.” Emily Dickinson</item>
+        <item>Kokoa lista kappaleista pitkälle ajomatkalle.</item>
+        <item>Soita jollekulle vain kuullaksesi hänen äänensä.</item>
+        <item>Tee tänään tilaa ystävän idealle.</item>
+        <item>Istu veden äärellä ja anna sen puhua.</item>
+        <item>Kysy joltakulta, mikä häntä innostaa.</item>
+        <item>Sovi jotain ystävän kanssa ja pidä siitä kiinni.</item>
+        <item>Sammuta valot ja kuuntele taloa.</item>
+        <item>Lue viimeinen sivu ensin, vain tämän kerran.</item>
+        <item>Jätä kirjaan viesti seuraavalle lukijalle.</item>
+        <item>Tervehdi tiskin takana olevaa ihmistä nimeltä.</item>
+        <item>Lue lounaalla novelli.</item>
+        <item>Jätä itsellesi mukava viesti maanantaiksi.</item>
+        <item>Mene meren rannalle tai unelmoi siitä kunnolla.</item>
+        <item>“Älä hätäile.” Douglas Adams</item>
+        <item>Etsi tänään ystävällisyyttä. Sitä on kaikkialla.</item>
+        <item>Jätä viesti sille, joka tulee jälkeesi.</item>
+        <item>Katso vanhoja kuvia ja muistele yhtä hyvää päivää.</item>
+        <item>Kävele jonnekin, minne yleensä ajaisit.</item>
+        <item>Laita soimaan kappale, jota rakastit kuusitoistavuotiaana.</item>
+        <item>Anna ajatustesi harhailla tarkoituksella.</item>
+        <item>Lue tänään vähemmän uutisia.</item>
+        <item>Anna itsellesi lupaus, jonka voit pitää.</item>
+        <item>Mene ulos ja tunnustele lämpötilaa.</item>
+        <item>Tee kalenteriisi tilaa pitkälle lounaalle.</item>
+        <item>Sano yhdelle asialle ei, ystävällisesti.</item>
+        <item>Lepuuta silmiäsi. Katso jotain kaukana olevaa.</item>
+        <item>Ajattele opettajaa, jolla oli merkitystä.</item>
+        <item>Suunnittele pieni seikkailu viikonlopuksi.</item>
+        <item>Opettele piristävä fraasi jonkun omalla kielellä.</item>
+        <item>Tee työpöydästäsi vähän enemmän omasi.</item>
+        <item>Tyhjennä saapuneet ja sulje ne. Ai, teitkin jo.</item>
+        <item>Opi yksi asia kaupungista, jossa asut.</item>
+        <item>Kokeile teetä, jota et ole koskaan tilannut.</item>
+        <item>Kirjoita kiitos menneelle itsellesi.</item>
+        <item>Käy rautakaupassa ihailemassa työkaluja.</item>
+        <item>Pyydä jotakuta opettamaan sinulle reseptinsä.</item>
+        <item>Lähde pyöräilemään, edes lyhyesti.</item>
+        <item>Mene jonnekin tunniksi ilman suunnitelmaa.</item>
+        <item>Valmista jotain, mitä et ole koskaan tehnyt.</item>
+        <item>Kuuntele albumi alusta loppuun.</item>
+        <item>Kokeile kävelyllesi uutta reittiä.</item>
+        <item>Piirrä huono kuva hyvästä muistosta.</item>
+        <item>Ota selvää, mikä nyt on satokaudella.</item>
+        <item>Pysähdy hetkeksi ennen kuin vastaat seuraavaan viestiin.</item>
+        <item>Kirjoita ylös kolme asiaa, jotka naurattivat sinua.</item>
+        <item>Listaa, mitä haluat oppia tänä vuonna.</item>
+        <item>Listaa ihmiset, jotka tekivät sinusta sinut.</item>
+        <item>Vaihda sänkyyn puhtaat lakanat.</item>
+        <item>Etsi pilvistä muotoja.</item>
+        <item>Päivän sääennuste: ei uusia viestejä, paikoin välipaloja.</item>
+        <item>Kirjoita jollekulle kaukana asuvalle.</item>
+        <item>Valokuvaa lempimukisi.</item>
+        <item>Poimi matkallasi yksi roska.</item>
+        <item>Laske värit, jotka näet istumapaikaltasi.</item>
+        <item>Kirjoita ylös paras asia, jonka joku sanoi tällä viikolla.</item>
+        <item>Ole utelias. Se ei ole vielä kuuluisa sitaatti. Anna aikaa.</item>
+        <item>Soita ystävälle kävellessäsi.</item>
+        <item>Kutsu joku illalliselle.</item>
+        <item>“Maailma on näyttämö.” Shakespeare</item>
+        <item>Riisu kengät ja viivy hetki.</item>
+        <item>Osta kukkia ilman mitään syytä.</item>
+        <item>Kylvä siemen ja katso, mitä tapahtuu.</item>
+        <item>“Yksinkertaista, yksinkertaista.” Henry David Thoreau</item>
+        <item>Ota iltapäivä vapaaksi, jos voit.</item>
+        <item>Ota selvää, mikä on lähiseutusi vanhin rakennus.</item>
+        <item>Olet ansainnut keksin. Ehkä kaksi.</item>
+        <item>Anna pois kirja, jota rakastit.</item>
+        <item>“Tuhannen virstan matka alkaa jalkojen alta.” Laozi</item>
+        <item>Kysy, miten jokin toimii, ja kuuntele tarkasti.</item>
+        <item>Käy katsomassa maalausta ja valitse siitä lempikulma.</item>
+        <item>Anna pilvelle nimi. Älä kerro kenellekään, mille.</item>
+        <item>Vilkuta kyyhkyselle. Kyyhkyset rakastavat sitä.</item>
+        <item>Lähde vähän aikaisemmin, niin ehdit kävellä hitaasti.</item>
+        <item>Lue karttaa ihan huvin vuoksi.</item>
+        <item>Etsi penkki ja lainaa sitä kymmenen minuuttia.</item>
+        <item>Opettele sanomaan kiitos viidellä kielellä.</item>
+        <item>Keitä niin iso kattila keittoa, että riittää jaettavaksi.</item>
+        <item>Kirjoita tehtävälistasi lyijykynällä.</item>
+        <item>Puhdista näppäimistösi. Se on kokenut paljon.</item>
+        <item>Mene nukkumaan ja nuku oikeasti.</item>
+        <item>Ota selvää, mistä tuuli tänään puhaltaa.</item>
+        <item>Jätä päivän viimeinen hetki suunnittelematta.</item>
+        <item>Etsi mäki ja kävele sen huipulle.</item>
+        <item>Korjaa se, mikä on narissut.</item>
+        <item>Opettele uusi solmu.</item>
+        <item>Käy katsomassa, kun puut vaihtavat väriä.</item>
+        <item>Laula suihkussa. Kovaa.</item>
+        <item>Mene konserttiin, vaikka pieneen.</item>
+        <item>Laita eripariset sukat. Elä vähän.</item>
+        <item>Ota selvää, mitä kotikaupunkisi oli ennen kaupunkia.</item>
+        <item>Soita kappale millä tahansa soittimella, huonosti.</item>
+        <item>Kysy itseltäsi, mikä tekisi tästä päivästä hyvän.</item>
+        <item>Pyydä apua asiaan, johon olet jumittunut.</item>
+        <item>Kirjoita vaikea kappale ensin.</item>
+        <item>Kulje portaita ja laske ne.</item>
+        <item>“Kiinnitä huomiota. Hämmästy. Kerro siitä.” Mary Oliver</item>
+        <item>Sytytä kynttilä illallisella.</item>
+        <item>Katso horisonttia minuutin ajan.</item>
+        <item>Käy katsomassa jotain hyvin vanhaa.</item>
+        <item>Listaa paikat, jotka haluat nähdä.</item>
+        <item>Mene ulos ilman kuulokkeita ja kuuntele.</item>
+        <item>Selvitä kotikatusi historia.</item>
+        <item>Valitse maisemareitti, vaikka se olisi pidempi.</item>
+        <item>“Pysy nälkäisenä. Pysy hulluna.” The Whole Earth Catalog</item>
+        <item>Järjestä yksi laatikko. Vain yksi.</item>
+        <item>Lue jotain, mikä naurattaa.</item>
+        <item>Laita jalat nurmikolle.</item>
+        <item>Anna tiskien odottaa. Mene ulos.</item>
+        <item>Lue uudelleen viesti, joka kerran sai sinut hymyilemään.</item>
+        <item>Laita kasvi paikkaan, jonka näet työpöydältäsi.</item>
+        <item>Ole se ihminen, jona huonekasvisi sinua pitää.</item>
+        <item>Pedaa sänky. Pienetkin voitot lasketaan.</item>
+        <item>Jaa ateria uuden ihmisen kanssa.</item>
+        <item>Kirjoita syntymäpäiväkortti hyvissä ajoin.</item>
+        <item>Opettele pilvien nimet.</item>
+        <item>Mene ulos yöllä ja kuuntele.</item>
+        <item>Pese yksi ikkuna ja nauti näkymästä.</item>
+        <item>Tee tilaa idealle, joka ei ole kiireellinen.</item>
+        <item>Listaa pieniä iloja.</item>
+        <item>Lähde kävelylle ilman määränpäätä.</item>
+        <item>Jossain ankalla on ihana päivä. Liity seuraan.</item>
+        <item>Tee illalliseksi lempiruokaasi.</item>
+        <item>Etsi kotoasi jotain, minkä olit unohtanut.</item>
+        <item>Selvitä, miten jokin päivittäin käyttämäsi esine tehdään.</item>
+        <item>“Paras tie ulos on aina läpi.” Robert Frost</item>
+        <item>Kirjoita tarina kuudella sanalla.</item>
+        <item>Käy pitkässä suihkussa ja ajattele ei mitään.</item>
+        <item>Opettele yksi uusi pikanäppäin. Lepää sitten.</item>
+        <item>Lue resepti ja kuvittele keittiö.</item>
+    </string-array>
+</resources>

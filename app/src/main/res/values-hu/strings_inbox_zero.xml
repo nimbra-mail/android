@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inbox_zero_title">Inbox Zero.</string>
+    <string name="inbox_zero_title_word">Zero.</string>
+    <string-array name="daily_lines">
+        <item>A legjobb ötletek ritkán jönnek e-mailben.</item>
+        <item>Nézzen fel az égre. Épp dolgozik valamin.</item>
+        <item>Hívja fel azt, akinek általában írna.</item>
+        <item>Kerülőúton menjen el kávéért.</item>
+        <item>Kövesse azt a gondolatot, amire nem volt ideje.</item>
+        <item>Kezdje el rosszul. Később kijavíthatja.</item>
+        <item>Olvasson tíz oldalt valamiből, amit senki sem küldött.</item>
+        <item>Sétáljon, amíg fejben már nem válaszokat ír.</item>
+        <item>Rajzolja le, mielőtt elmagyarázza.</item>
+        <item>Öntözze meg a növényeket. Nem írnak, de észreveszik.</item>
+        <item>Nyisson ablakot, és egy percig ne csináljon semmit.</item>
+        <item>Tanulja meg egy fa nevét az utcájában.</item>
+        <item>Legyen egy ideig nehezen elérhető.</item>
+        <item>A közelben egy kutya szívesen megismerné.</item>
+        <item>Írja le az első sort. Csak az elsőt.</item>
+        <item>Tanuljon meg jól elkészíteni egy koktélt vagy mocktailt.</item>
+        <item>Ússzon egyet, vagy legalább menjen víz közelébe.</item>
+        <item>Beszéljen a növényéhez. Jó hallgatóság.</item>
+        <item>Vegye meg a jó kenyeret.</item>
+        <item>Iratkozzon le egy dologról, ami sosem segít.</item>
+        <item>Fényképezzen le valami hétköznapit, szépen.</item>
+        <item>Tanulja meg a szomszédja nevét.</item>
+        <item>Mondjon el rosszul egy viccet. Így is működik.</item>
+        <item>Figyelje meg a levegő illatát eső után.</item>
+        <item>Menjen múzeumba, és álljon meg egyetlen mű előtt.</item>
+        <item>Nézze az esőt, ha éppen esik.</item>
+        <item>Tanulja meg egy közeli virágzó virág nevét.</item>
+        <item>Olvassa el a verset, amit az iskolában kihagyott.</item>
+        <item>Állítson össze zenét az ingázáshoz.</item>
+        <item>Mit tenne, ha nem kellene tökéletesnek lennie?</item>
+        <item>Kérjen ajánlást egy idegentől.</item>
+        <item>Üljön le a földre a változatosság kedvéért.</item>
+        <item>“Nincs báj, mely a szív gyengédségével felérne.” Jane Austen</item>
+        <item>Hagyja otthon a táskáját, és kószáljon egyet.</item>
+        <item>Igyon meg egy pohár vizet. Aztán még egyet.</item>
+        <item>Ma más válassza a zenét.</item>
+        <item>Kérdezze meg valakitől, milyen valójában a hete.</item>
+        <item>Hagyja, hogy a csendes óra csendes maradjon.</item>
+        <item>Nézze az éjszakai eget, és keressen egy bolygót.</item>
+        <item>Ismerje meg a neve mögötti történetet.</item>
+        <item>Szakítson egy kis időt a semmire.</item>
+        <item>Készítsen egy szendvicset a jövőbeli önmagának.</item>
+        <item>Főzze a kávét a lassú módon.</item>
+        <item>Olvasson egy helyről, amiről még sosem hallott.</item>
+        <item>Ébredés után egy óráig ne nézzen meg semmit.</item>
+        <item>Írjon haikut a reggeléről.</item>
+        <item>“Sokaság lakik bennem.” Walt Whitman</item>
+        <item>Menjen ki a piacra, és beszélgessen egy árussal.</item>
+        <item>Olvasson valamit, amit száz éve írtak.</item>
+        <item>Hagyjon egy problémát holnapig megoldatlanul.</item>
+        <item>Írjon levelet önmagának egy év múlvára.</item>
+        <item>Vesse be az ágyát, és feküdjön rá elégedetten.</item>
+        <item>Figyelje meg, mi az első illat odakint.</item>
+        <item>Kérdezze meg a jövőbeli önmagát, mi számít.</item>
+        <item>Vegye észre, milyen messzire jutott az idén.</item>
+        <item>Kóstoljon meg egy új fajta kenyeret.</item>
+        <item>Estére ne tervezzen semmit.</item>
+        <item>Feküdjön le, és nézze egy ideig a plafont.</item>
+        <item>Kérjen egy barátjától egy dalt, amit hallania kell.</item>
+        <item>Feküdjön le, mielőtt elfárad.</item>
+        <item>Menjen be egy könyvesboltba, és vegye meg a legszebb borítót.</item>
+        <item>Ismerje meg a ma esti égbolt csillagképeit.</item>
+        <item>Ebben a hónapban nézzen meg egy napfelkeltét.</item>
+        <item>Menjen az ablakhoz, és integessen senkinek.</item>
+        <item>Próbáljon a másik kezével írni.</item>
+        <item>Menjen ki a város szélére, és nézzen vissza.</item>
+        <item>Egy estére járjon mezítláb otthon.</item>
+        <item>Készítsen ma valamit a két kezével.</item>
+        <item>A következő megbeszélés előtt vegyen öt mély levegőt.</item>
+        <item>Nézzen egy percig egy gyertyát.</item>
+        <item>Vigye ki az ebédjét egy parkba.</item>
+        <item>Üljön kint, amíg ki nem hűl a kávéja.</item>
+        <item>Írja össze, mi sikerült ma jól.</item>
+        <item>Hagyjon egy virágot egy váratlan helyen.</item>
+        <item>Köszönje meg annak, aki megjavítja a dolgokat.</item>
+        <item>Készítsen olyan ebédet, amit büszkén megosztana.</item>
+        <item>Mondja meg valakinek, hogy a munkája megkönnyítette az Önét.</item>
+        <item>Tegyen fel egy lemezt, és hallgassa meg az A oldalt.</item>
+        <item>Menjen haza egy másik utcán.</item>
+        <item>Nézzen meg egy filmet egy igazi moziban.</item>
+        <item>Írjon köszönőlevelet igazi papírra.</item>
+        <item>Nyújtsa ki a nyakát. Egész nap tartotta a fejét.</item>
+        <item>Öleljen meg valakit, akinek jólesik.</item>
+        <item>Tanuljon meg egy ételt a nagyszüleitől.</item>
+        <item>Mondja meg egy macskának, hogy remekül csinálja. Tudja.</item>
+        <item>Keresse meg nappal a Holdat.</item>
+        <item>Csináljon meg egy dolgot lassan és rendesen.</item>
+        <item>Süssön valamit, és a felét ajándékozza el.</item>
+        <item>Nézzen vizet, bármilyen vizet.</item>
+        <item>Olvassa el a régi kódja kommentjeit. Legyen kedves.</item>
+        <item>Írja meg az e-mailt, amit halogat, és küldje is el.</item>
+        <item>Töltse az estét jó emberekkel.</item>
+        <item>Keressen egy szökőkutat, és hallgassa.</item>
+        <item>Firkáljon a margóra. Az is gondolkodás.</item>
+        <item>Ma este írja papírra a holnapi első feladatot.</item>
+        <item>Olvassa el valami új első fejezetét.</item>
+        <item>Mondja meg valakinek, mit tanult tőle.</item>
+        <item>Tisztítsa meg az ablakot, amelyen a legtöbbet néz ki.</item>
+        <item>Üljön máshová az asztalnál.</item>
+        <item>Nézze a felhőket egy teljes dal erejéig.</item>
+        <item>A billentyűzetének pihenés kell. Talán Önnek is.</item>
+        <item>Olvasson fel valakinek, vagy önmagának.</item>
+        <item>Nézze a vonatokat, a hajókat vagy a repülőket.</item>
+        <item>“Jobb jól tenni, mint jól mondani.” Benjamin Franklin</item>
+        <item>“Működjön, legyen jó, legyen gyors.” Kent Beck</item>
+        <item>Fejtsen keresztrejtvényt, vagy legalább próbálja meg.</item>
+        <item>Nézze meg ma este a Holdat.</item>
+        <item>Figyelje meg a saját utcája hangját.</item>
+        <item>Készítsen madáretetőt, vagy keressen egyet, amit nézhet.</item>
+        <item>Látogasson meg egy barátot ok nélkül.</item>
+        <item>“A kevesebb több.” Ludwig Mies van der Rohe</item>
+        <item>Fényképezze le a fényt a szobájában.</item>
+        <item>Csodáljon meg egy percig valamit, ami jól van megcsinálva.</item>
+        <item>Táncoljon egy kicsit. Senki sincs ezen a megbeszélésen.</item>
+        <item>Írjon egy képeslapot, és adja fel.</item>
+        <item>Vegyen egy jegyzetfüzetet, amit nem fél elrontani.</item>
+        <item>Üljön le egy új helyen, és figyelje, mit vesz észre.</item>
+        <item>Dúdoljon munka közben. Senkit sem zavar.</item>
+        <item>Fejezze be a napot egy kicsit korábban.</item>
+        <item>Menjen ki, mielőtt lemegy a nap.</item>
+        <item>Nézzen meg alaposan egy levelet. Egy falevelet.</item>
+        <item>Írjon egy mondatot, amire büszke.</item>
+        <item>Menjen korán a piacra, és nézze, ahogy ébred.</item>
+        <item>Írjon három mondatot a mai napról.</item>
+        <item>Mondjon igent valami kicsi és új dologra.</item>
+        <item>Rajzolja le a kezét. Mindig kész modellt állni.</item>
+        <item>Keressen egy dalt egy nyelven, amit nem beszél.</item>
+        <item>Próbáljon végigfütyülni egy egész dalt.</item>
+        <item>Töltsön tíz percet a napon.</item>
+        <item>Rajzolja le emlékezetből egy szeretett hely térképét.</item>
+        <item>Hajtogasson papírrepülőt, és dobja el egyszer.</item>
+        <item>Keresse meg a legcsendesebb szobát, és üljön le benne.</item>
+        <item>Küldjön egy barátjának fotót valami furcsáról, amit látott.</item>
+        <item>Töltsön időt valakivel, aki idősebb Önnél.</item>
+        <item>Ma este hagyja a munkát a munkahelyen.</item>
+        <item>Menjen ki alkonyatkor, és nézze, ahogy kigyúlnak a fények.</item>
+        <item>Hívja fel a nagyszüleit, vagy valakit, aki emlékszik rájuk.</item>
+        <item>Hallgassa meg, ahogy valaki egy hosszú történetet mesél.</item>
+        <item>Keresse meg a legöregebb fát, és köszönjön neki.</item>
+        <item>Képzelje, hogy a hűtő fénye taps.</item>
+        <item>Nézze meg a naplementét egy új helyről.</item>
+        <item>Főzzön valamit, ami egész délután tart.</item>
+        <item>“A pihenés nem tétlenség.” John Lubbock</item>
+        <item>Próbálja lerajzolni az ablakából a kilátást.</item>
+        <item>Holnap reggelizzen lassan.</item>
+        <item>Írjon egy írónak, akinek szereti a műveit.</item>
+        <item>Fejezzen be egy kis dolgot, amit elkezdett.</item>
+        <item>Írjon egy rövid verset. Senkinek sem kell elolvasnia.</item>
+        <item>Ma este feküdjön le tíz perccel korábban.</item>
+        <item>Kérdezze meg magától, mit hagyhatna abba.</item>
+        <item>Álljon fel, és nyújtózzon a plafon felé.</item>
+        <item>Nézzen ki öt percig az ablakon.</item>
+        <item>Olvasson el egy ültő helyében egy rövid verseskötetet.</item>
+        <item>Olvasson, amíg ki nem hűl a teája.</item>
+        <item>Üljön az ablak mellé a buszon.</item>
+        <item>Találjon ki egy történetet egy idegen napjáról.</item>
+        <item>Menjen be oda, ami mellett százszor elsétált.</item>
+        <item>Kapcsolja ki a képernyőt tíz perccel korábban.</item>
+        <item>“Nem elég tudni, alkalmazni is kell.” Goethe</item>
+        <item>Belégzés négyig, kilégzés hatig. Kétszer.</item>
+        <item>Szánjon egy percet a saját munkája megcsodálására.</item>
+        <item>Valahol egy tűzőgép büszke Önre.</item>
+        <item>Kérdezze meg egy gyerektől, mit találna fel.</item>
+        <item>Könyvvel feküdjön le, ne képernyővel.</item>
+        <item>A széke szívesen pihenne néhány percet.</item>
+        <item>A holnapi reggelire gondolva feküdjön le.</item>
+        <item>Hívjon fel egy számot, amit rég nem hívott.</item>
+        <item>Menjen ki, és keressen háromféle zöldet.</item>
+        <item>Javítson ki egy apró bosszúságot, amivel együtt él.</item>
+        <item>Mondjon egy bókot, amit általában megtartana magának.</item>
+        <item>Egy órára hagyja a telefonját egy másik szobában.</item>
+        <item>Hagyja a nehéz problémát egy séta alatt érlelődni.</item>
+        <item>Vegyen egy almát attól, aki megtermelte.</item>
+        <item>Fejezze be az éjjeliszekrényén fekvő könyvet.</item>
+        <item>Válogassa a telefonja fotóit egy kedvenc albumba.</item>
+        <item>Ürítsen ki egy polcot a nem használt dolgoktól.</item>
+        <item>Kérdezze meg valakitől, hová utazna holnap.</item>
+        <item>Készítsen valami meleget egy bögrébe, és fogja meg.</item>
+        <item>Tanítson meg valakinek valamit, amit jól tud.</item>
+        <item>Kérdezze meg valakitől a kedvenc könyvét.</item>
+        <item>Lapozzon. A holnap tiszta lap.</item>
+        <item>“Ami igazán lényeges, az a szemnek láthatatlan.” Saint-Exupéry</item>
+        <item>Üljön a kávéja mellett, amíg el nem fogy.</item>
+        <item>Olvassa újra gyerekkora kedvenc könyvét.</item>
+        <item>Játsszon egy játékot, amit gyerekkora óta nem játszott.</item>
+        <item>Állítson össze lejátszási listát egy barátjának.</item>
+        <item>Két feladat között sétáljon egy kört a háztömb körül.</item>
+        <item>Válasszon egy gyümölcsöt, amit még sosem kóstolt.</item>
+        <item>Készítsen egy apró kertet egy cserépben.</item>
+        <item>Menjen fel valahová magasra, és nézze a kilátást.</item>
+        <item>Figyeljen egy étkezésre az elejétől a végéig.</item>
+        <item>Írjon kedves értékelést egy kis helyről, amit szeret.</item>
+        <item>Pihentesse a szemét egy percig. Komolyan.</item>
+        <item>Nézze, ahogy mások egy ismeretlen játékot játszanak.</item>
+        <item>Hegyezzen ki egy ceruzát, és használja.</item>
+        <item>Keresse meg a legszebb kilátást a környékén.</item>
+        <item>Nézze meg, hol van a legközelebbi pékség.</item>
+        <item>Kényeztesse magát a szép tollal.</item>
+        <item>Adjon második életet egy régi tárgynak.</item>
+        <item>Írja le, milyen érzés volt a mai nap.</item>
+        <item>Ma este valami meleg fény világítsa be a szobát.</item>
+        <item>Sétáljon egyet, és számolja meg a kutyákat.</item>
+        <item>Tanuljon meg egy kártyatrükköt.</item>
+        <item>“Nem vész el, ki vándorol.” J.R.R. Tolkien</item>
+        <item>Inbox Zero. A közönség mérsékelten tombol.</item>
+        <item>Tegyen fel teát valaki másnak.</item>
+        <item>Keressen egy csendes sarkot, és foglalja el.</item>
+        <item>Látogasson el oda, ahová gyerekként járt.</item>
+        <item>Hagyja, hogy a délután lassú legyen.</item>
+        <item>Töltsön egy órát azzal, hogy kézzel megjavít valamit.</item>
+        <item>Adjon magának egy apró, méltóságteljes pacsit.</item>
+        <item>Tanuljon meg egy szót egy nyelven, amit nem beszél.</item>
+        <item>Sétáljon lassan valahol, ahol szép.</item>
+        <item>Menjen könyvtárba, és vigye el a harmadik könyvet, amihez ér.</item>
+        <item>Tanulja meg az ablaka előtti madár nevét.</item>
+        <item>Valahol egy e-mail még mindig Önt keresi. Bújjon el.</item>
+        <item>Írja le, mit csinálna egy szabadnapon.</item>
+        <item>Takarítsa ki az íróasztalát, és nézze meg, mit sugall.</item>
+        <item>Kezdjen listát a szavakról, amelyeket szeret.</item>
+        <item>Kérdezze meg egy régi kollégáját, hogy van.</item>
+        <item>Ültessen fűszernövényeket az ablakpárkányra.</item>
+        <item>Nyújtózzon, mintha senki sem lenne a megbeszélésen.</item>
+        <item>Tegyen fel egy kérdést, amit túl egyszerűnek tart.</item>
+        <item>Ebédeljen minden képernyőtől távol.</item>
+        <item>“Vedd át a természet ütemét: titka a türelem.” Emerson</item>
+        <item>Írjon le egy ötletet, mielőtt elszáll.</item>
+        <item>Főzzön teát, és tényleg melegen igya meg.</item>
+        <item>Írjon le valamit, amiről meggondolta magát.</item>
+        <item>Tanuljon meg tökéletesen összehajtani egy dolgot.</item>
+        <item>Mondja ki hangosan, miért hálás.</item>
+        <item>Írjon le egy kérdést, amire még nem tud válaszolni.</item>
+        <item>Mosolyogjon rá valakire séta közben.</item>
+        <item>Aludjon egyet bocsánatkérés nélkül.</item>
+        <item>Írja le egy aggodalmát. Aztán csukja be a füzetet.</item>
+        <item>“A napok hosszúak, de az évek rövidek.” Gretchen Rubin</item>
+        <item>“A remény tollas kis valami.” Emily Dickinson</item>
+        <item>Állítson össze dalokat egy hosszú autóútra.</item>
+        <item>Hívjon fel valakit csak azért, hogy hallja a hangját.</item>
+        <item>Adjon ma teret egy barátja ötletének.</item>
+        <item>Üljön le a víz mellé, és hagyja, hogy az beszéljen.</item>
+        <item>Kérdezze meg valakitől, minek örül most.</item>
+        <item>Tervezzen valamit egy barátjával, és tartsa is be.</item>
+        <item>Kapcsolja le a villanyt, és hallgassa a házat.</item>
+        <item>Olvassa el először az utolsó oldalt, csak most az egyszer.</item>
+        <item>Tegyen egy cetlit egy könyvbe a következő olvasónak.</item>
+        <item>Köszönjön néven a pultnál álló embernek.</item>
+        <item>Ebédnél olvasson el egy novellát.</item>
+        <item>Hagyjon magának egy kedves üzenetet hétfőre.</item>
+        <item>Menjen a tengerhez, vagy álmodjon róla rendesen.</item>
+        <item>“Ne ess pánikba!” Douglas Adams</item>
+        <item>Figyelje ma a kedvességet. Mindenhol ott van.</item>
+        <item>Hagyjon üzenetet annak, aki Ön után jön.</item>
+        <item>Nézzen régi fotókat, és idézzen fel egy jó napot.</item>
+        <item>Menjen gyalog oda, ahová általában autóval menne.</item>
+        <item>Tegye fel a dalt, amit tizenhat évesen szeretett.</item>
+        <item>Hagyja szándékosan kalandozni a gondolatait.</item>
+        <item>Ma olvasson kevesebb hírt.</item>
+        <item>Tegyen magának egy ígéretet, amit be tud tartani.</item>
+        <item>Menjen ki, és érezze a hőmérsékletet.</item>
+        <item>Szorítson helyet a naptárában egy hosszú ebédnek.</item>
+        <item>Mondjon nemet egy dologra, kedvesen.</item>
+        <item>Pihentesse a szemét. Nézzen valami távolit.</item>
+        <item>Gondoljon egy tanárra, aki sokat jelentett.</item>
+        <item>Tervezzen egy kis kalandot hétvégére.</item>
+        <item>Tanuljon meg valaki nyelvén egy felvidító mondatot.</item>
+        <item>Tegye az íróasztalát egy kicsit jobban a sajátjává.</item>
+        <item>Ürítse ki a postafiókját, aztán zárja be. Ó, megtette.</item>
+        <item>Tudjon meg egy dolgot a városról, ahol él.</item>
+        <item>Próbálja ki a teát, amit még sosem rendelt.</item>
+        <item>Írjon köszönetet a múltbeli önmagának.</item>
+        <item>Menjen be egy barkácsboltba, és csodálja a szerszámokat.</item>
+        <item>Kérje meg valakit, hogy tanítsa meg a receptjére.</item>
+        <item>Biciklizzen egyet, akár csak röviden.</item>
+        <item>Menjen el valahová egy órára, terv nélkül.</item>
+        <item>Főzzön valamit, amit még sosem készített.</item>
+        <item>Hallgasson meg egy albumot az elejétől a végéig.</item>
+        <item>Sétáljon egy új útvonalon.</item>
+        <item>Rajzoljon rosszul egy jó emléket.</item>
+        <item>Nézzen utána, mi terem most.</item>
+        <item>Mielőtt a következő üzenetre válaszol, álljon meg egy percre.</item>
+        <item>Írjon le három dolgot, amin nevetett.</item>
+        <item>Írja össze, mit szeretne idén megtanulni.</item>
+        <item>Írja össze azokat, akik azzá tették, aki.</item>
+        <item>Húzzon friss ágyneműt.</item>
+        <item>Keressen formákat a felhőkben.</item>
+        <item>Mai előrejelzés: új levél nincs, helyenként nassolás.</item>
+        <item>Írjon valakinek, aki messze van.</item>
+        <item>Fényképezze le a kedvenc bögréjét.</item>
+        <item>Útközben vegyen fel egy darab szemetet.</item>
+        <item>Számolja meg, hány színt lát onnan, ahol ül.</item>
+        <item>Írja le a legjobbat, amit valaki a héten mondott.</item>
+        <item>Legyen kíváncsi. Még nem híres idézet. Adjon neki időt.</item>
+        <item>Hívjon fel egy barátot séta közben.</item>
+        <item>Hívjon meg valakit vacsorára.</item>
+        <item>“Színház az egész világ.” Shakespeare</item>
+        <item>Vegye le a cipőjét, és maradjon egy kicsit.</item>
+        <item>Vegyen virágot minden ok nélkül.</item>
+        <item>Ültessen el egy magot, és nézze, mi lesz.</item>
+        <item>“Egyszerűsíts, egyszerűsíts!” Henry David Thoreau</item>
+        <item>Vegye ki a délutánt, ha teheti.</item>
+        <item>Nézzen utána, melyik a legrégebbi épület a közelében.</item>
+        <item>Megérdemel egy kekszet. Talán kettőt is.</item>
+        <item>Ajándékozzon el egy könyvet, amit szeretett.</item>
+        <item>“Ezer mérföldes út is egyetlen lépéssel kezdődik.” Lao-ce</item>
+        <item>Kérdezze meg, hogyan működik valami, és figyeljen igazán.</item>
+        <item>Nézzen meg egy festményt, és válasszon kedvenc sarkot.</item>
+        <item>Nevezzen el egy felhőt. Senkinek se mondja meg, melyiket.</item>
+        <item>Integessen egy galambnak. A galambok imádják.</item>
+        <item>Induljon egy kicsit korábban, hogy lassan sétálhasson.</item>
+        <item>Nézegessen térképet csak úgy, kedvtelésből.</item>
+        <item>Keressen egy padot, és kölcsönözze ki tíz percre.</item>
+        <item>Tanulja meg öt nyelven azt, hogy köszönöm.</item>
+        <item>Főzzön akkora fazék levest, hogy jusson másnak is.</item>
+        <item>Ceruzával írja a teendőlistáját.</item>
+        <item>Tisztítsa meg a billentyűzetét. Sok mindenen ment át.</item>
+        <item>Feküdjön le, és tényleg aludjon.</item>
+        <item>Nézze meg, merről fúj ma a szél.</item>
+        <item>A nap utolsó részét hagyja terv nélkül.</item>
+        <item>Keressen egy dombot, és sétáljon fel rá.</item>
+        <item>Javítsa meg azt, ami már régóta nyikorog.</item>
+        <item>Tanuljon meg egy új csomót.</item>
+        <item>Nézze meg, ahogy a fák színt váltanak.</item>
+        <item>Énekeljen a zuhany alatt. Hangosan.</item>
+        <item>Menjen el egy koncertre, akár egy kicsire is.</item>
+        <item>Vegyen fel két különböző zoknit. Éljen egy kicsit.</item>
+        <item>Nézzen utána, mi volt a városa helyén, mielőtt város lett.</item>
+        <item>Játsszon el egy dalt bármilyen hangszeren, rosszul.</item>
+        <item>Kérdezze meg magától, mitől lenne jó a mai nap.</item>
+        <item>Kérjen segítséget abban, amiben elakadt.</item>
+        <item>A nehéz bekezdést írja meg először.</item>
+        <item>Menjen lépcsőn, és számolja a fokokat.</item>
+        <item>“Figyelj. Csodálkozz. Meséld el.” Mary Oliver</item>
+        <item>Gyújtson gyertyát vacsoránál.</item>
+        <item>Nézze egy percig a horizontot.</item>
+        <item>Nézzen meg valami nagyon régit.</item>
+        <item>Írja össze, milyen helyeket szeretne látni.</item>
+        <item>Menjen ki fülhallgató nélkül, és figyeljen.</item>
+        <item>Nézzen utána az utcája történetének.</item>
+        <item>Válassza a szebb utat, akkor is, ha hosszabb.</item>
+        <item>“Maradj éhes. Maradj bolond.” The Whole Earth Catalog</item>
+        <item>Rendezzen el egy fiókot. Csak egyet.</item>
+        <item>Olvasson valamit, ami megnevetteti.</item>
+        <item>Tegye a lábát a fűbe.</item>
+        <item>A mosogatás várhat. Menjen ki.</item>
+        <item>Olvasson újra egy üzenetet, ami egyszer megmosolyogtatta.</item>
+        <item>Tegyen egy növényt oda, ahol az íróasztaltól látja.</item>
+        <item>Legyen olyan, amilyennek a szobanövénye hiszi.</item>
+        <item>Vesse be az ágyat. A kis győzelmek is számítanak.</item>
+        <item>Egyen együtt valakivel, akit még nem ismer.</item>
+        <item>Írjon születésnapi lapot valakinek, időben.</item>
+        <item>Tanulja meg a felhők nevét.</item>
+        <item>Menjen ki éjjel, és hallgatózzon.</item>
+        <item>Tisztítson meg egy ablakot, és élvezze a kilátást.</item>
+        <item>Adjon teret egy ötletnek, ami nem sürgős.</item>
+        <item>Írja össze az apró örömöket.</item>
+        <item>Sétáljon egyet cél nélkül.</item>
+        <item>Valahol egy kacsának remek napja van. Csatlakozzon.</item>
+        <item>Főzze meg vacsorára a kedvencét.</item>
+        <item>Keressen otthon valamit, amiről elfelejtette, hogy megvan.</item>
+        <item>Nézzen utána, hogyan készül valami, amit naponta használ.</item>
+        <item>“A legjobb kiút mindig az, ha átmegyünk rajta.” Robert Frost</item>
+        <item>Írjon egy történetet hat szóban.</item>
+        <item>Zuhanyozzon hosszan, és ne gondoljon semmire.</item>
+        <item>Tanuljon meg egy új billentyűparancsot. Aztán pihenjen.</item>
+        <item>Olvasson el egy receptet, és képzelje el a konyhát.</item>
+    </string-array>
+</resources>

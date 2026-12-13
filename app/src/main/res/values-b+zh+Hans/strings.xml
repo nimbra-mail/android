@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">连接你的收件箱</string>
+    <string name="connect_your_inbox_word">收件箱</string>
+    <string name="welcome_subtitle">Nimbra 通过你的服务商登录。你的邮件加密保存在这台手机上。</string>
+    <string name="continue_with_google">通过 Google 继续</string>
+    <string name="continue_with_microsoft">通过 Microsoft 继续</string>
+    <string name="use_another_address">使用其他地址</string>
+    <string name="private_by_default">默认保护隐私。没有广告，没有跟踪。</string>
+    <string name="inbox">收件箱</string>
+    <string name="split_primary">主要</string>
+    <string name="split_updates">动态</string>
+    <string name="split_promotions">推广</string>
+    <string name="split_social">社交</string>
+    <string name="yesterday">昨天</string>
+    <string name="unread">未读</string>
+    <string name="unknown_sender">未知发件人</string>
+    <string name="no_subject">（无主题）</string>
+    <string name="back">返回</string>
+    <string name="ok">好</string>
+    <string name="error_title_signed_out">已退出登录</string>
+    <string name="error_title_not_configured">未设置登录</string>
+    <string name="error_title_offline">你已离线</string>
+    <string name="error_title_failed">操作未成功</string>
+    <string name="error_signed_out">此账户已退出登录。请重新登录以继续接收邮件。</string>
+    <string name="error_offline">你已离线。Nimbra 会显示这台手机上已有的内容，并在恢复联网后同步。</string>
+    <string name="error_not_found">它已不存在。</string>
+    <string name="error_history_expired">正在重新列出邮箱。</string>
+    <string name="error_needs_full_access">永久删除还需要 Google 的另一项权限。</string>
+    <string name="error_busy">你的邮件服务现在很忙。请过一分钟后重试。</string>
+    <string name="error_secret_store">Nimbra 无法读取其安全存储。请解锁手机后重试。</string>
+    <string name="error_needs_consent">请重新登录此账户，以便新邮件一到达就能收到。</string>
+    <string name="error_unsupported">此账户无法执行该操作。</string>
+    <string name="error_failed">出了点问题。请重试。</string>
+    <string name="sign_in_google_not_set_up">此版本的 Nimbra 未设置通过 Google 登录。</string>
+    <string name="sign_in_microsoft_not_set_up">此版本的 Nimbra 未设置通过 Microsoft 登录。</string>
+    <string name="sign_in_page_failed">无法打开登录页面。请重试。</string>
+    <string name="still_opening">Nimbra 仍在打开。请重试。</string>
+</resources>

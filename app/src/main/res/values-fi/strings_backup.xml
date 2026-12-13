@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_header">VARMUUSKOPIO</string>
+    <string name="backup_export">Vie…</string>
+    <string name="backup_import">Tuo…</string>
+    <string name="backup_footnote">Asetukset, tilit, allekirjoitukset, osoitteet ja tunnisteiden värit yhdessä tiedostossa. Salasanat, kirjautumiset ja viestit eivät ole mukana. Tiedostoa ei ole salattu.</string>
+    <string name="backup_saved_as">Tallennettu nimellä ”%1$s”. Säilytä se turvallisessa paikassa.</string>
+    <string name="backup_could_not_save">Tiedostoa ”%1$s” ei voitu tallentaa: %2$s</string>
+    <string name="backup_could_not_open">Sitä ei voitu avata: %1$s</string>
+    <string name="backup_too_large">Tämä tiedosto on liian suuri ollakseen Nimbran asetusten varmuuskopio.</string>
+    <string name="backup_imported">Tuotu tiedostosta ”%1$s”.</string>
+    <string name="backup_imported_add_one">Tuotu tiedostosta ”%1$s”. Lisää tili %2$s ja tuo sitten uudelleen palauttaaksesi sen allekirjoitukset.</string>
+    <string name="backup_imported_add_many">Tuotu tiedostosta ”%1$s”. Lisää tilit %2$s ja tuo sitten uudelleen palauttaaksesi niiden allekirjoitukset.</string>
+    <string name="backup_sign_in_to">Kirjaudu tileille %1$s kohdassa Asetukset › Tilit.</string>
+    <string name="backup_review_title">Korvataanko asetuksesi?</string>
+    <string name="backup_review_summary">Asetuksesi korvataan tiedoston ”%1$s” vastaavilla.</string>
+    <string name="backup_review_summary_accounts">Asetuksesi korvataan tiedoston ”%1$s” vastaavilla, samoin näiden tilien allekirjoitukset, osoitteet ja tunnisteiden värit: %2$s.</string>
+    <string name="backup_accounts_here_header">TILIT TÄSSÄ PUHELIMESSA</string>
+    <string name="backup_added_header">LISÄTTY, KIRJAUDUTTU ULOS</string>
+    <string name="backup_not_here_header">EI TÄSSÄ PUHELIMESSA</string>
+    <string name="backup_added_footnote">Se lisää myös tilit %1$s kirjautumatta: kirjaudu sisään, kun tuonti on valmis.</string>
+    <string name="backup_missing_one_footnote">%1$s ei ole tässä puhelimessa: lisää se ja tuo sitten uudelleen palauttaaksesi sen allekirjoitukset.</string>
+    <string name="backup_missing_many_footnote">%1$s eivät ole tässä puhelimessa: lisää ne ja tuo sitten uudelleen palauttaaksesi niiden allekirjoitukset.</string>
+    <string name="backup_replace">Korvaa</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">NAZWA</string>
+    <string name="account_name">Nazwa</string>
+    <string name="account_name_footnote">Wyświetlana w Skrzynkach i Ustawieniach zamiast domeny. Nigdy nie jest wysyłana.</string>
+    <string name="color_header">KOLOR</string>
+    <string name="account_color_footnote">Barwi zaznaczenie w Skrzynkach, gdy wyświetlane jest to konto.</string>
+    <string name="label_color_gmail_footnote">Gmail zachowuje jej kolor, więc widać go także tam.</string>
+    <string name="label_color_here_footnote">Jej kolor jest przechowywany na tym telefonie.</string>
+    <string name="color_none">Brak</string>
+    <string name="color_red">Czerwony</string>
+    <string name="color_orange">Pomarańczowy</string>
+    <string name="color_yellow">Żółty</string>
+    <string name="color_green">Zielony</string>
+    <string name="color_mint">Miętowy</string>
+    <string name="color_teal">Morski</string>
+    <string name="color_blue">Niebieski</string>
+    <string name="color_purple">Fioletowy</string>
+    <string name="color_pink">Różowy</string>
+    <string name="color_gray">Szary</string>
+    <string name="storage_header">PAMIĘĆ</string>
+    <string name="storage_on_this_phone">Na tym telefonie</string>
+    <string name="clear_account_mail">Wyczyść pocztę tego konta</string>
+    <string name="clear_account_mail_title">Wyczyścić pocztę tego konta?</string>
+    <string name="clear_account_mail_message">Zwalnia około %1$s. Poczta konta zostaje na serwerze i w razie potrzeby zostanie pobrana ponownie. Konto pozostaje zalogowane.</string>
+    <string name="clear_account_mail_footnote">Poczta konta zostaje na serwerze i w razie potrzeby zostanie pobrana ponownie. Konto pozostaje zalogowane.</string>
+</resources>

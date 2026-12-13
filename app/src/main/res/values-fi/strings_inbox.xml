@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accounts">Tilit</string>
+    <string name="all_inboxes">Kaikki saapuneet</string>
+    <string name="add_account">Lisää tili</string>
+    <string name="settings">Asetukset</string>
+    <string name="more">Lisää</string>
+    <string name="show">Näytä</string>
+    <string name="filter_all">Kaikki</string>
+    <string name="filter_unread">Lukemattomat</string>
+    <string name="offline_overline">OFFLINE</string>
+    <string name="no_unread_mail">Ei lukemattomia viestejä</string>
+    <string name="loading_mail">Ladataan viestejä</string>
+    <string name="pull_to_check_mail">Vedä hakeaksesi viestit</string>
+    <string name="release_to_check_mail">Päästä irti hakeaksesi viestit</string>
+    <string name="checking_mail">Haetaan viestejä</string>
+    <plurals name="n_new">
+        <item quantity="one">%1$d uusi</item>
+        <item quantity="other">%1$d uutta</item>
+    </plurals>
+    <string name="up_to_date">Ajan tasalla</string>
+    <string name="group_starred">TÄHDELLISET</string>
+    <string name="group_everything_else">KAIKKI MUU</string>
+</resources>

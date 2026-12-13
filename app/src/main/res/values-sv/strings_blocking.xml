@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Blockerade avsändare</string>
+    <string name="blocked_footnote">Deras e-post hamnar direkt under etiketten Blockerat, markerad som läst, och ger aldrig någon notis.</string>
+    <string name="blocked_how">För att blockera någon, öppna personens meddelande och välj Blockera avsändare i menyn ⋯.</string>
+    <string name="unblock">Avblockera</string>
+    <string name="unblock_address">Avblockera %1$s</string>
+    <string name="unblock_title">Avblockera avsändaren?</string>
+    <string name="unblock_message">E-post från %1$s kommer till inkorgen igen och ger notiser. E-post som redan blockerats stannar i etiketten Blockerade.</string>
+    <string name="no_address_to_block">Avsändaren har ingen adress att blockera.</string>
+    <string name="sender_blocked">%1$s är blockerad.</string>
+    <string name="sender_unblocked">%1$s är inte längre blockerad.</string>
+</resources>

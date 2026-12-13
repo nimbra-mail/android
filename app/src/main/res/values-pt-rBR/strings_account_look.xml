@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">NOME</string>
+    <string name="account_name">Nome</string>
+    <string name="account_name_footnote">Aparece em Caixas de correio e em Ajustes no lugar do domínio. Nunca é enviado.</string>
+    <string name="color_header">COR</string>
+    <string name="account_color_footnote">Colore o que está selecionado em Caixas de correio enquanto esta conta aparece.</string>
+    <string name="label_color_gmail_footnote">O Gmail guarda a cor, então ela aparece lá também.</string>
+    <string name="label_color_here_footnote">A cor fica guardada neste celular.</string>
+    <string name="color_none">Nenhum</string>
+    <string name="color_red">Vermelho</string>
+    <string name="color_orange">Laranja</string>
+    <string name="color_yellow">Amarelo</string>
+    <string name="color_green">Verde</string>
+    <string name="color_mint">Menta</string>
+    <string name="color_teal">Verde-azulado</string>
+    <string name="color_blue">Azul</string>
+    <string name="color_purple">Roxo</string>
+    <string name="color_pink">Rosa</string>
+    <string name="color_gray">Cinza</string>
+    <string name="storage_header">ARMAZENAMENTO</string>
+    <string name="storage_on_this_phone">Neste celular</string>
+    <string name="clear_account_mail">Limpar os e-mails desta conta</string>
+    <string name="clear_account_mail_title">Limpar os e-mails desta conta?</string>
+    <string name="clear_account_mail_message">Libera cerca de %1$s. Os e-mails dela continuam no servidor e são baixados de novo quando necessário. A conta continua conectada.</string>
+    <string name="clear_account_mail_footnote">Os e-mails dela continuam no servidor e são baixados de novo quando necessário. A conta continua conectada.</string>
+</resources>

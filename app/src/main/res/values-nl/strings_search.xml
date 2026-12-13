@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">Zoek in e-mail</string>
+    <string name="search_clear">Wis</string>
+    <string name="search_people_header">PERSONEN</string>
+    <string name="search_conversations_header">GESPREKKEN</string>
+    <string name="search_tips_header">ZOEKTIPS</string>
+    <string name="searching_gmail">Zoeken in Gmail</string>
+    <string name="searching">Zoeken</string>
+    <string name="no_results">Geen resultaten</string>
+    <string name="nothing_matches">Niets komt overeen met “%1$s”.</string>
+    <string name="search_person_hint">Alle e-mail met deze persoon</string>
+    <string name="search_tip_from">Van iemand</string>
+    <string name="search_tip_cc">Kopie aan iemand</string>
+    <string name="search_tip_bcc">Onzichtbaar aan iemand</string>
+    <string name="search_tip_attachment">Met bijlagen</string>
+    <string name="search_tip_unread">Alleen ongelezen</string>
+    <string name="search_tip_week">Van de afgelopen week</string>
+    <string name="trash_and_spam">Prullenmand en spam</string>
+    <string name="search_trash_and_spam_too">Ook in prullenbak en spam zoeken</string>
+    <string name="related_mail_from">Mail van %1$s</string>
+    <string name="related_all_mail_with">Alle mail met %1$s</string>
+    <string name="related_subject">Mail met dit onderwerp</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snooze_until">Reporter jusqu’à</string>
+    <string name="snooze_later_today">Plus tard aujourd’hui</string>
+    <string name="snooze_in_three_hours">Dans trois heures</string>
+    <string name="snooze_tomorrow">Demain</string>
+    <string name="snooze_tomorrow_evening">Demain soir</string>
+    <string name="snooze_this_weekend">Ce week-end</string>
+    <string name="snooze_next_week">La semaine prochaine</string>
+    <string name="snooze_in_three_days">Dans trois jours</string>
+    <string name="snooze_in_a_week">Dans une semaine</string>
+    <string name="pick_date_and_time">Choisir une date et une heure</string>
+    <string name="shown">Affiché</string>
+    <string name="hidden">Masqué</string>
+    <string name="only_if_nobody_replies">Seulement sans réponse</string>
+    <string name="snooze_day">Jour</string>
+    <string name="snooze_time">Heure</string>
+    <string name="snooze_time_hint">Une heure comme 16:30, 4:30 PM ou midi</string>
+    <string name="not_a_time">Ce n’est pas une heure.</string>
+    <string name="time_has_passed">Cette heure est passée. Choisissez-en une plus tardive.</string>
+</resources>

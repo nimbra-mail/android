@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Lidhni një kuti hyrëse</string>
+    <string name="connect_your_inbox_word">kuti hyrëse</string>
+    <string name="welcome_subtitle">Nimbra hyn përmes ofruesit tuaj. Posta juaj mbetet në këtë telefon, e enkriptuar.</string>
+    <string name="continue_with_google">Vazhdo me Google</string>
+    <string name="continue_with_microsoft">Vazhdo me Microsoft</string>
+    <string name="use_another_address">Përdor një adresë tjetër</string>
+    <string name="private_by_default">Privat që në fillim. Pa reklama, pa gjurmim.</string>
+    <string name="inbox">Kutia hyrëse</string>
+    <string name="split_primary">Kryesore</string>
+    <string name="split_updates">Përditësime</string>
+    <string name="split_promotions">Promovime</string>
+    <string name="split_social">Sociale</string>
+    <string name="yesterday">Dje</string>
+    <string name="unread">Palexuar</string>
+    <string name="unknown_sender">Dërgues i panjohur</string>
+    <string name="no_subject">(pa subjekt)</string>
+    <string name="back">Prapa</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Jashtë llogarisë</string>
+    <string name="error_title_not_configured">Hyrja nuk është konfiguruar</string>
+    <string name="error_title_offline">Jeni jashtë linje</string>
+    <string name="error_title_failed">Nuk funksionoi</string>
+    <string name="error_signed_out">Kjo llogari doli. Hyni përsëri për të vazhduar të merrni postë.</string>
+    <string name="error_offline">Jeni jashtë linje. Nimbra shfaq atë që është në këtë telefon dhe përditësohet kur të ktheheni.</string>
+    <string name="error_not_found">Nuk është më atje.</string>
+    <string name="error_history_expired">Kutia postare po listohet përsëri.</string>
+    <string name="error_needs_full_access">Fshirja përgjithmonë kërkon edhe një leje nga Google.</string>
+    <string name="error_busy">Shërbimi juaj i postës është i zënë tani. Provoni përsëri pas një minute.</string>
+    <string name="error_secret_store">Nimbra nuk e lexoi dot hapësirën e sigurt të ruajtjes. Shkyçni telefonin dhe provoni përsëri.</string>
+    <string name="error_needs_consent">Hyni përsëri në këtë llogari për të marrë postën e re sapo të mbërrijë.</string>
+    <string name="error_unsupported">Kjo llogari nuk mund ta bëjë këtë.</string>
+    <string name="error_failed">Diçka nuk shkoi. Provoni përsëri.</string>
+    <string name="sign_in_google_not_set_up">Hyrja me Google nuk është konfiguruar në këtë version të Nimbra.</string>
+    <string name="sign_in_microsoft_not_set_up">Hyrja me Microsoft nuk është konfiguruar në këtë version të Nimbra.</string>
+    <string name="sign_in_page_failed">Faqja e hyrjes nuk u hap dot. Provoni përsëri.</string>
+    <string name="still_opening">Nimbra ende po hapet. Provoni përsëri.</string>
+</resources>

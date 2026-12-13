@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Tudja meg, ha levél érkezik</string>
+    <string name="notifications_ask_title_words">levél érkezik</string>
+    <string name="notifications_ask_body">Egy csendes értesítés minden új beszélgetésről, a feladóval és a tárggyal. Onnan rögtön késznek vagy olvasottnak jelölheti. A letiltott feladók sosem küldenek értesítést.</string>
+    <string name="turn_on_notifications">Értesítések bekapcsolása</string>
+    <string name="not_now">Most nem</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">További %d új üzenet</item>
+        <item quantity="other">További %d új üzenet</item>
+    </plurals>
+    <string name="back_from_snooze">Visszatért a halasztásból</string>
+    <string name="no_reply_yet">Még nincs válasz</string>
+    <string name="notification_done">Kész</string>
+    <string name="notification_mark_read">Megjelölés olvasottként</string>
+    <string name="notification_delete">Törlés</string>
+    <string name="notification_channel_mail">Új levelek</string>
+    <string name="notification_channel_mail_about">Egy csendes értesítés minden új beszélgetésről, a feladóval és a tárggyal.</string>
+</resources>

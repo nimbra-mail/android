@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">Kërko në postë</string>
+    <string name="search_clear">Pastro</string>
+    <string name="search_people_header">NJERËZ</string>
+    <string name="search_conversations_header">BISEDA</string>
+    <string name="search_tips_header">KËSHILLA KËRKIMI</string>
+    <string name="searching_gmail">Po kërkohet në Gmail</string>
+    <string name="searching">Po kërkohet</string>
+    <string name="no_results">Asnjë rezultat</string>
+    <string name="nothing_matches">Asgjë nuk përputhet me “%1$s”.</string>
+    <string name="search_person_hint">Gjithë posta e shkëmbyer me këtë person</string>
+    <string name="search_tip_from">Nga dikush</string>
+    <string name="search_tip_cc">Me kopje për dikë</string>
+    <string name="search_tip_bcc">Dërguar dikujt pa u parë</string>
+    <string name="search_tip_attachment">Me bashkëngjitje</string>
+    <string name="search_tip_unread">Vetëm të palexuarat</string>
+    <string name="search_tip_week">Nga java e fundit</string>
+    <string name="trash_and_spam">Koshi dhe spami</string>
+    <string name="search_trash_and_spam_too">Kërko edhe te koshi dhe spami</string>
+    <string name="related_mail_from">Posta nga %1$s</string>
+    <string name="related_all_mail_with">E gjithë posta me %1$s</string>
+    <string name="related_subject">Posta me këtë subjekt</string>
+</resources>

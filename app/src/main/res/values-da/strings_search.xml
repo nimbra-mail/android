@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">Søg i mail</string>
+    <string name="search_clear">Ryd</string>
+    <string name="search_people_header">PERSONER</string>
+    <string name="search_conversations_header">SAMTALER</string>
+    <string name="search_tips_header">SØGETIPS</string>
+    <string name="searching_gmail">Søger i Gmail</string>
+    <string name="searching">Søger</string>
+    <string name="no_results">Ingen resultater</string>
+    <string name="nothing_matches">Intet matcher “%1$s”.</string>
+    <string name="search_person_hint">Al mail udvekslet med personen</string>
+    <string name="search_tip_from">Fra en person</string>
+    <string name="search_tip_cc">Kopi til en person</string>
+    <string name="search_tip_bcc">Sendt til en person, skjult</string>
+    <string name="search_tip_attachment">Med bilag</string>
+    <string name="search_tip_unread">Kun ulæste</string>
+    <string name="search_tip_week">Fra den seneste uge</string>
+    <string name="trash_and_spam">Papirkurv og spam</string>
+    <string name="search_trash_and_spam_too">Søg også i papirkurv og spam</string>
+    <string name="related_mail_from">Mail fra %1$s</string>
+    <string name="related_all_mail_with">Al mail med %1$s</string>
+    <string name="related_subject">Mail med dette emne</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocked_senders">Zablokowani nadawcy</string>
+    <string name="blocked_footnote">Ich poczta trafia prosto pod etykietę Zablokowane, oznaczona jako przeczytana, i nigdy nie powiadamia.</string>
+    <string name="blocked_how">Aby kogoś zablokować, otwórz jego wiadomość i wybierz Zablokuj nadawcę w menu ⋯.</string>
+    <string name="unblock">Odblokuj</string>
+    <string name="unblock_address">Odblokuj %1$s</string>
+    <string name="unblock_title">Odblokować tego nadawcę?</string>
+    <string name="unblock_message">Poczta od %1$s znowu trafi do skrzynki odbiorczej i będzie powiadamiać. Już zablokowana poczta zostaje pod etykietą Zablokowane.</string>
+    <string name="no_address_to_block">Ten nadawca nie ma adresu, który można zablokować.</string>
+    <string name="sender_blocked">Zablokowano: %1$s.</string>
+    <string name="sender_unblocked">Odblokowano: %1$s.</string>
+</resources>

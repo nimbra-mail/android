@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">Buscar en el correo</string>
+    <string name="search_clear">Borrar</string>
+    <string name="search_people_header">PERSONAS</string>
+    <string name="search_conversations_header">CONVERSACIONES</string>
+    <string name="search_tips_header">CONSEJOS DE BÚSQUEDA</string>
+    <string name="searching_gmail">Buscando en Gmail</string>
+    <string name="searching">Buscando</string>
+    <string name="no_results">Sin resultados</string>
+    <string name="nothing_matches">Nada coincide con «%1$s».</string>
+    <string name="search_person_hint">Todo el correo intercambiado con esta persona</string>
+    <string name="search_tip_from">De alguien</string>
+    <string name="search_tip_cc">Con copia a alguien</string>
+    <string name="search_tip_bcc">Enviado a alguien con copia oculta</string>
+    <string name="search_tip_attachment">Con adjuntos</string>
+    <string name="search_tip_unread">Solo no leídos</string>
+    <string name="search_tip_week">De la última semana</string>
+    <string name="trash_and_spam">Papelera y spam</string>
+    <string name="search_trash_and_spam_too">Buscar también en la papelera y el spam</string>
+    <string name="related_mail_from">Correo de %1$s</string>
+    <string name="related_all_mail_with">Todo el correo con %1$s</string>
+    <string name="related_subject">Correo con este asunto</string>
+</resources>

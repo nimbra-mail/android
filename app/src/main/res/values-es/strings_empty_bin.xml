@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Vaciar la Papelera</string>
+    <string name="empty_spam">Vaciar Spam</string>
+    <string name="empty_trash_question">¿Vaciar la Papelera?</string>
+    <string name="empty_spam_question">¿Vaciar Spam?</string>
+    <string name="empty_trash_message">Todo lo que hay en la Papelera se elimina del servidor para siempre. No se puede deshacer.</string>
+    <string name="empty_spam_message">Todo lo que hay en Spam se elimina del servidor para siempre. No se puede deshacer.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Todo lo que hay en la Papelera se elimina del servidor para siempre, en %1$d cuenta. No se puede deshacer.</item>
+        <item quantity="many">Todo lo que hay en la Papelera se elimina del servidor para siempre, en las %1$d cuentas. No se puede deshacer.</item>
+        <item quantity="other">Todo lo que hay en la Papelera se elimina del servidor para siempre, en las %1$d cuentas. No se puede deshacer.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Todo lo que hay en Spam se elimina del servidor para siempre, en %1$d cuenta. No se puede deshacer.</item>
+        <item quantity="many">Todo lo que hay en Spam se elimina del servidor para siempre, en las %1$d cuentas. No se puede deshacer.</item>
+        <item quantity="other">Todo lo que hay en Spam se elimina del servidor para siempre, en las %1$d cuentas. No se puede deshacer.</item>
+    </plurals>
+    <string name="emptying_bin">Vaciando %1$s…</string>
+    <string name="bin_already_empty">No había nada en %1$s.</string>
+    <string name="bin_not_emptied">No se vació %1$s</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">%2$s: %1$d mensaje eliminado definitivamente.</item>
+        <item quantity="many">%2$s: %1$d mensajes eliminados definitivamente.</item>
+        <item quantity="other">%2$s: %1$d mensajes eliminados definitivamente.</item>
+    </plurals>
+</resources>

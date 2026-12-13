@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_mail">Пошук у пошті</string>
+    <string name="search_clear">Очистити</string>
+    <string name="search_people_header">ЛЮДИ</string>
+    <string name="search_conversations_header">РОЗМОВИ</string>
+    <string name="search_tips_header">ПОРАДИ З ПОШУКУ</string>
+    <string name="searching_gmail">Пошук у Gmail</string>
+    <string name="searching">Пошук</string>
+    <string name="no_results">Немає результатів</string>
+    <string name="nothing_matches">Немає збігів із «%1$s».</string>
+    <string name="search_person_hint">Усе листування з цією людиною</string>
+    <string name="search_tip_from">Від когось</string>
+    <string name="search_tip_cc">Копія комусь</string>
+    <string name="search_tip_bcc">Прихована копія комусь</string>
+    <string name="search_tip_attachment">З вкладеннями</string>
+    <string name="search_tip_unread">Лише непрочитані</string>
+    <string name="search_tip_week">За останній тиждень</string>
+    <string name="trash_and_spam">Кошик і спам</string>
+    <string name="search_trash_and_spam_too">Шукати також у кошику та спамі</string>
+    <string name="related_mail_from">Листи від %1$s</string>
+    <string name="related_all_mail_with">Усе листування з %1$s</string>
+    <string name="related_subject">Листи з цією темою</string>
+</resources>

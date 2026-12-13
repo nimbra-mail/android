@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_name_header">НАЗВА</string>
+    <string name="account_name">Ім’я</string>
+    <string name="account_name_footnote">Показується в «Поштових скриньках» і Параметрах замість домену. Ніколи не надсилається.</string>
+    <string name="color_header">КОЛІР</string>
+    <string name="account_color_footnote">Забарвлює виділення в «Поштових скриньках», поки показано цей обліковий запис.</string>
+    <string name="label_color_gmail_footnote">Gmail зберігає її колір, тож він видний і там.</string>
+    <string name="label_color_here_footnote">Її колір зберігається на цьому телефоні.</string>
+    <string name="color_none">Немає</string>
+    <string name="color_red">Червоний</string>
+    <string name="color_orange">Помаранчевий</string>
+    <string name="color_yellow">Жовтий</string>
+    <string name="color_green">Зелений</string>
+    <string name="color_mint">М’ятний</string>
+    <string name="color_teal">Бірюзовий</string>
+    <string name="color_blue">Синій</string>
+    <string name="color_purple">Фіолетовий</string>
+    <string name="color_pink">Рожевий</string>
+    <string name="color_gray">Сірий</string>
+    <string name="storage_header">СХОВИЩЕ</string>
+    <string name="storage_on_this_phone">На цьому телефоні</string>
+    <string name="clear_account_mail">Очистити пошту облікового запису</string>
+    <string name="clear_account_mail_title">Очистити пошту облікового запису?</string>
+    <string name="clear_account_mail_message">Звільнить близько %1$s. Пошта облікового запису залишається на сервері й завантажується знову за потреби. Вхід в обліковий запис зберігається.</string>
+    <string name="clear_account_mail_footnote">Пошта облікового запису залишається на сервері й завантажується знову за потреби. Вхід в обліковий запис зберігається.</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_trash">Çöp Kutusu’nu boşalt</string>
+    <string name="empty_spam">Spam’i boşalt</string>
+    <string name="empty_trash_question">Çöp Kutusu boşaltılsın mı?</string>
+    <string name="empty_spam_question">Spam boşaltılsın mı?</string>
+    <string name="empty_trash_message">Çöp Kutusu’ndaki her şey sunucudan kalıcı olarak silinir. Bu işlem geri alınamaz.</string>
+    <string name="empty_spam_message">Spam’deki her şey sunucudan kalıcı olarak silinir. Bu işlem geri alınamaz.</string>
+    <plurals name="empty_trash_message_all">
+        <item quantity="one">Çöp Kutusu’ndaki her şey %1$d hesabın tümünde sunucudan kalıcı olarak silinir. Bu işlem geri alınamaz.</item>
+        <item quantity="other">Çöp Kutusu’ndaki her şey %1$d hesabın tümünde sunucudan kalıcı olarak silinir. Bu işlem geri alınamaz.</item>
+    </plurals>
+    <plurals name="empty_spam_message_all">
+        <item quantity="one">Spam’deki her şey %1$d hesabın tümünde sunucudan kalıcı olarak silinir. Bu işlem geri alınamaz.</item>
+        <item quantity="other">Spam’deki her şey %1$d hesabın tümünde sunucudan kalıcı olarak silinir. Bu işlem geri alınamaz.</item>
+    </plurals>
+    <string name="emptying_bin">%1$s boşaltılıyor…</string>
+    <string name="bin_already_empty">%1$s zaten boştu.</string>
+    <string name="bin_not_emptied">%1$s boşaltılamadı</string>
+    <plurals name="bin_emptied">
+        <item quantity="one">%2$s klasöründen %1$d ileti kalıcı olarak silindi.</item>
+        <item quantity="other">%2$s klasöründen %1$d ileti kalıcı olarak silindi.</item>
+    </plurals>
+</resources>

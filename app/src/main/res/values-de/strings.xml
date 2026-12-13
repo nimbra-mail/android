@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nimbra</string>
+    <string name="connect_your_inbox">Verbinde deinen Posteingang</string>
+    <string name="connect_your_inbox_word">Posteingang</string>
+    <string name="welcome_subtitle">Nimbra meldet sich bei deinem Anbieter an. Deine E-Mails bleiben verschlüsselt auf diesem Smartphone.</string>
+    <string name="continue_with_google">Weiter mit Google</string>
+    <string name="continue_with_microsoft">Weiter mit Microsoft</string>
+    <string name="use_another_address">Andere Adresse verwenden</string>
+    <string name="private_by_default">Von Haus aus privat. Keine Werbung, kein Tracking.</string>
+    <string name="inbox">Posteingang</string>
+    <string name="split_primary">Allgemein</string>
+    <string name="split_updates">Benachrichtigungen</string>
+    <string name="split_promotions">Werbung</string>
+    <string name="split_social">Soziale Netzwerke</string>
+    <string name="yesterday">Gestern</string>
+    <string name="unread">Ungelesen</string>
+    <string name="unknown_sender">Unbekannter Absender</string>
+    <string name="no_subject">(kein Betreff)</string>
+    <string name="back">Zurück</string>
+    <string name="ok">OK</string>
+    <string name="error_title_signed_out">Abgemeldet</string>
+    <string name="error_title_not_configured">Anmeldung ist nicht eingerichtet</string>
+    <string name="error_title_offline">Du bist offline</string>
+    <string name="error_title_failed">Das hat nicht geklappt</string>
+    <string name="error_signed_out">Dieses Konto wurde abgemeldet. Melde dich erneut an, um weiter E-Mails zu bekommen.</string>
+    <string name="error_offline">Du bist offline. Nimbra zeigt, was auf diesem Smartphone ist, und holt alles nach, sobald du wieder online bist.</string>
+    <string name="error_not_found">Das ist nicht mehr da.</string>
+    <string name="error_history_expired">Das Postfach wird neu aufgelistet.</string>
+    <string name="error_needs_full_access">Endgültiges Löschen braucht noch eine Berechtigung von Google.</string>
+    <string name="error_busy">Dein Mailanbieter ist gerade ausgelastet. Versuch es in einer Minute noch einmal.</string>
+    <string name="error_secret_store">Nimbra konnte seinen sicheren Speicher nicht lesen. Entsperre dein Smartphone und versuch es noch einmal.</string>
+    <string name="error_needs_consent">Melde dich erneut bei diesem Konto an, um neue E-Mails sofort beim Eintreffen zu erhalten.</string>
+    <string name="error_unsupported">Das kann dieses Konto nicht.</string>
+    <string name="error_failed">Etwas ist schiefgelaufen. Versuch es noch einmal.</string>
+    <string name="sign_in_google_not_set_up">Die Anmeldung mit Google ist in diesem Build von Nimbra nicht eingerichtet.</string>
+    <string name="sign_in_microsoft_not_set_up">Die Anmeldung mit Microsoft ist in diesem Build von Nimbra nicht eingerichtet.</string>
+    <string name="sign_in_page_failed">Die Anmeldeseite konnte nicht geöffnet werden. Versuch es noch einmal.</string>
+    <string name="still_opening">Nimbra wird noch geöffnet. Versuch es noch einmal.</string>
+</resources>

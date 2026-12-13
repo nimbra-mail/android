@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">Postkasser</string>
+    <string name="compose">Skriv</string>
+    <string name="search">Søg</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">Узнавайте, когда приходит почта</string>
+    <string name="notifications_ask_title_words">приходит почта</string>
+    <string name="notifications_ask_body">Одно тихое уведомление на каждую новую цепочку, с отправителем и темой. Отметьте её готовой или прочитанной прямо оттуда. Заблокированные отправители никогда не вызывают уведомлений.</string>
+    <string name="turn_on_notifications">Включить уведомления</string>
+    <string name="not_now">Не сейчас</string>
+    <plurals name="more_new_messages">
+        <item quantity="one">Ещё %d новое письмо</item>
+        <item quantity="few">Ещё %d новых письма</item>
+        <item quantity="many">Ещё %d новых писем</item>
+        <item quantity="other">Ещё %d нового письма</item>
+    </plurals>
+    <string name="back_from_snooze">Вернулось из отложенных</string>
+    <string name="no_reply_yet">Ответа пока нет</string>
+    <string name="notification_done">Готово</string>
+    <string name="notification_mark_read">Отметить как прочитанное</string>
+    <string name="notification_delete">Удалить</string>
+    <string name="notification_channel_mail">Новая почта</string>
+    <string name="notification_channel_mail_about">Одно тихое уведомление на каждую новую цепочку, с отправителем и темой.</string>
+</resources>

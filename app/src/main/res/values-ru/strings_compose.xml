@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Новое письмо</string>
+    <string name="compose_title_reply">Ответить</string>
+    <string name="compose_title_forward">Переслать</string>
+    <string name="compose_title_draft">Черновик</string>
+    <string name="send">Отправить</string>
+    <string name="compose_from">От</string>
+    <string name="compose_from_hint">Выбирает адрес, с которого отправляется письмо</string>
+    <string name="compose_to">Кому</string>
+    <string name="compose_cc">Копия</string>
+    <string name="compose_bcc">Скрытая</string>
+    <string name="compose_subject">Тема</string>
+    <string name="compose_cc_bcc">Копия</string>
+    <string name="show_cc_and_bcc">Показать копию и скрытую копию</string>
+    <string name="hide_cc_and_bcc">Скрыть копию и скрытую копию</string>
+    <string name="remove_named">Удалить %1$s</string>
+    <string name="remove">Удалить</string>
+    <string name="suggestions">Подсказки</string>
+    <string name="add_signature">Добавить подпись</string>
+    <string name="show_the_quoted_message">Показать цитируемое письмо</string>
+    <string name="signature">Подпись</string>
+    <string name="save_this_draft">Сохранить черновик?</string>
+    <string name="save_draft">Сохранить черновик</string>
+    <string name="delete_draft">Удалить черновик</string>
+    <string name="keep_writing">Продолжить писать</string>
+    <string name="attach">Вложить</string>
+    <string name="photos">Фото</string>
+    <string name="files">Файлы</string>
+    <string name="bold">Жирный</string>
+    <string name="italic">Курсив</string>
+    <string name="underline">Подчёркнутый</string>
+    <string name="bulleted_list">Маркированный список</string>
+    <string name="link">Ссылка</string>
+    <string name="send_later">Отправить позже</string>
+    <string name="link_hint">Вставьте или введите ссылку. Адрес станет ссылкой на письмо.</string>
+    <string name="remove_link">Удалить ссылку</string>
+    <string name="add">Добавить</string>
+    <string name="photo">Фото</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d файл</item>
+        <item quantity="few">%d файла</item>
+        <item quantity="many">%d файлов</item>
+        <item quantity="other">%d файла</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d файл · %2$s из 25 МБ</item>
+        <item quantity="few">%1$d файла · %2$s из 25 МБ</item>
+        <item quantity="many">%1$d файлов · %2$s из 25 МБ</item>
+        <item quantity="other">%1$d файла · %2$s из 25 МБ</item>
+    </plurals>
+    <string name="attachments_limit">Вложения могут занимать не более 25 МБ в сумме.</string>
+    <string name="no_signature">Без подписи</string>
+    <string name="send_later_in_an_hour">Через час</string>
+    <string name="send_later_this_evening">Сегодня вечером</string>
+    <string name="send_later_tomorrow_morning">Завтра утром</string>
+    <string name="send_later_monday_morning">В понедельник утром</string>
+    <string name="send_at">Отправить в</string>
+    <string name="send_later_note">Nimbra отправит письмо с этого телефона в это время или как только сможет после него. До тех пор оно ждёт в черновиках.</string>
+    <string name="not_sent_because">Не отправлено: %1$s</string>
+    <string name="sending">Отправка…</string>
+    <string name="message_sent">Письмо отправлено.</string>
+    <string name="offline_sent_when_back">Вы не в сети. Письмо будет отправлено, когда связь появится.</string>
+    <string name="offline_keep_open">Вы не в сети. Не закрывайте Nimbra, пока письмо не отправится: его нельзя сохранить на этом телефоне.</string>
+    <string name="may_already_be_sent">Письмо %1$s, возможно, уже отправлено: проверьте «Отправленные», прежде чем отправлять снова.</string>
+    <string name="was_not_sent">Письмо %1$s не отправлено.</string>
+    <string name="not_sent_signed_out">Письмо %1$s не отправлено: был выполнен выход из его аккаунта. Войдите снова, чтобы отправить его.</string>
+    <string name="sent_which_was_waiting">Отправлено ожидавшее письмо %1$s.</string>
+    <string name="still_being_written">Письмо %1$s ещё писалось, когда Nimbra закрылась.</string>
+    <string name="quit_before_keeping">Письмо %1$s должно было уйти позже, но Nimbra закрылась, не успев его сохранить.</string>
+    <string name="it_is_in_drafts">Оно в черновиках.</string>
+    <string name="it_is_kept_here">Оно хранится на этом телефоне.</string>
+    <string name="back_online_may_be_sent">Снова в сети. Письмо %1$s, возможно, уже отправлено: проверьте «Отправленные».</string>
+    <string name="back_online_not_sent">Снова в сети. Не удалось отправить письмо %1$s.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Снова в сети. Отправлено %d ожидавшее письмо.</item>
+        <item quantity="few">Снова в сети. Отправлено %d ожидавших письма.</item>
+        <item quantity="many">Снова в сети. Отправлено %d ожидавших писем.</item>
+        <item quantity="other">Снова в сети. Отправлено %d ожидавшего письма.</item>
+    </plurals>
+    <string name="back_online">Снова в сети.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">Отправлено %d запланированное письмо.</item>
+        <item quantity="few">Отправлено %d запланированных письма.</item>
+        <item quantity="many">Отправлено %d запланированных писем.</item>
+        <item quantity="other">Отправлено %d запланированного письма.</item>
+    </plurals>
+    <string name="scheduled_for">Запланировано на %1$s.</string>
+    <string name="draft_gone">Этого черновика больше нет в Gmail.</string>
+    <string name="finish_writing_first">Завершите или закройте письмо, которое пишете, затем снова нажмите «Отписаться».</string>
+    <string name="a_message">Письмо</string>
+    <string name="quoted_subject">«%1$s»</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">ОЖИДАЕТ: %d</item>
+        <item quantity="few">ОЖИДАЮТ: %d</item>
+        <item quantity="many">ОЖИДАЮТ: %d</item>
+        <item quantity="other">ОЖИДАЮТ: %d</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">НЕ В СЕТИ · ОЖИДАЕТ: %d</item>
+        <item quantity="few">НЕ В СЕТИ · ОЖИДАЮТ: %d</item>
+        <item quantity="many">НЕ В СЕТИ · ОЖИДАЮТ: %d</item>
+        <item quantity="other">НЕ В СЕТИ · ОЖИДАЮТ: %d</item>
+    </plurals>
+    <string name="time_to_undo">Время на отмену</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d секунда</item>
+        <item quantity="few">%d секунды</item>
+        <item quantity="many">%d секунд</item>
+        <item quantity="other">%d секунды</item>
+    </plurals>
+    <string name="signature_edited">Изменена</string>
+    <string name="reset_to_saved_signature">Вернуть сохранённую подпись</string>
+    <string name="draft_deleted_elsewhere">Этот черновик удалён на другом устройстве. Продолжайте писать, чтобы сохранить его как новый черновик.</string>
+    <string name="draft_sent_elsewhere">Это письмо уже отправлено с другого устройства. Продолжайте писать, чтобы сохранить изменения как новый черновик.</string>
+</resources>

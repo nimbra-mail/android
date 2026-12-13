@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_ask_title">新郵件送達時收到通知</string>
+    <string name="notifications_ask_title_words">新郵件送達</string>
+    <string name="notifications_ask_body">每個新對話一則安靜的通知，包含寄件人和主旨。可直接在通知中標示為完成或已讀。已封鎖的寄件人絕不會通知。</string>
+    <string name="turn_on_notifications">開啟通知</string>
+    <string name="not_now">以後再說</string>
+    <plurals name="more_new_messages">
+        <item quantity="other">另有 %d 封新郵件</item>
+    </plurals>
+    <string name="back_from_snooze">延後時間已到</string>
+    <string name="no_reply_yet">尚未收到回覆</string>
+    <string name="notification_done">完成</string>
+    <string name="notification_mark_read">標示為已讀</string>
+    <string name="notification_delete">刪除</string>
+    <string name="notification_channel_mail">新郵件</string>
+    <string name="notification_channel_mail_about">每個新對話一則安靜的通知，包含寄件人和主旨。</string>
+</resources>

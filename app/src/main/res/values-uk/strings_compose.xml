@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Новий лист</string>
+    <string name="compose_title_reply">Відповісти</string>
+    <string name="compose_title_forward">Переслати</string>
+    <string name="compose_title_draft">Чернетка</string>
+    <string name="send">Надіслати</string>
+    <string name="compose_from">Від</string>
+    <string name="compose_from_hint">Вибирає адресу, з якої надсилається лист</string>
+    <string name="compose_to">Кому</string>
+    <string name="compose_cc">Копія</string>
+    <string name="compose_bcc">Прихована копія</string>
+    <string name="compose_subject">Тема</string>
+    <string name="compose_cc_bcc">Копія й прихована</string>
+    <string name="show_cc_and_bcc">Показати копію й приховану копію</string>
+    <string name="hide_cc_and_bcc">Сховати копію й приховану копію</string>
+    <string name="remove_named">Вилучити %1$s</string>
+    <string name="remove">Вилучити</string>
+    <string name="suggestions">Підказки</string>
+    <string name="add_signature">Додати підпис</string>
+    <string name="show_the_quoted_message">Показати цитований лист</string>
+    <string name="signature">Підпис</string>
+    <string name="save_this_draft">Зберегти цю чернетку?</string>
+    <string name="save_draft">Зберегти чернетку</string>
+    <string name="delete_draft">Видалити чернетку</string>
+    <string name="keep_writing">Писати далі</string>
+    <string name="attach">Вкласти</string>
+    <string name="photos">Фото</string>
+    <string name="files">Файли</string>
+    <string name="bold">Жирний</string>
+    <string name="italic">Курсив</string>
+    <string name="underline">Підкреслений</string>
+    <string name="bulleted_list">Маркований список</string>
+    <string name="link">Посилання</string>
+    <string name="send_later">Надіслати пізніше</string>
+    <string name="link_hint">Вставте або введіть посилання. Адреса стане посиланням для листа.</string>
+    <string name="remove_link">Вилучити посилання</string>
+    <string name="add">Додати</string>
+    <string name="photo">Фото</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d файл</item>
+        <item quantity="few">%d файли</item>
+        <item quantity="many">%d файлів</item>
+        <item quantity="other">%d файлу</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d файл · %2$s із 25 МБ</item>
+        <item quantity="few">%1$d файли · %2$s із 25 МБ</item>
+        <item quantity="many">%1$d файлів · %2$s із 25 МБ</item>
+        <item quantity="other">%1$d файлу · %2$s із 25 МБ</item>
+    </plurals>
+    <string name="attachments_limit">Загальний розмір вкладень не може перевищувати 25 МБ.</string>
+    <string name="no_signature">Без підпису</string>
+    <string name="send_later_in_an_hour">За годину</string>
+    <string name="send_later_this_evening">Сьогодні ввечері</string>
+    <string name="send_later_tomorrow_morning">Завтра вранці</string>
+    <string name="send_later_monday_morning">У понеділок уранці</string>
+    <string name="send_at">Надіслати о</string>
+    <string name="send_later_note">Nimbra надішле лист із цього телефону у цей час або щойно зможе після нього. Доти він чекає в чернетках.</string>
+    <string name="not_sent_because">Не надіслано: %1$s</string>
+    <string name="sending">Надсилання…</string>
+    <string name="message_sent">Лист надіслано.</string>
+    <string name="offline_sent_when_back">Ви не в мережі. Лист буде надіслано, щойно з’явиться зв’язок.</string>
+    <string name="offline_keep_open">Ви не в мережі. Не закривайте Nimbra, доки лист не буде надіслано: його не можна зберегти на цьому телефоні.</string>
+    <string name="may_already_be_sent">Лист %1$s, можливо, уже надіслано: перевірте «Надіслані», перш ніж надсилати знову.</string>
+    <string name="was_not_sent">Лист %1$s не надіслано.</string>
+    <string name="not_sent_signed_out">Лист %1$s не надіслано: з його облікового запису виконано вихід. Увійдіть знову, щоб надіслати його.</string>
+    <string name="sent_which_was_waiting">Надіслано лист %1$s, який чекав.</string>
+    <string name="still_being_written">Лист %1$s ще писався, коли Nimbra закрилася.</string>
+    <string name="quit_before_keeping">Лист %1$s мав бути надісланий пізніше, але Nimbra закрилася, не встигнувши його зберегти.</string>
+    <string name="it_is_in_drafts">Він у чернетках.</string>
+    <string name="it_is_kept_here">Він зберігається на цьому телефоні.</string>
+    <string name="back_online_may_be_sent">Знову в мережі. Лист %1$s, можливо, уже надіслано: перевірте «Надіслані».</string>
+    <string name="back_online_not_sent">Знову в мережі. Не вдалося надіслати лист %1$s.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Знову в мережі. Надіслано %d лист, що чекав.</item>
+        <item quantity="few">Знову в мережі. Надіслано %d листи, що чекали.</item>
+        <item quantity="many">Знову в мережі. Надіслано %d листів, що чекали.</item>
+        <item quantity="other">Знову в мережі. Надіслано %d листа, що чекали.</item>
+    </plurals>
+    <string name="back_online">Знову онлайн.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">Надіслано %d запланований лист.</item>
+        <item quantity="few">Надіслано %d заплановані листи.</item>
+        <item quantity="many">Надіслано %d запланованих листів.</item>
+        <item quantity="other">Надіслано %d запланованого листа.</item>
+    </plurals>
+    <string name="scheduled_for">Заплановано на %1$s.</string>
+    <string name="draft_gone">Цієї чернетки вже немає в Gmail.</string>
+    <string name="finish_writing_first">Завершіть або закрийте лист, який пишете, а потім знову торкніться «Відписатися».</string>
+    <string name="a_message">Лист</string>
+    <string name="quoted_subject">«%1$s»</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">ЧЕКАЄ: %d</item>
+        <item quantity="few">ЧЕКАЮТЬ: %d</item>
+        <item quantity="many">ЧЕКАЮТЬ: %d</item>
+        <item quantity="other">ЧЕКАЮТЬ: %d</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">НЕ В МЕРЕЖІ · ЧЕКАЄ: %d</item>
+        <item quantity="few">НЕ В МЕРЕЖІ · ЧЕКАЮТЬ: %d</item>
+        <item quantity="many">НЕ В МЕРЕЖІ · ЧЕКАЮТЬ: %d</item>
+        <item quantity="other">НЕ В МЕРЕЖІ · ЧЕКАЮТЬ: %d</item>
+    </plurals>
+    <string name="time_to_undo">Час на скасування</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d секунда</item>
+        <item quantity="few">%d секунди</item>
+        <item quantity="many">%d секунд</item>
+        <item quantity="other">%d секунди</item>
+    </plurals>
+    <string name="signature_edited">Змінено</string>
+    <string name="reset_to_saved_signature">Повернути збережений підпис</string>
+    <string name="draft_deleted_elsewhere">Цю чернетку видалено на іншому пристрої. Пишіть далі, щоб зберегти її як нову чернетку.</string>
+    <string name="draft_sent_elsewhere">Цей лист уже надіслано з іншого пристрою. Пишіть далі, щоб зберегти зміни як нову чернетку.</string>
+</resources>

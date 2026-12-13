@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">標籤</string>
+    <string name="move_to">移到</string>
+    <string name="no_labels_yet">你還沒有任何標籤。</string>
+    <string name="nowhere_to_move">目前沒有可移動到的位置。</string>
+    <string name="new_label">新增標籤</string>
+    <string name="new_folder">新增資料夾</string>
+    <string name="labels_belong_to">標籤屬於 %1$s。使用「上層/下層」即可巢狀排列。</string>
+    <string name="folders_belong_to">資料夾屬於 %1$s。使用「上層/下層」即可巢狀排列。</string>
+    <string name="edit_label">編輯標籤</string>
+    <string name="edit_folder">編輯資料夾</string>
+    <string name="label_name">標籤名稱</string>
+    <string name="folder_name">資料夾名稱</string>
+    <string name="nest_under_header">放在其下</string>
+    <string name="top_level">最上層</string>
+    <string name="cancel">取消</string>
+    <string name="create">建立</string>
+    <string name="save">儲存</string>
+    <string name="label_in">位於「%1$s」中</string>
+    <string name="renamed_in_gmail">Gmail 中也會重新命名和移動。</string>
+    <string name="renamed_on_server">郵件伺服器上也會重新命名和移動。</string>
+    <string name="label_inside_moves">其中的標籤 %1$s 會一起移動，收合狀態保持不變。%2$s</string>
+    <string name="folder_inside_moves">其中的資料夾 %1$s 會一起移動，收合狀態保持不變。%2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="other">其中的 %1$d 個標籤會一起移動，收合狀態保持不變。%2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="other">其中的 %1$d 個資料夾會一起移動，收合狀態保持不變。%2$s</item>
+    </plurals>
+    <string name="made_in_gmail">也會在 Gmail 中建立。</string>
+    <string name="made_on_server">也會在你的郵件伺服器上建立。</string>
+    <string name="made_in_gmail_inside">也會在 Gmail 的「%1$s」下建立。</string>
+    <string name="made_on_server_inside">也會在你郵件伺服器上的「%1$s」下建立。</string>
+    <string name="goes_on_conversation">會加入此對話。%1$s</string>
+    <string name="delete_label_title">要刪除「%1$s」嗎？</string>
+    <string name="delete_label">刪除標籤</string>
+    <string name="delete_folder">刪除資料夾</string>
+    <string name="delete_label_gmail">此標籤會從 Gmail 移除。原本套用此標籤的郵件會保留在原處。</string>
+    <string name="delete_label_jmap">此標籤會從你的郵件伺服器移除。帶有此標籤的郵件仍在原處。</string>
+    <string name="delete_folder_server">此資料夾會從你的郵件伺服器移除。其中的郵件仍在原處。</string>
+    <string name="label_edit_ellipsis">編輯…</string>
+    <string name="new_label_inside">在其中新增標籤…</string>
+    <string name="new_folder_inside">在其中新增資料夾…</string>
+    <string name="delete_label_ellipsis">刪除標籤…</string>
+    <string name="delete_folder_ellipsis">刪除資料夾…</string>
+    <string name="labels_fold_footnote">箭頭可收合標籤中的子標籤。按住標籤即可編輯、移到其他標籤下，或在其中新增標籤。</string>
+    <string name="folders_fold_footnote">箭頭可收合資料夾中的子資料夾。按住資料夾即可編輯、移到其他資料夾下，或在其中新增資料夾。</string>
+    <string name="labels_hold_footnote">按住標籤即可編輯、移到其他標籤下，或在其中新增標籤。</string>
+    <string name="folders_hold_footnote">按住資料夾即可編輯、移到其他資料夾下，或在其中新增資料夾。</string>
+    <string name="label_folded">已收合</string>
+    <string name="label_open">打開</string>
+    <string name="label_fold">收合</string>
+    <string name="label_unfold">展開</string>
+    <string name="label_created">已建立「%1$s」。</string>
+    <string name="moved_to_label">已移到「%1$s」。</string>
+    <string name="label_deleted">標籤已刪除。帶有此標籤的郵件仍在原處。</string>
+    <string name="folder_deleted">資料夾已刪除。其中的郵件仍在原處。</string>
+    <string name="undo">還原</string>
+</resources>

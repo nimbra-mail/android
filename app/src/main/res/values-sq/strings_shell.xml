@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_mailboxes">Kutitë postare</string>
+    <string name="compose">Shkruaj</string>
+    <string name="search">Kërko</string>
+</resources>

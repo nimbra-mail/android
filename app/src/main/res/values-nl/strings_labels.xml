@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="labels_title">Labels</string>
+    <string name="move_to">Verplaats naar</string>
+    <string name="no_labels_yet">Je hebt nog geen labels.</string>
+    <string name="nowhere_to_move">Nog nergens om dit naartoe te verplaatsen.</string>
+    <string name="new_label">Nieuw label</string>
+    <string name="new_folder">Nieuwe map</string>
+    <string name="labels_belong_to">Labels horen bij %1$s. Gebruik “Ouder/Kind” om er een te nesten.</string>
+    <string name="folders_belong_to">Mappen horen bij %1$s. Gebruik “Ouder/Kind” om er een te nesten.</string>
+    <string name="edit_label">Wijzig label</string>
+    <string name="edit_folder">Wijzig map</string>
+    <string name="label_name">Labelnaam</string>
+    <string name="folder_name">Mapnaam</string>
+    <string name="nest_under_header">PLAATS ONDER</string>
+    <string name="top_level">Hoofdniveau</string>
+    <string name="cancel">Annuleer</string>
+    <string name="create">Maak aan</string>
+    <string name="save">Bewaar</string>
+    <string name="label_in">In %1$s</string>
+    <string name="renamed_in_gmail">Ook in Gmail hernoemd en verplaatst.</string>
+    <string name="renamed_on_server">Ook op je mailserver hernoemd en verplaatst.</string>
+    <string name="label_inside_moves">%1$s, het label erin, gaat mee, in- of uitgeklapt zoals het is. %2$s</string>
+    <string name="folder_inside_moves">%1$s, de map erin, gaat mee, in- of uitgeklapt zoals die is. %2$s</string>
+    <plurals name="labels_inside_move">
+        <item quantity="one">Het %1$d label erin gaat mee, in- of uitgeklapt zoals het is. %2$s</item>
+        <item quantity="other">De %1$d labels erin gaan mee, in- of uitgeklapt zoals ze zijn. %2$s</item>
+    </plurals>
+    <plurals name="folders_inside_move">
+        <item quantity="one">De %1$d map erin gaat mee, in- of uitgeklapt zoals die is. %2$s</item>
+        <item quantity="other">De %1$d mappen erin gaan mee, in- of uitgeklapt zoals ze zijn. %2$s</item>
+    </plurals>
+    <string name="made_in_gmail">Ook in Gmail aangemaakt.</string>
+    <string name="made_on_server">Ook op je mailserver aangemaakt.</string>
+    <string name="made_in_gmail_inside">Ook in Gmail aangemaakt, in %1$s.</string>
+    <string name="made_on_server_inside">Ook op je mailserver aangemaakt, in %1$s.</string>
+    <string name="goes_on_conversation">Het komt op dit gesprek. %1$s</string>
+    <string name="delete_label_title">“%1$s” verwijderen?</string>
+    <string name="delete_label">Verwijder label</string>
+    <string name="delete_folder">Verwijder map</string>
+    <string name="delete_label_gmail">Het label wordt uit Gmail verwijderd. De e-mail met dit label blijft waar die is.</string>
+    <string name="delete_label_jmap">Het label wordt van je mailserver verwijderd. De e-mail met dit label blijft waar die is.</string>
+    <string name="delete_folder_server">De map wordt van je mailserver verwijderd. De e-mail die erin stond, blijft waar die is.</string>
+    <string name="label_edit_ellipsis">Wijzig…</string>
+    <string name="new_label_inside">Nieuw label hierin…</string>
+    <string name="new_folder_inside">Nieuwe map hierin…</string>
+    <string name="delete_label_ellipsis">Verwijder label…</string>
+    <string name="delete_folder_ellipsis">Verwijder map…</string>
+    <string name="labels_fold_footnote">De pijl klapt de labels in een label in. Houd een label ingedrukt om het te wijzigen, te nesten of er een label in te maken.</string>
+    <string name="folders_fold_footnote">De pijl klapt de mappen in een map in. Houd een map ingedrukt om hem te wijzigen, te nesten of er een map in te maken.</string>
+    <string name="labels_hold_footnote">Houd een label ingedrukt om het te wijzigen, te nesten of er een label in te maken.</string>
+    <string name="folders_hold_footnote">Houd een map ingedrukt om hem te wijzigen, te nesten of er een map in te maken.</string>
+    <string name="label_folded">Ingeklapt</string>
+    <string name="label_open">Open</string>
+    <string name="label_fold">Klap in</string>
+    <string name="label_unfold">Klap uit</string>
+    <string name="label_created">“%1$s” aangemaakt.</string>
+    <string name="moved_to_label">Verplaatst naar “%1$s”.</string>
+    <string name="label_deleted">Label verwijderd. De e-mail met dit label is er nog.</string>
+    <string name="folder_deleted">Map verwijderd. De e-mail die erin stond, is er nog.</string>
+    <string name="undo">Herstel</string>
+</resources>

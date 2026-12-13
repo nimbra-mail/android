@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hide_sidebar">Oldalsáv elrejtése</string>
+    <string name="show_sidebar">Oldalsáv megjelenítése</string>
+    <string name="hide_sidebar_and_list">Oldalsáv és lista elrejtése</string>
+    <string name="back_to_inbox">Vissza a Bejövőbe</string>
+    <string name="previous_thread">Előző szál</string>
+    <string name="next_thread">Következő szál</string>
+    <string name="mark_all_as_read">Az összes olvasottnak jelölése</string>
+    <string name="reply_to">Válasz neki: %1$s</string>
+    <string name="hide_list">Lista elrejtése</string>
+    <string name="show_list">Lista megjelenítése</string>
+    <string name="welcome_subtitle_tablet">A Nimbra a szolgáltatójánál jelentkezik be. A levelei ezen a tableten maradnak, titkosítva.</string>
+    <string name="keyboard_file">Fájl</string>
+    <string name="keyboard_message">Üzenet</string>
+    <string name="keyboard_mailbox">Postafiók</string>
+    <string name="mark_as_read">Megjelölés olvasottként</string>
+    <string name="check_for_new_mail">Új levelek ellenőrzése</string>
+</resources>

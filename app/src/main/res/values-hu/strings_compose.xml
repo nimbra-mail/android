@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_new_message">Új üzenet</string>
+    <string name="compose_title_reply">Válasz</string>
+    <string name="compose_title_forward">Továbbítás</string>
+    <string name="compose_title_draft">Piszkozat</string>
+    <string name="send">Küldés</string>
+    <string name="compose_from">Feladó</string>
+    <string name="compose_from_hint">Kiválasztja a címet, amelyről küldi</string>
+    <string name="compose_to">Címzett</string>
+    <string name="compose_cc">Másolat</string>
+    <string name="compose_bcc">Titkos másolat</string>
+    <string name="compose_subject">Tárgy</string>
+    <string name="compose_cc_bcc">Másolatok</string>
+    <string name="show_cc_and_bcc">Másolat és titkos másolat mutatása</string>
+    <string name="hide_cc_and_bcc">Másolat és titkos másolat elrejtése</string>
+    <string name="remove_named">%1$s eltávolítása</string>
+    <string name="remove">Eltávolítás</string>
+    <string name="suggestions">Javaslatok</string>
+    <string name="add_signature">Aláírás hozzáadása</string>
+    <string name="show_the_quoted_message">Az idézett üzenet mutatása</string>
+    <string name="signature">Aláírás</string>
+    <string name="save_this_draft">Menti ezt a piszkozatot?</string>
+    <string name="save_draft">Piszkozat mentése</string>
+    <string name="delete_draft">Piszkozat törlése</string>
+    <string name="keep_writing">Írás folytatása</string>
+    <string name="attach">Csatolás</string>
+    <string name="photos">Fotók</string>
+    <string name="files">Fájlok</string>
+    <string name="bold">Félkövér</string>
+    <string name="italic">Dőlt</string>
+    <string name="underline">Aláhúzott</string>
+    <string name="bulleted_list">Felsorolás</string>
+    <string name="link">Hivatkozás</string>
+    <string name="send_later">Küldés később</string>
+    <string name="link_hint">Illesszen be vagy írjon be egy hivatkozást. Egy e-mail-címből levélhivatkozás lesz.</string>
+    <string name="remove_link">Hivatkozás eltávolítása</string>
+    <string name="add">Hozzáadás</string>
+    <string name="photo">Fotó</string>
+    <plurals name="attachment_count">
+        <item quantity="one">%d fájl</item>
+        <item quantity="other">%d fájl</item>
+    </plurals>
+    <plurals name="attachment_usage">
+        <item quantity="one">%1$d fájl · %2$s / 25 MB</item>
+        <item quantity="other">%1$d fájl · %2$s / 25 MB</item>
+    </plurals>
+    <string name="attachments_limit">A mellékletek összesen legfeljebb 25 MB-osak lehetnek.</string>
+    <string name="no_signature">Nincs aláírás</string>
+    <string name="send_later_in_an_hour">Egy óra múlva</string>
+    <string name="send_later_this_evening">Ma este</string>
+    <string name="send_later_tomorrow_morning">Holnap reggel</string>
+    <string name="send_later_monday_morning">Hétfő reggel</string>
+    <string name="send_at">Küldés ekkor</string>
+    <string name="send_later_note">A Nimbra ekkor küldi el erről a telefonról, vagy amint utána futni tud. Addig a Piszkozatok között várakozik.</string>
+    <string name="not_sent_because">Nem lett elküldve: %1$s</string>
+    <string name="sending">Küldés…</string>
+    <string name="message_sent">Üzenet elküldve.</string>
+    <string name="offline_sent_when_back">Nincs kapcsolat. Elküldjük, amint újra online lesz.</string>
+    <string name="offline_keep_open">Nincs kapcsolat. Tartsa nyitva a Nimbrát, amíg el nem küldi: ezen a telefonon nem tárolható.</string>
+    <string name="may_already_be_sent">Lehet, hogy ez már elküldésre került: %1$s. Mielőtt újra elküldené, nézze meg az Elküldött mappát.</string>
+    <string name="was_not_sent">Nem lett elküldve: %1$s.</string>
+    <string name="not_sent_signed_out">Nem lett elküldve: %1$s. A fiókja ki lett jelentkeztetve. Jelentkezzen be újra a küldéshez.</string>
+    <string name="sent_which_was_waiting">Elküldve a várakozó üzenet: %1$s.</string>
+    <string name="still_being_written">Még írás alatt volt, amikor a Nimbra kilépett: %1$s.</string>
+    <string name="quit_before_keeping">Később kellett volna elküldeni, de a Nimbra kilépett, mielőtt megőrizte volna: %1$s.</string>
+    <string name="it_is_in_drafts">A Piszkozatok között van.</string>
+    <string name="it_is_kept_here">Ezen a telefonon van tárolva.</string>
+    <string name="back_online_may_be_sent">Újra online. Lehet, hogy ez már elküldésre került: %1$s. Nézze meg az Elküldött mappát.</string>
+    <string name="back_online_not_sent">Újra online. Nem sikerült elküldeni: %1$s.</string>
+    <plurals name="back_online_sent">
+        <item quantity="one">Újra online. %d várakozó üzenet elküldve.</item>
+        <item quantity="other">Újra online. %d várakozó üzenet elküldve.</item>
+    </plurals>
+    <string name="back_online">Újra online.</string>
+    <plurals name="scheduled_sent">
+        <item quantity="one">%d ütemezett üzenet elküldve.</item>
+        <item quantity="other">%d ütemezett üzenet elküldve.</item>
+    </plurals>
+    <string name="scheduled_for">Ütemezve: %1$s.</string>
+    <string name="draft_gone">Ez a piszkozat már nincs a Gmailben.</string>
+    <string name="finish_writing_first">Fejezze be vagy zárja be, amit éppen ír, majd koppintson újra a Leiratkozásra.</string>
+    <string name="a_message">Egy üzenet</string>
+    <string name="quoted_subject">„%1$s”</string>
+    <plurals name="waiting_overline">
+        <item quantity="one">%d VÁRAKOZIK</item>
+        <item quantity="other">%d VÁRAKOZIK</item>
+    </plurals>
+    <plurals name="offline_waiting_overline">
+        <item quantity="one">OFFLINE · %d VÁRAKOZIK</item>
+        <item quantity="other">OFFLINE · %d VÁRAKOZIK</item>
+    </plurals>
+    <string name="time_to_undo">Visszavonásra hátralévő idő</string>
+    <plurals name="seconds_left">
+        <item quantity="one">%d másodperc</item>
+        <item quantity="other">%d másodperc</item>
+    </plurals>
+    <string name="signature_edited">Szerkesztve</string>
+    <string name="reset_to_saved_signature">Mentett aláírás visszaállítása</string>
+    <string name="draft_deleted_elsewhere">Ezt a piszkozatot egy másik eszközről törölték. Írjon tovább, hogy új piszkozatként mentse.</string>
+    <string name="draft_sent_elsewhere">Ezt az üzenetet már elküldték egy másik eszközről. Írjon tovább, hogy a módosításait új piszkozatként mentse.</string>
+</resources>
