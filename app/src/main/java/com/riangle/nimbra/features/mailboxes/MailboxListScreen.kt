@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
@@ -62,6 +64,9 @@ import com.riangle.nimbra.model.wakeTime
  * category, Starred, Snoozed and Reminders (by when they come back), Drafts and Sent (who
  * they are to), Done, All Mail, Spam, Trash or a label. What the device keeps at once, then
  * up to date; more as it scrolls; pull to refresh.
+ *
+ * In a column beside the thread (tablet, foldable), [bar] takes the top bar's place, and
+ * [showsInboxZero] is off where the layout draws Inbox zero behind every column.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -78,6 +83,9 @@ fun MailboxListScreen(
     /** Asks for a label's name and place, or to confirm deleting it, while the edit is set (`LabelEditing`). */
     editLabels: (@Composable (edit: LabelEdit?, done: () -> Unit) -> Unit)? = null,
     swipes: ThreadSwipes? = null,
+    bar: (@Composable () -> Unit)? = null,
+    showsInboxZero: Boolean = true,
+    list: LazyListState = rememberLazyListState(),
 ) {
     val colors = NimbraTheme.colors
     val listing = state.listings[key]
@@ -97,19 +105,23 @@ fun MailboxListScreen(
     // All inboxes, or an account's Inbox, empty: Inbox zero behind the list, as the Inbox tab shows it.
     val isZero = key.mailbox == Mailbox.Inbox && threads.isEmpty() && listing?.isFresh == true
     val pull = rememberPullToRefreshState()
-    if (isZero) InboxZeroView(pull = PullToRefreshDefaults.PositionalThreshold * pull.distanceFraction)
+    if (isZero && showsInboxZero) InboxZeroView(pull = PullToRefreshDefaults.PositionalThreshold * pull.distanceFraction)
     Column(Modifier.fillMaxSize().then(if (isZero) Modifier else Modifier.background(colors.bgList)).statusBarsPadding()) {
-        ChromeRow(
-            modifier = Modifier.padding(top = 6.dp),
-            leading = { GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
-            title = { NavTitle(title, subtitle = subtitle(state, key)) },
-            trailing = {
-                GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch)
-                if (label != null && editLabels != null) LabelMoreMenu(state, key, label) { labelEdit = it }
-            },
-        )
+        if (bar != null) {
+            bar()
+        } else {
+            ChromeRow(
+                modifier = Modifier.padding(top = 6.dp),
+                leading = { GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
+                title = { NavTitle(title, subtitle = listSubtitle(state, key)) },
+                trailing = {
+                    GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch)
+                    if (label != null && editLabels != null) LabelMoreMenu(state, key, label) { labelEdit = it }
+                },
+            )
+        }
         PullToRefreshBox(isRefreshing = false, onRefresh = onRefresh, modifier = Modifier.weight(1f), state = pull) {
-            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 8.dp, bottom = bottomInset)) {
+            LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(top = 8.dp, bottom = bottomInset)) {
                 when {
                     threads.isNotEmpty() -> {
                         threadSections(
@@ -179,7 +191,7 @@ private fun LabelMoreMenu(state: AppState, key: ListingKey, label: MailLabel, ed
 
 /** The mailbox's name: its own, a label's, or All inboxes. */
 @Composable
-private fun listTitle(state: AppState, key: ListingKey): String {
+internal fun listTitle(state: AppState, key: ListingKey): String {
     if (key == ListingKey.allInboxes) return stringResource(R.string.all_inboxes)
     val label = (key.mailbox as? Mailbox.Label)?.let { state.labelNames(key.accountId)[it.id] }
     return key.mailbox.title(label)
@@ -190,7 +202,7 @@ private fun listTitle(state: AppState, key: ListingKey): String {
  * them all), what a reminder is, else the account.
  */
 @Composable
-private fun subtitle(state: AppState, key: ListingKey): String? = when {
+internal fun listSubtitle(state: AppState, key: ListingKey): String? = when {
     key == ListingKey.allInboxes -> MailDate.today()
     key.isEveryAccount -> stringResource(R.string.all_accounts)
     key.mailbox == Mailbox.Reminders -> stringResource(R.string.if_nobody_replies)

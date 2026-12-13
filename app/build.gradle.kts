@@ -210,6 +210,8 @@ dependencies {
     implementation(libs.androidx.webkit)
     // The background refresh: new mail notifies, snoozes come back, send later goes.
     implementation(libs.androidx.work.runtime)
+    // A foldable's hinge (book and tabletop postures) for the two-column layout.
+    implementation(libs.androidx.window)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)

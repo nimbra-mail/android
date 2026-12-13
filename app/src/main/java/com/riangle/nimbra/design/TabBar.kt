@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /** One item of the [TabBar]: its glyph and its name. */
@@ -91,10 +92,10 @@ private fun TabItem(item: TabBarItem, isSelected: Boolean, onClick: () -> Unit) 
  * circle, with the compose glyph.
  */
 @Composable
-fun ComposeButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun ComposeButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = TabBarMeasures.height) {
     Box(
         modifier
-            .size(TabBarMeasures.height)
+            .size(size)
             .clip(CircleShape)
             .background(Brand.button, alpha = ComposeOpacity)
             .clickable(role = Role.Button, onClick = onClick)

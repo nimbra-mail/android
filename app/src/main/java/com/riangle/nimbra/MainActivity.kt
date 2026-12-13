@@ -6,10 +6,13 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.view.KeyboardShortcutGroup
+import android.view.Menu
 import android.graphics.Color
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -26,6 +29,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.riangle.nimbra.app.NimbraApp
+import com.riangle.nimbra.app.keyboard.LocalMailKeys
+import com.riangle.nimbra.app.keyboard.MailKeys
+import com.riangle.nimbra.app.keyboard.mailShortcutGroups
 import com.riangle.nimbra.background.BackgroundModel
 import com.riangle.nimbra.background.NotificationResponder
 import com.riangle.nimbra.background.SystemNotifier
@@ -63,6 +69,8 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
     private val demo get() = BuildConfig.DEBUG && intent.getBooleanExtra(DEMO, false)
     private val model: AppModel by viewModels { factory(demo) }
+    /** What the layout on screen offers the hardware keyboard (its thread, Search). */
+    private val mailKeys = MailKeys()
 
     /** The system's notification prompt (Android 13 and later), and the answer it waits for. */
     private var permissionAnswer: CompletableDeferred<Boolean>? = null
@@ -101,8 +109,17 @@ class MainActivity : ComponentActivity() {
                 val bars = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
             }
-            NimbraTheme(dark = dark) { NimbraApp(model) }
+            NimbraTheme(dark = dark) {
+                CompositionLocalProvider(LocalMailKeys provides mailKeys) { NimbraApp(model) }
+            }
         }
+    }
+
+    /** The hardware keyboard's shortcuts in the Keyboard Shortcuts Helper (Meta + /), by iOS's menus. */
+    override fun onProvideKeyboardShortcuts(data: MutableList<KeyboardShortcutGroup>, menu: Menu?, deviceId: Int) {
+        super.onProvideKeyboardShortcuts(data, menu, deviceId)
+        val state = model.state.value
+        if (state.phase == Phase.SignedIn) data += mailShortcutGroups(this, state, mailKeys)
     }
 
     override fun onNewIntent(intent: Intent) {

@@ -31,6 +31,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.riangle.nimbra.R
+import com.riangle.nimbra.app.regular.ComposeSheet
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.text
@@ -54,12 +55,14 @@ import com.riangle.nimbra.model.turnOnNotifications
 import kotlinx.coroutines.launch
 
 /**
- * The root: Welcome until there is an account, then the tabs (iOS: RootView); the
+ * The root: Welcome until there is an account, then the tabs or the large screens' columns
+ * ([AdaptiveRoot]) (iOS: RootView); the
  * add-account sheet, 16 · Ask and alerts over them, and the mail kept current while it is in front.
  */
 @Composable
 fun NimbraApp(model: AppModel) {
     val state by model.state.collectAsStateWithLifecycle()
+    val window = rememberWindowShape()
 
     Box(Modifier.fillMaxSize().background(NimbraTheme.colors.bgList)) {
         when (state.phase) {
@@ -70,17 +73,25 @@ fun NimbraApp(model: AppModel) {
                 isSigningIn = state.isSigningIn,
                 onSignIn = { model.signIn(it) },
                 onOtherAddress = { model.addAccount(AddAccountStart.OtherAddress) },
+                window = window,
             )
-            Phase.SignedIn -> MainTabs(model, state)
+            // The tabs, or the foldable's and the tablet's columns, by the window's width.
+            Phase.SignedIn -> AdaptiveRoot(model, state, window)
         }
-        // 04 · Compose, over the tabs as iOS's sheet: up from the bottom, and back down.
+        // 04 · Compose, over the tabs as iOS's sheet: up from the bottom, and back down; on a
+        // tablet, its centred page (ComposeSheetSizing).
         AnimatedContent(
             targetState = state.composer.takeIf { state.phase == Phase.SignedIn },
             contentKey = { it?.id },
             transitionSpec = { slideInVertically(tween(350)) { it } togetherWith slideOutVertically(tween(300)) { it } },
             label = "composer",
         ) { composer ->
-            if (composer != null) ComposeScreen(model, state, composer)
+            if (composer == null) return@AnimatedContent
+            if (window.layout == AppLayout.Regular) {
+                ComposeSheet(window.width, window.height) { ComposeScreen(model, state, composer) }
+            } else {
+                ComposeScreen(model, state, composer)
+            }
         }
     }
     state.addingAccount?.let { start -> AddAccount(model, start, state.isSigningIn) }

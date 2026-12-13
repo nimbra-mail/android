@@ -17,7 +17,9 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
@@ -37,6 +39,7 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.riangle.nimbra.R
+import com.riangle.nimbra.app.keyboard.LocalMailKeys
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.design.NimbraIcon
@@ -114,6 +117,13 @@ fun MainTabs(model: AppModel, state: AppState) {
     // The phone's Inbox is every account's, as the iPhone's is.
     LaunchedEffect(Unit) { model.setInboxMergesAccounts(true) }
     val swipes = threadSwipes(model, state)
+    // The keyboard's Search (Ctrl+F) opens the open tab's.
+    val keys = LocalMailKeys.current
+    SideEffect {
+        keys?.search = { nav.navigate(if (tab == AppTab.Inbox) InboxSearchRoute else MailboxesSearchRoute) }
+        keys?.isSearching = destination?.isSearch() == true
+    }
+    DisposableEffect(keys) { onDispose { keys?.search = null } }
     // A tapped notification's thread opens in the Inbox, as a tap on its row does.
     LaunchedEffect(state.notifications.notifiedThread) {
         val notified = state.notifications.notifiedThread ?: return@LaunchedEffect
@@ -278,6 +288,9 @@ private val ToastGap = 21.dp
 
 /** A thread, whose action bar takes the tab bar's place. */
 private fun NavDestination.isThread(): Boolean = hasRoute(InboxThreadRoute::class) || hasRoute(MailboxThreadRoute::class)
+
+/** Search, in either tab. */
+private fun NavDestination.isSearch(): Boolean = hasRoute(InboxSearchRoute::class) || hasRoute(MailboxesSearchRoute::class)
 
 /** A thread or Search: the tab bar slides away under them. */
 private fun NavDestination.coversTabBar(): Boolean =

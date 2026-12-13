@@ -1,0 +1,218 @@
+package com.riangle.nimbra.app.regular
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.riangle.nimbra.R
+import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.design.ComposeButton
+import com.riangle.nimbra.design.FloatingChrome
+import com.riangle.nimbra.design.GlassIconButton
+import com.riangle.nimbra.design.NimbraIcon
+import com.riangle.nimbra.design.NimbraTextStyle
+import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.features.inbox.CheckedItem
+import com.riangle.nimbra.features.inbox.FollowsSelectedThread
+import com.riangle.nimbra.features.inbox.InboxScreen
+import com.riangle.nimbra.features.inbox.LocalListInset
+import com.riangle.nimbra.features.inbox.LocalThreadSelection
+import com.riangle.nimbra.features.inbox.ThreadSelection
+import com.riangle.nimbra.features.inbox.ThreadSwipes
+import com.riangle.nimbra.features.inbox.connectionOverline
+import com.riangle.nimbra.features.labels.LabelEditing
+import com.riangle.nimbra.features.mailboxes.MailboxListScreen
+import com.riangle.nimbra.features.mailboxes.listSubtitle
+import com.riangle.nimbra.features.mailboxes.listTitle
+import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.InboxFilter
+import com.riangle.nimbra.model.ListChoice
+import com.riangle.nimbra.model.MailDate
+import com.riangle.nimbra.model.ThreadKey
+import com.riangle.nimbra.model.loadMoreInbox
+import com.riangle.nimbra.model.loadMoreMailbox
+import com.riangle.nimbra.model.markAllRead
+import com.riangle.nimbra.model.openDraft
+import com.riangle.nimbra.model.refreshInbox
+import com.riangle.nimbra.model.refreshMailbox
+import com.riangle.nimbra.model.selectSplit
+import com.riangle.nimbra.model.setInboxFilter
+import com.riangle.nimbra.model.showListing
+import com.riangle.nimbra.model.startCompose
+import com.riangle.nimbra.model.threadKeys
+
+/**
+ * The list column of the tablet's split view (iOS: ListColumn, 02 · Inbox): its bar (Show
+ * sidebar while the sidebar is hidden, the title with today's date or the account under it,
+ * More and Compose), then the inbox or the mailbox picked in the sidebar. A row picks the
+ * thread the column beside it shows ([onSelect]); a draft opens in the composer.
+ *
+ * [isSidebarHidden]: the bar has the sidebar button ([onShowSidebar]), and the inbox its
+ * chips. [isInboxZero]: nothing to list, the sky behind the columns shows through.
+ */
+@Composable
+fun ListColumn(
+    model: AppModel,
+    state: AppState,
+    list: ListChoice,
+    selection: ThreadKey?,
+    onSelect: (ThreadKey) -> Unit,
+    isSidebarHidden: Boolean,
+    onShowSidebar: () -> Unit,
+    onLabelGone: () -> Unit,
+    swipes: ThreadSwipes,
+    modifier: Modifier = Modifier,
+) {
+    val rows = rememberLazyListState()
+    val bar = @Composable { Bar(model, state, list, isSidebarHidden, onShowSidebar) }
+    FollowsSelectedThread(rows, state.threadKeys(list), selection)
+    Box(modifier) {
+        // Rows pick the thread beside the list, highlighted, 8 dp in from the column's sides.
+        CompositionLocalProvider(LocalThreadSelection provides ThreadSelection(selection), LocalListInset provides 8.dp) {
+            when (list) {
+                ListChoice.Inbox -> InboxScreen(
+                    state = state,
+                    bottomInset = 24.dp,
+                    reselections = 0,
+                    onShowInbox = {},
+                    onSearch = {},
+                    onFilter = { model.setInboxFilter(it) },
+                    onSplit = { model.selectSplit(it) },
+                    onRefresh = { model.refreshInbox() },
+                    onLoadMore = { model.loadMoreInbox() },
+                    onOpen = { row -> onSelect(ThreadKey(row.accountOf(state.inboxKey?.accountId), row.id)) },
+                    list = rows,
+                    swipes = swipes,
+                    bar = bar,
+                    showsChips = isSidebarHidden,
+                    showsInboxZero = false,
+                )
+                is ListChoice.Listing -> {
+                    val key = list.key
+                    MailboxListScreen(
+                        state = state,
+                        key = key,
+                        bottomInset = 24.dp,
+                        onShow = { model.showListing(key) },
+                        onRefresh = { model.refreshMailbox(key) },
+                        onLoadMore = { model.loadMoreMailbox(key) },
+                        onOpen = { row ->
+                            val thread = ThreadKey(row.accountOf(key.accountId), row.id)
+                            // A draft opens in the composer, as on the phone.
+                            if (key.mailbox == Mailbox.Drafts) model.openDraft(thread) else onSelect(thread)
+                        },
+                        onSearch = {},
+                        onBack = onLabelGone,
+                        editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
+                        swipes = swipes,
+                        bar = bar,
+                        showsInboxZero = false,
+                        list = rows,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The list's bar: Show sidebar (while it is hidden), the title over its overline, More and
+ * Compose, its buttons' centres level with the thread's bar beside it.
+ */
+@Composable
+private fun Bar(model: AppModel, state: AppState, list: ListChoice, isSidebarHidden: Boolean, onShowSidebar: () -> Unit) {
+    val colors = NimbraTheme.colors
+    val connection = if (list == ListChoice.Inbox) connectionOverline(state) else null
+    val title = when (list) {
+        ListChoice.Inbox -> stringResource(R.string.inbox)
+        is ListChoice.Listing -> listTitle(state, list.key)
+    }
+    val subtitle = when (list) {
+        ListChoice.Inbox -> connection ?: MailDate.today()
+        is ListChoice.Listing -> listSubtitle(state, list.key).orEmpty()
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(start = if (isSidebarHidden) 12.dp else 20.dp, end = 12.dp, top = 6.dp, bottom = 8.dp)
+            .height(FloatingChrome.itemSize),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (isSidebarHidden) {
+            GlassIconButton(NimbraIcon.Sidebar, stringResource(R.string.show_sidebar), onShowSidebar, Modifier.padding(end = 4.dp))
+        }
+        Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = NimbraTextStyle.Subject.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                subtitle.uppercase(),
+                style = NimbraTextStyle.Overline.style,
+                color = if (connection != null) colors.accentAmber else colors.textFaint,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        More(model, state, list)
+        ComposeButton(stringResource(R.string.compose), { model.startCompose() }, size = FloatingChrome.itemSize)
+    }
+}
+
+/** More: the inbox's Show (All or Unread, as its filter was) and Mark all as read; another list's Mark all as read. */
+@Composable
+private fun More(model: AppModel, state: AppState, list: ListChoice) {
+    val colors = NimbraTheme.colors
+    var open by remember { mutableStateOf(false) }
+    Box {
+        GlassIconButton(NimbraIcon.More, stringResource(R.string.more), { open = true })
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = colors.surfaceRaised) {
+            if (list == ListChoice.Inbox) {
+                Text(
+                    stringResource(R.string.show),
+                    style = NimbraTextStyle.Footnote.style,
+                    color = colors.textTertiary,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+                for (filter in InboxFilter.entries) {
+                    CheckedItem(stringResource(if (filter == InboxFilter.All) R.string.filter_all else R.string.filter_unread), checked = filter == state.inboxFilter) {
+                        open = false
+                        model.setInboxFilter(filter)
+                    }
+                }
+                HorizontalDivider(color = colors.borderSubtle)
+            }
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.mark_all_as_read), style = NimbraTextStyle.Body.style) },
+                onClick = {
+                    open = false
+                    model.markAllRead(list)
+                },
+            )
+        }
+    }
+}
+
+/** The account a listed row is in: its own in a merged list, else the listing's. */
+private fun ThreadRow.accountOf(listing: String?): String = accountId ?: listing.orEmpty()

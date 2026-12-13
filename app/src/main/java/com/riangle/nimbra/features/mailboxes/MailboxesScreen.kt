@@ -317,7 +317,7 @@ private fun LabelsCard(state: AppState, account: Account, actions: MailboxesActi
 
 /** A label's menu: Edit…, New label inside… and Delete label… (folder, on IMAP and Microsoft accounts). */
 @Composable
-private fun LabelMenu(label: MailLabel, account: Account, pick: (LabelEdit) -> Unit) {
+internal fun LabelMenu(label: MailLabel, account: Account, pick: (LabelEdit) -> Unit) {
     val colors = NimbraTheme.colors
     val hasLabels = account.kind.hasLabels
     DropdownMenuItem(

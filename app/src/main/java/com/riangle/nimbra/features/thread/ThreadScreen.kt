@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -32,6 +33,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -124,12 +126,26 @@ import kotlinx.coroutines.launch
  * 03 · Thread: the subject beside Back in the header with Star and More, then the labels, who
  * is on it, earlier messages folded and the latest in full (it folds too), and the actions in a
  * floating glass bar. Opening it reads its messages and marks it read as Preferences say; links
- * show their address before they leave the app. Done, trashed or snoozed from here, it closes.
- * (iOS: ThreadView.)
+ * show their address before they leave the app. Done, trashed or snoozed from here, it closes
+ * ([onGone], else [onBack]). (iOS: ThreadView.)
+ *
+ * On a foldable, [leading] takes Back's place (the button that hides the list). Beside the
+ * list on a tablet, [column] is its top bar instead (iOS: ThreadColumn's toolbar), the subject
+ * leads the page, and [LocalThreadLayout] keeps the text to a readable width; [snoozing] is
+ * the column's, for the keyboard's Snooze.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ThreadScreen(model: AppModel, state: AppState, key: ThreadKey, onBack: () -> Unit) {
+fun ThreadScreen(
+    model: AppModel,
+    state: AppState,
+    key: ThreadKey,
+    leading: (@Composable () -> Unit)? = null,
+    column: ThreadColumnBar? = null,
+    snoozing: MutableState<Boolean> = remember { mutableStateOf(false) },
+    onGone: (() -> Unit)? = null,
+    onBack: () -> Unit,
+) {
     val colors = NimbraTheme.colors
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -139,7 +155,7 @@ fun ThreadScreen(model: AppModel, state: AppState, key: ThreadKey, onBack: () ->
     val subject = shownSubject(row?.subject.orEmpty(), untitled)
     var wasShown by remember { mutableStateOf(false) }
     var left by remember { mutableStateOf(false) }
-    var snoozing by remember { mutableStateOf(false) }
+    val layout = LocalThreadLayout.current
     var link by remember { mutableStateOf<String?>(null) }
     var unsubscribePage by remember { mutableStateOf<String?>(null) }
     var deleting by remember { mutableStateOf(false) }
@@ -158,7 +174,7 @@ fun ThreadScreen(model: AppModel, state: AppState, key: ThreadKey, onBack: () ->
         if (row != null) wasShown = true
         else if (wasShown && !left) {
             left = true
-            onBack()
+            (onGone ?: onBack)()
         }
     }
 
@@ -183,35 +199,63 @@ fun ThreadScreen(model: AppModel, state: AppState, key: ThreadKey, onBack: () ->
 
     Box(Modifier.fillMaxSize().background(colors.bgList)) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
-            Header(
+            val more: @Composable (() -> Unit) -> Unit = { close ->
+                More(
+                    model = model, state = state, key = key, thread = opened, close = close,
+                    unsubscribe = { unsubscribe(it, model, key, ::follow) { page -> unsubscribePage = page } },
+                    openInBrowser = { browse(context, it) },
+                    delete = { deleting = true },
+                    trash = { scope.launch { model.trash(key) } },
+                    label = { labelling = LabelRequest(key, it) },
+                )
+            }
+            if (column != null) {
+                ColumnHeader(
+                    bar = column,
+                    actions = listOf(
+                        BarAction(NimbraIcon.Done, stringResource(R.string.done)) { scope.launch { model.markDoneFromThread(key) } },
+                        BarAction(NimbraIcon.Clock, stringResource(R.string.snooze)) { snoozing.value = true },
+                        BarAction(NimbraIcon.Reply, stringResource(R.string.reply)) { model.startAnswer(Answer.Reply, key) },
+                        BarAction(NimbraIcon.Forward, stringResource(R.string.forward)) { model.startAnswer(Answer.Forward, key) },
+                    ).takeIf { row != null }.orEmpty(),
+                    starred = row?.starred == true,
+                    onStar = { scope.launch { model.toggleStar(key) } },
+                    more = more,
+                )
+            } else Header(
                 subject = if (row != null) subject else "",
                 starred = row?.starred == true,
                 onBack = onBack,
+                leading = leading,
                 onStar = { scope.launch { model.toggleStar(key) } },
-                more = { close ->
-                    More(
-                        model = model, state = state, key = key, thread = opened, close = close,
-                        unsubscribe = { unsubscribe(it, model, key, ::follow) { page -> unsubscribePage = page } },
-                        openInBrowser = { browse(context, it) },
-                        delete = { deleting = true },
-                        trash = { scope.launch { model.trash(key) } },
-                        label = { labelling = LabelRequest(key, it) },
-                    )
-                },
+                more = more,
             )
+            // The text in a column of its own, as wide as the layout lets it be, centred.
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
             Column(
                 Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = ThreadLayout.margin)
+                    .then(layout.maxWidth?.let { Modifier.widthIn(max = it) } ?: Modifier)
+                    .fillMaxWidth()
+                    .padding(horizontal = layout.margin)
                     .padding(
-                        top = ThreadLayout.top,
-                        bottom = 24.dp + ThreadActionBarMeasures.height + TabBarMeasures.bottomGap,
+                        top = layout.top,
+                        bottom = 24.dp + when {
+                            layout.hasActionBar -> ThreadActionBarMeasures.height + TabBarMeasures.bottomGap
+                            column?.bottom != null -> QuickReplyMeasures.height
+                            else -> 0.dp
+                        },
                     )
                     .navigationBarsPadding(),
                 verticalArrangement = Arrangement.spacedBy(ThreadLayout.spacing),
             ) {
                 if (row == null) return@Column
+                // Beside the list, the subject leads the page (iOS: SubjectTitle).
+                if (column != null) {
+                    Text(subject, style = NimbraTextStyle.Subject.style, color = colors.textPrimary, modifier = Modifier.semantics { heading() })
+                }
                 val labels = state.labelNames(row, key.accountId)
                 if (labels.isNotEmpty()) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -234,12 +278,16 @@ fun ThreadScreen(model: AppModel, state: AppState, key: ThreadKey, onBack: () ->
                     shareFile = { attachment -> file(attachment) { shareFile(context, it, attachment.mime) } },
                 )
             }
+            }
         }
-        if (row != null) {
+        if (row != null && column != null) {
+            column.bottom?.let { bottom -> Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding()) { bottom() } }
+        }
+        if (row != null && layout.hasActionBar) {
             ThreadActionBar(
                 actions = listOf(
                     BarAction(NimbraIcon.Done, stringResource(R.string.done)) { scope.launch { model.markDoneFromThread(key) } },
-                    BarAction(NimbraIcon.Clock, stringResource(R.string.snooze)) { snoozing = true },
+                    BarAction(NimbraIcon.Clock, stringResource(R.string.snooze)) { snoozing.value = true },
                     BarAction(NimbraIcon.Trash, stringResource(if (inTrash) R.string.delete_forever else R.string.move_to_trash), ::trashOrDelete),
                     BarAction(NimbraIcon.Reply, stringResource(R.string.reply)) { model.startAnswer(Answer.Reply, key) },
                     BarAction(NimbraIcon.Forward, stringResource(R.string.forward)) { model.startAnswer(Answer.Forward, key) },
@@ -252,8 +300,8 @@ fun ThreadScreen(model: AppModel, state: AppState, key: ThreadKey, onBack: () ->
         }
     }
 
-    if (snoozing) {
-        SnoozeSheet(subject = subject, functions = model.functions, onDismiss = { snoozing = false }) { untilMs, onlyIfNoReply ->
+    if (snoozing.value) {
+        SnoozeSheet(subject = subject, functions = model.functions, onDismiss = { snoozing.value = false }) { untilMs, onlyIfNoReply ->
             scope.launch { model.snooze(key, untilMs, onlyIfNoReply) }
         }
     }
@@ -279,9 +327,19 @@ fun ThreadScreen(model: AppModel, state: AppState, key: ThreadKey, onBack: () ->
     if (needsAccess) FullAccessDialog(grant = { model.grantFullAccessThenDelete(key) }, dismiss = { needsAccess = false })
 }
 
-/** Back, the subject on one line, Star and More: the header row, as the owner asked for it. */
+/**
+ * Back (or [leading] in its place), the subject on one line, Star and More: the header row,
+ * as the owner asked for it.
+ */
 @Composable
-private fun Header(subject: String, starred: Boolean, onBack: () -> Unit, onStar: () -> Unit, more: @Composable (close: () -> Unit) -> Unit) {
+private fun Header(
+    subject: String,
+    starred: Boolean,
+    onBack: () -> Unit,
+    leading: (@Composable () -> Unit)?,
+    onStar: () -> Unit,
+    more: @Composable (close: () -> Unit) -> Unit,
+) {
     val colors = NimbraTheme.colors
     var menu by remember { mutableStateOf(false) }
     Row(
@@ -289,7 +347,7 @@ private fun Header(subject: String, starred: Boolean, onBack: () -> Unit, onStar
         horizontalArrangement = Arrangement.spacedBy(FloatingChrome.itemGap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack)
+        if (leading != null) leading() else GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack)
         Text(
             subject,
             style = NimbraTextStyle.Headline.style,

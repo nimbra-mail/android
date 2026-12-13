@@ -57,21 +57,17 @@ fun InboxToolbar(
     onAddAccount: (() -> Unit)?,
     onSettings: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    titleLeads: Boolean = false,
 ) {
     val colors = NimbraTheme.colors
     ChromeRow(
         modifier = modifier,
+        titleLeads = titleLeads,
         leading = { AccountMenu(state, onShowInbox, onAddAccount, onSettings) },
         title = {
-            // Offline, or with messages waiting for the connection: "OFFLINE · 2 WAITING".
-            val waiting = state.waitingCount
-            if (state.isOffline || waiting > 0) {
-                val subtitle = when {
-                    !state.isOffline -> pluralStringResource(R.plurals.waiting_overline, waiting, waiting)
-                    waiting > 0 -> pluralStringResource(R.plurals.offline_waiting_overline, waiting, waiting)
-                    else -> stringResource(R.string.offline_overline)
-                }
-                NavTitle(stringResource(R.string.inbox), subtitle = subtitle, subtitleColor = colors.accentAmber)
+            val connection = connectionOverline(state)
+            if (connection != null) {
+                NavTitle(stringResource(R.string.inbox), subtitle = connection, subtitleColor = colors.accentAmber)
             } else {
                 NavTitle(stringResource(R.string.inbox), subtitle = MailDate.today())
             }
@@ -84,8 +80,25 @@ fun InboxToolbar(
 }
 
 /**
+ * Under the Inbox's title while offline, or with messages waiting for the connection:
+ * "OFFLINE · 2 WAITING" (in amber); null otherwise, when the date shows.
+ */
+@Composable
+fun connectionOverline(state: AppState): String? {
+    val waiting = state.waitingCount
+    return when {
+        !state.isOffline && waiting == 0 -> null
+        !state.isOffline -> pluralStringResource(R.plurals.waiting_overline, waiting, waiting)
+        waiting > 0 -> pluralStringResource(R.plurals.offline_waiting_overline, waiting, waiting)
+        else -> stringResource(R.string.offline_overline)
+    }
+}
+
+/**
  * A screen's row of glass at the top, at the Inbox's places: [leading] on the left, the
  * [title] centred between the sides, [trailing] on the right (two 44 dp items at most).
+ * [titleLeads]: the title after [leading] instead, for a column narrower than a phone (a
+ * foldable's list beside the thread; iOS: `inboxHeaderTitleLeads`).
  */
 @Composable
 fun ChromeRow(
@@ -93,7 +106,20 @@ fun ChromeRow(
     leading: @Composable () -> Unit = {},
     title: @Composable () -> Unit = {},
     trailing: @Composable () -> Unit = {},
+    titleLeads: Boolean = false,
 ) {
+    if (titleLeads) {
+        Row(
+            modifier.fillMaxWidth().height(FloatingChrome.itemSize).padding(horizontal = FloatingChrome.margin),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(FloatingChrome.itemGap),
+        ) {
+            leading()
+            Box(Modifier.weight(1f)) { title() }
+            trailing()
+        }
+        return
+    }
     Box(
         modifier.fillMaxWidth().height(FloatingChrome.itemSize).padding(horizontal = FloatingChrome.margin),
         contentAlignment = Alignment.Center,

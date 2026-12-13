@@ -54,10 +54,17 @@ import com.riangle.nimbra.design.NimbraTheme
  * glow comes up, then the words settle into place (still with animations off).
  *
  * [pull]: how far the list over it is pulled down (pull to refresh); the headline comes down
- * with it, so the chips never reach it; the sky and the day's line stay.
+ * with it, so the chips never reach it; the sky and the day's line stay. [leadingInset]: what
+ * covers the screen's leading side (the tablet's sidebar); the words center on the rest.
+ * [layout]: by the screen's size, or a foldable's open screen.
  */
 @Composable
-fun InboxZeroView(modifier: Modifier = Modifier, pull: Dp = 0.dp) {
+fun InboxZeroView(
+    modifier: Modifier = Modifier,
+    pull: Dp = 0.dp,
+    leadingInset: Dp = 0.dp,
+    layout: InboxZeroLayout = InboxZeroLayout.BySize,
+) {
     val colors = NimbraTheme.colors
     val still = rememberAnimationsOff()
     val arrived = remember { Animatable(0f) }
@@ -67,7 +74,7 @@ fun InboxZeroView(modifier: Modifier = Modifier, pull: Dp = 0.dp) {
     val density = LocalDensity.current
 
     BoxWithConstraints(modifier.fillMaxSize().background(colors.bgList)) {
-        val place = Placement(maxWidth.value, maxHeight.value)
+        val place = Placement(maxWidth.value, maxHeight.value, leadingInset.value, layout)
         val settle: () -> Float = { if (still) 0f else (1f - arrived.value) * 8f }
         val aurora = with(density) {
             Rect(place.aurora.left.dp.toPx(), place.aurora.top.dp.toPx(), place.aurora.right.dp.toPx(), place.aurora.bottom.dp.toPx())
@@ -105,7 +112,7 @@ fun InboxZeroView(modifier: Modifier = Modifier, pull: Dp = 0.dp) {
             maxLines = 1,
             autoSize = TextAutoSize.StepBased(minFontSize = (64 * 0.6f).sp, maxFontSize = 64.sp, stepSize = 1.sp),
             modifier = Modifier
-                .centeredAt(place.centerX.dp, place.heroY.dp)
+                .centeredAt(place.centerX.dp, place.heroY.dp, place.textWidth?.dp)
                 .padding(horizontal = 20.dp)
                 .graphicsLayer {
                     alpha = arrived.value
@@ -117,7 +124,7 @@ fun InboxZeroView(modifier: Modifier = Modifier, pull: Dp = 0.dp) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
-                .centeredAt(place.centerX.dp, place.lineY.dp)
+                .centeredAt(place.centerX.dp, place.lineY.dp, place.textWidth?.dp)
                 .padding(horizontal = 20.dp)
                 .graphicsLayer {
                     alpha = arrived.value
@@ -140,25 +147,62 @@ private fun Modifier.at(rect: Rect) = layout { measurable, _ ->
     layout(0, 0) { placeable.place(rect.left.dp.roundToPx(), rect.top.dp.roundToPx()) }
 }
 
-/** Centered on a point, as wide as the screen allows at most. */
-private fun Modifier.centeredAt(x: Dp, y: Dp) = layout { measurable, constraints ->
-    val placeable = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
+/** Centered on a point, as wide as the screen (or [maxWidth]) allows at most. */
+private fun Modifier.centeredAt(x: Dp, y: Dp, maxWidth: Dp? = null) = layout { measurable, constraints ->
+    val widest = maxWidth?.roundToPx()?.coerceAtMost(constraints.maxWidth) ?: constraints.maxWidth
+    val placeable = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0, maxWidth = widest))
     layout(0, 0) { placeable.place(x.roundToPx() - placeable.width / 2, y.roundToPx() - placeable.height / 2) }
 }
 
 /**
- * Where the artwork and the words go (dp): as in the phone's 402 × 874 frame, or the tablet's
- * 1376 × 1032 and 1032 × 1376 (the aurora larger and higher, a horizon across it).
+ * Where things go on the screen (Figma: 07 · Inbox zero; its tablet twins; and its Open
+ * landscape and Open portrait twins on the iPhone Duo page, a foldable's open screen).
  */
-private class Placement(width: Float, height: Float) {
+sealed interface InboxZeroLayout {
+    /** The phone's 402 × 874 frame, or the tablet's, by the screen's size. */
+    data object BySize : InboxZeroLayout
+
+    /** Open landscape: the words centred over the list's half ([listWidth], dp), the aurora rising across both halves. */
+    data class DuoLandscape(val listWidth: Float) : InboxZeroLayout
+
+    /** Open portrait: the headline above the crease, the line below it. */
+    data object DuoPortrait : InboxZeroLayout
+}
+
+/**
+ * Where the artwork and the words go (dp): as in the phone's 402 × 874 frame, or the tablet's
+ * 1376 × 1032 and 1032 × 1376 (the aurora larger and higher, a horizon across it, the words
+ * over the space beside the sidebar), or a foldable's open screen.
+ */
+internal class Placement(width: Float, height: Float, leadingInset: Float = 0f, layout: InboxZeroLayout = InboxZeroLayout.BySize) {
     val aurora: Rect
     val horizon: Rect?
-    val centerX = width / 2
+    var centerX = leadingInset + (width - leadingInset) / 2
     val heroY: Float
     val lineY: Float
+    /** How wide the words may be (the foldable's list half); null: the screen's. */
+    val textWidth: Float?
 
     init {
+        textWidth = (layout as? InboxZeroLayout.DuoLandscape)?.listWidth
         when {
+            layout is InboxZeroLayout.DuoLandscape -> {
+                // The artwork's left edge 100 off the screen, its top 436 above the bottom; the
+                // headline and the line 70 apart, over the list's half.
+                val left = -100 - (AURORA_WIDTH - DUO_ARTWORK_WIDTH) / 2
+                aurora = Rect(left, height - 436, left + AURORA_WIDTH, height - 436 + AURORA_HEIGHT)
+                horizon = null
+                centerX = layout.listWidth / 2
+                heroY = height / 2 - 80
+                lineY = height / 2 - 10
+            }
+            layout == InboxZeroLayout.DuoPortrait -> {
+                // The headline 113 above the crease, the line 133 below it.
+                aurora = Rect(width / 2 - 10 - AURORA_WIDTH / 2, height - 476, width / 2 - 10 + AURORA_WIDTH / 2, height - 476 + AURORA_HEIGHT)
+                horizon = null
+                heroY = height / 2 - 113
+                lineY = height / 2 + 133
+            }
             width < 700 -> {
                 // Its top 475.6 above the bottom, 10 left of center, as in the frame.
                 aurora = Rect(width / 2 - 10 - AURORA_WIDTH / 2, height - 475.6f, width / 2 - 10 + AURORA_WIDTH / 2, height - 475.6f + AURORA_HEIGHT)
@@ -187,6 +231,9 @@ private class Placement(width: Float, height: Float) {
         /** The aurora's size (the frame's, with its glow's reach). */
         const val AURORA_WIDTH = 1066.4f
         const val AURORA_HEIGHT = 644.8f
+
+        /** The aurora's dots and horizon, without the glow's reach (Figma: 744). */
+        const val DUO_ARTWORK_WIDTH = 744f
 
         fun aurora(width: Float, centerX: Float, top: Float): Rect {
             val height = width * AURORA_HEIGHT / AURORA_WIDTH

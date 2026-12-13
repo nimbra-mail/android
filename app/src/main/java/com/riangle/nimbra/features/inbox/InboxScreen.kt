@@ -44,6 +44,10 @@ import com.riangle.nimbra.model.labelNames
  * by category), newest first, every thread or only the unread ones; Inbox zero when it is
  * empty. [bottomInset] keeps the last rows above the tab bar; [reselections] counts taps on
  * the open tab, which scroll the list back to its top.
+ *
+ * In a column beside the thread (tablet, foldable), [bar] takes the phone's top bar's place,
+ * [showsChips] is off where the sidebar lists the categories, and [showsInboxZero] is off
+ * where the layout draws Inbox zero behind every column (iOS: InboxList).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -62,6 +66,10 @@ fun InboxScreen(
     onSettings: (() -> Unit)? = null,
     list: LazyListState = rememberLazyListState(),
     swipes: ThreadSwipes? = null,
+    bar: (@Composable () -> Unit)? = null,
+    showsChips: Boolean = true,
+    showsInboxZero: Boolean = true,
+    titleLeads: Boolean = false,
 ) {
     val colors = NimbraTheme.colors
     val key = state.inboxKey
@@ -72,25 +80,31 @@ fun InboxScreen(
     // Inbox zero fills the screen behind the bar and the chips; its words come down with the pull.
     val isZero = threads.isEmpty() && listing?.isFresh == true
     val pull = rememberPullToRefreshState()
-    if (isZero) InboxZeroView(pull = PullToRefreshDefaults.PositionalThreshold * pull.distanceFraction)
+    if (isZero && showsInboxZero) InboxZeroView(pull = PullToRefreshDefaults.PositionalThreshold * pull.distanceFraction)
+    val chips = showsChips && state.inboxHasSplit
     Column(Modifier.fillMaxSize().then(if (isZero) Modifier else Modifier.background(colors.bgList)).statusBarsPadding()) {
-        InboxToolbar(
-            state = state,
-            onShowInbox = onShowInbox,
-            onSearch = onSearch,
-            onFilter = onFilter,
-            onAddAccount = onAddAccount,
-            onSettings = onSettings,
-            modifier = Modifier.padding(top = 6.dp),
-        )
+        if (bar != null) {
+            bar()
+        } else {
+            InboxToolbar(
+                state = state,
+                onShowInbox = onShowInbox,
+                onSearch = onSearch,
+                onFilter = onFilter,
+                onAddAccount = onAddAccount,
+                onSettings = onSettings,
+                modifier = Modifier.padding(top = 6.dp),
+                titleLeads = titleLeads,
+            )
+        }
         PullToRefreshBox(isRefreshing = false, onRefresh = onRefresh, modifier = Modifier.weight(1f), state = pull) {
             LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = bottomInset)) {
-                if (state.inboxHasSplit) {
+                if (chips) {
                     item(key = "chips") { SplitChips(state, onSplit, Modifier.padding(top = 12.dp, bottom = 16.dp)) }
                 }
                 when {
                     threads.isNotEmpty() -> {
-                        if (!state.inboxHasSplit) item(key = "gap") { Spacer(Modifier.height(12.dp)) }
+                        if (!chips) item(key = "gap") { Spacer(Modifier.height(12.dp)) }
                         if (shown.isEmpty()) {
                             item(key = "no-unread") {
                                 Text(

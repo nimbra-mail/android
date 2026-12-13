@@ -11,20 +11,32 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.model.DraftPreview
 import com.riangle.nimbra.model.MailDate
+
+/**
+ * Rows narrower than a phone's (a foldable's list beside the thread, 300 dp): the pill after
+ * the sender is left out rather than squeezing the sender's name (iOS: ThreadRow's
+ * ViewThatFits).
+ */
+val LocalRowsAreNarrow = staticCompositionLocalOf { false }
 
 /** A pill a list puts on its rows (Drafts' "Draft"), in place of the thread's label. */
 data class RowPill(val name: String, val dot: Color)
@@ -35,6 +47,10 @@ data class RowPill(val name: String, val dot: Color)
  * their place; [time] replaces the date (when a snoozed thread comes back). In Drafts
  * ([inDrafts]) the lines show only what was written, without the message it quotes. One element
  * for TalkBack, unread as its state.
+ *
+ * In a list beside the thread (tablet, foldable), [isSelected] says whether it is the thread
+ * shown there: that one sits on a rounded surface/selected, [inset] in from the list's sides
+ * (Figma: iOS/Thread Row · Selected), selected as its state too. Null on the phone.
  */
 @Composable
 fun ThreadRowView(
@@ -44,18 +60,30 @@ fun ThreadRowView(
     pill: RowPill? = null,
     time: String? = null,
     inDrafts: Boolean = false,
+    isSelected: Boolean? = null,
+    inset: Dp = 0.dp,
 ) {
     val colors = NimbraTheme.colors
     val unreadText = stringResource(R.string.unread)
     // In Drafts, a draft that names no one yet says "Draft", without the pill that says it again.
     val unnamedDraft = inDrafts && row.sender.isEmpty() && row.senderAddress.isNullOrEmpty()
     val sender = row.sender.ifEmpty { row.senderAddress ?: stringResource(if (inDrafts) R.string.draft else R.string.unknown_sender) }
+    val highlight = RoundedCornerShape(16.dp)
     Box(
         Modifier
             .fillMaxWidth()
             .background(colors.bgList)
+            .padding(horizontal = inset)
+            // The phone's rows keep their square press.
+            .then(
+                if (isSelected == null) Modifier
+                else Modifier.clip(highlight).background(if (isSelected) colors.surfaceSelected else Color.Transparent, highlight),
+            )
             .clickable(onClick = onClick)
-            .semantics(mergeDescendants = true) { if (row.unread) stateDescription = unreadText },
+            .semantics(mergeDescendants = true) {
+                if (row.unread) stateDescription = unreadText
+                if (isSelected != null) selected = isSelected
+            },
     ) {
         if (row.unread) {
             Box(Modifier.offset(x = 7.dp, y = 29.dp).size(7.dp).background(colors.accent, CircleShape))
@@ -71,6 +99,7 @@ fun ThreadRowView(
                             Text("${row.messageCount}", style = NimbraTextStyle.Caption.style, color = colors.textTertiary)
                         }
                         when {
+                            LocalRowsAreNarrow.current -> Unit
                             pill != null -> if (!unnamedDraft) LabelPill(pill.name, dot = pill.dot)
                             labels.isNotEmpty() -> LabelPill(labels.first())
                         }

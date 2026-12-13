@@ -1,0 +1,374 @@
+package com.riangle.nimbra.app.duo
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.riangle.nimbra.R
+import com.riangle.nimbra.app.AppTab
+import com.riangle.nimbra.app.ToastHost
+import com.riangle.nimbra.app.WindowShape
+import com.riangle.nimbra.app.keyboard.LocalMailKeys
+import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.design.GlassIconButton
+import com.riangle.nimbra.design.LocalRowsAreNarrow
+import com.riangle.nimbra.design.NimbraIcon
+import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.TabBar
+import com.riangle.nimbra.design.TabBarItem
+import com.riangle.nimbra.design.TabBarMeasures
+import com.riangle.nimbra.features.blocking.BlockedSendersScreen
+import com.riangle.nimbra.features.inbox.InboxScreen
+import com.riangle.nimbra.features.inbox.LocalListInset
+import com.riangle.nimbra.features.inbox.LocalThreadSelection
+import com.riangle.nimbra.features.inbox.ThreadSelection
+import com.riangle.nimbra.features.inbox.ThreadSwipes
+import com.riangle.nimbra.features.inbox.threadSwipes
+import com.riangle.nimbra.features.inboxzero.InboxZeroLayout
+import com.riangle.nimbra.features.inboxzero.InboxZeroView
+import com.riangle.nimbra.features.labels.LabelEditing
+import com.riangle.nimbra.features.mailboxes.MailboxListScreen
+import com.riangle.nimbra.features.mailboxes.MailboxesActions
+import com.riangle.nimbra.features.mailboxes.MailboxesScreen
+import com.riangle.nimbra.features.search.SearchScreen
+import com.riangle.nimbra.features.thread.LocalThreadLayout
+import com.riangle.nimbra.features.thread.ThreadLayout
+import com.riangle.nimbra.features.thread.ThreadScreen
+import com.riangle.nimbra.model.AddAccountStart
+import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.ListingKey
+import com.riangle.nimbra.model.ThreadKey
+import com.riangle.nimbra.model.addAccount
+import com.riangle.nimbra.model.loadMoreInbox
+import com.riangle.nimbra.model.loadMoreMailbox
+import com.riangle.nimbra.model.moveAccount
+import com.riangle.nimbra.model.notifiedThreadShown
+import com.riangle.nimbra.model.openDraft
+import com.riangle.nimbra.model.refreshInbox
+import com.riangle.nimbra.model.refreshMailbox
+import com.riangle.nimbra.model.selectAccount
+import com.riangle.nimbra.model.selectSplit
+import com.riangle.nimbra.model.setAppearance
+import com.riangle.nimbra.model.setInboxFilter
+import com.riangle.nimbra.model.setInboxMergesAccounts
+import com.riangle.nimbra.model.setShowsEveryAccount
+import com.riangle.nimbra.model.showBlocked
+import com.riangle.nimbra.model.showEveryAccountsMailboxes
+import com.riangle.nimbra.model.showInboxOf
+import com.riangle.nimbra.model.showListing
+import com.riangle.nimbra.model.showMailboxes
+import com.riangle.nimbra.model.startCompose
+import com.riangle.nimbra.model.unblockAddress
+import com.riangle.nimbra.model.undoToast
+
+/**
+ * A foldable's open screen, and any window from 600 to 900 dp wide (iOS: DuoSplitView, the
+ * iPhone Duo's Open landscape and Open portrait): the list and the thread side by side.
+ *
+ * - Landscape (the book posture, the hinge upright): the list fills the half left of the
+ *   hinge, with the tab bar and Compose under it; the thread fills the right half.
+ * - Portrait (tabletop, the hinge across): the list is 300 dp wide beside the thread, the tab
+ *   bar under the list and the thread's actions under the thread, level with it.
+ *
+ * The Sidebar button over the thread hides the list (and the tab bar with it) for the thread
+ * alone, its text in a 560 dp column centred on the screen. On Mailboxes, the thread's side
+ * lists the account's inbox, or the mailbox chosen, whose threads open over it.
+ */
+@Composable
+fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
+    val colors = NimbraTheme.colors
+    val posture = window.posture ?: DuoPosture.Portrait
+    val listWidth = posture.listWidth(window.width, window.hinge).dp
+    val threadStart = if (posture == DuoPosture.Landscape) posture.threadStart(window.width, window.hinge).dp else listWidth + 1.dp
+    var tab by rememberSaveable { mutableStateOf(AppTab.Inbox) }
+    // The thread open beside the list.
+    var selection by remember { mutableStateOf<ThreadKey?>(null) }
+    // The list is on screen; the Sidebar button hides it.
+    var showsList by rememberSaveable { mutableStateOf(true) }
+    // On Mailboxes, the mailbox listed beside them (the account's Inbox until one is chosen),
+    // and a thread opened over it.
+    var mailbox by remember { mutableStateOf<ListingKey?>(null) }
+    var pushed by remember { mutableStateOf<ThreadKey?>(null) }
+    var searching by rememberSaveable { mutableStateOf(false) }
+    var searchThread by remember { mutableStateOf<ThreadKey?>(null) }
+    var blocked by rememberSaveable { mutableStateOf(false) }
+    val swipes = threadSwipes(model, state)
+    val keys = LocalMailKeys.current
+
+    // The Inbox is every account's, as on the phone; its menu picks one.
+    LaunchedEffect(Unit) { model.setInboxMergesAccounts(true) }
+    // A tapped notification's thread opens beside the Inbox.
+    LaunchedEffect(state.notifications.notifiedThread) {
+        val notified = state.notifications.notifiedThread ?: return@LaunchedEffect
+        tab = AppTab.Inbox
+        selection = notified
+        model.notifiedThreadShown()
+    }
+    SideEffect {
+        keys?.search = { searching = true }
+        keys?.isSearching = searching
+    }
+    DisposableEffect(keys) { onDispose { keys?.search = null } }
+    BackHandler(searching) { if (searchThread != null) searchThread = null else searching = false }
+    BackHandler(!searching && blocked) { blocked = false }
+    BackHandler(!searching && !blocked && pushed != null) { pushed = null }
+    BackHandler(!searching && !blocked && pushed == null && mailbox != null && tab == AppTab.Mailboxes) { mailbox = null }
+    BackHandler(!searching && !showsList) { showsList = true }
+
+    // 07 · Inbox zero: the Inbox is empty, and listed; one sky behind both sides.
+    val isInboxZero = tab == AppTab.Inbox && state.inboxListing?.threads.isNullOrEmpty() && state.inboxListing?.isFresh == true
+    val sidebarButton = @Composable {
+        GlassIconButton(NimbraIcon.Sidebar, stringResource(if (showsList) R.string.hide_list else R.string.show_list), { showsList = !showsList })
+    }
+    val bottomInset = TabBarMeasures.height + TabBarMeasures.bottomGap + 16.dp
+
+    Box(Modifier.fillMaxSize().background(colors.bgList)) {
+        if (isInboxZero) {
+            InboxZeroView(layout = if (posture == DuoPosture.Landscape) InboxZeroLayout.DuoLandscape(listWidth.value) else InboxZeroLayout.DuoPortrait)
+        }
+        if (!showsList) {
+            // The thread alone: its text in a 560 dp column centred on the screen.
+            CompositionLocalProvider(LocalThreadLayout provides ThreadLayout(maxWidth = ReadingWidth + 40.dp)) {
+                Detail(model, state, tab, selection, mailbox, pushed, swipes, sidebarButton, isInboxZero,
+                    onSelect = { selection = it }, onPush = { pushed = it }, onMailbox = { mailbox = it })
+            }
+        } else {
+            Row(Modifier.fillMaxSize()) {
+                Box(Modifier.width(listWidth).fillMaxHeight()) {
+                    ListSide(model, state, tab, selection, swipes, bottomInset, isInboxZero, isNarrow = posture == DuoPosture.Portrait,
+                        onSelect = { selection = it },
+                        onMailbox = { key ->
+                            mailbox = key
+                            pushed = null
+                        },
+                        onSearch = { searching = true },
+                        onBlocked = { blocked = true },
+                    )
+                    Toasts(model, state, Modifier.align(Alignment.BottomCenter), above = TabBarMeasures.height + TabBarMeasures.bottomGap + 12.dp)
+                    TabBar(
+                        items = AppTab.entries.map { TabBarItem(it.icon, stringResource(it.title)) },
+                        selected = tab.ordinal,
+                        onSelect = { tab = AppTab.entries[it] },
+                        composeLabel = stringResource(R.string.compose),
+                        onCompose = { model.startCompose() },
+                        modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = TabBarMeasures.bottomGap),
+                    )
+                }
+                // The line between the list and the thread (Figma: Divider, border/subtle),
+                // as wide as the hinge; none across Inbox zero's sky.
+                Box(Modifier.width(threadStart - listWidth).fillMaxHeight().background(if (isInboxZero) Color.Transparent else colors.borderSubtle))
+                Box(Modifier.weight(1f).fillMaxHeight()) {
+                    Detail(model, state, tab, selection, mailbox, pushed, swipes, sidebarButton, isInboxZero,
+                        onSelect = { selection = it }, onPush = { pushed = it }, onMailbox = { mailbox = it })
+                }
+            }
+        }
+
+        // Search over the whole screen, a found thread over it; Blocked senders likewise.
+        AnimatedVisibility(blocked, enter = fadeIn(), exit = fadeOut()) {
+            BlockedSendersScreen(
+                state = state,
+                onShow = { model.showBlocked() },
+                onUnblock = { address, account -> model.unblockAddress(address, account) },
+                onBack = { blocked = false },
+            )
+        }
+        AnimatedVisibility(searching, enter = fadeIn(), exit = fadeOut()) {
+            Box(Modifier.fillMaxSize().background(colors.bgList)) {
+                SearchScreen(model, state, onOpen = { searchThread = it }, onBack = { searching = false })
+                searchThread?.let { found -> ThreadScreen(model, state, found) { searchThread = null } }
+            }
+        }
+    }
+}
+
+/** The list's side of a tab: the Inbox, its rows picking the thread beside it, or Mailboxes. */
+@Composable
+private fun ListSide(
+    model: AppModel,
+    state: AppState,
+    tab: AppTab,
+    selection: ThreadKey?,
+    swipes: ThreadSwipes,
+    bottomInset: Dp,
+    isInboxZero: Boolean,
+    isNarrow: Boolean,
+    onSelect: (ThreadKey) -> Unit,
+    onMailbox: (ListingKey) -> Unit,
+    onSearch: () -> Unit,
+    onBlocked: () -> Unit,
+) {
+    when (tab) {
+        // Narrower than a phone (portrait's 300 dp): the title leads the bar, and rows leave their pill out.
+        AppTab.Inbox -> CompositionLocalProvider(
+            LocalThreadSelection provides ThreadSelection(selection),
+            LocalListInset provides 8.dp,
+            LocalRowsAreNarrow provides isNarrow,
+        ) {
+            InboxScreen(
+                state = state,
+                bottomInset = bottomInset,
+                reselections = 0,
+                onShowInbox = { model.showInboxOf(it) },
+                onSearch = onSearch,
+                onFilter = { model.setInboxFilter(it) },
+                onSplit = { model.selectSplit(it) },
+                onRefresh = { model.refreshInbox() },
+                onLoadMore = { model.loadMoreInbox() },
+                onOpen = { row -> onSelect(ThreadKey(row.accountOf(state.inboxKey?.accountId), row.id)) },
+                onAddAccount = { model.addAccount(AddAccountStart.Providers) },
+                swipes = swipes,
+                // Only the title over the sky once the whole Inbox is empty (07 · Inbox zero · Open).
+                showsInboxZero = false,
+                showsChips = !isInboxZero,
+                titleLeads = isNarrow,
+            )
+        }
+        // A mailbox opens beside them, not over them.
+        AppTab.Mailboxes -> MailboxesScreen(
+            state = state,
+            bottomInset = bottomInset,
+            reselections = 0,
+            actions = MailboxesActions(
+                showMailboxes = { every ->
+                    if (every) model.showEveryAccountsMailboxes() else state.accountId?.let { model.showMailboxes(it) }
+                },
+                selectEveryAccount = { model.setShowsEveryAccount(true) },
+                selectAccount = { id ->
+                    model.setShowsEveryAccount(false)
+                    model.selectAccount(id)
+                },
+                open = onMailbox,
+                moveAccount = { from, to -> model.moveAccount(from, to) },
+                setAppearance = { model.setAppearance(it) },
+                addAccount = { model.addAccount(AddAccountStart.Providers) },
+                editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
+                blockedSenders = onBlocked,
+            ),
+        )
+    }
+}
+
+/**
+ * The thread's side: the thread open in the Inbox (or nothing yet), or on Mailboxes the
+ * mailbox chosen (else the account's inbox), whose threads open over it.
+ */
+@Composable
+private fun Detail(
+    model: AppModel,
+    state: AppState,
+    tab: AppTab,
+    selection: ThreadKey?,
+    mailbox: ListingKey?,
+    pushed: ThreadKey?,
+    swipes: ThreadSwipes,
+    sidebarButton: @Composable () -> Unit,
+    isInboxZero: Boolean,
+    onSelect: (ThreadKey?) -> Unit,
+    onPush: (ThreadKey?) -> Unit,
+    onMailbox: (ListingKey?) -> Unit,
+) {
+    val colors = NimbraTheme.colors
+    when {
+        tab == AppTab.Mailboxes && pushed != null -> key(pushed) {
+            ThreadScreen(model, state, pushed) { onPush(null) }
+        }
+        tab == AppTab.Mailboxes && mailbox != null -> key(mailbox) {
+            MailboxListScreen(
+                state = state,
+                key = mailbox,
+                bottomInset = 24.dp,
+                onShow = { model.showListing(mailbox) },
+                onRefresh = { model.refreshMailbox(mailbox) },
+                onLoadMore = { model.loadMoreMailbox(mailbox) },
+                onOpen = { row ->
+                    val thread = ThreadKey(row.accountOf(mailbox.accountId), row.id)
+                    if (mailbox.mailbox == Mailbox.Drafts) model.openDraft(thread) else onPush(thread)
+                },
+                onSearch = {},
+                onBack = { onMailbox(null) },
+                editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
+                swipes = swipes,
+            )
+        }
+        // 06 · Mailboxes · Open: the account's inbox beside them, its threads opening over it.
+        tab == AppTab.Mailboxes -> InboxScreen(
+            state = state,
+            bottomInset = 24.dp,
+            reselections = 0,
+            onShowInbox = { model.showInboxOf(it) },
+            onSearch = {},
+            onFilter = { model.setInboxFilter(it) },
+            onSplit = { model.selectSplit(it) },
+            onRefresh = { model.refreshInbox() },
+            onLoadMore = { model.loadMoreInbox() },
+            onOpen = { row -> onPush(ThreadKey(row.accountOf(state.inboxKey?.accountId), row.id)) },
+            swipes = swipes,
+        )
+        selection != null -> key(selection) {
+            ThreadScreen(
+                model = model,
+                state = state,
+                key = selection,
+                leading = sidebarButton,
+                // Done, trashed or snoozed: the thread has left the inbox, and its side empties.
+                onGone = { onSelect(null) },
+                onBack = { onSelect(null) },
+            )
+        }
+        // Nothing open: the list's background, or Inbox zero's sky behind it.
+        else -> Box(Modifier.fillMaxSize().then(if (isInboxZero) Modifier else Modifier.background(colors.bgList)))
+    }
+}
+
+/** Notices (sending, undo) [above] the foot of the list's side, over the tab bar. */
+@Composable
+private fun Toasts(model: AppModel, state: AppState, modifier: Modifier, above: Dp) {
+    AnimatedContent(
+        targetState = state.toast,
+        modifier = modifier.navigationBarsPadding().padding(bottom = above),
+        transitionSpec = { (slideInVertically { it } + fadeIn(tween(250))) togetherWith (slideOutVertically { it } + fadeOut(tween(200))) },
+        contentKey = { it?.id },
+        label = "toast",
+    ) { toast ->
+        if (toast != null) ToastHost(toast = toast, onUndo = { model.undoToast() })
+    }
+}
+
+/** The thread alone's text width (Figma: 03 · Thread · Open, Content 560). */
+private val ReadingWidth = 560.dp
+
+/** The account a listed row is in: its own in a merged list, else the listing's. */
+private fun ThreadRow.accountOf(listing: String?): String = accountId ?: listing.orEmpty()

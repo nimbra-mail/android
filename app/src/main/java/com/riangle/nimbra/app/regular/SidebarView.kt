@@ -1,0 +1,233 @@
+package com.riangle.nimbra.app.regular
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.riangle.nimbra.R
+import com.riangle.nimbra.core.Account
+import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.MailboxSection
+import com.riangle.nimbra.core.SplitCategory
+import com.riangle.nimbra.design.AccountAvatar
+import com.riangle.nimbra.design.GlassIconButton
+import com.riangle.nimbra.design.Icon
+import com.riangle.nimbra.design.NimbraIcon
+import com.riangle.nimbra.design.NimbraTextStyle
+import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.SectionHeader
+import com.riangle.nimbra.design.SidebarRow
+import com.riangle.nimbra.design.SidebarSearchField
+import com.riangle.nimbra.design.labelTint
+import com.riangle.nimbra.features.mailboxes.LabelMenu
+import com.riangle.nimbra.features.mailboxes.icon
+import com.riangle.nimbra.features.mailboxes.title
+import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.LabelEdit
+import com.riangle.nimbra.model.LabelTree
+import com.riangle.nimbra.model.ListChoice
+import com.riangle.nimbra.model.ListingKey
+import com.riangle.nimbra.model.allInboxesUnread
+import com.riangle.nimbra.model.count
+import com.riangle.nimbra.model.displayName
+import com.riangle.nimbra.model.everyAccountMailboxes
+import com.riangle.nimbra.model.everyCount
+import com.riangle.nimbra.model.hasLabels
+import com.riangle.nimbra.model.inboxMailbox
+import com.riangle.nimbra.model.labels
+import com.riangle.nimbra.model.mailboxes
+import com.riangle.nimbra.model.selectAccount
+import com.riangle.nimbra.model.selectSplit
+import com.riangle.nimbra.model.setShowsEveryAccount
+import com.riangle.nimbra.model.showEveryAccountsMailboxes
+import com.riangle.nimbra.model.showMailboxes
+
+/**
+ * The kit's iPad/Sidebar (iOS: SidebarView): Mailboxes with the button that hides it
+ * ([onHide]), Search, the accounts (All inboxes first), the account's Split Inbox and
+ * mailboxes (or, with All inboxes, every account's), its labels, and Settings at the foot
+ * ([onSettings]; not there until the app has Settings). Picking one shows it in the list
+ * ([onList]); a label held has its menu ([onEditLabel]).
+ */
+@Composable
+fun SidebarView(
+    model: AppModel,
+    state: AppState,
+    list: ListChoice,
+    onList: (ListChoice) -> Unit,
+    onHide: () -> Unit,
+    onSearch: () -> Unit,
+    onSettings: (() -> Unit)?,
+    onEditLabel: (LabelEdit) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = NimbraTheme.colors
+    LaunchedEffect(state.accountId) { state.accountId?.let { model.showMailboxes(it) } }
+    LaunchedEffect(state.showsEveryAccount) { if (state.showsEveryAccount) model.showEveryAccountsMailboxes() }
+
+    Column(modifier.fillMaxHeight().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(R.string.mailboxes),
+                style = NimbraTextStyle.Title.style,
+                color = colors.textPrimary,
+                modifier = Modifier.weight(1f).semantics { heading() },
+            )
+            GlassIconButton(NimbraIcon.Sidebar, stringResource(R.string.hide_sidebar), onHide)
+        }
+        SidebarSearchField(onSearch)
+        // The list runs down to Settings' line, and scrolls its last row clear of it.
+        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            accounts(model, state, list, onList)
+            if (state.showsEveryAccount) {
+                everyAccount(state, list, onList)
+            } else {
+                state.account?.let { sections(model, state, it, list, onList, onEditLabel) }
+            }
+        }
+        if (onSettings != null) {
+            Column {
+                Box(Modifier.fillMaxWidth().height(1.dp).background(colors.borderSubtle))
+                SidebarRow(NimbraIcon.Settings, stringResource(R.string.settings), onSettings, Modifier.padding(top = 8.dp))
+            }
+        }
+    }
+}
+
+/** A section's overline, in the sidebar's places. */
+private fun LazyListScope.header(key: String, title: @Composable () -> String) {
+    item(key = "header-$key") {
+        SectionHeader(title(), Modifier.padding(start = 8.dp, top = 14.dp, bottom = 4.dp), color = NimbraTheme.colors.textTertiary)
+    }
+}
+
+/** ACCOUNTS: All inboxes (with more than one), then each account by its address. */
+private fun LazyListScope.accounts(model: AppModel, state: AppState, list: ListChoice, onList: (ListChoice) -> Unit) {
+    header("accounts") { stringResource(R.string.accounts_header) }
+    if (state.accounts.size > 1) {
+        item(key = "all-inboxes") {
+            SidebarRow(
+                NimbraIcon.Mail,
+                stringResource(R.string.all_inboxes),
+                onClick = {
+                    model.setShowsEveryAccount(true)
+                    onList(ListChoice.Listing(ListingKey.allInboxes))
+                },
+                count = state.allInboxesUnread,
+                isSelected = list == ListChoice.Listing(ListingKey.allInboxes),
+            )
+        }
+    }
+    items(state.accounts, key = { "account-${it.id}" }) { account ->
+        // The account shown is picked too, unless every account's are (All inboxes). Its full
+        // address, cut short with "…" when the sidebar is too narrow for it.
+        SidebarRow(
+            title = account.email,
+            onClick = {
+                model.setShowsEveryAccount(false)
+                onList(ListChoice.Inbox)
+                model.selectAccount(account.id)
+                model.selectSplit(null)
+            },
+            count = state.inboxUnread(account.id),
+            isSelected = !state.showsEveryAccount && account.id == state.accountId,
+        ) { AccountAvatar(account, size = 24.dp, initialsSize = 9f) }
+    }
+}
+
+/** MAILBOX · EVERY ACCOUNT: every account's Starred, Snoozed, Sent… each one list of them all. */
+private fun LazyListScope.everyAccount(state: AppState, list: ListChoice, onList: (ListChoice) -> Unit) {
+    header("every") { stringResource(R.string.mailbox_every_account) }
+    items(state.everyAccountMailboxes, key = { "every-${it}" }) { mailbox ->
+        val choice = ListChoice.Listing(ListingKey.every(mailbox))
+        SidebarRow(mailbox.icon, mailbox.title(), { onList(choice) }, count = state.everyCount(mailbox), isSelected = list == choice)
+    }
+}
+
+/**
+ * The account shown: its Split Inbox (the inbox and its categories) or its inbox, its
+ * mailboxes, then its labels as a tree (folders on IMAP and Microsoft accounts).
+ */
+private fun LazyListScope.sections(
+    model: AppModel,
+    state: AppState,
+    account: Account,
+    list: ListChoice,
+    onList: (ListChoice) -> Unit,
+    onEditLabel: (LabelEdit) -> Unit,
+) {
+    val name = account.displayName.uppercase()
+    fun inbox(category: SplitCategory?) = item(key = "inbox-${category?.name}") {
+        val mailbox = inboxMailbox(category)
+        SidebarRow(
+            mailbox.icon,
+            mailbox.title(),
+            onClick = {
+                onList(ListChoice.Inbox)
+                model.selectSplit(category)
+            },
+            count = state.unreadCount(category),
+            isSelected = list == ListChoice.Inbox && state.split == category,
+        )
+    }
+    if (state.hasSplitInbox(account.id)) {
+        header("split") { stringResource(R.string.split_inbox_of, name) }
+        inbox(null)
+        for (category in SplitCategory.entries) inbox(category)
+        header("mailbox") { stringResource(R.string.mailbox_of, name) }
+    } else {
+        header("mailbox") { stringResource(R.string.mailbox_of, name) }
+        inbox(null)
+    }
+    items(state.mailboxes(account.id, MailboxSection.MAILBOXES).map { it.mailbox }, key = { "mailbox-$it" }) { mailbox ->
+        val choice = ListChoice.Listing(ListingKey(account.id, mailbox))
+        SidebarRow(mailbox.icon, mailbox.title(), { onList(choice) }, count = state.count(mailbox, account.id), isSelected = list == choice)
+    }
+    val labels = state.labels(account.id)
+    if (labels.isEmpty()) return
+    // An IMAP or Microsoft account has folders, as the Mac calls them; Gmail and JMAP labels.
+    header("labels") { stringResource(if (account.kind.hasLabels) R.string.labels_of else R.string.folders_of, name) }
+    items(LabelTree.nodes(labels), key = { "label-${it.id}" }) { node ->
+        val choice = ListChoice.Listing(ListingKey(account.id, Mailbox.Label(node.label.id)))
+        var menu by remember { mutableStateOf(false) }
+        Box {
+            SidebarRow(
+                title = node.own,
+                onClick = { onList(choice) },
+                count = state.count(Mailbox.Label(node.label.id), account.id),
+                isSelected = list == choice,
+                onLongClick = { menu = true },
+            ) { Icon(NimbraIcon.Tag, Modifier.padding(start = (22 * node.depth).dp), tint = labelTint(node.tintIndex)) }
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                LabelMenu(node.label, account) {
+                    menu = false
+                    onEditLabel(it)
+                }
+            }
+        }
+    }
+}

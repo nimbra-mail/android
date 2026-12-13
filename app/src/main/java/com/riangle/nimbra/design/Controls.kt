@@ -76,11 +76,11 @@ fun LabelPill(name: String, modifier: Modifier = Modifier, dot: Color = NimbraTh
 
 /** An overline over a list's section ("TODAY"), read as a heading. */
 @Composable
-fun SectionHeader(title: String, modifier: Modifier = Modifier) {
+fun SectionHeader(title: String, modifier: Modifier = Modifier, color: Color = NimbraTheme.colors.textFaint) {
     Text(
         text = title.uppercase(),
         style = NimbraTextStyle.Overline.style,
-        color = NimbraTheme.colors.textFaint,
+        color = color,
         modifier = modifier.semantics { heading() },
     )
 }

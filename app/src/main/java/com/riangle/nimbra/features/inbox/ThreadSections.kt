@@ -37,6 +37,9 @@ fun LazyListScope.threadSections(
             SectionHeaderRow(group.title)
         }
         items(group.threads, key = { "${it.accountId}/${it.id}" }, contentType = { "row" }) { row ->
+            // Beside the thread (tablet, foldable): the thread shown there is highlighted.
+            val selection = LocalThreadSelection.current
+            val inset = LocalListInset.current
             val view = @androidx.compose.runtime.Composable {
                 ThreadRowView(
                     row = row,
@@ -45,6 +48,8 @@ fun LazyListScope.threadSections(
                     pill = pill?.invoke(row),
                     time = time?.invoke(row),
                     inDrafts = inDrafts,
+                    isSelected = selection?.let { it.selected == ThreadKey(accountOf(row), row.id) },
+                    inset = inset,
                 )
             }
             if (swipes == null) {
