@@ -117,8 +117,9 @@ class NotificationsTest {
         )
         model.checkForNewMail(canAsk = false)
         assertEquals(listOf("acct:i1:t1", "acct:i1:f1", "acct:i1:more"), notifier.shown.map { it.id })
-        // The same look and buttons as the inbox's.
-        assertEquals(MailNotification.thread(f1, "i1", sound = true), notifier.shown[1])
+        // The same look and buttons as the inbox's, marked as filed outside the inbox.
+        assertEquals(MailNotification.thread(f1, "i1", sound = true).copy(elsewhere = true), notifier.shown[1])
+        assertEquals(listOf(false, true, false), notifier.shown.map { it.elsewhere })
         assertTrue(notifier.shown[1].hasActions)
         assertEquals(NoteText.MoreNew(1), notifier.shown.last().body)
     }

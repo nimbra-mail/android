@@ -34,6 +34,12 @@ data class MailNotification(
     val sender: From? = null,
     /** The sender's picture as found ([com.riangle.nimbra.model.withPictures]); null shows the app's icon. */
     val picture: ByteArray? = null,
+    /**
+     * New mail filed in the user's own folders and labels, not the inbox
+     * (`newUnreadElsewhere`): it goes once read, trashed, spammed or deleted, never for not
+     * being in the inbox ([com.riangle.nimbra.model.withdrawReadNotifications]).
+     */
+    val elsewhere: Boolean = false,
 ) {
     /** Who a thread's notification is from, and what their mail earned for their picture. */
     data class From(val name: String, val address: String, val authenticity: Authenticity)
@@ -55,7 +61,8 @@ data class MailNotification(
          */
         fun newMail(result: SyncResult, account: String, muted: Boolean, sound: Boolean): List<MailNotification> {
             if (!result.notify || muted) return emptyList()
-            val notes = result.named.map { thread(it, account, sound) }
+            val filed = result.newUnreadElsewhere.toSet()
+            val notes = result.named.map { thread(it, account, sound).copy(elsewhere = it.id in filed) }
             if (result.moreNew == 0u) return notes
             return notes + MailNotification(
                 id = NotificationId.summary(account), account = account, thread = null,

@@ -155,6 +155,8 @@ class FakeNotifier : Notifier {
     val returns = mutableSetOf<String>()
     /** When each showed (long ago when not set). */
     val shownAt = mutableMapOf<String, Long>()
+    /** Delivered notifications of mail filed outside the inbox. */
+    val elsewhere = mutableSetOf<String>()
     var badge: Int? = null
 
     override suspend fun permission() = status
@@ -176,6 +178,7 @@ class FakeNotifier : Notifier {
         shown += notification
         delivered += notification.id
         if (notification.isReturn) returns += notification.id
+        if (notification.elsewhere) elsewhere += notification.id else elsewhere -= notification.id
     }
 
     override suspend fun pending() = pending.keys.toList()
@@ -184,7 +187,7 @@ class FakeNotifier : Notifier {
         this.pending.keys.removeAll(pending.toSet())
     }
 
-    override suspend fun delivered() = delivered.map { DeliveredNotification(it, shownAt[it] ?: 0L, it in returns) }
+    override suspend fun delivered() = delivered.map { DeliveredNotification(it, shownAt[it] ?: 0L, it in returns, isElsewhere = it in elsewhere) }
 
     override fun withdraw(delivered: Collection<String>) {
         this.delivered.removeAll(delivered.toSet())

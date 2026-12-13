@@ -252,17 +252,22 @@ internal suspend fun AppModel.withdrawNotifications(threads: Set<ThreadKey>) {
  * brought up to date, so a new reply to a thread read before is never taken for read. A
  * thread the inbox does not list is asked of the account: it goes once read, out of the
  * inbox or deleted, and stays while it is unread in the inbox further down, or when the
- * account cannot be asked. Snoozes' returns stay. Disk, and the network only for the threads
+ * account cannot be asked. New mail filed in the user's own folders and labels (Notify
+ * about: All folders) was never in the inbox: it goes once read, in Trash or Spam, or
+ * deleted, and stays while it is unread where it was filed. Snoozes' returns stay. Disk, and the network only for the threads
  * not listed.
  */
 internal suspend fun AppModel.withdrawReadNotifications() {
     val byAccount = mutableMapOf<String, MutableList<Pair<String, String>>>()
+    val filed = mutableSetOf<String>()
     for (note in upkeep.notifier.delivered()) {
         if (note.isReturn) continue
         val about = NotificationId.parse(note.id) ?: continue
         val thread = about.thread ?: continue
         val since = upkeep.inboxCurrentSince[about.account] ?: continue
-        if (note.postedAtMs < since) byAccount.getOrPut(about.account) { mutableListOf() } += note.id to thread
+        if (note.postedAtMs >= since) continue
+        byAccount.getOrPut(about.account) { mutableListOf() } += note.id to thread
+        if (note.isElsewhere) filed += note.id
     }
     val gone = mutableListOf<String>()
     val accounts = _state.value.accounts.map { it.id }.toSet()
@@ -283,8 +288,13 @@ internal suspend fun AppModel.withdrawReadNotifications() {
             }
         } ?: continue
         if (fresh.size != unlisted.size) continue
-        val settled = unlisted.zip(fresh).filter { (_, row) -> row == null || !(row.unread && "INBOX" in row.labels) }.map { it.first }.toSet()
-        gone += notes.filter { it.second in settled }.map { it.first }
+        val asked = unlisted.zip(fresh).toMap()
+        gone += notes.filter { (id, thread) ->
+            if (thread !in asked) return@filter false
+            val row = asked[thread] ?: return@filter true
+            if (id in filed) !row.unread || "TRASH" in row.labels || "SPAM" in row.labels
+            else !(row.unread && "INBOX" in row.labels)
+        }.map { it.first }
     }
     if (gone.isNotEmpty()) upkeep.notifier.withdraw(gone)
 }

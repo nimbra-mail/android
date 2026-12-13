@@ -1,8 +1,10 @@
 package com.riangle.nimbra.model
 
+import com.riangle.nimbra.background.MailNotification
 import com.riangle.nimbra.background.NotificationPermission
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.SyncResult
 import com.riangle.nimbra.core.ThreadPage
 import com.riangle.nimbra.core.ThreadRow
 import kotlinx.coroutines.test.TestScope
@@ -120,5 +122,49 @@ class ReadNotificationsTest {
         engine.base.cached[inbox] = listOf(FakeEngine.row("a", unread = false))
         model.withdrawReadNotificationsInBackground()
         assertTrue(notifier.delivered.isEmpty())
+    }
+
+    // Mail filed in the user's own folders and labels (Notify about: All folders)
+
+    @Test fun filedMailStaysWhileUnreadWhereItWasFiled() = runTest {
+        val (model, notifier, engine) = signedIn(listOf(FakeEngine.row("inbox", unread = true)), this)
+        notifier.delivered += listOf("acct:g1:filed", "acct:g1:inbox", "acct:g1:archived")
+        notifier.elsewhere += "acct:g1:filed"
+        engine.remote["g1"] = mapOf(
+            // Filed in a label of the user's own, unread: not in the inbox, still new.
+            "filed" to FakeEngine.row("filed", unread = true, labels = listOf("Receipts")),
+            // Inbox mail archived elsewhere goes, as before.
+            "archived" to FakeEngine.row("archived", unread = true, labels = emptyList()),
+        )
+        model.refresh(inbox)
+        model.withdrawReadNotifications()
+        assertEquals(setOf("acct:g1:filed", "acct:g1:inbox"), notifier.delivered)
+    }
+
+    @Test fun filedMailGoesOnceReadTrashedSpammedOrDeleted() = runTest {
+        val (model, notifier, engine) = signedIn(emptyList(), this)
+        val filed = listOf("acct:g1:read", "acct:g1:trashed", "acct:g1:spam", "acct:g1:deleted", "acct:g1:unread")
+        notifier.delivered += filed
+        notifier.elsewhere += filed
+        engine.remote["g1"] = mapOf(
+            "read" to FakeEngine.row("read", unread = false, labels = listOf("Receipts")),
+            "trashed" to FakeEngine.row("trashed", unread = true, labels = listOf("TRASH")),
+            "spam" to FakeEngine.row("spam", unread = true, labels = listOf("SPAM")),
+            "unread" to FakeEngine.row("unread", unread = true, labels = listOf("Receipts")),
+        )
+        model.refresh(inbox)
+        model.withdrawReadNotifications()
+        assertEquals(setOf("acct:g1:unread"), notifier.delivered)
+    }
+
+    @Test fun filedMailIsMarkedSoOnTheNotification() {
+        val result = SyncResult(
+            cursor = "c", changedThreads = listOf("t1", "f1"), newUnreadInbox = listOf("t1"),
+            named = listOf(FakeEngine.row("t1", unread = true), FakeEngine.row("f1", unread = true, labels = listOf("Receipts"))),
+            moreNew = 2u, notify = true, expired = false, newUnreadElsewhere = listOf("f1", "f2"),
+        )
+        val notes = MailNotification.newMail(result, "g1", muted = false, sound = false)
+        // The summary of the rest never is.
+        assertEquals(listOf(false, true, false), notes.map { it.elsewhere })
     }
 }

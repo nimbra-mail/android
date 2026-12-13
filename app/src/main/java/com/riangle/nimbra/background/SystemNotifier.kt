@@ -83,7 +83,12 @@ class SystemNotifier private constructor(private val context: Context, private v
             .setSilent(!notification.sound)
             .setNumber(badge)
             .setContentIntent(NotificationResponder.openIntent(context, notification))
-            .addExtras(android.os.Bundle().apply { putBoolean(RETURN, notification.isReturn) })
+            .addExtras(
+                android.os.Bundle().apply {
+                    putBoolean(RETURN, notification.isReturn)
+                    if (notification.elsewhere) putBoolean(ELSEWHERE, true)
+                },
+            )
         // The sender's picture beside it, as Messages and Mail show theirs.
         notification.picture?.let(::largeIcon)?.let { builder.setLargeIcon(it) }
         // The buttons chosen in Settings run without opening the app, after the device is
@@ -134,7 +139,10 @@ class SystemNotifier private constructor(private val context: Context, private v
     override suspend fun delivered(): List<DeliveredNotification> =
         context.getSystemService(NotificationManager::class.java).activeNotifications
             .filter { it.id == NOTE && NotificationId.parse(it.tag.orEmpty()) != null }
-            .map { DeliveredNotification(it.tag, it.postTime, it.notification.extras.getBoolean(RETURN)) }
+            .map {
+                val extras = it.notification.extras
+                DeliveredNotification(it.tag, it.postTime, extras.getBoolean(RETURN), isElsewhere = extras.getBoolean(ELSEWHERE))
+            }
 
     override fun withdraw(delivered: Collection<String>) {
         if (delivered.isEmpty()) return
@@ -182,6 +190,12 @@ class SystemNotifier private constructor(private val context: Context, private v
         /** Each account's summary's number, under the account's group as its tag. */
         private const val SUMMARY = 2
         private const val RETURN = "nimbra.return"
+
+        /**
+         * Set (true) on new mail filed in the user's own folders and labels (Notify about: All
+         * folders): it is not in the inbox, so it goes only once read, trashed, spammed or deleted.
+         */
+        private const val ELSEWHERE = "nimbra.elsewhere"
 
         @Volatile private var live: SystemNotifier? = null
 

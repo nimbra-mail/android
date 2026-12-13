@@ -16,6 +16,8 @@ data class DeliveredNotification(
     val postedAtMs: Long,
     /** A snooze's return: it stays when its thread is read, as the thread was snoozed read. */
     val isReturn: Boolean,
+    /** New mail filed outside the inbox ([MailNotification.elsewhere]). */
+    val isElsewhere: Boolean = false,
 )
 
 /**
