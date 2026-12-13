@@ -67,6 +67,8 @@ internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
     val page = engine(null) {
         if (mailbox == Mailbox.Inbox) it.allInboxes(perAccount) else it.everyMailbox(mailbox, perAccount)
     }
+    // Every account's inbox listed, or not: their first syncs are over.
+    if (mailbox == Mailbox.Inbox) firstSyncEndedEvery(page)
     if (page == null) {
         updateListing(key) { it.copy(isRefreshing = false) }
         return

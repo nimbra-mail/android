@@ -73,8 +73,18 @@ class SampleEngine(
     accounts: List<Account> = SampleData.accounts,
     /** The demo's offline state (`--ez offline true`): sends wait for the connection. */
     private val offline: Boolean = false,
+    /**
+     * The demo's first sync (`--ez firstSync true`): the inboxes start with nothing kept, and
+     * their first listing takes [firstSyncHoldMs].
+     */
+    firstSync: Boolean = false,
+    private val firstSyncHoldMs: Long = 8_000,
 ) : MailEngine by unsupportedEngine() {
     private val lock = Any()
+    /** The accounts whose inbox was listed (all of them, but in the first-sync demo). */
+    private val synced = if (firstSync) mutableSetOf() else accounts.map { it.id }.toMutableSet()
+    /** When the first-sync demo's first listing ends, once one started, in ms since 1970. */
+    private var firstSyncEnds: Long? = null
     private var accounts: List<Account> = accounts
     private val ids = accounts.map { it.id }.toSet()
     /** The inboxes' threads. */
@@ -193,8 +203,9 @@ class SampleEngine(
         val others = filed.filter { it.item.account.id == accountId }
         val everything = inboxes + moved + others.map { it.item }
         val threads: List<SampleData.Item> = when (mailbox) {
-            Mailbox.Inbox -> inboxes
-            is Mailbox.Split -> inboxes.filter { it.category == mailbox.category }
+            // The first-sync demo's inbox: nothing kept until it is listed.
+            Mailbox.Inbox -> if (accountId in synced) inboxes else emptyList()
+            is Mailbox.Split -> if (accountId !in synced) emptyList() else inboxes.filter { it.category == mailbox.category }
             Mailbox.Starred -> everything.filter { it.row.starred }
             Mailbox.Important -> inboxes.filter { it.category == SplitCategory.PRIMARY }
             Mailbox.Snoozed, Mailbox.Reminders -> snoozed
@@ -209,7 +220,24 @@ class SampleEngine(
         threads.map { labelling.row(accountId, it.row) }.sortedByDescending { it.timestampMs }
     }
 
-    override fun refreshMailbox(accountId: String, mailbox: Mailbox) = ThreadPage(cachedThreads(accountId, mailbox), null)
+    override fun refreshMailbox(accountId: String, mailbox: Mailbox): ThreadPage {
+        if (mailbox.isInboxLike) syncFirst(listOf(accountId))
+        return ThreadPage(cachedThreads(accountId, mailbox), null)
+    }
+
+    /**
+     * The first-sync demo: the first listing of [accountIds]' inboxes holds until
+     * [firstSyncHoldMs] after the first one started (they come down side by side), then keeps them.
+     */
+    private fun syncFirst(accountIds: List<String>) {
+        val ends = synchronized(lock) {
+            if (accountIds.all { it in synced }) return
+            firstSyncEnds ?: (System.currentTimeMillis() + firstSyncHoldMs).also { firstSyncEnds = it }
+        }
+        val wait = ends - System.currentTimeMillis()
+        if (wait > 0) Thread.sleep(wait)
+        synchronized(lock) { synced += accountIds }
+    }
 
     override fun loadMore(accountId: String, mailbox: Mailbox, page: String) = ThreadPage(emptyList(), null)
 
@@ -244,7 +272,10 @@ class SampleEngine(
         accounts().flatMap { account -> cachedThreads(account.id, Mailbox.Inbox).map { it.copy(accountId = account.id) } }
             .sortedByDescending { it.timestampMs }
 
-    override fun allInboxes(perAccount: UInt): AllInboxesPage = page(cachedAllInboxes())
+    override fun allInboxes(perAccount: UInt): AllInboxesPage {
+        syncFirst(accounts().map { it.id })
+        return page(cachedAllInboxes())
+    }
 
     override fun cachedEveryMailbox(mailbox: Mailbox): List<ThreadRow> {
         if (mailbox is Mailbox.Label) throw NimbraException.Invalid("Labels are each account's own.")
@@ -255,7 +286,10 @@ class SampleEngine(
             .sortedByDescending { it.timestampMs }
     }
 
-    override fun everyMailbox(mailbox: Mailbox, perAccount: UInt): AllInboxesPage = page(cachedEveryMailbox(mailbox))
+    override fun everyMailbox(mailbox: Mailbox, perAccount: UInt): AllInboxesPage {
+        if (mailbox is Mailbox.Split) syncFirst(accounts().map { it.id })
+        return page(cachedEveryMailbox(mailbox))
+    }
 
     // Reading
 

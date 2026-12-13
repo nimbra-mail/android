@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.app.AppTab
+import com.riangle.nimbra.app.FirstSyncHost
 import com.riangle.nimbra.app.ToastHost
 import com.riangle.nimbra.app.WindowShape
 import com.riangle.nimbra.app.keyboard.LocalMailKeys
@@ -351,9 +352,11 @@ private fun Detail(
     }
 }
 
-/** Notices (sending, undo) [above] the foot of the list's side, over the tab bar. */
+/** Notices (sending, undo, the first sync's card) [above] the foot of the list's side, over the tab bar. */
 @Composable
 private fun Toasts(model: AppModel, state: AppState, modifier: Modifier, above: Dp) {
+    // The first sync's card in the toast's place.
+    FirstSyncHost(state, modifier.navigationBarsPadding().padding(bottom = above))
     AnimatedContent(
         targetState = state.toast,
         modifier = modifier.navigationBarsPadding().padding(bottom = above),

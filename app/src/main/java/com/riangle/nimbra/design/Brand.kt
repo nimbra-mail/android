@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 
 /**
  * Nimbra's brand colors, which are not Figma variables (as `Design/BrandGradient.swift` and
@@ -19,6 +20,21 @@ object Brand {
         get() {
             val colors = NimbraTheme.colors
             return Brush.horizontalGradient(0f to colors.brandViolet, 0.55f to colors.brandOrchid, 1f to colors.brandRose)
+        }
+
+    /**
+     * A progress bar's moving fill (the first-sync card's), spanning the moving piece
+     * ([width] wide): the primary Button's gradient, or in Mono the text color, as the Mac's
+     * `bar_fill`.
+     */
+    fun barFill(colors: NimbraColors, width: Float): Brush =
+        if (colors.theme == ThemeColors.Mono) {
+            SolidColor(colors.textPrimary)
+        } else {
+            Brush.horizontalGradient(
+                0f to colors.brandViolet, 0.55f to colors.brandOrchid, 1f to colors.brandRose,
+                startX = 0f, endX = width,
+            )
         }
 
     /** Microsoft's four squares. */

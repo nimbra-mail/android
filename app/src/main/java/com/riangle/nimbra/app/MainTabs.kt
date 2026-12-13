@@ -242,12 +242,15 @@ fun MainTabs(model: AppModel, state: AppState) {
         // The toast (Undo) over the tab bar, or over a thread's action bar where it took the bar's
         // place; over the screen's foot where there is neither (Search).
         val overBar = showsBar || destination.isThread()
+        val noticeBottom = if (overBar) TabBarMeasures.bottomGap + TabBarMeasures.height + 12.dp else ToastGap
+        // The first sync's card where the toast floats, giving it the place while it shows.
+        FirstSyncHost(state, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = noticeBottom))
         AnimatedContent(
             targetState = state.toast,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
-                .padding(bottom = if (overBar) TabBarMeasures.bottomGap + TabBarMeasures.height + 12.dp else ToastGap),
+                .padding(bottom = noticeBottom),
             transitionSpec = {
                 (slideInVertically { it } + fadeIn(tween(250))) togetherWith (slideOutVertically { it } + fadeOut(tween(200)))
             },

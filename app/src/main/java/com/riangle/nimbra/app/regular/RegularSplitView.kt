@@ -41,6 +41,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
+import com.riangle.nimbra.app.FirstSyncHost
 import com.riangle.nimbra.app.ToastHost
 import com.riangle.nimbra.app.WindowShape
 import com.riangle.nimbra.app.keyboard.LocalMailKeys
@@ -227,7 +228,8 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
             sidebar(Modifier.statusBarsPadding().navigationBarsPadding().padding(8.dp))
         }
 
-        // Notices (sending, undo) at the foot of the screen.
+        // Notices (sending, undo) at the foot of the screen, and the first sync's card there.
+        FirstSyncHost(state, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 12.dp).widthIn(max = 480.dp))
         AnimatedContent(
             targetState = state.toast,
             modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 12.dp).widthIn(max = 480.dp),

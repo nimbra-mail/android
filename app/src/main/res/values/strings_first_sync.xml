@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The first-sync card over the tab bar (desktop: actions-menu-first-sync); %1$s is Gmail or Outlook -->
+    <string name="first_sync">Loading %1$s for the first time…</string>
+    <string name="first_sync_gmail" translatable="false">Gmail</string>
+    <string name="first_sync_outlook" translatable="false">Outlook</string>
+    <string name="first_sync_mail">Loading your mail for the first time…</string>
+</resources>

@@ -8,8 +8,8 @@ import com.riangle.nimbra.design.ThemeColors
 
 /**
  * What the app keeps on this phone beside the engine's preferences (iOS: its `@AppStorage`
- * keys): the theme and its colors, the Contacts switch, Anonymous usage counts, and where the
- * inbox was left (an account id and a category). Nothing about mail. [preferences] null keeps it all in memory (the tests and previews).
+ * keys): the theme and its colors, the Contacts switch, Anonymous usage counts, where the
+ * inbox was left (an account id and a category), and which accounts' inboxes were listed once. Nothing about mail. [preferences] null keeps it all in memory (the tests and previews).
  */
 class DeviceSettings(
     private val preferences: SharedPreferences? = null,
@@ -50,6 +50,14 @@ class DeviceSettings(
             put(preferences, PLACE_SPLIT, value?.split?.labelId)
         }
 
+    /**
+     * Whether an account's inbox was listed on this phone at least once: its first sync is
+     * over, and the first-sync card never shows for it again. Forgotten with the account.
+     */
+    fun loadedOnce(accountId: String): Boolean = flag(preferences, LOADED_ONCE + accountId, false)
+
+    fun setLoadedOnce(accountId: String, loaded: Boolean) = put(preferences, LOADED_ONCE + accountId, if (loaded) true else null)
+
     private fun string(key: String): String? = synchronized(memory) {
         preferences?.getString(key, null) ?: memory[key] as String?
     }
@@ -79,6 +87,8 @@ class DeviceSettings(
         private const val CONTACTS = "contacts"
         private const val PLACE_ACCOUNT = "place.account"
         private const val PLACE_SPLIT = "place.split"
+        /** Followed by the account id. */
+        private const val LOADED_ONCE = "loadedOnce."
 
         /** This phone's. The demo keeps its own, away from a real install's. */
         fun live(context: Context, demo: Boolean = false) = DeviceSettings(

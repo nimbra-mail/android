@@ -155,6 +155,11 @@ data class AppState(
     val contacts: ContactsState = ContactsState(),
     /** Each account's signatures as Settings last read them (iOS: `signatures`); none until read. */
     val signatures: Map<String, List<com.riangle.nimbra.core.SignatureInfo>> = emptyMap(),
+    /**
+     * Accounts whose inbox is coming down for the first time: nothing kept on the device, and
+     * never listed here (AppModelFirstSync). The card over the tab bar says so ([firstSync]).
+     */
+    val firstSyncing: Set<String> = emptySet(),
 ) {
     val account: Account? get() = accounts.firstOrNull { it.id == accountId }
 

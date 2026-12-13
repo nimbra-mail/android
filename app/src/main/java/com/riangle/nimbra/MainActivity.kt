@@ -282,8 +282,13 @@ class MainActivity : ComponentActivity() {
                     open = {
                         if (demo) {
                             val offline = intent.getBooleanExtra(OFFLINE, false)
+                            val firstSync = intent.getBooleanExtra(FIRST_SYNC, false)
                             EngineHost(
-                                if (zero) SampleEngine(items = emptyList(), offline = offline) else SampleEngine(offline = offline),
+                                if (zero) {
+                                    SampleEngine(items = emptyList(), offline = offline)
+                                } else {
+                                    SampleEngine(offline = offline, firstSync = firstSync)
+                                },
                                 OAuthConfig.bundled,
                                 functions = SampleEngine.functions,
                             )
@@ -296,6 +301,10 @@ class MainActivity : ComponentActivity() {
                     device = if (demo) {
                         // `--es contacts on|denied|failed`: the demo's Contacts as Settings shows it.
                         Device.live(context, demo = true).let { live ->
+                            // `--ez firstSync true`: no inbox was ever listed on this phone.
+                            if (intent.getBooleanExtra(FIRST_SYNC, false)) {
+                                SampleData.accounts.forEach { live.settings.setLoadedOnce(it.id, false) }
+                            }
                             val contacts = SampleContactSource.Demo.of(intent.getStringExtra(CONTACTS))
                             if (contacts != SampleContactSource.Demo.Off) live.settings.contactsOn = contacts.isOn
                             Device(live.settings, SampleContactSource(contacts), live.images)
@@ -323,6 +332,10 @@ class MainActivity : ComponentActivity() {
 
         /** `--ez offline true`: the sample engine is offline (debug builds). */
         const val OFFLINE = "offline"
+
+        /** `--ez firstSync true`: the sample inboxes start with nothing kept, and their first listing takes 8 s (debug builds). */
+        const val FIRST_SYNC = "firstSync"
+
         /** `--es settings appearance`: the page of Settings `present settings` opens on. */
         const val SETTINGS = "settings"
 

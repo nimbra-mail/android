@@ -25,6 +25,8 @@ internal suspend fun AppModel.loadInbox() {
     // The account or category shown changed: kept for the next launch (AppModelPlace).
     keepPlace()
     val key = _state.value.inboxKey ?: return
+    // An inbox with nothing kept and never listed: the first-sync card while it comes.
+    checkFirstSyncShown()
     if (key.isEveryAccount) {
         showEvery(key.mailbox)
     } else {
@@ -113,6 +115,7 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
     }
     if (fetched == null) {
         updateListing(key) { it.copy(isRefreshing = false) }
+        if (key.mailbox.isInboxLike) firstSyncEnded(key.accountId, succeeded = false)
         return
     }
     reached(key.accountId)
@@ -131,6 +134,7 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
             listings = state.listings + (key to fresh),
         )
     }
+    if (key.mailbox.isInboxLike) firstSyncEnded(key.accountId, succeeded = true)
     askAttachmentFlags(key)
 }
 
