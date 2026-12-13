@@ -11,6 +11,8 @@ import com.riangle.nimbra.model.FakeEngine.Companion.row
 import com.riangle.nimbra.model.ListingKey
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.addAccount
+import com.riangle.nimbra.model.beginSelecting
+import com.riangle.nimbra.model.isAllSelected
 import com.riangle.nimbra.model.refreshInbox
 import com.riangle.nimbra.model.setInboxMergesAccounts
 import kotlinx.coroutines.test.runTest
@@ -59,8 +61,10 @@ class MailCommandsTest {
     }
 
     @Test fun everyKeyIsOneCommandsAndTheHelperListsTheMenus() {
-        val keys = MailCommand.entries.flatMap { it.keys }
+        // Esc is Back's, and Cancel's while selecting: the one key two commands share.
+        val keys = MailCommand.entries.filter { it != MailCommand.CancelSelection }.flatMap { it.keys }
         assertEquals(keys.size, keys.toSet().size)
+        assertEquals(listOf(MailCommand.Back, MailCommand.CancelSelection), MailCommand.matching(MailKey(KeyEvent.KEYCODE_ESCAPE)))
         assertEquals(listOf(MailCommand.NewMessage), MailCommand.entries.filter { it.menu == MailMenu.File })
         assertFalse(MailCommand.Back.isListed)
     }
@@ -130,5 +134,27 @@ class MailCommandsTest {
         model.addAccount(AddAccountStart.Providers)
         assertFalse(MailCommands.run(MailCommand.NewMessage, model, keys))
         assertEquals(1, searched)
+    }
+
+    @Test fun whileSelectingEscCancelsAndCtrlASelectsAll() = runTest {
+        val engine = FakeEngine(listOf(gmail))
+        val inbox = ListingKey("g1", Mailbox.Inbox)
+        engine.cached[inbox] = listOf(row("a"), row("b"))
+        val model = model(engine, this).also { it.start() }
+        model.setInboxMergesAccounts(false)
+        model.refreshInbox()
+        val keys = MailKeys()
+        val selectAll = MailCommand.of(MailKey(KeyEvent.KEYCODE_A, command = true))
+        assertEquals(MailCommand.SelectAll, selectAll)
+        assertFalse(MailCommand.SelectAll.isListed || MailCommand.CancelSelection.isListed)
+        // Not selecting: the keys stay the system's.
+        assertFalse(MailCommands.run(MailCommand.SelectAll, model, keys))
+        assertFalse(MailCommands.run(MailCommand.CancelSelection, model, keys))
+
+        model.beginSelecting(inbox)
+        assertTrue(MailCommands.run(MailCommand.SelectAll, model, keys))
+        assertTrue(model.state.value.isAllSelected)
+        assertTrue(MailCommands.run(MailCommand.CancelSelection, model, keys))
+        assertNull(model.state.value.selection)
     }
 }

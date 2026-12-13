@@ -1,6 +1,8 @@
 package com.riangle.nimbra.features.inbox
 
 import com.riangle.nimbra.model.labelColor
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,6 +39,10 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.PullToCheckBox
 import com.riangle.nimbra.design.gap
 import com.riangle.nimbra.features.inboxzero.InboxZeroView
+import com.riangle.nimbra.features.selection.SelectionHeaderRow
+import com.riangle.nimbra.features.selection.SelectsThreads
+import com.riangle.nimbra.features.selection.rowSelecting
+import com.riangle.nimbra.model.isSelecting
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.InboxFilter
 import com.riangle.nimbra.model.InboxType
@@ -53,6 +59,10 @@ import com.riangle.nimbra.model.labelNames
  * In a column beside the thread (tablet, foldable), [bar] takes the phone's top bar's place,
  * [showsChips] is off where the sidebar lists the categories, and [showsInboxZero] is off
  * where the layout draws Inbox zero behind every column (iOS: InboxList).
+ *
+ * With [swipes], the list can select (its More's Select, a row's Select): the top bar gives way
+ * to Cancel, how many are picked and Select all (where the layout's [bar] does not draw its
+ * own), and rows pick instead of opening.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -83,6 +93,9 @@ fun InboxScreen(
     val threads = listing?.threads.orEmpty()
     val shown = state.inboxFilter.apply(threads)
     LaunchedEffect(reselections) { if (reselections > 0) list.animateScrollToItem(0) }
+    val selecting = swipes?.selecting
+    if (selecting != null) SelectsThreads(state, key, selecting)
+    val isSelecting = state.isSelecting(key)
     // Inbox zero fills the screen behind the bar and the chips; its words come down with the pull.
     val isZero = threads.isEmpty() && listing?.isFresh == true
     val pull = rememberPullToRefreshState()
@@ -92,17 +105,25 @@ fun InboxScreen(
         if (bar != null) {
             bar()
         } else {
-            InboxToolbar(
-                state = state,
-                onShowInbox = onShowInbox,
-                onSearch = onSearch,
-                onFilter = onFilter,
-                onAddAccount = onAddAccount,
-                onSettings = onSettings,
-                modifier = Modifier.padding(top = 6.dp),
-                titleLeads = titleLeads,
-                onMarkAllRead = onMarkAllRead,
-            )
+            Crossfade(isSelecting && selecting != null, animationSpec = tween(250), label = "bar") { selectingNow ->
+                if (selectingNow && selecting != null) {
+                    // Selection: Cancel, how many, Select all.
+                    SelectionHeaderRow(state, selecting, Modifier.padding(top = 6.dp))
+                } else {
+                    InboxToolbar(
+                        state = state,
+                        onShowInbox = onShowInbox,
+                        onSearch = onSearch,
+                        onFilter = onFilter,
+                        onAddAccount = onAddAccount,
+                        onSettings = onSettings,
+                        modifier = Modifier.padding(top = 6.dp),
+                        titleLeads = titleLeads,
+                        onMarkAllRead = onMarkAllRead,
+                        onSelect = if (selecting != null && key != null && shown.isNotEmpty()) ({ selecting.begin(key, null) }) else null,
+                    )
+                }
+            }
         }
         PullToCheckBox(onCheck = onRefresh, modifier = Modifier.weight(1f), state = pull) {
             LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = bottomInset)) {
@@ -132,8 +153,14 @@ fun InboxScreen(
                             labelColors = state::labelColor,
                             swipes = swipes,
                             // The Mac's row menu on a long press (iOS: ThreadRowMenu).
-                            menu = swipes?.let { swipes -> { row, thread -> rowMenuItems(state, row, thread, Mailbox.Inbox, swipes.menu) } },
+                            menu = swipes?.let { swipes ->
+                                { row, thread ->
+                                    val select = key?.let { key -> { swipes.selecting.begin(key, thread) } }
+                                    rowMenuItems(state, row, thread, Mailbox.Inbox, swipes.menu, select)
+                                }
+                            },
                             accountOf = { row -> row.accountId ?: key?.accountId.orEmpty() },
+                            selecting = state.rowSelecting(key, selecting),
                         )
                         if (listing?.nextPage != null) {
                             item(key = "more") {

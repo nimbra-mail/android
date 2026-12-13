@@ -17,6 +17,7 @@ import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.engine.OAuthProvider
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -109,6 +110,8 @@ data class AppState(
     val readerImagesFlipped: Set<ThreadKey> = emptySet(),
     /** The toast over the tab bar or the thread's action bar (Undo). */
     val toast: Toast? = null,
+    /** Threads picked in a list to act on together, while selecting (AppModelSelection). */
+    val selection: ThreadSelection? = null,
     /** The last engine call could not reach a server. Cleared by the next that does. */
     val isOffline: Boolean = false,
     /** Whether the device has a network, as Android says (`followNetwork`); true until it says otherwise. */
@@ -303,6 +306,18 @@ class AppModel(
     internal var readingSleep: suspend (Long) -> Unit = { delay(it) }
     /** How long a toast's own wait sleeps; a test's own. */
     internal var toastSleep: suspend (Long) -> Unit = { delay(it) }
+    // Many conversations at once (AppModelBulkActions); read and written on the main thread.
+
+    /** Actions on many conversations, one after another: the last one started. */
+    internal var bulkTail: Job? = null
+    /** Those running or waiting their turn, by id, and those asked to stop. */
+    internal val bulkRuns = mutableMapOf<Long, Deferred<BulkResult>>()
+    internal val bulkStops = mutableSetOf<Long>()
+    /** Those whose Undo was tapped while they ran: undone as soon as they stop. */
+    internal val bulkUndoAsked = mutableSetOf<Long>()
+    /** Threads sent to the server in one call, at most (the engine's advice: a few hundred). */
+    internal var bulkBatchSize = 100
+
     /** Whether TalkBack (or another screen reader) is on: toasts with Undo stay longer. */
     var screenReaderOn: () -> Boolean = { false }
 

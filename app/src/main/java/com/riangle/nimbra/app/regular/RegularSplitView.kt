@@ -65,6 +65,8 @@ import com.riangle.nimbra.model.refreshMailbox
 import com.riangle.nimbra.model.setInboxMergesAccounts
 import com.riangle.nimbra.model.threadKeys
 import com.riangle.nimbra.model.undoToast
+import com.riangle.nimbra.features.selection.SelectionActionBarHeight
+import com.riangle.nimbra.model.cancelToast
 
 /**
  * The tablet's layout (the regular width, `AppLayout.Regular`; iOS: RegularSplitView): the
@@ -238,15 +240,17 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
         }
 
         // Notices (sending, undo) at the foot of the screen, and the first sync's card there.
-        FirstSyncHost(state, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 12.dp).widthIn(max = 480.dp))
+        // Over the selection's actions at the list's foot while selecting.
+        val noticeBottom = if (state.selection != null) 12.dp + SelectionActionBarHeight + 8.dp else 12.dp
+        FirstSyncHost(state, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = noticeBottom).widthIn(max = 480.dp))
         AnimatedContent(
             targetState = state.toast,
-            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 12.dp).widthIn(max = 480.dp),
+            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = noticeBottom).widthIn(max = 480.dp),
             transitionSpec = { (slideInVertically { it } + fadeIn(tween(250))) togetherWith (slideOutVertically { it } + fadeOut(tween(200))) },
             contentKey = { it?.id },
             label = "toast",
         ) { toast ->
-            if (toast != null) ToastHost(toast = toast, onUndo = { model.undoToast() })
+            if (toast != null) ToastHost(toast = toast, onUndo = { model.undoToast() }, onCancel = { model.cancelToast() })
         }
 
         // Search over the whole screen, a found thread over it.

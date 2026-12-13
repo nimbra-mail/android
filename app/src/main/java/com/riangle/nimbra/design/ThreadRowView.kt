@@ -1,5 +1,11 @@
 package com.riangle.nimbra.design
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,11 +21,17 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.PointerInputScope
+import androidx.compose.ui.input.pointer.isShiftPressed
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
@@ -70,6 +82,11 @@ data class RowPill(val name: String, val dot: Color, val icon: NimbraIcon? = nul
  * In a list beside the thread (tablet, foldable), [isSelected] says whether it is the thread
  * shown there: that one sits on a rounded surface/selected, [inset] in from the list's sides
  * (Figma: iOS/Thread Row · Selected), selected as its state too. Null on the phone.
+ *
+ * While threads are being selected, [check] says whether this one is: its [SelectionCheck]
+ * shows before the avatar, and a picked row sits on the same surface, selected as its state;
+ * null otherwise. Shift held as it is clicked (a tablet's mouse or keyboard) runs
+ * [onShiftClick] instead of [onClick], when given.
  */
 @Composable
 fun ThreadRowView(
@@ -85,6 +102,8 @@ fun ThreadRowView(
     ownCopies: Boolean = false,
     onLongClick: (() -> Unit)? = null,
     actions: List<CustomAccessibilityAction> = emptyList(),
+    check: Boolean? = null,
+    onShiftClick: (() -> Unit)? = null,
 ) {
     val colors = NimbraTheme.colors
     val unreadText = stringResource(R.string.unread)
@@ -98,6 +117,10 @@ fun ThreadRowView(
     val unnamedDraft = inDrafts && !row.namesSomeone(words)
     val sender = row.shownSender(inDrafts, words)
     val highlight = RoundedCornerShape(16.dp)
+    // Picked while selecting, else the thread shown beside the list.
+    val selectedNow = check ?: isSelected
+    // Whether Shift was held as the row was last pressed (a click says nothing of it).
+    val shift = remember { ShiftHeld() }
     Box(
         Modifier
             .fillMaxWidth()
@@ -105,13 +128,17 @@ fun ThreadRowView(
             .padding(horizontal = inset)
             // The phone's rows keep their square press.
             .then(
-                if (isSelected == null) Modifier
-                else Modifier.clip(highlight).background(if (isSelected) colors.surfaceSelected else Color.Transparent, highlight),
+                if (selectedNow == null) Modifier
+                else Modifier.clip(highlight).background(if (selectedNow) colors.surfaceSelected else Color.Transparent, highlight),
             )
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .then(if (onShiftClick == null) Modifier else Modifier.pointerInput(Unit) { shift.follow(this) })
+            .combinedClickable(
+                onClick = { if (shift.held && onShiftClick != null) onShiftClick() else onClick() },
+                onLongClick = onLongClick,
+            )
             .semantics(mergeDescendants = true) {
                 if (row.unread) stateDescription = unreadText
-                if (isSelected != null) selected = isSelected
+                if (selectedNow != null) selected = selectedNow
                 if (actions.isNotEmpty()) customActions = actions
             },
     ) {
@@ -119,6 +146,14 @@ fun ThreadRowView(
             Box(Modifier.offset(x = 7.dp, y = 29.dp).size(7.dp).background(colors.accent, CircleShape))
         }
         Row(Modifier.padding(horizontal = 20.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            AnimatedVisibility(
+                visible = check != null,
+                enter = expandHorizontally(tween(200), expandFrom = Alignment.Start) + fadeIn(tween(200)),
+                exit = shrinkHorizontally(tween(200), shrinkTowards = Alignment.Start) + fadeOut(tween(150)),
+            ) {
+                // Centred on the avatar beside it.
+                SelectionCheck(check == true, Modifier.padding(top = (AvatarSize - SelectionCheckSize) / 2))
+            }
             SenderAvatar(name = sender, address = row.senderAddress.orEmpty(), authenticity = row.authenticity, ownCopy = ownCopies)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -173,6 +208,22 @@ fun ThreadRowView(
                     }
                 }
             }
+        }
+    }
+}
+
+/** The avatar's size beside the check. */
+private val AvatarSize = 40.dp
+
+/** Follows the presses on a row, keeping whether Shift was held at the last one. */
+private class ShiftHeld {
+    var held = false
+        private set
+
+    suspend fun follow(scope: PointerInputScope) = scope.awaitPointerEventScope {
+        while (true) {
+            val event = awaitPointerEvent(PointerEventPass.Initial)
+            if (event.type == PointerEventType.Press) held = event.keyboardModifiers.isShiftPressed
         }
     }
 }

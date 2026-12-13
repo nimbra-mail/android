@@ -21,6 +21,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
@@ -34,6 +35,10 @@ import com.riangle.nimbra.design.labelTint
 import com.riangle.nimbra.features.mailboxes.MailboxRow
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.BulkAction
+import com.riangle.nimbra.model.endSelecting
+import com.riangle.nimbra.model.restoringAction
+import com.riangle.nimbra.model.runBulk
 import com.riangle.nimbra.model.LabelEdit
 import com.riangle.nimbra.model.LabelRequest
 import com.riangle.nimbra.model.displayName
@@ -55,6 +60,11 @@ import kotlinx.coroutines.launch
  * The thread's More menu opens it with a [LabelRequest] (Label, or Move to) and puts it away
  * with [onDismiss]. Move to offers Inbox where the thread is not in one, when
  * [onMoveToInbox] is given (the thread's own action).
+ *
+ * For a selection ([LabelRequest.isMany]), the check is on the labels all of them have, and a
+ * tap puts the label on all of them (or takes it off all) as one job (AppModelBulkActions);
+ * Move to moves them all, and offers Inbox from Done, Spam and Trash (the way back the engine
+ * has for many).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -71,12 +81,20 @@ fun LabelsSheet(
     var labelEdit by remember { mutableStateOf<LabelEdit?>(null) }
     val key = request.thread
     val labels = state.labels(key.accountId)
-    val applied = state.labelIds(key)
+    // The labels every thread asked about has.
+    val applied = request.threads.drop(1).fold(state.labelIds(key)) { all, thread -> all intersect state.labelIds(thread) }
     val account = state.account(key.accountId)
     val hasLabels = account?.kind?.hasLabels ?: true
     val isMove = request.mode == LabelRequest.Mode.Move
-    // Move to offers the inbox where the thread is not in it (Done, Spam, Trash, a label).
-    val showsInbox = isMove && onMoveToInbox != null && !state.source(key).isInboxLike
+    val source = state.source(key)
+    // Move to offers the inbox where the thread is not in it (Done, Spam, Trash, a label); a
+    // selection, from Done, Spam and Trash.
+    val showsInbox = isMove && onMoveToInbox != null && !source.isInboxLike && (!request.isMany || source.restoringAction != null)
+    fun runOnAll(action: BulkAction) {
+        val threads = request.threads
+        model.endSelecting()
+        model.work.launch { model.runBulk(action, threads) }
+    }
     val close: (() -> Unit) -> Unit = { then -> scope.launch { sheet.hide() }.invokeOnCompletion { onDismiss(); then() } }
 
     ModalBottomSheet(
@@ -95,7 +113,12 @@ fun LabelsSheet(
         ) {
             NavTitle(
                 stringResource(if (isMove) R.string.move_to else R.string.labels_title),
-                subtitle = state.thread(key)?.let { shownSubject(it.subject, stringResource(R.string.untitled)) },
+                // The subject, or how many are picked.
+                subtitle = if (request.isMany) {
+                    pluralStringResource(R.plurals.conversations_count, request.threads.size, request.threads.size)
+                } else {
+                    state.thread(key)?.let { shownSubject(it.subject, stringResource(R.string.untitled)) }
+                },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(vertical = 4.dp).align(Alignment.CenterHorizontally),
             )
             if (labels.isNotEmpty() || showsInbox) {
@@ -104,7 +127,15 @@ fun LabelsSheet(
                         MailboxRow(
                             icon = NimbraIcon.Inbox,
                             title = stringResource(R.string.inbox),
-                            onClick = { close { onMoveToInbox() } },
+                            onClick = {
+                                close {
+                                    val restoring = source.restoringAction
+                                    when {
+                                        !request.isMany -> onMoveToInbox()
+                                        restoring != null -> runOnAll(BulkAction.Restore(restoring, source))
+                                    }
+                                }
+                            },
                             divider = false,
                             iconColor = colors.accent,
                         )
@@ -113,10 +144,14 @@ fun LabelsSheet(
                         LabelRow(
                             label.name,
                             onClick = {
-                                if (isMove) {
-                                    close { model.moveToLabel(key, label) }
-                                } else {
-                                    model.toggleLabelOn(label, key)
+                                when {
+                                    isMove && request.isMany -> close { runOnAll(BulkAction.Move(label, leavesInbox = source.isInboxLike)) }
+                                    isMove -> close { model.moveToLabel(key, label) }
+                                    request.isMany -> {
+                                        val on = label.id in applied
+                                        close { runOnAll(if (on) BulkAction.Unlabel(label) else BulkAction.Label(label)) }
+                                    }
+                                    else -> model.toggleLabelOn(label, key)
                                 }
                             },
                             tint = labelTint(label),
@@ -138,7 +173,8 @@ fun LabelsSheet(
                 MailboxRow(
                     icon = NimbraIcon.Plus,
                     title = stringResource(if (hasLabels) R.string.new_label else R.string.new_folder),
-                    onClick = { labelEdit = LabelEdit.New(key.accountId, thread = key) },
+                    // For a selection, it is made; a tap on it then puts it on them all.
+                    onClick = { labelEdit = LabelEdit.New(key.accountId, thread = if (request.isMany) null else key) },
                     divider = false,
                     iconColor = colors.accent,
                     titleColor = colors.accent,

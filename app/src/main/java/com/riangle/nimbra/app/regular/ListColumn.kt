@@ -1,6 +1,14 @@
 package com.riangle.nimbra.app.regular
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -44,6 +52,14 @@ import com.riangle.nimbra.features.inbox.ThreadSelection
 import com.riangle.nimbra.features.inbox.ThreadSwipes
 import com.riangle.nimbra.features.inbox.connectionOverline
 import com.riangle.nimbra.features.labels.LabelEditing
+import com.riangle.nimbra.features.selection.CancelSelectionButton
+import com.riangle.nimbra.features.selection.ListSelecting
+import com.riangle.nimbra.features.selection.SelectAllButton
+import com.riangle.nimbra.features.selection.SelectionActionBar
+import com.riangle.nimbra.features.selection.SelectionActionBarHeight
+import com.riangle.nimbra.features.selection.selectionTitle
+import com.riangle.nimbra.model.isSelecting
+import com.riangle.nimbra.model.selectableThreads
 import com.riangle.nimbra.features.mailboxes.EmptyBinDialogs
 import com.riangle.nimbra.features.mailboxes.MailboxListScreen
 import com.riangle.nimbra.features.mailboxes.listSubtitle
@@ -75,6 +91,9 @@ import com.riangle.nimbra.model.threadKeys
  *
  * [isSidebarHidden]: the bar has the sidebar button ([onShowSidebar]), and the inbox its
  * chips. [isInboxZero]: nothing to list, the sky behind the columns shows through.
+ *
+ * Selecting in the list (More's Select, a row's Select), the bar has how many are picked,
+ * Select all and Cancel, and the selection's actions float over the column's foot.
  */
 @Composable
 fun ListColumn(
@@ -90,13 +109,20 @@ fun ListColumn(
     modifier: Modifier = Modifier,
 ) {
     val rows = rememberLazyListState()
-    val bar = @Composable { Bar(model, state, list, isSidebarHidden, onShowSidebar) }
-    FollowsSelectedThread(rows, state.threadKeys(list), selection)
     // The list in front: an opened thread's neighbours are read ahead from it first.
     val shown = when (list) {
         ListChoice.Inbox -> state.inboxKey
         is ListChoice.Listing -> list.key
     }
+    val selecting = state.isSelecting(shown)
+    val bar = @Composable {
+        Crossfade(selecting, animationSpec = tween(250), label = "bar") { selectingNow ->
+            if (selectingNow) SelectingBar(state, swipes.selecting) else Bar(model, state, list, isSidebarHidden, onShowSidebar, swipes.selecting)
+        }
+    }
+    // Clear of the selection's actions at the foot.
+    val bottomInset = if (selecting) 24.dp + SelectionActionBarHeight + 8.dp else 24.dp
+    FollowsSelectedThread(rows, state.threadKeys(list), selection)
     LaunchedEffect(shown) { model.listShown(shown) }
     Box(modifier) {
         // Rows pick the thread beside the list, highlighted, 8 dp in from the column's sides.
@@ -104,7 +130,7 @@ fun ListColumn(
             when (list) {
                 ListChoice.Inbox -> InboxScreen(
                     state = state,
-                    bottomInset = 24.dp,
+                    bottomInset = bottomInset,
                     reselections = 0,
                     onShowInbox = {},
                     onSearch = {},
@@ -124,7 +150,7 @@ fun ListColumn(
                     MailboxListScreen(
                         state = state,
                         key = key,
-                        bottomInset = 24.dp,
+                        bottomInset = bottomInset,
                         onShow = { model.showListing(key) },
                         onRefresh = { model.refreshCountingNew(key) },
                         onLoadMore = { model.loadMoreMailbox(key) },
@@ -145,6 +171,39 @@ fun ListColumn(
                 }
             }
         }
+        // Selection: the actions over the list's foot (no tabs beside a thread).
+        AnimatedVisibility(
+            visible = selecting,
+            modifier = Modifier.align(Alignment.BottomCenter),
+            enter = slideInVertically { it * 2 } + fadeIn(tween(250)),
+            exit = slideOutVertically { it * 2 } + fadeOut(tween(250)),
+        ) {
+            SelectionActionBar(state, swipes.selecting, Modifier.navigationBarsPadding().padding(start = 8.dp, end = 8.dp, bottom = 8.dp))
+        }
+    }
+}
+
+/** The list's bar while selecting: how many are picked, Select all and Cancel. */
+@Composable
+private fun SelectingBar(state: AppState, selecting: ListSelecting) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(start = 20.dp, end = 12.dp, top = 6.dp, bottom = 8.dp)
+            .height(FloatingChrome.itemSize),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            selectionTitle(state),
+            style = NimbraTextStyle.Headline.style,
+            color = NimbraTheme.colors.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).semantics { heading() },
+        )
+        SelectAllButton(state, selecting)
+        CancelSelectionButton(selecting)
     }
 }
 
@@ -153,7 +212,7 @@ fun ListColumn(
  * Compose, its buttons' centres level with the thread's bar beside it.
  */
 @Composable
-private fun Bar(model: AppModel, state: AppState, list: ListChoice, isSidebarHidden: Boolean, onShowSidebar: () -> Unit) {
+private fun Bar(model: AppModel, state: AppState, list: ListChoice, isSidebarHidden: Boolean, onShowSidebar: () -> Unit, selecting: ListSelecting) {
     val colors = NimbraTheme.colors
     val connection = if (list == ListChoice.Inbox) connectionOverline(state) else null
     val title = when (list) {
@@ -185,19 +244,35 @@ private fun Bar(model: AppModel, state: AppState, list: ListChoice, isSidebarHid
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        More(model, state, list)
+        More(model, state, list, selecting)
         ComposeButton(stringResource(R.string.compose), { model.startCompose() }, size = FloatingChrome.itemSize)
     }
 }
 
-/** More: the inbox's Show (All or Unread, as its filter was) and Mark all as read; another list's Mark all as read. */
+/**
+ * More: Select (a list with threads), the inbox's Show (All or Unread, as its filter was) and
+ * Mark all as read; another list's Mark all as read.
+ */
 @Composable
-private fun More(model: AppModel, state: AppState, list: ListChoice) {
+private fun More(model: AppModel, state: AppState, list: ListChoice, selecting: ListSelecting) {
+    val key = when (list) {
+        ListChoice.Inbox -> state.inboxKey
+        is ListChoice.Listing -> list.key
+    }
     val colors = NimbraTheme.colors
     var open by remember { mutableStateOf(false) }
     Box {
         GlassIconButton(NimbraIcon.More, stringResource(R.string.more), { open = true })
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = colors.surfaceRaised) {
+            if (key != null && state.selectableThreads(key).isNotEmpty()) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.select), style = NimbraTextStyle.Body.style) },
+                    onClick = {
+                        open = false
+                        selecting.begin(key, null)
+                    },
+                )
+            }
             if (list == ListChoice.Inbox) {
                 Text(
                     stringResource(R.string.show),

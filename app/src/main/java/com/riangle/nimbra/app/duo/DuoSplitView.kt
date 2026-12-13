@@ -56,6 +56,9 @@ import com.riangle.nimbra.features.inbox.LocalThreadSelection
 import com.riangle.nimbra.features.inbox.ThreadSelection
 import com.riangle.nimbra.features.inbox.ThreadSwipes
 import com.riangle.nimbra.features.inbox.threadSwipes
+import com.riangle.nimbra.features.selection.SelectionActionBar
+import com.riangle.nimbra.features.selection.SelectionActionBarHeight
+import com.riangle.nimbra.model.isSelecting
 import com.riangle.nimbra.features.inboxzero.InboxZeroLayout
 import com.riangle.nimbra.features.inboxzero.InboxZeroView
 import com.riangle.nimbra.features.labels.LabelEditing
@@ -97,6 +100,7 @@ import com.riangle.nimbra.model.showListing
 import com.riangle.nimbra.model.showMailboxes
 import com.riangle.nimbra.model.startCompose
 import com.riangle.nimbra.model.undoToast
+import com.riangle.nimbra.model.cancelToast
 
 /**
  * A foldable's open screen, and any window from 600 to 900 dp wide (iOS: DuoSplitView, the
@@ -187,14 +191,28 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
                         onSearch = { searching = true },
                     )
                     Toasts(model, state, Modifier.align(Alignment.BottomCenter), above = TabBarMeasures.height + TabBarMeasures.bottomGap + 12.dp)
-                    TabBar(
-                        items = AppTab.entries.map { TabBarItem(it.icon, stringResource(it.title)) },
-                        selected = tab.ordinal,
-                        onSelect = { tab = AppTab.entries[it] },
-                        composeLabel = stringResource(R.string.compose),
-                        onCompose = { model.startCompose() },
-                        modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = TabBarMeasures.bottomGap),
-                    )
+                    // Selecting in the Inbox: the selection's actions take the tab bar's place.
+                    val selectingInbox = tab == AppTab.Inbox && state.isSelecting(state.inboxKey)
+                    SlidingBar(!selectingInbox, Modifier.align(Alignment.BottomCenter)) {
+                        TabBar(
+                            items = AppTab.entries.map { TabBarItem(it.icon, stringResource(it.title)) },
+                            selected = tab.ordinal,
+                            onSelect = { tab = AppTab.entries[it] },
+                            composeLabel = stringResource(R.string.compose),
+                            onCompose = { model.startCompose() },
+                            modifier = Modifier.navigationBarsPadding().padding(bottom = TabBarMeasures.bottomGap),
+                        )
+                    }
+                    SlidingBar(selectingInbox, Modifier.align(Alignment.BottomCenter)) {
+                        SelectionActionBar(
+                            state = state,
+                            selecting = swipes.selecting,
+                            isCompact = posture == DuoPosture.Portrait,
+                            modifier = Modifier
+                                .navigationBarsPadding()
+                                .padding(start = 8.dp, end = 8.dp, bottom = TabBarMeasures.bottomGap + (TabBarMeasures.height - SelectionActionBarHeight) / 2),
+                        )
+                    }
                 }
                 // The line between the list and the thread (Figma: Divider, border/subtle),
                 // as wide as the hinge; none across Inbox zero's sky.
@@ -202,6 +220,11 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
                 Box(Modifier.weight(1f).fillMaxHeight()) {
                     Detail(model, state, tab, selection, mailbox, pushed, swipes, sidebarButton, isInboxZero,
                         onSelect = { selection = it }, onPush = { pushed = it }, onMailbox = { mailbox = it })
+                    // Selecting in the list on this side (Mailboxes): its actions over the list's foot.
+                    val detailList = if (tab == AppTab.Mailboxes && pushed == null) mailbox ?: state.inboxKey else null
+                    SlidingBar(state.isSelecting(detailList), Modifier.align(Alignment.BottomCenter)) {
+                        SelectionActionBar(state, swipes.selecting, Modifier.navigationBarsPadding().padding(start = 8.dp, end = 8.dp, bottom = 8.dp))
+                    }
                 }
             }
         }
@@ -375,8 +398,19 @@ private fun Toasts(model: AppModel, state: AppState, modifier: Modifier, above: 
         contentKey = { it?.id },
         label = "toast",
     ) { toast ->
-        if (toast != null) ToastHost(toast = toast, onUndo = { model.undoToast() })
+        if (toast != null) ToastHost(toast = toast, onUndo = { model.undoToast() }, onCancel = { model.cancelToast() })
     }
+}
+
+/** A bar at a side's foot that slides up into view and back down out of it (the tab bar, the selection's actions). */
+@Composable
+private fun SlidingBar(visible: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter = slideInVertically { it * 2 } + fadeIn(),
+        exit = slideOutVertically { it * 2 } + fadeOut(),
+    ) { content() }
 }
 
 /** The thread alone's text width (Figma: 03 · Thread · Open, Content 560). */

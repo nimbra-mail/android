@@ -38,6 +38,10 @@ import androidx.compose.ui.unit.dp
  * offline), a sentence in Subhead Medium and at most one action ([action], Undo), a 44 dp target
  * in the accent. While its action has a time ([countdown], Undo send's window in ms since 1970),
  * a bar along its foot runs out with it. TalkBack reads it as it comes.
+ *
+ * While an action on many conversations goes out, a [ProgressRing] takes the glyph's place
+ * ([progress], 0 to 1), and [cancel] (Cancel) stands before Undo, quieter than it (Figma:
+ * Action queue · Toast).
  */
 @Composable
 fun ToastView(
@@ -48,6 +52,9 @@ fun ToastView(
     action: String? = null,
     onAction: () -> Unit = {},
     countdown: LongRange? = null,
+    cancel: String? = null,
+    onCancel: () -> Unit = {},
+    progress: Float? = null,
 ) {
     Box(
         modifier
@@ -55,7 +62,7 @@ fun ToastView(
             .glass(CircleShape)
             .semantics { liveRegion = LiveRegionMode.Polite },
     ) {
-        ToastRow(icon, text, iconTint, action, onAction)
+        ToastRow(icon, text, iconTint, action, onAction, cancel, onCancel, progress)
         // As wide as the toast, never widening it.
         if (countdown != null) {
             Box(Modifier.matchParentSize(), contentAlignment = Alignment.BottomStart) { CountdownBar(countdown) }
@@ -64,22 +71,50 @@ fun ToastView(
 }
 
 @Composable
-private fun ToastRow(icon: NimbraIcon, text: String, iconTint: Color, action: String?, onAction: () -> Unit) {
+private fun ToastRow(
+    icon: NimbraIcon,
+    text: String,
+    iconTint: Color,
+    action: String?,
+    onAction: () -> Unit,
+    cancel: String?,
+    onCancel: () -> Unit,
+    progress: Float?,
+) {
     val colors = NimbraTheme.colors
     Row(
         Modifier
             .heightIn(min = 56.dp)
-            .padding(start = 18.dp, end = if (action == null) 18.dp else 6.dp, top = 6.dp, bottom = 6.dp),
+            .padding(start = 18.dp, end = if (action == null && cancel == null) 18.dp else 6.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Icon(icon, size = 18.dp, tint = iconTint)
+        if (progress != null) {
+            // An action on many conversations, going out: how much has.
+            ProgressRing(progress, size = 18.dp)
+        } else {
+            Icon(icon, size = 18.dp, tint = iconTint)
+        }
         Text(
             text,
             style = NimbraTextStyle.SubheadMedium.style,
             color = colors.textPrimary,
             modifier = Modifier.weight(1f, fill = false).padding(vertical = 12.dp),
         )
+        if (cancel != null) {
+            // Cancel, quieter than Undo beside it.
+            Text(
+                cancel,
+                style = NimbraTextStyle.SubheadMedium.style,
+                color = colors.textSecondary,
+                maxLines = 1,
+                modifier = Modifier
+                    .heightIn(min = 44.dp)
+                    .clip(CircleShape)
+                    .clickable(role = Role.Button, onClick = onCancel)
+                    .padding(horizontal = 12.dp, vertical = 12.dp),
+            )
+        }
         if (action != null) {
             Text(
                 action,

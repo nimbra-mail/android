@@ -70,9 +70,18 @@ data class RowMenuItem(
  * Label… (accounts with labels) and Move to…; then Move to trash (Delete forever in Trash) and
  * Report spam (not in Spam or Trash); then Find related (mail from the other person, all mail
  * with them, mail with the subject: each one the thread has what it needs for); then Open in
- * Gmail for a Gmail account's thread.
+ * Gmail for a Gmail account's thread. Where the list can select, Select comes first, picking
+ * the row ([select]).
  */
-fun rowMenuItems(state: AppState, row: ThreadRow, key: ThreadKey, mailbox: Mailbox, actions: ThreadRowActions): List<RowMenuItem> = buildList {
+fun rowMenuItems(
+    state: AppState,
+    row: ThreadRow,
+    key: ThreadKey,
+    mailbox: Mailbox,
+    actions: ThreadRowActions,
+    select: (() -> Unit)? = null,
+): List<RowMenuItem> = buildList {
+    if (select != null) add(RowMenuItem(R.string.select, -1, run = select))
     if (row.unread) {
         add(RowMenuItem(R.string.mark_as_read, 0) { actions.markRead(key) })
     } else {

@@ -48,6 +48,9 @@ import com.riangle.nimbra.design.TabBarItem
 import com.riangle.nimbra.design.TabBarMeasures
 import com.riangle.nimbra.features.inbox.InboxScreen
 import com.riangle.nimbra.features.inbox.threadSwipes
+import com.riangle.nimbra.features.selection.SelectionActionBar
+import com.riangle.nimbra.features.selection.SelectionActionBarHeight
+import com.riangle.nimbra.model.isSelecting
 import com.riangle.nimbra.features.mailboxes.EmptyBinDialogs
 import com.riangle.nimbra.features.mailboxes.MailboxListScreen
 import com.riangle.nimbra.features.mailboxes.MailboxesActions
@@ -55,6 +58,7 @@ import com.riangle.nimbra.features.mailboxes.MailboxesScreen
 import com.riangle.nimbra.features.search.SearchScreen
 import com.riangle.nimbra.features.labels.LabelEditing
 import com.riangle.nimbra.model.undoToast
+import com.riangle.nimbra.model.cancelToast
 import com.riangle.nimbra.features.thread.ThreadScreen
 import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
@@ -112,7 +116,16 @@ fun MainTabs(model: AppModel, state: AppState) {
     val destination = entry?.destination
     val tab = if (destination?.hierarchy?.any { it.hasRoute(MailboxesTab::class) } == true) AppTab.Mailboxes else AppTab.Inbox
     val reselections = remember { mutableStateMapOf<AppTab, Int>() }
-    val showsBar = destination == null || !destination.coversTabBar()
+    // Selecting in the list shown: the selection's actions take the tab bar's place.
+    val shownList = when {
+        destination?.hasRoute(InboxRoute::class) == true -> state.inboxKey
+        destination?.hasRoute(MailboxRoute::class) == true -> entry?.toRoute<MailboxRoute>()?.let { route ->
+            mailboxOf(route.mailbox)?.let { ListingKey(route.accountId, it) }
+        }
+        else -> null
+    }
+    val selecting = state.isSelecting(shownList)
+    val showsBar = (destination == null || !destination.coversTabBar()) && !selecting
     val bottomInset = TabBarMeasures.height + TabBarMeasures.bottomGap + 16.dp +
         WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
@@ -253,9 +266,24 @@ fun MainTabs(model: AppModel, state: AppState) {
             )
         }
 
-        // The toast (Undo) over the tab bar, or over a thread's action bar where it took the bar's
-        // place; over the screen's foot where there is neither (Search).
-        val overBar = showsBar || destination.isThread()
+        AnimatedVisibility(
+            visible = selecting,
+            modifier = Modifier.align(Alignment.BottomCenter),
+            enter = slideInVertically(spring(dampingRatio = 1f, stiffness = 400f)) { it * 2 } + fadeIn(tween(250)),
+            exit = slideOutVertically(tween(350)) { it * 2 } + fadeOut(tween(250)),
+        ) {
+            SelectionActionBar(
+                state = state,
+                selecting = swipes.selecting,
+                modifier = Modifier
+                    .navigationBarsPadding()
+                    .padding(bottom = TabBarMeasures.bottomGap + (TabBarMeasures.height - SelectionActionBarHeight) / 2),
+            )
+        }
+
+        // The toast (Undo) over the tab bar, or over a thread's or a selection's action bar where
+        // it took the bar's place; over the screen's foot where there is neither (Search).
+        val overBar = showsBar || selecting || destination?.isThread() == true
         val noticeBottom = if (overBar) TabBarMeasures.bottomGap + TabBarMeasures.height + 12.dp else ToastGap
         // The first sync's card where the toast floats, giving it the place while it shows.
         FirstSyncHost(state, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = noticeBottom))
@@ -271,7 +299,7 @@ fun MainTabs(model: AppModel, state: AppState) {
             contentKey = { it?.id },
             label = "toast",
         ) { toast ->
-            if (toast != null) ToastHost(toast = toast, onUndo = { model.undoToast() })
+            if (toast != null) ToastHost(toast = toast, onUndo = { model.undoToast() }, onCancel = { model.cancelToast() })
         }
     }
 }

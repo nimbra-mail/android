@@ -28,6 +28,7 @@ import com.riangle.nimbra.core.SnoozeTime
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadAction
+import com.riangle.nimbra.core.ThreadOutcome
 import com.riangle.nimbra.core.ThreadPage
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.core.TimeOfDay
@@ -282,6 +283,26 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
         called("apply", threadId, action)
         return outcome
     }
+
+    /** What `applyMany` and `relabelMany` answer for a thread, by id (else as [outcome]). */
+    val manyOutcomes = mutableMapOf<String, ThreadOutcome>()
+    /** Called as each `applyMany` and `relabelMany` goes out, with its threads (a test acting meanwhile). */
+    var onMany: ((List<String>) -> Unit)? = null
+
+    override fun applyMany(accountId: String, threadIds: List<String>, action: ThreadAction): List<ThreadOutcome> {
+        onMany?.invoke(threadIds)
+        called("applyMany", threadIds.joinToString(","), action)
+        return manyOutcomes(threadIds)
+    }
+
+    override fun relabelMany(accountId: String, threadIds: List<String>, add: List<String>, remove: List<String>): List<ThreadOutcome> {
+        onMany?.invoke(threadIds)
+        called("relabelMany", threadIds.joinToString(","), "+$add", "-$remove")
+        return manyOutcomes(threadIds)
+    }
+
+    private fun manyOutcomes(threadIds: List<String>): List<ThreadOutcome> =
+        threadIds.map { manyOutcomes[it] ?: if (outcome == ActionOutcome.QUEUED) ThreadOutcome.Queued else ThreadOutcome.Done }
 
     override fun moveToInbox(accountId: String, threadId: String, from: Mailbox): ActionOutcome {
         called("moveToInbox", threadId, from.routeId)

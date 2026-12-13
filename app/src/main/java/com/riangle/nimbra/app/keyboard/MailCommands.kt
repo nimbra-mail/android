@@ -10,6 +10,8 @@ import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.checkMailNow
 import com.riangle.nimbra.model.defaultFrom
+import com.riangle.nimbra.model.endSelecting
+import com.riangle.nimbra.model.selectAll
 import com.riangle.nimbra.model.mailIsInFront
 import com.riangle.nimbra.model.markRead
 import com.riangle.nimbra.model.markUnread
@@ -71,7 +73,8 @@ data class MailKey(val keyCode: Int, val command: Boolean = false, val shift: Bo
  * The hardware keyboard's shortcuts, as on the Mac (desktop's `shortcuts.rs`) and the iPad
  * (iOS: MailCommands, MailKeyAlternates). The first key of each is the one the Keyboard
  * Shortcuts Helper lists; the others are the alternates iOS adds (Delete and Ctrl+Backspace
- * for Trash, the arrows for J and K, Esc for Back).
+ * for Trash, the arrows for J and K, Esc for Back; while selecting, Esc to cancel and Ctrl+A to
+ * select all).
  */
 enum class MailCommand(val menu: MailMenu, val keys: List<MailKey>, val isPriority: Boolean = false) {
     NewMessage(MailMenu.File, listOf(MailKey(KeyEvent.KEYCODE_N, command = true))),
@@ -98,7 +101,11 @@ enum class MailCommand(val menu: MailMenu, val keys: List<MailKey>, val isPriori
     Search(MailMenu.Mailbox, listOf(MailKey(KeyEvent.KEYCODE_F, command = true))),
     CheckMail(MailMenu.Mailbox, listOf(MailKey(KeyEvent.KEYCODE_R, command = true))),
     // Esc: back to the list from the thread on its own. Not in iOS's menus, so not listed.
-    Back(MailMenu.Mailbox, listOf(MailKey(KeyEvent.KEYCODE_ESCAPE)), isPriority = true);
+    Back(MailMenu.Mailbox, listOf(MailKey(KeyEvent.KEYCODE_ESCAPE)), isPriority = true),
+    // While selecting: Esc cancels, Ctrl+A picks every row (taken only then, so a field's
+    // Select all keeps its keys otherwise). Not listed, as on iOS.
+    CancelSelection(MailMenu.Mailbox, listOf(MailKey(KeyEvent.KEYCODE_ESCAPE)), isPriority = true),
+    SelectAll(MailMenu.Mailbox, listOf(MailKey(KeyEvent.KEYCODE_A, command = true)), isPriority = true);
 
     /**
      * Its name in the Keyboard Shortcuts Helper, as iOS's menu has it: Star or Unstar, and
@@ -123,14 +130,19 @@ enum class MailCommand(val menu: MailMenu, val keys: List<MailKey>, val isPriori
         Search -> R.string.search
         CheckMail -> R.string.check_for_new_mail
         Back -> R.string.back_to_inbox
+        CancelSelection -> R.string.cancel
+        SelectAll -> R.string.select_all
     }
 
-    /** Listed in the Keyboard Shortcuts Helper (Esc, iOS's alternate, is not). */
-    val isListed: Boolean get() = this != Back
+    /** Listed in the Keyboard Shortcuts Helper (Esc and the selection's keys, iOS's alternates, are not). */
+    val isListed: Boolean get() = this != Back && this != CancelSelection && this != SelectAll
 
     companion object {
         /** The command a key press is, if any: Ctrl or Meta, Shift, and no Alt, as each says. */
         fun of(key: MailKey): MailCommand? = entries.firstOrNull { key in it.keys }
+
+        /** Every command a key press can be, in order: Esc goes back, or cancels a selection. */
+        fun matching(key: MailKey): List<MailCommand> = entries.filter { key in it.keys }
     }
 }
 
@@ -157,6 +169,7 @@ object MailCommands {
             MailCommand.Search -> inFront && keys.search != null
             MailCommand.CheckMail -> inFront
             MailCommand.Back -> shown?.back != null
+            MailCommand.CancelSelection, MailCommand.SelectAll -> inFront && state.selection != null
         }
     }
 
@@ -187,6 +200,8 @@ object MailCommands {
             MailCommand.Search -> keys.search?.invoke()
             MailCommand.CheckMail -> model.checkMailNow()
             MailCommand.Back -> shown?.back?.invoke()
+            MailCommand.CancelSelection -> model.endSelecting()
+            MailCommand.SelectAll -> model.work.launch { model.selectAll() }
         }
         return true
     }

@@ -56,6 +56,7 @@ import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.SignInRequest
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadAction
+import com.riangle.nimbra.core.ThreadOutcome
 import com.riangle.nimbra.core.ThreadPage
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.core.UnsentReport
@@ -508,6 +509,28 @@ class SampleEngine(
 
     override fun moveToInbox(accountId: String, threadId: String, from: Mailbox): ActionOutcome =
         apply(accountId, threadId, ThreadAction.MOVE_TO_INBOX)
+
+    /** One thread at a time, as a server without batches does: a thread not there fails alone. */
+    override fun applyMany(accountId: String, threadIds: List<String>, action: ThreadAction): List<ThreadOutcome> =
+        threadIds.map { id -> outcome { apply(accountId, id, action) } }
+
+    override fun relabelMany(accountId: String, threadIds: List<String>, add: List<String>, remove: List<String>): List<ThreadOutcome> =
+        threadIds.map { id -> outcome { relabel(accountId, id, add, remove) } }
+
+    /** One thread's outcome in a selection: done, or failed with the words shown for it. */
+    private fun outcome(work: () -> Unit): ThreadOutcome = try {
+        work()
+        ThreadOutcome.Done
+    } catch (error: Exception) {
+        // The engine's own words, as a server's refusal reads.
+        ThreadOutcome.Failed(
+            when (error) {
+                is NimbraException.Invalid -> error.reason
+                is NimbraException.Failed -> error.reason
+                else -> "That conversation is not there any more."
+            },
+        )
+    }
 
     /** Everything in the account's sample Trash or Spam, deleted; one message a thread. */
     override fun emptyBin(accountId: String, bin: MessageBin): UInt {

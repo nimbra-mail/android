@@ -25,6 +25,7 @@ import com.riangle.nimbra.design.ThreadRowView
 import com.riangle.nimbra.design.engineColor
 import com.riangle.nimbra.features.mailboxes.RowMenuItem
 import com.riangle.nimbra.features.mailboxes.ThreadRowMenu
+import com.riangle.nimbra.features.selection.RowSelecting
 import com.riangle.nimbra.model.ThreadGroup
 import com.riangle.nimbra.model.ThreadKey
 
@@ -39,6 +40,9 @@ import com.riangle.nimbra.model.ThreadKey
  * the row too. [accountOf] says which account a row's thread is in. [inDrafts] shows only
  * what drafts say, without their quotes. [ownCopies]: Sent or Drafts, whose rows show the
  * user's own picture.
+ *
+ * While the list is [selecting], a tap picks or unpicks a row and Shift-click picks every row
+ * from the last one picked; nothing opens, and rows neither swipe nor have their menu.
  */
 fun LazyListScope.threadSections(
     groups: List<ThreadGroup>,
@@ -54,16 +58,18 @@ fun LazyListScope.threadSections(
     inDrafts: Boolean = false,
     ownCopies: Boolean = false,
     starred: List<ThreadRow>? = null,
+    selecting: RowSelecting? = null,
 ) {
     fun rows(threads: List<ThreadRow>) = items(threads, key = { "${it.accountId}/${it.id}" }, contentType = { "row" }) { row ->
         // Beside the thread (tablet, foldable): the thread shown there is highlighted.
         val selection = LocalThreadSelection.current
         val inset = LocalListInset.current
         val key = ThreadKey(accountOf(row), row.id)
-        val swiped = swipes?.row(row, key, mailbox)
+        // Selecting: a tap picks the row; it neither opens nor swipes, and has no menu.
+        val swiped = if (selecting == null) swipes?.row(row, key, mailbox) else null
         val leading = swiped?.leading.orEmpty()
         val trailing = swiped?.trailing.orEmpty()
-        val items = menu?.invoke(row, key).orEmpty()
+        val items = if (selecting == null) menu?.invoke(row, key).orEmpty() else emptyList()
         var menuOpen by remember { mutableStateOf(false) }
         val actions = rowActions(items, leading + trailing)
         val shownLabels = labels(row)
@@ -71,7 +77,7 @@ fun LazyListScope.threadSections(
             Box {
                 ThreadRowView(
                     row = row,
-                    onClick = { onOpen(row) },
+                    onClick = { if (selecting != null) selecting.toggle(key) else onOpen(row) },
                     labels = shownLabels,
                     labelDot = shownLabels.firstOrNull()?.let { name -> engineColor(labelColors?.invoke(name, key.accountId)) },
                     pill = pill?.invoke(row),
@@ -82,6 +88,8 @@ fun LazyListScope.threadSections(
                     ownCopies = ownCopies,
                     onLongClick = if (items.isEmpty()) null else ({ menuOpen = true }),
                     actions = actions,
+                    check = selecting?.let { key in it.picked },
+                    onShiftClick = selecting?.let { { it.extend(key) } },
                 )
                 if (items.isNotEmpty()) ThreadRowMenu(menuOpen, { menuOpen = false }, items)
             }

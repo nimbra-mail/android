@@ -13,8 +13,20 @@ data class MailLabel(val id: String, val name: String, val index: Int, val color
 val AccountKind.hasLabels: Boolean
     get() = this == AccountKind.GMAIL || this == AccountKind.JMAP
 
-/** The Labels sheet for a thread (15 · Labels): pick its labels, or move it to one. */
-data class LabelRequest(val thread: ThreadKey, val mode: Mode) {
+/**
+ * The Labels sheet for a thread, or for many picked together (15 · Labels): pick its labels,
+ * or move it to one. [threads] is one thread, or a selection's (all of one account): never
+ * empty.
+ */
+data class LabelRequest(val threads: List<ThreadKey>, val mode: Mode) {
+    constructor(thread: ThreadKey, mode: Mode) : this(listOf(thread), mode)
+
+    /** The thread, or the selection's first (its account is all of theirs). */
+    val thread: ThreadKey get() = threads[0]
+
+    /** A selection: a label goes on every one of them as one job. */
+    val isMany: Boolean get() = threads.size > 1
+
     enum class Mode {
         /** Labels added and taken off, each with a tap. */
         Label,

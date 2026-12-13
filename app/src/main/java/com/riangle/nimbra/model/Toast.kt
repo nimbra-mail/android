@@ -18,6 +18,16 @@ data class Toast(
     val undoSend: Long? = null,
     /** The time its action has (Undo send's window, in ms since 1970): the toast shows it running out. */
     val countdown: LongRange? = null,
+    /**
+     * Cancel, before Undo, while an action on many conversations runs: the id of what the model
+     * keeps for it (`show`). It stops what has not been sent yet; the toast stays up.
+     */
+    val cancel: Long? = null,
+    /**
+     * How much of an action on many conversations has gone out (0 to 1): a ring takes the
+     * icon's place while it runs.
+     */
+    val progress: Float? = null,
     val id: Long = ids.incrementAndGet(),
 ) {
     /** Whether it offers Undo. */
@@ -85,6 +95,31 @@ data class Toast(
         data class BinEmptied(val count: Int, val spam: Boolean) : What
         /** Refused or offline (the alert says why). */
         data class BinNotEmptied(val spam: Boolean) : What
+
+        // Many conversations at once (iOS: BulkWords.swift), worded by the screen.
+
+        /** [action] on [count] going out ("Moving 600 to trash…"), or ([undoing]) their Undo. */
+        data class BulkRunning(val action: BulkAction, val count: Int, val undoing: Boolean) : What
+
+        /**
+         * How [action] went: [made] made (an Undo: [undoing], all of it when [whole]), [stopped]
+         * stopped by Cancel before they went out, [failed] refused, the first for [reason].
+         */
+        data class BulkDone(
+            val action: BulkAction,
+            val made: Int,
+            val undoing: Boolean,
+            val whole: Boolean,
+            val stopped: Int,
+            val failed: Int,
+            val reason: Words?,
+        ) : What
+
+        /** Many deleted for good: [deleted] deleted, [failed] refused, the first for [reason]. */
+        data class DeletedManyForever(val deleted: Int, val failed: Int, val reason: Words?) : What
+
+        /** Select all stopped at [count]. */
+        data class SelectedFirst(val count: Int) : What
     }
 
     companion object {

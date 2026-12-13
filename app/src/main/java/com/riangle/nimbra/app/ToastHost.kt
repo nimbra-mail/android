@@ -11,6 +11,10 @@ import com.riangle.nimbra.core.MovedToDrafts
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.ToastView
+import com.riangle.nimbra.features.selection.bulkRunning
+import com.riangle.nimbra.features.selection.bulkSummary
+import com.riangle.nimbra.features.selection.deletedManyForever
+import com.riangle.nimbra.features.selection.icon
 import com.riangle.nimbra.model.SnoozeTimeText
 import com.riangle.nimbra.model.Toast
 import java.time.Instant
@@ -18,9 +22,12 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-/** The toast the model shows, in words and with its glyph, and Undo when it offers one. */
+/**
+ * The toast the model shows, in words and with its glyph, and Undo when it offers one; Cancel
+ * before it while an action on many conversations runs ([onCancel]).
+ */
 @Composable
-fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier) {
+fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, onCancel: () -> Unit = {}) {
     val (icon, text) = when (val what = toast.what) {
         is Toast.What.LabelCreated -> NimbraIcon.Tag to stringResource(R.string.label_created, what.name)
         is Toast.What.MovedToLabel -> NimbraIcon.Folder to stringResource(R.string.moved_to_label, what.name)
@@ -58,6 +65,14 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier) {
         is Toast.What.BinAlreadyEmpty -> NimbraIcon.Trash to stringResource(R.string.bin_already_empty, binName(what.spam))
         is Toast.What.BinEmptied -> NimbraIcon.Trash to pluralStringResource(R.plurals.bin_emptied, what.count, what.count, binName(what.spam))
         is Toast.What.BinNotEmptied -> NimbraIcon.Alert to stringResource(R.string.bin_not_emptied, binName(what.spam))
+        is Toast.What.BulkRunning -> what.action.icon to bulkRunning(what)
+        is Toast.What.BulkDone -> when {
+            what.failed > 0 -> NimbraIcon.Alert
+            what.undoing -> NimbraIcon.Undo
+            else -> what.action.icon
+        } to bulkSummary(what)
+        is Toast.What.DeletedManyForever -> (if (what.failed > 0) NimbraIcon.Alert else NimbraIcon.Trash) to deletedManyForever(what)
+        is Toast.What.SelectedFirst -> NimbraIcon.Check to pluralStringResource(R.plurals.selected_the_first, what.count, what.count)
     }
     ToastView(
         icon,
@@ -67,6 +82,9 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier) {
         action = if (toast.hasUndo) stringResource(R.string.undo) else null,
         onAction = onUndo,
         countdown = toast.countdown,
+        cancel = if (toast.cancel != null) stringResource(R.string.cancel) else null,
+        onCancel = onCancel,
+        progress = toast.progress,
     )
 }
 

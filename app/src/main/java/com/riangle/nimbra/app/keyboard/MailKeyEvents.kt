@@ -43,9 +43,8 @@ private fun take(event: KeyEvent, model: AppModel, keys: MailKeys, priority: Boo
     val native = event.nativeKeyEvent
     if (native.isAltPressed) return false
     val key = MailKey(native.keyCode, command = native.isCtrlPressed || native.isMetaPressed, shift = native.isShiftPressed)
-    val command = MailCommand.of(key) ?: return false
-    if (command.isPriority != priority) return false
-    return MailCommands.run(command, model, keys)
+    // The first that can run now takes it (Esc: Back, or Cancel while selecting).
+    return MailCommand.matching(key).filter { it.isPriority == priority }.any { MailCommands.run(it, model, keys) }
 }
 
 /**

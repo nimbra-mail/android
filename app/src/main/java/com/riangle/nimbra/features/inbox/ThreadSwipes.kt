@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Mailbox
@@ -17,12 +18,23 @@ import com.riangle.nimbra.design.SwipeAction
 import com.riangle.nimbra.design.SwipeRole
 import com.riangle.nimbra.features.labels.LabelsSheet
 import com.riangle.nimbra.features.mailboxes.ThreadRowActions
+import com.riangle.nimbra.features.selection.ListSelecting
 import com.riangle.nimbra.features.mailboxes.openInBrowser
 import com.riangle.nimbra.features.snooze.SnoozeSheet
 import com.riangle.nimbra.features.thread.DeleteForeverDialog
 import com.riangle.nimbra.features.thread.FullAccessDialog
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.BulkAction
+import com.riangle.nimbra.model.actOnSelection
+import com.riangle.nimbra.model.beginSelecting
+import com.riangle.nimbra.model.deselectAll
+import com.riangle.nimbra.model.endSelecting
+import com.riangle.nimbra.model.extendSelection
+import com.riangle.nimbra.model.isSelecting
+import com.riangle.nimbra.model.selectAll
+import com.riangle.nimbra.model.selectedThreads
+import com.riangle.nimbra.model.toggleSelected
 import com.riangle.nimbra.model.DeleteOutcome
 import com.riangle.nimbra.model.LabelRequest
 import com.riangle.nimbra.model.SwipeButtonKind
@@ -51,7 +63,8 @@ import kotlinx.coroutines.launch
  * inbox in Done, Spam and Trash, Snooze in an inbox only, and in Trash, Trash as Delete
  * forever, which asks first and never runs on a full swipe. Done and Trash show the Undo
  * toast, as from the open thread. [openRow] is the one row open in the lists; [settings] the
- * swipes as Settings keeps them; [menu] is what a mailbox's rows' long-press menu does.
+ * swipes as Settings keeps them; [menu] is what a mailbox's rows' long-press menu does;
+ * [selecting] what the lists do while threads are picked in them.
  */
 class ThreadSwipes(
     val openRow: MutableState<String?>,
@@ -61,6 +74,7 @@ class ThreadSwipes(
     private val trash: (ThreadKey) -> Unit,
     private val deleteForever: (ThreadKey) -> Unit,
     val menu: ThreadRowActions,
+    val selecting: ListSelecting,
 ) {
     /** A row's buttons each way, and whether a full swipe runs the outermost. */
     data class Row(
@@ -117,7 +131,8 @@ class ThreadSwipes(
 /**
  * The lists' swipes and rows' menus, with what they bring up: the Snooze sheet for the thread a
  * swipe picked, Delete forever's question (and Gmail's full access after it), and the Labels
- * sheet for Label… and Move to….
+ * sheet for Label… and Move to…. Selecting, the same for what is picked: the Labels sheet, the
+ * Snooze sheet for them all, and Delete forever's question for them (Trash).
  */
 @Composable
 fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
@@ -131,6 +146,10 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
     var deleting by remember { mutableStateOf<ThreadKey?>(null) }
     var needsAccess by remember { mutableStateOf<ThreadKey?>(null) }
     var labelling by remember { mutableStateOf<LabelRequest?>(null) }
+    // Selecting: the Snooze sheet for how many are picked, and those to delete forever.
+    var snoozingMany by remember { mutableStateOf<Int?>(null) }
+    var deletingMany by remember { mutableStateOf<List<ThreadKey>?>(null) }
+    var needsAccessMany by remember { mutableStateOf<List<ThreadKey>?>(null) }
     snoozing?.let { key ->
         val subject = shownSubject(state.thread(key)?.subject.orEmpty(), stringResource(R.string.untitled))
         SnoozeSheet(subject = subject, functions = model.functions, onDismiss = { snoozing = null }) { untilMs, onlyIfNoReply ->
@@ -154,6 +173,29 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
             onMoveToInbox = { scope.launch { model.moveToInbox(request.thread) } },
         )
     }
+    snoozingMany?.let { count ->
+        SnoozeSheet(
+            subject = pluralStringResource(R.plurals.conversations_count, count, count),
+            functions = model.functions,
+            onDismiss = { snoozingMany = null },
+        ) { untilMs, onlyIfNoReply ->
+            model.work.launch { model.actOnSelection(BulkAction.Snooze(untilMs, onlyIfNoReply)) }
+        }
+    }
+    deletingMany?.let { keys ->
+        DeleteForeverDialog(
+            confirm = {
+                model.endSelecting()
+                model.work.launch { if (model.deleteForever(keys) == DeleteOutcome.NeedsFullAccess) needsAccessMany = keys }
+            },
+            dismiss = { deletingMany = null },
+            title = pluralStringResource(R.plurals.delete_many_forever_title, keys.size, keys.size),
+            message = stringResource(R.string.delete_many_forever_message),
+        )
+    }
+    needsAccessMany?.let { keys ->
+        FullAccessDialog(grant = { model.grantFullAccessThenDelete(keys) { needsAccessMany = keys } }, dismiss = { needsAccessMany = null })
+    }
     return remember(model) {
         ThreadSwipes(
             openRow = openRow,
@@ -174,6 +216,19 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
                 reportSpam = { scope.launch { model.reportSpam(it) } },
                 findRelated = { related, key, person -> model.findRelated(related, key, person) },
                 openInGmail = { openInBrowser(context, it) },
+            ),
+            selecting = ListSelecting(
+                begin = { key, thread -> model.beginSelecting(key, thread) },
+                toggle = { model.toggleSelected(it) },
+                extend = { model.extendSelection(it) },
+                end = { model.endSelecting() },
+                endIn = { key -> if (model.state.value.isSelecting(key)) model.endSelecting() },
+                selectAll = { model.work.launch { model.selectAll() } },
+                deselectAll = { model.deselectAll() },
+                act = { action -> model.work.launch { model.actOnSelection(action) } },
+                label = { labelling = it },
+                snooze = { snoozingMany = model.state.value.selectedThreads.size },
+                deleteForever = { deletingMany = it },
             ),
         )
     }

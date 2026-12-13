@@ -11,18 +11,24 @@ import com.riangle.nimbra.design.NimbraTheme
 
 /**
  * Delete forever, as the Mac asks it: a destructive confirmation first (iOS: DeleteForever).
- * [confirm] deletes; [dismiss] closes it either way.
+ * [confirm] deletes; [dismiss] closes it either way. [title] and [message] say it of many
+ * (a selection in Trash).
  */
 @Composable
-fun DeleteForeverDialog(confirm: () -> Unit, dismiss: () -> Unit) {
+fun DeleteForeverDialog(
+    confirm: () -> Unit,
+    dismiss: () -> Unit,
+    title: String = stringResource(R.string.delete_forever_title),
+    message: String = stringResource(R.string.delete_forever_message),
+) {
     val colors = NimbraTheme.colors
     AlertDialog(
         onDismissRequest = dismiss,
         containerColor = colors.surfaceRaised,
         titleContentColor = colors.textPrimary,
         textContentColor = colors.textSecondary,
-        title = { Text(stringResource(R.string.delete_forever_title), style = NimbraTextStyle.Headline.style) },
-        text = { Text(stringResource(R.string.delete_forever_message), style = NimbraTextStyle.Subhead.style) },
+        title = { Text(title, style = NimbraTextStyle.Headline.style) },
+        text = { Text(message, style = NimbraTextStyle.Subhead.style) },
         confirmButton = {
             TextButton(onClick = {
                 dismiss()

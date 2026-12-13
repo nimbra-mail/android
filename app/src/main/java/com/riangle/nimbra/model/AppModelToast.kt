@@ -8,21 +8,26 @@ import kotlinx.coroutines.launch
 
 /**
  * Shows [toast], replacing any other, with [undo] as its action when given; it goes after
- * its duration unless another took its place.
+ * its duration unless another took its place. [cancel] adds Cancel before it, which leaves
+ * the toast up (an action on many conversations stopping).
  */
-fun AppModel.show(toast: Toast, undo: (suspend () -> Unit)? = null) {
+fun AppModel.show(toast: Toast, cancel: (suspend () -> Unit)? = null, undo: (suspend () -> Unit)? = null) {
     // Away from the front: kept, without its Undo, for when the app is back (`enteredForeground`).
     if (inBackground) {
-        heldToast = toast.copy(undo = null, undoSend = null, countdown = null)
+        heldToast = toast.copy(undo = null, undoSend = null, countdown = null, cancel = null, progress = null)
         return
     }
     toastUndos.clear()
-    val shown = if (undo != null) {
+    var shown = toast
+    if (undo != null) {
         val id = undoIds.incrementAndGet()
         toastUndos[id] = undo
-        toast.copy(undo = id)
-    } else {
-        toast
+        shown = shown.copy(undo = id)
+    }
+    if (cancel != null) {
+        val id = undoIds.incrementAndGet()
+        toastUndos[id] = cancel
+        shown = shown.copy(cancel = id)
     }
     _state.update { it.copy(toast = shown) }
     val duration = shown.durationMs ?: return
@@ -42,6 +47,14 @@ fun AppModel.undoToast() {
     val undo = toastUndos.remove(id) ?: return
     dismissToast()
     work.launch { undo() }
+}
+
+/** Cancel, from the toast: what it stops runs, and the toast stays up without it. */
+fun AppModel.cancelToast() {
+    val id = _state.value.toast?.cancel ?: return
+    val cancel = toastUndos.remove(id) ?: return
+    _state.update { state -> state.copy(toast = state.toast?.let { if (it.cancel == id) it.copy(cancel = null) else it }) }
+    work.launch { cancel() }
 }
 
 fun AppModel.dismissToast() {
