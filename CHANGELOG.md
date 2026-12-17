@@ -35,6 +35,7 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 - **Anonymous usage counts**, as on the Mac and iOS: each time Nimbra opens, a release build sends one count to PostHog (EU) with the app version, `os: android` and the Android version, and whether it is the first open today. No ID that lasts, no address, nothing about your accounts or mail; never from debug builds. The README's Telemetry section shows the whole event.
 
 ### Fixed
+- **Small pictures in a mail keep their shape.** A small picture laid out beside text, such as the sender's avatar in a GitHub notification, was squeezed into a tall sliver. It now keeps its size, as on the Mac, and large pictures still fit the screen.
 - **Notifications for mail filed in your folders stay until you read it.** With Notify about set to All folders, a notification for new mail a filter files in your own folders and labels went away as soon as the inbox was checked, while the mail was still unread. It now stays until the mail is read, deleted, or moved to Trash or Spam.
 
 ### Changed

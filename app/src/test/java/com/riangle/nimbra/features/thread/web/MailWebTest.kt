@@ -30,6 +30,8 @@ class MailWebTest {
 
     @Test fun longCodeLinesWrapInsteadOfWideningTheMail() {
         assertTrue(MailDocument.DEFAULTS.contains("pre{white-space:pre-wrap!important"))
+        // A small image in a table keeps its size: capped at the screen, not its cell.
+        assertTrue(MailDocument.DEFAULTS.contains(":where(td,th) :where(img){max-width:calc(100vw - 40px)}"))
     }
 
     @Test fun linkTagsAreMadeInert() {
