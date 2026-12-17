@@ -57,6 +57,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.AppPasswordProvider
 import com.riangle.nimbra.core.ServerSecurity
 import com.riangle.nimbra.design.FieldRow
 import com.riangle.nimbra.design.GroupCard
@@ -74,7 +75,10 @@ import com.riangle.nimbra.design.SheetLeading
 import com.riangle.nimbra.design.SheetNavBar
 import com.riangle.nimbra.design.outset
 import com.riangle.nimbra.design.text
+import com.riangle.nimbra.engine.OAuthProvider
+import com.riangle.nimbra.engine.helpUrl
 import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.signIn
 import com.riangle.nimbra.model.ImapSetup
 import com.riangle.nimbra.model.ServerFields
 import kotlinx.coroutines.CoroutineScope
@@ -87,13 +91,24 @@ import kotlinx.coroutines.launch
  * (Error). An address with a JMAP server (Fastmail's) takes an API token in the password's
  * place, with where to make one; a password (IMAP) stays a choice.
  *
+ * The Gmail form ([gmail]) asks for the address and an app password, with where to make one,
+ * while Google's sign-in is closed to new accounts; Google sign-in stays under it for those
+ * who signed in with Google before ([isSigningIn] while its page is out).
+ *
  * [onLeave] goes back to the providers, or closes the sheet; [onDone] closes it once the
  * account was added.
  */
 @Composable
-fun ImapSetupScreen(model: AppModel, leading: SheetLeading, onLeave: () -> Unit, onDone: () -> Unit) {
+fun ImapSetupScreen(
+    model: AppModel,
+    gmail: Boolean,
+    isSigningIn: Boolean,
+    leading: SheetLeading,
+    onLeave: () -> Unit,
+    onDone: () -> Unit,
+) {
     // The password lives only here and in the engine: never in saved state.
-    val setup = remember { ImapSetup() }
+    val setup = remember(gmail) { ImapSetup(gmail) }
     val scope = rememberCoroutineScope()
     val focus = LocalFocusManager.current
     val context = LocalContext.current
@@ -144,7 +159,7 @@ fun ImapSetupScreen(model: AppModel, leading: SheetLeading, onLeave: () -> Unit,
 
     Column(Modifier.fillMaxSize()) {
         val onServers = setup.step == ImapSetup.Step.Servers
-        SheetNavBar(stringResource(R.string.another_address), if (onServers) SheetLeading.Back else leading, {
+        SheetNavBar(stringResource(if (setup.gmail) R.string.provider_gmail else R.string.another_address), if (onServers) SheetLeading.Back else leading, {
             if (onServers) setup.backToForm() else onLeave()
         })
         Column(
@@ -159,7 +174,7 @@ fun ImapSetupScreen(model: AppModel, leading: SheetLeading, onLeave: () -> Unit,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             when (setup.step) {
-                ImapSetup.Step.Form -> Form(setup, model, fields, showsPassword, { showsPassword = !showsPassword }, submit)
+                ImapSetup.Step.Form -> Form(setup, model, isSigningIn, fields, showsPassword, { showsPassword = !showsPassword }, submit)
                 ImapSetup.Step.Servers -> Servers(setup, fields, submit)
             }
         }
@@ -183,6 +198,7 @@ private class Fields {
 private fun ColumnScope.Form(
     setup: ImapSetup,
     model: AppModel,
+    isSigningIn: Boolean,
     fields: Fields,
     showsPassword: Boolean,
     onEye: () -> Unit,
@@ -197,7 +213,7 @@ private fun ColumnScope.Form(
             onValueChange = { setup.email = it },
             divider = false,
             enabled = !setup.isChecking,
-            placeholder = stringResource(R.string.imap_email_prompt),
+            placeholder = stringResource(if (setup.gmail) R.string.imap_gmail_prompt else R.string.imap_email_prompt),
             fieldModifier = Modifier
                 .focusRequester(fields.email)
                 .semantics { contentType = ContentType.Username + ContentType.EmailAddress }
@@ -219,6 +235,7 @@ private fun ColumnScope.Form(
 
     setup.notice?.let { NoticeCard(it, setup.usesToken) { offer -> setup.confirming = offer } }
     when {
+        setup.gmail -> if (setup.notice == null) AppPasswordHelp()
         setup.usesToken -> TokenHelp()
         setup.usesJmapPassword && setup.notice == null -> GroupFootnote(stringResource(R.string.imap_jmap_password_footnote))
         setup.notice == null -> GroupFootnote(stringResource(R.string.imap_password_footnote))
@@ -229,6 +246,11 @@ private fun ColumnScope.Form(
 
     if (!setup.isChecking) {
         when {
+            // For those who signed in with Google before: they take no new place under
+            // Google's cap. The sheet closes once the account is in.
+            setup.gmail -> TextButton(stringResource(R.string.imap_use_google_sign_in), enabled = !isSigningIn) {
+                model.signIn(OAuthProvider.Google)
+            }
             setup.usesToken -> TextButton(stringResource(R.string.imap_use_password)) { setup.choosePassword() }
             setup.usesJmapPassword -> TextButton(stringResource(R.string.imap_use_imap)) { setup.choosePassword() }
             else -> {
@@ -254,12 +276,18 @@ private fun ColumnScope.Form(
 private fun SecretRow(setup: ImapSetup, fields: Fields, showsPassword: Boolean, onEye: () -> Unit, submit: () -> Unit) {
     val token = setup.usesToken
     FieldRow(
-        label = stringResource(if (token) R.string.imap_api_token else R.string.imap_password),
+        label = stringResource(
+            when {
+                token -> R.string.imap_api_token
+                setup.gmail -> R.string.imap_app_password
+                else -> R.string.imap_password
+            },
+        ),
         value = if (token) setup.token else setup.password,
         onValueChange = { if (token) setup.token = it else setup.password = it },
         divider = true,
         enabled = !setup.isChecking,
-        placeholder = stringResource(R.string.imap_required),
+        placeholder = stringResource(if (setup.gmail) R.string.imap_app_password_prompt else R.string.imap_required),
         // A token is no password to fill in or save.
         fieldModifier = Modifier
             .focusRequester(fields.secret)
@@ -320,8 +348,31 @@ private fun TokenHelp() {
     GroupFootnote(stringResource(R.string.imap_token_footnote))
 }
 
+/**
+ * Why Gmail takes an app password for now, with Google's page for making one and the help
+ * page's steps (as the Mac's Gmail form).
+ */
 @Composable
-private fun TextButton(title: String, onClick: () -> Unit) {
+private fun AppPasswordHelp() {
+    val make = stringResource(R.string.imap_make_app_password)
+    val steps = stringResource(R.string.imap_step_by_step)
+    GroupCard {
+        NoticeRow(
+            icon = NimbraIcon.Key,
+            iconColor = NimbraTheme.colors.accent,
+            title = stringResource(R.string.imap_google_review_title),
+            text = stringResource(R.string.imap_google_review_body),
+            textColor = NimbraTheme.colors.textSecondary,
+            links = listOf(
+                NoticeLink(make, make, ImapSetup.GOOGLE_APP_PASSWORDS),
+                NoticeLink(steps, steps, AppPasswordProvider.GOOGLE.helpUrl),
+            ),
+        )
+    }
+}
+
+@Composable
+private fun TextButton(title: String, enabled: Boolean = true, onClick: () -> Unit) {
     Text(
         title,
         style = NimbraTextStyle.BodyMedium.style,
@@ -329,7 +380,8 @@ private fun TextButton(title: String, onClick: () -> Unit) {
         textAlign = TextAlign.Center,
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(role = Role.Button, onClick = onClick)
+            .alpha(if (enabled) 1f else 0.5f)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(vertical = 10.dp),
     )
 }

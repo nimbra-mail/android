@@ -60,6 +60,8 @@ fun WelcomeScreen(
     isSigningIn: Boolean,
     onSignIn: (OAuthProvider) -> Unit,
     onOtherAddress: () -> Unit,
+    /** The Gmail form, with an app password: Google's button while its sign-in is closed to new accounts. */
+    onGmail: () -> Unit,
     window: WindowShape? = null,
 ) {
     val colors = NimbraTheme.colors
@@ -92,7 +94,7 @@ fun WelcomeScreen(
                     ),
                 ),
         )
-        val buttons = @Composable { Buttons(isSigningIn, onSignIn, onOtherAddress) }
+        val buttons = @Composable { Buttons(isSigningIn, onSignIn, onOtherAddress, onGmail) }
         when {
             isTablet -> Column(
                 Modifier.fillMaxSize().safeDrawingPadding().offset(y = 18.dp),
@@ -134,13 +136,16 @@ private val ActionsWidth = 354.dp
 
 /** The sign-ins: Google, Microsoft, another address, and the promise under them. */
 @Composable
-private fun Buttons(isSigningIn: Boolean, onSignIn: (OAuthProvider) -> Unit, onOtherAddress: () -> Unit) {
+private fun Buttons(isSigningIn: Boolean, onSignIn: (OAuthProvider) -> Unit, onOtherAddress: () -> Unit, onGmail: () -> Unit) {
     val colors = NimbraTheme.colors
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        ProviderButton(stringResource(R.string.continue_with_google), { onSignIn(OAuthProvider.Google) }, enabled = !isSigningIn) {
+        // While Google reviews Nimbra, a new Gmail account comes in with an app password
+        // (`OAuthProvider.GOOGLE_SIGN_IN_FOR_NEW`).
+        val google = { if (OAuthProvider.GOOGLE_SIGN_IN_FOR_NEW) onSignIn(OAuthProvider.Google) else onGmail() }
+        ProviderButton(stringResource(R.string.continue_with_google), google, enabled = !isSigningIn) {
             Image(painterResource(R.drawable.ic_google), contentDescription = null, modifier = Modifier.size(20.dp))
         }
         ProviderButton(stringResource(R.string.continue_with_microsoft), { onSignIn(OAuthProvider.Microsoft) }, enabled = !isSigningIn) {

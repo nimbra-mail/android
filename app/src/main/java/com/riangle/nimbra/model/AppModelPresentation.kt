@@ -7,10 +7,11 @@ import kotlinx.coroutines.flow.update
 // (iOS: AppModel+Presentation.swift).
 
 /**
- * Where adding an account starts: the providers (09 · Add account), or another address
- * straight away (10 · IMAP setup, from Welcome).
+ * Where adding an account starts: the providers (09 · Add account), another address
+ * straight away (10 · IMAP setup, from Welcome), or Gmail with an app password (Welcome's
+ * Google button while Google's sign-in is closed to new accounts).
  */
-enum class AddAccountStart { Providers, OtherAddress }
+enum class AddAccountStart { Providers, OtherAddress, Gmail }
 
 /** Opens the add-account sheet at [start]. */
 fun AppModel.addAccount(start: AddAccountStart) = _state.update { it.copy(addingAccount = start) }

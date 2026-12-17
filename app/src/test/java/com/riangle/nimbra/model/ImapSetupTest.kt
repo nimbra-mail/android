@@ -3,6 +3,7 @@ package com.riangle.nimbra.model
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.AppPasswordProvider
 import com.riangle.nimbra.core.Discovery
+import com.riangle.nimbra.core.JmapDiscovery
 import com.riangle.nimbra.core.MailServer
 import com.riangle.nimbra.core.MailServers
 import com.riangle.nimbra.core.NimbraException
@@ -81,6 +82,26 @@ class ImapSetupTest {
         assertEquals(ImapSetup.Notice.Refused(PasswordRefusal(Words.Resource(R.string.imap_password_refused))), setup.notice)
         // An address being added is no account signed out.
         assertTrue(app.state.value.signedOut.isEmpty())
+    }
+
+    @Test fun theGmailFormAsksForNoJmapServerAndAddsOverImap() = runTest {
+        val engine = FakeEngine()
+        // A JMAP server would be found, were it asked: the Gmail form never asks.
+        engine.jmap = JmapDiscovery("https://mail.example.org/.well-known/jmap", fastmail = false)
+        engine.discovery = Discovery.Google(servers("ana@gmail.com", "imap.gmail.com", "smtp.gmail.com"))
+        val app = Fixture.app(engine, this)
+        app.start()
+        val setup = Fixture.setup(gmail = true)
+        setup.email = "ana@gmail.com"
+        setup.lookUpJmap(app)
+        assertNull(setup.jmapEmail)
+        assertFalse(setup.usesJmap)
+        setup.password = "abcd efgh ijkl mnop"
+        setup.submit(app)
+
+        assertTrue(setup.isDone)
+        assertFalse(engine.calls.any { it.startsWith("discoverJmap") })
+        assertTrue("addImap ana@gmail.com imap.gmail.com:993 smtp.gmail.com:465 ana@gmail.com" in engine.calls)
     }
 
     @Test fun aGoogleAddressTakesAnAppPassword() = runTest {

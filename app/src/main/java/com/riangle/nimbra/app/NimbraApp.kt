@@ -89,6 +89,7 @@ fun NimbraApp(model: AppModel) {
                     isSigningIn = state.isSigningIn,
                     onSignIn = { model.signIn(it) },
                     onOtherAddress = { model.addAccount(AddAccountStart.OtherAddress) },
+                    onGmail = { model.addAccount(AddAccountStart.Gmail) },
                     window = window,
                 )
                 // The tabs, or the foldable's and the tablet's columns, by the window's width.

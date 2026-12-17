@@ -18,21 +18,22 @@ import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.signIn
 
 /**
- * The add-account sheet's pages: the providers (09), and another address's setup (10) on top
- * of them, or on its own from Welcome. [onClose] closes the sheet.
+ * The add-account sheet's pages: the providers (09), and another address's setup (10) or the
+ * Gmail form on top of them, or either on its own from Welcome. [onClose] closes the sheet.
  */
 @Composable
 fun AddAccountSheet(model: AppModel, start: AddAccountStart, isSigningIn: Boolean, onClose: () -> Unit) {
-    if (start == AddAccountStart.OtherAddress) {
-        ImapSetupScreen(model, SheetLeading.Close, onLeave = onClose, onDone = onClose)
+    if (start != AddAccountStart.Providers) {
+        ImapSetupScreen(model, start == AddAccountStart.Gmail, isSigningIn, SheetLeading.Close, onLeave = onClose, onDone = onClose)
         return
     }
-    var showsSetup by rememberSaveable { mutableStateOf(false) }
-    BackHandler(enabled = showsSetup) { showsSetup = false }
+    // The setup shown over the providers: another address, or Gmail.
+    var setup by rememberSaveable { mutableStateOf<AddAccountStart?>(null) }
+    BackHandler(enabled = setup != null) { setup = null }
     AnimatedContent(
-        targetState = showsSetup,
+        targetState = setup,
         transitionSpec = {
-            if (targetState) {
+            if (targetState != null) {
                 slideInHorizontally { it } togetherWith slideOutHorizontally { -it }
             } else {
                 slideInHorizontally { -it } togetherWith slideOutHorizontally { it }
@@ -40,15 +41,16 @@ fun AddAccountSheet(model: AppModel, start: AddAccountStart, isSigningIn: Boolea
         },
         modifier = Modifier.fillMaxSize(),
         label = "add account",
-    ) { setup ->
-        if (setup) {
-            ImapSetupScreen(model, SheetLeading.Back, onLeave = { showsSetup = false }, onDone = onClose)
+    ) { shown ->
+        if (shown != null) {
+            ImapSetupScreen(model, shown == AddAccountStart.Gmail, isSigningIn, SheetLeading.Back, onLeave = { setup = null }, onDone = onClose)
         } else {
             AddAccountScreen(
                 isSigningIn = isSigningIn,
                 onClose = onClose,
                 onSignIn = { model.signIn(it) },
-                onOtherAddress = { showsSetup = true },
+                onOtherAddress = { setup = AddAccountStart.OtherAddress },
+                onGmail = { setup = AddAccountStart.Gmail },
             )
         }
     }

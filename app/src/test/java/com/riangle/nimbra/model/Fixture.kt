@@ -25,5 +25,5 @@ object Fixture {
     /** The engine's address check, roughly, as its library is not loaded on the JVM. */
     fun isAddress(text: String) = Regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$").matches(text.trim())
 
-    fun setup() = ImapSetup(::isAddress)
+    fun setup(gmail: Boolean = false) = ImapSetup(gmail, ::isAddress)
 }

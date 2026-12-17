@@ -23,11 +23,18 @@ import com.riangle.nimbra.engine.MailError
  * server's (Stalwart's, say) with the password, or an API key where it makes them. The person
  * may still choose IMAP instead.
  *
+ * The Gmail form ([gmail]) is the same steps for a Gmail address with an app password, while
+ * Google's sign-in is closed to new accounts: Gmail has no JMAP, and its servers are known.
+ *
  * The screen owns one while it is up; its fields are Compose state, so the screen follows
  * them. [isAddress] is the engine's address check (tests pass their own, as the engine's
  * library is not loaded on the JVM).
  */
-class ImapSetup(private val isAddress: (String) -> Boolean = { isEmailAddress(it) }) {
+class ImapSetup(
+    /** The Gmail form: an app password from the person's Google Account. */
+    val gmail: Boolean = false,
+    private val isAddress: (String) -> Boolean = { isEmailAddress(it) },
+) {
     enum class Step {
         /** The address and the password. */
         Form,
@@ -104,7 +111,7 @@ class ImapSetup(private val isAddress: (String) -> Boolean = { isEmailAddress(it
 
     /** The address goes in over its JMAP server: it has one and the person did not choose IMAP. */
     val usesJmap: Boolean
-        get() = step == Step.Form && !usesPassword && jmap != null && jmapEmail == key(email)
+        get() = !gmail && step == Step.Form && !usesPassword && jmap != null && jmapEmail == key(email)
 
     /** The form takes an API token: the JMAP server is Fastmail's (any other takes the password). */
     val usesToken: Boolean get() = usesJmap && jmap?.fastmail == true
@@ -130,7 +137,7 @@ class ImapSetup(private val isAddress: (String) -> Boolean = { isEmailAddress(it
      */
     suspend fun lookUpJmap(app: AppModel) {
         val key = key(email)
-        if (key == jmapEmail || !isAddress(key)) return
+        if (gmail || key == jmapEmail || !isAddress(key)) return
         val found = app.discoverJmap(key)
         if (key(email) != key) return
         jmapEmail = key
@@ -156,7 +163,7 @@ class ImapSetup(private val isAddress: (String) -> Boolean = { isEmailAddress(it
      */
     suspend fun submit(app: AppModel) {
         if (!canSubmit) return
-        if (step == Step.Form && !usesPassword && jmapEmail != key(email)) {
+        if (!gmail && step == Step.Form && !usesPassword && jmapEmail != key(email)) {
             // Signed in before the address was asked about: ask now, and if it has a JMAP
             // server, the form turns to its token rather than trying the password.
             notice = Notice.Checking
@@ -301,6 +308,9 @@ class ImapSetup(private val isAddress: (String) -> Boolean = { isEmailAddress(it
          * is for another name, and signs in, for screenshots of the offer to use it.
          */
         var demoLaunch: String? = null
+
+        /** Google's page for making an app password (it needs 2-Step Verification on). */
+        const val GOOGLE_APP_PASSWORDS = "https://myaccount.google.com/apppasswords"
 
         /** Fastmail's API tokens page (Settings, Privacy & Security, API tokens). */
         const val FASTMAIL_TOKENS = "https://app.fastmail.com/settings/security/tokens"

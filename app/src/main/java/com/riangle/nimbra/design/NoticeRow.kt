@@ -37,8 +37,9 @@ data class NoticeLink(val title: String, val label: String, val url: String)
 
 /**
  * The kit's List Row, for a notice in a grouped card: a 20 dp icon and Subhead text that
- * wraps, and a link under it when there is more to read. A hairline above every row but the
- * first. [spins] turns the icon (the loader).
+ * wraps, and a link under it when there is more to read (or [links], side by side). A
+ * [title] over the text makes it a callout (the Gmail form's). A hairline above every row but
+ * the first. [spins] turns the icon (the loader).
  */
 @Composable
 fun NoticeRow(
@@ -50,6 +51,8 @@ fun NoticeRow(
     divider: Boolean = false,
     spins: Boolean = false,
     link: NoticeLink? = null,
+    title: String? = null,
+    links: List<NoticeLink> = listOfNotNull(link),
 ) {
     val colors = NimbraTheme.colors
     Column(modifier.fillMaxWidth()) {
@@ -68,30 +71,36 @@ fun NoticeRow(
                 0f
             }
             Icon(icon, modifier = Modifier.rotate(angle), tint = iconColor)
-            Column(Modifier.weight(1f)) {
-                // The text is one element; the link stays its own, so TalkBack can open it.
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (title != null) {
+                    Text(title, style = NimbraTextStyle.SubheadMedium.style, color = colors.textPrimary, modifier = Modifier.fillMaxWidth())
+                }
+                // The text is one element; the links stay their own, so TalkBack can open them.
                 Text(
                     text,
                     style = NimbraTextStyle.Subhead.style,
                     color = textColor,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                if (link != null) {
+                if (links.isNotEmpty()) {
                     val uris = LocalUriHandler.current
-                    Text(
-                        link.title,
-                        style = NimbraTextStyle.SubheadMedium.style,
-                        color = colors.accent,
-                        modifier = Modifier
-                            .padding(top = 6.dp)
-                            .tallTarget()
-                            .clickable { uris.openUri(link.url) }
-                            .wrapContentHeight()
-                            .clearAndSetSemantics {
-                                contentDescription = link.label
-                                role = Role.Button
-                            },
-                    )
+                    Row(Modifier.padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                        links.forEach { link ->
+                            Text(
+                                link.title,
+                                style = NimbraTextStyle.SubheadMedium.style,
+                                color = colors.accent,
+                                modifier = Modifier
+                                    .tallTarget()
+                                    .clickable { uris.openUri(link.url) }
+                                    .wrapContentHeight()
+                                    .clearAndSetSemantics {
+                                        contentDescription = link.label
+                                        role = Role.Button
+                                    },
+                            )
+                        }
+                    }
                 }
             }
         }

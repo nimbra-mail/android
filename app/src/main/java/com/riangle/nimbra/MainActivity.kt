@@ -250,8 +250,8 @@ class MainActivity : ComponentActivity() {
 
     /**
      * Debug builds open a sheet straight away, for screenshots: `--es present add-account`
-     * (09 · Add account) or `--es present other-address` (10 · IMAP setup); the notifications'
-     * are `notificationsDemo`'s.
+     * (09 · Add account), `--es present other-address` (10 · IMAP setup) or `--es present gmail`
+     * (the Gmail form, with an app password); the notifications' are `notificationsDemo`'s.
      */
     private fun presentAtLaunch(): AddAccountStart? {
         if (!BuildConfig.DEBUG) return null
@@ -262,6 +262,7 @@ class MainActivity : ComponentActivity() {
         return when (intent.getStringExtra(PRESENT)) {
             "add-account" -> AddAccountStart.Providers
             "other-address" -> AddAccountStart.OtherAddress
+            "gmail" -> AddAccountStart.Gmail
             else -> null
         }
     }

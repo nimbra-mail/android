@@ -83,6 +83,11 @@ fun AddAccountScreen(
     onClose: () -> Unit,
     onSignIn: (OAuthProvider) -> Unit,
     onOtherAddress: () -> Unit,
+    /**
+     * The Gmail form, with an app password: the Google card's, while Google's sign-in is
+     * closed to new accounts (`OAuthProvider.GOOGLE_SIGN_IN_FOR_NEW`).
+     */
+    onGmail: () -> Unit,
 ) {
     val colors = NimbraTheme.colors
     // Off until the sheet is up, then each part comes in after the one above it.
@@ -117,10 +122,12 @@ fun AddAccountScreen(
                     ) {
                         ProviderCard(
                             title = stringResource(R.string.add_account_google),
-                            detail = stringResource(R.string.add_account_google_detail),
+                            detail = stringResource(
+                                if (OAuthProvider.GOOGLE_SIGN_IN_FOR_NEW) R.string.add_account_google_detail else R.string.add_account_google_app_password,
+                            ),
                             isWorking = isSigningIn && signingIn == OAuthProvider.Google,
                             enabled = !isSigningIn,
-                            onClick = { signIn(OAuthProvider.Google) },
+                            onClick = { if (OAuthProvider.GOOGLE_SIGN_IN_FOR_NEW) signIn(OAuthProvider.Google) else onGmail() },
                             modifier = Modifier.arrival(arrived, order = 2),
                         ) {
                             Image(painterResource(R.drawable.ic_google), contentDescription = null, modifier = Modifier.size(22.dp))
