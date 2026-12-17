@@ -38,4 +38,5 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 - **Notifications for mail filed in your folders stay until you read it.** With Notify about set to All folders, a notification for new mail a filter files in your own folders and labels went away as soon as the inbox was checked, while the mail was still unread. It now stays until the mail is read, deleted, or moved to Trash or Spam.
 
 ### Changed
+- **A new app icon.** The eclipse is smaller, inside a glowing rim that runs from violet to amber, and the flap is thicker and shaded. The light and dark icons each have their own glow.
 - **The mail engine is up to date (core 0.1.83, from 0.1.68).** Address suggestions find names typed with or without their accents (eva finds Éva), more JMAP servers load their mail, and the engine is on the newest versions of its libraries: the encrypted mail store (SQLCipher 4.21), the mail parser and the HTTPS client. Your accounts, sign-ins and kept mail carry over as they are.
