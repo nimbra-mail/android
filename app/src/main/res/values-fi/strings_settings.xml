@@ -124,6 +124,7 @@
     <string name="mail_text_size">Viestien tekstin koko</string>
     <string name="newest_message_first">Uusin viesti ensin</string>
     <string name="subject_own_line">Aihe omalla rivillään</string>
+    <string name="account_colors">Tilien värit</string>
     <string name="profile_pictures">Profiilikuvat</string>
     <string name="text_size_footnote">Tekstin koko koskee viestien tekstiä.</string>
     <string name="reading_header">LUKEMINEN</string>
@@ -179,7 +180,7 @@
     <string name="fact_only_needs">Vain mitä tarvitaan</string>
     <string name="fact_only_needs_detail">Nimbra pyytää lupaa lukea, järjestää ja lähettää. Pysyvä poistaminen kysytään kerran.</string>
     <string name="fact_shown_safely">Viestit näytetään turvallisesti</string>
-    <string name="fact_shown_safely_detail">Skriptit eivät koskaan suoriudu, ja linkit avautuvat selaimessasi. Ulkoiset kuvat, jotka voivat kertoa lähettäjille, että avasit heidän viestinsä, valitset kohdassa Asetukset › Ulkoasu.</string>
+    <string name="fact_shown_safely_detail">Skriptit eivät koskaan suoriudu, ja verkkolinkit avautuvat Nimbran ulkopuolella. Ulkoiset kuvat, jotka voivat kertoa lähettäjille, että avasit heidän viestinsä, valitset kohdassa Asetukset › Ulkoasu.</string>
     <string name="version_and_engine">Versio %1$s · Moottori %2$s</string>
     <string name="visit_website">Käy verkkosivustolla</string>
     <string name="privacy">Tietosuoja</string>

@@ -55,9 +55,20 @@ data class Listing(
     val nextPage: String? = null,
     /** Brought up to date from the server since the app opened. */
     val isFresh: Boolean = false,
+    /**
+     * What the device kept is the mailbox as it was last listed, so an empty one is known to
+     * be empty (an inbox the device has listed before), before it is brought up to date.
+     */
+    val isKept: Boolean = false,
     val isRefreshing: Boolean = false,
     val isLoadingMore: Boolean = false,
-)
+) {
+    /**
+     * Listed: up to date, or as kept from the last listing. Until then an empty list is still
+     * coming (loading rows), after it is empty (Inbox zero).
+     */
+    val isListed: Boolean get() = isFresh || isKept
+}
 
 /** A thread of an account. */
 data class ThreadKey(val accountId: String, val threadId: String)
@@ -161,6 +172,8 @@ data class AppState(
     val swipes: Swipes = Swipes.standard,
     /** Settings › Appearance › Inbox type: Starred first puts the starred threads above the rest. */
     val inboxType: InboxType = InboxType.Standard,
+    /** Settings › Appearance › Account colors: rows of a list of several accounts wear their account's colour. */
+    val accountColors: Boolean = false,
     /** 08 · Settings is up (the account menu or Mailboxes opened it), and where it opened. */
     val showsSettings: Boolean = false,
     val settingsOpening: SettingsOpening = SettingsOpening.Home,
@@ -266,6 +279,7 @@ class AppModel(
             themeColors = device.settings.themeColors,
             swipes = device.settings.swipes,
             inboxType = device.settings.inboxType,
+            accountColors = device.settings.accountColors,
             settings = SettingsState(usageCounts = device.settings.usageCounts),
         ),
     )

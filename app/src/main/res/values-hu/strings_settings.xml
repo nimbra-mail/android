@@ -124,6 +124,7 @@
     <string name="mail_text_size">Levelek betűmérete</string>
     <string name="newest_message_first">Legújabb üzenet elöl</string>
     <string name="subject_own_line">Tárgy külön sorban</string>
+    <string name="account_colors">Fiókszínek</string>
     <string name="profile_pictures">Profilképek</string>
     <string name="text_size_footnote">A betűméret a levelek szövegére vonatkozik.</string>
     <string name="reading_header">OLVASÁS</string>
@@ -179,7 +180,7 @@
     <string name="fact_only_needs">Csak amire szüksége van</string>
     <string name="fact_only_needs_detail">A Nimbra olvasási, rendszerezési és küldési engedélyt kér. A végleges törléshez egyszer kér engedélyt.</string>
     <string name="fact_shown_safely">Biztonságos megjelenítés</string>
-    <string name="fact_shown_safely_detail">A szkriptek sosem futnak, a hivatkozások a böngészőben nyílnak meg. A távoli képekről, amelyek elárulhatják a feladónak, hogy megnyitotta a levelét, Ön dönt a Beállítások › Megjelenés részben.</string>
+    <string name="fact_shown_safely_detail">A szkriptek sosem futnak, a webes hivatkozások a Nimbrán kívül nyílnak meg. A távoli képekről, amelyek elárulhatják a feladónak, hogy megnyitotta a levelét, Ön dönt a Beállítások › Megjelenés részben.</string>
     <string name="version_and_engine">Verzió: %1$s · Motor: %2$s</string>
     <string name="visit_website">Weboldal megnyitása</string>
     <string name="privacy">Adatvédelem</string>

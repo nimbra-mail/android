@@ -90,7 +90,7 @@
     <string name="move_to_trash">Zhvendos në kosh</string>
     <string name="delete_forever">Fshi përgjithmonë</string>
     <string name="snooze">Shtyj</string>
-    <string name="open_in_browser">Hap në shfletues</string>
+    <string name="open_link">Hap lidhjen</string>
     <string name="copy_link">Kopjo lidhjen</string>
     <string name="open_host">Hap %1$s</string>
     <string name="opens_host_to_unsubscribe">Hap %1$s në shfletues për t’u çabonuar.</string>

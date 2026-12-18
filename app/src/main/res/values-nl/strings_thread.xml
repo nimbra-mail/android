@@ -90,7 +90,7 @@
     <string name="move_to_trash">Verplaats naar prullenmand</string>
     <string name="delete_forever">Verwijder definitief</string>
     <string name="snooze">Stel uit</string>
-    <string name="open_in_browser">Open in browser</string>
+    <string name="open_link">Open link</string>
     <string name="copy_link">Kopieer link</string>
     <string name="open_host">Open %1$s</string>
     <string name="opens_host_to_unsubscribe">Opent %1$s in je browser om je af te melden.</string>

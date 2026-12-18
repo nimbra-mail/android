@@ -26,6 +26,7 @@ import com.riangle.nimbra.design.ToggleRow
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.Appearance
+import com.riangle.nimbra.model.setAccountColors
 import com.riangle.nimbra.model.setAppearance
 import com.riangle.nimbra.model.InboxType
 import com.riangle.nimbra.model.setInboxType
@@ -36,8 +37,9 @@ import com.riangle.nimbra.model.standardPreferences
 /**
  * 08 · Settings · Appearance (iOS: AppearanceSettingsView): the theme (the phone's, light or
  * dark, for the whole app) and its colors, the layout (the size of mail text, Inbox type, the
- * order of a conversation, the subject's line in a list, senders' pictures) and how mail is
- * shown: its original formatting, dark emails, remote images, and when a thread counts as read.
+ * order of a conversation, the subject's line in a list, account colors, senders' pictures)
+ * and how mail is shown: its original formatting, dark emails, remote images, and when a
+ * thread counts as read.
  */
 @Composable
 fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPage) -> Unit, onBack: () -> Unit) {
@@ -95,6 +97,10 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
                 stringResource(R.string.subject_own_line), preferences.subjectOwnLine,
                 { on -> model.setPreference { it.copy(subjectOwnLine = on) } }, icon = NimbraIcon.List,
             )
+            // Only a list of several accounts has rows to tell apart.
+            if (state.accounts.size > 1) {
+                ToggleRow(stringResource(R.string.account_colors), state.accountColors, { model.setAccountColors(it) }, icon = NimbraIcon.Users)
+            }
             val sources = state.settings.avatarSources
             ListRow(stringResource(R.string.profile_pictures), icon = NimbraIcon.User, onClick = { open(SettingsPage.ProfilePictures) }) {
                 if (sources.isNotEmpty()) ListRowValue(stringResource(if (sources.any { it.enabled }) R.string.setting_on else R.string.setting_off))

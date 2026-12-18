@@ -90,7 +90,7 @@
     <string name="move_to_trash">Áthelyezés a Kukába</string>
     <string name="delete_forever">Végleges törlés</string>
     <string name="snooze">Halasztás</string>
-    <string name="open_in_browser">Megnyitás böngészőben</string>
+    <string name="open_link">Hivatkozás megnyitása</string>
     <string name="copy_link">Hivatkozás másolása</string>
     <string name="open_host">%1$s megnyitása</string>
     <string name="opens_host_to_unsubscribe">Megnyitja a(z) %1$s oldalt a böngészőben a leiratkozáshoz.</string>

@@ -104,7 +104,7 @@
     <string name="move_to_trash">Přesunout do koše</string>
     <string name="delete_forever">Smazat navždy</string>
     <string name="snooze">Odložit</string>
-    <string name="open_in_browser">Otevřít v prohlížeči</string>
+    <string name="open_link">Otevřít odkaz</string>
     <string name="copy_link">Kopírovat odkaz</string>
     <string name="open_host">Otevřít %1$s</string>
     <string name="opens_host_to_unsubscribe">Otevře %1$s v prohlížeči, kde se odhlásíš z odběru.</string>

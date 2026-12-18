@@ -40,6 +40,15 @@ class DeviceSettings(
         get() = InboxType.of(string(INBOX_TYPE))
         set(value) = put(preferences, INBOX_TYPE, value.key)
 
+    /**
+     * Settings › Appearance › Account colors: a bar in its account's colour at the left of
+     * each row of a list of several accounts. Off until turned on, so the calm list stays the
+     * default.
+     */
+    var accountColors: Boolean
+        get() = flag(preferences, ACCOUNT_COLORS, false)
+        set(value) = put(preferences, ACCOUNT_COLORS, value)
+
     /** Settings › Privacy & Security › Contacts: off until turned on. */
     var contactsOn: Boolean
         get() = flag(preferences, CONTACTS, false)
@@ -50,16 +59,20 @@ class DeviceSettings(
         get() = flag(usage, UsageCounts.ON_KEY, true)
         set(value) = put(usage, UsageCounts.ON_KEY, value)
 
-    /** Where the inbox was left: the account shown and its Split Inbox category (iOS: PlaceStore). */
+    /**
+     * Where the inbox was left: the account shown, its Split Inbox category and whether All
+     * inboxes was picked (iOS: PlaceStore).
+     */
     var place: Place?
         get() {
             val account = string(PLACE_ACCOUNT) ?: return null
             val split = string(PLACE_SPLIT)?.let { id -> SplitCategory.entries.firstOrNull { it.labelId == id } }
-            return Place(account, split)
+            return Place(account, split, flag(preferences, PLACE_ALL_INBOXES, false))
         }
         set(value) {
             put(preferences, PLACE_ACCOUNT, value?.accountId)
             put(preferences, PLACE_SPLIT, value?.split?.labelId)
+            put(preferences, PLACE_ALL_INBOXES, value?.allInboxes)
         }
 
     /**
@@ -99,8 +112,11 @@ class DeviceSettings(
         private const val CONTACTS = "contacts"
         /** iOS's `@AppStorage` key. */
         private const val INBOX_TYPE = "InboxType"
+        /** iOS's `@AppStorage` key. */
+        private const val ACCOUNT_COLORS = "AccountColors"
         private const val PLACE_ACCOUNT = "place.account"
         private const val PLACE_SPLIT = "place.split"
+        private const val PLACE_ALL_INBOXES = "place.allInboxes"
         /** Followed by the account id. */
         private const val LOADED_ONCE = "loadedOnce."
 

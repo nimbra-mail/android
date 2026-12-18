@@ -97,7 +97,7 @@
     <string name="move_to_trash">Mover para o lixo</string>
     <string name="delete_forever">Eliminar definitivamente</string>
     <string name="snooze">Adiar</string>
-    <string name="open_in_browser">Abrir no navegador</string>
+    <string name="open_link">Abrir ligação</string>
     <string name="copy_link">Copiar ligação</string>
     <string name="open_host">Abrir %1$s</string>
     <string name="opens_host_to_unsubscribe">Abre %1$s no navegador para cancelar a subscrição.</string>

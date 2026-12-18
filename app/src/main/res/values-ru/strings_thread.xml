@@ -104,7 +104,7 @@
     <string name="move_to_trash">Переместить в корзину</string>
     <string name="delete_forever">Удалить навсегда</string>
     <string name="snooze">Отложить</string>
-    <string name="open_in_browser">Открыть в браузере</string>
+    <string name="open_link">Открыть ссылку</string>
     <string name="copy_link">Скопировать ссылку</string>
     <string name="open_host">Открыть %1$s</string>
     <string name="opens_host_to_unsubscribe">Открывает %1$s в браузере, чтобы отписаться.</string>

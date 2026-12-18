@@ -55,6 +55,38 @@ fun AppModel.pickAccountColor(id: String, color: String?) {
     work.launch { setAccountColor(id, color) }
 }
 
+/**
+ * The colour (`#rrggbb`) at the left of an account's rows in a list of several accounts
+ * (Settings › Appearance › Account colors), as the Mac's `stripe_hex` gives it ([accountStripes]).
+ * Null with one account, which has no rows to tell apart, and for an account no longer there.
+ */
+fun AppModel.accountStripe(id: String): String? = accountStripes(_state.value.accounts, palette().map { it.hex })[id]
+
+/** Each account's colour for its rows in a list of several accounts ([accountStripe]): none with one account. */
+fun accountStripes(accounts: List<com.riangle.nimbra.core.Account>, palette: List<String>): Map<String, String> {
+    if (accounts.size < 2) return emptyMap()
+    val chosen = accounts.map { it.color }
+    return buildMap {
+        accounts.forEachIndexed { index, account -> accountStripe(chosen, index, palette)?.let { put(account.id, it) } }
+    }
+}
+
+/**
+ * [accountStripe]'s rule, for [chosen], each account's own colour in order: the one chosen
+ * for the account at [index], else, in the accounts' order, the palette's colours no account
+ * chose, in turn, so no two bars look alike (the whole palette again once every colour is
+ * chosen).
+ */
+fun accountStripe(chosen: List<String?>, index: Int, palette: List<String>): String? {
+    if (index !in chosen.indices || palette.isEmpty()) return null
+    fun valid(hex: String?): Boolean =
+        hex != null && hex.length == 7 && hex[0] == '#' && hex.drop(1).all { it in '0'..'9' || it in 'a'..'f' || it in 'A'..'F' }
+    chosen[index]?.let { if (valid(it)) return it }
+    val free = palette.filter { hex -> chosen.none { it.equals(hex, ignoreCase = true) } }
+    val nth = chosen.subList(0, index).count { !valid(it) }
+    return if (free.isEmpty()) palette[nth % palette.size] else free[nth % free.size]
+}
+
 /** The account's nickname and colour as the engine kept them. */
 private suspend fun AppModel.rereadLook(id: String) {
     val kept = engine(null) { engine -> engine.accounts().firstOrNull { it.id == id } } ?: return
@@ -114,6 +146,8 @@ suspend fun AppModel.clearAccountMail(id: String): Boolean {
     _state.update { it.copy(settings = it.settings.copy(clearingAccounts = it.settings.clearingAccounts + id)) }
     try {
         engine(id, report = true) { it.clearAccountMail(id) } ?: return false
+        // Its inbox is no longer known to be empty until it is listed again.
+        device.settings.setLoadedOnce(id, false)
         _state.update { state ->
             val pictures = state.accountPictures
             state.copy(

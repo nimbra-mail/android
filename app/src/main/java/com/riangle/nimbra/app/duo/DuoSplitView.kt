@@ -126,9 +126,9 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
     var selection by remember { mutableStateOf<ThreadKey?>(null) }
     // The list is on screen; the Sidebar button hides it.
     var showsList by rememberSaveable { mutableStateOf(true) }
-    // On Mailboxes, the mailbox listed beside them (the account's Inbox until one is chosen),
-    // and a thread opened over it.
-    var mailbox by remember { mutableStateOf<ListingKey?>(null) }
+    // On Mailboxes, the mailbox listed beside them (the account's Inbox until one is chosen;
+    // All inboxes when it was picked last run), and a thread opened over it.
+    var mailbox by remember { mutableStateOf<ListingKey?>(if (state.showsEveryAccount) ListingKey.allInboxes else null) }
     var pushed by remember { mutableStateOf<ThreadKey?>(null) }
     var searching by rememberSaveable { mutableStateOf(false) }
     var searchThread by remember { mutableStateOf<ThreadKey?>(null) }
@@ -163,7 +163,7 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
     BackHandler(!searching && !showsList) { showsList = true }
 
     // 07 · Inbox zero: the Inbox is empty, and listed; one sky behind both sides.
-    val isInboxZero = tab == AppTab.Inbox && state.inboxListing?.threads.isNullOrEmpty() && state.inboxListing?.isFresh == true
+    val isInboxZero = tab == AppTab.Inbox && state.inboxListing?.threads.isNullOrEmpty() && state.inboxListing?.isListed == true
     val sidebarButton = @Composable {
         GlassIconButton(NimbraIcon.Sidebar, stringResource(if (showsList) R.string.hide_list else R.string.show_list), { showsList = !showsList })
     }

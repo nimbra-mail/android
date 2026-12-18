@@ -83,7 +83,7 @@
     <string name="move_to_trash">移到垃圾桶</string>
     <string name="delete_forever">永久刪除</string>
     <string name="snooze">延後</string>
-    <string name="open_in_browser">在瀏覽器中打開</string>
+    <string name="open_link">打開連結</string>
     <string name="copy_link">拷貝連結</string>
     <string name="open_host">打開 %1$s</string>
     <string name="opens_host_to_unsubscribe">在瀏覽器中打開 %1$s 以取消訂閱。</string>

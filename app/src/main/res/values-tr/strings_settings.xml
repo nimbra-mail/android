@@ -124,6 +124,7 @@
     <string name="mail_text_size">Posta metin boyutu</string>
     <string name="newest_message_first">Önce en yeni ileti</string>
     <string name="subject_own_line">Konu ayrı satırda</string>
+    <string name="account_colors">Hesap renkleri</string>
     <string name="profile_pictures">Profil Resimleri</string>
     <string name="text_size_footnote">Metin boyutu e-postaların metni içindir.</string>
     <string name="reading_header">OKUMA</string>
@@ -179,7 +180,7 @@
     <string name="fact_only_needs">Yalnızca gerekeni ister</string>
     <string name="fact_only_needs_detail">Nimbra okuma, düzenleme ve gönderme izni ister. Kalıcı silme için bir kez sorar.</string>
     <string name="fact_shown_safely">Postalar güvenle gösterilir</string>
-    <string name="fact_shown_safely_detail">Betikler asla çalışmaz ve bağlantılar tarayıcınızda açılır. Postalarını açtığınızı gönderenlere bildirebilen uzak resimler, Ayarlar › Görünüm’de sizin seçiminizdir.</string>
+    <string name="fact_shown_safely_detail">Betikler asla çalışmaz ve web bağlantıları Nimbra dışında açılır. Postalarını açtığınızı gönderenlere bildirebilen uzak resimler, Ayarlar › Görünüm’de sizin seçiminizdir.</string>
     <string name="version_and_engine">Sürüm %1$s · Motor %2$s</string>
     <string name="visit_website">Web sitesini ziyaret et</string>
     <string name="privacy">Gizlilik</string>

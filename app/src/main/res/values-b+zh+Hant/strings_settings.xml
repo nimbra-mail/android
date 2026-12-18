@@ -124,6 +124,7 @@
     <string name="mail_text_size">郵件文字大小</string>
     <string name="newest_message_first">最新郵件優先</string>
     <string name="subject_own_line">主旨獨立一行</string>
+    <string name="account_colors">帳號顏色</string>
     <string name="profile_pictures">個人資料圖片</string>
     <string name="text_size_footnote">文字大小適用於郵件內文。</string>
     <string name="reading_header">閱讀</string>
@@ -178,7 +179,7 @@
     <string name="fact_only_needs">只取所需</string>
     <string name="fact_only_needs_detail">Nimbra 只要求讀取、整理和寄送的權限。永久刪除只詢問一次。</string>
     <string name="fact_shown_safely">安全地顯示郵件</string>
-    <string name="fact_shown_safely_detail">指令碼永遠不會執行，連結會在你的瀏覽器中打開。遠端圖片可能會讓寄件人知道你打開了郵件，是否載入由你在「設定 › 外觀」中決定。</string>
+    <string name="fact_shown_safely_detail">指令碼永遠不會執行，網頁連結會在 Nimbra 之外打開。遠端圖片可能會讓寄件人知道你打開了郵件，是否載入由你在「設定 › 外觀」中決定。</string>
     <string name="version_and_engine">版本 %1$s · 引擎 %2$s</string>
     <string name="visit_website">前往網站</string>
     <string name="privacy">隱私權</string>

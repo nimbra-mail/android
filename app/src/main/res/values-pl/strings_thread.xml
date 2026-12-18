@@ -104,7 +104,7 @@
     <string name="move_to_trash">Przenieś do kosza</string>
     <string name="delete_forever">Usuń na zawsze</string>
     <string name="snooze">Odłóż</string>
-    <string name="open_in_browser">Otwórz w przeglądarce</string>
+    <string name="open_link">Otwórz link</string>
     <string name="copy_link">Kopiuj link</string>
     <string name="open_host">Otwórz %1$s</string>
     <string name="opens_host_to_unsubscribe">Otwiera %1$s w przeglądarce, aby wypisać się z listy.</string>

@@ -83,7 +83,7 @@
     <string name="move_to_trash">移到废纸篓</string>
     <string name="delete_forever">永久删除</string>
     <string name="snooze">延后</string>
-    <string name="open_in_browser">在浏览器中打开</string>
+    <string name="open_link">打开链接</string>
     <string name="copy_link">拷贝链接</string>
     <string name="open_host">打开 %1$s</string>
     <string name="opens_host_to_unsubscribe">在浏览器中打开 %1$s 以退订。</string>

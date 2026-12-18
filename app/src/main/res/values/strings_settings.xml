@@ -145,6 +145,7 @@
     <string name="mail_text_size">Mail text size</string>
     <string name="newest_message_first">Newest message first</string>
     <string name="subject_own_line">Subject on its own line</string>
+    <string name="account_colors">Account colors</string>
     <string name="profile_pictures">Profile Pictures</string>
     <string name="text_size_footnote">Text size is for the text of emails.</string>
     <string name="reading_header">READING</string>
@@ -207,7 +208,7 @@
     <string name="fact_only_needs">Only what it needs</string>
     <string name="fact_only_needs_detail">Nimbra asks to read, organize and send. Deleting forever asks once.</string>
     <string name="fact_shown_safely">Mail is shown safely</string>
-    <string name="fact_shown_safely_detail">Scripts never run and links open in your browser. Remote images, which can tell senders you opened their mail, are your choice in Settings › Appearance.</string>
+    <string name="fact_shown_safely_detail">Scripts never run and web links open outside Nimbra. Remote images, which can tell senders you opened their mail, are your choice in Settings › Appearance.</string>
 
     <!-- 08 · Settings · About. -->
     <string name="version_and_engine">Version %1$s · Engine %2$s</string>

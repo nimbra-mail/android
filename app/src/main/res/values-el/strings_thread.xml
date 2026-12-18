@@ -90,7 +90,7 @@
     <string name="move_to_trash">Μετακίνηση στον Κάδο</string>
     <string name="delete_forever">Οριστική διαγραφή</string>
     <string name="snooze">Αναβολή</string>
-    <string name="open_in_browser">Άνοιγμα στο πρόγραμμα περιήγησης</string>
+    <string name="open_link">Άνοιγμα συνδέσμου</string>
     <string name="copy_link">Αντιγραφή συνδέσμου</string>
     <string name="open_host">Άνοιγμα %1$s</string>
     <string name="opens_host_to_unsubscribe">Ανοίγει το %1$s στο πρόγραμμα περιήγησης για κατάργηση εγγραφής.</string>

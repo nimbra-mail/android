@@ -124,6 +124,7 @@
     <string name="mail_text_size">Tamanho do texto do e-mail</string>
     <string name="newest_message_first">Mensagem mais recente primeiro</string>
     <string name="subject_own_line">Assunto numa linha própria</string>
+    <string name="account_colors">Cores das contas</string>
     <string name="profile_pictures">Imagens de perfil</string>
     <string name="text_size_footnote">O tamanho aplica-se ao texto dos e-mails.</string>
     <string name="reading_header">LEITURA</string>
@@ -180,7 +181,7 @@
     <string name="fact_only_needs">Só o necessário</string>
     <string name="fact_only_needs_detail">O Nimbra pede para ler, organizar e enviar. Eliminar definitivamente é pedido uma vez.</string>
     <string name="fact_shown_safely">E-mail mostrado em segurança</string>
-    <string name="fact_shown_safely_detail">Os scripts nunca são executados e as ligações abrem no navegador. As imagens remotas, que podem indicar aos remetentes que abriu o e-mail deles, escolhe-as em Definições › Aspeto.</string>
+    <string name="fact_shown_safely_detail">Os scripts nunca são executados e as ligações web abrem fora do Nimbra. As imagens remotas, que podem indicar aos remetentes que abriu o e-mail deles, escolhe-as em Definições › Aspeto.</string>
     <string name="version_and_engine">Versão %1$s · Motor %2$s</string>
     <string name="visit_website">Visitar o site</string>
     <string name="privacy">Privacidade</string>

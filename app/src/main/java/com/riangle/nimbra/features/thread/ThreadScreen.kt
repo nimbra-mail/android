@@ -654,7 +654,7 @@ private fun AsideLine(thread: OpenedThread?, bin: MessageBin?, showing: Boolean,
     }
 }
 
-/** A tapped web link: its real host and address first, then the browser or the clipboard. */
+/** A tapped web link: its real host and address first, then opening it outside Nimbra or the clipboard. */
 @Composable
 private fun LinkDialog(url: String, open: () -> Unit, copyLink: () -> Unit, dismiss: () -> Unit) {
     val colors = NimbraTheme.colors
@@ -668,7 +668,7 @@ private fun LinkDialog(url: String, open: () -> Unit, copyLink: () -> Unit, dism
         confirmButton = {
             Column(horizontalAlignment = Alignment.End) {
                 TextButton(onClick = { dismiss(); open() }) {
-                    Text(stringResource(R.string.open_in_browser), style = NimbraTextStyle.BodyMedium.style, color = colors.accent)
+                    Text(stringResource(R.string.open_link), style = NimbraTextStyle.BodyMedium.style, color = colors.accent)
                 }
                 TextButton(onClick = { dismiss(); copyLink() }) {
                     Text(stringResource(R.string.copy_link), style = NimbraTextStyle.Body.style, color = colors.accent)

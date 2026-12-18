@@ -104,7 +104,7 @@
     <string name="snooze">Snooze</string>
 
     <!-- Leaving the thread -->
-    <string name="open_in_browser">Open in browser</string>
+    <string name="open_link">Open Link</string>
     <string name="copy_link">Copy Link</string>
     <string name="open_host">Open %1$s</string>
     <string name="opens_host_to_unsubscribe">Opens %1$s in your browser to unsubscribe.</string>

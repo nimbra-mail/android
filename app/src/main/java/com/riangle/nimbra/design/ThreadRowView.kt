@@ -26,6 +26,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
@@ -60,6 +62,12 @@ val LocalRowsAreNarrow = staticCompositionLocalOf { false }
 val LocalSubjectOwnLine = staticCompositionLocalOf { true }
 
 /**
+ * Settings › Appearance › Account colors: each account's colour for its rows in a list of
+ * several accounts, by account id; empty while the switch is off or with one account.
+ */
+val LocalAccountStripes = staticCompositionLocalOf<Map<String, Color>> { emptyMap() }
+
+/**
  * A pill a list puts on its rows (Drafts' "Draft"), in place of the thread's label; with
  * [icon], a mailbox's glyph in the dot's place (where a search result is).
  */
@@ -87,6 +95,10 @@ data class RowPill(val name: String, val dot: Color, val icon: NimbraIcon? = nul
  * shows before the avatar, and a picked row sits on the same surface, selected as its state;
  * null otherwise. Shift held as it is clicked (a tablet's mouse or keyboard) runs
  * [onShiftClick] instead of [onClick], when given.
+ *
+ * [stripe], in a list of several accounts with Account colors on, is the row's account's
+ * colour: a bar down the row's left edge, its whole height, so one account's rows read as
+ * one bar (iOS: ThreadRow's accountStripe).
  */
 @Composable
 fun ThreadRowView(
@@ -104,6 +116,7 @@ fun ThreadRowView(
     actions: List<CustomAccessibilityAction> = emptyList(),
     check: Boolean? = null,
     onShiftClick: (() -> Unit)? = null,
+    stripe: Color? = null,
 ) {
     val colors = NimbraTheme.colors
     val unreadText = stringResource(R.string.unread)
@@ -124,6 +137,14 @@ fun ThreadRowView(
     Box(
         Modifier
             .fillMaxWidth()
+            // Over the row, picked or not; nothing for TalkBack to read.
+            .then(
+                if (stripe == null) Modifier
+                else Modifier.drawWithContent {
+                    drawContent()
+                    drawRect(stripe, size = Size(AccountStripeWidth.toPx(), size.height))
+                },
+            )
             .background(colors.bgList)
             .padding(horizontal = inset)
             // The phone's rows keep their square press.
@@ -214,6 +235,9 @@ fun ThreadRowView(
 
 /** The avatar's size beside the check. */
 private val AvatarSize = 40.dp
+
+/** The account colour's bar at the row's left edge: narrower than the Mac's 4, beside the phone's edge. */
+private val AccountStripeWidth = 3.dp
 
 /** Follows the presses on a row, keeping whether Shift was held at the last one. */
 private class ShiftHeld {

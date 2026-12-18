@@ -25,6 +25,8 @@ internal suspend fun AppModel.clearKeptMailNow() {
             engine.clearAvatarCache()
         }
         pictures.clear()
+        // Nothing is kept now, so no inbox is known to be empty until it is listed again.
+        for (account in _state.value.accounts) device.settings.setLoadedOnce(account.id, false)
         synchronized(remoteImages) { remoteImages.clear() }
         everyPerAccount.clear()
         // Learnt again from the mail as it downloads.

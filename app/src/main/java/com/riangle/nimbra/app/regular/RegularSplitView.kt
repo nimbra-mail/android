@@ -56,6 +56,7 @@ import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.LabelEdit
 import com.riangle.nimbra.model.ListChoice
+import com.riangle.nimbra.model.ListingKey
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.endRelatedSearch
 import com.riangle.nimbra.model.isInboxZero
@@ -92,7 +93,10 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
     // Landscape opens with the sidebar, portrait without; turning the tablet starts over.
     var showsSidebar by remember(isLandscape) { mutableStateOf(isLandscape) }
     var floatsSidebar by remember(isLandscape) { mutableStateOf(false) }
-    var list by remember { mutableStateOf<ListChoice>(ListChoice.Inbox) }
+    // All inboxes, if it was picked (Mailboxes, or the sidebar last run).
+    var list by remember {
+        mutableStateOf<ListChoice>(if (state.showsEveryAccount) ListChoice.Listing(ListingKey.allInboxes) else ListChoice.Inbox)
+    }
     var selection by remember { mutableStateOf<ThreadKey?>(null) }
     var isThreadFullScreen by rememberSaveable { mutableStateOf(false) }
     var searching by rememberSaveable { mutableStateOf(false) }

@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,6 +39,8 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.design.LocalAccountPhotos
+import com.riangle.nimbra.design.LocalAccountStripes
+import com.riangle.nimbra.design.engineColor
 import com.riangle.nimbra.design.LocalSenderPictures
 import com.riangle.nimbra.design.LocalSubjectOwnLine
 import com.riangle.nimbra.features.addaccount.AddAccountSheet
@@ -52,6 +55,8 @@ import com.riangle.nimbra.features.welcome.WelcomeScreen
 import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.Phase
+import com.riangle.nimbra.model.accountStripes
+import com.riangle.nimbra.model.palette
 import com.riangle.nimbra.model.signIn
 import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.closeAddAccount
@@ -75,11 +80,23 @@ import kotlinx.coroutines.launch
 fun NimbraApp(model: AppModel) {
     val state by model.state.collectAsStateWithLifecycle()
     val window = rememberWindowShape()
+    // Settings › Appearance › Account colors: each account's colour for its rows in lists of
+    // several accounts; none while it is off.
+    val stripes = remember(state.accountColors, state.accounts) {
+        if (!state.accountColors) {
+            emptyMap()
+        } else {
+            accountStripes(state.accounts, model.palette().map { it.hex })
+                .mapNotNull { (id, hex) -> engineColor(hex)?.let { id to it } }
+                .toMap()
+        }
+    }
 
     CompositionLocalProvider(
         LocalSenderPictures provides model.pictures,
         LocalAccountPhotos provides state.accountPictures.photos,
         LocalSubjectOwnLine provides (state.preferences?.subjectOwnLine ?: true),
+        LocalAccountStripes provides stripes,
     ) {
         Box(Modifier.fillMaxSize().background(NimbraTheme.colors.bgList)) {
             when (state.phase) {

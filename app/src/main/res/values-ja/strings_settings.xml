@@ -124,6 +124,7 @@
     <string name="mail_text_size">メールの文字サイズ</string>
     <string name="newest_message_first">新しいメッセージを先頭に</string>
     <string name="subject_own_line">件名を別の行に表示</string>
+    <string name="account_colors">アカウントの色</string>
     <string name="profile_pictures">プロフィール画像</string>
     <string name="text_size_footnote">テキストサイズはメール本文に適用されます。</string>
     <string name="reading_header">閲覧</string>
@@ -178,7 +179,7 @@
     <string name="fact_only_needs">必要な権限のみ</string>
     <string name="fact_only_needs_detail">Nimbraが求めるのは、読み取り、整理、送信の許可だけです。完全な削除の許可は一度だけ求めます。</string>
     <string name="fact_shown_safely">メールを安全に表示</string>
-    <string name="fact_shown_safely_detail">スクリプトは実行されず、リンクはブラウザで開きます。メールを開いたことが送信者に伝わる可能性のあるリモート画像は、「設定 › 外観」で選択できます。</string>
+    <string name="fact_shown_safely_detail">スクリプトは実行されず、ウェブリンクはNimbraの外部で開きます。メールを開いたことが送信者に伝わる可能性のあるリモート画像は、「設定 › 外観」で選択できます。</string>
     <string name="version_and_engine">バージョン %1$s · エンジン %2$s</string>
     <string name="visit_website">Webサイトを見る</string>
     <string name="privacy">プライバシー</string>

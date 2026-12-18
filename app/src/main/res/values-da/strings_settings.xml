@@ -124,6 +124,7 @@
     <string name="mail_text_size">Tekststørrelse i mail</string>
     <string name="newest_message_first">Nyeste besked først</string>
     <string name="subject_own_line">Emne på sin egen linje</string>
+    <string name="account_colors">Kontofarver</string>
     <string name="profile_pictures">Profilbilleder</string>
     <string name="text_size_footnote">Tekststørrelsen gælder teksten i mails.</string>
     <string name="reading_header">LÆSNING</string>
@@ -179,7 +180,7 @@
     <string name="fact_only_needs">Kun det nødvendige</string>
     <string name="fact_only_needs_detail">Nimbra beder om at læse, organisere og sende. Permanent sletning spørger én gang.</string>
     <string name="fact_shown_safely">Mail vises sikkert</string>
-    <string name="fact_shown_safely_detail">Scripts kører aldrig, og links åbnes i din browser. Eksterne billeder, som kan fortælle afsendere, at du har åbnet deres mail, vælger du selv i Indstillinger › Udseende.</string>
+    <string name="fact_shown_safely_detail">Scripts kører aldrig, og weblinks åbnes uden for Nimbra. Eksterne billeder, som kan fortælle afsendere, at du har åbnet deres mail, vælger du selv i Indstillinger › Udseende.</string>
     <string name="version_and_engine">Version %1$s · Motor %2$s</string>
     <string name="visit_website">Besøg webstedet</string>
     <string name="privacy">Anonymitet</string>

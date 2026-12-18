@@ -124,6 +124,7 @@
     <string name="mail_text_size">Textstorlek i e-post</string>
     <string name="newest_message_first">Senaste meddelandet först</string>
     <string name="subject_own_line">Ämnet på egen rad</string>
+    <string name="account_colors">Kontofärger</string>
     <string name="profile_pictures">Profilbilder</string>
     <string name="text_size_footnote">Textstorleken gäller texten i e-post.</string>
     <string name="reading_header">LÄSNING</string>
@@ -179,7 +180,7 @@
     <string name="fact_only_needs">Bara det som behövs</string>
     <string name="fact_only_needs_detail">Nimbra ber om att få läsa, organisera och skicka. För att radera för alltid frågar appen en gång.</string>
     <string name="fact_shown_safely">E-post visas säkert</string>
-    <string name="fact_shown_safely_detail">Skript körs aldrig och länkar öppnas i din webbläsare. Externa bilder, som kan berätta för avsändare att du öppnat deras e-post, väljer du i Inställningar › Utseende.</string>
+    <string name="fact_shown_safely_detail">Skript körs aldrig och webblänkar öppnas utanför Nimbra. Externa bilder, som kan berätta för avsändare att du öppnat deras e-post, väljer du i Inställningar › Utseende.</string>
     <string name="version_and_engine">Version %1$s · Motor %2$s</string>
     <string name="visit_website">Besök webbplatsen</string>
     <string name="privacy">Integritet</string>

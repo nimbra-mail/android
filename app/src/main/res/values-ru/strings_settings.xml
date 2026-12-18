@@ -124,6 +124,7 @@
     <string name="mail_text_size">Размер текста писем</string>
     <string name="newest_message_first">Сначала новые письма</string>
     <string name="subject_own_line">Тема на отдельной строке</string>
+    <string name="account_colors">Цвета аккаунтов</string>
     <string name="profile_pictures">Фото профилей</string>
     <string name="text_size_footnote">Размер текста применяется к тексту писем.</string>
     <string name="reading_header">ЧТЕНИЕ</string>
@@ -181,7 +182,7 @@
     <string name="fact_only_needs">Только необходимое</string>
     <string name="fact_only_needs_detail">Nimbra просит доступ на чтение, упорядочивание и отправку. Для удаления навсегда разрешение запрашивается один раз.</string>
     <string name="fact_shown_safely">Письма показываются безопасно</string>
-    <string name="fact_shown_safely_detail">Скрипты никогда не запускаются, а ссылки открываются в браузере. Внешние изображения, по которым отправители могут узнать, что вы открыли письмо, включаются по вашему выбору в разделе «Настройки › Оформление».</string>
+    <string name="fact_shown_safely_detail">Скрипты никогда не запускаются, а веб-ссылки открываются за пределами Nimbra. Внешние изображения, по которым отправители могут узнать, что вы открыли письмо, включаются по вашему выбору в разделе «Настройки › Оформление».</string>
     <string name="version_and_engine">Версия %1$s · Движок %2$s</string>
     <string name="visit_website">Сайт</string>
     <string name="privacy">Конфиденциальность</string>

@@ -90,7 +90,7 @@
     <string name="move_to_trash">Flytta till papperskorgen</string>
     <string name="delete_forever">Radera för alltid</string>
     <string name="snooze">Snooza</string>
-    <string name="open_in_browser">Öppna i webbläsaren</string>
+    <string name="open_link">Öppna länk</string>
     <string name="copy_link">Kopiera länk</string>
     <string name="open_host">Öppna %1$s</string>
     <string name="opens_host_to_unsubscribe">Öppnar %1$s i webbläsaren för att avsluta prenumerationen.</string>

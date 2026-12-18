@@ -70,21 +70,28 @@ fun AppModel.loadMoreInbox() {
 /** What the Inbox shows: every thread, or only the unread ones. */
 fun AppModel.setInboxFilter(filter: InboxFilter) = _state.update { it.copy(inboxFilter = filter) }
 
-/** A mailbox: what the device keeps at once, then brought up to date. */
+/** A mailbox: what the device keeps at once, then brought up to date ([refresh] reads it first). */
 internal suspend fun AppModel.show(key: ListingKey) {
-    if (_state.value.listings[key] == null) loadCached(key)
     refresh(key)
 }
 
-/** A mailbox as kept on the device. Disk. */
+/**
+ * A mailbox as kept on the device. An inbox the device has listed before is kept as it was,
+ * so an empty one is Inbox zero before the network answers. Disk.
+ */
 internal suspend fun AppModel.loadCached(key: ListingKey) {
     val cached = engine(key.accountId) { it.cachedThreads(key.accountId, key.mailbox) } ?: return
+    // Only while nothing lists it yet: a second reader, or a refresh, came first.
+    if (_state.value.listings[key] != null) return
     val rows = keepingOutLeft(cached, key, fresh = false)
+    val kept = key.mailbox == Mailbox.Inbox && device.settings.loadedOnce(key.accountId)
+    var applied = false
     _state.update { state ->
-        val listing = state.listings[key] ?: Listing()
-        state.copy(listings = state.listings + (key to listing.copy(threads = rows)))
+        if (state.listings[key] != null) return@update state
+        applied = true
+        state.copy(listings = state.listings + (key to Listing(threads = rows, isKept = kept)))
     }
-    askAttachmentFlags(key)
+    if (applied) askAttachmentFlags(key)
 }
 
 /**
@@ -92,6 +99,9 @@ internal suspend fun AppModel.loadCached(key: ListingKey) {
  * account's mailboxes and counts. One refresh of a listing at a time. Network.
  */
 internal suspend fun AppModel.refresh(key: ListingKey) {
+    // What the device keeps first, whichever asks first (the launch's inbox, or the refresh
+    // of every account beside it), so nothing waits on the network for it.
+    if (_state.value.listings[key] == null) loadCached(key)
     if (_state.value.listings[key]?.isRefreshing == true) return
     updateListing(key) { it.copy(isRefreshing = true) }
     val started = upkeep.now()

@@ -34,21 +34,18 @@ val AppState.everyAccountMailboxes: List<Mailbox>
         return EveryAccountMailboxes.filter { it != Mailbox.Important || hasImportant }
     }
 
-/** Mailboxes lists every account's mailboxes (All inboxes selected), or the account shown's. */
-fun AppModel.setShowsEveryAccount(shows: Boolean) = _state.update { it.copy(showsEveryAccount = shows) }
+/**
+ * Mailboxes lists every account's mailboxes (All inboxes selected), or the account shown's.
+ * Kept across launches with the account and category (AppModelPlace).
+ */
+fun AppModel.setShowsEveryAccount(shows: Boolean) {
+    _state.update { it.copy(showsEveryAccount = shows) }
+    keepPlace()
+}
 
 /** Every account's [mailbox], from the device at once, then up to date. */
 internal suspend fun AppModel.showEvery(mailbox: Mailbox) {
-    val key = ListingKey.every(mailbox)
-    if (_state.value.listings[key] == null) {
-        // All inboxes is the engine's every inbox; its own call says so.
-        val rows = engine(null) { if (mailbox == Mailbox.Inbox) it.cachedAllInboxes() else it.cachedEveryMailbox(mailbox) }
-        if (rows != null) {
-            val shown = keepingOutLeft(rows, key, fresh = false)
-            updateListing(key) { it.copy(threads = shown) }
-            askAttachmentFlags(key)
-        }
-    }
+    loadCachedEvery(mailbox)
     if (mailbox == Mailbox.Snoozed || mailbox == Mailbox.Reminders) {
         for (account in _state.value.accounts) loadSnoozes(account.id)
     }
@@ -61,6 +58,7 @@ internal suspend fun AppModel.showEvery(mailbox: Mailbox) {
  */
 internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
     val key = ListingKey.every(mailbox)
+    loadCachedEvery(mailbox)
     if (_state.value.listings[key]?.isRefreshing == true) return
     updateListing(key) { it.copy(isRefreshing = true) }
     val perAccount = everyPerAccount[mailbox] ?: ALL_INBOXES_PAGE
@@ -110,4 +108,27 @@ internal suspend fun AppModel.loadMoreEvery(mailbox: Mailbox) {
     everyPerAccount[mailbox] = (everyPerAccount[mailbox] ?: ALL_INBOXES_PAGE) + ALL_INBOXES_PAGE
     refreshEvery(mailbox)
     updateListing(key) { it.copy(isLoadingMore = false) }
+}
+
+/**
+ * Every account's [mailbox] as kept on the device, when nothing lists it yet. All inboxes is
+ * kept as it was when the device has listed every account's inbox, so an empty one is Inbox
+ * zero before the network answers. Disk.
+ */
+private suspend fun AppModel.loadCachedEvery(mailbox: Mailbox) {
+    val key = ListingKey.every(mailbox)
+    if (_state.value.listings[key] != null) return
+    // All inboxes is the engine's every inbox; its own call says so.
+    val rows = engine(null) { if (mailbox == Mailbox.Inbox) it.cachedAllInboxes() else it.cachedEveryMailbox(mailbox) } ?: return
+    if (_state.value.listings[key] != null) return
+    val shown = keepingOutLeft(rows, key, fresh = false)
+    val accounts = _state.value.accounts
+    val kept = mailbox == Mailbox.Inbox && accounts.isNotEmpty() && accounts.all { device.settings.loadedOnce(it.id) }
+    var applied = false
+    _state.update { state ->
+        if (state.listings[key] != null) return@update state
+        applied = true
+        state.copy(listings = state.listings + (key to Listing(threads = shown, isKept = kept)))
+    }
+    if (applied) askAttachmentFlags(key)
 }

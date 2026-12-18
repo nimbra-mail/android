@@ -90,7 +90,7 @@
     <string name="move_to_trash">Flytt til papirkurven</string>
     <string name="delete_forever">Slett permanent</string>
     <string name="snooze">Slumre</string>
-    <string name="open_in_browser">Åpne i nettleseren</string>
+    <string name="open_link">Åpne lenke</string>
     <string name="copy_link">Kopier lenke</string>
     <string name="open_host">Åpne %1$s</string>
     <string name="opens_host_to_unsubscribe">Åpner %1$s i nettleseren for å avslutte abonnementet.</string>

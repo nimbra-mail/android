@@ -124,6 +124,7 @@
     <string name="mail_text_size">Velikost textu pošty</string>
     <string name="newest_message_first">Nejnovější zpráva nahoře</string>
     <string name="subject_own_line">Předmět na samostatném řádku</string>
+    <string name="account_colors">Barvy účtů</string>
     <string name="profile_pictures">Profilové obrázky</string>
     <string name="text_size_footnote">Velikost textu platí pro text e-mailů.</string>
     <string name="reading_header">ČTENÍ</string>
@@ -181,7 +182,7 @@
     <string name="fact_only_needs">Jen to, co potřebuje</string>
     <string name="fact_only_needs_detail">Nimbra žádá o čtení, třídění a odesílání. O trvalé mazání požádá jednou.</string>
     <string name="fact_shown_safely">Pošta se zobrazuje bezpečně</string>
-    <string name="fact_shown_safely_detail">Skripty se nikdy nespouštějí a odkazy se otevírají v prohlížeči. Vzdálené obrázky, které mohou odesílatelům prozradit otevření pošty, nastavíš podle sebe v Nastavení › Vzhled.</string>
+    <string name="fact_shown_safely_detail">Skripty se nikdy nespouštějí a webové odkazy se otevírají mimo Nimbru. Vzdálené obrázky, které mohou odesílatelům prozradit otevření pošty, nastavíš podle sebe v Nastavení › Vzhled.</string>
     <string name="version_and_engine">Verze %1$s · Jádro %2$s</string>
     <string name="visit_website">Navštívit web</string>
     <string name="privacy">Soukromí</string>

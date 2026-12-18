@@ -135,7 +135,7 @@ fun MailboxListScreen(
         if (label != null) hadLabel = true else if (hadLabel) onBack()
     }
     // All inboxes, or an account's Inbox, empty: Inbox zero behind the list, as the Inbox tab shows it.
-    val isZero = key.mailbox == Mailbox.Inbox && threads.isEmpty() && listing?.isFresh == true
+    val isZero = key.mailbox == Mailbox.Inbox && threads.isEmpty() && listing?.isListed == true
     val pull = rememberPullToRefreshState()
     if (isZero && showsInboxZero) InboxZeroView(pull = pull.gap)
     Column(Modifier.fillMaxSize().then(if (isZero) Modifier else Modifier.background(colors.bgList)).statusBarsPadding()) {
@@ -185,6 +185,7 @@ fun MailboxListScreen(
                             accountOf = { row -> row.accountId ?: key.accountId },
                             inDrafts = key.mailbox == Mailbox.Drafts,
                             ownCopies = key.mailbox == Mailbox.Drafts || key.mailbox == Mailbox.Sent,
+                            listsEveryAccount = key.isEveryAccount,
                         )
                         if (listing?.nextPage != null) {
                             item(key = "more") {
@@ -197,7 +198,7 @@ fun MailboxListScreen(
                     }
                     // Inbox zero is behind the list (above).
                     isZero -> Unit
-                    listing?.isFresh == true -> item(key = "empty") {
+                    listing?.isListed == true -> item(key = "empty") {
                         EmptyMailboxView(key.mailbox, title, Modifier.padding(top = 200.dp))
                     }
                     else -> item(key = "loading") { LoadingRows(stringResource(R.string.loading_mail)) }

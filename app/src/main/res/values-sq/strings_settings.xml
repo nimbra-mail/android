@@ -124,6 +124,7 @@
     <string name="mail_text_size">Madhësia e tekstit të postës</string>
     <string name="newest_message_first">Mesazhi më i ri i pari</string>
     <string name="subject_own_line">Subjekti në rresht më vete</string>
+    <string name="account_colors">Ngjyrat e llogarive</string>
     <string name="profile_pictures">Fotot e profilit</string>
     <string name="text_size_footnote">Madhësia e tekstit vlen për tekstin e emaileve.</string>
     <string name="reading_header">LEXIMI</string>
@@ -179,7 +180,7 @@
     <string name="fact_only_needs">Vetëm sa i duhet</string>
     <string name="fact_only_needs_detail">Nimbra kërkon leje për të lexuar, organizuar dhe dërguar. Për fshirjen përgjithmonë pyet një herë.</string>
     <string name="fact_shown_safely">Posta shfaqet në mënyrë të sigurt</string>
-    <string name="fact_shown_safely_detail">Skriptet nuk ekzekutohen kurrë dhe lidhjet hapen në shfletuesin tuaj. Imazhet në distancë, që mund t’u tregojnë dërguesve se e hapët postën e tyre, janë zgjedhja juaj te Preferencat › Pamja.</string>
+    <string name="fact_shown_safely_detail">Skriptet nuk ekzekutohen kurrë dhe lidhjet e uebit hapen jashtë Nimbra-s. Imazhet në distancë, që mund t’u tregojnë dërguesve se e hapët postën e tyre, janë zgjedhja juaj te Preferencat › Pamja.</string>
     <string name="version_and_engine">Versioni %1$s · Motori %2$s</string>
     <string name="visit_website">Vizito faqen</string>
     <string name="privacy">Privatësia</string>

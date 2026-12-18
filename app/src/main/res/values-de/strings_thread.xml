@@ -90,7 +90,7 @@
     <string name="move_to_trash">In den Papierkorb</string>
     <string name="delete_forever">Endgültig löschen</string>
     <string name="snooze">Zurückstellen</string>
-    <string name="open_in_browser">Im Browser öffnen</string>
+    <string name="open_link">Link öffnen</string>
     <string name="copy_link">Link kopieren</string>
     <string name="open_host">%1$s öffnen</string>
     <string name="opens_host_to_unsubscribe">Öffnet %1$s in deinem Browser, um abzubestellen.</string>

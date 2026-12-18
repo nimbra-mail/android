@@ -14,6 +14,7 @@ import com.riangle.nimbra.model.FakeEngine.Companion.imap
 import com.riangle.nimbra.model.FakeEngine.Companion.row
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -153,5 +154,117 @@ class FirstSyncTest {
         assertTrue(sample.cachedThreads(id, Mailbox.Inbox).isNotEmpty())
         // Without it, the inbox is kept from the start.
         assertTrue(SampleEngine().cachedThreads(id, Mailbox.Inbox).isNotEmpty())
+    }
+
+    // Kept listing: an inbox listed here before shows as it was kept, Inbox zero included,
+    // while the network is asked (iOS #130).
+
+    /** [FakeEngine], noting the inbox's listing as each refresh of it starts. */
+    private class Listings(val fake: FakeEngine) : MailEngine by fake {
+        var model: AppModel? = null
+        val seen = mutableListOf<Listing?>()
+        val firstSyncs = mutableListOf<FirstSyncService?>()
+
+        override fun refreshMailbox(accountId: String, mailbox: Mailbox): ThreadPage {
+            if (mailbox == Mailbox.Inbox) {
+                seen += model?.state?.value?.listings?.get(ListingKey(accountId, mailbox))
+                firstSyncs += model?.state?.value?.firstSync
+            }
+            return fake.refreshMailbox(accountId, mailbox)
+        }
+
+        // Clearing what is kept: nothing to clear in the fake.
+        override fun clearAccountMail(accountId: String) = Unit
+        override fun clearKeptMail() = Unit
+        override fun clearAvatarCache() = Unit
+    }
+
+    private fun model(engine: Listings, settings: DeviceSettings, scope: TestScope) = AppModel(
+        open = { EngineHost(engine, OAuthConfig.make("", "", "x"), Dispatchers.Unconfined, functions = FakeFunctions()) },
+        scope = TestScope(UnconfinedTestDispatcher(scope.testScheduler)),
+        device = Device(settings = settings),
+    ).also { engine.model = it }
+
+    private val inbox = ListingKey("g1", Mailbox.Inbox)
+
+    @Test fun anInboxListedBeforeIsInboxZeroWhileItRefreshes() = runTest {
+        val engine = Listings(FakeEngine(listOf(gmail)))
+        val settings = DeviceSettings()
+        settings.setLoadedOnce("g1", true)
+        val app = model(engine, settings, this).also { it.start() }
+
+        val during = engine.seen.first()
+        assertEquals(false, during?.isFresh)
+        assertEquals(true, during?.isListed)
+        assertEquals(true, during?.threads?.isEmpty())
+        assertNull(engine.firstSyncs.first())
+        assertEquals(true, app.state.value.listings[inbox]?.isFresh)
+    }
+
+    @Test fun anInboxNeverListedKeepsItsLoadingRows() = runTest {
+        val engine = Listings(FakeEngine(listOf(gmail)))
+        val app = model(engine, DeviceSettings(), this).also { it.start() }
+
+        assertEquals(false, engine.seen.first()?.isListed)
+        assertEquals(true, app.state.value.listings[inbox]?.isListed)
+    }
+
+    @Test fun aRefreshThatComesFirstStillShowsWhatWasKept() = runTest {
+        // The refresh of every account can reach the inbox before the launch shows it.
+        val fake = FakeEngine(listOf(gmail))
+        fake.cached[inbox] = listOf(row("kept"))
+        val engine = Listings(fake)
+        val app = model(engine, DeviceSettings(), this).also { it.start() }
+        app._state.update { it.copy(listings = emptyMap()) }
+        engine.seen.clear()
+
+        app.refresh(inbox)
+        assertEquals(listOf("kept"), engine.seen.first()?.threads?.map { it.id })
+    }
+
+    @Test fun clearingKeptMailForgetsWhatWasListed() = runTest {
+        val fake = FakeEngine(listOf(gmail, imap))
+        val settings = DeviceSettings()
+        val app = model(Listings(fake), settings, this).also { it.start() }
+        settings.setLoadedOnce("g1", true)
+        settings.setLoadedOnce("i1", true)
+        // Offline: the inbox shown again after clearing is not listed again here.
+        fake.failing["refreshMailbox"] = NimbraException.Offline()
+
+        // One account's.
+        assertTrue(app.clearAccountMail("i1"))
+        assertFalse(settings.loadedOnce("i1"))
+        // Everything.
+        settings.setLoadedOnce("i1", true)
+        app.clearKeptMailNow()
+        assertFalse(settings.loadedOnce("g1"))
+        assertFalse(settings.loadedOnce("i1"))
+    }
+
+    @Test fun allInboxesListedBeforeIsInboxZeroWhileTheNetworkFails() = runTest {
+        val fake = FakeEngine(listOf(gmail, imap))
+        fake.failing["allInboxes"] = NimbraException.Offline()
+        val settings = DeviceSettings()
+        settings.setLoadedOnce("g1", true)
+        settings.setLoadedOnce("i1", true)
+        val app = model(Listings(fake), settings, this)
+        app.setInboxMergesAccounts(true)
+        app.start()
+
+        val listing = app.state.value.listings[ListingKey.allInboxes]
+        assertEquals(false, listing?.isFresh)
+        assertEquals(true, listing?.isListed)
+    }
+
+    @Test fun allInboxesWithAnAccountNeverListedKeepsItsLoadingRows() = runTest {
+        val fake = FakeEngine(listOf(gmail, imap))
+        fake.failing["allInboxes"] = NimbraException.Offline()
+        val settings = DeviceSettings()
+        settings.setLoadedOnce("g1", true)
+        val app = model(Listings(fake), settings, this)
+        app.setInboxMergesAccounts(true)
+        app.start()
+
+        assertEquals(false, app.state.value.listings[ListingKey.allInboxes]?.isListed)
     }
 }

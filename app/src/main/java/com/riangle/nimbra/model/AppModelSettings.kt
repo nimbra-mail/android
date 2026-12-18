@@ -185,6 +185,12 @@ fun AppModel.setInboxType(type: InboxType) {
     _state.update { it.copy(inboxType = type) }
 }
 
+/** Settings › Appearance › Account colors, kept on this phone. */
+fun AppModel.setAccountColors(on: Boolean) {
+    device.settings.accountColors = on
+    _state.update { it.copy(accountColors = on) }
+}
+
 /** Settings › Privacy & Security › Anonymous usage counts. */
 fun AppModel.setUsageCounts(on: Boolean) {
     device.settings.usageCounts = on

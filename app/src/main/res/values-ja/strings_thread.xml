@@ -83,7 +83,7 @@
     <string name="move_to_trash">ゴミ箱に入れる</string>
     <string name="delete_forever">完全に削除</string>
     <string name="snooze">スヌーズ</string>
-    <string name="open_in_browser">ブラウザで開く</string>
+    <string name="open_link">リンクを開く</string>
     <string name="copy_link">リンクをコピー</string>
     <string name="open_host">%1$sを開く</string>
     <string name="opens_host_to_unsubscribe">登録解除のため、ブラウザで%1$sを開きます。</string>

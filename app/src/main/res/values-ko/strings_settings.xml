@@ -124,6 +124,7 @@
     <string name="mail_text_size">메일 텍스트 크기</string>
     <string name="newest_message_first">최신 메시지 먼저</string>
     <string name="subject_own_line">제목을 별도의 줄에 표시</string>
+    <string name="account_colors">계정 색상</string>
     <string name="profile_pictures">프로필 사진</string>
     <string name="text_size_footnote">텍스트 크기는 메일 본문에 적용됩니다.</string>
     <string name="reading_header">읽기</string>
@@ -178,7 +179,7 @@
     <string name="fact_only_needs">필요한 권한만</string>
     <string name="fact_only_needs_detail">Nimbra는 읽기, 정리, 보내기 권한만 요청합니다. 영구 삭제 권한은 한 번만 요청합니다.</string>
     <string name="fact_shown_safely">메일을 안전하게 표시</string>
-    <string name="fact_shown_safely_detail">스크립트는 실행되지 않으며 링크는 브라우저에서 열립니다. 발신자에게 메일 열람 여부를 알릴 수 있는 원격 이미지는 설정 › 화면 모드에서 선택할 수 있습니다.</string>
+    <string name="fact_shown_safely_detail">스크립트는 실행되지 않으며 웹 링크는 Nimbra 외부에서 열립니다. 발신자에게 메일 열람 여부를 알릴 수 있는 원격 이미지는 설정 › 화면 모드에서 선택할 수 있습니다.</string>
     <string name="version_and_engine">버전 %1$s · 엔진 %2$s</string>
     <string name="visit_website">웹 사이트 방문</string>
     <string name="privacy">개인정보 처리방침</string>

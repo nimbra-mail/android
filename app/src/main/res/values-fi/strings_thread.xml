@@ -90,7 +90,7 @@
     <string name="move_to_trash">Siirrä roskakoriin</string>
     <string name="delete_forever">Poista pysyvästi</string>
     <string name="snooze">Torkuta</string>
-    <string name="open_in_browser">Avaa selaimessa</string>
+    <string name="open_link">Avaa linkki</string>
     <string name="copy_link">Kopioi linkki</string>
     <string name="open_host">Avaa %1$s</string>
     <string name="opens_host_to_unsubscribe">Avaa sivuston %1$s selaimessa tilauksen perumista varten.</string>

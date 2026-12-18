@@ -90,7 +90,7 @@
     <string name="move_to_trash">Çöp kutusuna taşı</string>
     <string name="delete_forever">Kalıcı olarak sil</string>
     <string name="snooze">Ertele</string>
-    <string name="open_in_browser">Tarayıcıda aç</string>
+    <string name="open_link">Bağlantıyı aç</string>
     <string name="copy_link">Bağlantıyı kopyala</string>
     <string name="open_host">Aç: %1$s</string>
     <string name="opens_host_to_unsubscribe">Abonelikten çıkmak için %1$s adresini tarayıcınızda açar.</string>

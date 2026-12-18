@@ -124,6 +124,7 @@
     <string name="mail_text_size">Dimensione testo email</string>
     <string name="newest_message_first">Prima il messaggio più recente</string>
     <string name="subject_own_line">Oggetto su una riga a sé</string>
+    <string name="account_colors">Colori degli account</string>
     <string name="profile_pictures">Immagini del profilo</string>
     <string name="text_size_footnote">La dimensione vale per il testo delle email.</string>
     <string name="reading_header">LETTURA</string>
@@ -180,7 +181,7 @@
     <string name="fact_only_needs">Solo ciò che serve</string>
     <string name="fact_only_needs_detail">Nimbra chiede di leggere, organizzare e inviare. L’eliminazione definitiva viene chiesta una volta.</string>
     <string name="fact_shown_safely">Posta mostrata in sicurezza</string>
-    <string name="fact_shown_safely_detail">Gli script non vengono mai eseguiti e i link si aprono nel browser. Le immagini remote, che possono dire ai mittenti che hai aperto la loro posta, le scegli in Impostazioni › Aspetto.</string>
+    <string name="fact_shown_safely_detail">Gli script non vengono mai eseguiti e i link web si aprono fuori da Nimbra. Le immagini remote, che possono dire ai mittenti che hai aperto la loro posta, le scegli in Impostazioni › Aspetto.</string>
     <string name="version_and_engine">Versione %1$s · Motore %2$s</string>
     <string name="visit_website">Visita il sito</string>
     <string name="privacy">Privacy</string>

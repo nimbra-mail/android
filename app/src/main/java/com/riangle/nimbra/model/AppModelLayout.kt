@@ -33,8 +33,8 @@ fun AppState.threadKeys(choice: ListChoice): List<ThreadKey> {
 
 /** Whether the list has nothing to show yet: no threads, and its first page still coming. */
 fun AppState.isLoading(choice: ListChoice): Boolean = when (choice) {
-    ListChoice.Inbox -> inboxListing?.threads.isNullOrEmpty() && inboxListing?.isFresh != true
-    is ListChoice.Listing -> listings[choice.key]?.threads.isNullOrEmpty() && listings[choice.key]?.isFresh != true
+    ListChoice.Inbox -> inboxListing?.threads.isNullOrEmpty() && inboxListing?.isListed != true
+    is ListChoice.Listing -> listings[choice.key]?.threads.isNullOrEmpty() && listings[choice.key]?.isListed != true
 }
 
 /**
@@ -42,9 +42,9 @@ fun AppState.isLoading(choice: ListChoice): Boolean = when (choice) {
  * inboxes alike.
  */
 fun AppState.isInboxZero(choice: ListChoice): Boolean = when (choice) {
-    ListChoice.Inbox -> inboxListing?.threads.isNullOrEmpty() && inboxListing?.isFresh == true
+    ListChoice.Inbox -> inboxListing?.threads.isNullOrEmpty() && inboxListing?.isListed == true
     is ListChoice.Listing -> choice.key == ListingKey.allInboxes &&
-        listings[choice.key]?.threads.isNullOrEmpty() && listings[choice.key]?.isFresh == true
+        listings[choice.key]?.threads.isNullOrEmpty() && listings[choice.key]?.isListed == true
 }
 
 /**

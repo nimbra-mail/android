@@ -3,19 +3,22 @@ package com.riangle.nimbra.model
 import com.riangle.nimbra.core.SplitCategory
 import kotlinx.coroutines.flow.update
 
-// Where the inbox was left (iOS: AppModel+Place.swift): the account shown and its Split Inbox
-// category, kept across launches as the Mac opens where it was. Not secret (an account id and
-// a category), so in DeviceSettings. A notification's thread opens over it; search is never
-// kept.
+// Where the inbox was left (iOS: AppModel+Place.swift): the account shown, its Split Inbox
+// category and whether All inboxes was picked, kept across launches as the Mac opens where it
+// was. Not secret (an account id, a category and a choice), so in DeviceSettings. A
+// notification's thread opens over it; search is never kept.
 
-/** The account the inbox shows and its category (null: the whole Inbox). */
-data class Place(val accountId: String, val split: SplitCategory?)
+/**
+ * The account the inbox shows and its category (null: the whole Inbox), and whether All
+ * inboxes was picked (Mailboxes, the sidebar).
+ */
+data class Place(val accountId: String, val split: SplitCategory?, val allInboxes: Boolean = false)
 
-/** Keeps the account and category shown, once the launch has put back the last ones. */
+/** Keeps the account, category and All inboxes shown, once the launch has put back the last ones. */
 internal fun AppModel.keepPlace() {
     if (!isPlaceRestored) return
     val state = _state.value
-    device.settings.place = state.accountId?.let { Place(it, state.split) }
+    device.settings.place = state.accountId?.let { Place(it, state.split, state.showsEveryAccount) }
 }
 
 /**
@@ -28,11 +31,17 @@ internal fun AppModel.restoreAccount(): Place? {
     return place
 }
 
-/** Its category, once the account's mailboxes say whether it has the split inbox. */
+/**
+ * Its category, once the account's mailboxes say whether it has the split inbox, and All
+ * inboxes while there is more than one account to show.
+ */
 internal fun AppModel.restoreSplit(place: Place?) {
     val state = _state.value
     if (place != null && place.accountId == state.accountId && state.hasSplitInbox(state.accountId)) {
         _state.update { it.copy(split = place.split) }
+    }
+    if (place != null && place.allInboxes && state.accounts.size > 1) {
+        _state.update { it.copy(showsEveryAccount = true) }
     }
     isPlaceRestored = true
     keepPlace()

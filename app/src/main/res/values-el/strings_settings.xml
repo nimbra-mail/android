@@ -124,6 +124,7 @@
     <string name="mail_text_size">Μέγεθος κειμένου μηνυμάτων</string>
     <string name="newest_message_first">Πρώτα το νεότερο μήνυμα</string>
     <string name="subject_own_line">Θέμα σε δική του γραμμή</string>
+    <string name="account_colors">Χρώματα λογαριασμών</string>
     <string name="profile_pictures">Εικόνες προφίλ</string>
     <string name="text_size_footnote">Το μέγεθος κειμένου αφορά το κείμενο των email.</string>
     <string name="reading_header">ΑΝΑΓΝΩΣΗ</string>
@@ -179,7 +180,7 @@
     <string name="fact_only_needs">Μόνο όσα χρειάζεται</string>
     <string name="fact_only_needs_detail">Το Nimbra ζητά άδεια ανάγνωσης, οργάνωσης και αποστολής. Για οριστική διαγραφή ζητά μία φορά.</string>
     <string name="fact_shown_safely">Ασφαλής εμφάνιση μηνυμάτων</string>
-    <string name="fact_shown_safely_detail">Τα σενάρια δεν εκτελούνται ποτέ και οι σύνδεσμοι ανοίγουν στο πρόγραμμα περιήγησής σας. Οι απομακρυσμένες εικόνες, που μπορεί να πουν στους αποστολείς ότι ανοίξατε την αλληλογραφία τους, είναι δική σας επιλογή στις Ρυθμίσεις › Εμφάνιση.</string>
+    <string name="fact_shown_safely_detail">Τα σενάρια δεν εκτελούνται ποτέ και οι σύνδεσμοι ιστού ανοίγουν εκτός του Nimbra. Οι απομακρυσμένες εικόνες, που μπορεί να πουν στους αποστολείς ότι ανοίξατε την αλληλογραφία τους, είναι δική σας επιλογή στις Ρυθμίσεις › Εμφάνιση.</string>
     <string name="version_and_engine">Έκδοση %1$s · Μηχανή %2$s</string>
     <string name="visit_website">Επίσκεψη ιστότοπου</string>
     <string name="privacy">Απόρρητο</string>

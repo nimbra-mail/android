@@ -124,6 +124,7 @@
     <string name="mail_text_size">Rozmiar tekstu poczty</string>
     <string name="newest_message_first">Najnowsza wiadomość na górze</string>
     <string name="subject_own_line">Temat w osobnym wierszu</string>
+    <string name="account_colors">Kolory kont</string>
     <string name="profile_pictures">Zdjęcia profilowe</string>
     <string name="text_size_footnote">Rozmiar tekstu dotyczy treści wiadomości.</string>
     <string name="reading_header">CZYTANIE</string>
@@ -181,7 +182,7 @@
     <string name="fact_only_needs">Tylko to, co potrzebne</string>
     <string name="fact_only_needs_detail">Nimbra prosi o odczyt, porządkowanie i wysyłanie. O trwałe usuwanie pyta raz.</string>
     <string name="fact_shown_safely">Bezpieczne wyświetlanie poczty</string>
-    <string name="fact_shown_safely_detail">Skrypty nigdy się nie uruchamiają, a linki otwierają się w przeglądarce. O zdalnych obrazach, które mogą zdradzić nadawcom, że ich wiadomość została otwarta, decydujesz w Ustawienia › Wygląd.</string>
+    <string name="fact_shown_safely_detail">Skrypty nigdy się nie uruchamiają, a linki internetowe otwierają się poza Nimbrą. O zdalnych obrazach, które mogą zdradzić nadawcom, że ich wiadomość została otwarta, decydujesz w Ustawienia › Wygląd.</string>
     <string name="version_and_engine">Wersja %1$s · Silnik %2$s</string>
     <string name="visit_website">Odwiedź witrynę</string>
     <string name="privacy">Prywatność</string>

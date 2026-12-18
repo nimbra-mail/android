@@ -97,7 +97,7 @@ fun InboxScreen(
     if (selecting != null) SelectsThreads(state, key, selecting)
     val isSelecting = state.isSelecting(key)
     // Inbox zero fills the screen behind the bar and the chips; its words come down with the pull.
-    val isZero = threads.isEmpty() && listing?.isFresh == true
+    val isZero = threads.isEmpty() && listing?.isListed == true
     val pull = rememberPullToRefreshState()
     if (isZero && showsInboxZero) InboxZeroView(pull = pull.gap)
     val chips = showsChips && state.inboxHasSplit
@@ -161,6 +161,8 @@ fun InboxScreen(
                             },
                             accountOf = { row -> row.accountId ?: key?.accountId.orEmpty() },
                             selecting = state.rowSelecting(key, selecting),
+                            // All inboxes: each row can show its account's colour.
+                            listsEveryAccount = key?.isEveryAccount == true,
                         )
                         if (listing?.nextPage != null) {
                             item(key = "more") {
@@ -172,7 +174,7 @@ fun InboxScreen(
                         }
                     }
                     // Inbox zero is behind the list (above).
-                    listing?.isFresh == true -> Unit
+                    listing?.isListed == true -> Unit
                     else -> item(key = "loading") {
                         LoadingRows(stringResource(R.string.loading_mail), Modifier.padding(top = 4.dp))
                     }

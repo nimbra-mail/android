@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.design.LocalAccountStripes
 import com.riangle.nimbra.design.RowPill
 import com.riangle.nimbra.design.SectionHeader
 import com.riangle.nimbra.design.SwipeAction
@@ -39,7 +40,8 @@ import com.riangle.nimbra.model.ThreadKey
  * [menu], a mailbox's list's, is each row's long-press menu. Both are TalkBack's actions on
  * the row too. [accountOf] says which account a row's thread is in. [inDrafts] shows only
  * what drafts say, without their quotes. [ownCopies]: Sent or Drafts, whose rows show the
- * user's own picture.
+ * user's own picture. [listsEveryAccount]: the rows are of several accounts (All inboxes, an
+ * every-account mailbox), so with Account colors on each wears its account's colour.
  *
  * While the list is [selecting], a tap picks or unpicks a row and Shift-click picks every row
  * from the last one picked; nothing opens, and rows neither swipe nor have their menu.
@@ -59,6 +61,7 @@ fun LazyListScope.threadSections(
     ownCopies: Boolean = false,
     starred: List<ThreadRow>? = null,
     selecting: RowSelecting? = null,
+    listsEveryAccount: Boolean = false,
 ) {
     fun rows(threads: List<ThreadRow>) = items(threads, key = { "${it.accountId}/${it.id}" }, contentType = { "row" }) { row ->
         // Beside the thread (tablet, foldable): the thread shown there is highlighted.
@@ -73,6 +76,7 @@ fun LazyListScope.threadSections(
         var menuOpen by remember { mutableStateOf(false) }
         val actions = rowActions(items, leading + trailing)
         val shownLabels = labels(row)
+        val stripe = if (listsEveryAccount) LocalAccountStripes.current[key.accountId] else null
         val view = @Composable {
             Box {
                 ThreadRowView(
@@ -90,6 +94,7 @@ fun LazyListScope.threadSections(
                     actions = actions,
                     check = selecting?.let { key in it.picked },
                     onShiftClick = selecting?.let { { it.extend(key) } },
+                    stripe = stripe,
                 )
                 if (items.isNotEmpty()) ThreadRowMenu(menuOpen, { menuOpen = false }, items)
             }

@@ -124,6 +124,7 @@
     <string name="mail_text_size">Tekstgrootte van e-mail</string>
     <string name="newest_message_first">Nieuwste bericht eerst</string>
     <string name="subject_own_line">Onderwerp op eigen regel</string>
+    <string name="account_colors">Accountkleuren</string>
     <string name="profile_pictures">Profielfoto’s</string>
     <string name="text_size_footnote">Tekstgrootte geldt voor de tekst van e-mails.</string>
     <string name="reading_header">LEZEN</string>
@@ -179,7 +180,7 @@
     <string name="fact_only_needs">Alleen wat nodig is</string>
     <string name="fact_only_needs_detail">Nimbra vraagt om te lezen, te ordenen en te versturen. Definitief verwijderen wordt één keer gevraagd.</string>
     <string name="fact_shown_safely">E-mail wordt veilig getoond</string>
-    <string name="fact_shown_safely_detail">Scripts worden nooit uitgevoerd en links openen in je browser. Externe afbeeldingen, die afzenders kunnen laten weten dat je hun e-mail hebt geopend, zijn jouw keuze in Instellingen › Uiterlijk.</string>
+    <string name="fact_shown_safely_detail">Scripts worden nooit uitgevoerd en weblinks openen buiten Nimbra. Externe afbeeldingen, die afzenders kunnen laten weten dat je hun e-mail hebt geopend, zijn jouw keuze in Instellingen › Uiterlijk.</string>
     <string name="version_and_engine">Versie %1$s · Engine %2$s</string>
     <string name="visit_website">Bezoek website</string>
     <string name="privacy">Privacy</string>

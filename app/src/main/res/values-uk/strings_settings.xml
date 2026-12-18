@@ -124,6 +124,7 @@
     <string name="mail_text_size">Розмір тексту листів</string>
     <string name="newest_message_first">Спершу найновіший лист</string>
     <string name="subject_own_line">Тема в окремому рядку</string>
+    <string name="account_colors">Кольори облікових записів</string>
     <string name="profile_pictures">Зображення профілів</string>
     <string name="text_size_footnote">Розмір тексту стосується тексту листів.</string>
     <string name="reading_header">ЧИТАННЯ</string>
@@ -181,7 +182,7 @@
     <string name="fact_only_needs">Лише необхідне</string>
     <string name="fact_only_needs_detail">Nimbra просить дозволу читати, упорядковувати й надсилати. Для остаточного видалення дозвіл запитується один раз.</string>
     <string name="fact_shown_safely">Пошта показується безпечно</string>
-    <string name="fact_shown_safely_detail">Скрипти ніколи не запускаються, а посилання відкриваються у вашому браузері. Віддалені зображення, які можуть повідомити відправникам, що ви відкрили лист, вмикаєте ви в «Параметри › Оформлення».</string>
+    <string name="fact_shown_safely_detail">Скрипти ніколи не запускаються, а вебпосилання відкриваються поза Nimbra. Віддалені зображення, які можуть повідомити відправникам, що ви відкрили лист, вмикаєте ви в «Параметри › Оформлення».</string>
     <string name="version_and_engine">Версія %1$s · Рушій %2$s</string>
     <string name="visit_website">Відвідати вебсайт</string>
     <string name="privacy">Приватність</string>

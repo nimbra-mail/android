@@ -124,6 +124,7 @@
     <string name="mail_text_size">Mărimea textului din e-mailuri</string>
     <string name="newest_message_first">Cel mai nou mesaj primul</string>
     <string name="subject_own_line">Subiectul pe un rând separat</string>
+    <string name="account_colors">Culorile conturilor</string>
     <string name="profile_pictures">Poze de profil</string>
     <string name="text_size_footnote">Mărimea textului se aplică textului din e-mailuri.</string>
     <string name="reading_header">CITIRE</string>
@@ -180,7 +181,7 @@
     <string name="fact_only_needs">Doar ce are nevoie</string>
     <string name="fact_only_needs_detail">Nimbra cere să citească, să organizeze și să trimită. Ștergerea definitivă o cere o singură dată.</string>
     <string name="fact_shown_safely">E-mailuri afișate în siguranță</string>
-    <string name="fact_shown_safely_detail">Scripturile nu rulează niciodată, iar linkurile se deschid în browser. Imaginile externe, care pot spune expeditorilor că le-ați deschis e-mailul, sunt alegerea dvs. în Setări › Aspect.</string>
+    <string name="fact_shown_safely_detail">Scripturile nu rulează niciodată, iar linkurile web se deschid în afara Nimbra. Imaginile externe, care pot spune expeditorilor că le-ați deschis e-mailul, sunt alegerea dvs. în Setări › Aspect.</string>
     <string name="version_and_engine">Versiunea %1$s · Motor %2$s</string>
     <string name="visit_website">Vizitează site-ul</string>
     <string name="privacy">Confidențialitate</string>
