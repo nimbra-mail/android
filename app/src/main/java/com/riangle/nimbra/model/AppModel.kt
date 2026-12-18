@@ -95,6 +95,11 @@ data class AppState(
     val opened: Map<ThreadKey, OpenedThread> = emptyMap(),
     /** Opened threads whose messages could not be loaded: the thread says so, with Try again. */
     val unreadable: Set<ThreadKey> = emptySet(),
+    /**
+     * Why each unreadable thread could not be read, in the engine's words, when it was not
+     * the connection (iOS: `unreadableReasons`).
+     */
+    val unreadableReasons: Map<ThreadKey, Words> = emptyMap(),
     /** The engine's preferences as last read; null until they are. */
     val preferences: Preferences? = null,
     /** The preferences reading follows (the original view, images, when a thread is read). */

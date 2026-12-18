@@ -2,7 +2,11 @@ package com.riangle.nimbra.features.addaccount
 
 import android.view.accessibility.AccessibilityManager
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.tween
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.flow.map
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -114,10 +118,25 @@ fun ImapSetupScreen(
     val context = LocalContext.current
     val fields = remember { Fields() }
     var showsPassword by remember { mutableStateOf(false) }
+    // The field to focus once the form is back from the signing-in page (laid out again).
+    var focusNext by remember { mutableStateOf<FocusRequester?>(null) }
+    val accounts by remember(model) { model.state.map { state -> state.accounts.map { it.email.lowercase() } } }
+        .collectAsStateWithLifecycle(model.state.value.accounts.map { it.email.lowercase() })
+    val address = setup.email.trim()
+    val isListed = address.lowercase() in accounts
+    // Whether the address was listed already when Sign in was tapped (so being listed says nothing).
+    val listedBefore = remember(setup.isChecking) { isListed }
 
     LaunchedEffect(setup.isDone) { if (setup.isDone) onDone() }
     LaunchedEffect(Unit) {
         awaitFrame()
+        // `--es imapDemo signing-in`: the page shown while it signs in.
+        if (ImapSetup.demoLaunch == "signing-in") {
+            ImapSetup.demoLaunch = null
+            setup.email = "ana@gmail.com"
+            setup.notice = ImapSetup.Notice.Checking
+            return@LaunchedEffect
+        }
         if (ImapSetup.demoLaunch == "certificate") {
             ImapSetup.demoLaunch = null
             setup.email = "ana@studio.example"
@@ -149,10 +168,10 @@ fun ImapSetupScreen(
             if (talkBack) return@launch
             if (setup.step == ImapSetup.Step.Form) {
                 val notice = setup.notice
-                if (notice is ImapSetup.Notice.Refused || notice == ImapSetup.Notice.UseToken) fields.secret.requestFocus()
+                if (notice is ImapSetup.Notice.Refused || notice == ImapSetup.Notice.UseToken) focusNext = fields.secret
             } else if (setup.asksICloudAddress && setup.username.isEmpty()) {
                 // An iCloud+ custom domain: its iCloud address goes in the User name.
-                fields.username.requestFocus()
+                focusNext = fields.username
             }
         }
     }
@@ -162,20 +181,36 @@ fun ImapSetupScreen(
         SheetNavBar(stringResource(if (setup.gmail) R.string.provider_gmail else R.string.another_address), if (onServers) SheetLeading.Back else leading, {
             if (onServers) setup.backToForm() else onLeave()
         })
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .imePadding()
-                .verticalScroll(rememberScrollState())
-                // Outside the padding: its clip would cut the button's glow.
-                .animateContentSize()
-                .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 40.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            when (setup.step) {
-                ImapSetup.Step.Form -> Form(setup, model, isSigningIn, fields, showsPassword, { showsPassword = !showsPassword }, submit)
-                ImapSetup.Step.Servers -> Servers(setup, fields, submit)
+        // Signing in, then the first mail: no fields to look at meanwhile (kept up as the sheet
+        // closes). A refusal brings the form back with what went wrong.
+        Crossfade(
+            targetState = setup.isChecking || setup.isDone,
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            animationSpec = tween(300),
+            label = "signing in",
+        ) { signingIn ->
+            if (signingIn) {
+                SigningInView(address, isLoadingMail = isListed && !listedBefore, usesToken = setup.usesToken)
+                return@Crossfade
+            }
+            LaunchedEffect(focusNext) {
+                focusNext?.requestFocus()
+                focusNext = null
+            }
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .imePadding()
+                    .verticalScroll(rememberScrollState())
+                    // Outside the padding: its clip would cut the button's glow.
+                    .animateContentSize()
+                    .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 40.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                when (setup.step) {
+                    ImapSetup.Step.Form -> Form(setup, model, isSigningIn, fields, showsPassword, { showsPassword = !showsPassword }, submit)
+                    ImapSetup.Step.Servers -> Servers(setup, fields, submit)
+                }
             }
         }
     }

@@ -255,7 +255,8 @@ class MainActivity : ComponentActivity() {
      */
     private fun presentAtLaunch(): AddAccountStart? {
         if (!BuildConfig.DEBUG) return null
-        // `--es imapDemo certificate`: servers whose certificate is for another name, and the offer to use it.
+        // `--es imapDemo certificate`: servers whose certificate is for another name, and the offer to use it;
+        // `--es imapDemo signing-in`: the page shown while it signs in.
         ImapSetup.demoLaunch = intent.getStringExtra(IMAP_DEMO)
         // `--ez emptyBin true`: the first Trash or Spam opened asks to be emptied.
         EmptyBinDemo.launch = demo && intent.getBooleanExtra(EMPTY_BIN, false)
@@ -360,7 +361,10 @@ class MainActivity : ComponentActivity() {
         /** `--es contacts on|denied|failed`: the demo's Contacts. */
         const val CONTACTS = "contacts"
 
-        /** `--es imapDemo certificate` (with `--es present other-address`): the certificate name offer. */
+        /**
+         * `--es imapDemo certificate` (with `--es present other-address`): the certificate name
+         * offer; `--es imapDemo signing-in`: the page shown while it signs in.
+         */
         const val IMAP_DEMO = "imapDemo"
 
         /** `--ez emptyBin true`: the first Trash or Spam opened asks to be emptied. */

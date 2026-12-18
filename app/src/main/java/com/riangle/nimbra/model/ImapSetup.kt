@@ -305,7 +305,8 @@ class ImapSetup(
         /**
          * The demo launch's setup, set by the activity in debug builds only: `--es imapDemo
          * certificate` (with `--es present other-address`) fills in servers whose certificate
-         * is for another name, and signs in, for screenshots of the offer to use it.
+         * is for another name, and signs in, for screenshots of the offer to use it; `--es
+         * imapDemo signing-in` fills in ana@gmail.com and shows the page while it signs in.
          */
         var demoLaunch: String? = null
 

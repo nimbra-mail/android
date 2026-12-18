@@ -156,16 +156,19 @@ fun AppModel.keepUnread(key: ThreadKey) {
  * Reads a thread's messages into `opened`: what the device keeps at once, else from the
  * server. Network when they are not kept. Offline, it waits for the network (at most
  * [READ_NETWORK_WAIT_MS]) and is read once more before saying so. A failure is shown in the
- * thread (`unreadable`), not as a notice, and is read again once the connection is back
+ * thread (`unreadable`, with the engine's words when it was not the connection:
+ * `unreadableReasons`), not as a notice, and is read again once the connection is back
  * ([retryUnreadable]).
  */
 suspend fun AppModel.loadMessages(key: ThreadKey) {
     val host = host ?: return
     if (_state.value.thread(key) == null) return
-    _state.update { it.copy(unreadable = it.unreadable - key) }
+    _state.update { it.copy(unreadable = it.unreadable - key, unreadableReasons = it.unreadableReasons - key) }
     val work: (MailEngine) -> MailThread = { engine ->
         engine.cachedThread(key.accountId, key.threadId) ?: engine.readThread(key.accountId, key.threadId)
     }
+    // Why it failed, to show in place; none for the connection, which the thread says itself.
+    var reason: Words? = null
     val read = try {
         host.call(work)
     } catch (error: MailError) {
@@ -175,12 +178,17 @@ suspend fun AppModel.loadMessages(key: ThreadKey) {
             engine(key.accountId, work = work)
         } else {
             handle(error, key.accountId, report = false)
+            reason = error.words
             null
         }
     }
     if (read == null || read.messages.isEmpty()) {
         _state.update { state ->
-            if (state.opened[key]?.messages.isNullOrEmpty()) state.copy(unreadable = state.unreadable + key) else state
+            if (!state.opened[key]?.messages.isNullOrEmpty()) return@update state
+            state.copy(
+                unreadable = state.unreadable + key,
+                unreadableReasons = reason?.let { state.unreadableReasons + (key to it) } ?: (state.unreadableReasons - key),
+            )
         }
         return
     }

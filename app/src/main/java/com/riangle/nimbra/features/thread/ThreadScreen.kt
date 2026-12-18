@@ -43,6 +43,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -69,6 +70,7 @@ import com.riangle.nimbra.design.LoadingLines
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.text
 import com.riangle.nimbra.design.TabBarMeasures
 import com.riangle.nimbra.design.ThreadActionBar
 import com.riangle.nimbra.design.ThreadActionBarMeasures
@@ -515,6 +517,12 @@ private fun Messages(
         if (key in state.unreadable) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(R.string.could_not_load_message), style = NimbraTextStyle.Reading.style, color = colors.textSecondary)
+                state.unreadableReasons[key]?.let { reason ->
+                    // The engine's words, made to be shown: what to do about it.
+                    SelectionContainer {
+                        Text(reason.text(), style = NimbraTextStyle.Subhead.style, color = colors.textTertiary)
+                    }
+                }
                 val scope = rememberCoroutineScope()
                 OutlinedButton(
                     onClick = { scope.launch { model.loadMessages(key) } },

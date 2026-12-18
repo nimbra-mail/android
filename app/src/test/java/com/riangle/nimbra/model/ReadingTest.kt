@@ -88,6 +88,27 @@ class ReadingTest {
         assertEquals(1, model.state.value.opened[key]?.messages?.size)
     }
 
+    @Test fun whyAThreadCouldNotBeReadIsKeptUntilItIsTriedAgain() = runTest {
+        val (model, engine) = openable(after = null)
+        engine.failingOnce["read"] = NimbraException.Failed("The server closed the connection.")
+        model.loadMessages(key)
+        assertTrue(key in model.state.value.unreadable)
+        assertEquals(Words.Verbatim("The server closed the connection."), model.state.value.unreadableReasons[key])
+        assertNull(model.state.value.alert)
+
+        model.loadMessages(key)
+        assertFalse(key in model.state.value.unreadable)
+        assertNull(model.state.value.unreadableReasons[key])
+    }
+
+    @Test fun anUnreadableThreadOfflineHasNoReason() = runTest {
+        val (model, engine) = openable(after = null)
+        engine.failingTimes["read"] = NimbraException.Offline() to 2
+        model.loadMessages(key)
+        assertTrue(key in model.state.value.unreadable)
+        assertNull(model.state.value.unreadableReasons[key])
+    }
+
     @Test fun anOfflineReadIsTriedOnceMore() = runTest {
         val (model, engine) = openable(after = null)
         engine.failingOnce["read"] = NimbraException.Offline()

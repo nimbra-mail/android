@@ -38,6 +38,7 @@ internal suspend fun AppModel.clearKeptMailNow() {
                 waitingMessages = emptyMap(),
                 queuedChanges = emptyMap(),
                 unreadable = emptySet(),
+                unreadableReasons = emptyMap(),
                 search = state.search.copy(people = emptyList()),
                 accountPictures = state.accountPictures.copy(photos = emptyMap()),
             )
