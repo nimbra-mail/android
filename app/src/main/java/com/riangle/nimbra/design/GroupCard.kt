@@ -15,6 +15,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -28,14 +30,18 @@ import androidx.compose.ui.unit.dp
 fun GroupCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val colors = NimbraTheme.colors
     val shape = RoundedCornerShape(18.dp)
-    Column(
-        modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(colors.surfaceHover, shape)
-            .border(1.dp, colors.borderSubtle, shape),
-        content = content,
-    )
+    // The field rows' labels, so their fields line up (`FieldRow`).
+    val labels = remember { FieldLabels() }
+    CompositionLocalProvider(LocalFieldLabels provides labels) {
+        Column(
+            modifier
+                .fillMaxWidth()
+                .clip(shape)
+                .background(colors.surfaceHover, shape)
+                .border(1.dp, colors.borderSubtle, shape),
+            content = content,
+        )
+    }
 }
 
 /**

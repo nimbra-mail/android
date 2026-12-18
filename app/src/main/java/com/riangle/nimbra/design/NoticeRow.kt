@@ -8,6 +8,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -84,7 +85,11 @@ fun NoticeRow(
                 )
                 if (links.isNotEmpty()) {
                     val uris = LocalUriHandler.current
-                    Row(Modifier.padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                    // Side by side, or one under the other where they are too long for that.
+                    FlowRow(
+                        Modifier.padding(top = 2.dp),
+                        horizontalArrangement = Arrangement.spacedBy(20.dp),
+                    ) {
                         links.forEach { link ->
                             Text(
                                 link.title,
