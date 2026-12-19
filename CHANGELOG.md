@@ -36,6 +36,7 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 - **Anonymous usage counts**, as on the Mac and iOS: each time Nimbra opens, a release build sends one count to PostHog (EU) with the app version, `os: android` and the Android version, and whether it is the first open today. No ID that lasts, no address, nothing about your accounts or mail; never from debug builds. The README's Telemetry section shows the whole event.
 
 ### Fixed
+- **The message stays in view while you write.** With the keyboard up on a short screen, such as a phone in landscape, the message now keeps its room and the address rows above it scroll instead, even with Cc and Bcc shown, and the suggestions stay under the field you type in.
 - **Inbox zero shows at once.** Opening Nimbra with an empty inbox showed loading rows until the refresh finished; an inbox already listed on this phone now shows as it was kept, Inbox zero or its mail, straight away, in All inboxes too. Thanks, [jab098](https://github.com/jab098).
 - **Links say Open Link, not Open in browser.** Tapping a link in a message offers Open Link, which opens it in your default browser or the app it belongs to, and Settings › Privacy & Security now says web links open outside Nimbra. Thanks, [jab098](https://github.com/jab098).
 - **All inboxes comes back where you left it.** Reopening Nimbra after choosing All inboxes in Mailboxes or the tablet's sidebar opens on All inboxes again, not on one account. Thanks, [jab098](https://github.com/jab098).
