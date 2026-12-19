@@ -3,7 +3,6 @@
     <string name="hide_sidebar">隐藏边栏</string>
     <string name="show_sidebar">显示边栏</string>
     <string name="hide_sidebar_and_list">隐藏边栏和列表</string>
-    <string name="hide_list">隐藏列表</string>
     <string name="back_to_inbox">返回收件箱</string>
     <string name="previous_thread">上一个对话</string>
     <string name="next_thread">下一个对话</string>

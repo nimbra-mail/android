@@ -3,7 +3,6 @@
     <string name="hide_sidebar">Ocultar barra lateral</string>
     <string name="show_sidebar">Mostrar barra lateral</string>
     <string name="hide_sidebar_and_list">Ocultar barra lateral e lista</string>
-    <string name="hide_list">Ocultar lista</string>
     <string name="back_to_inbox">Voltar à caixa de entrada</string>
     <string name="previous_thread">Conversa anterior</string>
     <string name="next_thread">Conversa seguinte</string>
