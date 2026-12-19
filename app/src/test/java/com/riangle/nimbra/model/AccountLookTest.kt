@@ -20,6 +20,8 @@ import java.io.FileNotFoundException
 import java.io.InputStream
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -278,8 +280,11 @@ class AccountLookTest {
     @Test fun exportsTheEnginesBackupUnderItsName() = runTest {
         val model = LookEngine.model(LookEngine.of(gmail), this)
         val backup = model.makeSettingsBackup()
-        assertArrayEquals("""{"nimbra":"settings"}""".toByteArray(), backup?.bytes)
-        assertEquals("Nimbra Settings.json", backup?.name)
+        // The engine's, with this phone's own settings added under `app.android` (PhoneSettingsBackupTest).
+        val written = kotlinx.serialization.json.Json.parseToJsonElement(backup!!.bytes.decodeToString()).jsonObject
+        assertEquals("settings", written["nimbra"]?.jsonPrimitive?.content)
+        assertNotNull(written["app"]?.jsonObject?.get("android"))
+        assertEquals("Nimbra Settings.json", backup.name)
         assertFalse(model.state.value.settings.isBackingUp)
     }
 

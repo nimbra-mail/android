@@ -120,6 +120,9 @@
     <string name="theme_footnote">System följer din telefon.</string>
     <string name="colors_header">FÄRGER</string>
     <string name="colors_footnote">Var och en finns i ljust och mörkt, som Tema väljer.</string>
+    <string name="inbox_zero_header">INBOX ZERO</string>
+    <string name="inbox_zero_sun_and_moon">Sol och måne</string>
+    <string name="inbox_zero_classic">Klassisk</string>
     <string name="layout_header">LAYOUT</string>
     <string name="mail_text_size">Textstorlek i e-post</string>
     <string name="newest_message_first">Senaste meddelandet först</string>

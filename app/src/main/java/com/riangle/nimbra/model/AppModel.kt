@@ -172,6 +172,8 @@ data class AppState(
     val swipes: Swipes = Swipes.standard,
     /** Settings › Appearance › Inbox type: Starred first puts the starred threads above the rest. */
     val inboxType: InboxType = InboxType.Standard,
+    /** Settings › Appearance › Inbox Zero: the sun and the moon, or Classic's headline. */
+    val zeroLook: ZeroLook = ZeroLook.SunAndMoon,
     /** Settings › Appearance › Account colors: rows of a list of several accounts wear their account's colour. */
     val accountColors: Boolean = false,
     /** 08 · Settings is up (the account menu or Mailboxes opened it), and where it opened. */
@@ -279,6 +281,7 @@ class AppModel(
             themeColors = device.settings.themeColors,
             swipes = device.settings.swipes,
             inboxType = device.settings.inboxType,
+            zeroLook = device.settings.zeroLook,
             accountColors = device.settings.accountColors,
             settings = SettingsState(usageCounts = device.settings.usageCounts),
         ),

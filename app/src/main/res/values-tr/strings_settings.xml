@@ -120,6 +120,9 @@
     <string name="theme_footnote">Sistem, telefonunuzu izler.</string>
     <string name="colors_header">RENKLER</string>
     <string name="colors_footnote">Her biri, Tema’nın seçimine göre açık ve koyu olarak gelir.</string>
+    <string name="inbox_zero_header">GELEN KUTUSU SIFIR</string>
+    <string name="inbox_zero_sun_and_moon">Güneş ve ay</string>
+    <string name="inbox_zero_classic">Klasik</string>
     <string name="layout_header">DÜZEN</string>
     <string name="mail_text_size">Posta metin boyutu</string>
     <string name="newest_message_first">Önce en yeni ileti</string>

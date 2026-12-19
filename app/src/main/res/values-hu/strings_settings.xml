@@ -120,6 +120,9 @@
     <string name="theme_footnote">A Rendszer a telefon beállítását követi.</string>
     <string name="colors_header">SZÍNEK</string>
     <string name="colors_footnote">Mindegyiknek van világos és sötét változata, a témától függően.</string>
+    <string name="inbox_zero_header">INBOX ZERO</string>
+    <string name="inbox_zero_sun_and_moon">Nap és hold</string>
+    <string name="inbox_zero_classic">Klasszikus</string>
     <string name="layout_header">ELRENDEZÉS</string>
     <string name="mail_text_size">Levelek betűmérete</string>
     <string name="newest_message_first">Legújabb üzenet elöl</string>

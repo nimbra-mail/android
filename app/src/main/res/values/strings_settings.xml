@@ -141,6 +141,10 @@
     <string name="theme_footnote">System follows your phone.</string>
     <string name="colors_header">COLORS</string>
     <string name="colors_footnote">Each comes in light and dark, as Theme picks.</string>
+    <!-- What Inbox zero shows: the sun or the moon as the clock puts them, or Classic's big headline. -->
+    <string name="inbox_zero_header">INBOX ZERO</string>
+    <string name="inbox_zero_sun_and_moon">Sun and moon</string>
+    <string name="inbox_zero_classic">Classic</string>
     <string name="layout_header">LAYOUT</string>
     <string name="mail_text_size">Mail text size</string>
     <string name="newest_message_first">Newest message first</string>

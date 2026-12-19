@@ -120,6 +120,9 @@
     <string name="theme_footnote">Το Σύστημα ακολουθεί το τηλέφωνό σας.</string>
     <string name="colors_header">ΧΡΩΜΑΤΑ</string>
     <string name="colors_footnote">Το καθένα έχει ανοιχτόχρωμη και σκουρόχρωμη εκδοχή, όπως ορίζει το Θέμα.</string>
+    <string name="inbox_zero_header">INBOX ZERO</string>
+    <string name="inbox_zero_sun_and_moon">Ήλιος και φεγγάρι</string>
+    <string name="inbox_zero_classic">Κλασικό</string>
     <string name="layout_header">ΔΙΑΤΑΞΗ</string>
     <string name="mail_text_size">Μέγεθος κειμένου μηνυμάτων</string>
     <string name="newest_message_first">Πρώτα το νεότερο μήνυμα</string>

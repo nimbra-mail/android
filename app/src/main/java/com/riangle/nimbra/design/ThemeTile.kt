@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,10 +29,28 @@ import androidx.compose.ui.unit.dp
  * Kit · iOS/Theme Tile: a theme's colors ([ThemeColors]) as a small picture of its light and
  * dark sides, its name under it, the accent ring around the one picked. Settings › Appearance ›
  * Colors lays six of them out, three to a row. [sides]: light then dark, both while Theme follows
- * the phone, else the one it keeps (as the Mac's tiles). Selection is a state for TalkBack.
+ * the phone, else the one it keeps (as the Mac's tiles).
  */
 @Composable
 fun ThemeTile(theme: ThemeColors, sides: List<Boolean>, isSelected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    PictureTile(theme.title, isSelected, onClick, modifier) {
+        for (dark in sides) Side(theme, dark, Modifier.weight(1f))
+    }
+}
+
+/**
+ * A choice in Settings › Appearance shown as a small [picture] in a rounded frame, its [title]
+ * under it, the accent ring around the one picked ([ThemeTile], Inbox Zero's looks). Selection
+ * is a state for TalkBack.
+ */
+@Composable
+fun PictureTile(
+    title: String,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    picture: @Composable RowScope.() -> Unit,
+) {
     val colors = NimbraTheme.colors
     val shape = RoundedCornerShape(12.dp)
     Column(
@@ -52,10 +71,9 @@ fun ThemeTile(theme: ThemeColors, sides: List<Boolean>, isSelected: Boolean, onC
                         Modifier.border(1.dp, colors.borderStrong, shape).clip(shape)
                     },
                 ),
-        ) {
-            for (dark in sides) Side(theme, dark, Modifier.weight(1f))
-        }
-        Text(theme.title, style = NimbraTextStyle.Footnote.style, color = if (isSelected) colors.textPrimary else colors.textSecondary, maxLines = 1)
+            content = picture,
+        )
+        Text(title, style = NimbraTextStyle.Footnote.style, color = if (isSelected) colors.textPrimary else colors.textSecondary, maxLines = 1)
     }
 }
 

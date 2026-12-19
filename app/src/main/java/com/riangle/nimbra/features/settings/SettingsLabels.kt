@@ -15,6 +15,7 @@ import com.riangle.nimbra.model.FoldersChoice
 import com.riangle.nimbra.model.InboxType
 import com.riangle.nimbra.model.SwipeChoice
 import com.riangle.nimbra.model.UndoSendDelay
+import com.riangle.nimbra.model.ZeroLook
 import com.riangle.nimbra.model.isFastmail
 
 // How Settings' choices read (iOS: SettingsChoices.swift's labels, Account+Settings.swift and
@@ -55,6 +56,13 @@ val InboxType.label: Int
     get() = when (this) {
         InboxType.Standard -> R.string.inbox_type_default
         InboxType.StarredFirst -> R.string.inbox_type_starred_first
+    }
+
+@get:StringRes
+val ZeroLook.label: Int
+    get() = when (this) {
+        ZeroLook.SunAndMoon -> R.string.inbox_zero_sun_and_moon
+        ZeroLook.Classic -> R.string.inbox_zero_classic
     }
 
 @get:StringRes

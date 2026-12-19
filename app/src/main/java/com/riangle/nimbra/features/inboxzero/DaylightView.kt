@@ -39,7 +39,7 @@ private val MOON_GLOW = listOf(12f to 0.14f, 24f to 0.11f, 48f to 0.085f, 96f to
  * place as on the Mac: centred on [centerX], at [highest] when it is at its highest and on
  * [horizon] when it is on it, clipped at the horizon, and [pull] lower with the list. Each time
  * it comes up it rises from under the horizon into its place, its glow swelling as it arrives
- * (already there with animations off).
+ * (already there with animations off, or without [rises], as in Settings' picture of it).
  */
 @Composable
 fun DaylightView(
@@ -50,8 +50,9 @@ fun DaylightView(
     horizon: Dp,
     pull: Dp,
     modifier: Modifier = Modifier,
+    rises: Boolean = true,
 ) {
-    val still = rememberAnimationsOff()
+    val still = rememberAnimationsOff() || !rises
     val rise = remember { Animatable(if (still) 1f else 0f) }
     LaunchedEffect(still) {
         if (still) {

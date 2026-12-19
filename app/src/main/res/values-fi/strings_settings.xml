@@ -120,6 +120,9 @@
     <string name="theme_footnote">Järjestelmä seuraa puhelintasi.</string>
     <string name="colors_header">VÄRIT</string>
     <string name="colors_footnote">Jokainen on vaaleana ja tummana, kuten Teema valitsee.</string>
+    <string name="inbox_zero_header">INBOX ZERO</string>
+    <string name="inbox_zero_sun_and_moon">Aurinko ja kuu</string>
+    <string name="inbox_zero_classic">Klassinen</string>
     <string name="layout_header">ASETTELU</string>
     <string name="mail_text_size">Viestien tekstin koko</string>
     <string name="newest_message_first">Uusin viesti ensin</string>

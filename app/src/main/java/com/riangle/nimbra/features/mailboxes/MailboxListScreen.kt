@@ -137,7 +137,7 @@ fun MailboxListScreen(
     // All inboxes, or an account's Inbox, empty: Inbox zero behind the list, as the Inbox tab shows it.
     val isZero = key.mailbox == Mailbox.Inbox && threads.isEmpty() && listing?.isListed == true
     val pull = rememberPullToRefreshState()
-    if (isZero && showsInboxZero) InboxZeroView(pull = pull.gap)
+    if (isZero && showsInboxZero) InboxZeroView(state.zeroLook, pull = pull.gap)
     Column(Modifier.fillMaxSize().then(if (isZero) Modifier else Modifier.background(colors.bgList)).statusBarsPadding()) {
         if (bar != null) {
             bar()

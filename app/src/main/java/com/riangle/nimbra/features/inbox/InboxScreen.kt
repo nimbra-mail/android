@@ -99,7 +99,7 @@ fun InboxScreen(
     // Inbox zero fills the screen behind the bar and the chips; its words come down with the pull.
     val isZero = threads.isEmpty() && listing?.isListed == true
     val pull = rememberPullToRefreshState()
-    if (isZero && showsInboxZero) InboxZeroView(pull = pull.gap)
+    if (isZero && showsInboxZero) InboxZeroView(state.zeroLook, pull = pull.gap)
     val chips = showsChips && state.inboxHasSplit
     Column(Modifier.fillMaxSize().then(if (isZero) Modifier else Modifier.background(colors.bgList)).statusBarsPadding()) {
         if (bar != null) {

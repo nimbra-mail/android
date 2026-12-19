@@ -120,6 +120,9 @@
     <string name="theme_footnote">Sistem urmează telefonul.</string>
     <string name="colors_header">CULORI</string>
     <string name="colors_footnote">Fiecare are o variantă luminoasă și una întunecată, după Temă.</string>
+    <string name="inbox_zero_header">INBOX ZERO</string>
+    <string name="inbox_zero_sun_and_moon">Soare și lună</string>
+    <string name="inbox_zero_classic">Clasic</string>
     <string name="layout_header">ASPECT</string>
     <string name="mail_text_size">Mărimea textului din e-mailuri</string>
     <string name="newest_message_first">Cel mai nou mesaj primul</string>

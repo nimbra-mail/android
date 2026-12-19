@@ -120,6 +120,9 @@
     <string name="theme_footnote">Systemowy dostosowuje się do telefonu.</string>
     <string name="colors_header">KOLORY</string>
     <string name="colors_footnote">Każdy ma wersję jasną i ciemną, zgodnie z wyborem motywu.</string>
+    <string name="inbox_zero_header">INBOX ZERO</string>
+    <string name="inbox_zero_sun_and_moon">Słońce i księżyc</string>
+    <string name="inbox_zero_classic">Klasyczny</string>
     <string name="layout_header">UKŁAD</string>
     <string name="mail_text_size">Rozmiar tekstu poczty</string>
     <string name="newest_message_first">Najnowsza wiadomość na górze</string>

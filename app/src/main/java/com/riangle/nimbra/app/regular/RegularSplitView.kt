@@ -208,7 +208,7 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
         if (state.isInboxZero(list) && !isThreadFullScreen) {
             // Inbox zero: the sky over the whole screen, the sidebar's glass floating over it
             // (where it docks), and the list's bar across the rest, with no thread.
-            InboxZeroView(leadingInset = if (sidebarInline) SidebarWidth + 16.dp else 0.dp)
+            InboxZeroView(state.zeroLook, leadingInset = if (sidebarInline) SidebarWidth + 16.dp else 0.dp)
             Row(Modifier.fillMaxSize()) {
                 AnimatedVisibility(sidebarInline, enter = slideInHorizontally() + fadeIn(), exit = slideOutHorizontally() + fadeOut()) {
                     sidebar(Modifier.statusBarsPadding().padding(start = RegularColumnWidths.SIDEBAR_INSET.dp, top = TopGap, bottom = 8.dp).navigationBarsPadding())

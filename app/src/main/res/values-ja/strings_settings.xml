@@ -120,6 +120,9 @@
     <string name="theme_footnote">「システム」はスマートフォンの設定に従います。</string>
     <string name="colors_header">カラー</string>
     <string name="colors_footnote">どれもテーマに合わせてライトとダークで表示されます。</string>
+    <string name="inbox_zero_header">インボックスゼロ</string>
+    <string name="inbox_zero_sun_and_moon">太陽と月</string>
+    <string name="inbox_zero_classic">クラシック</string>
     <string name="layout_header">レイアウト</string>
     <string name="mail_text_size">メールの文字サイズ</string>
     <string name="newest_message_first">新しいメッセージを先頭に</string>

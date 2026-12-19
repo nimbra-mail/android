@@ -120,6 +120,9 @@
     <string name="theme_footnote">«Как в системе» следует настройкам телефона.</string>
     <string name="colors_header">ЦВЕТА</string>
     <string name="colors_footnote">Каждый есть в светлом и тёмном вариантах, в зависимости от темы.</string>
+    <string name="inbox_zero_header">ПУСТЫЕ ВХОДЯЩИЕ</string>
+    <string name="inbox_zero_sun_and_moon">Солнце и луна</string>
+    <string name="inbox_zero_classic">Классический</string>
     <string name="layout_header">МАКЕТ</string>
     <string name="mail_text_size">Размер текста писем</string>
     <string name="newest_message_first">Сначала новые письма</string>

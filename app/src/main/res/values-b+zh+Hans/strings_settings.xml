@@ -120,6 +120,9 @@
     <string name="theme_footnote">“跟随系统”与手机的设置一致。</string>
     <string name="colors_header">颜色</string>
     <string name="colors_footnote">每种颜色都有浅色和深色版本，由主题决定。</string>
+    <string name="inbox_zero_header">收件箱清空</string>
+    <string name="inbox_zero_sun_and_moon">太阳和月亮</string>
+    <string name="inbox_zero_classic">经典</string>
     <string name="layout_header">布局</string>
     <string name="mail_text_size">邮件文字大小</string>
     <string name="newest_message_first">最新邮件在前</string>
