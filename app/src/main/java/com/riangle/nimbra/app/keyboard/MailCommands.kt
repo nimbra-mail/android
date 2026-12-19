@@ -15,6 +15,7 @@ import com.riangle.nimbra.model.selectAll
 import com.riangle.nimbra.model.mailIsInFront
 import com.riangle.nimbra.model.markRead
 import com.riangle.nimbra.model.markUnread
+import com.riangle.nimbra.model.replyAllReachesOthers
 import com.riangle.nimbra.model.startAnswer
 import com.riangle.nimbra.model.startCompose
 import com.riangle.nimbra.model.toggleStar
@@ -158,8 +159,10 @@ object MailCommands {
         val shown = if (inFront) keys.thread else null
         return when (command) {
             MailCommand.NewMessage -> inFront && state.defaultFrom != null
-            MailCommand.Reply, MailCommand.ReplyAll, MailCommand.Forward, MailCommand.ForwardAsAttachment,
+            MailCommand.Reply, MailCommand.Forward, MailCommand.ForwardAsAttachment,
             MailCommand.Done, MailCommand.Snooze -> shown != null
+            // Not once the latest message shows it would reach no one Reply does not.
+            MailCommand.ReplyAll -> shown != null && state.replyAllReachesOthers(shown.key) != false
             MailCommand.Trash -> shown?.trash != null
             MailCommand.ReportSpam -> shown?.spam != null
             MailCommand.Star, MailCommand.ReadOrUnread -> shown?.let { state.thread(it.key) } != null

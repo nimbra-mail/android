@@ -113,6 +113,7 @@ import com.riangle.nimbra.model.RelatedMail
 import com.riangle.nimbra.model.canReportSpam
 import com.riangle.nimbra.model.findRelated
 import com.riangle.nimbra.model.reportSpam
+import com.riangle.nimbra.model.replyAllReachesOthers
 import com.riangle.nimbra.features.mailboxes.icon
 import com.riangle.nimbra.features.mailboxes.title
 import com.riangle.nimbra.model.grantFullAccessThenDelete
@@ -246,8 +247,12 @@ fun ThreadScreen(
                         BarAction(NimbraIcon.Done, stringResource(R.string.done)) { scope.launch { model.markDoneFromThread(key) } },
                         BarAction(NimbraIcon.Clock, stringResource(R.string.snooze)) { snoozing.value = true },
                         BarAction(NimbraIcon.Reply, stringResource(R.string.reply)) { model.startAnswer(Answer.Reply, key) },
+                        // Only once the latest message shows there is someone else to answer;
+                        // More has it otherwise.
+                        BarAction(NimbraIcon.ReplyAll, stringResource(R.string.reply_all)) { model.startAnswer(Answer.ReplyAll, key) }
+                            .takeIf { state.replyAllReachesOthers(key) == true },
                         BarAction(NimbraIcon.Forward, stringResource(R.string.forward)) { model.startAnswer(Answer.Forward, key) },
-                    ).takeIf { row != null }.orEmpty(),
+                    ).filterNotNull().takeIf { row != null }.orEmpty(),
                     starred = row?.starred == true,
                     onStar = { scope.launch { model.toggleStar(key) } },
                     more = more,
@@ -445,7 +450,12 @@ private fun More(
             },
         )
     }
-    item(R.string.reply_all, NimbraIcon.ReplyAll) { model.startAnswer(Answer.ReplyAll, key) }
+    // Not when the latest message has no one else to answer, nor beside the list when the
+    // column's bar shows it already.
+    val reachesOthers = state.replyAllReachesOthers(key)
+    if (reachesOthers == null || (reachesOthers && LocalThreadLayout.current.hasActionBar)) {
+        item(R.string.reply_all, NimbraIcon.ReplyAll) { model.startAnswer(Answer.ReplyAll, key) }
+    }
     // The latest message as it arrived, an .eml; Forward itself is in the action bar.
     item(R.string.forward_as_attachment, NimbraIcon.Clip) { model.startAnswer(Answer.ForwardAsAttachment, key) }
     item(R.string.mark_as_unread, NimbraIcon.Mail) { model.keepUnread(key) }

@@ -45,7 +45,7 @@ fun AppState.isBlocked(key: ThreadKey): Boolean {
  */
 suspend fun AppModel.sender(key: ThreadKey): Person? {
     val account = _state.value.account(key.accountId)
-    val own = (listOfNotNull(account?.email) + account?.aliases.orEmpty().map { it.address }).map { it.lowercase() }.toSet()
+    val own = account?.addresses.orEmpty().map { it.lowercase() }.toSet()
     _state.value.row(key)?.let { row ->
         val address = row.senderAddress.orEmpty()
         if (address.isNotEmpty() && address.lowercase() !in own) return Person(row.sender, address)
