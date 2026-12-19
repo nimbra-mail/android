@@ -1,10 +1,14 @@
 package com.riangle.nimbra.model
 
+import com.riangle.nimbra.core.AllInboxesPage
 import com.riangle.nimbra.core.LabelCount
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.engine.EngineHost
+import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.engine.MailError
+import com.riangle.nimbra.engine.OAuthConfig
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadPage
@@ -13,7 +17,12 @@ import com.riangle.nimbra.model.FakeEngine.Companion.gmail2
 import com.riangle.nimbra.model.FakeEngine.Companion.imap
 import com.riangle.nimbra.model.FakeEngine.Companion.model
 import com.riangle.nimbra.model.FakeEngine.Companion.row
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -24,6 +33,8 @@ import org.junit.Test
 import java.time.Instant
 import java.time.ZoneOffset
 import java.util.Locale
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 /** Mailboxes, any mailbox's listing, All inboxes and the accounts' order, as iOS's MailboxesTests. */
 class MailboxesTest {
@@ -268,5 +279,167 @@ class MailboxesTest {
         val rows = listOf(row("a", unread = true), row("b"))
         assertEquals(listOf("a"), InboxFilter.Unread.apply(rows).map { it.id })
         assertEquals(rows, InboxFilter.All.apply(rows))
+    }
+
+    // Cancellation
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun ioModel(engine: MailEngine, scope: TestScope) = AppModel(
+        open = { EngineHost(engine, OAuthConfig.make("", "", "x"), Dispatchers.IO, functions = FakeFunctions()) },
+        scope = TestScope(UnconfinedTestDispatcher(scope.testScheduler)),
+    )
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test fun aCancelledRefreshDoesNotBlockLaterRefreshes() = runTest {
+        val base = FakeEngine(listOf(imap))
+        val inbox = ListingKey("i1", Mailbox.Inbox)
+        base.cached[inbox] = listOf(row("old"))
+        val entered = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        var blockNext = false
+        val engine = object : MailEngine by base {
+            override fun refreshMailbox(accountId: String, mailbox: Mailbox): ThreadPage {
+                if (blockNext) {
+                    blockNext = false
+                    entered.countDown()
+                    release.await(5, TimeUnit.SECONDS)
+                }
+                return base.refreshMailbox(accountId, mailbox)
+            }
+        }
+        val model = ioModel(engine, this)
+        model.openEngine()
+        model.reloadAccounts()
+        model.refresh(inbox)
+        assertEquals(listOf("old"), model.state.value.listings[inbox]?.threads?.map { it.id })
+
+        blockNext = true
+        val cancelled = launch { model.refresh(inbox) }
+        runCurrent()
+        assertTrue(entered.await(5, TimeUnit.SECONDS))
+        assertTrue(model.state.value.listings[inbox]?.isRefreshing == true)
+        cancelled.cancel()
+        release.countDown()
+        cancelled.join()
+
+        assertFalse(model.state.value.listings[inbox]?.isRefreshing == true)
+        base.cached[inbox] = listOf(row("new"), row("old"))
+        model.refresh(inbox)
+        assertEquals(listOf("new", "old"), model.state.value.listings[inbox]?.threads?.map { it.id })
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test fun aCancelledEveryAccountRefreshDoesNotBlockLaterRefreshes() = runTest {
+        val base = FakeEngine(listOf(gmail, imap))
+        base.allInboxRows = listOf(row("old", account = "g1"))
+        val entered = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        var blockNext = false
+        val engine = object : MailEngine by base {
+            override fun allInboxes(perAccount: UInt): AllInboxesPage {
+                if (blockNext) {
+                    blockNext = false
+                    entered.countDown()
+                    release.await(5, TimeUnit.SECONDS)
+                }
+                return base.allInboxes(perAccount)
+            }
+        }
+        val model = ioModel(engine, this)
+        model.openEngine()
+        model.reloadAccounts()
+        model.refreshEvery(Mailbox.Inbox)
+        assertEquals(listOf("old"), model.state.value.listings[ListingKey.allInboxes]?.threads?.map { it.id })
+
+        blockNext = true
+        val cancelled = launch { model.refreshEvery(Mailbox.Inbox) }
+        runCurrent()
+        assertTrue(entered.await(5, TimeUnit.SECONDS))
+        assertTrue(model.state.value.listings[ListingKey.allInboxes]?.isRefreshing == true)
+        cancelled.cancel()
+        release.countDown()
+        cancelled.join()
+
+        assertFalse(model.state.value.listings[ListingKey.allInboxes]?.isRefreshing == true)
+        base.allInboxRows = listOf(row("new", account = "i1"), row("old", account = "g1"))
+        model.refreshEvery(Mailbox.Inbox)
+        assertEquals(listOf("new", "old"), model.state.value.listings[ListingKey.allInboxes]?.threads?.map { it.id })
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test fun aCancelledLoadMoreDoesNotBlockLaterPages() = runTest {
+        val base = FakeEngine(listOf(imap))
+        val label = ListingKey("i1", Mailbox.Label("L1"))
+        base.cached[label] = listOf(row("a"))
+        base.pages[label] = ThreadPage(listOf(row("a")), "p2")
+        base.more[label] = ThreadPage(listOf(row("b")), null)
+        val entered = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        var blockNext = true
+        val engine = object : MailEngine by base {
+            override fun loadMore(accountId: String, mailbox: Mailbox, page: String): ThreadPage {
+                if (blockNext) {
+                    blockNext = false
+                    entered.countDown()
+                    release.await(5, TimeUnit.SECONDS)
+                }
+                return base.loadMore(accountId, mailbox, page)
+            }
+        }
+        val model = ioModel(engine, this)
+        model.openEngine()
+        model.reloadAccounts()
+        model.refresh(label)
+
+        val cancelled = launch { model.loadMore(label) }
+        runCurrent()
+        assertTrue(entered.await(5, TimeUnit.SECONDS))
+        assertTrue(model.state.value.listings[label]?.isLoadingMore == true)
+        cancelled.cancel()
+        release.countDown()
+        cancelled.join()
+
+        assertFalse(model.state.value.listings[label]?.isLoadingMore == true)
+        model.loadMore(label)
+        assertEquals(listOf("a", "b"), model.state.value.listings[label]?.threads?.map { it.id })
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test fun aCancelledEveryAccountLoadMoreDoesNotBlockLaterPages() = runTest {
+        val base = FakeEngine(listOf(gmail, imap))
+        base.allInboxRows = (1..ALL_INBOXES_PAGE.toInt()).map { row("t$it", account = "g1") }
+        val entered = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        var blockNext = false
+        val engine = object : MailEngine by base {
+            override fun allInboxes(perAccount: UInt): AllInboxesPage {
+                if (blockNext) {
+                    blockNext = false
+                    entered.countDown()
+                    release.await(5, TimeUnit.SECONDS)
+                }
+                return base.allInboxes(perAccount)
+            }
+        }
+        val model = ioModel(engine, this)
+        model.openEngine()
+        model.reloadAccounts()
+        model.refreshEvery(Mailbox.Inbox)
+        assertNotNull(model.state.value.listings[ListingKey.allInboxes]?.nextPage)
+
+        blockNext = true
+        val cancelled = launch { model.loadMoreEvery(Mailbox.Inbox) }
+        runCurrent()
+        assertTrue(entered.await(5, TimeUnit.SECONDS))
+        assertTrue(model.state.value.listings[ListingKey.allInboxes]?.isLoadingMore == true)
+        cancelled.cancel()
+        release.countDown()
+        cancelled.join()
+
+        assertFalse(model.state.value.listings[ListingKey.allInboxes]?.isLoadingMore == true)
+        assertFalse(model.state.value.listings[ListingKey.allInboxes]?.isRefreshing == true)
+        base.allInboxRows = base.allInboxRows + row("older", account = "g1")
+        model.loadMoreEvery(Mailbox.Inbox)
+        assertTrue("older" in model.state.value.listings[ListingKey.allInboxes]?.threads.orEmpty().map { it.id })
     }
 }

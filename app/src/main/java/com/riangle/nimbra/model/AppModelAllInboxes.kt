@@ -59,55 +59,57 @@ internal suspend fun AppModel.showEvery(mailbox: Mailbox) {
 internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
     val key = ListingKey.every(mailbox)
     loadCachedEvery(mailbox)
-    if (_state.value.listings[key]?.isRefreshing == true) return
-    updateListing(key) { it.copy(isRefreshing = true) }
-    val perAccount = everyPerAccount[mailbox] ?: ALL_INBOXES_PAGE
-    val page = engine(null) {
-        if (mailbox == Mailbox.Inbox) it.allInboxes(perAccount) else it.everyMailbox(mailbox, perAccount)
-    }
-    // Every account's inbox listed, or not: their first syncs are over.
-    if (mailbox == Mailbox.Inbox) firstSyncEndedEvery(page)
-    if (page == null) {
-        updateListing(key) { it.copy(isRefreshing = false) }
-        return
-    }
-    // A full page from some account means it may have more.
-    val mayHaveMore = page.threads.groupBy { it.accountId.orEmpty() }.values.any { it.size >= perAccount.toInt() }
-    // Every account's whole listing only when none failed.
-    val rows = keepingOutLeft(page.threads, key, fresh = page.failedAccounts == 0u)
-    _state.update { state ->
-        val listing = (state.listings[key] ?: Listing()).copy(
-            threads = rows,
-            nextPage = if (mayHaveMore) perAccount.toString() else null,
-            isFresh = true,
-            isRefreshing = false,
-        )
-        // `labelId` is the account here: each account's count of the inbox.
-        val unread = if (mailbox == Mailbox.Inbox) {
-            page.unread.fold(state.unread) { all, count ->
-                all + (count.labelId to (all[count.labelId].orEmpty() + ("INBOX" to count.unread.toInt())))
-            }
-        } else {
-            state.unread
+    if (!beginRefreshing(key)) return
+    try {
+        val perAccount = everyPerAccount[mailbox] ?: ALL_INBOXES_PAGE
+        val page = engine(null) {
+            if (mailbox == Mailbox.Inbox) it.allInboxes(perAccount) else it.everyMailbox(mailbox, perAccount)
         }
-        state.copy(
-            listings = state.listings + (key to listing),
-            unread = unread,
-            isOffline = if (page.failedAccounts == 0u) false else state.isOffline,
-        )
+        // Every account's inbox listed, or not: their first syncs are over.
+        if (mailbox == Mailbox.Inbox) firstSyncEndedEvery(page)
+        if (page == null) return
+        // A full page from some account means it may have more.
+        val mayHaveMore = page.threads.groupBy { it.accountId.orEmpty() }.values.any { it.size >= perAccount.toInt() }
+        // Every account's whole listing only when none failed.
+        val rows = keepingOutLeft(page.threads, key, fresh = page.failedAccounts == 0u)
+        _state.update { state ->
+            val listing = (state.listings[key] ?: Listing()).copy(
+                threads = rows,
+                nextPage = if (mayHaveMore) perAccount.toString() else null,
+                isFresh = true,
+                isRefreshing = false,
+            )
+            // `labelId` is the account here: each account's count of the inbox.
+            val unread = if (mailbox == Mailbox.Inbox) {
+                page.unread.fold(state.unread) { all, count ->
+                    all + (count.labelId to (all[count.labelId].orEmpty() + ("INBOX" to count.unread.toInt())))
+                }
+            } else {
+                state.unread
+            }
+            state.copy(
+                listings = state.listings + (key to listing),
+                unread = unread,
+                isOffline = if (page.failedAccounts == 0u) false else state.isOffline,
+            )
+        }
+        askAttachmentFlags(key)
+    } finally {
+        updateListingIfPresent(key) { it.copy(isRefreshing = false) }
     }
-    askAttachmentFlags(key)
 }
 
 /** The next page of every account's [mailbox]: a page more of each account. Network. */
 internal suspend fun AppModel.loadMoreEvery(mailbox: Mailbox) {
     val key = ListingKey.every(mailbox)
     val listing = _state.value.listings[key] ?: return
-    if (listing.nextPage == null || listing.isLoadingMore) return
-    updateListing(key) { it.copy(isLoadingMore = true) }
-    everyPerAccount[mailbox] = (everyPerAccount[mailbox] ?: ALL_INBOXES_PAGE) + ALL_INBOXES_PAGE
-    refreshEvery(mailbox)
-    updateListing(key) { it.copy(isLoadingMore = false) }
+    if (listing.nextPage == null || !beginLoadingMore(key)) return
+    try {
+        everyPerAccount[mailbox] = (everyPerAccount[mailbox] ?: ALL_INBOXES_PAGE) + ALL_INBOXES_PAGE
+        refreshEvery(mailbox)
+    } finally {
+        updateListingIfPresent(key) { it.copy(isLoadingMore = false) }
+    }
 }
 
 /**

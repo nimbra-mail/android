@@ -102,50 +102,52 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
     // What the device keeps first, whichever asks first (the launch's inbox, or the refresh
     // of every account beside it), so nothing waits on the network for it.
     if (_state.value.listings[key] == null) loadCached(key)
-    if (_state.value.listings[key]?.isRefreshing == true) return
-    updateListing(key) { it.copy(isRefreshing = true) }
-    val started = upkeep.now()
-    val labelIds = countedLabels(key.accountId)
-    val fetched = engine(key.accountId) { engine ->
-        val page = try {
-            engine.refreshMailbox(key.accountId, key.mailbox)
-        } catch (expired: NimbraException.HistoryExpired) {
-            // The change feed was too old: the engine lists it afresh on the next try.
-            engine.refreshMailbox(key.accountId, key.mailbox)
+    if (!beginRefreshing(key)) return
+    try {
+        val started = upkeep.now()
+        val labelIds = countedLabels(key.accountId)
+        val fetched = engine(key.accountId) { engine ->
+            val page = try {
+                engine.refreshMailbox(key.accountId, key.mailbox)
+            } catch (expired: NimbraException.HistoryExpired) {
+                // The change feed was too old: the engine lists it afresh on the next try.
+                engine.refreshMailbox(key.accountId, key.mailbox)
+            }
+            val rows = engine.cachedThreads(key.accountId, key.mailbox)
+            val boxes = engine.mailboxes(key.accountId)
+            // The server's counts; what was kept when they cannot be fetched.
+            val counts = try {
+                engine.counts(key.accountId, labelIds)
+            } catch (error: NimbraException) {
+                engine.cachedCounts(key.accountId)
+            }
+            Refreshed(page, rows, boxes, counts)
         }
-        val rows = engine.cachedThreads(key.accountId, key.mailbox)
-        val boxes = engine.mailboxes(key.accountId)
-        // The server's counts; what was kept when they cannot be fetched.
-        val counts = try {
-            engine.counts(key.accountId, labelIds)
-        } catch (error: NimbraException) {
-            engine.cachedCounts(key.accountId)
+        if (fetched == null) {
+            if (key.mailbox.isInboxLike) firstSyncEnded(key.accountId, succeeded = false)
+            return
         }
-        Refreshed(page, rows, boxes, counts)
+        reached(key.accountId)
+        if (key.mailbox == Mailbox.Inbox) upkeep.inboxCurrentSince[key.accountId] = started
+        val rows = keepingOutLeft(fetched.rows, key, fresh = true)
+        _state.update { state ->
+            val listing = state.listings[key] ?: Listing()
+            val fresh = listing.copy(
+                threads = rows,
+                nextPage = if (!listing.isFresh || listing.nextPage == null) fetched.page.nextPage else listing.nextPage,
+                isFresh = true,
+                isRefreshing = false,
+            )
+            state.withCounts(key.accountId, fetched.counts).copy(
+                mailboxes = state.mailboxes + (key.accountId to fetched.boxes),
+                listings = state.listings + (key to fresh),
+            )
+        }
+        if (key.mailbox.isInboxLike) firstSyncEnded(key.accountId, succeeded = true)
+        askAttachmentFlags(key)
+    } finally {
+        updateListingIfPresent(key) { it.copy(isRefreshing = false) }
     }
-    if (fetched == null) {
-        updateListing(key) { it.copy(isRefreshing = false) }
-        if (key.mailbox.isInboxLike) firstSyncEnded(key.accountId, succeeded = false)
-        return
-    }
-    reached(key.accountId)
-    if (key.mailbox == Mailbox.Inbox) upkeep.inboxCurrentSince[key.accountId] = started
-    val rows = keepingOutLeft(fetched.rows, key, fresh = true)
-    _state.update { state ->
-        val listing = state.listings[key] ?: Listing()
-        val fresh = listing.copy(
-            threads = rows,
-            nextPage = if (!listing.isFresh || listing.nextPage == null) fetched.page.nextPage else listing.nextPage,
-            isFresh = true,
-            isRefreshing = false,
-        )
-        state.withCounts(key.accountId, fetched.counts).copy(
-            mailboxes = state.mailboxes + (key.accountId to fetched.boxes),
-            listings = state.listings + (key to fresh),
-        )
-    }
-    if (key.mailbox.isInboxLike) firstSyncEnded(key.accountId, succeeded = true)
-    askAttachmentFlags(key)
 }
 
 private class Refreshed(val page: ThreadPage, val rows: List<ThreadRow>, val boxes: List<MailboxEntry>, val counts: List<LabelCount>)
@@ -154,25 +156,24 @@ private class Refreshed(val page: ThreadPage, val rows: List<ThreadRow>, val box
 internal suspend fun AppModel.loadMore(key: ListingKey) {
     val listing = _state.value.listings[key] ?: return
     val next = listing.nextPage ?: return
-    if (listing.isLoadingMore) return
-    updateListing(key) { it.copy(isLoadingMore = true) }
-    val more = engine(key.accountId) { it.loadMore(key.accountId, key.mailbox, next) }
-    if (more == null) {
-        updateListing(key) { it.copy(isLoadingMore = false) }
-        return
+    if (!beginLoadingMore(key)) return
+    try {
+        val more = engine(key.accountId) { it.loadMore(key.accountId, key.mailbox, next) } ?: return
+        reached(key.accountId)
+        val known = _state.value.listings[key]?.threads.orEmpty().map { it.id }.toSet()
+        val added = keepingOutLeft(more.threads.filter { it.id !in known }, key, fresh = false)
+        updateListing(key) { current ->
+            val listed = current.threads.map { it.id }.toSet()
+            current.copy(
+                threads = current.threads + added.filter { it.id !in listed },
+                nextPage = more.nextPage,
+                isLoadingMore = false,
+            )
+        }
+        askAttachmentFlags(key)
+    } finally {
+        updateListingIfPresent(key) { it.copy(isLoadingMore = false) }
     }
-    reached(key.accountId)
-    val known = _state.value.listings[key]?.threads.orEmpty().map { it.id }.toSet()
-    val added = keepingOutLeft(more.threads.filter { it.id !in known }, key, fresh = false)
-    updateListing(key) { current ->
-        val listed = current.threads.map { it.id }.toSet()
-        current.copy(
-            threads = current.threads + added.filter { it.id !in listed },
-            nextPage = more.nextPage,
-            isLoadingMore = false,
-        )
-    }
-    askAttachmentFlags(key)
 }
 
 /** An account's mailboxes as last fetched. Disk. */
@@ -226,3 +227,41 @@ internal fun AppState.withCounts(accountId: String, counts: List<LabelCount>): A
 /** Changes the listing at [key] (an empty one when there is none yet). */
 internal fun AppModel.updateListing(key: ListingKey, change: (Listing) -> Listing) =
     _state.update { state -> state.copy(listings = state.listings + (key to change(state.listings[key] ?: Listing()))) }
+
+/** Changes the listing at [key] when it is still present (a removed account's is not put back). */
+internal fun AppModel.updateListingIfPresent(key: ListingKey, change: (Listing) -> Listing) =
+    _state.update { state ->
+        val listing = state.listings[key] ?: return@update state
+        val updated = change(listing)
+        if (updated == listing) state else state.copy(listings = state.listings + (key to updated))
+    }
+
+/** Marks [key] refreshing if no refresh is already running. */
+internal fun AppModel.beginRefreshing(key: ListingKey): Boolean {
+    var claimed = false
+    _state.update { state ->
+        val listing = state.listings[key] ?: Listing()
+        if (listing.isRefreshing) {
+            claimed = false
+            return@update state
+        }
+        claimed = true
+        state.copy(listings = state.listings + (key to listing.copy(isRefreshing = true)))
+    }
+    return claimed
+}
+
+/** Marks [key] loading more if it is present and not already loading more. */
+internal fun AppModel.beginLoadingMore(key: ListingKey): Boolean {
+    var claimed = false
+    _state.update { state ->
+        val listing = state.listings[key]
+        if (listing == null || listing.isLoadingMore) {
+            claimed = false
+            return@update state
+        }
+        claimed = true
+        state.copy(listings = state.listings + (key to listing.copy(isLoadingMore = true)))
+    }
+    return claimed
+}
