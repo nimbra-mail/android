@@ -68,6 +68,14 @@ Things review checks on every UI change:
 A bug that happens sometimes usually means two pieces of code disagree about who owns the state. Prefer the change
 that removes code. A large change to save a little isn't worth it.
 
+### Every setting is in the backup
+
+Every setting a person can change in Settings travels in Settings › Backup. The engine's `Preferences` are in its
+backup already. A setting the app keeps itself (`DeviceSettings`, or another store of its own) goes in `PhoneSettings`,
+next to `DeviceSettings`, which writes it under the backup's `app.android` and checks it on import, with a test in
+`PhoneSettingsBackupTest`. One left out on purpose says so in `PhoneSettings`' comment, with the reason. Never put a
+secret in it.
+
 ### It's fast
 
 Don't add work to launch or to the main thread, and keep views cheap to redraw. Anything cached has to stay correct.

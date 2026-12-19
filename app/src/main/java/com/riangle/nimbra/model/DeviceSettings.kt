@@ -2,14 +2,27 @@ package com.riangle.nimbra.model
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.riangle.nimbra.background.NotificationButton
 import com.riangle.nimbra.background.UsageCounts
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.design.ThemeColors
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
+import kotlinx.serialization.json.putJsonObject
 
 /**
  * What the app keeps on this phone beside the engine's preferences (iOS: its `@AppStorage`
  * keys): the theme and its colors, the swipe actions, Inbox type and Inbox zero's look, the Contacts switch, Anonymous usage counts, where the
  * inbox was left (an account id and a category), and which accounts' inboxes were listed once. Nothing about mail. [preferences] null keeps it all in memory (the tests and previews).
+ *
+ * Every setting a person changes in Settings goes in Settings › Backup too: a new one here is
+ * added to [PhoneSettings] (and its test), or left out there with the reason.
  */
 class DeviceSettings(
     private val preferences: SharedPreferences? = null,
@@ -112,9 +125,9 @@ class DeviceSettings(
     }
 
     companion object {
-        private const val APPEARANCE = "appearance"
-        private const val THEME_COLORS = "themeColors"
-        private const val CONTACTS = "contacts"
+        internal const val APPEARANCE = "appearance"
+        internal const val THEME_COLORS = "themeColors"
+        internal const val CONTACTS = "contacts"
         /** iOS's `@AppStorage` key. */
         private const val INBOX_TYPE = "InboxType"
         private const val ZERO_LOOK = "InboxZeroLook"
@@ -131,5 +144,115 @@ class DeviceSettings(
             preferences = context.getSharedPreferences(if (demo) "settings-demo" else "settings", Context.MODE_PRIVATE),
             usage = context.getSharedPreferences("usage", Context.MODE_PRIVATE),
         )
+    }
+}
+
+/**
+ * The settings this phone keeps itself ([DeviceSettings], and the notification choices in
+ * `NotificationStore`), as Settings › Backup carries them: the object under the backup's
+ * `app.android` (core's `Backup.app`, each app's own part, kept by the engine as written and
+ * read only by that app). The engine's own `Preferences` travel in the backup itself.
+ *
+ * Each value is kept as it is stored on this phone. Nothing secret and nothing about mail:
+ * choices, and the addresses of accounts the backup already names.
+ *
+ * Left out on purpose, as they are not settings but what the app remembers: where the inbox
+ * was left (`place.*`) and which inboxes were listed once (`loadedOnce.*`), which only mean
+ * something for this phone's accounts and run; the notifications' cursors, the scheduled
+ * returns and whether Ask or Android's prompt was shown; the label folds; the day of the last
+ * open counted; and what Snooze remembers from its last use (Only if nobody replies and the
+ * time last picked), which the snooze sheet sets on every use rather than Settings.
+ */
+data class PhoneSettings(
+    val appearance: Appearance,
+    val themeColors: ThemeColors,
+    val swipes: Swipes,
+    val inboxType: InboxType,
+    val zeroLook: ZeroLook,
+    val accountColors: Boolean,
+    /**
+     * Settings › Privacy & Security › Contacts. Imported on, it goes through the switch's own
+     * way: Android is asked when it never was, and it stays off when access is refused.
+     */
+    val contacts: Boolean,
+    val usageCounts: Boolean,
+    /** Settings › Notifications › Notification buttons. */
+    val notificationButtons: List<NotificationButton>,
+    /**
+     * Settings › Notifications, each account's switch, by its address in lower case: account
+     * ids are this phone's own, the address is what another phone knows it by.
+     */
+    val notifies: Map<String, Boolean>,
+) {
+    /** The `app.android` object. */
+    fun encoded(): JsonObject = buildJsonObject {
+        put(Key.APPEARANCE, appearance.name)
+        put(Key.THEME_COLORS, themeColors.key)
+        put(Key.INBOX_TYPE, inboxType.key)
+        put(Key.INBOX_ZERO, zeroLook.key)
+        put(Key.ACCOUNT_COLORS, accountColors)
+        putJsonObject(Key.SWIPES) {
+            put(Key.SWIPE_RIGHT, swipes.right.key)
+            put(Key.SWIPE_LEFT, swipes.left.key)
+            put(Key.SWIPE_LEFT_FULL, swipes.leftFull.key)
+        }
+        put(Key.CONTACTS, contacts)
+        put(Key.USAGE_COUNTS, usageCounts)
+        putJsonArray(Key.NOTIFICATION_BUTTONS) { notificationButtons.forEach { add(JsonPrimitive(it.saved)) } }
+        putJsonObject(Key.NOTIFIES) { notifies.toSortedMap().forEach { (address, on) -> put(address, on) } }
+    }
+
+    /**
+     * These settings with each one [backup] (an `app.android` object) holds in its place. A
+     * value missing, of the wrong type or unknown to this version (a later one's) leaves the
+     * setting as it is. An account's switch is taken only for an account this phone has.
+     */
+    fun updated(backup: JsonObject): PhoneSettings {
+        val swiped = backup[Key.SWIPES] as? JsonObject
+        fun swipe(key: String, current: SwipeChoice) = SwipeChoice.of(swiped?.text(key)) ?: current
+        val notifiesNow = (backup[Key.NOTIFIES] as? JsonObject)
+            ?.let { kept -> notifies.mapValues { (address, on) -> kept.flag(address) ?: on } }
+        return PhoneSettings(
+            appearance = backup.text(Key.APPEARANCE)?.let { name -> Appearance.entries.firstOrNull { it.name == name } } ?: appearance,
+            themeColors = backup.text(Key.THEME_COLORS)?.let { key -> ThemeColors.entries.firstOrNull { it.key == key } } ?: themeColors,
+            swipes = Swipes(swipe(Key.SWIPE_RIGHT, swipes.right), swipe(Key.SWIPE_LEFT, swipes.left), swipe(Key.SWIPE_LEFT_FULL, swipes.leftFull)),
+            inboxType = backup.text(Key.INBOX_TYPE)?.let { key -> InboxType.entries.firstOrNull { it.key == key } } ?: inboxType,
+            zeroLook = backup.text(Key.INBOX_ZERO)?.let { key -> ZeroLook.entries.firstOrNull { it.key == key } } ?: zeroLook,
+            accountColors = backup.flag(Key.ACCOUNT_COLORS) ?: accountColors,
+            contacts = backup.flag(Key.CONTACTS) ?: contacts,
+            usageCounts = backup.flag(Key.USAGE_COUNTS) ?: usageCounts,
+            notificationButtons = buttons(backup[Key.NOTIFICATION_BUTTONS]) ?: notificationButtons,
+            notifies = notifiesNow ?: notifies,
+        )
+    }
+
+    /** The keys of `app.android`: a file format, so never renamed. Those shared with [DeviceSettings] are its own. */
+    object Key {
+        const val APPEARANCE = DeviceSettings.APPEARANCE
+        const val THEME_COLORS = DeviceSettings.THEME_COLORS
+        const val INBOX_TYPE = "inboxType"
+        const val INBOX_ZERO = "inboxZero"
+        const val ACCOUNT_COLORS = "accountColors"
+        const val SWIPES = "swipes"
+        const val SWIPE_RIGHT = "right"
+        const val SWIPE_LEFT = "left"
+        const val SWIPE_LEFT_FULL = "leftFull"
+        const val CONTACTS = DeviceSettings.CONTACTS
+        const val USAGE_COUNTS = UsageCounts.ON_KEY
+        const val NOTIFICATION_BUTTONS = "notificationButtons"
+        const val NOTIFIES = "notifies"
+    }
+
+    private companion object {
+        fun JsonObject.text(key: String): String? = (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.content
+
+        fun JsonObject.flag(key: String): Boolean? = (this[key] as? JsonPrimitive)?.takeIf { !it.isString }?.booleanOrNull
+
+        /** A list of buttons, each one this version knows; null for anything else. */
+        fun buttons(element: JsonElement?): List<NotificationButton>? {
+            val names = (element as? JsonArray)?.map { (it as? JsonPrimitive)?.takeIf { name -> name.isString }?.content ?: return null } ?: return null
+            if (names.any { name -> NotificationButton.entries.none { it.saved == name } }) return null
+            return NotificationButton.saved(names)
+        }
     }
 }

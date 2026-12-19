@@ -1,15 +1,19 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.R
+import com.riangle.nimbra.background.NotificationButton
 import com.riangle.nimbra.core.BackupReview
 import com.riangle.nimbra.engine.MailError
 import java.io.InputStream
 import kotlinx.coroutines.flow.update
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
 
 // Settings › Backup, as the Mac's (iOS: AppModel+Backup.swift): Export writes the engine's
 // backup file, Import reads one (this app's, an iPhone's or a Mac's), says what it would do,
 // and does it once confirmed. The file is untrusted: it is read up to the engine's limit only,
-// and the engine checks every value.
+// and the engine checks every value. The settings this phone keeps itself ride in the same
+// file under `app.android` ([PhoneSettings]), checked here one by one.
 
 /** A settings backup made for the system's file picker: the engine's bytes (JSON, with no password, token or mail) and the name it is offered under. */
 class SettingsBackup(val bytes: ByteArray, val name: String)
@@ -29,10 +33,10 @@ const val BACKUP_MAX_BYTES = 8 * 1024 * 1024
 /** The name a backup is offered under ("Nimbra Settings.json"); empty until the engine is open. */
 fun AppModel.settingsBackupFileName(): String = host?.functions?.settingsBackupFileName().orEmpty()
 
-/** The backup's bytes and name, or null (the alert says why). Memory only. */
+/** The backup's bytes and name, or null (the alert says why): the engine's, with this phone's own settings. Memory only. */
 suspend fun AppModel.makeSettingsBackup(): SettingsBackup? = backingUp {
     val bytes = engine(null, report = true) { it.exportSettings() } ?: return@backingUp null
-    SettingsBackup(bytes, settingsBackupFileName())
+    SettingsBackup(withPhoneSettings(bytes, phoneSettings()), settingsBackupFileName())
 }
 
 /**
@@ -62,9 +66,79 @@ suspend fun AppModel.importSettingsBackup(pending: PendingBackupImport): BackupR
         if (account.email.lowercase() in added) _state.update { it.copy(signedOut = it.signedOut + account.id) }
         loadSignatures(account.id)
     }
+    loadNotificationSettings()
+    phoneSettingsIn(pending.bytes)?.let { applyPhoneSettings(phoneSettings().updated(it)) }
     if (_state.value.accountId != null) showInbox()
     done
 }
+
+/** What this phone keeps itself, as it is now ([PhoneSettings]). */
+internal fun AppModel.phoneSettings(): PhoneSettings {
+    val muted = upkeep.store.muted
+    return PhoneSettings(
+        appearance = device.settings.appearance,
+        themeColors = device.settings.themeColors,
+        swipes = device.settings.swipes,
+        inboxType = device.settings.inboxType,
+        zeroLook = device.settings.zeroLook,
+        accountColors = device.settings.accountColors,
+        contacts = device.settings.contactsOn,
+        usageCounts = device.settings.usageCounts,
+        notificationButtons = upkeep.store.buttons,
+        notifies = _state.value.accounts.associate { it.email.lowercase() to (it.id !in muted) },
+    )
+}
+
+/**
+ * Puts [settings] in place through Settings' own setters, so each takes effect at once as if
+ * changed there. Only what differs is set: the Contacts switch, turned on, may ask Android.
+ */
+internal fun AppModel.applyPhoneSettings(settings: PhoneSettings) {
+    val now = phoneSettings()
+    if (settings.appearance != now.appearance) setAppearance(settings.appearance)
+    if (settings.themeColors != now.themeColors) setThemeColors(settings.themeColors)
+    if (settings.swipes != now.swipes) setSwipes(settings.swipes)
+    if (settings.inboxType != now.inboxType) setInboxType(settings.inboxType)
+    if (settings.zeroLook != now.zeroLook) setZeroLook(settings.zeroLook)
+    if (settings.accountColors != now.accountColors) setAccountColors(settings.accountColors)
+    if (settings.usageCounts != now.usageCounts) setUsageCounts(settings.usageCounts)
+    for (button in NotificationButton.entries) {
+        val on = button in settings.notificationButtons
+        if (on != (button in now.notificationButtons)) setNotificationButton(button, on)
+    }
+    for (account in _state.value.accounts) {
+        val notifies = settings.notifies[account.email.lowercase()] ?: continue
+        if (notifies != now.notifies[account.email.lowercase()]) setNotifies(notifies, account.id)
+    }
+    if (settings.contacts != now.contacts) setSystemContactsOn(settings.contacts)
+}
+
+/** The backup's JSON, written back as the engine wrote it, with [settings] as `app.android`. */
+private val backupJson = Json { prettyPrint = true }
+
+/**
+ * The engine's backup [bytes] with [settings] under `app.android`, the other apps' parts kept
+ * as they are. Bytes that are not a JSON object (never the engine's) go out as they came.
+ */
+internal fun withPhoneSettings(bytes: ByteArray, settings: PhoneSettings): ByteArray {
+    val backup = runCatching { Json.parseToJsonElement(bytes.decodeToString()) as? JsonObject }.getOrNull() ?: return bytes
+    val app = backup[APP] as? JsonObject ?: JsonObject(emptyMap())
+    val written = JsonObject(backup + (APP to JsonObject(app + (ANDROID to settings.encoded()))))
+    return backupJson.encodeToString(JsonObject.serializer(), written).encodeToByteArray()
+}
+
+/**
+ * This phone's settings in a backup's [bytes] (`app.android`), or null: a backup from the Mac
+ * or an iPhone has none, and the other apps' parts are never read.
+ */
+internal fun phoneSettingsIn(bytes: ByteArray): JsonObject? = runCatching {
+    val backup = Json.parseToJsonElement(bytes.decodeToString()) as? JsonObject
+    (backup?.get(APP) as? JsonObject)?.get(ANDROID) as? JsonObject
+}.getOrNull()
+
+/** The backup's part for each app's own settings (core's `Backup.app`), and this app's key in it. */
+private const val APP = "app"
+private const val ANDROID = "android"
 
 /** Runs one backup step at a time (`isBackingUp`); null while another is under way. */
 private suspend fun <T> AppModel.backingUp(work: suspend () -> T?): T? {
