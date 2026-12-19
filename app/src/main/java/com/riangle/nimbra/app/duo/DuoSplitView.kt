@@ -171,7 +171,7 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
 
     Box(Modifier.fillMaxSize().background(colors.bgList)) {
         if (isInboxZero) {
-            InboxZeroView(layout = if (posture == DuoPosture.Landscape) InboxZeroLayout.DuoLandscape(listWidth.value) else InboxZeroLayout.DuoPortrait)
+            InboxZeroView(state.zeroLook, layout = if (posture == DuoPosture.Landscape) InboxZeroLayout.DuoLandscape(listWidth.value) else InboxZeroLayout.DuoPortrait)
         }
         if (!showsList) {
             // The thread alone: its text in a 560 dp column centred on the screen.

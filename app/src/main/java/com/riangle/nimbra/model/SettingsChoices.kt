@@ -52,3 +52,18 @@ enum class FoldersChoice {
         fun of(allFolders: Boolean): FoldersChoice = if (allFolders) AllFolders else Inbox
     }
 }
+
+/**
+ * What Inbox zero shows (Settings › Appearance › Inbox Zero), as on the Mac (`ZeroLook`): the
+ * sun or the moon where the clock puts it, or the Classic "Inbox zero." headline in the serif
+ * under the starry sky, with the line of the day in its italic. Kept on this phone.
+ */
+enum class ZeroLook(val key: String) {
+    SunAndMoon("daylight"),
+    Classic("classic");
+
+    companion object {
+        /** The look kept as [key]; the sun and the moon for nothing kept or a value this version does not know. */
+        fun of(key: String?): ZeroLook = entries.firstOrNull { it.key == key } ?: SunAndMoon
+    }
+}

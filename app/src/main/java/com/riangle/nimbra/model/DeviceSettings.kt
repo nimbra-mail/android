@@ -8,7 +8,7 @@ import com.riangle.nimbra.design.ThemeColors
 
 /**
  * What the app keeps on this phone beside the engine's preferences (iOS: its `@AppStorage`
- * keys): the theme and its colors, the swipe actions and Inbox type, the Contacts switch, Anonymous usage counts, where the
+ * keys): the theme and its colors, the swipe actions, Inbox type and Inbox zero's look, the Contacts switch, Anonymous usage counts, where the
  * inbox was left (an account id and a category), and which accounts' inboxes were listed once. Nothing about mail. [preferences] null keeps it all in memory (the tests and previews).
  */
 class DeviceSettings(
@@ -39,6 +39,11 @@ class DeviceSettings(
     var inboxType: InboxType
         get() = InboxType.of(string(INBOX_TYPE))
         set(value) = put(preferences, INBOX_TYPE, value.key)
+
+    /** Settings › Appearance › Inbox Zero: the sun and the moon, or Classic. */
+    var zeroLook: ZeroLook
+        get() = ZeroLook.of(string(ZERO_LOOK))
+        set(value) = put(preferences, ZERO_LOOK, value.key)
 
     /**
      * Settings › Appearance › Account colors: a bar in its account's colour at the left of
@@ -112,6 +117,7 @@ class DeviceSettings(
         private const val CONTACTS = "contacts"
         /** iOS's `@AppStorage` key. */
         private const val INBOX_TYPE = "InboxType"
+        private const val ZERO_LOOK = "InboxZeroLook"
         /** iOS's `@AppStorage` key. */
         private const val ACCOUNT_COLORS = "AccountColors"
         private const val PLACE_ACCOUNT = "place.account"

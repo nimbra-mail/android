@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="inbox_zero_title">Inbox Zero.</string>
+    <string name="inbox_zero_title_word">Zero.</string>
     <string-array name="daily_lines">
         <item>Nejlepší nápady málokdy přijdou e-mailem.</item>
         <item>Podívej se na oblohu. Na něčem tam pracuje.</item>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="inbox_zero_title">Gelen kutusu sıfır.</string>
+    <string name="inbox_zero_title_word">sıfır.</string>
     <string-array name="daily_lines">
         <item>En iyi fikirler nadiren e-postayla gelir.</item>
         <item>Gidip gökyüzüne bakın. Bir şeyler hazırlıyor.</item>

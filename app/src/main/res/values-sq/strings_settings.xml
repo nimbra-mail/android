@@ -120,6 +120,9 @@
     <string name="theme_footnote">Sistemi ndjek telefonin tuaj.</string>
     <string name="colors_header">NGJYRAT</string>
     <string name="colors_footnote">Secila vjen në version të çelët dhe të errët, sipas Temës.</string>
+    <string name="inbox_zero_header">INBOX ZERO</string>
+    <string name="inbox_zero_sun_and_moon">Dielli dhe hëna</string>
+    <string name="inbox_zero_classic">Klasik</string>
     <string name="layout_header">FAQOSJA</string>
     <string name="mail_text_size">Madhësia e tekstit të postës</string>
     <string name="newest_message_first">Mesazhi më i ri i pari</string>

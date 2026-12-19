@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 07 · Inbox zero (iOS: InboxZeroView): the line under the sun or the moon, one for each day of a year, in the Mac order (iOS: DailyLine). A quote ends with its author after the closing quotation mark. -->
+    <!-- 07 · Inbox zero (iOS: InboxZeroView): Classic's headline, its last word set in italic. -->
+    <string name="inbox_zero_title">Inbox zero.</string>
+    <string name="inbox_zero_title_word">zero.</string>
+    <!-- The line under the sun and the moon or Classic's headline, one for each day of a year, in the Mac order (iOS: DailyLine). A quote ends with its author after the closing quotation mark. -->
     <string-array name="daily_lines">
         <item>The best ideas rarely arrive by email.</item>
         <item>Go look at the sky. It’s been working on something.</item>

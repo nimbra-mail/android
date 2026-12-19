@@ -120,6 +120,9 @@
     <string name="theme_footnote">System følger din telefon.</string>
     <string name="colors_header">FARVER</string>
     <string name="colors_footnote">Hver findes i lys og mørk, som Tema vælger.</string>
+    <string name="inbox_zero_header">TOM INDBAKKE</string>
+    <string name="inbox_zero_sun_and_moon">Sol og måne</string>
+    <string name="inbox_zero_classic">Klassisk</string>
     <string name="layout_header">LAYOUT</string>
     <string name="mail_text_size">Tekststørrelse i mail</string>
     <string name="newest_message_first">Nyeste besked først</string>

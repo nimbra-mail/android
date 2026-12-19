@@ -120,6 +120,9 @@
     <string name="theme_footnote">Systeem volgt je telefoon.</string>
     <string name="colors_header">KLEUREN</string>
     <string name="colors_footnote">Elk in licht en donker, zoals Thema kiest.</string>
+    <string name="inbox_zero_header">INBOX ZERO</string>
+    <string name="inbox_zero_sun_and_moon">Zon en maan</string>
+    <string name="inbox_zero_classic">Klassiek</string>
     <string name="layout_header">INDELING</string>
     <string name="mail_text_size">Tekstgrootte van e-mail</string>
     <string name="newest_message_first">Nieuwste bericht eerst</string>

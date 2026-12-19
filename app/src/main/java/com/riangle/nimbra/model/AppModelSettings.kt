@@ -185,6 +185,12 @@ fun AppModel.setInboxType(type: InboxType) {
     _state.update { it.copy(inboxType = type) }
 }
 
+/** Settings › Appearance › Inbox Zero, kept on this phone. */
+fun AppModel.setZeroLook(look: ZeroLook) {
+    device.settings.zeroLook = look
+    _state.update { it.copy(zeroLook = look) }
+}
+
 /** Settings › Appearance › Account colors, kept on this phone. */
 fun AppModel.setAccountColors(on: Boolean) {
     device.settings.accountColors = on

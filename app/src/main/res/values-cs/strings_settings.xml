@@ -120,6 +120,9 @@
     <string name="theme_footnote">Systém se řídí tvým telefonem.</string>
     <string name="colors_header">BARVY</string>
     <string name="colors_footnote">Každá má světlou i tmavou verzi podle zvoleného motivu.</string>
+    <string name="inbox_zero_header">INBOX ZERO</string>
+    <string name="inbox_zero_sun_and_moon">Slunce a měsíc</string>
+    <string name="inbox_zero_classic">Klasický</string>
     <string name="layout_header">ROZVRŽENÍ</string>
     <string name="mail_text_size">Velikost textu pošty</string>
     <string name="newest_message_first">Nejnovější zpráva nahoře</string>

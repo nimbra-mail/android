@@ -5,6 +5,7 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 ## [Unreleased]
 
 ### New
+- **Classic Inbox zero is back, as a choice.** Settings › Appearance › Inbox Zero now lets you pick between the sun and the moon and Classic: the big "Inbox zero." headline in Instrument Serif under the starry sky, with the line of the day in its italic. Thanks, [jab098](https://github.com/jab098), for the idea.
 - **Reply all on a tablet's thread bar.** When the latest message has others to answer, Reply all sits beside Reply at the top of a conversation on a tablet, as on the Mac and the iPad, and More and the `a` key no longer offer it where it would reach no one Reply does not.
 - **Account colors.** A new switch in Settings › Appearance, with more than one account, runs a thin bar in each account's color down the left of its emails in All inboxes and in the mailboxes of every account, so you can tell them apart at a glance, as on the Mac. An account without a color of its own gets one no other account uses. Thanks, [wbonis](https://github.com/wbonis).
 - **Nimbra speaks 25 languages, the same as on the Mac:** English, Albanian, Chinese (Simplified and Traditional), Czech, Danish, Dutch, Finnish, French, German, Greek, Hungarian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil and Portugal), Romanian, Russian, Spanish, Swedish, Turkish and Ukrainian. Nimbra follows your phone's language when it is one of them, or pick one in Settings › Apps › Nimbra › Language (Android 13 and later). Dates and counts follow the language too.

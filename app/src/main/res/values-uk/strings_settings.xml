@@ -120,6 +120,9 @@
     <string name="theme_footnote">«Системна» відповідає налаштуванням телефону.</string>
     <string name="colors_header">КОЛЬОРИ</string>
     <string name="colors_footnote">Кожен має світлий і темний варіанти, як вибирає тема.</string>
+    <string name="inbox_zero_header">INBOX ZERO</string>
+    <string name="inbox_zero_sun_and_moon">Сонце й місяць</string>
+    <string name="inbox_zero_classic">Класичний</string>
     <string name="layout_header">МАКЕТ</string>
     <string name="mail_text_size">Розмір тексту листів</string>
     <string name="newest_message_first">Спершу найновіший лист</string>

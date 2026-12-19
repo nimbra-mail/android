@@ -120,6 +120,9 @@
     <string name="theme_footnote">시스템은 휴대전화 설정을 따릅니다.</string>
     <string name="colors_header">색상</string>
     <string name="colors_footnote">각 색상은 테마에 따라 라이트와 다크로 표시됩니다.</string>
+    <string name="inbox_zero_header">받은 편지함 비움</string>
+    <string name="inbox_zero_sun_and_moon">해와 달</string>
+    <string name="inbox_zero_classic">클래식</string>
     <string name="layout_header">레이아웃</string>
     <string name="mail_text_size">메일 텍스트 크기</string>
     <string name="newest_message_first">최신 메시지 먼저</string>

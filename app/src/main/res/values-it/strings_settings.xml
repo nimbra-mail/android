@@ -120,6 +120,9 @@
     <string name="theme_footnote">Sistema segue il tuo telefono.</string>
     <string name="colors_header">COLORI</string>
     <string name="colors_footnote">Ognuno è disponibile chiaro e scuro, secondo il tema.</string>
+    <string name="inbox_zero_header">INBOX ZERO</string>
+    <string name="inbox_zero_sun_and_moon">Sole e luna</string>
+    <string name="inbox_zero_classic">Classico</string>
     <string name="layout_header">LAYOUT</string>
     <string name="mail_text_size">Dimensione testo email</string>
     <string name="newest_message_first">Prima il messaggio più recente</string>

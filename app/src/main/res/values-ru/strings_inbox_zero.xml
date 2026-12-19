@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="inbox_zero_title">Во входящих пусто.</string>
+    <string name="inbox_zero_title_word">пусто.</string>
     <string-array name="daily_lines">
         <item>Лучшие идеи редко приходят по почте.</item>
         <item>Посмотрите на небо. Оно над чем-то работает.</item>

@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.Composable
@@ -18,11 +19,13 @@ import com.riangle.nimbra.design.ListRowChevron
 import com.riangle.nimbra.design.ListRowValue
 import com.riangle.nimbra.design.MenuRow
 import com.riangle.nimbra.design.NimbraIcon
+import com.riangle.nimbra.design.PictureTile
 import com.riangle.nimbra.design.SegmentedControl
 import com.riangle.nimbra.design.SheetLeading
 import com.riangle.nimbra.design.ThemeColors
 import com.riangle.nimbra.design.ThemeTile
 import com.riangle.nimbra.design.ToggleRow
+import com.riangle.nimbra.features.inboxzero.InboxZeroPicture
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.Appearance
@@ -31,15 +34,17 @@ import com.riangle.nimbra.model.setAppearance
 import com.riangle.nimbra.model.InboxType
 import com.riangle.nimbra.model.setInboxType
 import com.riangle.nimbra.model.setPreference
+import com.riangle.nimbra.model.ZeroLook
+import com.riangle.nimbra.model.setZeroLook
 import com.riangle.nimbra.model.setThemeColors
 import com.riangle.nimbra.model.standardPreferences
 
 /**
  * 08 · Settings · Appearance (iOS: AppearanceSettingsView): the theme (the phone's, light or
- * dark, for the whole app) and its colors, the layout (the size of mail text, Inbox type, the
- * order of a conversation, the subject's line in a list, account colors, senders' pictures)
- * and how mail is shown: its original formatting, dark emails, remote images, and when a
- * thread counts as read.
+ * dark, for the whole app) and its colors, what Inbox zero shows (the sun and the moon, or
+ * Classic), the layout (the size of mail text, Inbox type, the order of a conversation, the
+ * subject's line in a list, account colors, senders' pictures) and how mail is shown: its
+ * original formatting, dark emails, remote images, and when a thread counts as read.
  */
 @Composable
 fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPage) -> Unit, onBack: () -> Unit) {
@@ -71,6 +76,15 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
             }
         }
         GroupFootnote(stringResource(R.string.colors_footnote))
+
+        SettingsHeader(stringResource(R.string.inbox_zero_header))
+        Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            for (look in ZeroLook.entries) {
+                PictureTile(stringResource(look.label), isSelected = look == state.zeroLook, onClick = { model.setZeroLook(look) }, modifier = Modifier.weight(1f)) {
+                    InboxZeroPicture(look, Modifier.weight(1f).fillMaxHeight())
+                }
+            }
+        }
 
         SettingsHeader(stringResource(R.string.layout_header))
         GroupCard {

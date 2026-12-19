@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="inbox_zero_title">받은 편지함 제로.</string>
+    <string name="inbox_zero_title_word">제로.</string>
     <string-array name="daily_lines">
         <item>가장 좋은 아이디어는 좀처럼 이메일로 오지 않아요.</item>
         <item>하늘을 올려다보세요. 무언가를 만들고 있었어요.</item>
