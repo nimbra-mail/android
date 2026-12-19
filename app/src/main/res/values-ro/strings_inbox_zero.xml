@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="inbox_zero_title">Inbox zero.</string>
-    <string name="inbox_zero_title_word">zero.</string>
     <string-array name="daily_lines">
         <item>Cele mai bune idei rareori sosesc pe e-mail.</item>
         <item>Priviți cerul. Lucrează la ceva.</item>

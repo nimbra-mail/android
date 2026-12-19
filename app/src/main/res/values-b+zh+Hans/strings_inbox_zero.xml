@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="inbox_zero_title">收件箱清零。</string>
-    <string name="inbox_zero_title_word">清零。</string>
     <string-array name="daily_lines">
         <item>最好的点子，很少通过邮件到来。</item>
         <item>去看看天空吧。它一直在酝酿些什么。</item>

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="inbox_zero_title">受信ボックスゼロ。</string>
-    <string name="inbox_zero_title_word">ゼロ。</string>
     <string-array name="daily_lines">
         <item>最高のアイデアは、めったにメールでは届きません。</item>
         <item>空を見に行きましょう。何かを準備しているようです。</item>

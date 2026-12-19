@@ -27,10 +27,11 @@ import androidx.compose.runtime.withFrameNanos
  * and the artwork's stars glinting one at a time, drawn over the aurora at [artwork] (its
  * frame on screen, in px). Still with animations off, and started over each time the app is
  * back in front, as the Mac rests its sky while the window is not in front. Its light is the
- * artwork's own white, as on iOS.
+ * artwork's own white, as on iOS. [night]: how much of the night shows ([Daylight.stars]); the
+ * stars glint less as the sun climbs.
  */
 @Composable
-fun NightSky(artwork: Rect, modifier: Modifier = Modifier) {
+fun NightSky(artwork: Rect, modifier: Modifier = Modifier, night: Float = 1f) {
     val still = rememberAnimationsOff()
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val resumed = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
@@ -45,7 +46,7 @@ fun NightSky(artwork: Rect, modifier: Modifier = Modifier) {
     Canvas(modifier.clearAndSetSemantics {}) {
         if (still) return@Canvas
         val now = time.doubleValue
-        drawGlints(sky, now, artwork)
+        drawGlints(sky, now, artwork, night)
         drawFall(sky, now, artwork)
     }
 }
@@ -75,11 +76,12 @@ private fun DrawScope.drawFall(sky: Sky, time: Double, artwork: Rect) {
     drawCircle(Color.White.copy(alpha = opacity), radius = 2.5.dp.toPx(), center = head)
 }
 
-private fun DrawScope.drawGlints(sky: Sky, time: Double, artwork: Rect) {
+private fun DrawScope.drawGlints(sky: Sky, time: Double, artwork: Rect, night: Float) {
+    if (night <= 0f) return
     for (glint in sky.glints(time)) {
         val (x, y) = Sky.stars[glint.star]
         val center = Offset(artwork.left + (x * artwork.width).toFloat(), artwork.top + (y * artwork.height).toFloat())
-        val strength = glint.strength.toFloat()
+        val strength = glint.strength.toFloat() * night
         // A soft halo, and a four-pointed sparkle across it.
         val halo = 3.5.dp.toPx() * strength
         if (halo > 0f) {

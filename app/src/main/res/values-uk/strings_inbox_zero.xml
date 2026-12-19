@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="inbox_zero_title">У «Вхідних» порожньо.</string>
-    <string name="inbox_zero_title_word">порожньо.</string>
     <string-array name="daily_lines">
         <item>Найкращі ідеї рідко приходять поштою.</item>
         <item>Погляньте на небо. Воно над чимось працює.</item>

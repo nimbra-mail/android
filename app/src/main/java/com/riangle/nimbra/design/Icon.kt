@@ -30,6 +30,7 @@ enum class NimbraIcon(@DrawableRes val drawable: Int) {
     Clock(R.drawable.ic_clock),
     Compose(R.drawable.ic_compose),
     Copy(R.drawable.ic_copy),
+    Crescent(R.drawable.ic_crescent),
     Done(R.drawable.ic_done),
     Down(R.drawable.ic_down),
     Draft(R.drawable.ic_draft),

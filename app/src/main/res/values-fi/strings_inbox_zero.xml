@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="inbox_zero_title">Inbox Zero.</string>
-    <string name="inbox_zero_title_word">Zero.</string>
     <string-array name="daily_lines">
         <item>Parhaat ideat tulevat harvoin sähköpostilla.</item>
         <item>Käy katsomassa taivasta. Se on puuhannut jotain.</item>

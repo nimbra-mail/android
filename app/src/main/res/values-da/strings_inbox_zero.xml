@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="inbox_zero_title">Tom indbakke.</string>
-    <string name="inbox_zero_title_word">indbakke.</string>
     <string-array name="daily_lines">
         <item>De bedste idéer kommer sjældent med mail.</item>
         <item>Gå ud og se på himlen. Den arbejder på noget.</item>

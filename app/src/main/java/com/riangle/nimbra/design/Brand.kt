@@ -39,6 +39,16 @@ object Brand {
 
     /** Microsoft's four squares. */
     val microsoft = listOf(Color(0xFFF25022), Color(0xFF7FBA00), Color(0xFF00A4EF), Color(0xFFFFB900))
+
+    /**
+     * The sun's and the moon's light over Inbox zero, as the Mac draws them (iOS:
+     * `DaylightColors.swift`): light, not theme colors, the same in every theme and mode. The
+     * sun's face goes warm white into amber.
+     */
+    val sunTop = Color(0xFFFFFAF0)
+    val sunBottom = Color(0xFFFFC27A)
+    val sunGlow = Color(0xFFFFC98A)
+    val moonGlow = Color(0xFFF3EEFF)
 }
 
 /** An avatar's colors, the same six the desktop and iOS apps use. */

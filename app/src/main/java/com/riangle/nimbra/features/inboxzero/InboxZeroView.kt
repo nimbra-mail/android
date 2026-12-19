@@ -11,11 +11,11 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,33 +28,29 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
+import java.time.LocalTime
+import kotlinx.coroutines.delay
 
 /**
- * 07 · Inbox zero (iOS: `InboxZeroView`): the serif headline, the aurora (the Figma frame's
- * own artwork: its glows and stars) rising from the bottom, a falling star now and then and
- * the stars glinting ([NightSky]), and the day's line over it ([DailyLine]). Laid out on the
- * whole screen as in the 402 × 874 frame (or the tablet's), and arriving as on the Mac: the
- * glow comes up, then the words settle into place (still with animations off).
+ * 07 · Inbox zero (iOS: `InboxZeroView`): the sun or the moon in the headline's place
+ * ([DaylightView]), as high as the time of day puts it, the aurora (the Figma frame's own
+ * artwork: its glows, and its stars, which fade as the sun climbs) rising from the bottom, a
+ * falling star now and then and the stars glinting ([NightSky]), and the day's line over it
+ * ([DailyLine]), in the date's small capitals. Laid out on the whole screen as in the 402 × 874
+ * frame (or the tablet's), and arriving as on the Mac: the glow comes up, the sun or the moon
+ * rises from the horizon, and the words settle into place (still with animations off).
  *
- * [pull]: how far the list over it is pulled down (pull to refresh); the headline comes down
- * with it, so the chips never reach it; the sky and the day's line stay. [leadingInset]: what
+ * [pull]: how far the list over it is pulled down (pull to refresh); the sun or the moon comes
+ * down with it, so the chips never reach it; the sky and the day's line stay. [leadingInset]: what
  * covers the screen's leading side (the tablet's sidebar); the words center on the rest.
  * [layout]: by the screen's size, or a foldable's open screen.
  */
@@ -72,6 +68,15 @@ fun InboxZeroView(
     val lines = stringArrayResource(R.array.daily_lines).toList()
     val day = remember(lines) { DailyLine.line(lines) }
     val density = LocalDensity.current
+    // Once a minute, the sun or the moon moves on.
+    val now by produceState(LocalTime.now()) {
+        while (true) {
+            delay(60_000L - LocalTime.now().second * 1000L)
+            value = LocalTime.now()
+        }
+    }
+    val (body, height) = Daylight.place(now)
+    val night = Daylight.stars(body, height).toFloat()
 
     BoxWithConstraints(modifier.fillMaxSize().background(colors.bgList)) {
         val place = Placement(maxWidth.value, maxHeight.value, leadingInset.value, layout)
@@ -85,6 +90,13 @@ fun InboxZeroView(
             contentScale = ContentScale.FillBounds,
             modifier = Modifier.at(place.aurora).graphicsLayer { alpha = arrived.value },
         )
+        // The artwork's stars, apart from its glow, so they can fade as the sun climbs.
+        Image(
+            painterResource(R.drawable.aurora_stars),
+            contentDescription = null,
+            contentScale = ContentScale.FillBounds,
+            modifier = Modifier.at(place.aurora).graphicsLayer { alpha = arrived.value * night },
+        )
         // The tablet's horizon: a hairline across the glow, brightest in the middle.
         place.horizon?.let { horizon ->
             Box(
@@ -93,32 +105,12 @@ fun InboxZeroView(
                     .background(Brush.horizontalGradient(listOf(Color.Transparent, colors.horizon, Color.Transparent))),
             )
         }
-        NightSky(aurora, Modifier.fillMaxSize().graphicsLayer { alpha = arrived.value })
-
-        val title = stringResource(R.string.inbox_zero_title)
-        val word = stringResource(R.string.inbox_zero_title_word)
-        BasicText(
-            text = buildAnnotatedString {
-                val at = title.lastIndexOf(word)
-                if (at < 0) {
-                    append(title)
-                } else {
-                    append(title.substring(0, at))
-                    withStyle(SpanStyle(fontStyle = FontStyle.Italic)) { append(word) }
-                    append(title.substring(at + word.length))
-                }
-            },
-            style = NimbraTextStyle.Display.style.copy(color = colors.textPrimary, textAlign = TextAlign.Center),
-            maxLines = 1,
-            autoSize = TextAutoSize.StepBased(minFontSize = (64 * 0.6f).sp, maxFontSize = 64.sp, stepSize = 1.sp),
-            modifier = Modifier
-                .centeredAt(place.centerX.dp, place.heroY.dp, place.textWidth?.dp)
-                .padding(horizontal = 20.dp)
-                .graphicsLayer {
-                    alpha = arrived.value
-                    translationY = (settle().dp + pull).toPx()
-                }
-                .semantics { heading() },
+        NightSky(aurora, Modifier.fillMaxSize().graphicsLayer { alpha = arrived.value }, night = night)
+        // The sun or the moon, where the headline was, rising from the horizon.
+        DaylightView(
+            body, height,
+            centerX = place.centerX.dp, highest = place.heroY.dp, horizon = place.horizonY.dp, pull = pull,
+            modifier = Modifier.fillMaxSize(),
         )
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -132,10 +124,11 @@ fun InboxZeroView(
                 }
                 .clearAndSetSemantics { contentDescription = listOfNotNull(day.line, day.author).joinToString("\n") },
         ) {
-            Text(day.line, style = NimbraTextStyle.Quote.style, color = colors.textSecondary, textAlign = TextAlign.Center)
+            // In the date's small capitals, as on the Mac.
+            Text(day.line.uppercase(), style = NimbraTextStyle.Overline.style, color = colors.textTertiary, textAlign = TextAlign.Center)
             day.author?.let { author ->
-                // A quote's author, set apart below it as on the Mac.
-                Text(author.uppercase(), style = NimbraTextStyle.Overline.style, color = colors.textTertiary, textAlign = TextAlign.Center)
+                // A quote's author, set apart below it, fainter.
+                Text(author.uppercase(), style = NimbraTextStyle.Overline.style, color = colors.textFaint, textAlign = TextAlign.Center)
             }
         }
     }
@@ -178,8 +171,11 @@ internal class Placement(width: Float, height: Float, leadingInset: Float = 0f, 
     val aurora: Rect
     val horizon: Rect?
     var centerX = leadingInset + (width - leadingInset) / 2
+    /** Where the sun or the moon sits at its highest (the headline's place). */
     val heroY: Float
     val lineY: Float
+    /** Where it rises from and sets: the tablet's horizon, or a little above the day's line (the phone's frame has no line for it). */
+    val horizonY: Float
     /** How wide the words may be (the foldable's list half); null: the screen's. */
     val textWidth: Float?
 
@@ -195,6 +191,7 @@ internal class Placement(width: Float, height: Float, leadingInset: Float = 0f, 
                 centerX = layout.listWidth / 2
                 heroY = height / 2 - 80
                 lineY = height / 2 - 10
+                horizonY = lineY - 32
             }
             layout == InboxZeroLayout.DuoPortrait -> {
                 // The headline 113 above the crease, the line 133 below it.
@@ -202,6 +199,8 @@ internal class Placement(width: Float, height: Float, leadingInset: Float = 0f, 
                 horizon = null
                 heroY = height / 2 - 113
                 lineY = height / 2 + 133
+                // Above the crease, not across it.
+                horizonY = height / 2 - 20
             }
             width < 700 -> {
                 // Its top 475.6 above the bottom, 10 left of center, as in the frame.
@@ -209,6 +208,7 @@ internal class Placement(width: Float, height: Float, leadingInset: Float = 0f, 
                 horizon = null
                 heroY = height * 295 / 874
                 lineY = height - 201
+                horizonY = lineY - 48
             }
             width > height -> {
                 // 1636.8 wide from 130 left of the screen, its glow's top 854 above the bottom.
@@ -216,6 +216,7 @@ internal class Placement(width: Float, height: Float, leadingInset: Float = 0f, 
                 heroY = height * 356 / 1032
                 horizon = Rect(0f, height - 151 * height / 1032, width, height - 151 * height / 1032 + 1.364f)
                 lineY = belowHorizon(horizon, height)
+                horizonY = horizon.center.y
             }
             else -> {
                 // 2046 wide, centered, its glow's top 1108 above the bottom.
@@ -223,6 +224,7 @@ internal class Placement(width: Float, height: Float, leadingInset: Float = 0f, 
                 heroY = height * 456 / 1376
                 horizon = Rect(0f, height - 229.2f * height / 1376, width, height - 229.2f * height / 1376 + 1.705f)
                 lineY = belowHorizon(horizon, height)
+                horizonY = horizon.center.y
             }
         }
     }
