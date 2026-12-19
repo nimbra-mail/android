@@ -3,6 +3,7 @@
     <string name="hide_sidebar">Kenar çubuğunu gizle</string>
     <string name="show_sidebar">Kenar çubuğunu göster</string>
     <string name="hide_sidebar_and_list">Kenar çubuğunu ve listeyi gizle</string>
+    <string name="hide_list">Listeyi gizle</string>
     <string name="back_to_inbox">Gelen Kutusu’na dön</string>
     <string name="previous_thread">Önceki görüşme</string>
     <string name="next_thread">Sonraki görüşme</string>

@@ -3,6 +3,7 @@
     <string name="hide_sidebar">Skjul indholdsoversigten</string>
     <string name="show_sidebar">Vis indholdsoversigten</string>
     <string name="hide_sidebar_and_list">Skjul indholdsoversigt og liste</string>
+    <string name="hide_list">Skjul liste</string>
     <string name="back_to_inbox">Tilbage til Indbakke</string>
     <string name="previous_thread">Forrige tråd</string>
     <string name="next_thread">Næste tråd</string>

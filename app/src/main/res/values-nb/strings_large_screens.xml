@@ -3,6 +3,7 @@
     <string name="hide_sidebar">Skjul sidepanelet</string>
     <string name="show_sidebar">Vis sidepanelet</string>
     <string name="hide_sidebar_and_list">Skjul sidepanelet og listen</string>
+    <string name="hide_list">Skjul listen</string>
     <string name="back_to_inbox">Tilbake til Innboks</string>
     <string name="previous_thread">Forrige tråd</string>
     <string name="next_thread">Neste tråd</string>

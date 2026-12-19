@@ -38,6 +38,7 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 
 ### Fixed
 - **The message stays in view while you write.** With the keyboard up on a short screen, such as a phone in landscape, the message now keeps its room and the address rows above it scroll instead, even with Cc and Bcc shown, and the suggestions stay under the field you type in.
+- **More room to read on a foldable open in landscape.** The mailboxes sidebar no longer sits beside the list where it would leave the conversation a narrow strip; it floats over the list when you show it, as in portrait, and the conversation gets the rest of the screen. Tablets keep the sidebar beside the list.
 - **Inbox zero shows at once.** Opening Nimbra with an empty inbox showed loading rows until the refresh finished; an inbox already listed on this phone now shows as it was kept, Inbox zero or its mail, straight away, in All inboxes too. Thanks, [jab098](https://github.com/jab098).
 - **Links say Open Link, not Open in browser.** Tapping a link in a message offers Open Link, which opens it in your default browser or the app it belongs to, and Settings › Privacy & Security now says web links open outside Nimbra. Thanks, [jab098](https://github.com/jab098).
 - **All inboxes comes back where you left it.** Reopening Nimbra after choosing All inboxes in Mailboxes or the tablet's sidebar opens on All inboxes again, not on one account. Thanks, [jab098](https://github.com/jab098).

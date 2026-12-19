@@ -76,8 +76,9 @@ import kotlinx.coroutines.launch
  * the thread picked in the list, with the kit's iPad/Toolbar · Thread over it (Done, Snooze,
  * Reply and Forward; Star and More; the previous and next thread). Shown on its own
  * ([isFullScreen], 03 · Thread), it has Back to Inbox ([back]) and the quick reply at the
- * bottom. [hideColumns] hides the sidebar and the list; null where the bar has no room for
- * its button (portrait, whose sidebar floats over the columns anyway).
+ * bottom. [hideColumns] hides the sidebar and the list (the list alone where the sidebar is
+ * not beside it, [hidesSidebar]); null where the bar has no room for its button (portrait,
+ * whose sidebar floats over the columns anyway).
  *
  * It hands the keyboard its thread ([keys]): Done, Snooze, Trash, the next thread, Back.
  */
@@ -89,6 +90,7 @@ fun ThreadColumn(
     selection: ThreadKey?,
     onSelect: (ThreadKey) -> Unit,
     isFullScreen: Boolean,
+    hidesSidebar: Boolean,
     hideColumns: (() -> Unit)?,
     back: () -> Unit,
     keys: MailKeys?,
@@ -151,7 +153,11 @@ fun ThreadColumn(
                                 when {
                                     isFullScreen -> GlassIconButton(NimbraIcon.Back, stringResource(R.string.back_to_inbox), back)
                                     // On its own glass before Done: the sidebar and the list go, the thread stays.
-                                    hideColumns != null -> GlassIconButton(NimbraIcon.Sidebar, stringResource(R.string.hide_sidebar_and_list), hideColumns)
+                                    hideColumns != null -> GlassIconButton(
+                                        NimbraIcon.Sidebar,
+                                        stringResource(if (hidesSidebar) R.string.hide_sidebar_and_list else R.string.hide_list),
+                                        hideColumns,
+                                    )
                                 }
                             },
                             trailing = { PreviousNext(previous, next, onSelect) },

@@ -3,6 +3,7 @@
     <string name="hide_sidebar">사이드바 가리기</string>
     <string name="show_sidebar">사이드바 보기</string>
     <string name="hide_sidebar_and_list">사이드바와 목록 가리기</string>
+    <string name="hide_list">목록 가리기</string>
     <string name="back_to_inbox">받은 편지함으로 돌아가기</string>
     <string name="previous_thread">이전 스레드</string>
     <string name="next_thread">다음 스레드</string>

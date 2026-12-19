@@ -3,6 +3,7 @@
     <string name="hide_sidebar">Скрыть боковую панель</string>
     <string name="show_sidebar">Показать боковую панель</string>
     <string name="hide_sidebar_and_list">Скрыть боковую панель и список</string>
+    <string name="hide_list">Скрыть список</string>
     <string name="back_to_inbox">Назад во входящие</string>
     <string name="previous_thread">Предыдущая цепочка</string>
     <string name="next_thread">Следующая цепочка</string>

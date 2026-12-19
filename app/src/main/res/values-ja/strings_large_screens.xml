@@ -3,6 +3,7 @@
     <string name="hide_sidebar">サイドバーを隠す</string>
     <string name="show_sidebar">サイドバーを表示</string>
     <string name="hide_sidebar_and_list">サイドバーとリストを隠す</string>
+    <string name="hide_list">リストを隠す</string>
     <string name="back_to_inbox">受信ボックスに戻る</string>
     <string name="previous_thread">前のスレッド</string>
     <string name="next_thread">次のスレッド</string>

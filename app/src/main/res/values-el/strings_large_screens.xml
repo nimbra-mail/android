@@ -3,6 +3,7 @@
     <string name="hide_sidebar">Απόκρυψη πλαϊνής στήλης</string>
     <string name="show_sidebar">Εμφάνιση πλαϊνής στήλης</string>
     <string name="hide_sidebar_and_list">Απόκρυψη πλαϊνής στήλης και λίστας</string>
+    <string name="hide_list">Απόκρυψη λίστας</string>
     <string name="back_to_inbox">Πίσω στα Εισερχόμενα</string>
     <string name="previous_thread">Προηγούμενη συζήτηση</string>
     <string name="next_thread">Επόμενη συζήτηση</string>

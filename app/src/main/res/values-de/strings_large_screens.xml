@@ -3,6 +3,7 @@
     <string name="hide_sidebar">Seitenleiste ausblenden</string>
     <string name="show_sidebar">Seitenleiste einblenden</string>
     <string name="hide_sidebar_and_list">Seitenleiste und Liste ausblenden</string>
+    <string name="hide_list">Liste ausblenden</string>
     <string name="back_to_inbox">Zurück zum Posteingang</string>
     <string name="previous_thread">Vorherige Konversation</string>
     <string name="next_thread">Nächste Konversation</string>

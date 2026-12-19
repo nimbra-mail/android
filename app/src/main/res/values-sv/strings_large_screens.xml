@@ -3,6 +3,7 @@
     <string name="hide_sidebar">Dölj sidofältet</string>
     <string name="show_sidebar">Visa sidofältet</string>
     <string name="hide_sidebar_and_list">Dölj sidofältet och listan</string>
+    <string name="hide_list">Dölj listan</string>
     <string name="back_to_inbox">Tillbaka till Inkorg</string>
     <string name="previous_thread">Föregående tråd</string>
     <string name="next_thread">Nästa tråd</string>

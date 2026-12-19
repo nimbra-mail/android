@@ -4,6 +4,7 @@
     <string name="hide_sidebar">Hide sidebar</string>
     <string name="show_sidebar">Show sidebar</string>
     <string name="hide_sidebar_and_list">Hide sidebar and list</string>
+    <string name="hide_list">Hide list</string>
     <string name="back_to_inbox">Back to Inbox</string>
     <string name="previous_thread">Previous thread</string>
     <string name="next_thread">Next thread</string>

@@ -3,6 +3,7 @@
     <string name="hide_sidebar">Masquer la barre latérale</string>
     <string name="show_sidebar">Afficher la barre latérale</string>
     <string name="hide_sidebar_and_list">Masquer la barre latérale et la liste</string>
+    <string name="hide_list">Masquer la liste</string>
     <string name="back_to_inbox">Retour à la boîte de réception</string>
     <string name="previous_thread">Conversation précédente</string>
     <string name="next_thread">Conversation suivante</string>

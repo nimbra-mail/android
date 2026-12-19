@@ -3,6 +3,7 @@
     <string name="hide_sidebar">Сховати бічну панель</string>
     <string name="show_sidebar">Показати бічну панель</string>
     <string name="hide_sidebar_and_list">Сховати бічну панель і список</string>
+    <string name="hide_list">Сховати список</string>
     <string name="back_to_inbox">Назад до «Вхідних»</string>
     <string name="previous_thread">Попередній ланцюжок</string>
     <string name="next_thread">Наступний ланцюжок</string>

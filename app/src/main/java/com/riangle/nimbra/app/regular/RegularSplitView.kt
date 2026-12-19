@@ -16,9 +16,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -35,6 +37,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -73,10 +77,11 @@ import com.riangle.nimbra.model.cancelToast
  * The tablet's layout (the regular width, `AppLayout.Regular`; iOS: RegularSplitView): the
  * floating sidebar, the list and the thread (02 · Inbox), each column with its own bar.
  *
- * - Landscape opens with the sidebar; hiding it leaves the list and a wider thread
- *   (06 · Sidebar hidden).
- * - Portrait opens without it; Show sidebar floats it over the list and the thread, over a
- *   scrim (06 · Sidebar shown · Portrait).
+ * - Landscape opens with the sidebar where the thread keeps room beside it
+ *   ([RegularColumnWidths]); hiding it leaves the list and a wider thread (06 · Sidebar hidden).
+ * - Portrait, and a landscape window too narrow for it (a foldable's open screen), opens
+ *   without it; Show sidebar floats it over the list and the thread, over a scrim (06 ·
+ *   Sidebar shown · Portrait).
  * - In landscape, the thread's sidebar button (before Done) hides the sidebar and the list,
  *   and the thread fills the screen on its own (03 · Thread), with Back to Inbox; so does a
  *   notification.
@@ -90,9 +95,18 @@ import com.riangle.nimbra.model.cancelToast
 fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSettings: (() -> Unit)? = null) {
     val colors = NimbraTheme.colors
     val isLandscape = window.width > window.height
-    // Landscape opens with the sidebar, portrait without; turning the tablet starts over.
-    var showsSidebar by remember(isLandscape) { mutableStateOf(isLandscape) }
-    var floatsSidebar by remember(isLandscape) { mutableStateOf(false) }
+    // The width inside the system bars (a display cutout or a side navigation bar), as iOS
+    // measures it inside the safe area.
+    val density = LocalDensity.current
+    val direction = LocalLayoutDirection.current
+    val bars = WindowInsets.safeDrawing
+    val insets = with(density) { (bars.getLeft(density, direction) + bars.getRight(density, direction)).toDp().value }
+    val widths = RegularColumnWidths(available = window.width - insets, isLandscape = isLandscape)
+    val canDockSidebar = widths.canDockSidebar
+    // Opens with the sidebar where it docks, without it elsewhere; turning the tablet across
+    // that line starts over.
+    var showsSidebar by remember(canDockSidebar) { mutableStateOf(canDockSidebar) }
+    var floatsSidebar by remember(canDockSidebar) { mutableStateOf(false) }
     // All inboxes, if it was picked (Mailboxes, or the sidebar last run).
     var list by remember {
         mutableStateOf<ListChoice>(if (state.showsEveryAccount) ListChoice.Listing(ListingKey.allInboxes) else ListChoice.Inbox)
@@ -109,13 +123,13 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
     LaunchedEffect(Unit) { model.setInboxMergesAccounts(false) }
 
     fun setSidebar(shown: Boolean) {
-        if (isLandscape) showsSidebar = shown else floatsSidebar = shown
+        if (canDockSidebar) showsSidebar = shown else floatsSidebar = shown
     }
     fun setFullScreen(fullScreen: Boolean) {
         isThreadFullScreen = fullScreen
         floatsSidebar = false
         // Back from the thread on its own: every column again.
-        if (!fullScreen && isLandscape) showsSidebar = true
+        if (!fullScreen && canDockSidebar) showsSidebar = true
     }
     fun choose(choice: ListChoice) {
         if (choice != list) selection = null
@@ -160,7 +174,8 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
     BackHandler(isThreadFullScreen && !searching) { setFullScreen(false) }
     BackHandler(floatsSidebar) { floatsSidebar = false }
 
-    val sidebarInline = isLandscape && showsSidebar
+    // The sidebar beside the list, not floating.
+    val sidebarInline = canDockSidebar && showsSidebar
     val sidebar = @Composable { modifier: Modifier ->
         SidebarView(
             model = model,
@@ -192,25 +207,25 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
     Box(Modifier.fillMaxSize().background(colors.bgList)) {
         if (state.isInboxZero(list) && !isThreadFullScreen) {
             // Inbox zero: the sky over the whole screen, the sidebar's glass floating over it
-            // (landscape), and the list's bar across the rest, with no thread.
+            // (where it docks), and the list's bar across the rest, with no thread.
             InboxZeroView(leadingInset = if (sidebarInline) SidebarWidth + 16.dp else 0.dp)
             Row(Modifier.fillMaxSize()) {
                 AnimatedVisibility(sidebarInline, enter = slideInHorizontally() + fadeIn(), exit = slideOutHorizontally() + fadeOut()) {
-                    sidebar(Modifier.statusBarsPadding().padding(start = 8.dp, top = TopGap, bottom = 8.dp).navigationBarsPadding())
+                    sidebar(Modifier.statusBarsPadding().padding(start = RegularColumnWidths.SIDEBAR_INSET.dp, top = TopGap, bottom = 8.dp).navigationBarsPadding())
                 }
                 listColumn(Modifier.weight(1f))
             }
         } else {
-            // The sidebar (landscape), the list and the thread, side by side. The sidebar
+            // The sidebar (where it docks), the list and the thread, side by side. The sidebar
             // floats on its own glass beside the list, as it does over Inbox zero's sky.
             Row(Modifier.fillMaxSize()) {
                 AnimatedVisibility(sidebarInline && !isThreadFullScreen, enter = slideInHorizontally() + fadeIn(), exit = slideOutHorizontally() + fadeOut()) {
-                    sidebar(Modifier.statusBarsPadding().padding(start = 8.dp, top = TopGap, bottom = 8.dp).navigationBarsPadding())
+                    sidebar(Modifier.statusBarsPadding().padding(start = RegularColumnWidths.SIDEBAR_INSET.dp, top = TopGap, bottom = 8.dp).navigationBarsPadding())
                 }
                 AnimatedVisibility(!isThreadFullScreen, enter = slideInHorizontally() + fadeIn(), exit = slideOutHorizontally() + fadeOut()) {
                     Row {
-                        listColumn(Modifier.width(ListWidth).fillMaxHeight())
-                        Box(Modifier.width(1.dp).fillMaxHeight().background(colors.borderSubtle))
+                        listColumn(Modifier.width(widths.list.dp).fillMaxHeight())
+                        Box(Modifier.width(RegularColumnWidths.SEPARATOR_WIDTH.dp).fillMaxHeight().background(colors.borderSubtle))
                     }
                 }
                 ThreadColumn(
@@ -220,6 +235,7 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
                     selection = selection,
                     onSelect = { selection = it },
                     isFullScreen = isThreadFullScreen,
+                    hidesSidebar = sidebarInline,
                     hideColumns = if (isLandscape) ({ setFullScreen(true) }) else null,
                     back = { setFullScreen(false) },
                     keys = if (searching) null else keys,
@@ -228,7 +244,7 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
             }
         }
 
-        // Portrait's floating sidebar, over a scrim that hides it when tapped.
+        // The floating sidebar (portrait, or where it doesn't dock), over a scrim that hides it when tapped.
         AnimatedVisibility(floatsSidebar, enter = fadeIn(), exit = fadeOut()) {
             val hide = stringResource(R.string.hide_sidebar)
             Box(
@@ -272,7 +288,5 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
 
 /** Space between the status bar and the sidebar's glass, level with the columns' bars. */
 private val TopGap = 6.dp
-/** The list column's width (Figma: 384). */
-private val ListWidth = 384.dp
 /** The sidebar's width (Figma: 320, floating 8 dp in). */
-private val SidebarWidth = 320.dp
+private val SidebarWidth = RegularColumnWidths.SIDEBAR_WIDTH.dp

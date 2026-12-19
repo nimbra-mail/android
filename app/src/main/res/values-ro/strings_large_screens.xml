@@ -3,6 +3,7 @@
     <string name="hide_sidebar">Ascunde bara laterală</string>
     <string name="show_sidebar">Afișează bara laterală</string>
     <string name="hide_sidebar_and_list">Ascunde bara laterală și lista</string>
+    <string name="hide_list">Ascunde lista</string>
     <string name="back_to_inbox">Înapoi la Inbox</string>
     <string name="previous_thread">Conversația anterioară</string>
     <string name="next_thread">Conversația următoare</string>

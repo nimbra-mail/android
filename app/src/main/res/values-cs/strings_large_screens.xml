@@ -3,6 +3,7 @@
     <string name="hide_sidebar">Skrýt postranní panel</string>
     <string name="show_sidebar">Zobrazit postranní panel</string>
     <string name="hide_sidebar_and_list">Skrýt postranní panel a seznam</string>
+    <string name="hide_list">Skrýt seznam</string>
     <string name="back_to_inbox">Zpět do doručené pošty</string>
     <string name="previous_thread">Předchozí vlákno</string>
     <string name="next_thread">Další vlákno</string>
