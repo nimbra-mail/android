@@ -22,4 +22,10 @@
     <string name="backup_missing_one_footnote">%1$s нет на этом телефоне: добавьте его, затем импортируйте снова, чтобы вернуть его подписи.</string>
     <string name="backup_missing_many_footnote">%1$s нет на этом телефоне: добавьте их, затем импортируйте снова, чтобы вернуть их подписи.</string>
     <string name="backup_replace">Заменить</string>
+    <plurals name="backup_replace_spaces">
+        <item quantity="one">Его %1$d пространство заменит ваши.</item>
+        <item quantity="few">Его %1$d пространства заменят ваши.</item>
+        <item quantity="many">Его %1$d пространств заменят ваши.</item>
+        <item quantity="other">Его %1$d пространств заменят ваши.</item>
+    </plurals>
 </resources>

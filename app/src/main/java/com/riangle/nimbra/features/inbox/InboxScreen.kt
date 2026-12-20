@@ -175,6 +175,16 @@ fun InboxScreen(
                     }
                     // Inbox zero is behind the list (above).
                     listing?.isListed == true -> Unit
+                    // An empty Space: nothing of another Space's (Mailboxes says how to fill it).
+                    key == null && state.spaces.isNotEmpty() -> item(key = "empty-space") {
+                        Text(
+                            stringResource(R.string.spaces_empty_list),
+                            style = NimbraTextStyle.Footnote.style,
+                            color = colors.textTertiary,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(top = 40.dp),
+                        )
+                    }
                     else -> item(key = "loading") {
                         LoadingRows(stringResource(R.string.loading_mail), Modifier.padding(top = 4.dp))
                     }

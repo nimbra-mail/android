@@ -22,4 +22,8 @@
     <string name="backup_missing_one_footnote">Bu hesap bu telefonda yok: %1$s. İmzalarını geri getirmek için onu ekleyin, sonra yeniden içe aktarın.</string>
     <string name="backup_missing_many_footnote">Bu hesaplar bu telefonda yok: %1$s. İmzalarını geri getirmek için onları ekleyin, sonra yeniden içe aktarın.</string>
     <string name="backup_replace">Değiştir</string>
+    <plurals name="backup_replace_spaces">
+        <item quantity="one">İçindeki %1$d alan sizinkilerin yerini alır.</item>
+        <item quantity="other">İçindeki %1$d alan sizinkilerin yerini alır.</item>
+    </plurals>
 </resources>

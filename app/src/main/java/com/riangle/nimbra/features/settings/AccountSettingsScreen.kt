@@ -135,6 +135,8 @@ fun AccountSettingsScreen(model: AppModel, state: AppState, accountId: String, o
 
     SettingsScreen(account.displayName, SheetLeading.Back, onBack) {
         Profile(account, state, choose) { model.removeAccountPicture(accountId) }
+        // Its Space, with Spaces only.
+        AccountSpaceGroup(model, state, account)
         LookGroup(model, account)
         SignaturesGroup(state.signatures[accountId].orEmpty(), accountId, open)
         // The addresses it sends from (08 · Settings · Account · Send as).

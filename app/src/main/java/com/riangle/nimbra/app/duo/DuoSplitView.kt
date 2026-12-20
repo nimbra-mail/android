@@ -79,7 +79,11 @@ import com.riangle.nimbra.model.endRelatedSearch
 import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.loadMoreInbox
 import com.riangle.nimbra.model.loadMoreMailbox
-import com.riangle.nimbra.model.moveAccount
+import com.riangle.nimbra.model.moveListedAccount
+import com.riangle.nimbra.model.setAccountSpace
+import com.riangle.nimbra.model.shownSpace
+import com.riangle.nimbra.model.switchSpaceBy
+import com.riangle.nimbra.features.spaces.SpaceSwitcherHost
 import com.riangle.nimbra.model.notifiedThreadShown
 import com.riangle.nimbra.model.openDraft
 import com.riangle.nimbra.model.ListChoice
@@ -137,6 +141,13 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
 
     // The Inbox is every account's, as on the phone; its menu picks one.
     LaunchedEffect(Unit) { model.setInboxMergesAccounts(true) }
+    // A Space opened: nothing of the last one's stays beside the list.
+    LaunchedEffect(state.spaceLandings) {
+        if (state.spaceLandings == 0) return@LaunchedEffect
+        mailbox = if (state.showsEveryAccount) ListingKey.allInboxes else null
+        selection = null
+        pushed = null
+    }
     // A tapped notification's thread opens beside the Inbox.
     LaunchedEffect(state.notifications.notifiedThread) {
         val notified = state.notifications.notifiedThread ?: return@LaunchedEffect
@@ -298,11 +309,14 @@ private fun ListSide(
                     model.selectAccount(id)
                 },
                 open = onMailbox,
-                moveAccount = { from, to -> model.moveAccount(from, to) },
+                moveAccount = { from, to -> model.moveListedAccount(from, to) },
                 setAppearance = { model.setAppearance(it) },
                 addAccount = { model.addAccount(AddAccountStart.Providers) },
                 settings = { model.openSettings() },
                 editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
+                spaceSwitcher = { modifier -> SpaceSwitcherHost(model, state, modifier) },
+                switchSpaceBy = { model.switchSpaceBy(it) },
+                moveHere = { id -> state.shownSpace?.let { model.setAccountSpace(id, it.id) } },
             ),
         )
     }

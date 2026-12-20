@@ -55,6 +55,7 @@ import com.riangle.nimbra.model.AttachmentFiles
 import com.riangle.nimbra.model.ComposeDemo
 import com.riangle.nimbra.model.Phase
 import com.riangle.nimbra.model.SampleEngine
+import com.riangle.nimbra.model.SampleSpaces
 import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.enteredForeground
 import com.riangle.nimbra.model.openMailto
@@ -302,11 +303,27 @@ class MainActivity : ComponentActivity() {
                                 badgeAllFolders = intent.getBooleanExtra(BADGE_ALL_FOLDERS, false),
                             )
                             val sentElsewhere = intent.getStringExtra(DRAFT_STATE) == "sent"
+                            // `--ez sampleSpaces true`: three Spaces, Work shown (desktop's `NIMBRA_SPACES`).
+                            // With a third account, press@, for Side project (iOS: `SampleData.spaced`).
+                            val spaced = intent.getBooleanExtra(SAMPLE_SPACES, false)
+                            val accounts = if (spaced) SampleData.spaced else SampleData.accounts
+                            val spaces = if (spaced) {
+                                SampleSpaces.sample(
+                                    work = context.getString(R.string.spaces_sample_work),
+                                    personal = context.getString(R.string.spaces_first_name),
+                                    side = context.getString(R.string.spaces_sample_side),
+                                    workAccount = SampleData.work.id,
+                                    personalAccount = SampleData.personal.id,
+                                    sideAccount = SampleData.press.id,
+                                )
+                            } else {
+                                SampleSpaces()
+                            }
                             EngineHost(
                                 if (zero) {
-                                    SampleEngine(items = emptyList(), offline = offline, preferences = preferences, draftsSentElsewhere = sentElsewhere)
+                                    SampleEngine(items = emptyList(), accounts = accounts, offline = offline, preferences = preferences, draftsSentElsewhere = sentElsewhere, spaceKeeper = spaces)
                                 } else {
-                                    SampleEngine(offline = offline, firstSync = firstSync, preferences = preferences, draftsSentElsewhere = sentElsewhere)
+                                    SampleEngine(accounts = accounts, offline = offline, firstSync = firstSync, preferences = preferences, draftsSentElsewhere = sentElsewhere, spaceKeeper = spaces)
                                 },
                                 OAuthConfig.bundled,
                                 functions = SampleEngine.functions,
@@ -384,5 +401,8 @@ class MainActivity : ComponentActivity() {
 
         /** `--ez backupReview true`: Settings › Backup shows a sample backup's review. */
         const val BACKUP_REVIEW = "backupReview"
+
+        /** `--ez sampleSpaces true`: the sample mail in three Spaces, Work shown (debug builds). */
+        const val SAMPLE_SPACES = "sampleSpaces"
     }
 }

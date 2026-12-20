@@ -9,6 +9,7 @@ import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.Preferences
 import com.riangle.nimbra.core.ScheduledSend
 import com.riangle.nimbra.core.SnoozedThread
+import com.riangle.nimbra.core.Space
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.design.ThemeColors
@@ -78,8 +79,18 @@ data class AppState(
     val phase: Phase = Phase.Starting,
     /** The accounts on this device, in the engine's order. */
     val accounts: List<Account> = emptyList(),
-    /** The account the Inbox shows. */
+    /** The account the Inbox shows: always one of [spaceAccounts], null in an empty Space. */
     val accountId: String? = null,
+    /** The Spaces, in the switcher's order; none with fewer than two (AppModelSpaces). */
+    val spaces: List<Space> = emptyList(),
+    /** The id of the Space shown; empty without Spaces. */
+    val activeSpace: String = "",
+    /** The ids of the accounts listed in the Space shown, in order, as the engine says (`spaceAccounts`). */
+    val spaceAccountIds: List<String> = emptyList(),
+    /** The account new mail is from in the Space shown (`spaceDefaultAccount`). */
+    val spaceDefaultAccount: String? = null,
+    /** How many times a Space was landed in (`landInSpace`): the tablet's list follows each. */
+    val spaceLandings: Int = 0,
     /** The split inbox's category shown; null for the whole Inbox. */
     val split: SplitCategory? = null,
     val listings: Map<ListingKey, Listing> = emptyMap(),
@@ -206,21 +217,28 @@ data class AppState(
     fun account(id: String): Account? = accounts.firstOrNull { it.id == id }
 
     /**
+     * The accounts listed in the Space shown, in the accounts' order: Mailboxes' accounts, All
+     * inboxes, the From menu. Every account without Spaces.
+     */
+    val spaceAccounts: List<Account>
+        get() = if (spaces.isEmpty()) accounts else accounts.filter { it.id in spaceAccountIds }
+
+    /**
      * Whether the account has the split inbox (Gmail's categories), as the engine lists its
      * mailboxes. Accounts with their own servers have one inbox.
      */
     fun hasSplitInbox(accountId: String?): Boolean =
         accountId != null && mailboxes[accountId]?.any { it.section == MailboxSection.SPLIT } == true
 
-    /** The Inbox tab lists every account's inbox merged, with more than one account. */
-    val isInboxMerged: Boolean get() = inboxMergesAccounts && accounts.size > 1
+    /** The Inbox tab lists every account's inbox merged, with more than one account in the Space shown. */
+    val isInboxMerged: Boolean get() = inboxMergesAccounts && spaceAccounts.size > 1
 
     /**
      * Whether the Inbox tab has the split inbox's chips: the account's, or merged, any
      * account's (a category then lists every Gmail account's).
      */
     val inboxHasSplit: Boolean
-        get() = if (isInboxMerged) accounts.any { hasSplitInbox(it.id) } else hasSplitInbox(accountId)
+        get() = if (isInboxMerged) spaceAccounts.any { hasSplitInbox(it.id) } else hasSplitInbox(accountId)
 
     /** The mailbox the Inbox tab lists: the category picked, or the whole inbox. */
     val inboxMailbox: Mailbox get() = if (inboxHasSplit) com.riangle.nimbra.model.inboxMailbox(split) else Mailbox.Inbox
@@ -237,7 +255,7 @@ data class AppState(
      */
     fun unreadCount(category: SplitCategory?): Int {
         val label = category?.labelId ?: "INBOX"
-        if (isInboxMerged) return accounts.sumOf { unread[it.id]?.get(label) ?: 0 }
+        if (isInboxMerged) return spaceAccounts.sumOf { unread[it.id]?.get(label) ?: 0 }
         return accountId?.let { unread[it]?.get(label) } ?: 0
     }
 
@@ -389,6 +407,12 @@ class AppModel(
     internal val filesAsking = mutableMapOf<String, Job>()
     /** The launch put the last place back (AppModelPlace): from then on, changes are kept. */
     internal var isPlaceRestored = false
+    /**
+     * Bumped each time the Space shown or its accounts change (`reloadAccounts`): an
+     * every-account load started before keeps nothing it brings, so one Space's All inboxes
+     * never shows in another. Read and written on the main thread.
+     */
+    internal var spaceGeneration = 0
 
     /**
      * A sign-in whose page is out: the provider, the engine's request, the scheme its answer

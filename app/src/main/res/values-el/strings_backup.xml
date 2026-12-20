@@ -22,4 +22,8 @@
     <string name="backup_missing_one_footnote">Ο λογαριασμός %1$s δεν υπάρχει σε αυτό το τηλέφωνο: προσθέστε τον και εισαγάγετε ξανά για να επανέλθουν οι υπογραφές του.</string>
     <string name="backup_missing_many_footnote">Οι λογαριασμοί %1$s δεν υπάρχουν σε αυτό το τηλέφωνο: προσθέστε τους και εισαγάγετε ξανά για να επανέλθουν οι υπογραφές τους.</string>
     <string name="backup_replace">Αντικατάσταση</string>
+    <plurals name="backup_replace_spaces">
+        <item quantity="one">Οι %1$d χώροι του αντικαθιστούν τους δικούς σας.</item>
+        <item quantity="other">Οι %1$d χώροι του αντικαθιστούν τους δικούς σας.</item>
+    </plurals>
 </resources>

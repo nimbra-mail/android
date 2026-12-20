@@ -129,7 +129,8 @@ internal suspend fun AppModel.checkForNewMail(canAsk: Boolean) {
             if (preferences.badgeAllFolders) countUnreadElsewhere(account)
             if (result.expired) shownInbox(account)?.let { refresh(it) }
             val state = _state.value
-            val notes = MailNotification.newMail(result, account, muted = !state.notifies(account), sound = preferences.notificationSound)
+            // Silent when the account is muted here or its Space is (the engine's `notify` says so too).
+            val notes = MailNotification.newMail(result, account, muted = !state.notifiesNewMail(account), sound = preferences.notificationSound)
             if (notes.isEmpty()) continue
             when {
                 state.notifications.permission == NotificationPermission.Allowed -> for (note in withPictures(notes)) upkeep.notifier.post(note)
@@ -172,7 +173,10 @@ internal suspend fun AppModel.scheduleSnoozeReturns() {
         store.scheduledReturns = emptySet()
         return
     }
-    val returns = MailNotification.returns(snoozed, upkeep.now(), store.muted, preferences.notificationSound)
+    // Muted here, or in a muted Space.
+    val shown = _state.value
+    val silent = store.muted + shown.accounts.map { it.id }.filter { shown.isSpaceMuted(it) }
+    val returns = MailNotification.returns(snoozed, upkeep.now(), silent, preferences.notificationSound)
     val wanted = returns.map { it.id }.toSet()
     notifier.cancel(pending.filter { it !in wanted })
     for (note in returns) notifier.post(note)
@@ -392,6 +396,8 @@ suspend fun AppModel.answerNotification(id: String, action: String, subject: Str
  * nothing listed yet. [subject] names it until it is listed.
  */
 private suspend fun AppModel.openNotified(key: ThreadKey, subject: String) {
+    // An account in another Space: that Space is shown first, so its thread opens among its own.
+    showSpaceOf(key.accountId)
     if (_state.value.thread(key) == null) {
         wakeDueSnoozes()
         shownInbox(key.accountId)?.let { show(it) }

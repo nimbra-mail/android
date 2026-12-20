@@ -21,16 +21,16 @@ private val EveryAccountMailboxes: List<Mailbox> = listOf(
     Mailbox.Drafts, Mailbox.Sent, Mailbox.Spam, Mailbox.Trash,
 )
 
-/** Unread threads in every inbox. */
-val AppState.allInboxesUnread: Int get() = accounts.sumOf { inboxUnread(it.id) }
+/** Unread threads in every inbox of the Space shown. */
+val AppState.allInboxesUnread: Int get() = spaceAccounts.sumOf { inboxUnread(it.id) }
 
-/** What an every-account mailbox's row counts: each account's count added up. */
-fun AppState.everyCount(mailbox: Mailbox): Int = accounts.sumOf { count(mailbox, it.id) }
+/** What an every-account mailbox's row counts: each account's count in the Space shown added up. */
+fun AppState.everyCount(mailbox: Mailbox): Int = spaceAccounts.sumOf { count(mailbox, it.id) }
 
 /** The every-account mailboxes Mailboxes lists: Important only while some account has it (Gmail's own). */
 val AppState.everyAccountMailboxes: List<Mailbox>
     get() {
-        val hasImportant = accounts.any { it.kind == AccountKind.GMAIL }
+        val hasImportant = spaceAccounts.any { it.kind == AccountKind.GMAIL }
         return EveryAccountMailboxes.filter { it != Mailbox.Important || hasImportant }
     }
 
@@ -47,7 +47,7 @@ fun AppModel.setShowsEveryAccount(shows: Boolean) {
 internal suspend fun AppModel.showEvery(mailbox: Mailbox) {
     loadCachedEvery(mailbox)
     if (mailbox == Mailbox.Snoozed || mailbox == Mailbox.Reminders) {
-        for (account in _state.value.accounts) loadSnoozes(account.id)
+        for (account in _state.value.spaceAccounts) loadSnoozes(account.id)
     }
     refreshEvery(mailbox)
 }
@@ -60,11 +60,15 @@ internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
     val key = ListingKey.every(mailbox)
     loadCachedEvery(mailbox)
     if (!beginRefreshing(key)) return
+    // Started for the Space shown: another shown by the time it lands, it keeps nothing (rows,
+    // unread, first syncs), nor touches that Space's list.
+    val generation = spaceGeneration
     try {
         val perAccount = everyPerAccount[mailbox] ?: ALL_INBOXES_PAGE
         val page = engine(null) {
             if (mailbox == Mailbox.Inbox) it.allInboxes(perAccount) else it.everyMailbox(mailbox, perAccount)
         }
+        if (generation != spaceGeneration) return
         // Every account's inbox listed, or not: their first syncs are over.
         if (mailbox == Mailbox.Inbox) firstSyncEndedEvery(page)
         if (page == null) return
@@ -95,7 +99,8 @@ internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
         }
         askAttachmentFlags(key)
     } finally {
-        updateListingIfPresent(key) { it.copy(isRefreshing = false) }
+        // A refresh of another Space's list is not this one's to end.
+        if (generation == spaceGeneration) updateListingIfPresent(key) { it.copy(isRefreshing = false) }
     }
 }
 
@@ -120,11 +125,13 @@ internal suspend fun AppModel.loadMoreEvery(mailbox: Mailbox) {
 private suspend fun AppModel.loadCachedEvery(mailbox: Mailbox) {
     val key = ListingKey.every(mailbox)
     if (_state.value.listings[key] != null) return
+    // Kept only while the Space it was read for is still shown.
+    val generation = spaceGeneration
     // All inboxes is the engine's every inbox; its own call says so.
     val rows = engine(null) { if (mailbox == Mailbox.Inbox) it.cachedAllInboxes() else it.cachedEveryMailbox(mailbox) } ?: return
-    if (_state.value.listings[key] != null) return
+    if (generation != spaceGeneration || _state.value.listings[key] != null) return
     val shown = keepingOutLeft(rows, key, fresh = false)
-    val accounts = _state.value.accounts
+    val accounts = _state.value.spaceAccounts
     val kept = mailbox == Mailbox.Inbox && accounts.isNotEmpty() && accounts.all { device.settings.loadedOnce(it.id) }
     var applied = false
     _state.update { state ->

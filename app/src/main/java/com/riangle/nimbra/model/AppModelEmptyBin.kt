@@ -32,9 +32,12 @@ fun binOf(mailbox: Mailbox): MessageBin? = when (mailbox) {
     else -> null
 }
 
-/** The accounts a bin's list empties: its own, or every account's. */
+/**
+ * The accounts a bin's list empties: its own, or every account's in the Space shown (the
+ * every-account list lists only those; another Space's are never emptied from it).
+ */
 fun AppState.binAccounts(key: ListingKey): List<String> =
-    if (key.isEveryAccount) accounts.map { it.id } else listOf(key.accountId)
+    if (key.isEveryAccount) spaceAccounts.map { it.id } else listOf(key.accountId)
 
 /**
  * Empties the bin [key] lists, account after account: its rows go at once, and it is listed

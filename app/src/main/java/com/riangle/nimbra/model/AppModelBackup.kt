@@ -68,7 +68,12 @@ suspend fun AppModel.importSettingsBackup(pending: PendingBackupImport): BackupR
     }
     loadNotificationSettings()
     phoneSettingsIn(pending.bytes)?.let { applyPhoneSettings(phoneSettings().updated(it)) }
-    if (_state.value.accountId != null) showInbox()
+    // Its Spaces replace the phone's: the Space it shows opens where it was left, or as a new one does.
+    if (done.spaces > 0u) {
+        landInSpace()
+    } else if (_state.value.accountId != null) {
+        showInbox()
+    }
     done
 }
 

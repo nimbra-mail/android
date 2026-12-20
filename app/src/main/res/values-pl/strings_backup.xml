@@ -22,4 +22,10 @@
     <string name="backup_missing_one_footnote">%1$s nie ma na tym telefonie: dodaj to konto, a potem zaimportuj ponownie, aby przywrócić jego podpisy.</string>
     <string name="backup_missing_many_footnote">%1$s nie ma na tym telefonie: dodaj te konta, a potem zaimportuj ponownie, aby przywrócić ich podpisy.</string>
     <string name="backup_replace">Zastąp</string>
+    <plurals name="backup_replace_spaces">
+        <item quantity="one">Jego %1$d przestrzenie zastąpią Twoje.</item>
+        <item quantity="few">Jego %1$d przestrzenie zastąpią Twoje.</item>
+        <item quantity="many">Jego %1$d przestrzeni zastąpi Twoje.</item>
+        <item quantity="other">Jego %1$d przestrzeni zastąpi Twoje.</item>
+    </plurals>
 </resources>

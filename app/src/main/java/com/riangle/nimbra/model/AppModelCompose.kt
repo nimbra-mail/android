@@ -19,9 +19,12 @@ import kotlinx.coroutines.withContext
 // tabs by the root). Drafts save themselves once typing pauses, as on the Mac. Sending is
 // AppModelSending; what other areas call is in AppModelComposeHooks.
 
-/** The account a new message is from: the one the inbox shows, else the default. */
+/**
+ * The account a new message is from: the one the inbox shows (always in the Space shown),
+ * else the Space's default ([AppState.spaceDefaultAccount]), else the default.
+ */
 val AppState.defaultFrom: String?
-    get() = accountId ?: accounts.firstOrNull { it.isDefault }?.id ?: accounts.firstOrNull()?.id
+    get() = accountId ?: spaceDefaultAccount ?: accounts.firstOrNull { it.isDefault }?.id ?: accounts.firstOrNull()?.id
 
 // Opening
 

@@ -72,7 +72,11 @@ import com.riangle.nimbra.model.loadMoreMailbox
 import com.riangle.nimbra.model.mailboxOf
 import com.riangle.nimbra.model.notifiedThreadShown
 import com.riangle.nimbra.model.openSettings
-import com.riangle.nimbra.model.moveAccount
+import com.riangle.nimbra.model.moveListedAccount
+import com.riangle.nimbra.model.setAccountSpace
+import com.riangle.nimbra.model.shownSpace
+import com.riangle.nimbra.model.switchSpaceBy
+import com.riangle.nimbra.features.spaces.SpaceSwitcherHost
 import com.riangle.nimbra.model.ListChoice
 import com.riangle.nimbra.model.markAllRead
 import com.riangle.nimbra.model.refreshCountingNew
@@ -205,11 +209,14 @@ fun MainTabs(model: AppModel, state: AppState) {
                                 model.selectAccount(id)
                             },
                             open = { key -> nav.navigate(MailboxRoute(key.accountId, key.mailbox.routeId)) },
-                            moveAccount = { from, to -> model.moveAccount(from, to) },
+                            moveAccount = { from, to -> model.moveListedAccount(from, to) },
                             setAppearance = { model.setAppearance(it) },
                             addAccount = { model.addAccount(AddAccountStart.Providers) },
                             settings = { model.openSettings() },
                             editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
+                            spaceSwitcher = { modifier -> SpaceSwitcherHost(model, state, modifier) },
+                            switchSpaceBy = { model.switchSpaceBy(it) },
+                            moveHere = { id -> state.shownSpace?.let { model.setAccountSpace(id, it.id) } },
                         ),
                     )
                 }

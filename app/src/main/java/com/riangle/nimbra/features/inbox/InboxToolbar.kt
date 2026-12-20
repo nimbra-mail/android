@@ -151,13 +151,14 @@ private fun AccountMenu(
     Box {
         AccountGlyph(state, Modifier.clickable(role = Role.Button) { open = true }.semantics { contentDescription = label })
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            if (state.accounts.size > 1) {
+            // The Space shown's accounts (every account without Spaces).
+            if (state.spaceAccounts.size > 1) {
                 CheckedItem(stringResource(R.string.all_inboxes), checked = state.isInboxMerged) {
                     open = false
                     onShowInbox(null)
                 }
             }
-            for (account in state.accounts) {
+            for (account in state.spaceAccounts) {
                 CheckedItem(account.email, checked = !state.isInboxMerged && account.id == state.accountId) {
                     open = false
                     onShowInbox(account.id)

@@ -68,6 +68,8 @@ import com.riangle.nimbra.model.selectSplit
 import com.riangle.nimbra.model.setShowsEveryAccount
 import com.riangle.nimbra.model.showEveryAccountsMailboxes
 import com.riangle.nimbra.model.showMailboxes
+import com.riangle.nimbra.model.shownSpace
+import com.riangle.nimbra.features.spaces.SpaceSwitcherHost
 
 /**
  * The kit's iPad/Sidebar (iOS: SidebarView): Mailboxes with the button that hides it
@@ -114,6 +116,8 @@ fun SidebarView(
                 }
             }
         }
+        // The Space switcher at the sidebar's foot, as on the Mac.
+        SpaceSwitcherHost(model, state, Modifier.fillMaxWidth())
         if (onSettings != null) {
             Column {
                 Box(Modifier.fillMaxWidth().height(1.dp).background(colors.borderSubtle))
@@ -130,10 +134,24 @@ private fun LazyListScope.header(key: String, title: @Composable () -> String) {
     }
 }
 
-/** ACCOUNTS: All inboxes (with more than one), then each account by its address. */
+/**
+ * ACCOUNTS: All inboxes (with more than one), then each account by its address: the Space
+ * shown's (ACCOUNTS · WORK).
+ */
 private fun LazyListScope.accounts(model: AppModel, state: AppState, list: ListChoice, onList: (ListChoice) -> Unit) {
-    header("accounts") { stringResource(R.string.accounts_header) }
-    if (state.accounts.size > 1) {
+    val space = state.shownSpace
+    header("accounts") { if (space != null) stringResource(R.string.accounts_of, space.name.uppercase()) else stringResource(R.string.accounts_header) }
+    if (space != null && state.spaceAccounts.isEmpty()) {
+        item(key = "empty-space") {
+            Text(
+                stringResource(R.string.spaces_empty_sidebar),
+                style = NimbraTextStyle.Subhead.style,
+                color = NimbraTheme.colors.textTertiary,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+            )
+        }
+    }
+    if (state.spaceAccounts.size > 1) {
         item(key = "all-inboxes") {
             CompositionLocalProvider(LocalAccountTint provides null) {
                 SidebarRow(
@@ -149,7 +167,7 @@ private fun LazyListScope.accounts(model: AppModel, state: AppState, list: ListC
             }
         }
     }
-    items(state.accounts, key = { "account-${it.id}" }) { account ->
+    items(state.spaceAccounts, key = { "account-${it.id}" }) { account ->
         // The account shown is picked too, unless every account's are (All inboxes). Its
         // nickname or full address, cut short with "…" when the sidebar is too narrow for it,
         // and its colour for the selection, as the Mac's sidebar.
@@ -169,9 +187,10 @@ private fun LazyListScope.accounts(model: AppModel, state: AppState, list: ListC
     }
 }
 
-/** MAILBOX · EVERY ACCOUNT: every account's Starred, Snoozed, Sent… each one list of them all. */
+/** MAILBOX · EVERY ACCOUNT (MAILBOX · WORK with Spaces): every account's Starred, Snoozed, Sent… each one list of them all. */
 private fun LazyListScope.everyAccount(state: AppState, list: ListChoice, onList: (ListChoice) -> Unit) {
-    header("every") { stringResource(R.string.mailbox_every_account) }
+    val space = state.shownSpace
+    header("every") { if (space != null) stringResource(R.string.mailbox_of, space.name.uppercase()) else stringResource(R.string.mailbox_every_account) }
     items(state.everyAccountMailboxes, key = { "every-${it}" }) { mailbox ->
         val choice = ListChoice.Listing(ListingKey.every(mailbox))
         SidebarRow(mailbox.icon, mailbox.title(), { onList(choice) }, count = state.everyCount(mailbox), isSelected = list == choice)

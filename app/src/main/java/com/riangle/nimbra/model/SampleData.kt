@@ -63,6 +63,15 @@ object SampleData {
     )
     val accounts = listOf(work, personal)
 
+    /**
+     * A third account with no mail, for the demo launch's Spaces (`--ez sampleSpaces true`):
+     * Side project's, so every Space has an account (iOS: `SampleData.press`).
+     */
+    val press = Account(id = "sample-press", email = "press@riangle.com", kind = AccountKind.IMAP, isDefault = false, aliases = emptyList(), nickname = "Press")
+
+    /** The accounts of the demo launch with Spaces ([SampleSpaces.sample]). */
+    val spaced = listOf(work, personal, press)
+
     /** The signatures Settings starts with: two for the work account. */
     val signatures = listOf(
         SignatureInfo(

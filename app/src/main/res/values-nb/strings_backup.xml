@@ -22,4 +22,8 @@
     <string name="backup_missing_one_footnote">%1$s finnes ikke på denne telefonen: legg den til, og importer på nytt for å få tilbake signaturene dens.</string>
     <string name="backup_missing_many_footnote">%1$s finnes ikke på denne telefonen: legg dem til, og importer på nytt for å få tilbake signaturene deres.</string>
     <string name="backup_replace">Erstatt</string>
+    <plurals name="backup_replace_spaces">
+        <item quantity="one">Dens %1$d områder erstatter dine.</item>
+        <item quantity="other">Dens %1$d områder erstatter dine.</item>
+    </plurals>
 </resources>

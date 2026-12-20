@@ -22,4 +22,8 @@
     <string name="backup_missing_one_footnote">Ez nincs ezen a telefonon: %1$s. Adja hozzá, majd importáljon újra, hogy visszakerüljenek az aláírásai.</string>
     <string name="backup_missing_many_footnote">Ezek nincsenek ezen a telefonon: %1$s. Adja hozzá őket, majd importáljon újra, hogy visszakerüljenek az aláírásaik.</string>
     <string name="backup_replace">Csere</string>
+    <plurals name="backup_replace_spaces">
+        <item quantity="one">A benne lévő %1$d tér felváltja a sajátjait.</item>
+        <item quantity="other">A benne lévő %1$d tér felváltja a sajátjait.</item>
+    </plurals>
 </resources>

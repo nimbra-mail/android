@@ -92,6 +92,13 @@ fun SettingsView(state: AppState, actions: SettingsActions, backup: @Composable 
                 onClick = actions.addAccount,
             )
         }
+        // Settings › Spaces, with how many there are.
+        GroupCard {
+            ListRow(stringResource(R.string.settings_tab_spaces), icon = NimbraIcon.Layers, divider = false, onClick = { actions.open(SettingsPage.Spaces) }) {
+                if (state.spaces.isNotEmpty()) ListRowValue("%,d".format(state.spaces.size))
+                ListRowChevron()
+            }
+        }
 
         SettingsHeader(stringResource(R.string.settings_mail_header))
         GroupCard {

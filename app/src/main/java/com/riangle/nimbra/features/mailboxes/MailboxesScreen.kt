@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -37,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
@@ -59,6 +62,11 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.PullToCheckBox
 import com.riangle.nimbra.design.SectionHeader
 import com.riangle.nimbra.design.glass
+import com.riangle.nimbra.design.TabBarMeasures
+import com.riangle.nimbra.features.spaces.EmptySpaceView
+import com.riangle.nimbra.features.spaces.SpaceSwitcherGap
+import com.riangle.nimbra.features.spaces.SpaceSwitcherHeight
+import com.riangle.nimbra.model.shownSpace
 import com.riangle.nimbra.features.inbox.AccountActions
 import com.riangle.nimbra.features.inbox.AccountGlyph
 import com.riangle.nimbra.features.inbox.ChromeRow
@@ -97,6 +105,12 @@ class MailboxesActions(
     val settings: (() -> Unit)? = null,
     /** Asks for a label's name and place, or to confirm deleting it, while the edit is set (`LabelEditing`). */
     val editLabels: (@Composable (edit: LabelEdit?, done: () -> Unit) -> Unit)? = null,
+    /** The Space switcher at the bottom, above the tab bar (`SpaceSwitcherHost`); none where Spaces are not offered. */
+    val spaceSwitcher: (@Composable (Modifier) -> Unit)? = null,
+    /** A sideways swipe: the next Space (1) or the previous (-1). */
+    val switchSpaceBy: ((Int) -> Unit)? = null,
+    /** An empty Space's Move here: the account moves into the Space shown. */
+    val moveHere: ((String) -> Unit)? = null,
 )
 
 /**
@@ -121,55 +135,104 @@ fun MailboxesScreen(
     val folds = rememberLabelFolds()
     LaunchedEffect(state.accountId, state.showsEveryAccount) { actions.showMailboxes(state.showsEveryAccount) }
     LaunchedEffect(reselections) { if (reselections > 0) list.animateScrollToItem(0) }
-    LaunchedEffect(state.accounts.size) { if (state.accounts.size < 2) isEditing = false }
+    LaunchedEffect(state.spaceAccounts.size) { if (state.spaceAccounts.size < 2) isEditing = false }
+    // The switcher floats over the list's foot, which scrolls clear of it.
+    val switcher = actions.spaceSwitcher
+    val listBottom = if (switcher != null) bottomInset + SpaceSwitcherHeight + SpaceSwitcherGap else bottomInset
+    val emptySpace = state.shownSpace?.takeIf { state.spaceAccounts.isEmpty() }
 
-    Column(Modifier.fillMaxSize().background(colors.bgList).statusBarsPadding()) {
-        ChromeRow(
-            modifier = Modifier.padding(top = 6.dp),
-            leading = { AccountActionsMenu(state, actions) },
-            title = { NavTitle(stringResource(R.string.mailboxes)) },
-            trailing = {
-                if (isEditing) {
-                    DoneButton { isEditing = false }
+    Box(Modifier.fillMaxSize().background(colors.bgList)) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().spaceSwipes(actions.switchSpaceBy?.takeIf { state.spaces.size > 1 })) {
+            ChromeRow(
+                modifier = Modifier.padding(top = 6.dp),
+                leading = { AccountActionsMenu(state, actions) },
+                title = { NavTitle(stringResource(R.string.mailboxes)) },
+                trailing = {
+                    if (isEditing) {
+                        DoneButton { isEditing = false }
+                    } else {
+                        AppearanceButton(state.appearance, actions.setAppearance)
+                    }
+                },
+            )
+            AnimatedContent(isEditing, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "editing", modifier = Modifier.weight(1f)) { editing ->
+                if (editing) {
+                    // The Space shown's accounts, put in order among themselves.
+                    AccountOrderList(
+                        accounts = state.spaceAccounts,
+                        onMove = actions.moveAccount,
+                        onAddAccount = actions.addAccount,
+                        contentPadding = PaddingValues(top = 4.dp, bottom = listBottom),
+                    )
                 } else {
-                    AppearanceButton(state.appearance, actions.setAppearance)
-                }
-            },
-        )
-        AnimatedContent(isEditing, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "editing", modifier = Modifier.weight(1f)) { editing ->
-            if (editing) {
-                AccountOrderList(
-                    accounts = state.accounts,
-                    onMove = actions.moveAccount,
-                    onAddAccount = actions.addAccount,
-                    contentPadding = PaddingValues(top = 4.dp, bottom = bottomInset),
-                )
-            } else {
-                PullToCheckBox(onCheck = {
-                    actions.refresh(state.showsEveryAccount)
-                    // Mailboxes cannot tell how many threads came in.
-                    null
-                }) {
-                    LazyColumn(
-                        Modifier.fillMaxSize(),
-                        state = list,
-                        contentPadding = PaddingValues(start = FloatingChrome.margin, end = FloatingChrome.margin, top = 4.dp, bottom = bottomInset),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        item(key = "accounts") { AccountsSection(state, actions, onEdit = { isEditing = true }) }
-                        if (state.showsEveryAccount) {
-                            item(key = "every") { EveryAccountSection(state, actions) }
-                        } else {
-                            state.account?.let { account ->
-                                item(key = "account-${account.id}") { AccountSections(state, account, actions, folds) { labelEdit = it } }
+                    PullToCheckBox(onCheck = {
+                        actions.refresh(state.showsEveryAccount)
+                        // Mailboxes cannot tell how many threads came in.
+                        null
+                    }) {
+                        LazyColumn(
+                            Modifier.fillMaxSize(),
+                            state = list,
+                            contentPadding = PaddingValues(start = FloatingChrome.margin, end = FloatingChrome.margin, top = 4.dp, bottom = listBottom),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            if (emptySpace != null) {
+                                // A Space with no account yet: how to fill it.
+                                item(key = "empty-space-${emptySpace.id}") {
+                                    EmptySpaceView(state, emptySpace, actions.addAccount, onMoveHere = { actions.moveHere?.invoke(it) })
+                                }
+                            } else {
+                                item(key = "accounts") { AccountsSection(state, actions, onEdit = { isEditing = true }) }
+                                if (state.showsEveryAccount) {
+                                    item(key = "every") { EveryAccountSection(state, actions) }
+                                } else {
+                                    state.account?.let { account ->
+                                        item(key = "account-${account.id}") { AccountSections(state, account, actions, folds) { labelEdit = it } }
+                                    }
+                                }
                             }
                         }
                     }
                 }
             }
         }
+        if (switcher != null && !isEditing) {
+            switcher(
+                Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(
+                        start = TabBarMeasures.margin,
+                        // It ends where the tab bar's tabs end, clear of Compose beside them.
+                        end = TabBarMeasures.margin + TabBarMeasures.height + 28.dp,
+                        bottom = TabBarMeasures.bottomGap + TabBarMeasures.height + SpaceSwitcherGap,
+                    ),
+            )
+        }
     }
     actions.editLabels?.invoke(labelEdit) { labelEdit = null }
+}
+
+/**
+ * A sideways swipe over Mailboxes changes Space ([switchBy]: 1 the next, -1 the previous), as
+ * the Mac's two-finger swipe does. Vertical scrolling is left to the list. Not there at all
+ * without Spaces (null).
+ */
+private fun Modifier.spaceSwipes(switchBy: ((Int) -> Unit)?): Modifier {
+    if (switchBy == null) return this
+    return pointerInput(switchBy) {
+        val far = 80.dp.toPx()
+        var dragged = 0f
+        detectHorizontalDragGestures(
+            onDragStart = { dragged = 0f },
+            onDragEnd = {
+                if (dragged <= -far) switchBy(1) else if (dragged >= far) switchBy(-1)
+                dragged = 0f
+            },
+            onDragCancel = { dragged = 0f },
+        ) { _, amount -> dragged += amount }
+    }
 }
 
 /** ACCOUNTS, with Edit for more than one, then All inboxes and each account with its unread inbox. */
@@ -177,10 +240,13 @@ fun MailboxesScreen(
 private fun AccountsSection(state: AppState, actions: MailboxesActions, onEdit: () -> Unit) {
     val colors = NimbraTheme.colors
     val editHint = stringResource(R.string.edit_accounts_hint)
+    // With Spaces, the Space shown's accounts: ACCOUNTS · WORK.
+    val space = state.shownSpace
+    val header = if (space != null) stringResource(R.string.accounts_of, space.name.uppercase()) else stringResource(R.string.accounts_header)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.Bottom) {
-            SectionHeader(stringResource(R.string.accounts_header), Modifier.weight(1f).padding(start = 4.dp, top = 10.dp))
-            if (state.accounts.size > 1) {
+            SectionHeader(header, Modifier.weight(1f).padding(start = 4.dp, top = 10.dp))
+            if (state.spaceAccounts.size > 1) {
                 Text(
                     stringResource(R.string.edit),
                     style = NimbraTextStyle.SubheadMedium.style,
@@ -193,7 +259,7 @@ private fun AccountsSection(state: AppState, actions: MailboxesActions, onEdit: 
             }
         }
         GroupCard {
-            if (state.accounts.size > 1) {
+            if (state.spaceAccounts.size > 1) {
                 MailboxRow(
                     icon = NimbraIcon.Mail,
                     title = stringResource(R.string.all_inboxes),
@@ -208,7 +274,7 @@ private fun AccountsSection(state: AppState, actions: MailboxesActions, onEdit: 
                     isSelected = state.showsEveryAccount,
                 )
             }
-            for (account in state.accounts) {
+            for (account in state.spaceAccounts) {
                 AccountRow(
                     account = account,
                     unread = state.inboxUnread(account.id),
@@ -227,7 +293,10 @@ private fun AccountsSection(state: AppState, actions: MailboxesActions, onEdit: 
 @Composable
 private fun EveryAccountSection(state: AppState, actions: MailboxesActions) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SectionHeader(stringResource(R.string.mailbox_every_account), Modifier.padding(start = 4.dp, top = 10.dp))
+        // With Spaces, every account of the Space shown: MAILBOX · WORK.
+        val space = state.shownSpace
+        val header = if (space != null) stringResource(R.string.mailbox_of, space.name.uppercase()) else stringResource(R.string.mailbox_every_account)
+        SectionHeader(header, Modifier.padding(start = 4.dp, top = 10.dp))
         GroupCard {
             state.everyAccountMailboxes.forEachIndexed { index, mailbox ->
                 MailboxRow(

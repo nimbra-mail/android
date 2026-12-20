@@ -121,6 +121,12 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
 
     // The tablet's Inbox is the account's; All inboxes is its own in the sidebar.
     LaunchedEffect(Unit) { model.setInboxMergesAccounts(false) }
+    // A Space opened: its All inboxes or its account's Inbox, nothing of the last one's beside.
+    LaunchedEffect(state.spaceLandings) {
+        if (state.spaceLandings == 0) return@LaunchedEffect
+        list = if (state.showsEveryAccount) ListChoice.Listing(ListingKey.allInboxes) else ListChoice.Inbox
+        selection = null
+    }
 
     fun setSidebar(shown: Boolean) {
         if (canDockSidebar) showsSidebar = shown else floatsSidebar = shown

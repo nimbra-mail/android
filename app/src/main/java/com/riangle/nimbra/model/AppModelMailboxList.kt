@@ -40,10 +40,10 @@ fun AppModel.showMailboxes(accountId: String) {
     work.launch { loadMailboxesShown(accountId) }
 }
 
-/** Every account's counts and snoozes, for Mailboxes with All inboxes selected. */
+/** Every account's counts and snoozes (the Space shown's), for Mailboxes with All inboxes selected. */
 fun AppModel.showEveryAccountsMailboxes() {
     work.launch {
-        for (account in _state.value.accounts) loadMailboxesShown(account.id)
+        for (account in _state.value.spaceAccounts) loadMailboxesShown(account.id)
     }
 }
 
@@ -105,7 +105,7 @@ fun AppModel.loadMoreMailbox(key: ListingKey) {
  */
 suspend fun AppModel.refreshMailboxesShown(everyAccount: Boolean) {
     if (everyAccount) {
-        for (account in _state.value.accounts) loadMailboxesShown(account.id)
+        for (account in _state.value.spaceAccounts) loadMailboxesShown(account.id)
     } else {
         _state.value.accountId?.let { loadMailboxesShown(it) }
     }

@@ -17,23 +17,46 @@ import kotlinx.coroutines.launch
 
 /**
  * The accounts as the engine has them, in its order, with each one's mailboxes and counts
- * as kept. The account shown stays, else the default one is shown.
+ * as kept, and the Spaces with them (AppModelSpaces). The account shown stays while it is in
+ * the Space shown, else the Space's default is shown (none in an empty Space).
  */
 internal suspend fun AppModel.reloadAccounts() {
     val accounts = engine(null) { it.accounts() } ?: return
+    val spaces = readSpaces(accounts)
     val ids = accounts.map { it.id }.toSet()
+    var rescoped: Set<ListingKey> = emptySet()
+    var changedScope = false
     _state.update { state ->
-        val shown = state.accountId?.takeIf { it in ids }
-            ?: accounts.firstOrNull { it.isDefault }?.id
-            ?: accounts.firstOrNull()?.id
+        val listed = if (spaces.spaces.isEmpty()) accounts else spaces.accountIds.mapNotNull { id -> accounts.firstOrNull { it.id == id } }
+        val listedIds = listed.map { it.id }
+        val shown = state.accountId?.takeIf { it in listedIds }
+            ?: spaces.defaultAccount?.takeIf { it in listedIds }
+            ?: listed.firstOrNull { it.isDefault }?.id
+            ?: listed.firstOrNull()?.id
+        // Another Space, or other accounts in it: every account's lists are another's now.
+        // Without Spaces (before or after), nothing is scoped and they stay as they were; an
+        // account put in another place among them changes nothing either.
+        val spacesOn = spaces.spaces.isNotEmpty() || state.spaces.isNotEmpty()
+        val scopeChanged = spacesOn && (state.activeSpace != spaces.active || state.spaceAccountIds.toSet() != listedIds.toSet())
+        changedScope = scopeChanged
+        rescoped = if (scopeChanged) state.listings.keys.filter { it.isEveryAccount }.toSet() else emptySet()
         state.copy(
             accounts = accounts,
             accountId = shown,
             split = if (shown == state.accountId) state.split else null,
-            listings = state.listings.filterKeys { it.isEveryAccount || it.accountId in ids },
+            spaces = spaces.spaces,
+            activeSpace = spaces.active,
+            spaceAccountIds = listedIds,
+            spaceDefaultAccount = spaces.defaultAccount,
+            // All inboxes needs two accounts in the Space shown.
+            showsEveryAccount = state.showsEveryAccount && (!spacesOn || listed.size > 1),
+            listings = state.listings.filterKeys { (it.isEveryAccount && it !in rescoped) || it.accountId in ids },
             signedOut = state.signedOut intersect ids,
         )
     }
+    // Every-account loads still on their way were another Space's: they keep nothing.
+    if (changedScope) spaceGeneration++
+    if (rescoped.isNotEmpty()) everyListingsRescoped(rescoped)
     for (account in accounts) {
         loadMailboxes(account.id)
         loadCachedCounts(account.id)

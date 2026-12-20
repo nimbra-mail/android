@@ -94,6 +94,23 @@ class DeviceSettings(
         }
 
     /**
+     * Where each Space was left, as [place] is for the app: the account shown in it, its
+     * category and whether All inboxes was picked, so switching back opens it there
+     * (AppModelSpaces). Device-only, keyed by the Space's id.
+     */
+    fun spacePlace(spaceId: String): Place? {
+        val account = string(SPACE_PLACE + spaceId + ".account") ?: return null
+        val split = string(SPACE_PLACE + spaceId + ".split")?.let { id -> SplitCategory.entries.firstOrNull { it.labelId == id } }
+        return Place(account, split, flag(preferences, SPACE_PLACE + spaceId + ".allInboxes", false))
+    }
+
+    fun setSpacePlace(spaceId: String, place: Place?) {
+        put(preferences, SPACE_PLACE + spaceId + ".account", place?.accountId)
+        put(preferences, SPACE_PLACE + spaceId + ".split", place?.split?.labelId)
+        put(preferences, SPACE_PLACE + spaceId + ".allInboxes", place?.allInboxes)
+    }
+
+    /**
      * Whether an account's inbox was listed on this phone at least once: its first sync is
      * over, and the first-sync card never shows for it again. Forgotten with the account.
      */
@@ -138,6 +155,8 @@ class DeviceSettings(
         private const val PLACE_ALL_INBOXES = "place.allInboxes"
         /** Followed by the account id. */
         private const val LOADED_ONCE = "loadedOnce."
+        /** Followed by the Space's id and the part of its place. */
+        private const val SPACE_PLACE = "spacePlace."
 
         /** This phone's. The demo keeps its own, away from a real install's. */
         fun live(context: Context, demo: Boolean = false) = DeviceSettings(
@@ -157,7 +176,7 @@ class DeviceSettings(
  * choices, and the addresses of accounts the backup already names.
  *
  * Left out on purpose, as they are not settings but what the app remembers: where the inbox
- * was left (`place.*`) and which inboxes were listed once (`loadedOnce.*`), which only mean
+ * was left (`place.*`, and each Space's, `spacePlace.*`) and which inboxes were listed once (`loadedOnce.*`), which only mean
  * something for this phone's accounts and run; the notifications' cursors, the scheduled
  * returns and whether Ask or Android's prompt was shown; the label folds; the day of the last
  * open counted; and what Snooze remembers from its last use (Only if nobody replies and the

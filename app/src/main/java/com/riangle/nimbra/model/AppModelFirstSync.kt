@@ -29,7 +29,7 @@ val AccountKind.firstSyncService: FirstSyncService
 val AppState.firstSync: FirstSyncService?
     get() {
         if (phase != Phase.SignedIn || firstSyncing.isEmpty()) return null
-        if (isInboxMerged) return if (accounts.any { it.id in firstSyncing }) FirstSyncService.Mail else null
+        if (isInboxMerged) return if (spaceAccounts.any { it.id in firstSyncing }) FirstSyncService.Mail else null
         val shown = account ?: return null
         return if (shown.id in firstSyncing) shown.kind.firstSyncService else null
     }
@@ -54,7 +54,7 @@ internal suspend fun AppModel.checkFirstSync(accountId: String) {
 /** The inbox shown (every account's, merged) checked for a first sync. Disk. */
 internal suspend fun AppModel.checkFirstSyncShown() {
     val state = _state.value
-    val accounts = if (state.isInboxMerged) state.accounts.map { it.id } else listOfNotNull(state.accountId)
+    val accounts = if (state.isInboxMerged) state.spaceAccounts.map { it.id } else listOfNotNull(state.accountId)
     for (id in accounts) checkFirstSync(id)
 }
 
@@ -73,7 +73,8 @@ internal fun AppModel.firstSyncEnded(accountId: String, succeeded: Boolean) {
  */
 internal fun AppModel.firstSyncEndedEvery(page: AllInboxesPage?) {
     val listed = page?.threads.orEmpty().mapNotNull { it.accountId }.toSet()
-    for (account in _state.value.accounts) {
+    // All inboxes lists the Space shown's accounts only.
+    for (account in _state.value.spaceAccounts) {
         val loaded = page != null && (page.failedAccounts == 0u || account.id in listed)
         firstSyncEnded(account.id, loaded)
     }

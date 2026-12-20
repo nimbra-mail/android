@@ -14,11 +14,16 @@ import kotlinx.coroutines.flow.update
  */
 data class Place(val accountId: String, val split: SplitCategory?, val allInboxes: Boolean = false)
 
-/** Keeps the account, category and All inboxes shown, once the launch has put back the last ones. */
+/**
+ * Keeps the account, category and All inboxes shown, once the launch has put back the last
+ * ones; with Spaces, as the Space shown's place too, where switching back to it opens.
+ */
 internal fun AppModel.keepPlace() {
     if (!isPlaceRestored) return
     val state = _state.value
-    device.settings.place = state.accountId?.let { Place(it, state.split, state.showsEveryAccount) }
+    val place = state.accountId?.let { Place(it, state.split, state.showsEveryAccount) }
+    device.settings.place = place
+    if (place != null && state.activeSpace.isNotEmpty()) device.settings.setSpacePlace(state.activeSpace, place)
 }
 
 /**
@@ -40,7 +45,7 @@ internal fun AppModel.restoreSplit(place: Place?) {
     if (place != null && place.accountId == state.accountId && state.hasSplitInbox(state.accountId)) {
         _state.update { it.copy(split = place.split) }
     }
-    if (place != null && place.allInboxes && state.accounts.size > 1) {
+    if (place != null && place.allInboxes && state.spaceAccounts.size > 1) {
         _state.update { it.copy(showsEveryAccount = true) }
     }
     isPlaceRestored = true

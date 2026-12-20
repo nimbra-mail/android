@@ -22,4 +22,7 @@
     <string name="backup_missing_one_footnote">%1$s 不在这台手机上：请添加该地址，然后再次导入以恢复其签名。</string>
     <string name="backup_missing_many_footnote">%1$s 不在这台手机上：请添加这些地址，然后再次导入以恢复其签名。</string>
     <string name="backup_replace">替换</string>
+    <plurals name="backup_replace_spaces">
+        <item quantity="other">其中的 %1$d 个空间将替换你现有的空间。</item>
+    </plurals>
 </resources>

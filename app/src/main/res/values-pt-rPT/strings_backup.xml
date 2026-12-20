@@ -22,4 +22,9 @@
     <string name="backup_missing_one_footnote">%1$s não está neste telemóvel: adicione-o e volte a importar para recuperar as respetivas assinaturas.</string>
     <string name="backup_missing_many_footnote">%1$s não estão neste telemóvel: adicione-os e volte a importar para recuperar as respetivas assinaturas.</string>
     <string name="backup_replace">Substituir</string>
+    <plurals name="backup_replace_spaces">
+        <item quantity="one">Os %1$d espaços do ficheiro substituem os seus.</item>
+        <item quantity="many">Os %1$d espaços do ficheiro substituem os seus.</item>
+        <item quantity="other">Os %1$d espaços do ficheiro substituem os seus.</item>
+    </plurals>
 </resources>

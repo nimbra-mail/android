@@ -22,4 +22,8 @@
     <string name="backup_missing_one_footnote">%1$s nuk është në këtë telefon: shtojeni, pastaj importoni përsëri për të rikthyer nënshkrimet e saj.</string>
     <string name="backup_missing_many_footnote">%1$s nuk janë në këtë telefon: shtojini, pastaj importoni përsëri për të rikthyer nënshkrimet e tyre.</string>
     <string name="backup_replace">Zëvendëso</string>
+    <plurals name="backup_replace_spaces">
+        <item quantity="one">%1$d hapësirat e tij zëvendësojnë tuajat.</item>
+        <item quantity="other">%1$d hapësirat e tij zëvendësojnë tuajat.</item>
+    </plurals>
 </resources>

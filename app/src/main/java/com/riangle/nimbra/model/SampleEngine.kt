@@ -53,6 +53,7 @@ import com.riangle.nimbra.core.ScheduledSend
 import com.riangle.nimbra.core.SendOutcome
 import com.riangle.nimbra.core.SignatureInfo
 import com.riangle.nimbra.core.SnoozedThread
+import com.riangle.nimbra.core.Space
 import com.riangle.nimbra.core.SignInRequest
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadAction
@@ -94,6 +95,8 @@ class SampleEngine(
     preferences: Preferences = standardPreferences,
     /** A draft gone from Drafts was sent elsewhere rather than deleted (the demo's `--es draftState sent`). */
     private val draftsSentElsewhere: Boolean = false,
+    /** Its Spaces: none, or the demo's (`--ez sampleSpaces true`, [SampleSpaces.sample]). */
+    private val spaceKeeper: SampleSpaces = SampleSpaces(),
 ) : MailEngine by unsupportedEngine() {
     private val lock = Any()
     /** The accounts whose inbox was listed (all of them, but in the first-sync demo). */
@@ -140,7 +143,44 @@ class SampleEngine(
 
     // Accounts
 
-    override fun accounts(): List<Account> = synchronized(lock) { accounts }
+    override fun accounts(): List<Account> = synchronized(lock) {
+        spaceKeeper.adopt(accounts.map { it.id })
+        spaceKeeper.resolved(accounts)
+    }
+
+    /** The accounts listed in the Space shown (every one without Spaces), as All inboxes lists them. */
+    private fun listedAccounts(): List<Account> = synchronized(lock) { spaceKeeper.listed(spaceKeeper.resolved(accounts)) }
+
+    // Spaces (core's `spaces.rs`, kept by [SampleSpaces])
+
+    override fun spaces(): List<Space> = synchronized(lock) { spaceKeeper.spaces() }
+
+    override fun activeSpace(): String = synchronized(lock) { spaceKeeper.active() }
+
+    override fun spaceAccounts(): List<String> = listedAccounts().map { it.id }
+
+    override fun spaceDefaultAccount(): String? = synchronized(lock) { spaceKeeper.defaultAccount(accounts) }
+
+    override fun addSpace(firstName: String, name: String, icon: String?, color: String?): String {
+        val hexes = palette().map { it.hex }.toSet()
+        return synchronized(lock) { spaceKeeper.add(firstName, name, icon, color, hexes, accounts.map { it.id }) }
+    }
+
+    override fun updateSpace(spaceId: String, name: String, icon: String?, color: String?) {
+        val hexes = palette().map { it.hex }.toSet()
+        synchronized(lock) { spaceKeeper.update(spaceId, name, icon, color, hexes) }
+    }
+
+    override fun removeSpace(spaceId: String) = synchronized(lock) { spaceKeeper.remove(spaceId, accounts.map { it.id }) }
+
+    override fun moveSpace(spaceId: String, to: UInt) = synchronized(lock) { spaceKeeper.move(spaceId, to, accounts.map { it.id }) }
+
+    override fun setAccountSpace(accountId: String, spaceId: String) =
+        synchronized(lock) { spaceKeeper.setAccountSpace(accountId, spaceId, accounts) }
+
+    override fun switchSpace(spaceId: String) = synchronized(lock) { spaceKeeper.switch(spaceId) }
+
+    override fun muteSpace(spaceId: String, muted: Boolean) = synchronized(lock) { spaceKeeper.mute(spaceId, muted) }
 
     override fun moveAccount(accountId: String, to: UInt) = synchronized(lock) {
         val list = accounts.toMutableList()
@@ -342,11 +382,11 @@ class SampleEngine(
     // All inboxes and every account's mailboxes
 
     override fun cachedAllInboxes(): List<ThreadRow> =
-        accounts().flatMap { account -> cachedThreads(account.id, Mailbox.Inbox).map { it.copy(accountId = account.id) } }
+        listedAccounts().flatMap { account -> cachedThreads(account.id, Mailbox.Inbox).map { it.copy(accountId = account.id) } }
             .sortedByDescending { it.timestampMs }
 
     override fun allInboxes(perAccount: UInt): AllInboxesPage {
-        syncFirst(accounts().map { it.id })
+        syncFirst(listedAccounts().map { it.id })
         return page(cachedAllInboxes())
     }
 
@@ -354,13 +394,13 @@ class SampleEngine(
         if (mailbox is Mailbox.Label) throw NimbraException.Invalid("Labels are each account's own.")
         // As the engine does: Gmail's own mailboxes leave out the other accounts.
         val gmailOnly = mailbox is Mailbox.Split || mailbox == Mailbox.Important
-        return accounts().filter { !gmailOnly || it.kind == AccountKind.GMAIL }
+        return listedAccounts().filter { !gmailOnly || it.kind == AccountKind.GMAIL }
             .flatMap { account -> cachedThreads(account.id, mailbox).map { it.copy(accountId = account.id) } }
             .sortedByDescending { it.timestampMs }
     }
 
     override fun everyMailbox(mailbox: Mailbox, perAccount: UInt): AllInboxesPage {
-        if (mailbox is Mailbox.Split) syncFirst(accounts().map { it.id })
+        if (mailbox is Mailbox.Split) syncFirst(listedAccounts().map { it.id })
         return page(cachedEveryMailbox(mailbox))
     }
 
@@ -969,7 +1009,9 @@ class SampleEngine(
     /** Nothing new arrives in the sample mail. */
     override fun checkForChanges(accountId: String, cursor: String?): SyncResult {
         account(accountId)
-        return SyncResult("sample", emptyList(), emptyList(), emptyList(), 0u, notify = true, expired = false)
+        // A muted Space's new mail sends no notification, as the engine's does not.
+        val notify = synchronized(lock) { !spaceKeeper.muted(accountId) }
+        return SyncResult("sample", emptyList(), emptyList(), emptyList(), 0u, notify = notify, expired = false)
     }
 
     /** The snoozes due by now come back to the inbox, as iOS's sample does. */
@@ -1006,7 +1048,7 @@ class SampleEngine(
         val unread = rows.filter { it.unread }.groupBy { it.accountId.orEmpty() }
         return AllInboxesPage(
             threads = rows,
-            unread = accounts().map { LabelCount(it.id, (unread[it.id]?.size ?: 0).toUInt(), 0u) },
+            unread = listedAccounts().map { LabelCount(it.id, (unread[it.id]?.size ?: 0).toUInt(), 0u) },
             failedAccounts = 0u,
         )
     }

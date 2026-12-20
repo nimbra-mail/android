@@ -22,4 +22,9 @@
     <string name="backup_missing_one_footnote">%1$s non è su questo telefono: aggiungilo, poi importa di nuovo per recuperare le sue firme.</string>
     <string name="backup_missing_many_footnote">%1$s non sono su questo telefono: aggiungili, poi importa di nuovo per recuperare le loro firme.</string>
     <string name="backup_replace">Sostituisci</string>
+    <plurals name="backup_replace_spaces">
+        <item quantity="one">I suoi %1$d spazi sostituiscono i tuoi.</item>
+        <item quantity="many">I suoi %1$d spazi sostituiscono i tuoi.</item>
+        <item quantity="other">I suoi %1$d spazi sostituiscono i tuoi.</item>
+    </plurals>
 </resources>

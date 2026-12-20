@@ -14,6 +14,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
@@ -64,14 +65,14 @@ fun BackupReviewSheet(pending: PendingBackupImport, onDismiss: () -> Unit, onRep
                     .padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                // What it replaces, as the Mac's dialog says it.
-                GroupFootnote(
-                    if (review.accounts.isEmpty()) {
-                        stringResource(R.string.backup_review_summary, pending.name)
-                    } else {
-                        stringResource(R.string.backup_review_summary_accounts, pending.name, listed(review.accounts))
-                    },
-                )
+                // What it replaces, as the Mac's dialog says it, and its Spaces when it brings some.
+                val summary = if (review.accounts.isEmpty()) {
+                    stringResource(R.string.backup_review_summary, pending.name)
+                } else {
+                    stringResource(R.string.backup_review_summary_accounts, pending.name, listed(review.accounts))
+                }
+                val spaces = if (review.spaces > 0u) pluralStringResource(R.plurals.backup_replace_spaces, review.spaces.toInt(), review.spaces.toInt()) else null
+                GroupFootnote(if (spaces == null) summary else "$summary $spaces")
                 Addresses(stringResource(R.string.backup_accounts_here_header), review.accounts, NimbraIcon.User)
                 if (review.added.isNotEmpty()) {
                     Addresses(stringResource(R.string.backup_added_header), review.added, NimbraIcon.Plus)

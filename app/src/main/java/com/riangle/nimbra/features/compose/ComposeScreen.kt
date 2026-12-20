@@ -127,6 +127,7 @@ import com.riangle.nimbra.model.scheduleSend
 import com.riangle.nimbra.model.send
 import com.riangle.nimbra.model.sendLaterTimes
 import com.riangle.nimbra.model.setFrom
+import com.riangle.nimbra.model.fromAccounts
 import com.riangle.nimbra.model.editSignature
 import com.riangle.nimbra.model.resetSignature
 import com.riangle.nimbra.model.setSignature
@@ -490,7 +491,8 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
                 .padding(start = maxOf(with(density) { fromFrame.inSpace().left.toDp() } + 89.dp, 16.dp), end = 12.dp),
         ) {
             FromMenu(
-                accounts = state.accounts,
+                // The Space shown's accounts, and the From's own when it is another Space's.
+                accounts = state.fromAccounts(composer.from),
                 selected = composer.from,
                 selectedAlias = composer.alias,
                 pick = { account, alias ->

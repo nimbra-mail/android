@@ -22,4 +22,10 @@
     <string name="backup_missing_one_footnote">%1$s v tomto telefonu není: přidej tento účet a pak importuj znovu, aby se vrátily jeho podpisy.</string>
     <string name="backup_missing_many_footnote">%1$s v tomto telefonu nejsou: přidej je a pak importuj znovu, aby se vrátily jejich podpisy.</string>
     <string name="backup_replace">Nahradit</string>
+    <plurals name="backup_replace_spaces">
+        <item quantity="one">Jeho %1$d prostory nahradí ty vaše.</item>
+        <item quantity="few">Jeho %1$d prostory nahradí ty vaše.</item>
+        <item quantity="many">Jeho %1$d prostorů nahradí ty vaše.</item>
+        <item quantity="other">Jeho %1$d prostorů nahradí ty vaše.</item>
+    </plurals>
 </resources>

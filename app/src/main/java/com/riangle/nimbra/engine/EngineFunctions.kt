@@ -75,6 +75,9 @@ interface EngineFunctions {
     /** The colours an account or a label can be given, in the Mac's order (Gmail's own). */
     fun colorPalette(): List<PaletteColor>
 
+    /** The longest a Space's name is kept, in characters (the name field cuts it there). */
+    fun spaceNameChars(): UInt = 40u
+
     /** The name a settings backup is offered under ("Nimbra Settings.json"). */
     fun settingsBackupFileName(): String
 
@@ -105,6 +108,7 @@ interface EngineFunctions {
         override fun coreVersion() = com.riangle.nimbra.core.coreVersion()
         private val palette by lazy { com.riangle.nimbra.core.colorPalette() }
         override fun colorPalette() = palette
+        override fun spaceNameChars() = com.riangle.nimbra.core.spaceNameChars()
         override fun settingsBackupFileName() = com.riangle.nimbra.core.settingsBackupFileName()
     }
 }

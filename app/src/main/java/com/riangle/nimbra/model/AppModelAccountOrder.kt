@@ -22,3 +22,16 @@ fun AppModel.moveAccount(from: Int, to: Int) {
         reloadAccounts()
     }
 }
+
+/**
+ * Moves the account at [from] among the Space shown's accounts to the place [to] (both places
+ * in that list, [to] after the move): its place among every account is the one the account
+ * at [to] has. Without Spaces, as [moveAccount].
+ */
+fun AppModel.moveListedAccount(from: Int, to: Int) {
+    val state = _state.value
+    val listed = state.spaceAccounts
+    if (from !in listed.indices || to !in listed.indices || from == to) return
+    val all = state.accounts.map { it.id }
+    moveAccount(all.indexOf(listed[from].id), all.indexOf(listed[to].id))
+}

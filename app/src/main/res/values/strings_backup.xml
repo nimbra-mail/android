@@ -23,4 +23,9 @@
     <string name="backup_missing_one_footnote">%1$s is not on this phone: add it, then import again to bring back its signatures.</string>
     <string name="backup_missing_many_footnote">%1$s are not on this phone: add them, then import again to bring back their signatures.</string>
     <string name="backup_replace">Replace</string>
+    <!-- After the review's summary, when the file brings Spaces. %1$d is how many (always 2 or more). -->
+    <plurals name="backup_replace_spaces">
+        <item quantity="one">Its %1$d Spaces replace yours.</item>
+        <item quantity="other">Its %1$d Spaces replace yours.</item>
+    </plurals>
 </resources>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spaces: groups of accounts (Work, Personal…), switched at the bottom of Mailboxes (desktop: spaces.ftl) -->
+
+    <!-- The switcher at the bottom of Mailboxes -->
+    <string name="spaces_new">New Space</string>
+    <!-- Before there are Spaces: the switcher's one item, standing for every account, then what screen readers say. -->
+    <string name="spaces_home">Home</string>
+    <string name="spaces_home_a11y">Home, all accounts</string>
+    <!-- The name of the first Space, which holds every account, made with the second one. -->
+    <string name="spaces_first_name">Personal</string>
+    <!-- The sample mail's Spaces. -->
+    <string name="spaces_sample_work">Work</string>
+    <string name="spaces_sample_side">Side project</string>
+    <!-- Mailboxes' overline over the accounts while Spaces are on. %1$s is the Space's name, upper-cased. -->
+    <string name="accounts_of">ACCOUNTS · %1$s</string>
+
+    <!-- New Space and Edit Space -->
+    <string name="spaces_new_title">New Space</string>
+    <string name="spaces_edit_title">Edit Space</string>
+    <string name="spaces_name_placeholder">Name</string>
+    <string name="spaces_icon">Icon</string>
+    <string name="spaces_color">Color</string>
+    <string name="spaces_accounts">Accounts</string>
+    <string name="spaces_accounts_note">Checked accounts move here from their Space.</string>
+    <string name="spaces_create">Create</string>
+    <string name="spaces_save">Save</string>
+
+    <!-- An empty Space (no account in it yet). %1$s is the Space's name. -->
+    <string name="spaces_empty_title">Make %1$s yours.</string>
+    <string name="spaces_empty_line">A Space has its own inbox, search and From menu, apart from your other Spaces. Add an account or move one here.</string>
+    <string name="spaces_empty_list">No accounts in this Space yet.</string>
+    <string name="spaces_empty_sidebar">No accounts yet</string>
+    <!-- Overlines over the two parts, upper-cased in the app. -->
+    <string name="spaces_empty_add">Add an account</string>
+    <string name="spaces_empty_move_heading">Or move one here</string>
+    <string name="spaces_empty_move">Move here</string>
+    <!-- For screen readers: a "Move here" row. %1$s is the account, %2$s the Space shown. -->
+    <string name="spaces_empty_move_a11y">Move %1$s to %2$s</string>
+    <string name="spaces_empty_show_all">Show all %1$d</string>
+
+    <!-- A Space's long-press menu -->
+    <string name="spaces_menu_rename">Rename…</string>
+    <string name="spaces_menu_icon">Icon</string>
+    <string name="spaces_menu_color">Color</string>
+    <string name="spaces_menu_mute">Mute notifications</string>
+    <string name="spaces_menu_unmute">Unmute notifications</string>
+    <string name="spaces_menu_delete">Delete Space…</string>
+
+    <!-- Names for screen readers. A Space in the switcher with unread mail: %1$s is its name, %2$d the count. -->
+    <plurals name="spaces_item_unread">
+        <item quantity="one">%1$s, %2$d unread</item>
+        <item quantity="other">%1$s, %2$d unread</item>
+    </plurals>
+    <!-- A muted Space in the switcher with unread mail (its dot is grey). -->
+    <plurals name="spaces_item_unread_muted">
+        <item quantity="one">%1$s, %2$d unread, muted</item>
+        <item quantity="other">%1$s, %2$d unread, muted</item>
+    </plurals>
+    <!-- The handle a row is dragged by. -->
+    <string name="spaces_reorder">Reorder</string>
+    <string name="spaces_color_none">No color</string>
+    <string name="spaces_color_red">Red</string>
+    <string name="spaces_color_orange">Orange</string>
+    <string name="spaces_color_yellow">Yellow</string>
+    <string name="spaces_color_green">Green</string>
+    <string name="spaces_color_mint">Mint</string>
+    <string name="spaces_color_teal">Teal</string>
+    <string name="spaces_color_blue">Blue</string>
+    <string name="spaces_color_purple">Purple</string>
+    <string name="spaces_color_pink">Pink</string>
+    <string name="spaces_color_gray">Gray</string>
+    <!-- The icon choice that shows the first letter of the Space's name. -->
+    <string name="spaces_icon_letter">Letter</string>
+    <string name="spaces_icon_house">House</string>
+    <string name="spaces_icon_briefcase">Briefcase</string>
+    <string name="spaces_icon_user">Person</string>
+    <string name="spaces_icon_users">People</string>
+    <string name="spaces_icon_heart">Heart</string>
+    <string name="spaces_icon_star">Star</string>
+    <string name="spaces_icon_rocket">Rocket</string>
+    <string name="spaces_icon_code">Code</string>
+    <string name="spaces_icon_book_open">Book</string>
+    <string name="spaces_icon_sparkles">Sparkles</string>
+    <string name="spaces_icon_layers">Layers</string>
+    <string name="spaces_icon_zap">Lightning</string>
+    <string name="spaces_icon_mail">Mail</string>
+    <string name="spaces_icon_palette">Palette</string>
+
+    <!-- Deleting a Space. %1$s is the Space's name. -->
+    <string name="spaces_delete_title">Delete “%1$s”?</string>
+    <!-- %1$s is the name of the Space its accounts move to. -->
+    <string name="spaces_delete_detail">Its accounts move to %1$s. No mail is deleted.</string>
+    <string name="spaces_delete_confirm">Delete Space</string>
+
+    <!-- Settings › Spaces -->
+    <string name="settings_tab_spaces">Spaces</string>
+    <!-- Before there are Spaces: what they are, under the page's title. -->
+    <string name="settings_spaces_lede">Keep work and life apart: a Space groups your accounts, and Mailboxes shows one at a time.</string>
+    <string name="settings_spaces_point_inbox">Its own inbox</string>
+    <string name="settings_spaces_point_inbox_detail">Mailboxes, All inboxes, search and the From menu show only the Space’s accounts.</string>
+    <string name="settings_spaces_point_switch">Switch in a moment</string>
+    <string name="settings_spaces_point_switch_detail">At the bottom of Mailboxes, or swipe sideways.</string>
+    <string name="settings_spaces_point_mute">Quiet when muted</string>
+    <string name="settings_spaces_point_mute_detail">A muted Space sends no notifications and shows no badge, only a grey dot.</string>
+    <!-- Under New Space. -->
+    <string name="settings_spaces_new_note">Pick its accounts when you make it. The rest stay as they are.</string>
+    <!-- With Spaces: under the page's title. -->
+    <string name="settings_spaces_intro">Each Space has its own inbox, search and From menu. Switch at the bottom of Mailboxes; touch and hold a Space for its menu.</string>
+    <!-- While reordering. -->
+    <string name="settings_spaces_reorder_intro">Drag a Space to change its place in the switcher.</string>
+    <string name="settings_spaces_no_accounts">No accounts</string>
+    <plurals name="settings_spaces_count">
+        <item quantity="one">%1$d account</item>
+        <item quantity="other">%1$d accounts</item>
+    </plurals>
+    <string name="settings_spaces_muted">Muted</string>
+    <!-- "2 accounts · Muted" -->
+    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
+
+    <!-- An account's page in Settings › Accounts -->
+    <string name="settings_account_space_header">SPACE</string>
+    <string name="settings_account_space">Space</string>
+    <string name="settings_account_space_detail">Its mail shows only while this Space is open.</string>
+</resources>
