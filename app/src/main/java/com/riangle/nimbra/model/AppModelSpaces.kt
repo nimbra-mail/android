@@ -341,19 +341,64 @@ fun AppModel.spaceNameChars(): Int = host?.functions?.spaceNameChars()?.toInt() 
  */
 fun spaceNameCut(text: String, most: Int): String {
     val line = text.replace("\r", "").replace("\n", "")
-    val breaks = java.text.BreakIterator.getCharacterInstance()
-    breaks.setText(line)
     var kept = 0
     var count = 0
-    var start = breaks.first()
-    var end = breaks.next()
-    while (end != java.text.BreakIterator.DONE) {
-        val points = line.codePointCount(start, end)
+    for (end in graphemeEnds(line)) {
+        val points = line.codePointCount(kept, end)
         if (count + points > most) break
         count += points
         kept = end
-        start = end
-        end = breaks.next()
     }
     return line.substring(0, kept)
 }
+
+/**
+ * Where each character as people see it (grapheme cluster) ends in [line]. The JDK's and
+ * Android's character [java.text.BreakIterator] splits emoji sequences (a family's joiners, a
+ * skin tone, an emoji presentation selector, a flag's two letters), so its pieces are joined
+ * again as Unicode's extended grapheme clusters keep them.
+ */
+private fun graphemeEnds(line: String): List<Int> {
+    val breaks = java.text.BreakIterator.getCharacterInstance()
+    breaks.setText(line)
+    val ends = mutableListOf<Int>()
+    // The cluster before ends in one regional indicator still waiting for its pair.
+    var loneRegional = false
+    var start = breaks.first()
+    var end = breaks.next()
+    while (end != java.text.BreakIterator.DONE) {
+        val first = line.codePointAt(start)
+        val regional = isRegionalIndicator(first)
+        val joins = ends.isNotEmpty() && (
+            line.codePointBefore(start) == ZERO_WIDTH_JOINER ||
+                extendsCluster(first) ||
+                (regional && loneRegional)
+            )
+        if (joins) {
+            ends[ends.lastIndex] = end
+            loneRegional = false
+        } else {
+            ends += end
+            loneRegional = regional && line.codePointCount(start, end) == 1
+        }
+        start = end
+        end = breaks.next()
+    }
+    return ends
+}
+
+private const val ZERO_WIDTH_JOINER = 0x200D
+
+private fun isRegionalIndicator(point: Int): Boolean = point in 0x1F1E6..0x1F1FF
+
+/** A code point that belongs to the character before it, never one of its own. */
+private fun extendsCluster(point: Int): Boolean =
+    point == ZERO_WIDTH_JOINER ||
+        point == 0xFE0E || point == 0xFE0F || // text and emoji presentation selectors
+        point in 0x1F3FB..0x1F3FF || // skin tones
+        point == 0x20E3 || // the keycap
+        point in 0xE0020..0xE007F || // tags (a subdivision's flag)
+        when (Character.getType(point).toByte()) {
+            Character.NON_SPACING_MARK, Character.ENCLOSING_MARK, Character.COMBINING_SPACING_MARK -> true
+            else -> false
+        }
