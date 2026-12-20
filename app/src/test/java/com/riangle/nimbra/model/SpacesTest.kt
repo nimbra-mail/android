@@ -63,26 +63,31 @@ class SpacesTest {
         base.counts["g1"] = listOf(LabelCount("INBOX", 2u, 0u))
         base.counts["g2"] = listOf(LabelCount("INBOX", 1u, 0u))
         base.counts["i1"] = listOf(LabelCount("INBOX", 5u, 0u))
+        // The engine's All inboxes reports each inbox's unread as its counts do: the fake counts
+        // the unread rows it lists, so each account lists as many as its count says.
+        base.allInboxRows = listOf("g1" to 2, "g2" to 1, "i1" to 5).flatMap { (account, unread) ->
+            (1..unread).map { FakeEngine.row("$account-$it", account = account, unread = true) }
+        }
         val model = model(threeSpaces(base), this).also { it.start() }
         model.setInboxMergesAccounts(true)
         var state = model.state.value
-        assertEquals("work", state.activeSpace)
-        assertEquals(listOf("g1", "g2"), model.ids())
-        assertTrue(state.accountId in listOf("g1", "g2"))
-        assertTrue(state.isInboxMerged)
+        assertEquals("the Space shown at first", "work", state.activeSpace)
+        assertEquals("Work's accounts", listOf("g1", "g2"), model.ids())
+        assertTrue("the account shown is Work's: ${state.accountId}", state.accountId in listOf("g1", "g2"))
+        assertTrue("Work's two inboxes are merged", state.isInboxMerged)
         // All inboxes counts the Space's inboxes only.
-        assertEquals(3, state.allInboxesUnread)
-        assertEquals(3, state.unreadCount(null))
+        assertEquals("All inboxes' unread in Work", 3, state.allInboxesUnread)
+        assertEquals("the merged Inbox's unread in Work", 3, state.unreadCount(null))
 
         model.switchSpace("personal")
         state = model.state.value
-        assertEquals("personal", state.activeSpace)
-        assertEquals(listOf("i1"), model.ids())
-        assertEquals("i1", state.accountId)
+        assertEquals("the Space shown after switching", "personal", state.activeSpace)
+        assertEquals("Personal's accounts", listOf("i1"), model.ids())
+        assertEquals("the account shown in Personal", "i1", state.accountId)
         // One account: no All inboxes, no merging.
-        assertFalse(state.showsEveryAccount)
-        assertFalse(state.isInboxMerged)
-        assertEquals(5, state.allInboxesUnread)
+        assertFalse("All inboxes with one account", state.showsEveryAccount)
+        assertFalse("a merged Inbox with one account", state.isInboxMerged)
+        assertEquals("All inboxes' unread in Personal", 5, state.allInboxesUnread)
     }
 
     @Test fun fromOffersTheSpacesAccountsAndTheCurrentOne() = runTest {
@@ -310,12 +315,15 @@ class SpacesTest {
         )
         model.openEngine()
         model.reloadAccounts()
-        assertEquals(7, model.state.value.inboxUnread("g1"))
+        // Listed once, so the held refresh goes straight to the network: a first one reads the
+        // device first, and its answer would wait for this thread, held on `entered` below.
+        model.refreshEvery(Mailbox.Inbox)
+        assertEquals("g1's inbox unread before the race", 7, model.state.value.inboxUnread("g1"))
 
         blockNext = true
         val refreshing = launch { model.refreshEvery(Mailbox.Inbox) }
         runCurrent()
-        assertTrue(entered.await(5, TimeUnit.SECONDS))
+        assertTrue("Personal's All inboxes reached the engine", entered.await(5, TimeUnit.SECONDS))
         // Work is shown while Personal's list is on its way.
         base.allInboxRows = emptyList()
         model.switchSpaceNow("work")
@@ -323,10 +331,11 @@ class SpacesTest {
         refreshing.join()
 
         val state = model.state.value
-        assertEquals("work", state.activeSpace)
+        assertEquals("the Space shown after the race", "work", state.activeSpace)
         // Nothing of it landed in Work: no rows, no unread.
-        assertTrue(state.listings[ListingKey.allInboxes]?.threads.orEmpty().none { it.id == "personal" })
-        assertEquals(7, state.inboxUnread("g1"))
+        val rows = state.listings[ListingKey.allInboxes]?.threads.orEmpty().map { it.id }
+        assertTrue("Personal's row landed in Work's All inboxes: $rows", "personal" !in rows)
+        assertEquals("g1's inbox unread after the race", 7, state.inboxUnread("g1"))
     }
 
     // Emptying a bin
@@ -456,7 +465,7 @@ class SpacesTest {
     @Test fun aNameIsCutAsTheEngineKeepsItNeverHalfAnEmoji() {
         val letters = "a".repeat(39)
         // A family emoji is five code points: it doesn't fit after 39 letters, and is never split.
-        assertEquals(letters, spaceNameCut(letters + "\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67", 40))
+        assertEquals("a family emoji after 39 letters", letters, spaceNameCut(letters + "\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67", 40))
         assertEquals("b".repeat(40), spaceNameCut("b".repeat(45), 40))
         assertEquals("WorkStuff", spaceNameCut("Work\nStuff", 40))
         // The sample engine counts as core does: code points.
