@@ -18,7 +18,7 @@
     <img src="https://img.shields.io/badge/Kotlin-2.4-7f52ff?style=flat&logo=kotlin&logoColor=white" alt="Kotlin 2.4" />
     <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-8b7cff?style=flat" alt="Jetpack Compose" />
     <img src="https://img.shields.io/badge/status-early-555?style=flat" alt="Early" />
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3da639?style=flat" alt="MIT license" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-3da639?style=flat" alt="GPL-3.0 license" /></a>
     <a href="https://nimbra.me/discord"><img src="https://img.shields.io/badge/chat-Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Discord" /></a>
   </p>
 
@@ -126,4 +126,6 @@ Questions or ideas? Talk to us on [Discord](https://nimbra.me/discord).
 
 ## License
 
-[MIT](LICENSE). Geist and Instrument Serif are under the [SIL Open Font License](licenses/).
+Nimbra is free software, licensed under the GNU General Public License v3.0 or later ([LICENSE](LICENSE)), with an additional permission for app stores ([APP_STORE_EXCEPTION.md](APP_STORE_EXCEPTION.md)): anyone may ship Nimbra or a fork through the App Store, Google Play or the Microsoft Store, as long as its source stays available under the same license. Versions released before this change were MIT ([LICENSE-MIT-PRIOR](LICENSE-MIT-PRIOR)).
+
+Geist and Instrument Serif are under the [SIL Open Font License](licenses/).
