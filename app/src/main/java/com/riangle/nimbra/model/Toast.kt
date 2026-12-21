@@ -2,6 +2,7 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.CatchUpResult
 import com.riangle.nimbra.core.MovedToDrafts
+import com.riangle.nimbra.core.SentCopy
 import java.util.concurrent.atomic.AtomicLong
 
 /**
@@ -57,11 +58,13 @@ data class Toast(
         data class Unblocked(val name: String) : What
 
         // Writing and sending (iOS: AppModel+Sending.swift's toasts). [subject] is the
-        // message's as it was written; the screen quotes it.
+        // message's as it was written; the screen quotes it. A [SentCopy] given is what became
+        // of a sent message's copy in Sent when it is not there yet (`SAVED_LOCALLY`, filed
+        // later, or `UNCONFIRMED`): the screen adds a quiet note. Null says nothing more.
 
         /** Held for the undo time ("Sending…"). */
         data object Sending : What
-        data object MessageSent : What
+        data class MessageSent(val copy: SentCopy? = null) : What
         /** Offline: it waits for the connection ([kept]: on the device, so quitting cannot lose it). */
         data class WaitingForConnection(val kept: Boolean) : What
         /** The answer never came: it may have gone, and it is in Drafts or kept here. */
@@ -71,13 +74,18 @@ data class Toast(
         /** Its account was signed out: it goes once it is signed in again. */
         data class SignedOutNotSent(val subject: String) : What
         /** A message an earlier run left was sent. */
-        data class SentWaiting(val subject: String) : What
+        data class SentWaiting(val subject: String, val copy: SentCopy? = null) : What
         /** What an earlier run left went to Drafts, and why. */
         data class LeftBehind(val moved: MovedToDrafts) : What
         /** Back online: what waited went, or went to Drafts. */
         data class BackOnline(val done: CatchUpResult) : What
         /** Send later that was due was sent. */
-        data class ScheduledSent(val count: Int) : What
+        data class ScheduledSent(val count: Int, val copy: SentCopy? = null) : What
+        /**
+         * Send later whose server never answered, more than one: they may have gone, so they are
+         * not sent again by themselves and are in Drafts. One is [MaybeSent], by its subject.
+         */
+        data class ScheduledMaybeSent(val count: Int) : What
         /** Send later took it, for [atMs]. */
         data class Scheduled(val atMs: Long) : What
         /** A draft opened from Drafts is no longer there. */

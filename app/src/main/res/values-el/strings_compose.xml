@@ -77,6 +77,12 @@
         <item quantity="one">Στάλθηκε %d προγραμματισμένο μήνυμα.</item>
         <item quantity="other">Στάλθηκαν %d προγραμματισμένα μηνύματα.</item>
     </plurals>
+    <string name="sent_copy_later">Ένα αντίγραφο φυλάσσεται και θα μπει στα Απεσταλμένα όταν το επιτρέψει ο διακομιστής.</string>
+    <string name="sent_copy_unconfirmed">Δεν ήταν δυνατό να ελεγχθεί αν υπάρχει αντίγραφο στα Απεσταλμένα.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">Ένα προγραμματισμένο μήνυμα ίσως έχει ήδη σταλεί: ελέγξτε τα Απεσταλμένα πριν το στείλετε ξανά. Βρίσκεται στα Πρόχειρα.</item>
+        <item quantity="other">%d προγραμματισμένα μηνύματα ίσως έχουν ήδη σταλεί: ελέγξτε τα Απεσταλμένα πριν τα στείλετε ξανά. Βρίσκονται στα Πρόχειρα.</item>
+    </plurals>
     <string name="scheduled_for">Προγραμματίστηκε για %1$s.</string>
     <string name="draft_gone">Αυτό το πρόχειρο δεν υπάρχει πια στο Gmail.</string>
     <string name="finish_writing_first">Ολοκληρώστε ή κλείστε αυτό που γράφετε και πατήστε ξανά «Κατάργηση εγγραφής».</string>

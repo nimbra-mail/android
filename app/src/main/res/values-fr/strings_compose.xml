@@ -81,6 +81,12 @@
         <item quantity="many">%d messages programmés ont été envoyés.</item>
         <item quantity="other">%d messages programmés ont été envoyés.</item>
     </plurals>
+    <string name="sent_copy_later">Nimbra garde une copie et la range dans Envoyés dès que le serveur le permet.</string>
+    <string name="sent_copy_unconfirmed">Nimbra n’a pas pu vérifier qu’Envoyés en a une copie.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">Un message programmé a peut-être déjà été envoyé : vérifiez Envoyés avant de le renvoyer. Il est dans Brouillons.</item>
+        <item quantity="other">%d messages programmés ont peut-être déjà été envoyés : vérifiez Envoyés avant de les renvoyer. Ils sont dans Brouillons.</item>
+    </plurals>
     <string name="scheduled_for">Programmé pour %1$s.</string>
     <string name="draft_gone">Ce brouillon n’est plus dans Gmail.</string>
     <string name="finish_writing_first">Terminez ou fermez ce que vous rédigez, puis touchez de nouveau Se désabonner.</string>

@@ -101,7 +101,9 @@ private suspend fun AppModel.delivered(outcome: SendOutcome, item: OutboxItem) {
     when (outcome) {
         SendOutcome.Sent -> {
             reached(account)
-            show(Toast(Toast.What.MessageSent))
+            // Its copy in Sent, when not there yet (IMAP): a quiet note, not an error.
+            val copy = send.sentCopy().worthTelling
+            show(sentToast(Toast.What.MessageSent(copy), copy))
             doneAfterAnswer(item.composer)
         }
         SendOutcome.WaitingForConnection -> {
@@ -168,7 +170,10 @@ internal suspend fun AppModel.pickUpUnsent(accountId: String) {
     for (send in report.toSend) {
         val subject = send.subject()
         when (val outcome = engine(accountId) { send.deliver() } ?: SendOutcome.WaitingForConnection) {
-            SendOutcome.Sent -> show(Toast(Toast.What.SentWaiting(subject)))
+            SendOutcome.Sent -> {
+                val copy = send.sentCopy().worthTelling
+                show(sentToast(Toast.What.SentWaiting(subject, copy), copy))
+            }
             SendOutcome.WaitingForConnection -> {
                 engine(accountId) { it.waitForConnection(send) }
                 _state.update { it.copy(isOffline = true) }

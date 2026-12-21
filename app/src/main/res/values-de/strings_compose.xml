@@ -77,6 +77,12 @@
         <item quantity="one">%d geplante Nachricht wurde gesendet.</item>
         <item quantity="other">%d geplante Nachrichten wurden gesendet.</item>
     </plurals>
+    <string name="sent_copy_later">Nimbra behält eine Kopie und legt sie unter „Gesendet“ ab, sobald der Server es zulässt.</string>
+    <string name="sent_copy_unconfirmed">Nimbra konnte nicht prüfen, ob „Gesendet“ eine Kopie hat.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">Eine geplante Nachricht wurde eventuell schon gesendet: Sieh unter „Gesendet“ nach, bevor du sie erneut sendest. Sie liegt in den Entwürfen.</item>
+        <item quantity="other">%d geplante Nachrichten wurden eventuell schon gesendet: Sieh unter „Gesendet“ nach, bevor du sie erneut sendest. Sie liegen in den Entwürfen.</item>
+    </plurals>
     <string name="scheduled_for">Geplant für %1$s.</string>
     <string name="draft_gone">Dieser Entwurf ist nicht mehr in Gmail.</string>
     <string name="finish_writing_first">Beende oder schließe, was du gerade schreibst, und tippe dann erneut auf Abbestellen.</string>

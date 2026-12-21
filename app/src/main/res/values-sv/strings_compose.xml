@@ -77,6 +77,12 @@
         <item quantity="one">%d schemalagt meddelande skickades.</item>
         <item quantity="other">%d schemalagda meddelanden skickades.</item>
     </plurals>
+    <string name="sent_copy_later">Nimbra sparar en kopia och lägger den i Skickat när servern tillåter det.</string>
+    <string name="sent_copy_unconfirmed">Nimbra kunde inte kontrollera att Skickat har en kopia.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">Ett schemalagt meddelande kan redan ha skickats: titta i Skickat innan du skickar det igen. Det ligger i Utkast.</item>
+        <item quantity="other">%d schemalagda meddelanden kan redan ha skickats: titta i Skickat innan du skickar dem igen. De ligger i Utkast.</item>
+    </plurals>
     <string name="scheduled_for">Schemalagt till %1$s.</string>
     <string name="draft_gone">Utkastet finns inte längre i Gmail.</string>
     <string name="finish_writing_first">Avsluta eller stäng det du skriver och tryck sedan på Avsluta prenumeration igen.</string>

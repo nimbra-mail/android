@@ -77,6 +77,12 @@
         <item quantity="one">%d zamanlanmış ileti gönderildi.</item>
         <item quantity="other">%d zamanlanmış ileti gönderildi.</item>
     </plurals>
+    <string name="sent_copy_later">Nimbra bir kopyasını saklar ve sunucu izin verdiğinde Gönderilenler’e koyar.</string>
+    <string name="sent_copy_unconfirmed">Nimbra, Gönderilenler’de bir kopyası olup olmadığını denetleyemedi.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">Planlanan bir ileti gönderilmiş olabilir: yeniden göndermeden önce Gönderilenler’e bakın. Taslaklarda duruyor.</item>
+        <item quantity="other">Planlanan %d ileti gönderilmiş olabilir: yeniden göndermeden önce Gönderilenler’e bakın. Taslaklarda duruyorlar.</item>
+    </plurals>
     <string name="scheduled_for">%1$s için zamanlandı.</string>
     <string name="draft_gone">Bu taslak artık Gmail’de değil.</string>
     <string name="finish_writing_first">Yazdığınızı bitirin veya kapatın, sonra Abonelikten çık’a yeniden dokunun.</string>

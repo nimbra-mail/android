@@ -372,6 +372,10 @@ class AppModel(
     internal val savedDrafts = mutableMapOf<ThreadKey, String>()
     /** Accounts whose unsent mail from an earlier run was picked up (`pickUpUnsent`). */
     internal val pickedUp = mutableSetOf<String>()
+    /** When each IMAP account last filed the copies in Sent it kept (`fileKeptCopies`), ms since 1970. */
+    internal val copiesTried = mutableMapOf<String, Long>()
+    /** The accounts filing them right now. */
+    internal val filingCopies = mutableSetOf<String>()
     /** Accounts whose contacts were learnt this run (`learnContacts`), or that stopped. */
     internal val contactsLearnt = mutableSetOf<String>()
     /** Nimbra left the front (`enteredBackground`): toasts wait for it to come back. */

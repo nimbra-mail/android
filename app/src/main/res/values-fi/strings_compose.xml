@@ -77,6 +77,12 @@
         <item quantity="one">%d ajastettu viesti lähetettiin.</item>
         <item quantity="other">%d ajastettua viestiä lähetettiin.</item>
     </plurals>
+    <string name="sent_copy_later">Kopio säilytetään, ja se viedään Lähetettyihin, kun palvelin sallii sen.</string>
+    <string name="sent_copy_unconfirmed">Ei voitu tarkistaa, onko Lähetetyissä kopio.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">Ajastettu viesti on ehkä jo lähetetty: tarkista Lähetetyt ennen kuin lähetät sen uudelleen. Se on luonnoksissa.</item>
+        <item quantity="other">%d ajastettua viestiä on ehkä jo lähetetty: tarkista Lähetetyt ennen kuin lähetät ne uudelleen. Ne ovat luonnoksissa.</item>
+    </plurals>
     <string name="scheduled_for">Ajastettu: %1$s.</string>
     <string name="draft_gone">Luonnosta ei ole enää Gmailissa.</string>
     <string name="finish_writing_first">Viimeistele tai sulje kirjoittamasi viesti ja napauta sitten Peru tilaus uudelleen.</string>

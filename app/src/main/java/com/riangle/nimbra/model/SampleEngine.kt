@@ -27,6 +27,9 @@ import com.riangle.nimbra.core.SyncResult
 import com.riangle.nimbra.core.WatchOutcome
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.CatchUpResult
+import com.riangle.nimbra.core.ScheduledOutcome
+import com.riangle.nimbra.core.ScheduledReport
+import com.riangle.nimbra.core.SentCopy
 import com.riangle.nimbra.core.DraftMessage
 import com.riangle.nimbra.core.DraftState
 import com.riangle.nimbra.core.MessageBin
@@ -846,12 +849,16 @@ class SampleEngine(
         Unit
     }
 
-    override fun sendDue(accountId: String): List<String> = synchronized(lock) {
+    /** What is due, sent: nothing leaves the device, and each copy is in Sent. */
+    override fun sendDueWithReport(accountId: String): List<ScheduledReport> = synchronized(lock) {
         val now = System.currentTimeMillis()
-        val due = scheduled[accountId].orEmpty().filter { it.atMs <= now }.map { it.draftId }
-        scheduled[accountId]?.removeAll { it.draftId in due }
-        due
+        val due = scheduled[accountId].orEmpty().filter { it.atMs <= now }
+        scheduled[accountId]?.removeAll { item -> due.any { it.draftId == item.draftId } }
+        due.map { ScheduledReport(it.draftId, it.subject, ScheduledOutcome.Sent(SentCopy.CONFIRMED)) }
     }
+
+    /** The sample keeps no copies to file in Sent. */
+    override fun fileSentCopies(accountId: String): SentCopy? = null
 
     /** A message forwarded as an attachment: itself, as an `.eml`. */
     private fun original(message: MailMessage, subject: String): AttachmentInfo {

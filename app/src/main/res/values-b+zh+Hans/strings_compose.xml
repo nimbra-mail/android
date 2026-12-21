@@ -73,6 +73,11 @@
     <plurals name="scheduled_sent">
         <item quantity="other">%d 封定时邮件已发送。</item>
     </plurals>
+    <string name="sent_copy_later">Nimbra 会保留一份副本，并在服务器允许时放入“已发送”。</string>
+    <string name="sent_copy_unconfirmed">Nimbra 无法确认“已发送”中是否有副本。</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="other">%d 封定时邮件可能已经发送：再次发送前请查看“已发送”。它们在草稿中。</item>
+    </plurals>
     <string name="scheduled_for">已定时于 %1$s。</string>
     <string name="draft_gone">该草稿已不在 Gmail 中。</string>
     <string name="finish_writing_first">请完成或关闭正在撰写的邮件，然后再次轻点“退订”。</string>

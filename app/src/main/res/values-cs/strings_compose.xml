@@ -85,6 +85,14 @@
         <item quantity="many">Bylo odesláno %d naplánované zprávy.</item>
         <item quantity="other">Bylo odesláno %d naplánovaných zpráv.</item>
     </plurals>
+    <string name="sent_copy_later">Kopie zůstává uložená a do Odeslaných se přesune, jakmile to server dovolí.</string>
+    <string name="sent_copy_unconfirmed">Nepodařilo se ověřit, že je kopie v Odeslaných.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">Naplánovaná zpráva už možná odešla: než ji pošleš znovu, zkontroluj Odeslané. Je v konceptech.</item>
+        <item quantity="few">%d naplánované zprávy už možná odešly: než je pošleš znovu, zkontroluj Odeslané. Jsou v konceptech.</item>
+        <item quantity="many">%d naplánované zprávy už možná odešly: než je pošleš znovu, zkontroluj Odeslané. Jsou v konceptech.</item>
+        <item quantity="other">%d naplánovaných zpráv už možná odešlo: než je pošleš znovu, zkontroluj Odeslané. Jsou v konceptech.</item>
+    </plurals>
     <string name="scheduled_for">Naplánováno na %1$s.</string>
     <string name="draft_gone">Tento koncept už v Gmailu není.</string>
     <string name="finish_writing_first">Dokonči nebo zavři, co právě píšeš, a pak znovu klepni na Odhlásit odběr.</string>

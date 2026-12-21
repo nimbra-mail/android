@@ -73,6 +73,11 @@
     <plurals name="scheduled_sent">
         <item quantity="other">%d 封排程郵件已寄出。</item>
     </plurals>
+    <string name="sent_copy_later">Nimbra 會保留一份副本，並在伺服器允許時放入寄件備份。</string>
+    <string name="sent_copy_unconfirmed">Nimbra 無法確認寄件備份中是否有副本。</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="other">%d 封排程郵件可能已經寄出：再次寄出前請先檢查寄件備份。它們在草稿中。</item>
+    </plurals>
     <string name="scheduled_for">已排程於 %1$s。</string>
     <string name="draft_gone">該草稿已不在 Gmail 中。</string>
     <string name="finish_writing_first">請完成或關閉正在撰寫的郵件，然後再點一下「取消訂閱」。</string>

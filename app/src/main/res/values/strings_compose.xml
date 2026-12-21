@@ -92,6 +92,14 @@
         <item quantity="one">A scheduled message was sent.</item>
         <item quantity="other">%d scheduled messages were sent.</item>
     </plurals>
+    <!-- Added after a toast that mail was sent, when its copy is not in Sent yet (IMAP): kept and filed later, or not checked -->
+    <string name="sent_copy_later">Nimbra keeps a copy and files it in Sent when the server allows it.</string>
+    <string name="sent_copy_unconfirmed">Nimbra could not check that Sent has a copy.</string>
+    <!-- Scheduled messages whose server never answered: they may have gone, so they are not sent again by themselves -->
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">A scheduled message may already be sent: check Sent before sending it again. It is in Drafts.</item>
+        <item quantity="other">%d scheduled messages may already be sent: check Sent before sending them again. They are in Drafts.</item>
+    </plurals>
     <string name="scheduled_for">Scheduled for %1$s.</string>
     <string name="draft_gone">That draft is no longer in Gmail.</string>
     <string name="finish_writing_first">Finish or close what you are writing, then tap Unsubscribe again.</string>

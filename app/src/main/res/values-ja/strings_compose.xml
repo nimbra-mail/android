@@ -73,6 +73,11 @@
     <plurals name="scheduled_sent">
         <item quantity="other">予約した%d件のメッセージが送信されました。</item>
     </plurals>
+    <string name="sent_copy_later">コピーを保存し、サーバーが許可したときに送信済みに入れます。</string>
+    <string name="sent_copy_unconfirmed">送信済みにコピーがあるか確認できませんでした。</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="other">送信予定のメッセージ%d件がすでに送信された可能性があります。もう一度送信する前に送信済みを確認してください。下書きにあります。</item>
+    </plurals>
     <string name="scheduled_for">%1$sに予約しました。</string>
     <string name="draft_gone">その下書きはGmailにもうありません。</string>
     <string name="finish_writing_first">作成中のメッセージを完了するか閉じてから、もう一度「登録解除」をタップしてください。</string>

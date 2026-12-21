@@ -8,6 +8,7 @@ import com.riangle.nimbra.R
 import com.riangle.nimbra.core.CatchUpResult
 import com.riangle.nimbra.core.LeftBehind
 import com.riangle.nimbra.core.MovedToDrafts
+import com.riangle.nimbra.core.SentCopy
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.ToastView
@@ -45,7 +46,7 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, o
             SnoozeTimeText.hint(what.untilMs),
         )
         Toast.What.Sending -> NimbraIcon.Send to stringResource(R.string.sending)
-        Toast.What.MessageSent -> NimbraIcon.Send to stringResource(R.string.message_sent)
+        is Toast.What.MessageSent -> NimbraIcon.Send to withCopyNote(stringResource(R.string.message_sent), what.copy)
         is Toast.What.WaitingForConnection -> NimbraIcon.WifiOff to stringResource(
             if (what.kept) R.string.offline_sent_when_back else R.string.offline_keep_open,
         )
@@ -54,10 +55,14 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, o
         is Toast.What.NotSent -> NimbraIcon.Alert to
             stringResource(R.string.was_not_sent, quoted(what.subject)) + " " + whereNow(what.inDrafts)
         is Toast.What.SignedOutNotSent -> NimbraIcon.Alert to stringResource(R.string.not_sent_signed_out, quoted(what.subject))
-        is Toast.What.SentWaiting -> NimbraIcon.Send to stringResource(R.string.sent_which_was_waiting, quoted(what.subject))
+        is Toast.What.SentWaiting -> NimbraIcon.Send to
+            withCopyNote(stringResource(R.string.sent_which_was_waiting, quoted(what.subject)), what.copy)
         is Toast.What.LeftBehind -> NimbraIcon.Alert to leftBehind(what.moved)
         is Toast.What.BackOnline -> NimbraIcon.Send to backOnline(what.done)
-        is Toast.What.ScheduledSent -> NimbraIcon.Send to pluralStringResource(R.plurals.scheduled_sent, what.count, what.count)
+        is Toast.What.ScheduledSent -> NimbraIcon.Send to
+            withCopyNote(pluralStringResource(R.plurals.scheduled_sent, what.count, what.count), what.copy)
+        is Toast.What.ScheduledMaybeSent -> NimbraIcon.Alert to
+            pluralStringResource(R.plurals.scheduled_maybe_sent, what.count, what.count)
         is Toast.What.Scheduled -> NimbraIcon.Clock to stringResource(R.string.scheduled_for, scheduledTime(what.atMs))
         Toast.What.DraftGone -> NimbraIcon.Alert to stringResource(R.string.draft_gone)
         Toast.What.FinishWriting -> NimbraIcon.Alert to stringResource(R.string.finish_writing_first)
@@ -135,7 +140,20 @@ private fun backOnline(done: CatchUpResult): String {
         return what + " " + whereNow(first.inDrafts)
     }
     val sent = done.sent.toInt()
-    return if (sent > 0) pluralStringResource(R.plurals.back_online_sent, sent, sent) else stringResource(R.string.back_online)
+    if (sent <= 0) return stringResource(R.string.back_online)
+    return withCopyNote(pluralStringResource(R.plurals.back_online_sent, sent, sent), done.sentCopy)
+}
+
+/**
+ * [said] (that mail went), and a quiet note when its copy is not in Sent yet: kept on this
+ * phone to be filed later, or not confirmed. Nothing more where the provider files it (Gmail,
+ * Microsoft, JMAP) or the copy is there. As the Mac's `with_copy_note`.
+ */
+@Composable
+private fun withCopyNote(said: String, copy: SentCopy?): String = when (copy) {
+    SentCopy.SAVED_LOCALLY -> said + " " + stringResource(R.string.sent_copy_later)
+    SentCopy.UNCONFIRMED -> said + " " + stringResource(R.string.sent_copy_unconfirmed)
+    SentCopy.PROVIDER_MANAGED, SentCopy.CONFIRMED, null -> said
 }
 
 /** When Send later sends it: "Nov 30, 2026, 8:00 AM". */

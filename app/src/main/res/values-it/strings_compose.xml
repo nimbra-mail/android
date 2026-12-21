@@ -81,6 +81,12 @@
         <item quantity="many">Sono stati inviati %d messaggi programmati.</item>
         <item quantity="other">Sono stati inviati %d messaggi programmati.</item>
     </plurals>
+    <string name="sent_copy_later">Nimbra ne tiene una copia e la mette in Inviati appena il server lo consente.</string>
+    <string name="sent_copy_unconfirmed">Nimbra non è riuscita a verificare che Inviati ne abbia una copia.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">Un messaggio programmato potrebbe essere già partito: controlla Inviati prima di inviarlo di nuovo. È in Bozze.</item>
+        <item quantity="other">%d messaggi programmati potrebbero essere già partiti: controlla Inviati prima di inviarli di nuovo. Sono in Bozze.</item>
+    </plurals>
     <string name="scheduled_for">Programmato per %1$s.</string>
     <string name="draft_gone">Quella bozza non è più in Gmail.</string>
     <string name="finish_writing_first">Finisci o chiudi ciò che stai scrivendo, poi tocca di nuovo Annulla iscrizione.</string>

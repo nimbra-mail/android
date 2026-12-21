@@ -73,6 +73,11 @@
     <plurals name="scheduled_sent">
         <item quantity="other">예약된 메시지 %d개가 전송되었습니다.</item>
     </plurals>
+    <string name="sent_copy_later">사본을 보관해 두었다가 서버가 허용하면 보낸 편지함에 넣습니다.</string>
+    <string name="sent_copy_unconfirmed">보낸 편지함에 사본이 있는지 확인할 수 없었습니다.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="other">예약된 메시지 %d개가 이미 전송되었을 수 있습니다. 다시 보내기 전에 보낸 편지함을 확인하십시오. 임시 보관함에 있습니다.</item>
+    </plurals>
     <string name="scheduled_for">%1$s에 예약되었습니다.</string>
     <string name="draft_gone">해당 임시 저장 메일이 더 이상 Gmail에 없습니다.</string>
     <string name="finish_writing_first">작성 중인 메시지를 완료하거나 닫은 다음 구독 취소를 다시 탭하십시오.</string>

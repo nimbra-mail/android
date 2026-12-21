@@ -77,6 +77,12 @@
         <item quantity="one">%d gepland bericht is verstuurd.</item>
         <item quantity="other">%d geplande berichten zijn verstuurd.</item>
     </plurals>
+    <string name="sent_copy_later">Nimbra bewaart een kopie en zet die in Verstuurd zodra de server dat toestaat.</string>
+    <string name="sent_copy_unconfirmed">Nimbra kon niet controleren of Verstuurd een kopie heeft.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">Een gepland bericht is misschien al verstuurd: kijk in Verstuurd voordat je het opnieuw verstuurt. Het staat in Concepten.</item>
+        <item quantity="other">%d geplande berichten zijn misschien al verstuurd: kijk in Verstuurd voordat je ze opnieuw verstuurt. Ze staan in Concepten.</item>
+    </plurals>
     <string name="scheduled_for">Gepland voor %1$s.</string>
     <string name="draft_gone">Dat concept staat niet meer in Gmail.</string>
     <string name="finish_writing_first">Maak af of sluit wat je schrijft, en tik dan opnieuw op Meld af.</string>

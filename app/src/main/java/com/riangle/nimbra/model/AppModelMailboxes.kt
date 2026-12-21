@@ -57,6 +57,8 @@ suspend fun AppModel.refreshInboxCountingNew(): Int {
 suspend fun AppModel.refreshCountingNew(key: ListingKey): Int {
     fun listed() = _state.value.listings[key]?.threads.orEmpty().map { ThreadKey(it.accountId ?: key.accountId, it.id) }
     val before = listed().toSet()
+    // Sent pulled to refresh: the copies an IMAP account kept go in it now.
+    fileSentCopiesShown(key)
     refreshListing(key)
     return listed().count { it !in before }
 }
@@ -128,7 +130,11 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
             return
         }
         reached(key.accountId)
-        if (key.mailbox == Mailbox.Inbox) upkeep.inboxCurrentSince[key.accountId] = started
+        if (key.mailbox == Mailbox.Inbox) {
+            upkeep.inboxCurrentSince[key.accountId] = started
+            // A check got through: the copies in Sent an IMAP account kept can be filed now.
+            fileKeptCopies(key.accountId, checked = true)
+        }
         val rows = keepingOutLeft(fetched.rows, key, fresh = true)
         _state.update { state ->
             val listing = state.listings[key] ?: Listing()

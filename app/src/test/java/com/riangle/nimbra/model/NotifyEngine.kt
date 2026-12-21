@@ -13,6 +13,7 @@ import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.NoHandle
 import com.riangle.nimbra.core.PendingWork
 import com.riangle.nimbra.core.Preferences
+import com.riangle.nimbra.core.ScheduledReport
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.SyncResult
 import com.riangle.nimbra.core.ThreadAction
@@ -86,7 +87,7 @@ class NotifyEngine(val base: FakeEngine) : MailEngine by base {
 
     override fun pendingWork(accountId: String) = PendingWork(0u, 0u, deadlines[accountId])
 
-    override fun sendDue(accountId: String): List<String> {
+    override fun sendDueWithReport(accountId: String): List<ScheduledReport> {
         record("sendDue $accountId", "sendDue")
         return emptyList()
     }

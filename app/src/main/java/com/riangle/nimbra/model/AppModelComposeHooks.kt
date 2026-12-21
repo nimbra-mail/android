@@ -1,6 +1,8 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.ScheduledOutcome
+import com.riangle.nimbra.core.ScheduledReport
 import com.riangle.nimbra.engine.MailError
 import java.time.Instant
 import java.time.ZoneId
@@ -168,16 +170,16 @@ fun AppModel.startUnsubscribe(to: String, subject: String, body: String, account
 
 /**
  * Catches every account up: what an earlier run left (`unsent`), Send later that is due
- * (`sendDue`), then what waited for the connection (`catchUp`). Safe to call often: from the
- * front (`stayOnTime`) and from a background refresh (`runBackgroundRefresh`).
+ * (`sendDueWithReport`), then what waited for the connection (`catchUp`). Safe to call often:
+ * from the front (`stayOnTime`) and from a background refresh (`runBackgroundRefresh`).
  */
 suspend fun AppModel.catchUpOutbox() {
     // Signed in, or a background refresh's model, which lists the accounts without starting.
     if (_state.value.accounts.isEmpty()) return
     for (account in _state.value.accounts.map { it.id }) {
         pickUpUnsent(account)
-        val sent = engine(account) { it.sendDue(account) } ?: emptyList()
-        if (sent.isNotEmpty()) show(Toast(Toast.What.ScheduledSent(sent.size)))
+        val reports = engine(account) { it.sendDueWithReport(account) } ?: emptyList()
+        scheduledReported(reports)
         loadPendingWork(account)
         loadScheduled(account)
         val state = _state.value
@@ -186,7 +188,27 @@ suspend fun AppModel.catchUpOutbox() {
         reached(account)
         loadPendingWork(account)
         if (done.done || done.sent > 0u || done.movedToDrafts.isNotEmpty()) {
+            // `done.sentCopy`, when not in Sent yet, is a quiet note in the same toast.
             show(Toast(Toast.What.BackOnline(done), durationMs = Toast.TELLING_MS))
+        }
+    }
+}
+
+/**
+ * What became of the send-later messages that left the list. One whose server never answered
+ * may have gone: it is never sent again by itself and stays in Drafts, so the toast asks to
+ * check Sent first, once (it is off the list after). The rest, sent or found gone, are said
+ * as before, with a note when a copy is not in Sent yet.
+ */
+private fun AppModel.scheduledReported(reports: List<ScheduledReport>) {
+    val unknown = reports.filter { it.outcome is ScheduledOutcome.Unknown }
+    when {
+        unknown.size == 1 ->
+            show(Toast(Toast.What.MaybeSent(unknown[0].subject, inDrafts = true), durationMs = Toast.TELLING_MS))
+        unknown.size > 1 -> show(Toast(Toast.What.ScheduledMaybeSent(unknown.size), durationMs = Toast.TELLING_MS))
+        reports.isNotEmpty() -> {
+            val copy = mostWorthTelling(reports.map { (it.outcome as? ScheduledOutcome.Sent)?.sentCopy })
+            show(sentToast(Toast.What.ScheduledSent(reports.size, copy), copy))
         }
     }
 }

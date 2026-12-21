@@ -77,6 +77,12 @@
         <item quantity="one">%d ütemezett üzenet elküldve.</item>
         <item quantity="other">%d ütemezett üzenet elküldve.</item>
     </plurals>
+    <string name="sent_copy_later">A Nimbra megőriz egy másolatot, és az Elküldött mappába teszi, amint a szerver engedi.</string>
+    <string name="sent_copy_unconfirmed">A Nimbra nem tudta ellenőrizni, hogy van-e másolat az Elküldött mappában.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">Lehet, hogy egy ütemezett üzenet már elment. Újraküldés előtt nézze meg az Elküldött mappát. A Piszkozatokban van.</item>
+        <item quantity="other">Lehet, hogy %d ütemezett üzenet már elment. Újraküldés előtt nézze meg az Elküldött mappát. A Piszkozatokban vannak.</item>
+    </plurals>
     <string name="scheduled_for">Ütemezve: %1$s.</string>
     <string name="draft_gone">Ez a piszkozat már nincs a Gmailben.</string>
     <string name="finish_writing_first">Fejezze be vagy zárja be, amit éppen ír, majd koppintson újra a Leiratkozásra.</string>

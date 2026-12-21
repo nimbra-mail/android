@@ -5,6 +5,7 @@ import com.riangle.nimbra.core.OutgoingMessage
 import com.riangle.nimbra.core.OutgoingSend
 import com.riangle.nimbra.core.SendOutcome
 import com.riangle.nimbra.core.SendStage
+import com.riangle.nimbra.core.SentCopy
 import java.util.UUID
 
 /**
@@ -24,12 +25,16 @@ class SampleSend(
     /** How often it was handed over. */
     val deliveries: Int get() = synchronized(lock) { delivered }
 
+    /** What became of its copy in Sent once it was sent; none on the sample (a test sets one). */
+    @Volatile var copy: SentCopy? = null
+
     override fun accountId(): String = account
     override fun deliverAtMs(): Long = at
     override fun isKept(): Boolean = true
     override fun message(): OutgoingMessage = outgoing
     override fun subject(): String = outgoing.subject
     override fun stage(): SendStage = synchronized(lock) { stage }
+    override fun sentCopy(): SentCopy? = copy
 
     override fun deliver(): SendOutcome {
         val waiting = synchronized(lock) {

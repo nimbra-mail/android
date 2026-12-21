@@ -10,8 +10,10 @@ import com.riangle.nimbra.core.OutgoingSend
 import com.riangle.nimbra.core.PendingWork
 import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.SavedDraft
+import com.riangle.nimbra.core.ScheduledReport
 import com.riangle.nimbra.core.ScheduledSend
 import com.riangle.nimbra.core.SendOutcome
+import com.riangle.nimbra.core.SentCopy
 import com.riangle.nimbra.core.SignatureInfo
 import com.riangle.nimbra.core.UnsentReport
 import com.riangle.nimbra.engine.MailEngine
@@ -37,6 +39,12 @@ class ComposeEngine(val base: FakeEngine, private val now: () -> Long) : MailEng
     var catchUp = CatchUpResult(0u, 0u, emptyList(), true)
     val waiting = mutableMapOf<String, Int>()
     val scheduled = mutableListOf<ScheduledSend>()
+    /** What the next `sendDueWithReport` says left the list (once). */
+    val dueReports = mutableListOf<ScheduledReport>()
+    /** What each new send says became of its copy in Sent once sent. */
+    var sentCopy: SentCopy? = null
+    /** What `fileSentCopies` answers for an account, once; none kept after. */
+    val keptCopies = mutableMapOf<String, SentCopy>()
     private val failing = mutableMapOf<String, NimbraException>()
 
     /** The next call to [method] throws [error]. */
@@ -89,6 +97,7 @@ class ComposeEngine(val base: FakeEngine, private val now: () -> Long) : MailEng
         }
         val at = now() + base.prefs.undoSendSeconds.toLong() * 1000
         val send = SampleSend(accountId, message, at) { if (outcomes.isEmpty()) SendOutcome.Sent else outcomes.removeAt(0) }
+        send.copy = sentCopy
         sends += send
         return send
     }
@@ -127,8 +136,13 @@ class ComposeEngine(val base: FakeEngine, private val now: () -> Long) : MailEng
         scheduled.removeAll { it.draftId == draftId }
     }
 
-    override fun sendDue(accountId: String): List<String> {
+    override fun sendDueWithReport(accountId: String): List<ScheduledReport> {
         record("sendDue $accountId", "sendDue")
-        return emptyList()
+        return dueReports.toList().also { dueReports.clear() }
+    }
+
+    override fun fileSentCopies(accountId: String): SentCopy? {
+        record("fileSentCopies $accountId", "fileSentCopies")
+        return keptCopies.remove(accountId)
     }
 }

@@ -85,6 +85,14 @@
         <item quantity="many">Wysłano %d zaplanowanych wiadomości.</item>
         <item quantity="other">Wysłano %d zaplanowanej wiadomości.</item>
     </plurals>
+    <string name="sent_copy_later">Kopia jest zachowana i trafi do Wysłanych, gdy serwer na to pozwoli.</string>
+    <string name="sent_copy_unconfirmed">Nie udało się sprawdzić, czy w Wysłanych jest kopia.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">Zaplanowana wiadomość mogła już zostać wysłana: sprawdź Wysłane, zanim wyślesz ją ponownie. Jest w wersjach roboczych.</item>
+        <item quantity="few">%d zaplanowane wiadomości mogły już zostać wysłane: sprawdź Wysłane, zanim wyślesz je ponownie. Są w wersjach roboczych.</item>
+        <item quantity="many">%d zaplanowanych wiadomości mogło już zostać wysłanych: sprawdź Wysłane, zanim wyślesz je ponownie. Są w wersjach roboczych.</item>
+        <item quantity="other">%d zaplanowanej wiadomości mogło już zostać wysłane: sprawdź Wysłane, zanim wyślesz je ponownie. Są w wersjach roboczych.</item>
+    </plurals>
     <string name="scheduled_for">Zaplanowano na %1$s.</string>
     <string name="draft_gone">Tej wersji roboczej nie ma już w Gmailu.</string>
     <string name="finish_writing_first">Dokończ lub zamknij to, co piszesz, i ponownie stuknij Wypisz się.</string>

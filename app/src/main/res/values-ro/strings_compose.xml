@@ -81,6 +81,13 @@
         <item quantity="few">%d mesaje programate au fost trimise.</item>
         <item quantity="other">%d de mesaje programate au fost trimise.</item>
     </plurals>
+    <string name="sent_copy_later">Nimbra păstrează o copie și o pune în Trimise când serverul permite.</string>
+    <string name="sent_copy_unconfirmed">Nimbra nu a putut verifica dacă Trimise are o copie.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">Un mesaj programat poate a fost deja trimis: verificați Trimise înainte de a-l trimite din nou. Este în Ciorne.</item>
+        <item quantity="few">%d mesaje programate poate au fost deja trimise: verificați Trimise înainte de a le trimite din nou. Sunt în Ciorne.</item>
+        <item quantity="other">%d de mesaje programate poate au fost deja trimise: verificați Trimise înainte de a le trimite din nou. Sunt în Ciorne.</item>
+    </plurals>
     <string name="scheduled_for">Programat pentru %1$s.</string>
     <string name="draft_gone">Ciorna nu mai este în Gmail.</string>
     <string name="finish_writing_first">Terminați sau închideți ce scrieți, apoi atingeți din nou Dezabonare.</string>

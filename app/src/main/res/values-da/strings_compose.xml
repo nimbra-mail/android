@@ -77,6 +77,12 @@
         <item quantity="one">%d planlagt besked blev sendt.</item>
         <item quantity="other">%d planlagte beskeder blev sendt.</item>
     </plurals>
+    <string name="sent_copy_later">Nimbra gemmer en kopi og lægger den i Sendt, når serveren tillader det.</string>
+    <string name="sent_copy_unconfirmed">Nimbra kunne ikke tjekke, om Sendt har en kopi.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">En planlagt besked er måske allerede sendt: tjek Sendt, før du sender den igen. Den ligger i Kladder.</item>
+        <item quantity="other">%d planlagte beskeder er måske allerede sendt: tjek Sendt, før du sender dem igen. De ligger i Kladder.</item>
+    </plurals>
     <string name="scheduled_for">Planlagt til %1$s.</string>
     <string name="draft_gone">Den kladde findes ikke længere i Gmail.</string>
     <string name="finish_writing_first">Gør det, du skriver, færdigt, eller luk det, og tryk så på Afmeld igen.</string>

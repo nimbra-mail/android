@@ -81,6 +81,12 @@
         <item quantity="many">Se enviaron %d mensajes programados.</item>
         <item quantity="other">Se enviaron %d mensajes programados.</item>
     </plurals>
+    <string name="sent_copy_later">Nimbra guarda una copia y la deja en Enviados cuando el servidor lo permita.</string>
+    <string name="sent_copy_unconfirmed">Nimbra no pudo comprobar que Enviados tenga una copia.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">Puede que un mensaje programado ya se haya enviado: revisa Enviados antes de volver a enviarlo. Está en Borradores.</item>
+        <item quantity="other">Puede que %d mensajes programados ya se hayan enviado: revisa Enviados antes de volver a enviarlos. Están en Borradores.</item>
+    </plurals>
     <string name="scheduled_for">Programado para %1$s.</string>
     <string name="draft_gone">Ese borrador ya no está en Gmail.</string>
     <string name="finish_writing_first">Termina o cierra lo que estás escribiendo y vuelve a tocar Cancelar suscripción.</string>

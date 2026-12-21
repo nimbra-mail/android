@@ -50,7 +50,7 @@ class SendingTest {
         advanceTimeBy(1_001)
         assertEquals(1, send.deliveries)
         assertTrue(model.state.value.outbox.isEmpty())
-        assertEquals(Toast.What.MessageSent, model.state.value.toast?.what)
+        assertEquals(Toast.What.MessageSent(), model.state.value.toast?.what)
     }
 
     @Test fun undoBringsTheMessageBackAndNothingIsSent() = runTest {
@@ -93,7 +93,7 @@ class SendingTest {
         val (model, engine) = started(undo = 0u)
         model.send(writing(model))
         assertEquals(1, engine.sends.single().deliveries)
-        assertEquals(Toast.What.MessageSent, model.state.value.toast?.what)
+        assertEquals(Toast.What.MessageSent(), model.state.value.toast?.what)
     }
 
     @Test fun whatTheEngineRefusesStaysInTheComposer() = runTest {
@@ -198,7 +198,7 @@ class SendingTest {
             composer.text = "Thanks!"
             model.present(composer)
             model.send(composer)
-            assertEquals(Toast.What.MessageSent, model.state.value.toast?.what)
+            assertEquals(Toast.What.MessageSent(), model.state.value.toast?.what)
             assertEquals(chosen, base.calls.contains("apply a DONE"))
             assertEquals(if (chosen) listOf("b") else listOf("a", "b"), model.state.value.inboxListing!!.threads.map { it.id })
         }

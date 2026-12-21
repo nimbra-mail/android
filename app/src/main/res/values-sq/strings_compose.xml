@@ -77,6 +77,12 @@
         <item quantity="one">U dërgua %d mesazh i planifikuar.</item>
         <item quantity="other">U dërguan %d mesazhe të planifikuara.</item>
     </plurals>
+    <string name="sent_copy_later">Nimbra ruan një kopje dhe e vendos te Të dërguarat kur serveri e lejon.</string>
+    <string name="sent_copy_unconfirmed">Nimbra nuk mundi të kontrollonte nëse Të dërguarat kanë një kopje.</string>
+    <plurals name="scheduled_maybe_sent">
+        <item quantity="one">Një mesazh i planifikuar mund të jetë dërguar tashmë: kontrolloni Të dërguarat para se ta dërgoni sërish. Është te Skicat.</item>
+        <item quantity="other">%d mesazhe të planifikuara mund të jenë dërguar tashmë: kontrolloni Të dërguarat para se t’i dërgoni sërish. Janë te Skicat.</item>
+    </plurals>
     <string name="scheduled_for">U planifikua për %1$s.</string>
     <string name="draft_gone">Ajo skicë nuk është më në Gmail.</string>
     <string name="finish_writing_first">Përfundoni ose mbyllni atë që po shkruani, pastaj prekni përsëri Çabonohu.</string>
