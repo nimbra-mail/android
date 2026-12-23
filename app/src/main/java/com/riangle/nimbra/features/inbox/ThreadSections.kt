@@ -83,6 +83,7 @@ fun LazyListScope.threadSections(
                 ThreadRowView(
                     row = row,
                     onClick = { if (selecting != null) selecting.toggle(key) else onOpen(row) },
+                    accountId = key.accountId,
                     labels = shownLabels,
                     labelDot = shownLabels.firstOrNull()?.let { name -> engineColor(labelColors?.invoke(name, key.accountId)) },
                     pill = pill?.invoke(row),

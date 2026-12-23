@@ -1,5 +1,6 @@
 package com.riangle.nimbra.model
 
+import com.riangle.nimbra.core.Alias
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.ScheduledOutcome
 import com.riangle.nimbra.core.ScheduledReport
@@ -116,7 +117,10 @@ fun AppModel.openDraft(thread: ThreadKey) {
         composer.signature?.let { signature ->
             // Its id, when it is one of the account's signatures as they are now.
             val known = signatures(thread.accountId)
-            composer.signature = signature.copy(id = known.firstOrNull { it.html == signature.html }?.id)
+            // One with a picture comes back with the picture itself in it.
+            val same = known.firstOrNull { it.html == signature.html }
+                ?: known.firstOrNull { SignaturePictures.SCHEME in it.html && signatureShown(it.html) == signature.html }
+            composer.signature = signature.copy(id = same?.id)
         }
         present(composer)
     }
@@ -131,15 +135,19 @@ fun isDraftGone(error: MailError): Boolean = when (error) {
 
 /**
  * A `mailto:` link (tapped in a message, or another app's) as a new message. False when it is
- * not one, or there is no account to write from yet.
+ * not one, or there is no account to write from yet. Its `from=` picks From only when it is one
+ * of the user's own accounts that is on, or an alias of one ([AppState.ownSender]): a link is
+ * anyone's, so any other address leaves From as it would be.
  */
 fun AppModel.openMailto(link: String): Boolean {
     val state = _state.value
     if (state.phase != Phase.SignedIn) return false
-    val from = state.defaultFrom ?: return false
+    val default = state.defaultFrom ?: return false
     val mailto = functions.parseMailto(link) ?: return false
+    val asked = state.ownSender(mailto.from)
+    val from = asked?.first ?: default
     val composer = Composer.mailto(mailto, from, functions)
-    val alias = state.account(from)?.newMessageAlias
+    val alias = if (asked != null) asked.second else state.account(from)?.newMessageAlias
     composer.alias = alias
     composer.applyAlwaysBcc(state.alwaysBcc(from))
     present(composer)
@@ -148,6 +156,17 @@ fun AppModel.openMailto(link: String): Boolean {
         if (composer.signature == null && composer.from == from && composer.alias == alias) composer.signature = signature
     }
     return true
+}
+
+/**
+ * The account, and its alias, that sends from [address] ("Name <address>" too): an account's own
+ * address first, then an alias, the default account's before another's. Null when it is none of
+ * the accounts that are on.
+ */
+fun AppState.ownSender(address: String?): Pair<String, Alias?>? {
+    val asked = address?.let(Recipients::address)?.takeIf { it.isNotEmpty() } ?: return null
+    accounts.firstOrNull { it.email.equals(asked, ignoreCase = true) }?.let { return it.id to null }
+    return accounts.sortedByDescending { it.id == defaultFrom }.firstNotNullOfOrNull { account -> account.alias(asked)?.let { account.id to it } }
 }
 
 /**

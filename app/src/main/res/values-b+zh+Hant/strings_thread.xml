@@ -125,4 +125,8 @@
     <string name="shows_hidden_messages">顯示隱藏的郵件</string>
     <string name="full_link">完整連結</string>
     <string name="event_all_day">全天</string>
+    <string name="copy_nimbra_link">拷貝 Nimbra 連結</string>
+    <string name="link_copied">已拷貝連結</string>
+    <string name="link_not_found">Nimbra 在你的帳號中找不到這封郵件。</string>
+    <string name="link_not_understood">Nimbra 無法開啟該連結。</string>
 </resources>

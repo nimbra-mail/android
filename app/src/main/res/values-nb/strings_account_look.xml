@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Vil du tømme e-posten til denne kontoen?</string>
     <string name="clear_account_mail_message">Frigjør omtrent %1$s. E-posten blir på tjeneren og lastes ned igjen ved behov. Kontoen forblir pålogget.</string>
     <string name="clear_account_mail_footnote">E-posten blir på tjeneren og lastes ned igjen ved behov. Kontoen forblir pålogget.</string>
+    <string name="avatar_color">Avatarfarge</string>
+    <string name="avatar_color_footnote">Bak initialene dine overalt der det ikke er bilde, også på e-posten din.</string>
 </resources>

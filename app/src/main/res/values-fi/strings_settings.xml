@@ -242,4 +242,20 @@
     <string name="shared_mailbox_already_there">Tämä yhteinen postilaatikko on jo listalla.</string>
     <string name="shared_mailbox_not_microsoft">Vain Microsoft-tili voi avata yhteisen postilaatikon tällä tavalla.</string>
     <string name="shared_mailbox_too_many">Tili voi avata enintään %1$s yhteistä postilaatikkoa.</string>
+    <string name="signature_picture">Kuva</string>
+    <string name="signature_picture_add">Lisää kuva…</string>
+    <string name="signature_picture_adding">Lisätään…</string>
+    <string name="signature_picture_beside">Tekstin vieressä</string>
+    <string name="signature_picture_above">Tekstin yläpuolella</string>
+    <string name="signature_picture_small">Pieni</string>
+    <string name="signature_picture_medium">Keskikokoinen</string>
+    <string name="signature_picture_large">Suuri</string>
+    <string name="signature_picture_alt">Vaihtoehtoinen teksti</string>
+    <string name="signature_picture_alt_placeholder">Kuvaile kuva niille, jotka eivät näe sitä</string>
+    <string name="signature_picture_footnote">Logo tai valokuva: PNG, JPEG, GIF tai WebP. Se on jokaisen viestin sisällä, ei liitteenä.</string>
+    <string name="signature_picture_unreadable">Tiedostoa ei voitu lukea.</string>
+    <string name="signature_picture_too_large">Tiedosto on yli 10 Mt. Valitse pienempi.</string>
+    <string name="signature_picture_not_picture">Nimbra ei voi käyttää tätä tiedostoa. Valitse PNG-, JPEG-, GIF- tai WebP-kuva.</string>
+    <string name="signature_picture_too_detailed">Kuva on liian yksityiskohtainen allekirjoitukseen. Yksinkertaisempi logo toimii parhaiten.</string>
+    <string name="signature_picture_not_saved">Kuvaa ei voitu tallentaa tässä puhelimessa.</string>
 </resources>

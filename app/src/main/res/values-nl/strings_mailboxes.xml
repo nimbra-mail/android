@@ -49,4 +49,8 @@
     <string name="report_spam">Spam melden</string>
     <string name="swipe_delete">Verwijder</string>
     <string name="shared_section">GEDEELD</string>
+    <plurals name="row_more_people">
+        <item quantity="one">%1$s en %2$d ander</item>
+        <item quantity="other">%1$s en %2$d anderen</item>
+    </plurals>
 </resources>

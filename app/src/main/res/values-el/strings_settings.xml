@@ -242,4 +242,20 @@
     <string name="shared_mailbox_already_there">Αυτό το κοινόχρηστο γραμματοκιβώτιο υπάρχει ήδη.</string>
     <string name="shared_mailbox_not_microsoft">Μόνο ένας λογαριασμός Microsoft μπορεί να ανοίξει κοινόχρηστο γραμματοκιβώτιο με αυτόν τον τρόπο.</string>
     <string name="shared_mailbox_too_many">Ένας λογαριασμός μπορεί να ανοίξει έως %1$s κοινόχρηστα γραμματοκιβώτια.</string>
+    <string name="signature_picture">Εικόνα</string>
+    <string name="signature_picture_add">Προσθήκη εικόνας…</string>
+    <string name="signature_picture_adding">Προσθήκη…</string>
+    <string name="signature_picture_beside">Δίπλα στο κείμενο</string>
+    <string name="signature_picture_above">Πάνω από το κείμενο</string>
+    <string name="signature_picture_small">Μικρό</string>
+    <string name="signature_picture_medium">Μεσαίο</string>
+    <string name="signature_picture_large">Μεγάλο</string>
+    <string name="signature_picture_alt">Εναλλακτικό κείμενο</string>
+    <string name="signature_picture_alt_placeholder">Περιγράψτε την εικόνα για όσους δεν μπορούν να τη δουν</string>
+    <string name="signature_picture_footnote">Ένα λογότυπο ή μια φωτογραφία: PNG, JPEG, GIF ή WebP. Μπαίνει μέσα σε κάθε μήνυμα, όχι ως συνημμένο.</string>
+    <string name="signature_picture_unreadable">Δεν ήταν δυνατή η ανάγνωση του αρχείου.</string>
+    <string name="signature_picture_too_large">Αυτό το αρχείο ξεπερνά τα 10 MB. Επιλέξτε ένα μικρότερο.</string>
+    <string name="signature_picture_not_picture">Το Nimbra δεν μπορεί να χρησιμοποιήσει αυτό το αρχείο. Επιλέξτε μια εικόνα PNG, JPEG, GIF ή WebP.</string>
+    <string name="signature_picture_too_detailed">Αυτή η εικόνα έχει πολλές λεπτομέρειες για υπογραφή. Ένα πιο απλό λογότυπο ταιριάζει καλύτερα.</string>
+    <string name="signature_picture_not_saved">Δεν ήταν δυνατή η αποθήκευση της εικόνας σε αυτό το τηλέφωνο.</string>
 </resources>

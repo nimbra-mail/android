@@ -49,4 +49,8 @@
     <string name="report_spam">Rapportera skräppost</string>
     <string name="swipe_delete">Radera</string>
     <string name="shared_section">GEMENSAMMA</string>
+    <plurals name="row_more_people">
+        <item quantity="one">%1$s och %2$d till</item>
+        <item quantity="other">%1$s och %2$d till</item>
+    </plurals>
 </resources>

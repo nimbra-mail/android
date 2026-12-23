@@ -158,4 +158,9 @@
     <string name="full_link">Full Link</string>
     <!-- Add to Calendar’s preview of the event: an event of whole days. -->
     <string name="event_all_day">All day</string>
+    <!-- Links to an email (nimbra://message/…) -->
+    <string name="copy_nimbra_link">Copy Nimbra link</string>
+    <string name="link_copied">Link copied</string>
+    <string name="link_not_found">Nimbra couldn\'t find that email in your accounts.</string>
+    <string name="link_not_understood">Nimbra can\'t open that link.</string>
 </resources>

@@ -78,6 +78,11 @@ class MailWebTest {
         val mail = "mailto:a@example.com"
         assertEquals(MailNavigation.Open(web), MailNavigation.decide(web, tapped = true))
         assertEquals(MailNavigation.Open(mail), MailNavigation.decide(mail, tapped = true))
+        // A link to an email in Nimbra opens it there.
+        val message = "nimbra://message/%3Ca@example.com%3E"
+        assertEquals(MailNavigation.Open(message), MailNavigation.decide(message, tapped = true))
+        assertEquals(MailNavigation.Cancel, MailNavigation.decide(message, tapped = false))
+        assertFalse(MailNavigation.leavesApp(message))
         // What the mail starts by itself (a meta refresh, a frame) goes nowhere.
         assertEquals(MailNavigation.Cancel, MailNavigation.decide(web, tapped = false))
         for (link in listOf("javascript:alert(1)", "file:///etc/hosts", "data:text/html,hi", "tel:123", "nimbra-image:https://a.example/x", "https://", "about:blank")) {

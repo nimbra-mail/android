@@ -18,4 +18,57 @@
     <string name="snooze_time_hint">Время, например 4:30 PM или 16:30</string>
     <string name="not_a_time">Это не время.</string>
     <string name="time_has_passed">Это время уже прошло. Выберите более позднее.</string>
+    <string name="snooze_type_label">Введите время</string>
+    <string name="snooze_type_placeholder">Введите время, например %1$s</string>
+    <string name="snooze_type_hint">Попробуйте %1$s</string>
+    <string name="snooze_type_not_a_time">Это не время</string>
+    <string name="snooze_guess_today_at">Сегодня, %1$s</string>
+    <string name="snooze_guess_tomorrow_at">Завтра, %1$s</string>
+    <string name="snooze_guess_next_day">На следующей неделе, %1$s</string>
+    <string name="snooze_guess_next_weekend">В следующие выходные</string>
+    <string name="snooze_guess_next_month">В следующем месяце</string>
+    <string name="snooze_guess_next_year">В следующем году</string>
+    <string name="snooze_guess_tonight">Сегодня ночью</string>
+    <string name="snooze_guess_this_evening">Сегодня вечером</string>
+    <string name="snooze_guess_this_afternoon">Сегодня днём</string>
+    <string name="snooze_guess_end_of_day">В конце дня</string>
+    <string name="snooze_guess_end_of_week">В конце недели</string>
+    <string name="snooze_guess_end_of_month">В конце месяца</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="one">Через %1$d минуту</item>
+        <item quantity="few">Через %1$d минуты</item>
+        <item quantity="many">Через %1$d минут</item>
+        <item quantity="other">Через %1$d минуты</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="one">Через %1$d час</item>
+        <item quantity="few">Через %1$d часа</item>
+        <item quantity="many">Через %1$d часов</item>
+        <item quantity="other">Через %1$d часа</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">Через %1$d ч %2$d мин</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="one">Через %1$d день</item>
+        <item quantity="few">Через %1$d дня</item>
+        <item quantity="many">Через %1$d дней</item>
+        <item quantity="other">Через %1$d дня</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="one">Через %1$d неделю</item>
+        <item quantity="few">Через %1$d недели</item>
+        <item quantity="many">Через %1$d недель</item>
+        <item quantity="other">Через %1$d недели</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="one">Через %1$d месяц</item>
+        <item quantity="few">Через %1$d месяца</item>
+        <item quantity="many">Через %1$d месяцев</item>
+        <item quantity="other">Через %1$d месяца</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="one">Через %1$d год</item>
+        <item quantity="few">Через %1$d года</item>
+        <item quantity="many">Через %1$d лет</item>
+        <item quantity="other">Через %1$d года</item>
+    </plurals>
 </resources>

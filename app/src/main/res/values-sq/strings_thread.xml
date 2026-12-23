@@ -134,4 +134,8 @@
     <string name="shows_hidden_messages">Shfaq mesazhet e fshehura</string>
     <string name="full_link">Lidhja e plotë</string>
     <string name="event_all_day">Gjithë ditën</string>
+    <string name="copy_nimbra_link">Kopjo lidhjen e Nimbra</string>
+    <string name="link_copied">Lidhja u kopjua</string>
+    <string name="link_not_found">Nimbra nuk e gjeti këtë email në llogaritë tuaja.</string>
+    <string name="link_not_understood">Nimbra nuk mund ta hapë këtë lidhje.</string>
 </resources>

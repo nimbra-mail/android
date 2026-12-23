@@ -49,4 +49,8 @@
     <string name="report_spam">Ilmoita roskapostiksi</string>
     <string name="swipe_delete">Poista</string>
     <string name="shared_section">YHTEISET</string>
+    <plurals name="row_more_people">
+        <item quantity="one">%1$s ja %2$d muu</item>
+        <item quantity="other">%1$s ja %2$d muuta</item>
+    </plurals>
 </resources>

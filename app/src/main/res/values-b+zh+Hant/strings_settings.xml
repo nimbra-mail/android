@@ -240,4 +240,20 @@
     <string name="shared_mailbox_already_there">此共用信箱已存在。</string>
     <string name="shared_mailbox_not_microsoft">只有 Microsoft 帳號能以這種方式開啟共用信箱。</string>
     <string name="shared_mailbox_too_many">一個帳號最多可以開啟 %1$s 個共用信箱。</string>
+    <string name="signature_picture">圖片</string>
+    <string name="signature_picture_add">加入圖片…</string>
+    <string name="signature_picture_adding">正在加入…</string>
+    <string name="signature_picture_beside">文字旁邊</string>
+    <string name="signature_picture_above">文字上方</string>
+    <string name="signature_picture_small">小</string>
+    <string name="signature_picture_medium">中</string>
+    <string name="signature_picture_large">大</string>
+    <string name="signature_picture_alt">替代文字</string>
+    <string name="signature_picture_alt_placeholder">為看不到圖片的人描述這張圖片</string>
+    <string name="signature_picture_footnote">標誌或照片：PNG、JPEG、GIF 或 WebP。它會放在每封郵件裡，而不是作為附件。</string>
+    <string name="signature_picture_unreadable">無法讀取該檔案。</string>
+    <string name="signature_picture_too_large">該檔案超過 10 MB。請選擇較小的檔案。</string>
+    <string name="signature_picture_not_picture">Nimbra 無法使用該檔案。請選擇 PNG、JPEG、GIF 或 WebP 圖片。</string>
+    <string name="signature_picture_too_detailed">這張圖片用於簽名太過複雜。簡單一點的標誌效果最好。</string>
+    <string name="signature_picture_not_saved">無法將圖片保存到這部手機上。</string>
 </resources>

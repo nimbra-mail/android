@@ -49,4 +49,7 @@
     <string name="report_spam">回報垃圾郵件</string>
     <string name="swipe_delete">刪除</string>
     <string name="shared_section">共用</string>
+    <plurals name="row_more_people">
+        <item quantity="other">%1$s及另外 %2$d 人</item>
+    </plurals>
 </resources>

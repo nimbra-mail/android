@@ -51,6 +51,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="mailto" />
             </intent-filter>
+            <!-- A link to an email (nimbra://message/…). Any other nimbra: link is a newer version's: Nimbra says it cannot open it. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="nimbra" />
+            </intent-filter>
             <!-- Microsoft's, to the redirect the iOS app registers too. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

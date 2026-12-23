@@ -17,11 +17,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
@@ -31,22 +33,26 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -56,13 +62,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.isCtrlPressed
-import androidx.compose.ui.input.key.isMetaPressed
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -71,16 +70,16 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.ui.layout.positionInWindow
-import androidx.compose.ui.unit.toSize
-import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -98,6 +97,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.SignatureInfo
@@ -112,30 +112,32 @@ import com.riangle.nimbra.design.RowDivider
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.features.inbox.CheckedItem
 import com.riangle.nimbra.model.AppModel
-import com.riangle.nimbra.model.watchDraft
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.ComposeDemo
 import com.riangle.nimbra.model.Composer
+import com.riangle.nimbra.model.SettingsOpening
 import com.riangle.nimbra.model.attach
 import com.riangle.nimbra.model.close
 import com.riangle.nimbra.model.composerChanged
 import com.riangle.nimbra.model.discard
+import com.riangle.nimbra.model.editSignature
+import com.riangle.nimbra.model.fromAccounts
+import com.riangle.nimbra.model.functions
+import com.riangle.nimbra.model.openSettings
 import com.riangle.nimbra.model.refreshListedAliases
 import com.riangle.nimbra.model.removeFile
 import com.riangle.nimbra.model.removeKept
+import com.riangle.nimbra.model.resetSignature
 import com.riangle.nimbra.model.scheduleSend
 import com.riangle.nimbra.model.send
 import com.riangle.nimbra.model.sendLaterTimes
 import com.riangle.nimbra.model.setFrom
-import com.riangle.nimbra.model.fromAccounts
-import com.riangle.nimbra.model.editSignature
-import com.riangle.nimbra.model.resetSignature
 import com.riangle.nimbra.model.setSignature
-import com.riangle.nimbra.model.SettingsOpening
-import com.riangle.nimbra.model.openSettings
+import com.riangle.nimbra.model.signatureShown
 import com.riangle.nimbra.model.signatures
 import com.riangle.nimbra.model.suggestions
 import com.riangle.nimbra.model.vouched
+import com.riangle.nimbra.model.watchDraft
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -219,6 +221,13 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
         scope.launch { model.attach(Attachments.files(context.contentResolver, uris), composer) }
     }
 
+    /** Puts the signature in the page, its own pictures in it (they are only shown: it is sent as it is kept). */
+    suspend fun showSignature() {
+        val signature = composer.signature
+        val shown = signature?.let { model.signatureShown(it.html) }
+        if (composer.signature == signature) editor.showSignature(shown, edited = signature?.isEdited == true)
+    }
+
     // Sent or deleted from another device while it is open: said under the fields.
     LaunchedEffect(composer.id) { model.watchDraft(composer) }
     LaunchedEffect(composer.id) {
@@ -239,7 +248,7 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
         editor.focused = { isPickingFrom = false }
         editor.ready = {
             editor.load(composer.written, composer.quoted, focus = false)
-            editor.showSignature(composer.signature?.html, edited = composer.signature?.isEdited == true)
+            scope.launch { showSignature() }
         }
         if (composer.to.isEmpty() && composer.kind != Composer.Kind.Draft) requesters.getValue(Composer.Field.To).requestFocus()
         when (ComposeDemo.launch) {
@@ -249,9 +258,7 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
             else -> Unit
         }
     }
-    LaunchedEffect(composer.signature) {
-        editor.showSignature(composer.signature?.html, edited = composer.signature?.isEdited == true)
-    }
+    LaunchedEffect(composer.signature) { showSignature() }
     // What is typed in the field with the focus, for the suggestions; while typing goes on, a pause first.
     val query = focused?.let { composer.typing(it) }.orEmpty()
     LaunchedEffect(query, focused) {
@@ -562,6 +569,7 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
     if (isSchedulingLater) {
         SendLaterSheet(
             subject = composer.subject,
+            functions = model.functions,
             times = remember { model.sendLaterTimes },
             onDismiss = { isSchedulingLater = false },
             schedule = { at -> later { model.scheduleSend(composer, at) } },

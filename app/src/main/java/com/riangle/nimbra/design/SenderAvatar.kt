@@ -10,12 +10,17 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.core.Authenticity
+import com.riangle.nimbra.model.AvatarColors
 import com.riangle.nimbra.model.SenderPictureKey
 import com.riangle.nimbra.model.SenderPictureSlot
 import com.riangle.nimbra.model.SenderPictures
+import com.riangle.nimbra.model.avatarColorAddress
 
 /** The senders' pictures the avatars on screen draw from (the model's); none in previews. */
 val LocalSenderPictures = staticCompositionLocalOf<SenderPictures?> { null }
+
+/** The colours picked behind people's initials (the model's); none in previews. */
+val LocalAvatarColors = staticCompositionLocalOf<AvatarColors?> { null }
 
 /** Each account's picture, as the model keeps it decoded, by account id. */
 val LocalAccountPhotos = staticCompositionLocalOf<Map<String, ImageBitmap>> { emptyMap() }
@@ -46,5 +51,8 @@ fun SenderAvatar(
         if (pictures != null && key != null) pictures.show(key, slot) else slot.image = null
         onDispose { if (pictures != null && key != null) pictures.hide(key, slot) }
     }
-    Avatar(name = name, address = address, modifier = modifier, size = size, image = slot.image)
+    Avatar(
+        name = name, address = address, modifier = modifier, size = size, image = slot.image,
+        colorAddress = avatarColorAddress(address, vouched = ownCopy || authenticity == Authenticity.PASS, own = LocalOwnAddresses.current),
+    )
 }

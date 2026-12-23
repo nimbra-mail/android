@@ -3,28 +3,25 @@ package com.riangle.nimbra
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.KeyboardShortcutGroup
 import android.view.Menu
-import android.graphics.Color
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.riangle.nimbra.model.Appearance
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.browser.customtabs.CustomTabsIntent
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -35,39 +32,44 @@ import com.riangle.nimbra.app.keyboard.mailShortcutGroups
 import com.riangle.nimbra.background.BackgroundModel
 import com.riangle.nimbra.background.NotificationResponder
 import com.riangle.nimbra.background.SystemNotifier
-import com.riangle.nimbra.engine.DeviceContacts
-import com.riangle.nimbra.engine.SharedEngine
-import com.riangle.nimbra.features.settings.SettingsPage
-import com.riangle.nimbra.model.Device
-import com.riangle.nimbra.model.SampleContactSource
-import com.riangle.nimbra.model.SampleData
-import com.riangle.nimbra.model.openSettings
-import com.riangle.nimbra.features.notifications.notificationsDemo
-import com.riangle.nimbra.model.Upkeep
-import com.riangle.nimbra.model.enteredBackground
-import com.riangle.nimbra.model.openNotification
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.engine.DeviceContacts
 import com.riangle.nimbra.engine.EngineHost
 import com.riangle.nimbra.engine.OAuthConfig
+import com.riangle.nimbra.engine.SharedEngine
+import com.riangle.nimbra.features.mailboxes.EmptyBinDemo
+import com.riangle.nimbra.features.notifications.notificationsDemo
+import com.riangle.nimbra.features.settings.SettingsPage
 import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.Appearance
 import com.riangle.nimbra.model.AttachmentFiles
 import com.riangle.nimbra.model.ComposeDemo
+import com.riangle.nimbra.model.Device
+import com.riangle.nimbra.model.ImapSetup
 import com.riangle.nimbra.model.Phase
+import com.riangle.nimbra.model.SampleContactSource
+import com.riangle.nimbra.model.SampleData
 import com.riangle.nimbra.model.SampleEngine
 import com.riangle.nimbra.model.SampleSpaces
+import com.riangle.nimbra.model.Upkeep
 import com.riangle.nimbra.model.addAccount
+import com.riangle.nimbra.model.enteredBackground
 import com.riangle.nimbra.model.enteredForeground
-import com.riangle.nimbra.model.openMailto
-import com.riangle.nimbra.model.startComposeDemo
-import com.riangle.nimbra.model.ImapSetup
-import com.riangle.nimbra.model.standardPreferences
-import com.riangle.nimbra.features.mailboxes.EmptyBinDemo
 import com.riangle.nimbra.model.finishSignIn
+import com.riangle.nimbra.model.isNimbraLink
+import com.riangle.nimbra.model.openMailto
+import com.riangle.nimbra.model.openMessageLink
+import com.riangle.nimbra.model.openNotification
+import com.riangle.nimbra.model.openSettings
 import com.riangle.nimbra.model.signInPageClosed
 import com.riangle.nimbra.model.signInPageFailed
 import com.riangle.nimbra.model.signInPageOpened
+import com.riangle.nimbra.model.standardPreferences
+import com.riangle.nimbra.model.startComposeDemo
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
@@ -150,7 +152,7 @@ class MainActivity : ComponentActivity() {
 
     /**
      * A link the app was opened with: a `mailto:` link writes a new message once an account is
-     * there to write from; anything else is a sign-in page's answer.
+     * there to write from; a `nimbra:` link opens the email it names; anything else is a sign-in page's answer.
      */
     private fun take(intent: Intent) {
         val data = intent.data ?: return
@@ -160,6 +162,8 @@ class MainActivity : ComponentActivity() {
                 model.state.first { it.phase != Phase.Starting }
                 model.openMailto(link)
             }
+        } else if (isNimbraLink(data.toString())) {
+            model.openMessageLink(data.toString())
         } else {
             model.finishSignIn(data.toString())
         }

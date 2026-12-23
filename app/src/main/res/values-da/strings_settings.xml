@@ -242,4 +242,20 @@
     <string name="shared_mailbox_already_there">Den delte postkasse er der allerede.</string>
     <string name="shared_mailbox_not_microsoft">Kun en Microsoft-konto kan åbne en delt postkasse på denne måde.</string>
     <string name="shared_mailbox_too_many">En konto kan højst åbne %1$s delte postkasser.</string>
+    <string name="signature_picture">Billede</string>
+    <string name="signature_picture_add">Tilføj billede…</string>
+    <string name="signature_picture_adding">Tilføjer…</string>
+    <string name="signature_picture_beside">Ved siden af teksten</string>
+    <string name="signature_picture_above">Over teksten</string>
+    <string name="signature_picture_small">Lille</string>
+    <string name="signature_picture_medium">Mellem</string>
+    <string name="signature_picture_large">Stor</string>
+    <string name="signature_picture_alt">Alt-tekst</string>
+    <string name="signature_picture_alt_placeholder">Beskriv billedet for dem, der ikke kan se det</string>
+    <string name="signature_picture_footnote">Et logo eller foto: PNG, JPEG, GIF eller WebP. Det ligger i hver besked, ikke som bilag.</string>
+    <string name="signature_picture_unreadable">Filen kunne ikke læses.</string>
+    <string name="signature_picture_too_large">Filen er over 10 MB. Vælg en mindre.</string>
+    <string name="signature_picture_not_picture">Nimbra kan ikke bruge den fil. Vælg et PNG-, JPEG-, GIF- eller WebP-billede.</string>
+    <string name="signature_picture_too_detailed">Billedet er for detaljeret til en signatur. Et enklere logo fungerer bedst.</string>
+    <string name="signature_picture_not_saved">Billedet kunne ikke gemmes på denne telefon.</string>
 </resources>

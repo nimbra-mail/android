@@ -240,4 +240,20 @@
     <string name="shared_mailbox_already_there">该共享邮箱已存在。</string>
     <string name="shared_mailbox_not_microsoft">只有 Microsoft 账户能以这种方式打开共享邮箱。</string>
     <string name="shared_mailbox_too_many">一个账户最多可以打开 %1$s 个共享邮箱。</string>
+    <string name="signature_picture">图片</string>
+    <string name="signature_picture_add">添加图片…</string>
+    <string name="signature_picture_adding">正在添加…</string>
+    <string name="signature_picture_beside">文字旁边</string>
+    <string name="signature_picture_above">文字上方</string>
+    <string name="signature_picture_small">小</string>
+    <string name="signature_picture_medium">中</string>
+    <string name="signature_picture_large">大</string>
+    <string name="signature_picture_alt">替代文字</string>
+    <string name="signature_picture_alt_placeholder">为看不到图片的人描述这张图片</string>
+    <string name="signature_picture_footnote">徽标或照片：PNG、JPEG、GIF 或 WebP。它会放在每封邮件里，而不是作为附件。</string>
+    <string name="signature_picture_unreadable">无法读取该文件。</string>
+    <string name="signature_picture_too_large">该文件超过 10 MB。请选择更小的文件。</string>
+    <string name="signature_picture_not_picture">Nimbra 无法使用该文件。请选择 PNG、JPEG、GIF 或 WebP 图片。</string>
+    <string name="signature_picture_too_detailed">这张图片对签名来说太复杂了。简单一些的徽标效果最好。</string>
+    <string name="signature_picture_not_saved">无法将图片保存到这台手机上。</string>
 </resources>

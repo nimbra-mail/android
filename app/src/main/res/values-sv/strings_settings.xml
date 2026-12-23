@@ -242,4 +242,20 @@
     <string name="shared_mailbox_already_there">Den gemensamma brevlådan finns redan.</string>
     <string name="shared_mailbox_not_microsoft">Bara ett Microsoft-konto kan öppna en gemensam brevlåda på det här sättet.</string>
     <string name="shared_mailbox_too_many">Ett konto kan öppna högst %1$s gemensamma brevlådor.</string>
+    <string name="signature_picture">Bild</string>
+    <string name="signature_picture_add">Lägg till bild…</string>
+    <string name="signature_picture_adding">Lägger till…</string>
+    <string name="signature_picture_beside">Bredvid texten</string>
+    <string name="signature_picture_above">Ovanför texten</string>
+    <string name="signature_picture_small">Liten</string>
+    <string name="signature_picture_medium">Mellan</string>
+    <string name="signature_picture_large">Stor</string>
+    <string name="signature_picture_alt">Alternativtext</string>
+    <string name="signature_picture_alt_placeholder">Beskriv bilden för dem som inte kan se den</string>
+    <string name="signature_picture_footnote">En logotyp eller ett foto: PNG, JPEG, GIF eller WebP. Den ligger i varje meddelande, inte som bilaga.</string>
+    <string name="signature_picture_unreadable">Filen kunde inte läsas.</string>
+    <string name="signature_picture_too_large">Filen är större än 10 MB. Välj en mindre.</string>
+    <string name="signature_picture_not_picture">Nimbra kan inte använda den filen. Välj en PNG-, JPEG-, GIF- eller WebP-bild.</string>
+    <string name="signature_picture_too_detailed">Bilden är för detaljerad för en signatur. En enklare logotyp fungerar bäst.</string>
+    <string name="signature_picture_not_saved">Bilden kunde inte sparas på den här telefonen.</string>
 </resources>

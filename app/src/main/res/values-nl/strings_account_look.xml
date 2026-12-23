@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">E-mail van dit account wissen?</string>
     <string name="clear_account_mail_message">Maakt ongeveer %1$s vrij. De e-mail blijft op de server en wordt opnieuw gedownload wanneer nodig. Het account blijft ingelogd.</string>
     <string name="clear_account_mail_footnote">De e-mail blijft op de server en wordt opnieuw gedownload wanneer nodig. Het account blijft ingelogd.</string>
+    <string name="avatar_color">Avatarkleur</string>
+    <string name="avatar_color_footnote">Achter je initialen overal waar geen foto is, ook bij je eigen e-mail.</string>
 </resources>

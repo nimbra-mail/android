@@ -282,4 +282,21 @@
     <string name="shared_mailbox_already_there">That shared mailbox is already there.</string>
     <string name="shared_mailbox_not_microsoft">Only a Microsoft account can open a shared mailbox this way.</string>
     <string name="shared_mailbox_too_many">An account can open at most %1$s shared mailboxes.</string>
+    <!-- A signature's picture -->
+    <string name="signature_picture">Picture</string>
+    <string name="signature_picture_add">Add picture…</string>
+    <string name="signature_picture_adding">Adding…</string>
+    <string name="signature_picture_beside">Beside text</string>
+    <string name="signature_picture_above">Above text</string>
+    <string name="signature_picture_small">Small</string>
+    <string name="signature_picture_medium">Medium</string>
+    <string name="signature_picture_large">Large</string>
+    <string name="signature_picture_alt">Alt text</string>
+    <string name="signature_picture_alt_placeholder">Describe the picture for people who can’t see it</string>
+    <string name="signature_picture_footnote">A logo or photo: PNG, JPEG, GIF or WebP. It goes inside each message, not as an attachment.</string>
+    <string name="signature_picture_unreadable">The file couldn\'t be read.</string>
+    <string name="signature_picture_too_large">That file is over 10 MB. Choose a smaller one.</string>
+    <string name="signature_picture_not_picture">Nimbra can\'t use that file. Choose a PNG, JPEG, GIF or WebP picture.</string>
+    <string name="signature_picture_too_detailed">That picture is too detailed for a signature. A simpler logo works best.</string>
+    <string name="signature_picture_not_saved">The picture couldn\'t be saved on this phone.</string>
 </resources>

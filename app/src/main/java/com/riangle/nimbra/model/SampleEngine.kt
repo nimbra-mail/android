@@ -26,6 +26,7 @@ import com.riangle.nimbra.core.ImageKind
 import com.riangle.nimbra.core.JmapDiscovery
 import com.riangle.nimbra.core.Label
 import com.riangle.nimbra.core.LabelCount
+import com.riangle.nimbra.core.LinkedMessage
 import com.riangle.nimbra.core.MailHeld
 import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.core.MailServers
@@ -126,6 +127,8 @@ class SampleEngine(
     private var preferences = preferences
     /** What `countUnreadElsewhere` last counted, by account, for the badge. */
     private val unreadElsewhere = mutableMapOf<String, UInt>()
+    /** The colours picked behind people's initials, by address. */
+    private val avatarColors = mutableMapOf<String, String>()
     /** Signatures, as Settings keeps them: two for the work account. */
     private val signatureList = SampleData.signatures.toMutableList()
     private var nextSignature = 1
@@ -274,6 +277,16 @@ class SampleEngine(
         if (accounts.none { it.id == accountId }) throw NimbraException.Invalid(UNKNOWN_ACCOUNT)
         val line = nickname.filter { !Character.isISOControl(it) }.take(64).trim()
         accounts = accounts.map { if (it.id == accountId) it.copy(nickname = line) else it }
+    }
+
+    override fun avatarColor(address: String): String? = synchronized(lock) { avatarColors[address.trim().lowercase()] }
+
+    override fun setAvatarColor(address: String, color: String?) {
+        val kept = color?.let(::paletteColor)
+        synchronized(lock) {
+            val key = address.trim().lowercase()
+            if (kept == null) avatarColors.remove(key) else avatarColors[key] = kept
+        }
     }
 
     override fun setAccountColor(accountId: String, color: String?) {
@@ -479,6 +492,16 @@ class SampleEngine(
 
     override fun cachedThread(accountId: String, threadId: String): MailThread? = synchronized(lock) {
         (items + filed.map { it.item }).firstOrNull { it.account.id == accountId && it.row.id == threadId }?.thread
+    }
+
+    override fun findLinkedMessage(messageId: String): LinkedMessage? = synchronized(lock) {
+        val id = messageId.removeSurrounding("<", ">")
+        (items + filed.map { it.item }).firstOrNull { item -> item.thread.messages.any { it.messageId == id } }
+            ?.let { LinkedMessage(it.account.id, it.row.id) }
+    }
+
+    override fun threadSummary(accountId: String, threadId: String): ThreadRow = synchronized(lock) {
+        (items + filed.map { it.item }).firstOrNull { it.account.id == accountId && it.row.id == threadId }?.row ?: throw MailError.NotFound
     }
 
     override fun readThread(accountId: String, threadId: String): MailThread =

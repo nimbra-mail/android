@@ -48,6 +48,8 @@ class ThreadRowActions(
     val reportSpam: (ThreadKey) -> Unit,
     /** Find related: [RelatedMail] of the thread, about the person given. */
     val findRelated: (RelatedMail, ThreadKey, String?) -> Unit,
+    /** Copy Nimbra link: to the thread's latest message. */
+    val copyLink: (ThreadKey) -> Unit,
     val openInGmail: (String) -> Unit,
 )
 
@@ -72,8 +74,8 @@ data class RowMenuItem(
  * unread, Star or Remove star, Mark done (an inbox) or Move to inbox (Done, Spam, Trash),
  * Label… (accounts with labels) and Move to…; then Move to trash (Delete forever in Trash) and
  * Report spam (not in Spam or Trash); then Find related (mail from the other person, all mail
- * with them, mail with the subject: each one the thread has what it needs for); then Open in
- * Gmail for a Gmail account's thread. Where the list can select, Select comes first, picking
+ * with them, mail with the subject: each one the thread has what it needs for); then Copy
+ * Nimbra link, and Open in Gmail for a Gmail account's thread. Where the list can select, Select comes first, picking
  * the row ([select]).
  */
 fun rowMenuItems(
@@ -115,6 +117,7 @@ fun rowMenuItems(
         val shown = person?.takeIf { related != RelatedMail.Subject }?.let(RelatedMail::shown)
         add(RowMenuItem(related.title, 2, arg = shown) { actions.findRelated(related, key, person) })
     }
+    add(RowMenuItem(R.string.copy_nimbra_link, 3) { actions.copyLink(key) })
     state.gmailUrl(key)?.let { url -> add(RowMenuItem(R.string.open_in_gmail, 3) { actions.openInGmail(url) }) }
 }
 

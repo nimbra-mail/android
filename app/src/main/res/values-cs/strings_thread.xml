@@ -152,4 +152,8 @@
     <string name="shows_hidden_messages">Zobrazí skryté zprávy</string>
     <string name="full_link">Celý odkaz</string>
     <string name="event_all_day">Celý den</string>
+    <string name="copy_nimbra_link">Kopírovat odkaz Nimbra</string>
+    <string name="link_copied">Odkaz zkopírován</string>
+    <string name="link_not_found">Nimbra ten e-mail ve vašich účtech nenašla.</string>
+    <string name="link_not_understood">Nimbra tento odkaz neumí otevřít.</string>
 </resources>

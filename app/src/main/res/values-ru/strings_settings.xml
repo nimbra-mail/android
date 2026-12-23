@@ -246,4 +246,20 @@
     <string name="shared_mailbox_already_there">Этот общий почтовый ящик уже добавлен.</string>
     <string name="shared_mailbox_not_microsoft">Открыть общий почтовый ящик так может только аккаунт Microsoft.</string>
     <string name="shared_mailbox_too_many">Аккаунт может открыть не больше %1$s общих почтовых ящиков.</string>
+    <string name="signature_picture">Изображение</string>
+    <string name="signature_picture_add">Добавить изображение…</string>
+    <string name="signature_picture_adding">Добавление…</string>
+    <string name="signature_picture_beside">Рядом с текстом</string>
+    <string name="signature_picture_above">Над текстом</string>
+    <string name="signature_picture_small">Мелкий</string>
+    <string name="signature_picture_medium">Средний</string>
+    <string name="signature_picture_large">Крупный</string>
+    <string name="signature_picture_alt">Альтернативный текст</string>
+    <string name="signature_picture_alt_placeholder">Опишите изображение для тех, кто не может его увидеть</string>
+    <string name="signature_picture_footnote">Логотип или фото: PNG, JPEG, GIF или WebP. Оно встраивается в каждое письмо, а не прикладывается вложением.</string>
+    <string name="signature_picture_unreadable">Не удалось прочитать файл.</string>
+    <string name="signature_picture_too_large">Этот файл больше 10 МБ. Выберите файл поменьше.</string>
+    <string name="signature_picture_not_picture">Nimbra не может использовать этот файл. Выберите изображение PNG, JPEG, GIF или WebP.</string>
+    <string name="signature_picture_too_detailed">Это изображение слишком детальное для подписи. Лучше всего подойдёт простой логотип.</string>
+    <string name="signature_picture_not_saved">Не удалось сохранить изображение на этом телефоне.</string>
 </resources>

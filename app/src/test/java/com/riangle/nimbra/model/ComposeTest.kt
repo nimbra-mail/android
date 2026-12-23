@@ -334,6 +334,22 @@ class ComposeTest {
         assertFalse(model.openMailto("https://example.com"))
     }
 
+    @Test fun aMailtoLinksFromIsUsedOnlyForTheUsersOwnAddresses() = runTest {
+        val alias = SampleData.gmailAliases[0]
+        val second = FakeEngine.gmail2.copy(aliases = listOf(alias))
+        val off = FakeEngine.imap.copy(off = true)
+        val (model) = started(listOf(gmail, second, off))
+        fun from(address: String): Pair<String, String?> {
+            assertTrue(model.openMailto("mailto:ben@example.com?from=$address"))
+            return model.state.value.composer!!.let { it.from to it.alias?.address }
+        }
+        assertEquals("g2" to null, from(second.email.uppercase()))
+        assertEquals("g2" to alias.address, from(alias.address))
+        assertEquals("g2" to alias.address, from("Info%20%3C${alias.address}%3E"))
+        // Anyone else's, one of an account turned off, or none: From as it would be.
+        for (other in listOf("ceo@example.com", off.email, "", "not%20an%20address")) assertEquals(other, "g1" to null, from(other))
+    }
+
     @Test fun aMailtoLinkWaitsForAnAccount() = runTest {
         val base = FakeEngine(emptyList())
         val model = model(ComposeEngine(base) { testScheduler.currentTime }, this, functions)

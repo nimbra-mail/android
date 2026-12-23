@@ -243,4 +243,20 @@
     <string name="shared_mailbox_already_there">Essa caixa de correio compartilhada já está lá.</string>
     <string name="shared_mailbox_not_microsoft">Só uma conta Microsoft pode abrir uma caixa de correio compartilhada desta forma.</string>
     <string name="shared_mailbox_too_many">Uma conta pode abrir no máximo %1$s caixas de correio compartilhadas.</string>
+    <string name="signature_picture">Imagem</string>
+    <string name="signature_picture_add">Adicionar imagem…</string>
+    <string name="signature_picture_adding">Adicionando…</string>
+    <string name="signature_picture_beside">Ao lado do texto</string>
+    <string name="signature_picture_above">Acima do texto</string>
+    <string name="signature_picture_small">Pequeno</string>
+    <string name="signature_picture_medium">Médio</string>
+    <string name="signature_picture_large">Grande</string>
+    <string name="signature_picture_alt">Texto alternativo</string>
+    <string name="signature_picture_alt_placeholder">Descreva a imagem para quem não pode vê-la</string>
+    <string name="signature_picture_footnote">Um logo ou uma foto: PNG, JPEG, GIF ou WebP. Ela vai dentro de cada mensagem, não como anexo.</string>
+    <string name="signature_picture_unreadable">Não foi possível ler o arquivo.</string>
+    <string name="signature_picture_too_large">Esse arquivo tem mais de 10 MB. Escolha um menor.</string>
+    <string name="signature_picture_not_picture">O Nimbra não pode usar esse arquivo. Escolha uma imagem PNG, JPEG, GIF ou WebP.</string>
+    <string name="signature_picture_too_detailed">Essa imagem é detalhada demais para uma assinatura. Um logo mais simples funciona melhor.</string>
+    <string name="signature_picture_not_saved">Não foi possível salvar a imagem neste celular.</string>
 </resources>

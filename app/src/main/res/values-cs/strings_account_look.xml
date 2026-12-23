@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Vymazat poštu tohoto účtu?</string>
     <string name="clear_account_mail_message">Uvolní asi %1$s. Jeho pošta zůstane na serveru a podle potřeby se stáhne znovu. Účet zůstane přihlášený.</string>
     <string name="clear_account_mail_footnote">Jeho pošta zůstane na serveru a podle potřeby se stáhne znovu. Účet zůstane přihlášený.</string>
+    <string name="avatar_color">Barva avataru</string>
+    <string name="avatar_color_footnote">Za vašimi iniciálami všude, kde chybí fotka, i u vaší pošty.</string>
 </resources>

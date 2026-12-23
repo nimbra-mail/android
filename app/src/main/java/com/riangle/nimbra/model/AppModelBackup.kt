@@ -67,6 +67,8 @@ suspend fun AppModel.importSettingsBackup(pending: PendingBackupImport): BackupR
         loadSignatures(account.id)
     }
     loadNotificationSettings()
+    // The colours picked for avatars come with it.
+    avatarColors.readAgain()
     phoneSettingsIn(pending.bytes)?.let { kept ->
         applyPhoneSettings(phoneSettings().updated(kept))
         // An earlier Nimbra for Android's backup, from before the engine kept the mutes.

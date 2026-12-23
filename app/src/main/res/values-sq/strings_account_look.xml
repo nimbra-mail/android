@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Të pastrohet posta e kësaj llogarie?</string>
     <string name="clear_account_mail_message">Liron rreth %1$s. Posta e saj mbetet në server dhe shkarkohet përsëri sipas nevojës. Llogaria mbetet e lidhur.</string>
     <string name="clear_account_mail_footnote">Posta e saj mbetet në server dhe shkarkohet përsëri sipas nevojës. Llogaria mbetet e lidhur.</string>
+    <string name="avatar_color">Ngjyra e avatarit</string>
+    <string name="avatar_color_footnote">Pas inicialeve tuaja kudo ku nuk ka foto, edhe në postën tuaj.</string>
 </resources>

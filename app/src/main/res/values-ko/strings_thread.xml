@@ -125,4 +125,8 @@
     <string name="shows_hidden_messages">숨겨진 메시지를 표시합니다</string>
     <string name="full_link">전체 링크</string>
     <string name="event_all_day">종일</string>
+    <string name="copy_nimbra_link">Nimbra 링크 복사</string>
+    <string name="link_copied">링크를 복사했습니다</string>
+    <string name="link_not_found">계정에서 해당 이메일을 찾지 못했습니다.</string>
+    <string name="link_not_understood">Nimbra에서 이 링크를 열 수 없습니다.</string>
 </resources>

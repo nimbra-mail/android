@@ -49,4 +49,8 @@
     <string name="report_spam">Αναφορά ως ανεπιθύμητου</string>
     <string name="swipe_delete">Διαγραφή</string>
     <string name="shared_section">ΚΟΙΝΟΧΡΗΣΤΑ</string>
+    <plurals name="row_more_people">
+        <item quantity="one">%1$s και %2$d ακόμη</item>
+        <item quantity="other">%1$s και %2$d ακόμη</item>
+    </plurals>
 </resources>

@@ -49,4 +49,7 @@
     <string name="report_spam">迷惑メールとして報告</string>
     <string name="swipe_delete">削除</string>
     <string name="shared_section">共有</string>
+    <plurals name="row_more_people">
+        <item quantity="other">%1$s ほか%2$d人</item>
+    </plurals>
 </resources>

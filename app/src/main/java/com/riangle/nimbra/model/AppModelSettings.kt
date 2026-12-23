@@ -136,9 +136,22 @@ fun AppModel.openSettings(opening: SettingsOpening = SettingsOpening.Home) {
 /** Closes Settings (its sheet dismissed). */
 fun AppModel.closeSettings() = _state.update { it.copy(showsSettings = false) }
 
-/** Settings' sheet went away: Add account opens then, when it was asked for (one sheet cannot open over the other). */
+/**
+ * Settings' sheet went away: Add account opens then, when it was asked for (one sheet cannot open
+ * over the other). Else a message that could not be saved there ([AppModel.unsavedComposers]) is
+ * shown again.
+ */
 fun AppModel.settingsClosed() {
-    if (!addsAccountAfterSettings || _state.value.showsSettings) return
+    if (_state.value.showsSettings) return
+    if (!addsAccountAfterSettings) {
+        val state = _state.value
+        val unsaved = unsavedComposers.firstOrNull { composer -> state.accounts.any { it.id == composer.from } } ?: return
+        if (state.composer == null) {
+            unsavedComposers -= unsaved
+            present(unsaved)
+        }
+        return
+    }
     addsAccountAfterSettings = false
     addAccount(AddAccountStart.Providers)
 }

@@ -18,4 +18,45 @@
     <string name="snooze_time_hint">Un orario come 16:30, 4:30 PM o mezzogiorno</string>
     <string name="not_a_time">Non è un orario.</string>
     <string name="time_has_passed">Quell’orario è passato. Scegline uno successivo.</string>
+    <string name="snooze_type_label">Scrivi un orario</string>
+    <string name="snooze_type_placeholder">Scrivi un orario, come %1$s</string>
+    <string name="snooze_type_hint">Prova %1$s</string>
+    <string name="snooze_type_not_a_time">Non è un orario</string>
+    <string name="snooze_guess_today_at">Oggi, %1$s</string>
+    <string name="snooze_guess_tomorrow_at">Domani, %1$s</string>
+    <string name="snooze_guess_next_day">Settimana prossima, %1$s</string>
+    <string name="snooze_guess_next_weekend">Prossimo fine settimana</string>
+    <string name="snooze_guess_next_month">Mese prossimo</string>
+    <string name="snooze_guess_next_year">Anno prossimo</string>
+    <string name="snooze_guess_tonight">Stasera tardi</string>
+    <string name="snooze_guess_this_evening">Stasera</string>
+    <string name="snooze_guess_this_afternoon">Oggi pomeriggio</string>
+    <string name="snooze_guess_end_of_day">Fine della giornata</string>
+    <string name="snooze_guess_end_of_week">Fine della settimana</string>
+    <string name="snooze_guess_end_of_month">Fine del mese</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="one">Tra %1$d minuto</item>
+        <item quantity="other">Tra %1$d minuti</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="one">Tra %1$d ora</item>
+        <item quantity="other">Tra %1$d ore</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">Tra %1$d h %2$d min</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="one">Tra %1$d giorno</item>
+        <item quantity="other">Tra %1$d giorni</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="one">Tra %1$d settimana</item>
+        <item quantity="other">Tra %1$d settimane</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="one">Tra %1$d mese</item>
+        <item quantity="other">Tra %1$d mesi</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="one">Tra %1$d anno</item>
+        <item quantity="other">Tra %1$d anni</item>
+    </plurals>
 </resources>

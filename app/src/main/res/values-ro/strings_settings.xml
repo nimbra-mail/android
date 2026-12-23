@@ -244,4 +244,20 @@
     <string name="shared_mailbox_already_there">Cutia poștală partajată există deja.</string>
     <string name="shared_mailbox_not_microsoft">Doar un cont Microsoft poate deschide astfel o cutie poștală partajată.</string>
     <string name="shared_mailbox_too_many">Un cont poate deschide cel mult %1$s cutii poștale partajate.</string>
+    <string name="signature_picture">Imagine</string>
+    <string name="signature_picture_add">Adaugă imagine…</string>
+    <string name="signature_picture_adding">Se adaugă…</string>
+    <string name="signature_picture_beside">Lângă text</string>
+    <string name="signature_picture_above">Deasupra textului</string>
+    <string name="signature_picture_small">Mic</string>
+    <string name="signature_picture_medium">Mediu</string>
+    <string name="signature_picture_large">Mare</string>
+    <string name="signature_picture_alt">Text alternativ</string>
+    <string name="signature_picture_alt_placeholder">Descrie imaginea pentru cei care nu o pot vedea</string>
+    <string name="signature_picture_footnote">Un logo sau o fotografie: PNG, JPEG, GIF sau WebP. Este inclusă în fiecare mesaj, nu ca atașament.</string>
+    <string name="signature_picture_unreadable">Fișierul nu a putut fi citit.</string>
+    <string name="signature_picture_too_large">Fișierul depășește 10 MB. Alegeți unul mai mic.</string>
+    <string name="signature_picture_not_picture">Nimbra nu poate folosi acest fișier. Alegeți o imagine PNG, JPEG, GIF sau WebP.</string>
+    <string name="signature_picture_too_detailed">Imaginea are prea multe detalii pentru o semnătură. Un logo mai simplu funcționează cel mai bine.</string>
+    <string name="signature_picture_not_saved">Imaginea nu a putut fi salvată pe acest telefon.</string>
 </resources>

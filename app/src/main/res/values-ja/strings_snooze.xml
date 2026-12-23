@@ -18,4 +18,39 @@
     <string name="snooze_time_hint">4:30 PM、16:30などの時刻</string>
     <string name="not_a_time">時刻ではありません。</string>
     <string name="time_has_passed">その時刻は過ぎています。もっと後の時刻を選んでください。</string>
+    <string name="snooze_type_label">時刻を入力</string>
+    <string name="snooze_type_placeholder">%1$sなどの時刻を入力</string>
+    <string name="snooze_type_hint">例: %1$s</string>
+    <string name="snooze_type_not_a_time">時刻ではありません</string>
+    <string name="snooze_guess_today_at">今日 %1$s</string>
+    <string name="snooze_guess_tomorrow_at">明日 %1$s</string>
+    <string name="snooze_guess_next_day">来週の%1$s</string>
+    <string name="snooze_guess_next_weekend">来週末</string>
+    <string name="snooze_guess_next_month">来月</string>
+    <string name="snooze_guess_next_year">来年</string>
+    <string name="snooze_guess_tonight">今夜</string>
+    <string name="snooze_guess_this_evening">今日の夕方</string>
+    <string name="snooze_guess_this_afternoon">今日の午後</string>
+    <string name="snooze_guess_end_of_day">今日の終わり</string>
+    <string name="snooze_guess_end_of_week">今週の終わり</string>
+    <string name="snooze_guess_end_of_month">今月末</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="other">%1$d分後</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="other">%1$d時間後</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">%1$d時間%2$d分後</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="other">%1$d日後</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="other">%1$d週間後</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="other">%1$dか月後</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="other">%1$d年後</item>
+    </plurals>
 </resources>

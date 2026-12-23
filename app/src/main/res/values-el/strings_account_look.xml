@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Απαλοιφή αλληλογραφίας αυτού του λογαριασμού;</string>
     <string name="clear_account_mail_message">Ελευθερώνει περίπου %1$s. Η αλληλογραφία του μένει στον διακομιστή και κατεβαίνει ξανά όταν χρειάζεται. Ο λογαριασμός μένει συνδεδεμένος.</string>
     <string name="clear_account_mail_footnote">Η αλληλογραφία του μένει στον διακομιστή και κατεβαίνει ξανά όταν χρειάζεται. Ο λογαριασμός μένει συνδεδεμένος.</string>
+    <string name="avatar_color">Χρώμα avatar</string>
+    <string name="avatar_color_footnote">Πίσω από τα αρχικά σας όπου δεν υπάρχει φωτογραφία, και στα δικά σας μηνύματα.</string>
 </resources>

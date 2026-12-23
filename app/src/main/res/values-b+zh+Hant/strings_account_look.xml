@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">要清除此帳號的郵件嗎？</string>
     <string name="clear_account_mail_message">約可釋放 %1$s。其郵件會保留在伺服器上，需要時會重新下載。帳號會保持登入。</string>
     <string name="clear_account_mail_footnote">其郵件會保留在伺服器上，需要時會重新下載。帳號會保持登入。</string>
+    <string name="avatar_color">頭像顏色</string>
+    <string name="avatar_color_footnote">沒有照片時顯示在你的姓名首字母後方，你的郵件中也是如此。</string>
 </resources>

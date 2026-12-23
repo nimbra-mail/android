@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">このアカウントのメールを消去しますか？</string>
     <string name="clear_account_mail_message">約%1$sの空き容量が増えます。メールはサーバーに残り、必要に応じて再度ダウンロードされます。アカウントはサインインしたままです。</string>
     <string name="clear_account_mail_footnote">メールはサーバーに残り、必要に応じて再度ダウンロードされます。アカウントはサインインしたままです。</string>
+    <string name="avatar_color">アバターの色</string>
+    <string name="avatar_color_footnote">写真がない場所でイニシャルの背景に使われます。自分のメールにも反映されます。</string>
 </resources>

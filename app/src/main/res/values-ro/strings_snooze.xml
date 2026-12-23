@@ -18,4 +18,51 @@
     <string name="snooze_time_hint">O oră, de exemplu 16:30 sau 4:30 PM</string>
     <string name="not_a_time">Aceasta nu este o oră.</string>
     <string name="time_has_passed">Ora a trecut deja. Alegeți una mai târzie.</string>
+    <string name="snooze_type_label">Scrieți o oră</string>
+    <string name="snooze_type_placeholder">Scrieți o oră, de ex. %1$s</string>
+    <string name="snooze_type_hint">Încercați %1$s</string>
+    <string name="snooze_type_not_a_time">Nu este o oră validă</string>
+    <string name="snooze_guess_today_at">Azi, %1$s</string>
+    <string name="snooze_guess_tomorrow_at">Mâine, %1$s</string>
+    <string name="snooze_guess_next_day">Săptămâna viitoare, %1$s</string>
+    <string name="snooze_guess_next_weekend">Weekendul viitor</string>
+    <string name="snooze_guess_next_month">Luna viitoare</string>
+    <string name="snooze_guess_next_year">Anul viitor</string>
+    <string name="snooze_guess_tonight">Diseară târziu</string>
+    <string name="snooze_guess_this_evening">Diseară</string>
+    <string name="snooze_guess_this_afternoon">Azi după-amiază</string>
+    <string name="snooze_guess_end_of_day">Sfârșitul zilei</string>
+    <string name="snooze_guess_end_of_week">Sfârșitul săptămânii</string>
+    <string name="snooze_guess_end_of_month">Sfârșitul lunii</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="one">Peste %1$d minut</item>
+        <item quantity="few">Peste %1$d minute</item>
+        <item quantity="other">Peste %1$d de minute</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="one">Peste %1$d oră</item>
+        <item quantity="few">Peste %1$d ore</item>
+        <item quantity="other">Peste %1$d de ore</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">Peste %1$d h %2$d min</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="one">Peste %1$d zi</item>
+        <item quantity="few">Peste %1$d zile</item>
+        <item quantity="other">Peste %1$d de zile</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="one">Peste %1$d săptămână</item>
+        <item quantity="few">Peste %1$d săptămâni</item>
+        <item quantity="other">Peste %1$d de săptămâni</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="one">Peste %1$d lună</item>
+        <item quantity="few">Peste %1$d luni</item>
+        <item quantity="other">Peste %1$d de luni</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="one">Peste %1$d an</item>
+        <item quantity="few">Peste %1$d ani</item>
+        <item quantity="other">Peste %1$d de ani</item>
+    </plurals>
 </resources>

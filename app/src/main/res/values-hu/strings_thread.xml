@@ -134,4 +134,8 @@
     <string name="shows_hidden_messages">Megjeleníti a rejtett üzeneteket</string>
     <string name="full_link">Teljes hivatkozás</string>
     <string name="event_all_day">Egész nap</string>
+    <string name="copy_nimbra_link">Nimbra-hivatkozás másolása</string>
+    <string name="link_copied">Hivatkozás másolva</string>
+    <string name="link_not_found">A Nimbra nem találta ezt az e-mailt a fiókjaiban.</string>
+    <string name="link_not_understood">A Nimbra nem tudja megnyitni ezt a hivatkozást.</string>
 </resources>

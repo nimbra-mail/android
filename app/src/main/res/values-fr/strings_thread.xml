@@ -143,4 +143,8 @@
     <string name="shows_hidden_messages">Affiche les messages masqués</string>
     <string name="full_link">Lien complet</string>
     <string name="event_all_day">Toute la journée</string>
+    <string name="copy_nimbra_link">Copier le lien Nimbra</string>
+    <string name="link_copied">Lien copié</string>
+    <string name="link_not_found">Nimbra n’a pas trouvé cet e-mail dans vos comptes.</string>
+    <string name="link_not_understood">Nimbra ne peut pas ouvrir ce lien.</string>
 </resources>

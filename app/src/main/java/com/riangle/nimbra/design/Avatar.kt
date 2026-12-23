@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,13 +25,14 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.riangle.nimbra.model.initials
+import com.riangle.nimbra.model.show
 
 /**
  * A person's initials on their tone's gradient, as the desktop and iOS draw them, until their
  * picture ([image]) arrives; then the picture alone, crossfading in (no fade when the system's
  * animations are off). The kit's hairline ring (white at 18%) over both. Decorative: the name
  * beside it is what is read. [initialsSize] keeps the initials at a size of their own (the
- * header's account).
+ * header's account). The colour picked for [colorAddress], if one was, takes the tone's place.
  */
 @Composable
 fun Avatar(
@@ -40,9 +42,13 @@ fun Avatar(
     size: Dp = 40.dp,
     initialsSize: Float? = null,
     image: ImageBitmap? = null,
+    colorAddress: String = address,
 ) {
     val colors = NimbraTheme.colors
     val key = address.ifEmpty { name }
+    val picked = LocalAvatarColors.current
+    LaunchedEffect(picked, colorAddress) { picked?.show(colorAddress) }
+    val color = engineColor(picked?.of(colorAddress))
     val resolver = LocalContext.current.contentResolver
     val animates = remember(resolver) {
         android.provider.Settings.Global.getFloat(resolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
@@ -67,7 +73,7 @@ fun Avatar(
                 Box(
                     Modifier
                         .size(size)
-                        .background(Tone.of(key).gradient, CircleShape)
+                        .background(color?.let(::pickedGradient) ?: Tone.of(key).gradient, CircleShape)
                         .border(size / 28, colors.onAccent.copy(alpha = 0.18f), CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {

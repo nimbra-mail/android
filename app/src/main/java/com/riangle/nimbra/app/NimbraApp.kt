@@ -32,40 +32,43 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.riangle.nimbra.R
-import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.app.regular.ComposeSheet
-import com.riangle.nimbra.design.NimbraTextStyle
-import com.riangle.nimbra.design.NimbraTheme
-import com.riangle.nimbra.design.text
-import com.riangle.nimbra.engine.MailError
+import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.design.LocalAccountPhotos
 import com.riangle.nimbra.design.LocalAccountStripes
-import com.riangle.nimbra.design.engineColor
+import com.riangle.nimbra.design.LocalAvatarColors
+import com.riangle.nimbra.design.LocalOwnAddresses
 import com.riangle.nimbra.design.LocalSenderPictures
 import com.riangle.nimbra.design.LocalSubjectOwnLine
+import com.riangle.nimbra.design.NimbraTextStyle
+import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.engineColor
+import com.riangle.nimbra.design.text
+import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.features.addaccount.AddAccountSheet
 import com.riangle.nimbra.features.compose.ComposeScreen
-import com.riangle.nimbra.features.settings.SettingsSheet
-import com.riangle.nimbra.model.AppState
-import com.riangle.nimbra.model.keepSystemContactsCurrent
-import com.riangle.nimbra.model.loadAccountPhotos
-import com.riangle.nimbra.model.ownAddresses
 import com.riangle.nimbra.features.notifications.NotificationAskSheet
+import com.riangle.nimbra.features.settings.SettingsSheet
 import com.riangle.nimbra.features.welcome.WelcomeScreen
 import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.Phase
 import com.riangle.nimbra.model.accountStripes
-import com.riangle.nimbra.model.palette
-import com.riangle.nimbra.model.signIn
 import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.closeAddAccount
 import com.riangle.nimbra.model.dismissAlert
-import com.riangle.nimbra.model.learnContacts
-import com.riangle.nimbra.model.notNowNotifications
 import com.riangle.nimbra.model.followNetwork
+import com.riangle.nimbra.model.keepSystemContactsCurrent
+import com.riangle.nimbra.model.learnContacts
+import com.riangle.nimbra.model.loadAccountPhotos
+import com.riangle.nimbra.model.notNowNotifications
+import com.riangle.nimbra.model.ownAddresses
+import com.riangle.nimbra.model.ownAddressesByAccount
+import com.riangle.nimbra.model.palette
 import com.riangle.nimbra.model.retryUnreadable
 import com.riangle.nimbra.model.scheduleSnoozeReturns
+import com.riangle.nimbra.model.signIn
 import com.riangle.nimbra.model.stayCurrent
 import com.riangle.nimbra.model.stayOnTime
 import com.riangle.nimbra.model.turnOnNotifications
@@ -94,9 +97,11 @@ fun NimbraApp(model: AppModel) {
 
     CompositionLocalProvider(
         LocalSenderPictures provides model.pictures,
+        LocalAvatarColors provides model.avatarColors,
         LocalAccountPhotos provides state.accountPictures.photos,
         LocalSubjectOwnLine provides (state.preferences?.subjectOwnLine ?: true),
         LocalAccountStripes provides stripes,
+        LocalOwnAddresses provides remember(state.allAccounts) { state.ownAddressesByAccount },
     ) {
         Box(Modifier.fillMaxSize().background(NimbraTheme.colors.bgList)) {
             when (state.phase) {

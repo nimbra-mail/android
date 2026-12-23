@@ -49,4 +49,7 @@
     <string name="report_spam">스팸 신고</string>
     <string name="swipe_delete">삭제</string>
     <string name="shared_section">공유</string>
+    <plurals name="row_more_people">
+        <item quantity="other">%1$s 외 %2$d명</item>
+    </plurals>
 </resources>

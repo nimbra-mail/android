@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Bu hesabın postaları temizlensin mi?</string>
     <string name="clear_account_mail_message">Yaklaşık %1$s yer açar. Postaları sunucuda kalır ve gerektiğinde yeniden indirilir. Hesabın oturumu açık kalır.</string>
     <string name="clear_account_mail_footnote">Postaları sunucuda kalır ve gerektiğinde yeniden indirilir. Hesabın oturumu açık kalır.</string>
+    <string name="avatar_color">Avatar rengi</string>
+    <string name="avatar_color_footnote">Fotoğraf olmayan her yerde baş harflerinizin arkasında, kendi e-postalarınızda da.</string>
 </resources>

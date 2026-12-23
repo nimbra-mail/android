@@ -1,5 +1,7 @@
 package com.riangle.nimbra.model
 
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.ActionOutcome
@@ -9,24 +11,27 @@ import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.Discovery
 import com.riangle.nimbra.core.DraftParts
 import com.riangle.nimbra.core.DraftQuote
-import com.riangle.nimbra.core.JmapDiscovery
 import com.riangle.nimbra.core.FolderRole
+import com.riangle.nimbra.core.JmapDiscovery
+import com.riangle.nimbra.core.KeptSignaturePicture
 import com.riangle.nimbra.core.Label
 import com.riangle.nimbra.core.LabelCount
-import com.riangle.nimbra.core.RoleFolder
 import com.riangle.nimbra.core.MailMessage
+import com.riangle.nimbra.core.MailServers
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
-import com.riangle.nimbra.core.MailServers
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.MailtoDraft
 import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.PaletteColor
-import com.riangle.nimbra.core.SignInRequest
 import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.Preferences
+import com.riangle.nimbra.core.RoleFolder
 import com.riangle.nimbra.core.SendLaterTime
+import com.riangle.nimbra.core.SignInRequest
+import com.riangle.nimbra.core.SignaturePicturePlacement
+import com.riangle.nimbra.core.SignaturePictureSize
 import com.riangle.nimbra.core.SnoozeTime
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.ThreadAction
@@ -533,12 +538,56 @@ class FakeFunctions : EngineFunctions {
         val query = rest.substringAfter('?', "").split('&').filter { it.contains('=') }
             .associate { it.substringBefore('=').lowercase() to URLDecoder.decode(it.substringAfter('='), "UTF-8") }
         fun list(value: String?) = value.orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }
-        return MailtoDraft(list(URLDecoder.decode(to, "UTF-8")), list(query["cc"]), list(query["bcc"]), query["subject"].orEmpty(), query["body"].orEmpty())
+        return MailtoDraft(list(URLDecoder.decode(to, "UTF-8")), list(query["cc"]), list(query["bcc"]), query["subject"].orEmpty(), query["body"].orEmpty(), query["from"])
     }
+
+    override fun messageLink(messageId: String): String? =
+        messageId.takeIf { '@' in it && ' ' !in it }?.let { "nimbra://message/" + it.removeSurrounding("<", ">") }
+
+    override fun parseMessageLink(link: String): String? =
+        link.takeIf { it.startsWith("nimbra://message/") }?.let { "<${it.removePrefix("nimbra://message/")}>" }
 
     override fun sendLaterTimes(): List<SendLaterTime> = sendLaterTimes
 
     override fun contactScanPauseSeconds(): UInt = 30u
+
+    /** The signature pictures kept: `nimbra-sig:` addresses and their `data:` images. */
+    val signaturePictures = mutableMapOf<String, String>()
+    var pictureRefused: NimbraException? = null
+
+    override fun addSignaturePicture(bytes: ByteArray): KeptSignaturePicture {
+        pictureRefused?.let { throw it }
+        val id = java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+        signaturePictures["nimbra-sig:$id"] = "data:image/png;base64," + java.util.Base64.getEncoder().encodeToString(bytes)
+        return KeptSignaturePicture(id, "nimbra-sig:$id", 200u, 100u)
+    }
+
+    /** As the engine lays a picture out (`signature::inline_picture`, cleaned). */
+    override fun signaturePictureHtml(
+        text: String,
+        picture: KeptSignaturePicture,
+        alt: String,
+        placement: SignaturePicturePlacement,
+        size: SignaturePictureSize,
+    ): String {
+        val tall = when (size) {
+            SignaturePictureSize.SMALL -> 40u
+            SignaturePictureSize.MEDIUM -> 64u
+            SignaturePictureSize.LARGE -> 96u
+        }
+        val height = minOf(tall, picture.height)
+        val width = (picture.width * height + picture.height - 1u) / picture.height
+        val said = if (alt.isEmpty()) "" else " alt=\"${SignatureHTML.escape(alt, quotes = true)}\""
+        val image = "<img src=\"${picture.src}\"$said width=\"$width\" height=\"$height\" style=\"vertical-align:middle\">"
+        if (placement == SignaturePicturePlacement.ABOVE || text.isEmpty()) return "<div>$image</div>$text"
+        return "<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\"><tbody><tr><td valign=\"middle\" style=\"padding-right:16px\">" +
+            "$image</td><td valign=\"middle\">$text</td></tr></tbody></table>"
+    }
+
+    override fun signaturePictureDataUri(src: String): String? = signaturePictures[src]
+
+    override fun signatureHtmlShown(html: String): String =
+        signaturePictures.entries.fold(html) { shown, (src, data) -> shown.replace(src, data) }
 
     /** The engine's palette (`label_colors::PALETTE`), as the Mac orders it. */
     override fun colorPalette(): List<PaletteColor> = listOf(

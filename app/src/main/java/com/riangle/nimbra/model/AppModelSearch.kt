@@ -88,7 +88,10 @@ fun AppState.localMatches(query: String, accountId: String, limit: Int = 8): Lis
         .flatMap { (key, listing) -> listing.threads.map { it.copy(accountId = it.accountId ?: key.accountId) } }
         .filter { it.accountId == accountId && seen.add(it.id) }
         .filter { row ->
-            val text = folded(listOf(row.sender, row.senderAddress.orEmpty(), row.subject, row.snippet).joinToString(" "))
+            val text = folded(
+                (listOf(row.sender, row.senderAddress.orEmpty(), row.subject, row.snippet) +
+                    (row.senders + row.recipients).flatMap { listOf(it.name, it.address) }).joinToString(" "),
+            )
             words.all { it in text }
         }
         .sortedByDescending { it.timestampMs }

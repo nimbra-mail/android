@@ -18,4 +18,45 @@
     <string name="snooze_time_hint">En tid som 4:30 PM, 16:30 eller 12:00</string>
     <string name="not_a_time">Det är ingen tid.</string>
     <string name="time_has_passed">Den tiden har passerat. Välj en senare.</string>
+    <string name="snooze_type_label">Skriv en tid</string>
+    <string name="snooze_type_placeholder">Skriv en tid, t.ex. %1$s</string>
+    <string name="snooze_type_hint">Prova %1$s</string>
+    <string name="snooze_type_not_a_time">Ingen giltig tid</string>
+    <string name="snooze_guess_today_at">I dag %1$s</string>
+    <string name="snooze_guess_tomorrow_at">I morgon %1$s</string>
+    <string name="snooze_guess_next_day">Nästa vecka, %1$s</string>
+    <string name="snooze_guess_next_weekend">Nästa helg</string>
+    <string name="snooze_guess_next_month">Nästa månad</string>
+    <string name="snooze_guess_next_year">Nästa år</string>
+    <string name="snooze_guess_tonight">Sent i kväll</string>
+    <string name="snooze_guess_this_evening">I kväll</string>
+    <string name="snooze_guess_this_afternoon">I eftermiddag</string>
+    <string name="snooze_guess_end_of_day">Slutet av dagen</string>
+    <string name="snooze_guess_end_of_week">Slutet av veckan</string>
+    <string name="snooze_guess_end_of_month">Slutet av månaden</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="one">Om %1$d minut</item>
+        <item quantity="other">Om %1$d minuter</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="one">Om %1$d timme</item>
+        <item quantity="other">Om %1$d timmar</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">Om %1$d tim %2$d min</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="one">Om %1$d dag</item>
+        <item quantity="other">Om %1$d dagar</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="one">Om %1$d vecka</item>
+        <item quantity="other">Om %1$d veckor</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="one">Om %1$d månad</item>
+        <item quantity="other">Om %1$d månader</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="one">Om %1$d år</item>
+        <item quantity="other">Om %1$d år</item>
+    </plurals>
 </resources>

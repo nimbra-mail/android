@@ -152,4 +152,8 @@
     <string name="shows_hidden_messages">Показує приховані листи</string>
     <string name="full_link">Повне посилання</string>
     <string name="event_all_day">Увесь день</string>
+    <string name="copy_nimbra_link">Копіювати посилання Nimbra</string>
+    <string name="link_copied">Посилання скопійовано</string>
+    <string name="link_not_found">Nimbra не знайшла цей лист у ваших облікових записах.</string>
+    <string name="link_not_understood">Nimbra не може відкрити це посилання.</string>
 </resources>

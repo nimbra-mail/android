@@ -18,4 +18,45 @@
     <string name="snooze_time_hint">Një orë, si 16:30 ose 4:30 PM</string>
     <string name="not_a_time">Kjo nuk është orë.</string>
     <string name="time_has_passed">Kjo orë ka kaluar. Zgjidhni një më të vonë.</string>
+    <string name="snooze_type_label">Shkruani një orë</string>
+    <string name="snooze_type_placeholder">Shkruani një orë, p.sh. %1$s</string>
+    <string name="snooze_type_hint">Provoni %1$s</string>
+    <string name="snooze_type_not_a_time">Nuk është orë</string>
+    <string name="snooze_guess_today_at">Sot, %1$s</string>
+    <string name="snooze_guess_tomorrow_at">Nesër, %1$s</string>
+    <string name="snooze_guess_next_day">Javën e ardhshme, %1$s</string>
+    <string name="snooze_guess_next_weekend">Fundjavën e ardhshme</string>
+    <string name="snooze_guess_next_month">Muajin e ardhshëm</string>
+    <string name="snooze_guess_next_year">Vitin e ardhshëm</string>
+    <string name="snooze_guess_tonight">Sonte vonë</string>
+    <string name="snooze_guess_this_evening">Sot në mbrëmje</string>
+    <string name="snooze_guess_this_afternoon">Sot pasdite</string>
+    <string name="snooze_guess_end_of_day">Në fund të ditës</string>
+    <string name="snooze_guess_end_of_week">Në fund të javës</string>
+    <string name="snooze_guess_end_of_month">Në fund të muajit</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="one">Pas %1$d minute</item>
+        <item quantity="other">Pas %1$d minutash</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="one">Pas %1$d ore</item>
+        <item quantity="other">Pas %1$d orësh</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">Pas %1$d orë %2$d min</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="one">Pas %1$d dite</item>
+        <item quantity="other">Pas %1$d ditësh</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="one">Pas %1$d jave</item>
+        <item quantity="other">Pas %1$d javësh</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="one">Pas %1$d muaji</item>
+        <item quantity="other">Pas %1$d muajsh</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="one">Pas %1$d viti</item>
+        <item quantity="other">Pas %1$d vitesh</item>
+    </plurals>
 </resources>

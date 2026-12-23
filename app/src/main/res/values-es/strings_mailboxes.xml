@@ -49,4 +49,8 @@
     <string name="report_spam">Marcar como spam</string>
     <string name="swipe_delete">Eliminar</string>
     <string name="shared_section">COMPARTIDOS</string>
+    <plurals name="row_more_people">
+        <item quantity="one">%1$s y %2$d más</item>
+        <item quantity="other">%1$s y %2$d más</item>
+    </plurals>
 </resources>

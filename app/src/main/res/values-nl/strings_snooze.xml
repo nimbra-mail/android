@@ -18,4 +18,45 @@
     <string name="snooze_time_hint">Een tijd zoals 4:30 PM, 16:30 of 12:00</string>
     <string name="not_a_time">Dat is geen tijd.</string>
     <string name="time_has_passed">Die tijd is voorbij. Kies een latere.</string>
+    <string name="snooze_type_label">Typ een tijd</string>
+    <string name="snooze_type_placeholder">Typ een tijd, zoals %1$s</string>
+    <string name="snooze_type_hint">Probeer %1$s</string>
+    <string name="snooze_type_not_a_time">Geen geldige tijd</string>
+    <string name="snooze_guess_today_at">Vandaag, %1$s</string>
+    <string name="snooze_guess_tomorrow_at">Morgen, %1$s</string>
+    <string name="snooze_guess_next_day">Volgende week %1$s</string>
+    <string name="snooze_guess_next_weekend">Volgend weekend</string>
+    <string name="snooze_guess_next_month">Volgende maand</string>
+    <string name="snooze_guess_next_year">Volgend jaar</string>
+    <string name="snooze_guess_tonight">Laat vanavond</string>
+    <string name="snooze_guess_this_evening">Vanavond</string>
+    <string name="snooze_guess_this_afternoon">Vanmiddag</string>
+    <string name="snooze_guess_end_of_day">Einde van de dag</string>
+    <string name="snooze_guess_end_of_week">Einde van de week</string>
+    <string name="snooze_guess_end_of_month">Einde van de maand</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="one">Over %1$d minuut</item>
+        <item quantity="other">Over %1$d minuten</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="one">Over %1$d uur</item>
+        <item quantity="other">Over %1$d uur</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">Over %1$d u %2$d min</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="one">Over %1$d dag</item>
+        <item quantity="other">Over %1$d dagen</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="one">Over %1$d week</item>
+        <item quantity="other">Over %1$d weken</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="one">Over %1$d maand</item>
+        <item quantity="other">Over %1$d maanden</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="one">Over %1$d jaar</item>
+        <item quantity="other">Over %1$d jaar</item>
+    </plurals>
 </resources>

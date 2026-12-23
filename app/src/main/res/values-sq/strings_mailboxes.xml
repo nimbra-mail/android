@@ -49,4 +49,8 @@
     <string name="report_spam">Raporto si spam</string>
     <string name="swipe_delete">Fshi</string>
     <string name="shared_section">TË PËRBASHKËTA</string>
+    <plurals name="row_more_people">
+        <item quantity="one">%1$s dhe %2$d tjetër</item>
+        <item quantity="other">%1$s dhe %2$d të tjerë</item>
+    </plurals>
 </resources>

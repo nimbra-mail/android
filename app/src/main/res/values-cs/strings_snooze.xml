@@ -18,4 +18,57 @@
     <string name="snooze_time_hint">Čas, například 16:30 nebo 4:30 PM</string>
     <string name="not_a_time">To není čas.</string>
     <string name="time_has_passed">Ten čas už minul. Vyber pozdější.</string>
+    <string name="snooze_type_label">Zadej čas</string>
+    <string name="snooze_type_placeholder">Zadej čas, např. %1$s</string>
+    <string name="snooze_type_hint">Zkus %1$s</string>
+    <string name="snooze_type_not_a_time">Neplatný čas</string>
+    <string name="snooze_guess_today_at">Dnes, %1$s</string>
+    <string name="snooze_guess_tomorrow_at">Zítra, %1$s</string>
+    <string name="snooze_guess_next_day">Příští týden, %1$s</string>
+    <string name="snooze_guess_next_weekend">Příští víkend</string>
+    <string name="snooze_guess_next_month">Příští měsíc</string>
+    <string name="snooze_guess_next_year">Příští rok</string>
+    <string name="snooze_guess_tonight">Dnes v noci</string>
+    <string name="snooze_guess_this_evening">Dnes večer</string>
+    <string name="snooze_guess_this_afternoon">Dnes odpoledne</string>
+    <string name="snooze_guess_end_of_day">Konec dne</string>
+    <string name="snooze_guess_end_of_week">Konec týdne</string>
+    <string name="snooze_guess_end_of_month">Konec měsíce</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="one">Za %1$d minutu</item>
+        <item quantity="few">Za %1$d minuty</item>
+        <item quantity="many">Za %1$d minuty</item>
+        <item quantity="other">Za %1$d minut</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="one">Za %1$d hodinu</item>
+        <item quantity="few">Za %1$d hodiny</item>
+        <item quantity="many">Za %1$d hodiny</item>
+        <item quantity="other">Za %1$d hodin</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">Za %1$d h %2$d min</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="one">Za %1$d den</item>
+        <item quantity="few">Za %1$d dny</item>
+        <item quantity="many">Za %1$d dne</item>
+        <item quantity="other">Za %1$d dní</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="one">Za %1$d týden</item>
+        <item quantity="few">Za %1$d týdny</item>
+        <item quantity="many">Za %1$d týdne</item>
+        <item quantity="other">Za %1$d týdnů</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="one">Za %1$d měsíc</item>
+        <item quantity="few">Za %1$d měsíce</item>
+        <item quantity="many">Za %1$d měsíce</item>
+        <item quantity="other">Za %1$d měsíců</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="one">Za %1$d rok</item>
+        <item quantity="few">Za %1$d roky</item>
+        <item quantity="many">Za %1$d roku</item>
+        <item quantity="other">Za %1$d let</item>
+    </plurals>
 </resources>

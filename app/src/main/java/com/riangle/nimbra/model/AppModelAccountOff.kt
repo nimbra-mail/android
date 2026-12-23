@@ -42,39 +42,59 @@ private suspend fun <T> AppModel.switching(id: String, work: suspend () -> T): T
 
 /**
  * Saves what is being written from the account and closes it, before the engine refuses its
- * saves; one closed a moment ago finishes its save too. False, with why in the alert, while a
- * message of the account is being sent, or when it could not be saved: it stays open then.
+ * saves; those closed a moment ago finish their saves too. False, with why in the alert, while a
+ * message of the account is being sent, or when one could not be saved: the open one stays open,
+ * a closed one comes back once Settings closes ([AppModel.unsavedComposers]).
  */
-private suspend fun AppModel.putAwayComposer(id: String): Boolean {
+private suspend fun AppModel.putAwayComposers(id: String): Boolean {
+    // Not saved the last time it was turned off: tried again.
+    val again = unsavedComposers.filter { it.from == id }
+    unsavedComposers.removeAll(again)
+    again.forEach { close(it) }
+
+    // Those tried again too: their saves may have failed already.
+    val closed = again.toMutableSet()
+    fun unsaved() = closed.filter { it.from == id && it.isDirty && it.hasContent && !it.isSaving }
     while (true) {
         val state = _state.value
-        val composer = state.composer?.takeIf { it.from == id }
+        val open = state.composer?.takeIf { it.from == id }
         // In its undo time or being handed over: the engine hears of it only once it is out.
-        if (composer?.isSending == true || state.outbox.any { it.accountId == id }) {
+        if (open?.isSending == true || state.outbox.any { it.accountId == id }) {
+            unsavedComposers += unsaved()
             handle(MailError.Worded(R.string.account_still_sending), id, report = true)
             return false
         }
-        if (composer?.isSaving == true || closingComposers.any { it.from == id }) {
+        val closing = closingComposers.filter { it.from == id }
+        closed += closing
+        if (closing.isNotEmpty() || open?.isSaving == true) {
             composeSleep(200)
             continue
         }
-        if (composer == null) return true
-        if (!composer.isDirty || !composer.hasContent) {
+        val left = unsaved()
+        if (left.isNotEmpty()) {
+            unsavedComposers += left
+            sayNotSaved()
+            return false
+        }
+        if (open == null) return true
+        if (!open.isDirty || !open.hasContent) {
             // Nothing waits between this look and its closing, so nothing typed falls between.
-            draftSaves.remove(composer.id)?.cancel()
+            draftSaves.remove(open.id)?.cancel()
             _state.update { it.copy(composer = null) }
             return true
         }
-        val saved = composer.savedEdits
-        saveDraft(composer)
+        val saved = open.savedEdits
+        saveDraft(open)
         // Typed in while it was saving: saved again. Not saved at all: it stays open.
-        if (composer.isDirty && composer.savedEdits == saved && !composer.isSaving) {
-            val why = if (_state.value.isOffline) MailError.Offline else MailError.Worded(R.string.error_failed)
-            _state.update { it.copy(alert = why) }
+        if (open.isDirty && open.savedEdits == saved && !open.isSaving) {
+            sayNotSaved()
             return false
         }
     }
 }
+
+private fun AppModel.sayNotSaved() =
+    _state.update { it.copy(alert = if (it.isOffline) MailError.Offline else MailError.Worded(R.string.error_failed)) }
 
 private suspend fun AppModel.turnOff(id: String): Boolean {
     val account = _state.value.accounts.firstOrNull { it.id == id } ?: return false
@@ -83,7 +103,7 @@ private suspend fun AppModel.turnOff(id: String): Boolean {
         handle(MailError.Worded(R.string.account_last_on), id, report = true)
         return false
     }
-    if (!putAwayComposer(id)) return false
+    if (!putAwayComposers(id)) return false
     val off = try {
         host.call { it.turnAccountOff(id) }
     } catch (error: MailError) {

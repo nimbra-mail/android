@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Очистить почту аккаунта?</string>
     <string name="clear_account_mail_message">Освободится около %1$s. Почта аккаунта остаётся на сервере и загружается снова по мере надобности. Вход в аккаунт сохраняется.</string>
     <string name="clear_account_mail_footnote">Почта аккаунта остаётся на сервере и загружается снова по мере надобности. Вход в аккаунт сохраняется.</string>
+    <string name="avatar_color">Цвет аватара</string>
+    <string name="avatar_color_footnote">Фон ваших инициалов везде, где нет фото, и в ваших письмах тоже.</string>
 </resources>

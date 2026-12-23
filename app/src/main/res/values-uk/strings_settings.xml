@@ -246,4 +246,20 @@
     <string name="shared_mailbox_already_there">Ця спільна поштова скринька вже є.</string>
     <string name="shared_mailbox_not_microsoft">Відкрити спільну поштову скриньку так може лише обліковий запис Microsoft.</string>
     <string name="shared_mailbox_too_many">Обліковий запис може відкрити не більше %1$s спільних поштових скриньок.</string>
+    <string name="signature_picture">Зображення</string>
+    <string name="signature_picture_add">Додати зображення…</string>
+    <string name="signature_picture_adding">Додавання…</string>
+    <string name="signature_picture_beside">Поруч із текстом</string>
+    <string name="signature_picture_above">Над текстом</string>
+    <string name="signature_picture_small">Малий</string>
+    <string name="signature_picture_medium">Середній</string>
+    <string name="signature_picture_large">Великий</string>
+    <string name="signature_picture_alt">Альтернативний текст</string>
+    <string name="signature_picture_alt_placeholder">Опишіть зображення для тих, хто не може його побачити</string>
+    <string name="signature_picture_footnote">Логотип або фото: PNG, JPEG, GIF чи WebP. Воно вбудовується в кожен лист, а не додається вкладенням.</string>
+    <string name="signature_picture_unreadable">Не вдалося прочитати файл.</string>
+    <string name="signature_picture_too_large">Цей файл більший за 10 МБ. Виберіть менший.</string>
+    <string name="signature_picture_not_picture">Nimbra не може використати цей файл. Виберіть зображення PNG, JPEG, GIF чи WebP.</string>
+    <string name="signature_picture_too_detailed">Це зображення надто деталізоване для підпису. Найкраще підійде простіший логотип.</string>
+    <string name="signature_picture_not_saved">Не вдалося зберегти зображення на цьому телефоні.</string>
 </resources>

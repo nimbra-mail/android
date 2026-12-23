@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Cancellare la posta di questo account?</string>
     <string name="clear_account_mail_message">Libera circa %1$s. La sua posta resta sul server e viene scaricata di nuovo quando serve. L’account resta connesso.</string>
     <string name="clear_account_mail_footnote">La sua posta resta sul server e viene scaricata di nuovo quando serve. L’account resta connesso.</string>
+    <string name="avatar_color">Colore avatar</string>
+    <string name="avatar_color_footnote">Dietro le tue iniziali ovunque non ci sia una foto, anche nella tua posta.</string>
 </resources>

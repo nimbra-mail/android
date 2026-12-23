@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Rensa kontots e-post?</string>
     <string name="clear_account_mail_message">Frigör ungefär %1$s. Kontots e-post stannar på servern och hämtas igen vid behov. Kontot förblir inloggat.</string>
     <string name="clear_account_mail_footnote">Kontots e-post stannar på servern och hämtas igen vid behov. Kontot förblir inloggat.</string>
+    <string name="avatar_color">Avatarfärg</string>
+    <string name="avatar_color_footnote">Bakom dina initialer överallt där det inte finns något foto, även på din e-post.</string>
 </resources>

@@ -134,4 +134,8 @@
     <string name="shows_hidden_messages">Näyttää piilotetut viestit</string>
     <string name="full_link">Koko linkki</string>
     <string name="event_all_day">Koko päivä</string>
+    <string name="copy_nimbra_link">Kopioi Nimbra-linkki</string>
+    <string name="link_copied">Linkki kopioitu</string>
+    <string name="link_not_found">Nimbra ei löytänyt sitä sähköpostia tileiltäsi.</string>
+    <string name="link_not_understood">Nimbra ei voi avata sitä linkkiä.</string>
 </resources>

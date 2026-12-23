@@ -49,4 +49,10 @@
     <string name="report_spam">Nahlásit spam</string>
     <string name="swipe_delete">Smazat</string>
     <string name="shared_section">SDÍLENÉ</string>
+    <plurals name="row_more_people">
+        <item quantity="one">%1$s a %2$d další</item>
+        <item quantity="few">%1$s a %2$d další</item>
+        <item quantity="many">%1$s a %2$d dalších</item>
+        <item quantity="other">%1$s a %2$d dalších</item>
+    </plurals>
 </resources>

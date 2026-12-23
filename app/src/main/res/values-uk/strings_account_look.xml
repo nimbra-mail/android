@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Очистити пошту облікового запису?</string>
     <string name="clear_account_mail_message">Звільнить близько %1$s. Пошта облікового запису залишається на сервері й завантажується знову за потреби. Вхід в обліковий запис зберігається.</string>
     <string name="clear_account_mail_footnote">Пошта облікового запису залишається на сервері й завантажується знову за потреби. Вхід в обліковий запис зберігається.</string>
+    <string name="avatar_color">Колір аватара</string>
+    <string name="avatar_color_footnote">Фон ваших ініціалів усюди, де немає фото, і у ваших листах теж.</string>
 </resources>

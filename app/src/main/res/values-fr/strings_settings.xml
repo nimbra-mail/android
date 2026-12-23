@@ -243,4 +243,20 @@
     <string name="shared_mailbox_already_there">Cette boîte aux lettres partagée est déjà présente.</string>
     <string name="shared_mailbox_not_microsoft">Seul un compte Microsoft peut ouvrir une boîte aux lettres partagée de cette façon.</string>
     <string name="shared_mailbox_too_many">Un compte peut ouvrir au plus %1$s boîtes aux lettres partagées.</string>
+    <string name="signature_picture">Image</string>
+    <string name="signature_picture_add">Ajouter une image…</string>
+    <string name="signature_picture_adding">Ajout…</string>
+    <string name="signature_picture_beside">À côté du texte</string>
+    <string name="signature_picture_above">Au-dessus du texte</string>
+    <string name="signature_picture_small">Petite</string>
+    <string name="signature_picture_medium">Moyenne</string>
+    <string name="signature_picture_large">Grande</string>
+    <string name="signature_picture_alt">Texte alternatif</string>
+    <string name="signature_picture_alt_placeholder">Décrivez l’image pour les personnes qui ne la voient pas</string>
+    <string name="signature_picture_footnote">Un logo ou une photo : PNG, JPEG, GIF ou WebP. L’image est intégrée à chaque message, pas en pièce jointe.</string>
+    <string name="signature_picture_unreadable">Le fichier n’a pas pu être lu.</string>
+    <string name="signature_picture_too_large">Ce fichier dépasse 10 Mo. Choisissez-en un plus petit.</string>
+    <string name="signature_picture_not_picture">Nimbra ne peut pas utiliser ce fichier. Choisissez une image PNG, JPEG, GIF ou WebP.</string>
+    <string name="signature_picture_too_detailed">Cette image est trop détaillée pour une signature. Un logo plus simple convient mieux.</string>
+    <string name="signature_picture_not_saved">L’image n’a pas pu être enregistrée sur votre téléphone.</string>
 </resources>

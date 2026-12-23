@@ -243,4 +243,20 @@
     <string name="shared_mailbox_already_there">Ese buzón compartido ya está.</string>
     <string name="shared_mailbox_not_microsoft">Solo una cuenta de Microsoft puede abrir un buzón compartido de esta forma.</string>
     <string name="shared_mailbox_too_many">Una cuenta puede abrir como máximo %1$s buzones compartidos.</string>
+    <string name="signature_picture">Imagen</string>
+    <string name="signature_picture_add">Añadir imagen…</string>
+    <string name="signature_picture_adding">Añadiendo…</string>
+    <string name="signature_picture_beside">Junto al texto</string>
+    <string name="signature_picture_above">Encima del texto</string>
+    <string name="signature_picture_small">Pequeño</string>
+    <string name="signature_picture_medium">Mediano</string>
+    <string name="signature_picture_large">Grande</string>
+    <string name="signature_picture_alt">Texto alternativo</string>
+    <string name="signature_picture_alt_placeholder">Describe la imagen para quien no pueda verla</string>
+    <string name="signature_picture_footnote">Un logo o una foto: PNG, JPEG, GIF o WebP. Va dentro de cada mensaje, no como adjunto.</string>
+    <string name="signature_picture_unreadable">No se pudo leer el archivo.</string>
+    <string name="signature_picture_too_large">Ese archivo supera los 10 MB. Elige uno más pequeño.</string>
+    <string name="signature_picture_not_picture">Nimbra no puede usar ese archivo. Elige una imagen PNG, JPEG, GIF o WebP.</string>
+    <string name="signature_picture_too_detailed">Esa imagen tiene demasiado detalle para una firma. Un logo más sencillo funciona mejor.</string>
+    <string name="signature_picture_not_saved">No se pudo guardar la imagen en este teléfono.</string>
 </resources>

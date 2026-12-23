@@ -3,8 +3,11 @@ package com.riangle.nimbra.design
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.graphics.ColorUtils
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.toArgb
 
 /**
  * Nimbra's brand colors, which are not Figma variables (as `Design/BrandGradient.swift` and
@@ -49,6 +52,20 @@ object Brand {
     val sunBottom = Color(0xFFFFC27A)
     val sunGlow = Color(0xFFFFC98A)
     val moonGlow = Color(0xFFF3EEFF)
+}
+
+/**
+ * An avatar's gradient in a colour picked for someone, made as the [Tone]s run: a pale tint at
+ * the top left, and at the bottom right the colour deeper and as vivid, so the initials read
+ * on a light colour too (the Mac's `Tone::Picked`).
+ */
+fun pickedGradient(color: Color): Brush {
+    val hsl = FloatArray(3)
+    ColorUtils.colorToHSL(color.toArgb(), hsl)
+    hsl[1] = (hsl[1] + 0.2f).coerceAtMost(1f)
+    hsl[2] = (hsl[2] - 0.1f).coerceAtLeast(0f)
+    fun pale(part: Float) = part + (1f - part) * 0.4f
+    return Brush.linearGradient(listOf(Color(pale(color.red), pale(color.green), pale(color.blue)), Color(ColorUtils.HSLToColor(hsl))))
 }
 
 /** An avatar's colors, the same six the desktop and iOS apps use. */

@@ -246,4 +246,20 @@
     <string name="shared_mailbox_already_there">Ta udostępniona skrzynka już tu jest.</string>
     <string name="shared_mailbox_not_microsoft">Tylko konto Microsoft może w ten sposób otworzyć udostępnioną skrzynkę.</string>
     <string name="shared_mailbox_too_many">Konto może otworzyć najwyżej %1$s udostępnionych skrzynek.</string>
+    <string name="signature_picture">Obraz</string>
+    <string name="signature_picture_add">Dodaj obraz…</string>
+    <string name="signature_picture_adding">Dodawanie…</string>
+    <string name="signature_picture_beside">Obok tekstu</string>
+    <string name="signature_picture_above">Nad tekstem</string>
+    <string name="signature_picture_small">Mały</string>
+    <string name="signature_picture_medium">Średni</string>
+    <string name="signature_picture_large">Duży</string>
+    <string name="signature_picture_alt">Tekst alternatywny</string>
+    <string name="signature_picture_alt_placeholder">Opisz obraz dla osób, które go nie widzą</string>
+    <string name="signature_picture_footnote">Logo lub zdjęcie: PNG, JPEG, GIF albo WebP. Trafia do treści każdej wiadomości, nie jako załącznik.</string>
+    <string name="signature_picture_unreadable">Nie udało się odczytać pliku.</string>
+    <string name="signature_picture_too_large">Ten plik ma ponad 10 MB. Wybierz mniejszy.</string>
+    <string name="signature_picture_not_picture">Nimbra nie może użyć tego pliku. Wybierz obraz PNG, JPEG, GIF albo WebP.</string>
+    <string name="signature_picture_too_detailed">Ten obraz jest zbyt szczegółowy jak na podpis. Najlepiej sprawdzi się prostsze logo.</string>
+    <string name="signature_picture_not_saved">Nie udało się zapisać obrazu na tym telefonie.</string>
 </resources>

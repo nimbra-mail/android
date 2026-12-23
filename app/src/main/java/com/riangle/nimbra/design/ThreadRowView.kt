@@ -34,19 +34,25 @@ import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.isShiftPressed
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.model.DraftPreview
 import com.riangle.nimbra.model.MailDate
+import com.riangle.nimbra.model.RowPeople
 import com.riangle.nimbra.model.SenderWords
 import com.riangle.nimbra.model.namesSomeone
 import com.riangle.nimbra.model.shownSender
@@ -67,6 +73,9 @@ val LocalSubjectOwnLine = staticCompositionLocalOf { true }
  */
 val LocalAccountStripes = staticCompositionLocalOf<Map<String, Color>> { emptyMap() }
 
+/** The addresses each account sends from, by account id, for the rows that name the user "Me". */
+val LocalOwnAddresses = staticCompositionLocalOf<Map<String, List<String>>> { emptyMap() }
+
 /**
  * A pill a list puts on its rows (Drafts' "Draft"), in place of the thread's label; with
  * [icon], a mailbox's glyph in the dot's place (where a search result is).
@@ -82,7 +91,9 @@ data class RowPill(val name: String, val dot: Color, val icon: NimbraIcon? = nul
  * takes their place; [time] replaces the date (when a snoozed
  * thread comes back); [ownCopies]: listed in Sent or Drafts, the account's own copies, which
  * show the user's picture. In Drafts ([inDrafts]) the lines show only what was written,
- * without the message it quotes. One element for TalkBack, unread as its state.
+ * without the message it quotes. It names up to two people and counts the rest ([RowPeople]),
+ * by the addresses [accountId]'s account sends from, and outside Drafts a conversation whose
+ * latest message was never sent has "Draft" in its label's place. One element for TalkBack, unread as its state.
  *
  * [onLongClick] opens the row's menu (a mailbox's list), and [actions] are what TalkBack
  * offers on the row (its swipes and its menu).
@@ -104,6 +115,7 @@ data class RowPill(val name: String, val dot: Color, val icon: NimbraIcon? = nul
 fun ThreadRowView(
     row: ThreadRow,
     onClick: () -> Unit,
+    accountId: String? = row.accountId,
     labels: List<String> = emptyList(),
     labelDot: Color? = null,
     pill: RowPill? = null,
@@ -128,7 +140,11 @@ fun ThreadRowView(
     )
     // In Drafts, a draft that names no one yet says "Draft", without the pill that says it again.
     val unnamedDraft = inDrafts && !row.namesSomeone(words)
-    val sender = row.shownSender(inDrafts, words)
+    val own = LocalOwnAddresses.current[accountId].orEmpty()
+    val people = remember(row, ownCopies, own) { RowPeople.of(row, recipients = ownCopies, own = own) }
+    val sender = people?.names(words.me) ?: row.shownSender(inDrafts, words)
+    val more = people?.more ?: 0
+    val senderSaid = if (more > 0) pluralStringResource(R.plurals.row_more_people, more, sender, more) else sender
     val highlight = RoundedCornerShape(16.dp)
     // Picked while selecting, else the thread shown beside the list.
     val selectedNow = check ?: isSelected
@@ -175,19 +191,32 @@ fun ThreadRowView(
                 // Centred on the avatar beside it.
                 SelectionCheck(check == true, Modifier.padding(top = (AvatarSize - SelectionCheckSize) / 2))
             }
-            SenderAvatar(name = sender, address = row.senderAddress.orEmpty(), authenticity = row.authenticity, ownCopy = ownCopies)
+            RowFaces(row, sender, people, ownCopies)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     // The sender, the count and the pill take what the time leaves.
                     Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(sender, style = NimbraTextStyle.Sender.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                        Text(sender, style = NimbraTextStyle.Sender.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false).then(if (more > 0) Modifier.clearAndSetSemantics { this.text = AnnotatedString(senderSaid) } else Modifier))
+                        if (more > 0) {
+                            Text("+$more", style = NimbraTextStyle.Caption.style, color = colors.textTertiary, modifier = Modifier.clearAndSetSemantics {})
+                        }
                         if (row.messageCount > 1u) {
                             Text("${row.messageCount}", style = NimbraTextStyle.Caption.style, color = colors.textTertiary)
                         }
+                        // Never sent: said in every list but Drafts, whose rows all are.
+                        val draft = row.draft && !inDrafts
+                        val narrow = LocalRowsAreNarrow.current
+                        if (draft) {
+                            if (narrow) {
+                                Icon(NimbraIcon.Draft, Modifier.clearAndSetSemantics { this.text = AnnotatedString(words.draft) }, size = 14.dp, tint = colors.textTertiary)
+                            } else {
+                                LabelPill(words.draft, icon = NimbraIcon.Draft)
+                            }
+                        }
                         when {
-                            LocalRowsAreNarrow.current -> Unit
+                            narrow -> Unit
                             pill != null -> if (!unnamedDraft) LabelPill(pill.name, dot = pill.dot, icon = pill.icon)
-                            labels.isNotEmpty() -> LabelPill(labels.first(), dot = labelDot ?: colors.accent)
+                            !draft && labels.isNotEmpty() -> LabelPill(labels.first(), dot = labelDot ?: colors.accent)
                         }
                     }
                     Text(
@@ -232,6 +261,43 @@ fun ThreadRowView(
         }
     }
 }
+
+/**
+ * The row's avatar: the first person it names in front of the second, in one avatar's room,
+ * parted by a ring; the sender's alone on a row that names no one yet. Only the latest
+ * message's sender is vouched for by the row: anyone else's picture comes as unknown.
+ */
+@Composable
+private fun RowFaces(row: ThreadRow, sender: String, people: RowPeople?, ownCopies: Boolean) {
+    val address = row.senderAddress.orEmpty().trim()
+
+    @Composable
+    fun face(one: RowPeople.Named, size: Dp) {
+        val isSender = one.person.address.trim().equals(address, ignoreCase = true)
+        SenderAvatar(
+            name = one.person.name.trim(), address = one.person.address.trim(),
+            authenticity = if (isSender) row.authenticity else Authenticity.UNKNOWN,
+            ownCopy = ownCopies && (isSender || one.isOwn),
+            size = size,
+        )
+    }
+    val faces = people?.faces.orEmpty()
+    when (faces.size) {
+        0 -> SenderAvatar(name = sender, address = address, authenticity = row.authenticity, ownCopy = ownCopies)
+        1 -> face(faces[0], AvatarSize)
+        else -> Box(Modifier.size(AvatarSize)) {
+            face(faces[1], StackedFaceSize)
+            Box(
+                Modifier.align(Alignment.BottomEnd).offset(StackedFaceRing, StackedFaceRing)
+                    .background(NimbraTheme.colors.bgList, CircleShape).padding(StackedFaceRing),
+            ) { face(faces[0], StackedFaceSize) }
+        }
+    }
+}
+
+/** Each of two faces in one avatar's room (three quarters of it), and the ring between them, as on the Mac. */
+private val StackedFaceSize = 30.dp
+private val StackedFaceRing = 1.5.dp
 
 /** The avatar's size beside the check. */
 private val AvatarSize = 40.dp

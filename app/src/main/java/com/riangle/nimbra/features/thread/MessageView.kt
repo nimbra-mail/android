@@ -3,10 +3,11 @@ package com.riangle.nimbra.features.thread
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -52,18 +54,18 @@ import com.riangle.nimbra.R
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.BlockKind
 import com.riangle.nimbra.core.MailMessage
-import com.riangle.nimbra.model.RelatedMail
 import com.riangle.nimbra.design.AttachmentPill
-import com.riangle.nimbra.design.SenderAvatar
 import com.riangle.nimbra.design.Icon
 import com.riangle.nimbra.design.LoadingLines
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.SenderAvatar
 import com.riangle.nimbra.features.thread.web.MailDocument
 import com.riangle.nimbra.features.thread.web.MailWebView
 import com.riangle.nimbra.model.ImagesSource
 import com.riangle.nimbra.model.MailDate
+import com.riangle.nimbra.model.RelatedMail
 import com.riangle.nimbra.model.firstName
 import com.riangle.nimbra.model.hasNoContent
 import com.riangle.nimbra.model.preview
@@ -101,6 +103,10 @@ class MessageActions(
     val isOwn: (String) -> Boolean,
     /** Find related about a person on the message ([RelatedMail.From] or [RelatedMail.With]), in the thread's account. */
     val findRelated: (RelatedMail, String) -> Unit,
+    /** Picks the colour behind the sender's initials; null while a picture shows for them instead. */
+    val avatarColor: (MailMessage) -> (() -> Unit)? = { null },
+    /** Copies the message's Nimbra link; null when it has none. */
+    val copyLink: (MailMessage) -> (() -> Unit)? = { null },
     /** Show images, or Hide images, for the conversation in the reader. */
     val flipReaderImages: () -> Unit = {},
 )
@@ -162,7 +168,7 @@ fun MessageView(
                     .then(if (shown) Modifier else Modifier.clearAndSetSemantics {}),
             ) {
                 AnimatedVisibility(showsDetails, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-                    Column(Modifier.padding(top = 14.dp)) { MessageDetails(message, actions.isOwn, actions.findRelated) }
+                    Column(Modifier.padding(top = 14.dp)) { MessageDetails(message, actions.isOwn, actions.findRelated, actions.avatarColor, actions.copyLink) }
                 }
                 Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     BodyParts(message, reading, actions, downloading) { htmlIsReady = true }
@@ -287,12 +293,14 @@ private fun Header(
                     color = if (isOpen) colors.textPrimary else colors.textSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.graphicsLayer {
+                    // A long name leaves the Draft chip its room.
+                    modifier = Modifier.then(if (message.draft) Modifier.weight(1f, fill = false) else Modifier).graphicsLayer {
                         scaleX = lineScale
                         scaleY = lineScale
                         transformOrigin = TransformOrigin(0f, 0.5f)
                     },
                 )
+                if (message.draft) DraftChip()
                 if (!isOpen) {
                     Text(
                         message.preview,
@@ -327,6 +335,19 @@ private fun Header(
             if (toggle != null) FoldMark(isOpen)
         }
     }
+}
+
+/** Beside the name on a message that was written but never sent, as the Mac marks it. */
+@Composable
+private fun DraftChip() {
+    val colors = NimbraTheme.colors
+    Text(
+        stringResource(R.string.draft),
+        style = NimbraTextStyle.Caption.style,
+        color = colors.accent,
+        maxLines = 1,
+        modifier = Modifier.background(colors.surfaceSelected, CircleShape).padding(horizontal = 8.dp, vertical = 3.dp),
+    )
 }
 
 /** "to …": shows or hides the details card, with its own arrow (apart from folding). */

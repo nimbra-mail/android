@@ -323,6 +323,8 @@ class AppModel(
 
     /** Senders' pictures for the avatars on screen. */
     val pictures = SenderPictures({ work }, device.images::avatar)
+    /** The colours picked behind people's initials. */
+    val avatarColors = AvatarColors { work }
     /** The phone's contacts, handed to the engine once Settings turns them on. */
     internal val systemContacts = SystemContacts(device.contacts, device.settings, { work }, { upkeep.sleep(it) })
     /** The accounts whose provider was asked for their photo this run. */
@@ -353,6 +355,8 @@ class AppModel(
     internal val remoteImages = LinkedHashMap<String, ByteArray>()
     /** Reading ahead an opened thread's neighbours (`prepareNeighbours`). */
     internal var preparing: Job? = null
+    /** Looking for the email a Nimbra link names (`openMessageLink`). */
+    internal var openingLink: Job? = null
     /** Reading ahead the inbox's newest threads (`readInboxAhead`). */
     internal var readingAhead: Job? = null
     /** How long the marking-read wait sleeps; a test's own. */
@@ -380,6 +384,11 @@ class AppModel(
     internal val draftSaves = mutableMapOf<Long, Job>()
     /** Composers that closed and are still saving what was written ([close]). */
     internal val closingComposers = mutableSetOf<Composer>()
+    /**
+     * Closed composers whose save failed while their account was being turned off: kept so nothing
+     * written is lost, and shown again once Settings closes ([settingsClosed]).
+     */
+    internal val unsavedComposers = mutableListOf<Composer>()
     /**
      * Drafts saved here, by the Drafts threads they were listed under: Gmail moves a draft that
      * is not a reply to a new thread at every save, so its rows open it by its draft id.
@@ -460,6 +469,7 @@ class AppModel(
             }
             host = opened
             pictures.attach(opened)
+            avatarColors.attach(opened)
             systemContacts.attach(opened)
             // The inbox opens where it was left (AppModelPlace).
             val place = restoreAccount()

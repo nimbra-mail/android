@@ -242,4 +242,20 @@
     <string name="shared_mailbox_already_there">Die gedeelde mailbox staat er al.</string>
     <string name="shared_mailbox_not_microsoft">Alleen een Microsoft-account kan op deze manier een gedeelde mailbox openen.</string>
     <string name="shared_mailbox_too_many">Een account kan hoogstens %1$s gedeelde mailboxen openen.</string>
+    <string name="signature_picture">Afbeelding</string>
+    <string name="signature_picture_add">Voeg afbeelding toe…</string>
+    <string name="signature_picture_adding">Toevoegen…</string>
+    <string name="signature_picture_beside">Naast de tekst</string>
+    <string name="signature_picture_above">Boven de tekst</string>
+    <string name="signature_picture_small">Klein</string>
+    <string name="signature_picture_medium">Middel</string>
+    <string name="signature_picture_large">Groot</string>
+    <string name="signature_picture_alt">Alternatieve tekst</string>
+    <string name="signature_picture_alt_placeholder">Beschrijf de afbeelding voor wie hem niet kan zien</string>
+    <string name="signature_picture_footnote">Een logo of foto: PNG, JPEG, GIF of WebP. Hij staat in elk bericht, niet als bijlage.</string>
+    <string name="signature_picture_unreadable">Het bestand kon niet worden gelezen.</string>
+    <string name="signature_picture_too_large">Dat bestand is groter dan 10 MB. Kies een kleiner bestand.</string>
+    <string name="signature_picture_not_picture">Nimbra kan dat bestand niet gebruiken. Kies een PNG-, JPEG-, GIF- of WebP-afbeelding.</string>
+    <string name="signature_picture_too_detailed">Die afbeelding is te gedetailleerd voor een handtekening. Een eenvoudiger logo werkt het best.</string>
+    <string name="signature_picture_not_saved">De afbeelding kon niet op deze telefoon worden bewaard.</string>
 </resources>

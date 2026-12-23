@@ -134,4 +134,8 @@
     <string name="shows_hidden_messages">Gizli iletileri gösterir</string>
     <string name="full_link">Tam bağlantı</string>
     <string name="event_all_day">Tüm gün</string>
+    <string name="copy_nimbra_link">Nimbra bağlantısını kopyala</string>
+    <string name="link_copied">Bağlantı kopyalandı</string>
+    <string name="link_not_found">Nimbra bu e-postayı hesaplarınızda bulamadı.</string>
+    <string name="link_not_understood">Nimbra bu bağlantıyı açamıyor.</string>
 </resources>

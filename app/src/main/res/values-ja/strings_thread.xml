@@ -125,4 +125,8 @@
     <string name="shows_hidden_messages">非表示のメッセージを表示します</string>
     <string name="full_link">リンク全体</string>
     <string name="event_all_day">終日</string>
+    <string name="copy_nimbra_link">Nimbraのリンクをコピー</string>
+    <string name="link_copied">リンクをコピーしました</string>
+    <string name="link_not_found">そのメールはお使いのアカウントに見つかりませんでした。</string>
+    <string name="link_not_understood">Nimbra はそのリンクを開けません。</string>
 </resources>

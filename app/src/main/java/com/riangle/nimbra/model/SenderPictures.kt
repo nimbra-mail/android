@@ -1,6 +1,7 @@
 package com.riangle.nimbra.model
 
 import androidx.compose.ui.graphics.ImageBitmap
+import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.AvatarSource
 import com.riangle.nimbra.core.AvatarSourceId
 import com.riangle.nimbra.core.SenderPicture
@@ -76,6 +77,12 @@ class SenderPictures(
         val slots = shown[key] ?: return
         slots.removeAll { it === slot }
         if (slots.isEmpty()) shown.remove(key)
+    }
+
+    /** Whether an avatar on screen shows a picture for mail from [address], held as said, rather than its initials. */
+    fun isShown(address: String, authenticity: Authenticity, ownCopy: Boolean): Boolean {
+        val wanted = address.trim().lowercase()
+        return found.keys.any { it.address == wanted && it.authenticity == authenticity && it.ownCopy == ownCopy }
     }
 
     /** The sources or their order changed: every picture on screen is looked up again. One from a source now off goes at once. */

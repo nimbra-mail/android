@@ -49,4 +49,8 @@
     <string name="report_spam">Spam bildir</string>
     <string name="swipe_delete">Sil</string>
     <string name="shared_section">PAYLAŞILAN</string>
+    <plurals name="row_more_people">
+        <item quantity="one">%1$s ve %2$d kişi daha</item>
+        <item quantity="other">%1$s ve %2$d kişi daha</item>
+    </plurals>
 </resources>

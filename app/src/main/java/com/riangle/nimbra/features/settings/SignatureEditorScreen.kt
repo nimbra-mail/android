@@ -58,6 +58,7 @@ import com.riangle.nimbra.design.SegmentedControl
 import com.riangle.nimbra.design.SheetLeading
 import com.riangle.nimbra.design.ToggleRow
 import com.riangle.nimbra.design.glass
+import com.riangle.nimbra.design.text
 import com.riangle.nimbra.features.compose.ComposeEditor
 import com.riangle.nimbra.features.compose.ComposeEditorModel
 import com.riangle.nimbra.features.compose.LinkDialog
@@ -65,10 +66,17 @@ import com.riangle.nimbra.features.compose.Tool
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.SignatureHTML
+import com.riangle.nimbra.model.SignatureParts
+import com.riangle.nimbra.model.SignaturePicture
+import com.riangle.nimbra.model.SignaturePictures
 import com.riangle.nimbra.model.deleteSignature
 import com.riangle.nimbra.model.displayName
+import com.riangle.nimbra.model.functions
 import com.riangle.nimbra.model.loadSignatures
+import com.riangle.nimbra.model.picture
 import com.riangle.nimbra.model.saveSignature
+import com.riangle.nimbra.model.signatureParts
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /** How the signature is edited: as text with formatting, as its HTML, or seen as sent (iOS: SignatureEditorMode). */
@@ -95,7 +103,8 @@ private const val NAME_LIMIT = 60
  *
  * Text is the composer's editor page (`ComposeEditor`, with its locked-down web view), so it
  * writes the same HTML a message does; HTML that page cannot keep (images, tables, lists) is
- * edited as HTML instead, as on iOS.
+ * edited as HTML instead, as on iOS. The signature's own picture stands beside or above that
+ * text, in a card under the editor ([SignaturePictureCard]).
  */
 @Composable
 fun SignatureEditorScreen(model: AppModel, state: AppState, accountId: String, signatureId: String?, isStart: Boolean, onBack: () -> Unit) {
@@ -112,24 +121,42 @@ fun SignatureEditorScreen(model: AppModel, state: AppState, accountId: String, s
     var mode by rememberSaveable { mutableStateOf(SignatureEditorMode.Text) }
     /** The HTML: what is edited in HTML, and the content when the text editor cannot keep all of it. */
     var source by rememberSaveable { mutableStateOf("") }
-    /** What the text editor holds now, as HTML. */
+    /** What the text editor holds now, as HTML, without the [picture]. */
     var written by rememberSaveable { mutableStateOf("") }
+    /** The picture beside or above what is written. */
+    var picture by rememberSaveable(stateSaver = PictureSaver) { mutableStateOf<SignaturePicture?>(null) }
+    /** Whether [written] and [picture] are the [source]'s, whose picture takes a moment to read: until then the source counts. */
+    var isRead by rememberSaveable { mutableStateOf(false) }
+    var reading by remember { mutableStateOf<Job?>(null) }
     var isComplete by rememberSaveable { mutableStateOf(true) }
     var isSaving by remember { mutableStateOf(false) }
     var asksForLink by remember { mutableStateOf(false) }
     var typedLink by remember { mutableStateOf("") }
     var confirmsDelete by remember { mutableStateOf(false) }
 
+    fun showParts(parts: SignatureParts) {
+        isComplete = SignatureHTML.text(parts.text).isComplete
+        written = parts.text
+        picture = parts.picture
+        isRead = true
+        if (isComplete) editor.load(parts.text, null, focus = false)
+    }
+
     fun readSource() {
-        isComplete = SignatureHTML.text(source).isComplete
-        written = source
-        if (isComplete) editor.load(source, null, focus = false)
+        reading?.cancel()
+        isRead = false
+        if (SignaturePictures.SCHEME !in source) return showParts(SignatureParts(source, null))
+        reading = scope.launch { showParts(model.signatureParts(source)) }
     }
 
     LaunchedEffect(Unit) {
         editor.changed = { html, _ -> written = html }
-        editor.ready = { if (mode == SignatureEditorMode.Text && isComplete) editor.load(written, null, focus = false) }
-        if (isLoaded) return@LaunchedEffect
+        editor.ready = { if (mode == SignatureEditorMode.Text && isComplete && isRead) editor.load(written, null, focus = false) }
+        if (isLoaded) {
+            // Put away while a picture was being read: read again.
+            if (mode == SignatureEditorMode.Text && !isRead) readSource()
+            return@LaunchedEffect
+        }
         isLoaded = true
         if (state.signatures[accountId] == null) model.loadSignatures(accountId)
         val found = model.state.value.signatures[accountId]?.firstOrNull { it.id == signatureId }
@@ -145,10 +172,14 @@ fun SignatureEditorScreen(model: AppModel, state: AppState, accountId: String, s
     }
 
     /** The HTML as it stands: from the text editor when it holds it all, else as typed. */
-    fun currentHtml() = if (mode == SignatureEditorMode.Text && isComplete) written else source
+    fun currentHtml(): String {
+        if (mode != SignatureEditorMode.Text || !isComplete || !isRead) return source
+        return picture?.let { SignaturePictures.html(written, it, model.functions) } ?: written
+    }
 
     fun switchMode(to: SignatureEditorMode) {
-        if (mode == SignatureEditorMode.Text && isComplete) source = written
+        if (to == mode) return
+        source = currentHtml()
         mode = to
         if (to == SignatureEditorMode.Text) readSource()
     }
@@ -220,7 +251,9 @@ fun SignatureEditorScreen(model: AppModel, state: AppState, accountId: String, s
                                     .semantics { contentDescription = label },
                             )
                         }
-                        SignatureEditorMode.Preview -> {
+                        SignatureEditorMode.Preview -> if (SignaturePictures.SCHEME in source) {
+                            PicturePreview(model, source)
+                        } else {
                             val image = stringResource(R.string.image_placeholder)
                             val imageWith = stringResource(R.string.image_with_alt, "%s")
                             val preview = SignatureHTML.text(
@@ -240,6 +273,9 @@ fun SignatureEditorScreen(model: AppModel, state: AppState, accountId: String, s
                     }
                 }
                 GroupFootnote(stringResource(R.string.signature_footnote))
+                if (mode == SignatureEditorMode.Text && isComplete && isRead) {
+                    SignaturePictureCard(model, picture) { picture = it }
+                }
                 if (signature != null) {
                     GroupCard(Modifier.padding(top = 4.dp)) {
                         ListRow(

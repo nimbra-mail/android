@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Ștergeți e-mailurile acestui cont?</string>
     <string name="clear_account_mail_message">Eliberează aproximativ %1$s. E-mailurile sale rămân pe server și se descarcă din nou la nevoie. Contul rămâne conectat.</string>
     <string name="clear_account_mail_footnote">E-mailurile sale rămân pe server și se descarcă din nou la nevoie. Contul rămâne conectat.</string>
+    <string name="avatar_color">Culoarea avatarului</string>
+    <string name="avatar_color_footnote">În spatele inițialelor tale oriunde nu există o fotografie, inclusiv în e-mailurile tale.</string>
 </resources>

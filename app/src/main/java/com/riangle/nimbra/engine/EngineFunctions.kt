@@ -3,10 +3,14 @@ package com.riangle.nimbra.engine
 import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.DraftParts
 import com.riangle.nimbra.core.DraftQuote
+import com.riangle.nimbra.core.KeptSignaturePicture
 import com.riangle.nimbra.core.MailtoDraft
 import com.riangle.nimbra.core.PaletteColor
 import com.riangle.nimbra.core.Preferences
 import com.riangle.nimbra.core.SendLaterTime
+import com.riangle.nimbra.core.SignaturePicturePlacement
+import com.riangle.nimbra.core.SignaturePictureSize
+import com.riangle.nimbra.core.SnoozeGuess
 import com.riangle.nimbra.core.SnoozeTime
 import com.riangle.nimbra.core.ThreadAction
 import com.riangle.nimbra.core.TimeOfDay
@@ -35,6 +39,13 @@ interface EngineFunctions {
     fun snoozeTimes(): List<SnoozeTime>
     fun parseTime(text: String): TimeOfDay?
     fun dayTime(year: Int, month: UInt, day: UInt, time: TimeOfDay): Long?
+
+    /** A snooze or send later time typed in words, from [nowMs]; null when it is not one still ahead. [monthFirst]: "3/4" is March 4. */
+    fun parseSnoozeText(text: String, nowMs: Long, monthFirst: Boolean): SnoozeGuess? = null
+
+    /** Forms [parseSnoozeText] reads, to show: English words only in [english]; a few when [brief]. */
+    fun snoozeTextExamples(english: Boolean, brief: Boolean): String = ""
+
     fun unsubscribeAction(link: String): Unsubscribe?
 
     /** Search's `with:` words for all the mail exchanged with [address]; null for one that cannot be searched for. */
@@ -64,11 +75,40 @@ interface EngineFunctions {
     /** A `mailto:` link as a new message; null when it is not one. */
     fun parseMailto(link: String): MailtoDraft?
 
+    /** The `nimbra://message/…` link to the email with this Message-ID; null when it is not one. */
+    fun messageLink(messageId: String): String?
+
+    /** The Message-ID a Nimbra link names; null for a link this version does not read. */
+    fun parseMessageLink(link: String): String?
+
     /** The times Send later offers from now. */
     fun sendLaterTimes(): List<SendLaterTime>
 
     /** How long learning contacts pauses before each page, in seconds. */
     fun contactScanPauseSeconds(): UInt
+
+    /**
+     * Prepares a picture for signatures (PNG, JPEG, GIF or WebP, up to 10 MB) and keeps it in
+     * the engine's folder: small, upright, and without what else the file carried (where a
+     * photo was taken). Throws when it cannot. Disk, so on an engine thread.
+     */
+    fun addSignaturePicture(bytes: ByteArray): KeptSignaturePicture
+
+    /** A signature's text (HTML, may be empty) with a kept picture put in, to save (`nimbra-sig:`). */
+    fun signaturePictureHtml(
+        text: String,
+        picture: KeptSignaturePicture,
+        alt: String,
+        placement: SignaturePicturePlacement,
+        size: SignaturePictureSize,
+    ): String
+
+    /** A kept picture's `nimbra-sig:` address as a `data:` image; null when it is no longer kept. Disk. */
+    fun signaturePictureDataUri(src: String): String?
+
+    /** A signature's HTML with its kept pictures as `data:` images. To show, never to save. Disk. */
+    fun signatureHtmlShown(html: String): String
+
     /** The engine's version, for Settings › About; empty where there is no engine. */
     fun coreVersion(): String = ""
 
@@ -91,6 +131,9 @@ interface EngineFunctions {
         override fun snoozeTimes() = com.riangle.nimbra.core.snoozeTimes()
         override fun parseTime(text: String) = com.riangle.nimbra.core.parseTime(text)
         override fun dayTime(year: Int, month: UInt, day: UInt, time: TimeOfDay) = com.riangle.nimbra.core.dayTime(year, month, day, time)
+        override fun parseSnoozeText(text: String, nowMs: Long, monthFirst: Boolean) =
+            com.riangle.nimbra.core.parseSnoozeText(text, nowMs, monthFirst)
+        override fun snoozeTextExamples(english: Boolean, brief: Boolean) = com.riangle.nimbra.core.snoozeTextExamples(english, brief)
         override fun unsubscribeAction(link: String) = com.riangle.nimbra.core.unsubscribeAction(link)
         override fun peopleSearchQuery(address: String) = com.riangle.nimbra.core.peopleSearchQuery(address)
         override fun fetchRemoteImage(url: String) = com.riangle.nimbra.core.fetchRemoteImage(url)
@@ -103,8 +146,20 @@ interface EngineFunctions {
         override fun splitDraftHtml(html: String) = com.riangle.nimbra.core.splitDraftHtml(html)
         override fun textToHtml(text: String) = com.riangle.nimbra.core.textToHtml(text)
         override fun parseMailto(link: String) = com.riangle.nimbra.core.parseMailto(link)
+        override fun messageLink(messageId: String) = com.riangle.nimbra.core.messageLink(messageId)
+        override fun parseMessageLink(link: String) = com.riangle.nimbra.core.parseMessageLink(link)
         override fun sendLaterTimes() = com.riangle.nimbra.core.sendLaterTimes()
         override fun contactScanPauseSeconds() = com.riangle.nimbra.core.contactScanPauseSeconds()
+        override fun addSignaturePicture(bytes: ByteArray) = com.riangle.nimbra.core.addSignaturePicture(bytes)
+        override fun signaturePictureHtml(
+            text: String,
+            picture: KeptSignaturePicture,
+            alt: String,
+            placement: SignaturePicturePlacement,
+            size: SignaturePictureSize,
+        ) = com.riangle.nimbra.core.signaturePictureHtml(text, picture, alt, placement, size)
+        override fun signaturePictureDataUri(src: String) = com.riangle.nimbra.core.signaturePictureDataUri(src)
+        override fun signatureHtmlShown(html: String) = com.riangle.nimbra.core.signatureHtmlShown(html)
         override fun coreVersion() = com.riangle.nimbra.core.coreVersion()
         private val palette by lazy { com.riangle.nimbra.core.colorPalette() }
         override fun colorPalette() = palette

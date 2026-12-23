@@ -3,6 +3,7 @@ package com.riangle.nimbra.features.thread
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.os.Build
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -41,19 +42,29 @@ import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.features.mailboxes.icon
 import com.riangle.nimbra.features.mailboxes.title
+import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.MailDate
 import com.riangle.nimbra.model.RelatedMail
+import com.riangle.nimbra.model.Toast
+import com.riangle.nimbra.model.show
 
 /**
  * The details card under an open message's header (03 · Thread · Details): From, To, Cc, Bcc
  * (on the account's own messages), Reply-To and the date. Each label sits in a 64 dp column
  * beside its value, and each person is a name over an address, so long addresses never run
  * into each other. Holding an address offers to copy it, and for someone else, to find their
- * mail (Find related, as on the Mac: [findRelated]). [isOwn] says which addresses are the
+ * mail (Find related, as on the Mac: [findRelated]). The sender's menu also has Avatar color
+ * ([avatarColor]). [isOwn] says which addresses are the
  * user's. (iOS: MessageDetails.)
  */
 @Composable
-fun MessageDetails(message: MailMessage, isOwn: (String) -> Boolean, findRelated: (RelatedMail, String) -> Unit) {
+fun MessageDetails(
+    message: MailMessage,
+    isOwn: (String) -> Boolean,
+    findRelated: (RelatedMail, String) -> Unit,
+    avatarColor: (MailMessage) -> (() -> Unit)? = { null },
+    copyLink: (MailMessage) -> (() -> Unit)? = { null },
+) {
     val colors = NimbraTheme.colors
     val shape = RoundedCornerShape(18.dp)
     Column(
@@ -64,7 +75,7 @@ fun MessageDetails(message: MailMessage, isOwn: (String) -> Boolean, findRelated
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Field(stringResource(R.string.detail_from)) { Someone(message.from, isOwn, findRelated) }
+        Field(stringResource(R.string.detail_from)) { Someone(message.from, isOwn, findRelated, { copyLink(message) }) { avatarColor(message) } }
         if (message.to.isNotEmpty()) Field(stringResource(R.string.detail_to)) { message.to.forEach { Someone(it, isOwn, findRelated) } }
         if (message.cc.isNotEmpty()) Field(stringResource(R.string.detail_cc)) { message.cc.forEach { Someone(it, isOwn, findRelated) } }
         if (message.bcc.isNotEmpty()) Field(stringResource(R.string.detail_bcc)) { message.bcc.forEach { Someone(it, isOwn, findRelated) } }
@@ -92,7 +103,13 @@ private fun Field(label: String, value: @Composable () -> Unit) {
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Someone(person: Person, isOwn: (String) -> Boolean, findRelated: (RelatedMail, String) -> Unit) {
+private fun Someone(
+    person: Person,
+    isOwn: (String) -> Boolean,
+    findRelated: (RelatedMail, String) -> Unit,
+    copyLink: () -> (() -> Unit)? = { null },
+    avatarColor: () -> (() -> Unit)? = { null },
+) {
     val colors = NimbraTheme.colors
     val context = LocalContext.current
     var menu by remember { mutableStateOf(false) }
@@ -128,6 +145,28 @@ private fun Someone(person: Person, isOwn: (String) -> Boolean, findRelated: (Re
                     copy(context, person.address)
                 },
             )
+            // The sender's: the link to this message.
+            copyLink()?.let { copyIt ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.copy_nimbra_link), style = NimbraTextStyle.Body.style) },
+                    leadingIcon = { Icon(NimbraIcon.Link, size = 18.dp) },
+                    onClick = {
+                        menu = false
+                        copyIt()
+                    },
+                )
+            }
+            // The sender's: the colour behind their initials, while no picture shows for them.
+            avatarColor()?.let { pick ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.avatar_color), style = NimbraTextStyle.Body.style) },
+                    leadingIcon = { Icon(NimbraIcon.Palette, size = 18.dp) },
+                    onClick = {
+                        menu = false
+                        pick()
+                    },
+                )
+            }
             val related = listOf(RelatedMail.From, RelatedMail.With).filter { it.query(person.address, "") != null }
             if (!isOwn(person.address) && related.isNotEmpty()) {
                 HorizontalDivider(color = colors.borderSubtle)
@@ -144,6 +183,12 @@ private fun Someone(person: Person, isOwn: (String) -> Boolean, findRelated: (Re
             }
         }
     }
+}
+
+/** Copies a link to an email and says so; Android says it itself from 13 on. */
+fun copyLink(context: Context, model: AppModel, link: String) {
+    copy(context, link)
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) model.show(Toast(Toast.What.LinkCopied))
 }
 
 /** Puts plain text on the clipboard. */

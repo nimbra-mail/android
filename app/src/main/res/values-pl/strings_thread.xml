@@ -152,4 +152,8 @@
     <string name="shows_hidden_messages">Pokazuje ukryte wiadomości</string>
     <string name="full_link">Pełny link</string>
     <string name="event_all_day">Cały dzień</string>
+    <string name="copy_nimbra_link">Kopiuj link Nimbra</string>
+    <string name="link_copied">Skopiowano link</string>
+    <string name="link_not_found">Nimbra nie znalazła tej wiadomości na Twoich kontach.</string>
+    <string name="link_not_understood">Nimbra nie może otworzyć tego linku.</string>
 </resources>

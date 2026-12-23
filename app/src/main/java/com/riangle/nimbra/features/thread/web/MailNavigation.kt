@@ -1,12 +1,13 @@
 package com.riangle.nimbra.features.thread.web
 
+import com.riangle.nimbra.model.isNimbraLink
 import java.net.IDN
 import java.net.URL
 
 /**
  * Where the mail view may go: nowhere. Only the document Nimbra hands it loads (the view
  * never asks about that one); a link the person tapped to the web or to mail is handed to the
- * app (which shows the address first); everything else the mail starts by itself (a meta
+ * app (which shows the address first), and one to an email in Nimbra opens it; everything else the mail starts by itself (a meta
  * refresh needs no script, a frame, a form) is cancelled. As the Mac's `webview.rs` and the
  * iOS app's MailNavigation.
  */
@@ -18,7 +19,7 @@ sealed interface MailNavigation {
     companion object {
         /** [tapped]: the person tapped a link (the request has a gesture). */
         fun decide(url: String?, tapped: Boolean): MailNavigation =
-            if (url != null && tapped && leavesApp(url)) Open(url) else Cancel
+            if (url != null && tapped && (leavesApp(url) || isNimbraLink(url))) Open(url) else Cancel
 
         /** Only web and mail links may leave the app. */
         fun leavesApp(url: String): Boolean = when (scheme(url)) {

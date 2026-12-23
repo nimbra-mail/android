@@ -18,4 +18,45 @@
     <string name="snooze_time_hint">Μια ώρα, όπως 16:30 ή 4:30 PM</string>
     <string name="not_a_time">Αυτό δεν είναι ώρα.</string>
     <string name="time_has_passed">Αυτή η ώρα έχει περάσει. Επιλέξτε μεταγενέστερη.</string>
+    <string name="snooze_type_label">Πληκτρολογήστε ώρα</string>
+    <string name="snooze_type_placeholder">Πληκτρολογήστε ώρα, π.χ. %1$s</string>
+    <string name="snooze_type_hint">Δοκιμάστε %1$s</string>
+    <string name="snooze_type_not_a_time">Μη έγκυρη ώρα</string>
+    <string name="snooze_guess_today_at">Σήμερα, %1$s</string>
+    <string name="snooze_guess_tomorrow_at">Αύριο, %1$s</string>
+    <string name="snooze_guess_next_day">%1$s την επόμενη εβδομάδα</string>
+    <string name="snooze_guess_next_weekend">Το επόμενο Σαββατοκύριακο</string>
+    <string name="snooze_guess_next_month">Τον επόμενο μήνα</string>
+    <string name="snooze_guess_next_year">Τον επόμενο χρόνο</string>
+    <string name="snooze_guess_tonight">Απόψε</string>
+    <string name="snooze_guess_this_evening">Σήμερα το βράδυ</string>
+    <string name="snooze_guess_this_afternoon">Σήμερα το απόγευμα</string>
+    <string name="snooze_guess_end_of_day">Στο τέλος της ημέρας</string>
+    <string name="snooze_guess_end_of_week">Στο τέλος της εβδομάδας</string>
+    <string name="snooze_guess_end_of_month">Στο τέλος του μήνα</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="one">Σε %1$d λεπτό</item>
+        <item quantity="other">Σε %1$d λεπτά</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="one">Σε %1$d ώρα</item>
+        <item quantity="other">Σε %1$d ώρες</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">Σε %1$d ώ. %2$d λ.</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="one">Σε %1$d ημέρα</item>
+        <item quantity="other">Σε %1$d ημέρες</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="one">Σε %1$d εβδομάδα</item>
+        <item quantity="other">Σε %1$d εβδομάδες</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="one">Σε %1$d μήνα</item>
+        <item quantity="other">Σε %1$d μήνες</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="one">Σε %1$d χρόνο</item>
+        <item quantity="other">Σε %1$d χρόνια</item>
+    </plurals>
 </resources>

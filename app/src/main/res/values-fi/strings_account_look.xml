@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Tyhjennetäänkö tilin viestit?</string>
     <string name="clear_account_mail_message">Vapauttaa noin %1$s. Tilin viestit pysyvät palvelimella ja ladataan uudelleen tarvittaessa. Tili pysyy kirjautuneena.</string>
     <string name="clear_account_mail_footnote">Tilin viestit pysyvät palvelimella ja ladataan uudelleen tarvittaessa. Tili pysyy kirjautuneena.</string>
+    <string name="avatar_color">Avatarin väri</string>
+    <string name="avatar_color_footnote">Nimikirjaintesi taustalla aina, kun kuvaa ei ole, myös omissa viesteissäsi.</string>
 </resources>

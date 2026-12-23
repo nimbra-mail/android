@@ -18,4 +18,45 @@
     <string name="snooze_time_hint">Aika, kuten 4:30 PM, 16.30 tai 12.00</string>
     <string name="not_a_time">Se ei ole aika.</string>
     <string name="time_has_passed">Se aika on jo mennyt. Valitse myöhäisempi.</string>
+    <string name="snooze_type_label">Kirjoita aika</string>
+    <string name="snooze_type_placeholder">Kirjoita aika, esim. %1$s</string>
+    <string name="snooze_type_hint">Kokeile %1$s</string>
+    <string name="snooze_type_not_a_time">Ei kelvollinen aika</string>
+    <string name="snooze_guess_today_at">Tänään klo %1$s</string>
+    <string name="snooze_guess_tomorrow_at">Huomenna klo %1$s</string>
+    <string name="snooze_guess_next_day">Ensi viikon %1$s</string>
+    <string name="snooze_guess_next_weekend">Ensi viikonloppuna</string>
+    <string name="snooze_guess_next_month">Ensi kuussa</string>
+    <string name="snooze_guess_next_year">Ensi vuonna</string>
+    <string name="snooze_guess_tonight">Myöhään illalla</string>
+    <string name="snooze_guess_this_evening">Tänä iltana</string>
+    <string name="snooze_guess_this_afternoon">Tänään iltapäivällä</string>
+    <string name="snooze_guess_end_of_day">Päivän lopussa</string>
+    <string name="snooze_guess_end_of_week">Viikon lopussa</string>
+    <string name="snooze_guess_end_of_month">Kuun lopussa</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="one">%1$d minuutin päästä</item>
+        <item quantity="other">%1$d minuutin päästä</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="one">%1$d tunnin päästä</item>
+        <item quantity="other">%1$d tunnin päästä</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">%1$d t %2$d min päästä</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="one">%1$d päivän päästä</item>
+        <item quantity="other">%1$d päivän päästä</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="one">%1$d viikon päästä</item>
+        <item quantity="other">%1$d viikon päästä</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="one">%1$d kuukauden päästä</item>
+        <item quantity="other">%1$d kuukauden päästä</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="one">%1$d vuoden päästä</item>
+        <item quantity="other">%1$d vuoden päästä</item>
+    </plurals>
 </resources>

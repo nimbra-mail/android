@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -45,6 +46,8 @@ import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.PrimaryButton
+import com.riangle.nimbra.engine.EngineFunctions
+import com.riangle.nimbra.features.snooze.TypedTimeCard
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -61,7 +64,7 @@ import kotlinx.coroutines.launch
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SendLaterSheet(subject: String, times: List<SendLaterTime>, onDismiss: () -> Unit, schedule: (Long) -> Unit) {
+fun SendLaterSheet(subject: String, functions: EngineFunctions, times: List<SendLaterTime>, onDismiss: () -> Unit, schedule: (Long) -> Unit) {
     val colors = NimbraTheme.colors
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
@@ -82,6 +85,7 @@ fun SendLaterSheet(subject: String, times: List<SendLaterTime>, onDismiss: () ->
         Column(
             Modifier
                 .fillMaxWidth()
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -100,6 +104,7 @@ fun SendLaterSheet(subject: String, times: List<SendLaterTime>, onDismiss: () ->
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+            TypedTimeCard(functions, ::pick)
             GroupCard {
                 times.forEachIndexed { index, time ->
                     GroupRow(

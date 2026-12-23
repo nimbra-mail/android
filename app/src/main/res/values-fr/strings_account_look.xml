@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Effacer le courrier de ce compte ?</string>
     <string name="clear_account_mail_message">Libère environ %1$s. Son courrier reste sur le serveur et se télécharge de nouveau au besoin. Le compte reste connecté.</string>
     <string name="clear_account_mail_footnote">Son courrier reste sur le serveur et se télécharge de nouveau au besoin. Le compte reste connecté.</string>
+    <string name="avatar_color">Couleur de l’avatar</string>
+    <string name="avatar_color_footnote">Derrière vos initiales partout où il n’y a pas de photo, y compris sur vos e-mails.</string>
 </resources>

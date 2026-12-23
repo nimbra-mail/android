@@ -18,4 +18,39 @@
     <string name="snooze_time_hint">4:30 PM 또는 16:30 같은 시간</string>
     <string name="not_a_time">시간이 아닙니다.</string>
     <string name="time_has_passed">이미 지난 시간입니다. 더 나중 시간을 선택하십시오.</string>
+    <string name="snooze_type_label">시간 입력</string>
+    <string name="snooze_type_placeholder">시간 입력(예: %1$s)</string>
+    <string name="snooze_type_hint">예: %1$s</string>
+    <string name="snooze_type_not_a_time">올바른 시간이 아님</string>
+    <string name="snooze_guess_today_at">오늘 %1$s</string>
+    <string name="snooze_guess_tomorrow_at">내일 %1$s</string>
+    <string name="snooze_guess_next_day">다음 주 %1$s</string>
+    <string name="snooze_guess_next_weekend">다음 주말</string>
+    <string name="snooze_guess_next_month">다음 달</string>
+    <string name="snooze_guess_next_year">내년</string>
+    <string name="snooze_guess_tonight">오늘 밤</string>
+    <string name="snooze_guess_this_evening">오늘 저녁</string>
+    <string name="snooze_guess_this_afternoon">오늘 오후</string>
+    <string name="snooze_guess_end_of_day">오늘 업무 마감</string>
+    <string name="snooze_guess_end_of_week">이번 주 마감</string>
+    <string name="snooze_guess_end_of_month">이번 달 말</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="other">%1$d분 후</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="other">%1$d시간 후</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">%1$d시간 %2$d분 후</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="other">%1$d일 후</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="other">%1$d주 후</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="other">%1$d개월 후</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="other">%1$d년 후</item>
+    </plurals>
 </resources>

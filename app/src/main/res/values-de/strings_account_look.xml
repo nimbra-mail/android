@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Gespeicherte E-Mails dieses Kontos löschen?</string>
     <string name="clear_account_mail_message">Gibt etwa %1$s frei. Die E-Mails bleiben auf dem Server und werden bei Bedarf neu geladen. Das Konto bleibt angemeldet.</string>
     <string name="clear_account_mail_footnote">Die E-Mails bleiben auf dem Server und werden bei Bedarf neu geladen. Das Konto bleibt angemeldet.</string>
+    <string name="avatar_color">Avatarfarbe</string>
+    <string name="avatar_color_footnote">Hinter deinen Initialen überall, wo kein Foto ist, auch bei deinen E-Mails.</string>
 </resources>

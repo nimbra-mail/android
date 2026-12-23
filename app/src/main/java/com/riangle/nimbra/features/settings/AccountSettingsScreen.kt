@@ -73,6 +73,7 @@ import com.riangle.nimbra.model.loadSignatures
 import com.riangle.nimbra.model.ownerName
 import com.riangle.nimbra.model.palette
 import com.riangle.nimbra.model.pickAccountColor
+import com.riangle.nimbra.model.pickAvatarColor
 import com.riangle.nimbra.model.pictureUnopened
 import com.riangle.nimbra.model.removeAccountInSettings
 import com.riangle.nimbra.model.removeAccountPicture
@@ -295,6 +296,15 @@ private fun LookGroup(model: AppModel, account: Account) {
         ColorSwatches(model.palette(), account.color, { model.pickAccountColor(account.id, it) }, Modifier.padding(horizontal = 10.dp, vertical = 8.dp))
     }
     GroupFootnote(stringResource(R.string.account_color_footnote))
+    SettingsHeader(stringResource(R.string.avatar_color))
+    LaunchedEffect(account.email) { model.avatarColors.show(account.email) }
+    GroupCard {
+        ColorSwatches(
+            model.palette(), model.avatarColors.of(account.email), { model.pickAvatarColor(account.email, it) },
+            Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+        )
+    }
+    GroupFootnote(stringResource(R.string.avatar_color_footnote))
 }
 
 /** Storage, as the Mac's account page: what the account takes on this phone, and clearing it. */

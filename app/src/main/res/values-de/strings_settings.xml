@@ -242,4 +242,20 @@
     <string name="shared_mailbox_already_there">Dieses freigegebene Postfach ist schon vorhanden.</string>
     <string name="shared_mailbox_not_microsoft">Nur ein Microsoft-Konto kann ein freigegebenes Postfach auf diese Weise öffnen.</string>
     <string name="shared_mailbox_too_many">Ein Konto kann höchstens %1$s freigegebene Postfächer öffnen.</string>
+    <string name="signature_picture">Bild</string>
+    <string name="signature_picture_add">Bild hinzufügen …</string>
+    <string name="signature_picture_adding">Wird hinzugefügt …</string>
+    <string name="signature_picture_beside">Neben dem Text</string>
+    <string name="signature_picture_above">Über dem Text</string>
+    <string name="signature_picture_small">Klein</string>
+    <string name="signature_picture_medium">Mittel</string>
+    <string name="signature_picture_large">Groß</string>
+    <string name="signature_picture_alt">Alternativtext</string>
+    <string name="signature_picture_alt_placeholder">Beschreibe das Bild für alle, die es nicht sehen können</string>
+    <string name="signature_picture_footnote">Ein Logo oder Foto: PNG, JPEG, GIF oder WebP. Es steht in jeder Nachricht, nicht als Anhang.</string>
+    <string name="signature_picture_unreadable">Die Datei konnte nicht gelesen werden.</string>
+    <string name="signature_picture_too_large">Diese Datei ist größer als 10 MB. Wähle eine kleinere.</string>
+    <string name="signature_picture_not_picture">Nimbra kann diese Datei nicht verwenden. Wähle ein Bild im Format PNG, JPEG, GIF oder WebP.</string>
+    <string name="signature_picture_too_detailed">Dieses Bild ist für eine Signatur zu detailreich. Ein einfacheres Logo eignet sich am besten.</string>
+    <string name="signature_picture_not_saved">Das Bild konnte nicht auf diesem Smartphone gespeichert werden.</string>
 </resources>

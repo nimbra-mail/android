@@ -48,7 +48,7 @@ data class NotificationsState(
     val sound: NotificationSound = NotificationSound.NimbraChime,
 )
 
-private fun AppModel.updateNotifications(change: (NotificationsState) -> NotificationsState) =
+internal fun AppModel.updateNotifications(change: (NotificationsState) -> NotificationsState) =
     _state.update { it.copy(notifications = change(it.notifications)) }
 
 // Permission

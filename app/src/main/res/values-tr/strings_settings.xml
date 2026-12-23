@@ -242,4 +242,20 @@
     <string name="shared_mailbox_already_there">Bu paylaşılan posta kutusu zaten var.</string>
     <string name="shared_mailbox_not_microsoft">Paylaşılan bir posta kutusunu bu şekilde yalnızca bir Microsoft hesabı açabilir.</string>
     <string name="shared_mailbox_too_many">Bir hesap en fazla %1$s paylaşılan posta kutusu açabilir.</string>
+    <string name="signature_picture">Resim</string>
+    <string name="signature_picture_add">Resim ekle…</string>
+    <string name="signature_picture_adding">Ekleniyor…</string>
+    <string name="signature_picture_beside">Metnin yanında</string>
+    <string name="signature_picture_above">Metnin üstünde</string>
+    <string name="signature_picture_small">Küçük</string>
+    <string name="signature_picture_medium">Orta</string>
+    <string name="signature_picture_large">Büyük</string>
+    <string name="signature_picture_alt">Alternatif metin</string>
+    <string name="signature_picture_alt_placeholder">Resmi göremeyenler için açıklayın</string>
+    <string name="signature_picture_footnote">Bir logo veya fotoğraf: PNG, JPEG, GIF ya da WebP. Ek olarak değil, her iletinin içinde gönderilir.</string>
+    <string name="signature_picture_unreadable">Dosya okunamadı.</string>
+    <string name="signature_picture_too_large">Bu dosya 10 MB’tan büyük. Daha küçük bir dosya seçin.</string>
+    <string name="signature_picture_not_picture">Nimbra bu dosyayı kullanamıyor. PNG, JPEG, GIF veya WebP biçiminde bir resim seçin.</string>
+    <string name="signature_picture_too_detailed">Bu resim bir imza için fazla ayrıntılı. En iyisi daha sade bir logo.</string>
+    <string name="signature_picture_not_saved">Resim bu telefon üzerine kaydedilemedi.</string>
 </resources>

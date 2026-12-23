@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">¿Borrar el correo de esta cuenta?</string>
     <string name="clear_account_mail_message">Libera unos %1$s. Su correo se queda en el servidor y se vuelve a descargar cuando hace falta. La cuenta sigue con la sesión iniciada.</string>
     <string name="clear_account_mail_footnote">Su correo se queda en el servidor y se vuelve a descargar cuando hace falta. La cuenta sigue con la sesión iniciada.</string>
+    <string name="avatar_color">Color del avatar</string>
+    <string name="avatar_color_footnote">Detrás de tus iniciales donde no haya foto, también en tu correo.</string>
 </resources>

@@ -57,6 +57,7 @@ import androidx.core.content.FileProvider
 import com.riangle.nimbra.BuildConfig
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.AttachmentInfo
+import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MessageBin
@@ -95,6 +96,7 @@ import com.riangle.nimbra.model.allowImages
 import com.riangle.nimbra.model.alwaysLoadChoices
 import com.riangle.nimbra.model.alwaysLoadImages
 import com.riangle.nimbra.model.attachmentFile
+import com.riangle.nimbra.model.avatarColorAddress
 import com.riangle.nimbra.model.bin
 import com.riangle.nimbra.model.blockSenderOf
 import com.riangle.nimbra.model.canReportSpam
@@ -109,6 +111,7 @@ import com.riangle.nimbra.model.hasLabels
 import com.riangle.nimbra.model.id
 import com.riangle.nimbra.model.isBlocked
 import com.riangle.nimbra.model.isInDrafts
+import com.riangle.nimbra.model.isNimbraLink
 import com.riangle.nimbra.model.isOwnAddress
 import com.riangle.nimbra.model.keepUnread
 import com.riangle.nimbra.model.labelColor
@@ -116,11 +119,14 @@ import com.riangle.nimbra.model.labelNames
 import com.riangle.nimbra.model.loadMessages
 import com.riangle.nimbra.model.loadsImages
 import com.riangle.nimbra.model.markDoneFromThread
+import com.riangle.nimbra.model.messageLink
 import com.riangle.nimbra.model.moveToInbox
 import com.riangle.nimbra.model.open
 import com.riangle.nimbra.model.openMailto
+import com.riangle.nimbra.model.openMessageLink
 import com.riangle.nimbra.model.outsideInbox
 import com.riangle.nimbra.model.ownAddresses
+import com.riangle.nimbra.model.ownAddressesByAccount
 import com.riangle.nimbra.model.readerImagesShown
 import com.riangle.nimbra.model.readerLoadsImages
 import com.riangle.nimbra.model.remoteImage
@@ -218,6 +224,10 @@ fun ThreadScreen(
     }
 
     fun follow(url: String) {
+        if (isNimbraLink(url)) {
+            model.openMessageLink(url)
+            return
+        }
         if (!MailNavigation.leavesApp(url)) return
         if (url.startsWith("mailto:", ignoreCase = true)) {
             model.openMailto(url)
@@ -525,6 +535,8 @@ private fun More(
     HorizontalDivider(color = colors.borderSubtle)
     val outside = state.outsideInbox(key)
     if (outside != null) item(R.string.move_to_inbox, NimbraIcon.Inbox) { scope.launch { model.moveToInbox(key) } }
+    val context = LocalContext.current
+    item(R.string.copy_nimbra_link, NimbraIcon.Copy) { scope.launch { model.messageLink(key)?.let { copyLink(context, model, it) } } }
     state.gmailUrl(key)?.let { url -> item(R.string.open_in_gmail, NimbraIcon.Link) { openInBrowser(url) } }
     if (outside == Mailbox.Trash) {
         item(R.string.delete_forever, NimbraIcon.Trash, destructive = true, run = delete)
@@ -587,6 +599,15 @@ private fun Messages(
         unknownSender = stringResource(R.string.unknown_sender),
     )
     val functions = model.functions
+    val context = LocalContext.current
+    var coloring by remember(key) { mutableStateOf<MailMessage?>(null) }
+    coloring?.let { message ->
+        AvatarColorSheet(
+            model, message, avatarColorAddress(
+                message.from.address, vouched = message.ownCopy || message.authenticity == Authenticity.PASS, own = state.ownAddressesByAccount,
+            ),
+        ) { coloring = null }
+    }
     val actions = remember(model, key) {
         MessageActions(
             fetch = { model.remoteImage(it) },
@@ -598,6 +619,10 @@ private fun Messages(
             addToCalendar = addToCalendar,
             isOwn = { model.state.value.isOwnAddress(it) },
             findRelated = { related, person -> model.findRelated(related, key, person) },
+            avatarColor = { message ->
+                if (!message.hasAvatarColor || model.pictures.isShown(message.from.address, message.authenticity, message.ownCopy)) null else ({ coloring = message })
+            },
+            copyLink = { message -> functions.messageLink(message.messageId)?.let { { copyLink(context, model, it) } } },
             flipReaderImages = { model.flipReaderImages(key) },
         )
     }

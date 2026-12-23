@@ -156,6 +156,42 @@ class AccountSettingsTest {
         }
     }
 
+    @Test fun aClosedMessageThatCannotBeSavedComesBackOnceSettingsCloses() = runTest {
+        val (model, engine, composer) = writing()
+        model.openSettings()
+        // Closed with a save out; it and the next one fail while the account waits for them.
+        composer.isSaving = true
+        model.close(composer)
+        model.composeSleep = {
+            if (composer.isSaving) {
+                composer.isSaving = false
+                engine.fail("saveDraft", NimbraException.Failed("No."))
+                model.saveDraft(composer)
+            }
+            kotlinx.coroutines.delay(it)
+        }
+        assertFalse(model.turnOffAccountNow("g1"))
+        assertFalse(model.state.value.account("g1")!!.off)
+        assertEquals(MailError.Worded(R.string.error_failed), model.state.value.alert)
+        assertNull(model.state.value.composer)
+        // Turned off once more: tried again, and still not saved.
+        engine.fail("saveDraft", NimbraException.Failed("No."))
+        assertFalse(model.turnOffAccountNow("g1"))
+        assertEquals(listOf(composer), model.unsavedComposers)
+        assertTrue(engine.savesAndSwitches().none { it.startsWith("turnOff") })
+        // Nothing comes over Settings while it is open.
+        model.settingsClosed()
+        assertNull(model.state.value.composer)
+        model.closeSettings()
+        model.settingsClosed()
+        assertEquals(composer, model.state.value.composer)
+        assertTrue(composer.isDirty)
+        assertTrue(model.unsavedComposers.isEmpty())
+        // Saved this time: it goes.
+        assertTrue(model.turnOffAccountNow("g1"))
+        assertEquals("Hello", engine.savedDrafts.single().body)
+    }
+
     @Test fun aComposerThatIsSendingKeepsTheAccountOn() = runTest {
         val (model, engine, composer) = writing()
         composer.isSending = true

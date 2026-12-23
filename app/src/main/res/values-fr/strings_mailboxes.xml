@@ -49,4 +49,8 @@
     <string name="report_spam">Signaler comme spam</string>
     <string name="swipe_delete">Supprimer</string>
     <string name="shared_section">PARTAGÉS</string>
+    <plurals name="row_more_people">
+        <item quantity="one">%1$s et %2$d autre</item>
+        <item quantity="other">%1$s et %2$d autres</item>
+    </plurals>
 </resources>

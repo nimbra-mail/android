@@ -18,4 +18,57 @@
     <string name="snooze_time_hint">Час, як-от 4:30 PM або 16:30</string>
     <string name="not_a_time">Це не час.</string>
     <string name="time_has_passed">Цей час уже минув. Виберіть пізніший.</string>
+    <string name="snooze_type_label">Введіть час</string>
+    <string name="snooze_type_placeholder">Введіть час, напр. %1$s</string>
+    <string name="snooze_type_hint">Спробуйте %1$s</string>
+    <string name="snooze_type_not_a_time">Це не час</string>
+    <string name="snooze_guess_today_at">Сьогодні, %1$s</string>
+    <string name="snooze_guess_tomorrow_at">Завтра, %1$s</string>
+    <string name="snooze_guess_next_day">Наступного тижня, %1$s</string>
+    <string name="snooze_guess_next_weekend">Наступних вихідних</string>
+    <string name="snooze_guess_next_month">Наступного місяця</string>
+    <string name="snooze_guess_next_year">Наступного року</string>
+    <string name="snooze_guess_tonight">Сьогодні вночі</string>
+    <string name="snooze_guess_this_evening">Сьогодні ввечері</string>
+    <string name="snooze_guess_this_afternoon">Сьогодні по обіді</string>
+    <string name="snooze_guess_end_of_day">Наприкінці дня</string>
+    <string name="snooze_guess_end_of_week">Наприкінці тижня</string>
+    <string name="snooze_guess_end_of_month">Наприкінці місяця</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="one">За %1$d хвилину</item>
+        <item quantity="few">За %1$d хвилини</item>
+        <item quantity="many">За %1$d хвилин</item>
+        <item quantity="other">За %1$d хвилини</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="one">За %1$d годину</item>
+        <item quantity="few">За %1$d години</item>
+        <item quantity="many">За %1$d годин</item>
+        <item quantity="other">За %1$d години</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">За %1$d год %2$d хв</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="one">За %1$d день</item>
+        <item quantity="few">За %1$d дні</item>
+        <item quantity="many">За %1$d днів</item>
+        <item quantity="other">За %1$d дня</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="one">За %1$d тиждень</item>
+        <item quantity="few">За %1$d тижні</item>
+        <item quantity="many">За %1$d тижнів</item>
+        <item quantity="other">За %1$d тижня</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="one">За %1$d місяць</item>
+        <item quantity="few">За %1$d місяці</item>
+        <item quantity="many">За %1$d місяців</item>
+        <item quantity="other">За %1$d місяця</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="one">За %1$d рік</item>
+        <item quantity="few">За %1$d роки</item>
+        <item quantity="many">За %1$d років</item>
+        <item quantity="other">За %1$d року</item>
+    </plurals>
 </resources>

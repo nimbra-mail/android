@@ -95,6 +95,14 @@ data class Toast(
         /** Unsubscribe by mail while a message is being written. */
         data object FinishWriting : What
 
+        // Links to an email (`nimbra://message/…`).
+
+        data object LinkCopied : What
+        /** No account has the email a link names. */
+        data object LinkNotFound : What
+        /** A Nimbra link this version does not read. */
+        data object LinkNotUnderstood : What
+
         // Empty Trash and Empty Spam (iOS: AppModel+EmptyBin.swift). [spam]: Spam, else Trash.
 
         /** Emptying, until it is done. */

@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Limpar o e-mail desta conta?</string>
     <string name="clear_account_mail_message">Liberta cerca de %1$s. O e-mail fica no servidor e volta a ser transferido quando for preciso. A sessão da conta continua iniciada.</string>
     <string name="clear_account_mail_footnote">O e-mail fica no servidor e volta a ser transferido quando for preciso. A sessão da conta continua iniciada.</string>
+    <string name="avatar_color">Cor do avatar</string>
+    <string name="avatar_color_footnote">Atrás das suas iniciais onde não houver fotografia, também nos seus e-mails.</string>
 </resources>

@@ -260,6 +260,7 @@ object SampleData {
                 senderAddress = who?.address,
                 snippet = snippet,
                 labels = labels.map(::labelId),
+                recipients = if (own) listOfNotNull(who) else base.row.recipients,
             )
             return Filed(base.copy(row = row), mailbox)
         }
@@ -358,6 +359,8 @@ object SampleData {
             brandDomain = null,
             authenticity = Authenticity.PASS,
             hasAttachments = attachments,
+            senders = messages.asReversed().map { it.from }.distinctBy { it.address.lowercase() },
+            recipients = (latest.to + latest.cc).distinctBy { it.address.lowercase() },
         )
         return Item(account, row, MailThread(id, messages), category, labels)
     }

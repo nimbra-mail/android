@@ -240,4 +240,20 @@
     <string name="shared_mailbox_already_there">その共有メールボックスはすでにあります。</string>
     <string name="shared_mailbox_not_microsoft">この方法で共有メールボックスを開けるのは Microsoft アカウントだけです。</string>
     <string name="shared_mailbox_too_many">1 つのアカウントで開ける共有メールボックスは最大 %1$s 個です。</string>
+    <string name="signature_picture">画像</string>
+    <string name="signature_picture_add">画像を追加…</string>
+    <string name="signature_picture_adding">追加中…</string>
+    <string name="signature_picture_beside">テキストの横</string>
+    <string name="signature_picture_above">テキストの上</string>
+    <string name="signature_picture_small">小</string>
+    <string name="signature_picture_medium">中</string>
+    <string name="signature_picture_large">大</string>
+    <string name="signature_picture_alt">代替テキスト</string>
+    <string name="signature_picture_alt_placeholder">画像が見えない人のために内容を説明してください</string>
+    <string name="signature_picture_footnote">ロゴや写真：PNG、JPEG、GIF、WebP。添付ファイルではなく、各メッセージの中に入ります。</string>
+    <string name="signature_picture_unreadable">ファイルを読み込めませんでした。</string>
+    <string name="signature_picture_too_large">このファイルは10 MBを超えています。もっと小さいファイルを選んでください。</string>
+    <string name="signature_picture_not_picture">Nimbraはこのファイルを使用できません。PNG、JPEG、GIF、WebPの画像を選んでください。</string>
+    <string name="signature_picture_too_detailed">この画像は署名には細かすぎます。シンプルなロゴがおすすめです。</string>
+    <string name="signature_picture_not_saved">画像をこのスマートフォンに保存できませんでした。</string>
 </resources>

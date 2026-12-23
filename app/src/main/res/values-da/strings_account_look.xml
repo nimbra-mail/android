@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Ryd kontoens mail?</string>
     <string name="clear_account_mail_message">Frigør omkring %1$s. Kontoens mail bliver på serveren og hentes igen efter behov. Kontoen forbliver logget ind.</string>
     <string name="clear_account_mail_footnote">Kontoens mail bliver på serveren og hentes igen efter behov. Kontoen forbliver logget ind.</string>
+    <string name="avatar_color">Avatarfarve</string>
+    <string name="avatar_color_footnote">Bag dine initialer overalt, hvor der ikke er et foto, også på din mail.</string>
 </resources>

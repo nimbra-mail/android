@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Wyczyścić pocztę tego konta?</string>
     <string name="clear_account_mail_message">Zwalnia około %1$s. Poczta konta zostaje na serwerze i w razie potrzeby zostanie pobrana ponownie. Konto pozostaje zalogowane.</string>
     <string name="clear_account_mail_footnote">Poczta konta zostaje na serwerze i w razie potrzeby zostanie pobrana ponownie. Konto pozostaje zalogowane.</string>
+    <string name="avatar_color">Kolor awatara</string>
+    <string name="avatar_color_footnote">Za Twoimi inicjałami wszędzie tam, gdzie nie ma zdjęcia, także w Twojej poczcie.</string>
 </resources>

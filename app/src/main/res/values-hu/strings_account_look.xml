@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">Törli a fiók leveleit?</string>
     <string name="clear_account_mail_message">Körülbelül %1$s szabadul fel. A fiók levelei a szerveren maradnak, és szükség szerint újra letöltődnek. A fiók bejelentkezve marad.</string>
     <string name="clear_account_mail_footnote">A fiók levelei a szerveren maradnak, és szükség szerint újra letöltődnek. A fiók bejelentkezve marad.</string>
+    <string name="avatar_color">Avatar színe</string>
+    <string name="avatar_color_footnote">A monogramod mögött mindenhol, ahol nincs fénykép, a saját leveleiden is.</string>
 </resources>

@@ -18,40 +18,42 @@ import com.riangle.nimbra.design.SwipeAction
 import com.riangle.nimbra.design.SwipeRole
 import com.riangle.nimbra.features.labels.LabelsSheet
 import com.riangle.nimbra.features.mailboxes.ThreadRowActions
-import com.riangle.nimbra.features.selection.ListSelecting
 import com.riangle.nimbra.features.mailboxes.openInBrowser
+import com.riangle.nimbra.features.selection.ListSelecting
 import com.riangle.nimbra.features.snooze.SnoozeSheet
 import com.riangle.nimbra.features.thread.DeleteForeverDialog
 import com.riangle.nimbra.features.thread.FullAccessDialog
+import com.riangle.nimbra.features.thread.copyLink
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.BulkAction
-import com.riangle.nimbra.model.actOnSelection
-import com.riangle.nimbra.model.beginSelecting
-import com.riangle.nimbra.model.deselectAll
-import com.riangle.nimbra.model.endSelecting
-import com.riangle.nimbra.model.extendSelection
-import com.riangle.nimbra.model.isSelecting
-import com.riangle.nimbra.model.selectAll
-import com.riangle.nimbra.model.selectedThreads
-import com.riangle.nimbra.model.toggleSelected
 import com.riangle.nimbra.model.DeleteOutcome
 import com.riangle.nimbra.model.LabelRequest
 import com.riangle.nimbra.model.SwipeButtonKind
 import com.riangle.nimbra.model.Swipes
 import com.riangle.nimbra.model.ThreadKey
+import com.riangle.nimbra.model.actOnSelection
+import com.riangle.nimbra.model.beginSelecting
 import com.riangle.nimbra.model.deleteForever
+import com.riangle.nimbra.model.deselectAll
+import com.riangle.nimbra.model.endSelecting
+import com.riangle.nimbra.model.extendSelection
 import com.riangle.nimbra.model.findRelated
 import com.riangle.nimbra.model.functions
 import com.riangle.nimbra.model.grantFullAccessThenDelete
+import com.riangle.nimbra.model.isSelecting
 import com.riangle.nimbra.model.markDone
 import com.riangle.nimbra.model.markDoneFromThread
 import com.riangle.nimbra.model.markRead
 import com.riangle.nimbra.model.markUnread
+import com.riangle.nimbra.model.messageLink
 import com.riangle.nimbra.model.moveToInbox
 import com.riangle.nimbra.model.reportSpam
+import com.riangle.nimbra.model.selectAll
+import com.riangle.nimbra.model.selectedThreads
 import com.riangle.nimbra.model.shownSubject
 import com.riangle.nimbra.model.snooze
+import com.riangle.nimbra.model.toggleSelected
 import com.riangle.nimbra.model.toggleStar
 import com.riangle.nimbra.model.trash
 import kotlinx.coroutines.launch
@@ -215,6 +217,7 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
                 deleteForever = { deleting = it },
                 reportSpam = { scope.launch { model.reportSpam(it) } },
                 findRelated = { related, key, person -> model.findRelated(related, key, person) },
+                copyLink = { key -> scope.launch { model.messageLink(key)?.let { copyLink(context, model, it) } } },
                 openInGmail = { openInBrowser(context, it) },
             ),
             selecting = ListSelecting(

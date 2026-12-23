@@ -18,4 +18,45 @@
     <string name="snooze_time_hint">Une heure comme 16:30, 4:30 PM ou midi</string>
     <string name="not_a_time">Ce n’est pas une heure.</string>
     <string name="time_has_passed">Cette heure est passée. Choisissez-en une plus tardive.</string>
+    <string name="snooze_type_label">Saisir une heure</string>
+    <string name="snooze_type_placeholder">Saisissez une heure, comme %1$s</string>
+    <string name="snooze_type_hint">Essayez %1$s</string>
+    <string name="snooze_type_not_a_time">Heure non valide</string>
+    <string name="snooze_guess_today_at">Aujourd’hui, %1$s</string>
+    <string name="snooze_guess_tomorrow_at">Demain, %1$s</string>
+    <string name="snooze_guess_next_day">Le %1$s de la semaine prochaine</string>
+    <string name="snooze_guess_next_weekend">Le week-end prochain</string>
+    <string name="snooze_guess_next_month">Le mois prochain</string>
+    <string name="snooze_guess_next_year">L’année prochaine</string>
+    <string name="snooze_guess_tonight">Tard ce soir</string>
+    <string name="snooze_guess_this_evening">Ce soir</string>
+    <string name="snooze_guess_this_afternoon">Cet après-midi</string>
+    <string name="snooze_guess_end_of_day">En fin de journée</string>
+    <string name="snooze_guess_end_of_week">En fin de semaine</string>
+    <string name="snooze_guess_end_of_month">En fin de mois</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="one">Dans %1$d minute</item>
+        <item quantity="other">Dans %1$d minutes</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="one">Dans %1$d heure</item>
+        <item quantity="other">Dans %1$d heures</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">Dans %1$d h %2$d min</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="one">Dans %1$d jour</item>
+        <item quantity="other">Dans %1$d jours</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="one">Dans %1$d semaine</item>
+        <item quantity="other">Dans %1$d semaines</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="one">Dans %1$d mois</item>
+        <item quantity="other">Dans %1$d mois</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="one">Dans %1$d an</item>
+        <item quantity="other">Dans %1$d ans</item>
+    </plurals>
 </resources>

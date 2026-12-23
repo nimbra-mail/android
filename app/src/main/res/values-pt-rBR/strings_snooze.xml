@@ -18,4 +18,45 @@
     <string name="snooze_time_hint">Um horário como 16:30, 4:30 PM ou meio-dia</string>
     <string name="not_a_time">Isso não é um horário.</string>
     <string name="time_has_passed">Esse horário já passou. Escolha um mais tarde.</string>
+    <string name="snooze_type_label">Digite um horário</string>
+    <string name="snooze_type_placeholder">Digite um horário, como %1$s</string>
+    <string name="snooze_type_hint">Tente %1$s</string>
+    <string name="snooze_type_not_a_time">Horário inválido</string>
+    <string name="snooze_guess_today_at">Hoje, %1$s</string>
+    <string name="snooze_guess_tomorrow_at">Amanhã, %1$s</string>
+    <string name="snooze_guess_next_day">Semana que vem, %1$s</string>
+    <string name="snooze_guess_next_weekend">Fim de semana que vem</string>
+    <string name="snooze_guess_next_month">Mês que vem</string>
+    <string name="snooze_guess_next_year">Ano que vem</string>
+    <string name="snooze_guess_tonight">Hoje, tarde da noite</string>
+    <string name="snooze_guess_this_evening">Hoje à noite</string>
+    <string name="snooze_guess_this_afternoon">Hoje à tarde</string>
+    <string name="snooze_guess_end_of_day">Fim do dia</string>
+    <string name="snooze_guess_end_of_week">Fim da semana</string>
+    <string name="snooze_guess_end_of_month">Fim do mês</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="one">Daqui a %1$d minuto</item>
+        <item quantity="other">Daqui a %1$d minutos</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="one">Daqui a %1$d hora</item>
+        <item quantity="other">Daqui a %1$d horas</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">Daqui a %1$d h %2$d min</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="one">Daqui a %1$d dia</item>
+        <item quantity="other">Daqui a %1$d dias</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="one">Daqui a %1$d semana</item>
+        <item quantity="other">Daqui a %1$d semanas</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="one">Daqui a %1$d mês</item>
+        <item quantity="other">Daqui a %1$d meses</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="one">Daqui a %1$d ano</item>
+        <item quantity="other">Daqui a %1$d anos</item>
+    </plurals>
 </resources>

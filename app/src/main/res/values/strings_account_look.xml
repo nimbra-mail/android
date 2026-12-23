@@ -25,4 +25,7 @@
     <string name="clear_account_mail_title">Clear this account’s mail?</string>
     <string name="clear_account_mail_message">Frees about %1$s. Its mail stays on the server and downloads again as needed. The account stays signed in.</string>
     <string name="clear_account_mail_footnote">Its mail stays on the server and downloads again as needed. The account stays signed in.</string>
+    <!-- The colour behind someone's initials, the account's own too -->
+    <string name="avatar_color">Avatar color</string>
+    <string name="avatar_color_footnote">Behind your initials wherever there is no photo, on your mail too.</string>
 </resources>

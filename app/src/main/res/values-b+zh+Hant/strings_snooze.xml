@@ -18,4 +18,39 @@
     <string name="snooze_time_hint">例如 4:30 PM 或 16:30 這樣的時間</string>
     <string name="not_a_time">這不是有效的時間。</string>
     <string name="time_has_passed">該時間已過。請選擇較晚的時間。</string>
+    <string name="snooze_type_label">輸入時間</string>
+    <string name="snooze_type_placeholder">輸入時間，例如 %1$s</string>
+    <string name="snooze_type_hint">試試 %1$s</string>
+    <string name="snooze_type_not_a_time">不是有效的時間</string>
+    <string name="snooze_guess_today_at">今天 %1$s</string>
+    <string name="snooze_guess_tomorrow_at">明天 %1$s</string>
+    <string name="snooze_guess_next_day">下週%1$s</string>
+    <string name="snooze_guess_next_weekend">下個週末</string>
+    <string name="snooze_guess_next_month">下個月</string>
+    <string name="snooze_guess_next_year">明年</string>
+    <string name="snooze_guess_tonight">今晚</string>
+    <string name="snooze_guess_this_evening">今天傍晚</string>
+    <string name="snooze_guess_this_afternoon">今天下午</string>
+    <string name="snooze_guess_end_of_day">今天結束前</string>
+    <string name="snooze_guess_end_of_week">本週結束前</string>
+    <string name="snooze_guess_end_of_month">本月結束前</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="other">%1$d 分鐘後</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="other">%1$d 小時後</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">%1$d 小時 %2$d 分鐘後</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="other">%1$d 天後</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="other">%1$d 週後</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="other">%1$d 個月後</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="other">%1$d 年後</item>
+    </plurals>
 </resources>

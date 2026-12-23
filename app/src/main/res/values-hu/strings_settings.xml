@@ -242,4 +242,20 @@
     <string name="shared_mailbox_already_there">Ez a megosztott postafiók már szerepel.</string>
     <string name="shared_mailbox_not_microsoft">Megosztott postafiókot így csak Microsoft-fiók tud megnyitni.</string>
     <string name="shared_mailbox_too_many">Egy fiók legfeljebb %1$s megosztott postafiókot nyithat meg.</string>
+    <string name="signature_picture">Kép</string>
+    <string name="signature_picture_add">Kép hozzáadása…</string>
+    <string name="signature_picture_adding">Hozzáadás…</string>
+    <string name="signature_picture_beside">A szöveg mellett</string>
+    <string name="signature_picture_above">A szöveg fölött</string>
+    <string name="signature_picture_small">Kicsi</string>
+    <string name="signature_picture_medium">Közepes</string>
+    <string name="signature_picture_large">Nagy</string>
+    <string name="signature_picture_alt">Helyettesítő szöveg</string>
+    <string name="signature_picture_alt_placeholder">Írja le a képet azoknak, akik nem látják</string>
+    <string name="signature_picture_footnote">Logó vagy fénykép: PNG, JPEG, GIF vagy WebP. Minden üzenetbe bekerül, nem mellékletként.</string>
+    <string name="signature_picture_unreadable">A fájlt nem sikerült beolvasni.</string>
+    <string name="signature_picture_too_large">Ez a fájl nagyobb 10 MB-nál. Válasszon kisebbet.</string>
+    <string name="signature_picture_not_picture">A Nimbra nem tudja használni ezt a fájlt. Válasszon PNG, JPEG, GIF vagy WebP képet.</string>
+    <string name="signature_picture_too_detailed">Ez a kép túl részletes egy aláíráshoz. Egy egyszerűbb logó működik a legjobban.</string>
+    <string name="signature_picture_not_saved">A képet nem sikerült menteni ezen a telefonon.</string>
 </resources>

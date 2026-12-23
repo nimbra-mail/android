@@ -152,4 +152,8 @@
     <string name="shows_hidden_messages">Показывает скрытые письма</string>
     <string name="full_link">Полная ссылка</string>
     <string name="event_all_day">Весь день</string>
+    <string name="copy_nimbra_link">Скопировать ссылку Nimbra</string>
+    <string name="link_copied">Ссылка скопирована</string>
+    <string name="link_not_found">Nimbra не нашла это письмо в ваших аккаунтах.</string>
+    <string name="link_not_understood">Nimbra не может открыть эту ссылку.</string>
 </resources>

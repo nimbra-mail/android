@@ -134,4 +134,8 @@
     <string name="shows_hidden_messages">Viser de skjulte meldingene</string>
     <string name="full_link">Hele lenken</string>
     <string name="event_all_day">Hele dagen</string>
+    <string name="copy_nimbra_link">Kopier Nimbra-lenke</string>
+    <string name="link_copied">Lenken er kopiert</string>
+    <string name="link_not_found">Nimbra fant ikke den e-posten i kontoene dine.</string>
+    <string name="link_not_understood">Nimbra kan ikke åpne den lenken.</string>
 </resources>

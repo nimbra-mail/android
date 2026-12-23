@@ -49,4 +49,10 @@
     <string name="report_spam">Повідомити про спам</string>
     <string name="swipe_delete">Видалити</string>
     <string name="shared_section">СПІЛЬНІ</string>
+    <plurals name="row_more_people">
+        <item quantity="one">%1$s і ще %2$d</item>
+        <item quantity="few">%1$s і ще %2$d</item>
+        <item quantity="many">%1$s і ще %2$d</item>
+        <item quantity="other">%1$s і ще %2$d</item>
+    </plurals>
 </resources>

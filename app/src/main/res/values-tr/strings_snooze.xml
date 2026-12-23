@@ -18,4 +18,45 @@
     <string name="snooze_time_hint">16:30 veya 4:30 PM gibi bir saat</string>
     <string name="not_a_time">Bu bir saat değil.</string>
     <string name="time_has_passed">Bu saat geçti. Daha sonraki bir saat seçin.</string>
+    <string name="snooze_type_label">Bir saat yazın</string>
+    <string name="snooze_type_placeholder">Bir saat yazın, örneğin %1$s</string>
+    <string name="snooze_type_hint">Şunu deneyin: %1$s</string>
+    <string name="snooze_type_not_a_time">Geçerli bir saat değil</string>
+    <string name="snooze_guess_today_at">Bugün, %1$s</string>
+    <string name="snooze_guess_tomorrow_at">Yarın, %1$s</string>
+    <string name="snooze_guess_next_day">Gelecek hafta %1$s</string>
+    <string name="snooze_guess_next_weekend">Gelecek hafta sonu</string>
+    <string name="snooze_guess_next_month">Gelecek ay</string>
+    <string name="snooze_guess_next_year">Gelecek yıl</string>
+    <string name="snooze_guess_tonight">Bu gece</string>
+    <string name="snooze_guess_this_evening">Bu akşam</string>
+    <string name="snooze_guess_this_afternoon">Bu öğleden sonra</string>
+    <string name="snooze_guess_end_of_day">Günün sonunda</string>
+    <string name="snooze_guess_end_of_week">Haftanın sonunda</string>
+    <string name="snooze_guess_end_of_month">Ayın sonunda</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="one">%1$d dakika sonra</item>
+        <item quantity="other">%1$d dakika sonra</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="one">%1$d saat sonra</item>
+        <item quantity="other">%1$d saat sonra</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">%1$d sa %2$d dk sonra</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="one">%1$d gün sonra</item>
+        <item quantity="other">%1$d gün sonra</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="one">%1$d hafta sonra</item>
+        <item quantity="other">%1$d hafta sonra</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="one">%1$d ay sonra</item>
+        <item quantity="other">%1$d ay sonra</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="one">%1$d yıl sonra</item>
+        <item quantity="other">%1$d yıl sonra</item>
+    </plurals>
 </resources>

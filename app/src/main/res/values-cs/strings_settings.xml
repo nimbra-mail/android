@@ -246,4 +246,20 @@
     <string name="shared_mailbox_already_there">Tato sdílená schránka už tu je.</string>
     <string name="shared_mailbox_not_microsoft">Sdílenou schránku takto může otevřít jen účet Microsoft.</string>
     <string name="shared_mailbox_too_many">Účet může otevřít nejvýše %1$s sdílených schránek.</string>
+    <string name="signature_picture">Obrázek</string>
+    <string name="signature_picture_add">Přidat obrázek…</string>
+    <string name="signature_picture_adding">Přidávám…</string>
+    <string name="signature_picture_beside">Vedle textu</string>
+    <string name="signature_picture_above">Nad textem</string>
+    <string name="signature_picture_small">Malá</string>
+    <string name="signature_picture_medium">Střední</string>
+    <string name="signature_picture_large">Velká</string>
+    <string name="signature_picture_alt">Alternativní text</string>
+    <string name="signature_picture_alt_placeholder">Popište obrázek pro ty, kdo ho nevidí</string>
+    <string name="signature_picture_footnote">Logo nebo fotka: PNG, JPEG, GIF nebo WebP. Je přímo v každé zprávě, ne jako příloha.</string>
+    <string name="signature_picture_unreadable">Soubor se nepodařilo přečíst.</string>
+    <string name="signature_picture_too_large">Ten soubor má víc než 10 MB. Vyberte menší.</string>
+    <string name="signature_picture_not_picture">Nimbra tento soubor nemůže použít. Vyberte obrázek PNG, JPEG, GIF nebo WebP.</string>
+    <string name="signature_picture_too_detailed">Obrázek je na podpis příliš detailní. Nejlépe poslouží jednodušší logo.</string>
+    <string name="signature_picture_not_saved">Obrázek se na tomto zařízení nepodařilo uložit.</string>
 </resources>

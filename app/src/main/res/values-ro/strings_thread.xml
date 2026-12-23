@@ -143,4 +143,8 @@
     <string name="shows_hidden_messages">Afișează mesajele ascunse</string>
     <string name="full_link">Link complet</string>
     <string name="event_all_day">Toată ziua</string>
+    <string name="copy_nimbra_link">Copiază linkul Nimbra</string>
+    <string name="link_copied">Link copiat</string>
+    <string name="link_not_found">Nimbra nu a găsit acest e-mail în conturile dvs.</string>
+    <string name="link_not_understood">Nimbra nu poate deschide acest link.</string>
 </resources>

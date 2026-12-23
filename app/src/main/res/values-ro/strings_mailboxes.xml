@@ -49,4 +49,9 @@
     <string name="report_spam">Raportează ca spam</string>
     <string name="swipe_delete">Șterge</string>
     <string name="shared_section">PARTAJATE</string>
+    <plurals name="row_more_people">
+        <item quantity="one">%1$s și încă %2$d</item>
+        <item quantity="few">%1$s și încă %2$d</item>
+        <item quantity="other">%1$s și încă %2$d</item>
+    </plurals>
 </resources>

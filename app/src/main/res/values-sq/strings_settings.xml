@@ -242,4 +242,20 @@
     <string name="shared_mailbox_already_there">Kjo kuti postare e përbashkët është tashmë aty.</string>
     <string name="shared_mailbox_not_microsoft">Vetëm një llogari Microsoft mund të hapë një kuti postare të përbashkët në këtë mënyrë.</string>
     <string name="shared_mailbox_too_many">Një llogari mund të hapë deri në %1$s kuti postare të përbashkëta.</string>
+    <string name="signature_picture">Figura</string>
+    <string name="signature_picture_add">Shto figurë…</string>
+    <string name="signature_picture_adding">Po shtohet…</string>
+    <string name="signature_picture_beside">Pranë tekstit</string>
+    <string name="signature_picture_above">Mbi tekst</string>
+    <string name="signature_picture_small">E vogël</string>
+    <string name="signature_picture_medium">Mesatare</string>
+    <string name="signature_picture_large">E madhe</string>
+    <string name="signature_picture_alt">Tekst alternativ</string>
+    <string name="signature_picture_alt_placeholder">Përshkruaje figurën për ata që nuk e shohin dot</string>
+    <string name="signature_picture_footnote">Një logo ose foto: PNG, JPEG, GIF ose WebP. Vendoset brenda çdo mesazhi, jo si bashkëngjitje.</string>
+    <string name="signature_picture_unreadable">Skedari nuk u lexua dot.</string>
+    <string name="signature_picture_too_large">Ky skedar është mbi 10 MB. Zgjidhni një më të vogël.</string>
+    <string name="signature_picture_not_picture">Nimbra nuk mund ta përdorë këtë skedar. Zgjidhni një figurë PNG, JPEG, GIF ose WebP.</string>
+    <string name="signature_picture_too_detailed">Kjo figurë ka shumë detaje për një nënshkrim. Një logo më e thjeshtë funksionon më mirë.</string>
+    <string name="signature_picture_not_saved">Figura nuk u ruajt dot në këtë telefon.</string>
 </resources>

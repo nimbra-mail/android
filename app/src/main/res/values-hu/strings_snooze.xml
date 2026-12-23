@@ -18,4 +18,45 @@
     <string name="snooze_time_hint">Időpont, például 16:30 vagy 4:30 PM</string>
     <string name="not_a_time">Ez nem időpont.</string>
     <string name="time_has_passed">Ez az időpont már elmúlt. Válasszon későbbit.</string>
+    <string name="snooze_type_label">Időpont beírása</string>
+    <string name="snooze_type_placeholder">Írjon be egy időpontot, pl. %1$s</string>
+    <string name="snooze_type_hint">Próbálja ezt: %1$s</string>
+    <string name="snooze_type_not_a_time">Nem időpont</string>
+    <string name="snooze_guess_today_at">Ma, %1$s</string>
+    <string name="snooze_guess_tomorrow_at">Holnap, %1$s</string>
+    <string name="snooze_guess_next_day">Jövő hét, %1$s</string>
+    <string name="snooze_guess_next_weekend">Jövő hétvégén</string>
+    <string name="snooze_guess_next_month">Jövő hónapban</string>
+    <string name="snooze_guess_next_year">Jövőre</string>
+    <string name="snooze_guess_tonight">Ma késő este</string>
+    <string name="snooze_guess_this_evening">Ma este</string>
+    <string name="snooze_guess_this_afternoon">Ma délután</string>
+    <string name="snooze_guess_end_of_day">A nap végén</string>
+    <string name="snooze_guess_end_of_week">A hét végén</string>
+    <string name="snooze_guess_end_of_month">A hónap végén</string>
+    <plurals name="snooze_guess_in_minutes">
+        <item quantity="one">%1$d perc múlva</item>
+        <item quantity="other">%1$d perc múlva</item>
+    </plurals>
+    <plurals name="snooze_guess_in_hours">
+        <item quantity="one">%1$d óra múlva</item>
+        <item quantity="other">%1$d óra múlva</item>
+    </plurals>
+    <string name="snooze_guess_in_hours_minutes">%1$d ó %2$d p múlva</string>
+    <plurals name="snooze_guess_in_days">
+        <item quantity="one">%1$d nap múlva</item>
+        <item quantity="other">%1$d nap múlva</item>
+    </plurals>
+    <plurals name="snooze_guess_in_weeks">
+        <item quantity="one">%1$d hét múlva</item>
+        <item quantity="other">%1$d hét múlva</item>
+    </plurals>
+    <plurals name="snooze_guess_in_months">
+        <item quantity="one">%1$d hónap múlva</item>
+        <item quantity="other">%1$d hónap múlva</item>
+    </plurals>
+    <plurals name="snooze_guess_in_years">
+        <item quantity="one">%1$d év múlva</item>
+        <item quantity="other">%1$d év múlva</item>
+    </plurals>
 </resources>

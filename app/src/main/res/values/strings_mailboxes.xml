@@ -61,4 +61,9 @@
     <string name="swipe_delete">Delete</string>
     <!-- The mailboxes shared with the account -->
     <string name="shared_section">SHARED</string>
+    <!-- More people than a row names. %1$s: those it names, %2$d: how many more -->
+    <plurals name="row_more_people">
+        <item quantity="one">%1$s and %2$d more</item>
+        <item quantity="other">%1$s and %2$d more</item>
+    </plurals>
 </resources>

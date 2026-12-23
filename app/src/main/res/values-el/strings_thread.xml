@@ -134,4 +134,8 @@
     <string name="shows_hidden_messages">Εμφανίζει τα κρυμμένα μηνύματα</string>
     <string name="full_link">Πλήρης σύνδεσμος</string>
     <string name="event_all_day">Ολοήμερο</string>
+    <string name="copy_nimbra_link">Αντιγραφή συνδέσμου Nimbra</string>
+    <string name="link_copied">Ο σύνδεσμος αντιγράφηκε</string>
+    <string name="link_not_found">Το Nimbra δεν βρήκε αυτό το email στους λογαριασμούς σας.</string>
+    <string name="link_not_understood">Το Nimbra δεν μπορεί να ανοίξει αυτόν τον σύνδεσμο.</string>
 </resources>

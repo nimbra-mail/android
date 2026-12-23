@@ -242,4 +242,20 @@
     <string name="shared_mailbox_already_there">Den felles postboksen er der allerede.</string>
     <string name="shared_mailbox_not_microsoft">Bare en Microsoft-konto kan åpne en felles postboks på denne måten.</string>
     <string name="shared_mailbox_too_many">En konto kan åpne høyst %1$s felles postbokser.</string>
+    <string name="signature_picture">Bilde</string>
+    <string name="signature_picture_add">Legg til bilde…</string>
+    <string name="signature_picture_adding">Legger til…</string>
+    <string name="signature_picture_beside">Ved siden av teksten</string>
+    <string name="signature_picture_above">Over teksten</string>
+    <string name="signature_picture_small">Liten</string>
+    <string name="signature_picture_medium">Middels</string>
+    <string name="signature_picture_large">Stor</string>
+    <string name="signature_picture_alt">Alternativ tekst</string>
+    <string name="signature_picture_alt_placeholder">Beskriv bildet for dem som ikke kan se det</string>
+    <string name="signature_picture_footnote">En logo eller et bilde: PNG, JPEG, GIF eller WebP. Det ligger inne i hver melding, ikke som vedlegg.</string>
+    <string name="signature_picture_unreadable">Filen kunne ikke leses.</string>
+    <string name="signature_picture_too_large">Filen er over 10 MB. Velg en mindre.</string>
+    <string name="signature_picture_not_picture">Nimbra kan ikke bruke den filen. Velg et PNG-, JPEG-, GIF- eller WebP-bilde.</string>
+    <string name="signature_picture_too_detailed">Bildet er for detaljert for en signatur. En enklere logo fungerer best.</string>
+    <string name="signature_picture_not_saved">Bildet kunne ikke lagres på denne telefonen.</string>
 </resources>

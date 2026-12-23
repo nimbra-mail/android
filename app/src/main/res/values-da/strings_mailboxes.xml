@@ -49,4 +49,8 @@
     <string name="report_spam">Rapportér spam</string>
     <string name="swipe_delete">Slet</string>
     <string name="shared_section">DELTE</string>
+    <plurals name="row_more_people">
+        <item quantity="one">%1$s og %2$d mere</item>
+        <item quantity="other">%1$s og %2$d flere</item>
+    </plurals>
 </resources>

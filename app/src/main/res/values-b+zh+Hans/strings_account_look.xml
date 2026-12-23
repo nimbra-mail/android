@@ -24,4 +24,6 @@
     <string name="clear_account_mail_title">要清除此账户的邮件吗？</string>
     <string name="clear_account_mail_message">约可释放 %1$s。其邮件保留在服务器上，需要时会重新下载。账户保持登录状态。</string>
     <string name="clear_account_mail_footnote">其邮件保留在服务器上，需要时会重新下载。账户保持登录状态。</string>
+    <string name="avatar_color">头像颜色</string>
+    <string name="avatar_color_footnote">没有照片时显示在你的姓名首字母后面，你的邮件中也是如此。</string>
 </resources>
