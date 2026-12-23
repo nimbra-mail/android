@@ -37,4 +37,6 @@
     <string name="sign_in_microsoft_not_set_up">Η σύνδεση με Microsoft δεν έχει ρυθμιστεί σε αυτή την έκδοση του Nimbra.</string>
     <string name="sign_in_page_failed">Δεν ήταν δυνατό να ανοίξει η σελίδα σύνδεσης. Δοκιμάστε ξανά.</string>
     <string name="still_opening">Το Nimbra ανοίγει ακόμη. Δοκιμάστε ξανά.</string>
+    <!-- The quiet notification Android shows while a push wakes Nimbra to check (Android 10 and 11). -->
+    <string name="push_checking">Έλεγχος για νέα μηνύματα…</string>
 </resources>

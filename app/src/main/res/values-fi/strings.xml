@@ -37,4 +37,6 @@
     <string name="sign_in_microsoft_not_set_up">Microsoftilla kirjautumista ei ole määritetty tähän Nimbran versioon.</string>
     <string name="sign_in_page_failed">Kirjautumissivua ei voitu avata. Yritä uudelleen.</string>
     <string name="still_opening">Nimbra avautuu vielä. Yritä uudelleen.</string>
+    <!-- The quiet notification Android shows while a push wakes Nimbra to check (Android 10 and 11). -->
+    <string name="push_checking">Tarkistetaan uusia viestejä…</string>
 </resources>

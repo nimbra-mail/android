@@ -73,7 +73,7 @@ class EngineHost(
                     config = oauth.engineConfig,
                     dataDir = folders.data.path,
                     cacheDir = folders.cache.path,
-                    secrets = KeystoreSecretStore(folders.secrets),
+                    secrets = AppSecrets.of(context),
                 )
                 useDnsResolver(SystemDnsResolver())
                 return EngineHost(engine, oauth)

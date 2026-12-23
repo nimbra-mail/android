@@ -37,4 +37,6 @@
     <string name="sign_in_microsoft_not_set_up">Microsoft ile oturum açma, Nimbra’nın bu derlemesinde ayarlanmamış.</string>
     <string name="sign_in_page_failed">Oturum açma sayfası açılamadı. Yeniden deneyin.</string>
     <string name="still_opening">Nimbra hâlâ açılıyor. Yeniden deneyin.</string>
+    <!-- The quiet notification Android shows while a push wakes Nimbra to check (Android 10 and 11). -->
+    <string name="push_checking">Yeni posta denetleniyor…</string>
 </resources>

@@ -3,6 +3,7 @@ package com.riangle.nimbra.model
 import android.content.Context
 import com.riangle.nimbra.background.NotificationStore
 import com.riangle.nimbra.background.Notifier
+import com.riangle.nimbra.background.PushUpkeep
 import com.riangle.nimbra.background.RefreshScheduler
 import com.riangle.nimbra.background.SystemNotifier
 import com.riangle.nimbra.background.SystemRefreshScheduler
@@ -25,6 +26,8 @@ class Upkeep(
     val sleep: suspend (Long) -> Unit = { delay(it) },
     /** Whether the device has a network, and waiting for it; the tests' is always there. */
     val network: NetworkPath = NetworkPath.Always,
+    /** Push through FCM, or null when this build has none (and in the demo, previews and most tests). */
+    val push: PushUpkeep? = null,
 ) {
     /**
      * When each account's inbox was last brought up to date (the start of that refresh): a
@@ -41,6 +44,7 @@ class Upkeep(
                 store = store,
                 scheduler = if (demo) RefreshScheduler.None else SystemRefreshScheduler(context.applicationContext),
                 network = NetworkPath.live(context),
+                push = if (demo) null else PushUpkeep.live(context),
             )
         }
     }

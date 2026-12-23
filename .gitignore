@@ -10,6 +10,7 @@ captures/
 
 # Secrets and local config (OAuth client ids, the local engine switch)
 local.properties
+google-services.json
 *.keystore
 *.jks
 .env*

@@ -43,6 +43,22 @@ nimbra.microsoftClientId=00000000-0000-0000-0000-000000000000
 
 Build again after changing them. A value left empty, or of the wrong shape, keeps that button, which then says sign-in isn't set up in this build. A redirect counts only while a sign-in started in the app waits for it, and only once.
 
+### Push
+
+New mail is pushed through [Nimbra's push relay](https://github.com/nimbra-mail/push) and Firebase Cloud Messaging. The build needs the Firebase app's four public values; they are not in the repo. Put them in the gitignored `local.properties`:
+
+```properties
+nimbra.firebase.projectId=nimbra-mail
+nimbra.firebase.appId=1:123456789012:android:0123456789abcdef
+nimbra.firebase.apiKey=AIza...
+nimbra.firebase.senderId=123456789012
+nimbra.gmailTopic=projects/<pub/sub project>/topics/gmail-push
+```
+
+or drop the Firebase console's `google-services.json` (gitignored too) into `app/`: the build reads the client for `com.riangle.nimbra` from it. There is no Google Services plugin: the app starts Firebase itself (`PushTokens`), only in a build that pushes, with token auto-init off, Firebase's own start provider removed, and nothing of Firebase but Messaging (no analytics). Without the values, or with any of the wrong shape, the push service is left out of the manifest, sign-in asks for nothing push needs, and every account keeps the background check. `nimbra.gmailTopic` is the relay's Pub/Sub topic (its README); without it Gmail accounts stay on the background check while Microsoft's are pushed.
+
+The relay must have FCM turned on (`FCM_*` in its README) and the Android Google client id in `GOOGLE_CLIENT_IDS`. Registering the phone's FCM token needs the engine's `registerPushDeviceFcm`, which comes in a core release after 0.1.117: until the app is on it, `PushDeviceRegistration.supported` is false and push stays off.
+
 ### Usage counts
 
 Release builds count opens anonymously (README, "Telemetry") when they are made with the PostHog key: `NIMBRA_POSTHOG_KEY` from the environment or a Gradle property, else the line `NIMBRA_POSTHOG_KEY=phc_…` in `~/.config/nimbra/build.env`, as the iOS and Mac releases get it. Debug builds never send anything.

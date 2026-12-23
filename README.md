@@ -54,7 +54,7 @@ Nimbra for Android is early, and matches [Nimbra for iOS](https://github.com/nim
 - **Settings and themes.** Six color themes in light and dark, profile picture sources, signatures and addresses per account, and senders' pictures and your contacts, only if you want them.
 - **Tablets and foldables.** The sidebar, list and thread side by side on a tablet, two columns across a foldable's hinge, and keyboard shortcuts.
 
-Push (new mail the moment it arrives, while Nimbra is closed) comes once Nimbra's push relay speaks Firebase Cloud Messaging; until then the background check covers it.
+- **Push.** Gmail and Microsoft accounts get new mail the moment it arrives, even while Nimbra is closed, through Nimbra's push relay and Firebase Cloud Messaging, in a build made with Firebase set up ([Developing](docs/development.md#push)). The relay never sees your mail: it only wakes the phone, which fetches and notifies itself. Accounts with their own servers, and builds without Firebase, keep the background check.
 
 ## Get it
 
@@ -82,6 +82,7 @@ adb shell am start -n com.riangle.nimbra/.MainActivity --ez signedIn true
 - **Secrets sealed by the Keystore.** Sign-ins and passwords are encrypted with AES-256-GCM under a key that lives in the Android Keystore and never leaves it, and kept in the app's own storage. Mail lives in the engine's encrypted store. Neither is ever in a backup or a device transfer, in logs or in the repo.
 - **Your own resolver.** Finding an address's servers asks the system's DNS (Private DNS included), never a DNS-over-HTTPS service of ours.
 - **Sign-in pages in your browser.** Google's and Microsoft's pages open in a Custom Tab, never in a web view the app could read. The answer comes back only to a sign-in the app started, and only once.
+- **Push without your mail.** A push from Nimbra's relay carries an account's random hint and an id, never an address, a subject or a sender, and is data only, so neither Google nor the system shows anything of it: Nimbra fetches and notifies itself. Firebase is only Cloud Messaging, started by the app when push is on, with no analytics.
 - **Checked connections.** Every connection is TLS, with certificates checked against Mozilla's roots; cleartext traffic is off for the whole app.
 
 ## Telemetry

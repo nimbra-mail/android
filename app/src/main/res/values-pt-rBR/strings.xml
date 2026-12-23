@@ -37,4 +37,6 @@
     <string name="sign_in_microsoft_not_set_up">O login com a Microsoft não está configurado nesta versão do Nimbra.</string>
     <string name="sign_in_page_failed">Não foi possível abrir a página de login. Tente de novo.</string>
     <string name="still_opening">O Nimbra ainda está abrindo. Tente de novo.</string>
+    <!-- The quiet notification Android shows while a push wakes Nimbra to check (Android 10 and 11). -->
+    <string name="push_checking">Verificando e-mails…</string>
 </resources>

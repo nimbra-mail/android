@@ -106,3 +106,16 @@ class KeystoreSecretStore(private val folder: File) : SecretStore {
         const val TAG_BITS = 128
     }
 }
+
+/**
+ * The app's one [KeystoreSecretStore]: the engine's and push's secrets go through the same
+ * instance, so its lock covers them all and the Keystore key is only ever made once.
+ */
+object AppSecrets {
+    @Volatile private var store: KeystoreSecretStore? = null
+
+    /** Disk: call it off the main thread. */
+    fun of(context: android.content.Context): KeystoreSecretStore = store ?: synchronized(this) {
+        store ?: KeystoreSecretStore(EngineFolders.of(context.applicationContext).secrets).also { store = it }
+    }
+}

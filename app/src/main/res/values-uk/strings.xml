@@ -37,4 +37,6 @@
     <string name="sign_in_microsoft_not_set_up">Вхід через Microsoft не налаштовано в цій збірці Nimbra.</string>
     <string name="sign_in_page_failed">Не вдалося відкрити сторінку входу. Спробуйте ще раз.</string>
     <string name="still_opening">Nimbra ще відкривається. Спробуйте ще раз.</string>
+    <!-- The quiet notification Android shows while a push wakes Nimbra to check (Android 10 and 11). -->
+    <string name="push_checking">Перевірка пошти…</string>
 </resources>

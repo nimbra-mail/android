@@ -6,6 +6,8 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.riangle.nimbra.background.BackgroundRefresh
+import com.riangle.nimbra.background.FirebasePushTokens
+import com.riangle.nimbra.background.PushConfig
 import com.riangle.nimbra.background.SystemNotifier
 import com.riangle.nimbra.background.UsageCounts
 import kotlinx.coroutines.launch
@@ -19,6 +21,8 @@ class NimbraApplication : Application() {
         super.onCreate()
         SystemNotifier.makeChannel(this)
         BackgroundRefresh.keepPeriodic(this)
+        // Firebase is set up by the app, and only in a build that pushes (no token until push is on).
+        if (PushConfig.available) FirebasePushTokens.start(this)
         val usage = UsageCounts.live(this)
         ProcessLifecycleOwner.get().lifecycle.addObserver(
             object : DefaultLifecycleObserver {

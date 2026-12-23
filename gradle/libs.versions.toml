@@ -12,6 +12,8 @@ browser = "1.10.0"
 # The mail view's algorithmic darkening on every WebView version.
 webkit = "1.18.0"
 work = "2.12.0"
+# Push (FCM) only: no analytics, no other Firebase product.
+firebaseMessaging = "26.0.3"
 # Foldables' hinge and posture (book, tabletop) for the two-column layout.
 window = "1.5.1"
 # The engine's Kotlin bindings (UniFFI) call into libnimbra_ffi.so through JNA.
@@ -30,6 +32,7 @@ androidx-navigation-compose = { module = "androidx.navigation:navigation-compose
 androidx-browser = { module = "androidx.browser:browser", version.ref = "browser" }
 androidx-webkit = { module = "androidx.webkit:webkit", version.ref = "webkit" }
 androidx-work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
+firebase-messaging = { module = "com.google.firebase:firebase-messaging", version.ref = "firebaseMessaging" }
 androidx-window = { module = "androidx.window:window", version.ref = "window" }
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 compose-ui = { module = "androidx.compose.ui:ui" }

@@ -101,7 +101,9 @@ fun AppModel.removeAccount(id: String) {
 }
 
 internal suspend fun AppModel.removeAccountNow(id: String) {
+    stopPushBeforeRemoving(id)
     engine(id, report = true) { it.removeAccount(id) } ?: return
+    forgetPush(id)
     // Its drafts saved here are gone with it.
     savedDrafts.keys.removeAll { it.accountId == id }
     photosAsked -= id
@@ -348,4 +350,6 @@ private suspend fun AppModel.accountAdded(added: Account) {
         )
     }
     showInbox()
+    // Signed in again: its push is made anew, with what the new sign-in allows.
+    work.launch { syncPush(reenabling = setOf(added.id)) }
 }

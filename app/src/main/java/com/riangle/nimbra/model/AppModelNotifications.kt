@@ -94,12 +94,13 @@ internal suspend fun AppModel.allowNotifications() {
 }
 
 /**
- * Preferences changed (notifications, their sound, the badge), or the permission: the badge
- * and the scheduled returns follow them.
+ * Preferences changed (notifications, their sound, the badge), or the permission: the badge,
+ * the scheduled returns and push follow them.
  */
 internal suspend fun AppModel.notificationPreferencesChanged() {
     updateBadge()
     scheduleSnoozeReturns()
+    syncPush()
 }
 
 /** "Not now": 16 · Ask does not come back by itself; Settings can still turn them on. */
@@ -115,8 +116,11 @@ fun AppModel.setNotifies(on: Boolean, accountId: String) {
     val muted = _state.value.notifications.muted.let { if (on) it - accountId else it + accountId }
     upkeep.store.muted = muted
     updateNotifications { it.copy(muted = muted) }
-    // An account switched off has no returns waiting; switched on, its come back.
-    work.launch { scheduleSnoozeReturns() }
+    // An account switched off has no returns waiting, nor push; switched on, they come back.
+    work.launch {
+        scheduleSnoozeReturns()
+        syncPush()
+    }
 }
 
 // New mail

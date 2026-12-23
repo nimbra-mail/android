@@ -37,4 +37,6 @@
     <string name="sign_in_microsoft_not_set_up">이 Nimbra 빌드에는 Microsoft 로그인이 설정되어 있지 않습니다.</string>
     <string name="sign_in_page_failed">로그인 페이지를 열 수 없습니다. 다시 시도하십시오.</string>
     <string name="still_opening">Nimbra가 아직 열리는 중입니다. 다시 시도하십시오.</string>
+    <!-- The quiet notification Android shows while a push wakes Nimbra to check (Android 10 and 11). -->
+    <string name="push_checking">메일 확인 중…</string>
 </resources>

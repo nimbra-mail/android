@@ -37,4 +37,6 @@
     <string name="sign_in_microsoft_not_set_up">Die Anmeldung mit Microsoft ist in diesem Build von Nimbra nicht eingerichtet.</string>
     <string name="sign_in_page_failed">Die Anmeldeseite konnte nicht geöffnet werden. Versuch es noch einmal.</string>
     <string name="still_opening">Nimbra wird noch geöffnet. Versuch es noch einmal.</string>
+    <!-- The quiet notification Android shows while a push wakes Nimbra to check (Android 10 and 11). -->
+    <string name="push_checking">Suche nach E-Mails …</string>
 </resources>

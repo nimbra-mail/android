@@ -36,6 +36,7 @@ suspend fun AppModel.stayOnTime() {
     if (_state.value.phase != Phase.SignedIn) return
     loadNotificationSettings()
     scheduleSnoozeReturns()
+    work.launch { syncPush() }
     catchUpOutbox()
     var caughtUp = upkeep.now()
     while (currentCoroutineContext().isActive) {
@@ -96,6 +97,8 @@ suspend fun AppModel.runBackgroundRefresh(budget: Duration = BackgroundRefresh.b
         checkForNewMail(canAsk = false)
         withdrawReadNotificationsInBackground()
         catchUpOutbox()
+        // Renews what is about to end, and brings back push lost meanwhile.
+        syncPush()
     }
     val finished = withTimeoutOrNull(budget) { running.join() } != null
     updateBadge()

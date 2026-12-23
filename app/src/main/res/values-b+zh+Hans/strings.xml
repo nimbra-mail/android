@@ -37,4 +37,6 @@
     <string name="sign_in_microsoft_not_set_up">此版本的 Nimbra 未设置通过 Microsoft 登录。</string>
     <string name="sign_in_page_failed">无法打开登录页面。请重试。</string>
     <string name="still_opening">Nimbra 仍在打开。请重试。</string>
+    <!-- The quiet notification Android shows while a push wakes Nimbra to check (Android 10 and 11). -->
+    <string name="push_checking">正在收取邮件…</string>
 </resources>

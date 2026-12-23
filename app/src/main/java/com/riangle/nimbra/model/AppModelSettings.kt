@@ -49,6 +49,10 @@ internal suspend fun AppModel.updatePreference(change: (Preferences) -> Preferen
         // Images in the reader on or off: everywhere at once, no conversation kept otherwise.
         _state.update { it.copy(readerImagesFlipped = emptySet()) }
     }
+    if (changed.notifyAllFolders != before.notifyAllFolders) {
+        // Every pushed account's push is made again for the folders it now covers.
+        syncPush(renewing = _state.value.accounts.map { it.id }.toSet())
+    }
     if (changed.badgeAllFolders && !before.badgeAllFolders) {
         // Counted at once, so the badge has them before the next check for mail.
         for (account in _state.value.accounts.map { it.id }) countUnreadElsewhere(account)

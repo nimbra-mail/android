@@ -13,6 +13,9 @@ plugins {
 //   nimbra.core=local                  the engine from ../core (scripts/local-core.sh on)
 //   nimbra.googleClientId=…            Google sign-in (docs/development.md)
 //   nimbra.microsoftClientId=…         Microsoft sign-in
+//   nimbra.gmailTopic=projects/<id>/topics/gmail-push   Gmail's push topic (not a secret)
+//   nimbra.firebase.projectId=… .appId=… .apiKey=… .senderId=…   push through FCM
+//   (or app/google-services.json, gitignored too; without either, push is off)
 val local = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
 }
@@ -34,6 +37,45 @@ fun posthogKey(): String {
             ?.substringAfter('=')
     return given?.trim()?.trim('"', '\'')?.takeIf { Regex("^phc_[A-Za-z0-9]+$").matches(it) } ?: ""
 }
+
+/**
+ * The Firebase app push (FCM) runs on: from local.properties' nimbra.firebase.*, else the
+ * gitignored app/google-services.json (its first client for com.riangle.nimbra). Not secrets
+ * (they ship in the app), but kept out of the repo with the rest of a build's own setup. All
+ * four of the right shape, or none: then the build has no push and the app checks in the
+ * background, as for IMAP. No Google Services plugin: the app sets Firebase up itself.
+ */
+data class FirebaseSetup(val projectId: String, val appId: String, val apiKey: String, val senderId: String)
+
+fun firebaseSetup(): FirebaseSetup? {
+    fun prop(key: String) = local.getProperty("nimbra.firebase.$key")?.trim().orEmpty()
+    var setup = FirebaseSetup(prop("projectId"), prop("appId"), prop("apiKey"), prop("senderId"))
+    val json = file("google-services.json")
+    if (setup.projectId.isEmpty() && json.isFile) {
+        @Suppress("UNCHECKED_CAST")
+        val root = groovy.json.JsonSlurper().parse(json) as Map<String, Any?>
+        val info = root["project_info"] as? Map<String, Any?> ?: emptyMap()
+        val client = (root["client"] as? List<Map<String, Any?>>).orEmpty().firstOrNull { client ->
+            ((client["client_info"] as? Map<*, *>)?.get("android_client_info") as? Map<*, *>)?.get("package_name") == "com.riangle.nimbra"
+        }
+        setup = FirebaseSetup(
+            projectId = info["project_id"]?.toString().orEmpty(),
+            appId = (client?.get("client_info") as? Map<*, *>)?.get("mobilesdk_app_id")?.toString().orEmpty(),
+            apiKey = ((client?.get("api_key") as? List<*>)?.firstOrNull() as? Map<*, *>)?.get("current_key")?.toString().orEmpty(),
+            senderId = info["project_number"]?.toString().orEmpty(),
+        )
+    }
+    val valid = Regex("^[a-z][a-z0-9-]{4,29}$").matches(setup.projectId) &&
+        Regex("^1:[0-9]+:android:[0-9a-f]+$").matches(setup.appId) &&
+        Regex("^[A-Za-z0-9_-]{30,64}$").matches(setup.apiKey) &&
+        Regex("^[0-9]{6,20}$").matches(setup.senderId)
+    return setup.takeIf { valid }
+}
+
+val firebase = firebaseSetup()
+// Gmail's Pub/Sub topic (the relay's README): without it Gmail accounts stay on the background check.
+val gmailTopic = local.getProperty("nimbra.gmailTopic")?.trim()
+    ?.takeIf { Regex("^projects/[a-z][a-z0-9-]{4,29}/topics/gmail-push$").matches(it) } ?: ""
 
 val googleClientId = clientId("nimbra.googleClientId")
 val microsoftClientId = clientId("nimbra.microsoftClientId")
@@ -65,6 +107,13 @@ android {
         buildConfigField("String", "GOOGLE_REDIRECT_SCHEME", "\"$googleRedirectScheme\"")
         buildConfigField("String", "MICROSOFT_CLIENT_ID", "\"$microsoftClientId\"")
         manifestPlaceholders["googleRedirectScheme"] = googleRedirectScheme
+        buildConfigField("String", "FIREBASE_PROJECT_ID", "\"${firebase?.projectId.orEmpty()}\"")
+        buildConfigField("String", "FIREBASE_APP_ID", "\"${firebase?.appId.orEmpty()}\"")
+        buildConfigField("String", "FIREBASE_API_KEY", "\"${firebase?.apiKey.orEmpty()}\"")
+        buildConfigField("String", "FIREBASE_SENDER_ID", "\"${firebase?.senderId.orEmpty()}\"")
+        buildConfigField("String", "GMAIL_TOPIC", "\"$gmailTopic\"")
+        // The push service exists only in a build with Firebase set up.
+        manifestPlaceholders["pushEnabled"] = (firebase != null).toString()
     }
 
     buildTypes {
@@ -210,6 +259,8 @@ dependencies {
     implementation(libs.androidx.webkit)
     // The background refresh: new mail notifies, snoozes come back, send later goes.
     implementation(libs.androidx.work.runtime)
+    // Push: FCM's data messages wake the app to check (no analytics, auto-init off).
+    implementation(libs.firebase.messaging)
     // A foldable's hinge (book and tabletop postures) for the two-column layout.
     implementation(libs.androidx.window)
     implementation(platform(libs.compose.bom))

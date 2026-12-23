@@ -1,6 +1,7 @@
 package com.riangle.nimbra.engine
 
 import com.riangle.nimbra.BuildConfig
+import com.riangle.nimbra.background.PushConfig
 import com.riangle.nimbra.core.EngineConfig
 
 /** Google or Microsoft: the providers that sign in on their own pages. */
@@ -36,7 +37,8 @@ data class OAuthConfig(
             googleClientId = googleClientId,
             googleClientSecret = null,
             microsoftClientId = microsoftClientId,
-            push = false,
+            // Sign-ins also ask for what push needs, only in a build that can push.
+            push = PushConfig.available,
         )
 
     /** Where the provider's page sends the browser back, or null when it isn't set up. */
