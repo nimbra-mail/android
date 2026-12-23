@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Account
@@ -48,6 +49,7 @@ import com.riangle.nimbra.design.tint
 import com.riangle.nimbra.features.mailboxes.LabelMenu
 import com.riangle.nimbra.features.mailboxes.icon
 import com.riangle.nimbra.features.mailboxes.title
+import com.riangle.nimbra.features.spaces.SpaceSwitcherHost
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.LabelEdit
@@ -60,16 +62,18 @@ import com.riangle.nimbra.model.displayName
 import com.riangle.nimbra.model.everyAccountMailboxes
 import com.riangle.nimbra.model.everyCount
 import com.riangle.nimbra.model.hasLabels
+import com.riangle.nimbra.model.id
 import com.riangle.nimbra.model.inboxMailbox
 import com.riangle.nimbra.model.labels
 import com.riangle.nimbra.model.mailboxes
 import com.riangle.nimbra.model.selectAccount
 import com.riangle.nimbra.model.selectSplit
 import com.riangle.nimbra.model.setShowsEveryAccount
+import com.riangle.nimbra.model.sharedMailboxes
 import com.riangle.nimbra.model.showEveryAccountsMailboxes
 import com.riangle.nimbra.model.showMailboxes
 import com.riangle.nimbra.model.shownSpace
-import com.riangle.nimbra.features.spaces.SpaceSwitcherHost
+import com.riangle.nimbra.model.splitCategories
 
 /**
  * The kit's iPad/Sidebar (iOS: SidebarView): Mailboxes with the button that hides it
@@ -226,7 +230,7 @@ private fun LazyListScope.sections(
     if (state.hasSplitInbox(account.id)) {
         header("split") { stringResource(R.string.split_inbox_of, name) }
         inbox(null)
-        for (category in SplitCategory.entries) inbox(category)
+        for (category in state.splitCategories(account.id)) inbox(category)
         header("mailbox") { stringResource(R.string.mailbox_of, name) }
     } else {
         header("mailbox") { stringResource(R.string.mailbox_of, name) }
@@ -236,6 +240,47 @@ private fun LazyListScope.sections(
         val choice = ListChoice.Listing(ListingKey(account.id, mailbox))
         SidebarRow(mailbox.icon, mailbox.title(), { onList(choice) }, count = state.count(mailbox, account.id), isSelected = list == choice)
     }
+    labels(state, account, list, onList, onEditLabel)
+    // The mailboxes shared with it, each with its folders under its name.
+    val shared = state.sharedMailboxes(account.id)
+    if (shared.isEmpty()) return
+    header("shared") { stringResource(R.string.shared_section) }
+    for (mailbox in shared) {
+        item(key = "shared-${mailbox.group}") {
+            Text(
+                mailbox.name,
+                style = NimbraTextStyle.SubheadMedium.style,
+                color = NimbraTheme.colors.textSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp).semantics { heading() },
+            )
+        }
+        items(mailbox.roles, key = { "label-${it.id}" }) { folder ->
+            val choice = ListChoice.Listing(ListingKey(account.id, Mailbox.Label(folder.id)))
+            SidebarRow(folder.icon, folder.label.name, { onList(choice) }, count = state.count(folder, account.id), isSelected = list == choice)
+        }
+        items(mailbox.folders, key = { "label-${it.id}" }) { node ->
+            val choice = ListChoice.Listing(ListingKey(account.id, Mailbox.Label(node.id)))
+            SidebarRow(
+                title = node.own,
+                onClick = { onList(choice) },
+                count = state.count(Mailbox.Label(node.id), account.id),
+                isSelected = list == choice,
+            ) { Icon(NimbraIcon.Tag, Modifier.padding(start = (22 * node.depth).dp), tint = labelTint(node)) }
+        }
+    }
+}
+
+/** The account's own labels as a tree, each with its menu when held. */
+private fun LazyListScope.labels(
+    state: AppState,
+    account: Account,
+    list: ListChoice,
+    onList: (ListChoice) -> Unit,
+    onEditLabel: (LabelEdit) -> Unit,
+) {
+    val name = account.displayName.uppercase()
     val labels = state.labels(account.id)
     if (labels.isEmpty()) return
     // An IMAP or Microsoft account has folders, as the Mac calls them; Gmail and JMAP labels.

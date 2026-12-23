@@ -91,4 +91,6 @@
     <string name="sign_in_again_token">Fastmail stopped taking this account’s API token. Make a new one with Mail access, and Email submission so Nimbra can send.</string>
     <string name="sign_in_again_jmap_footnote">The server stopped taking this account’s password. Enter it again, or an app password or API key if your mail service makes them. It is kept in secure storage on this phone.</string>
     <string name="sign_in_again_footnote">The server stopped taking this account’s password. Enter the new one, or an app password. It is kept in secure storage on this phone.</string>
+    <!-- %1$s: the address's domain, %2$s: the server -->
+    <string name="jmap_foreign_host">The JMAP server listed for %1$s is %2$s, which belongs to another organization. Someone may be posing as your provider to get your password. Continue with that server only if your provider gave it to you.</string>
 </resources>

@@ -48,4 +48,5 @@
     <string name="row_move_to">移到…</string>
     <string name="report_spam">回報垃圾郵件</string>
     <string name="swipe_delete">刪除</string>
+    <string name="shared_section">共用</string>
 </resources>

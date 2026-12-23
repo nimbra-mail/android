@@ -87,4 +87,7 @@
     <string name="settings_account_space_header">空间</string>
     <string name="settings_account_space">空间</string>
     <string name="settings_account_space_detail">只有打开此空间时才会显示其邮件。</string>
+    <string name="spaces_menu_badge_hide">从标记中隐藏</string>
+    <string name="spaces_menu_badge_show">在标记中显示</string>
+    <string name="settings_spaces_off_badge">不计入标记</string>
 </resources>

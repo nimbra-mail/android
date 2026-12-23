@@ -90,4 +90,7 @@
     <string name="settings_account_space_header">TÉR</string>
     <string name="settings_account_space">Tér</string>
     <string name="settings_account_space_detail">A fiók levelei csak akkor látszanak, ha ez a tér nyitva van.</string>
+    <string name="spaces_menu_badge_hide">Elrejtés a jelvényről</string>
+    <string name="spaces_menu_badge_show">Megjelenítés a jelvényen</string>
+    <string name="settings_spaces_off_badge">Nincs a jelvényen</string>
 </resources>

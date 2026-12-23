@@ -48,4 +48,5 @@
     <string name="row_move_to">Áthelyezés…</string>
     <string name="report_spam">Spam bejelentése</string>
     <string name="swipe_delete">Törlés</string>
+    <string name="shared_section">MEGOSZTOTT</string>
 </resources>

@@ -1,11 +1,13 @@
 package com.riangle.nimbra.features.mailboxes
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,36 +16,36 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.animation.animateContentSize
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
@@ -61,32 +63,35 @@ import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.PullToCheckBox
 import com.riangle.nimbra.design.SectionHeader
-import com.riangle.nimbra.design.glass
 import com.riangle.nimbra.design.TabBarMeasures
-import com.riangle.nimbra.features.spaces.EmptySpaceView
-import com.riangle.nimbra.features.spaces.SpaceSwitcherGap
-import com.riangle.nimbra.features.spaces.SpaceSwitcherHeight
-import com.riangle.nimbra.model.shownSpace
+import com.riangle.nimbra.design.glass
 import com.riangle.nimbra.features.inbox.AccountActions
 import com.riangle.nimbra.features.inbox.AccountGlyph
 import com.riangle.nimbra.features.inbox.ChromeRow
-import com.riangle.nimbra.model.Appearance
+import com.riangle.nimbra.features.labels.rememberLabelFolds
+import com.riangle.nimbra.features.spaces.EmptySpaceView
+import com.riangle.nimbra.features.spaces.SpaceSwitcherGap
+import com.riangle.nimbra.features.spaces.SpaceSwitcherHeight
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.Appearance
+import com.riangle.nimbra.model.LabelEdit
+import com.riangle.nimbra.model.LabelFolds
+import com.riangle.nimbra.model.LabelTree
 import com.riangle.nimbra.model.ListingKey
+import com.riangle.nimbra.model.MailLabel
+import com.riangle.nimbra.model.SharedMailbox
 import com.riangle.nimbra.model.allInboxesUnread
 import com.riangle.nimbra.model.count
 import com.riangle.nimbra.model.displayName
 import com.riangle.nimbra.model.everyAccountMailboxes
 import com.riangle.nimbra.model.everyCount
+import com.riangle.nimbra.model.hasLabels
+import com.riangle.nimbra.model.id
 import com.riangle.nimbra.model.labelNames
 import com.riangle.nimbra.model.labels
-import com.riangle.nimbra.model.hasLabels
-import com.riangle.nimbra.model.LabelEdit
-import com.riangle.nimbra.model.LabelFolds
-import com.riangle.nimbra.model.LabelTree
-import com.riangle.nimbra.model.MailLabel
-import com.riangle.nimbra.features.labels.rememberLabelFolds
 import com.riangle.nimbra.model.mailboxes
+import com.riangle.nimbra.model.sharedMailboxes
+import com.riangle.nimbra.model.shownSpace
 
 /** What Mailboxes asks of the model. */
 class MailboxesActions(
@@ -333,6 +338,55 @@ private fun AccountSections(state: AppState, account: Account, actions: Mailboxe
                 GroupFootnote(stringResource(if (hasLabels) R.string.labels_fold_footnote else R.string.folders_fold_footnote))
             names.isNotEmpty() ->
                 GroupFootnote(stringResource(if (hasLabels) R.string.labels_hold_footnote else R.string.folders_hold_footnote))
+        }
+        val shared = state.sharedMailboxes(account.id)
+        if (shared.isNotEmpty()) {
+            SectionHeader(stringResource(R.string.shared_section), Modifier.padding(start = 4.dp, top = 10.dp))
+            for (mailbox in shared) key(mailbox.group) { SharedMailboxCard(state, account, mailbox, actions, folds) }
+        }
+    }
+}
+
+/** A shared mailbox: its name, its Inbox, Drafts, Sent… and its other folders as a tree with their folds. */
+@Composable
+private fun SharedMailboxCard(state: AppState, account: Account, mailbox: SharedMailbox, actions: MailboxesActions, folds: MutableState<String>) {
+    // Its folders fold apart from the account's own of the same name.
+    val folding = account.id + "/" + mailbox.group
+    val names = mailbox.folders.map { it.label.name }.toSet()
+    val shown = mailbox.folders.filter { !LabelFolds.isHidden(it, folding, names, folds.value) }
+    fun open(id: String) = actions.open(ListingKey(account.id, Mailbox.Label(id)))
+    Text(
+        mailbox.name,
+        style = NimbraTextStyle.SubheadMedium.style,
+        color = NimbraTheme.colors.textSecondary,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.padding(horizontal = 4.dp).semantics { heading() },
+    )
+    GroupCard(Modifier.animateContentSize()) {
+        mailbox.roles.forEachIndexed { index, folder ->
+            key(folder.id) {
+                MailboxRow(
+                    icon = folder.icon,
+                    title = folder.label.name,
+                    onClick = { open(folder.id) },
+                    count = state.count(folder, account.id),
+                    divider = index > 0,
+                )
+            }
+        }
+        shown.forEachIndexed { index, node ->
+            key(node.id) {
+                LabelTreeRow(
+                    node = node,
+                    onClick = { open(node.id) },
+                    onLongClick = null,
+                    fold = { folds.value = LabelFolds.toggled(node.label.name, folding, folds.value) },
+                    count = state.count(Mailbox.Label(node.id), account.id),
+                    isFolded = LabelFolds.isFolded(node.label.name, folding, folds.value),
+                    divider = index > 0 || mailbox.roles.isNotEmpty(),
+                )
+            }
         }
     }
 }

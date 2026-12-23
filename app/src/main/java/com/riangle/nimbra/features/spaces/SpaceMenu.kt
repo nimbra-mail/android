@@ -54,6 +54,7 @@ import com.riangle.nimbra.design.spaceColorName
 import com.riangle.nimbra.design.spaceIconName
 import com.riangle.nimbra.design.spaceInk
 import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.hideSpaceFromBadge
 import com.riangle.nimbra.model.muteSpace
 import com.riangle.nimbra.model.palette
 import com.riangle.nimbra.model.setSpaceColor
@@ -61,8 +62,8 @@ import com.riangle.nimbra.model.setSpaceIcon
 
 /**
  * A Space's menu, on a long press of its item (18 · Spaces · Space menu): Rename…, Icon ›
- * (its grid in the menu's place), the colours inline, Mute or Unmute notifications, and
- * Delete Space… (which asks first). Android's own menu, laid out as the frame.
+ * (its grid in the menu's place), the colours inline, Mute or Unmute notifications,
+ * Hide from or Show on badge, and Delete Space… (which asks first). Android's own menu, laid out as the frame.
  */
 @Composable
 fun SpaceMenu(model: AppModel, space: Space, onRename: () -> Unit, onDelete: () -> Unit, onDismiss: () -> Unit) {
@@ -114,6 +115,15 @@ private fun SpaceMenuItems(model: AppModel, space: Space, onRename: () -> Unit, 
         if (space.muted) NimbraIcon.Bell else NimbraIcon.BellOff,
         onClick = {
             model.muteSpace(space.id, !space.muted)
+            onDismiss()
+        },
+    )
+    HorizontalDivider(color = colors.borderSubtle, modifier = Modifier.padding(horizontal = 16.dp))
+    MenuItem(
+        stringResource(if (space.hiddenFromBadge) R.string.spaces_menu_badge_show else R.string.spaces_menu_badge_hide),
+        if (space.hiddenFromBadge) NimbraIcon.Eye else NimbraIcon.EyeOff,
+        onClick = {
+            model.hideSpaceFromBadge(space.id, !space.hiddenFromBadge)
             onDismiss()
         },
     )

@@ -14,9 +14,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -45,6 +47,7 @@ import com.riangle.nimbra.design.SwipeActionsRow
 import com.riangle.nimbra.design.SwipeRole
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.addresses
 import com.riangle.nimbra.model.isFastmail
 import com.riangle.nimbra.model.isListed
 import com.riangle.nimbra.model.ownerName
@@ -57,7 +60,7 @@ import kotlinx.coroutines.launch
  * first ("Main"), then its aliases. A Gmail account lists Gmail's "Send mail as" ones, changed in
  * Gmail; any other account can have addresses typed in here (New address), removed with a swipe
  * (or TalkBack's action). Each opens its own page ([AddressScreen]): how it is sent and its
- * signature.
+ * signature. Always Bcc opens from here too ([AlwaysBccScreen]).
  */
 @Composable
 fun AddressesScreen(model: AppModel, state: AppState, accountId: String, isStart: Boolean, open: (SettingsPage) -> Unit, onBack: () -> Unit) {
@@ -122,6 +125,7 @@ fun AddressesScreen(model: AppModel, state: AppState, accountId: String, isStart
                 },
             ),
         )
+        GroupCard { AlwaysBccRow(account, open) }
     }
 }
 

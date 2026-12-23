@@ -72,4 +72,5 @@
     <string name="sign_in_again_token">Fastmail n’accepte plus le jeton d’API de ce compte. Créez-en un nouveau avec l’accès à Mail, et à Email submission pour que Nimbra puisse envoyer.</string>
     <string name="sign_in_again_jmap_footnote">Le serveur n’accepte plus le mot de passe de ce compte. Saisissez-le de nouveau, ou un mot de passe d’application ou une clé d’API si votre service de messagerie en propose. Il est conservé dans le stockage sécurisé de ce téléphone.</string>
     <string name="sign_in_again_footnote">Le serveur n’accepte plus le mot de passe de ce compte. Saisissez le nouveau, ou un mot de passe d’application. Il est conservé dans le stockage sécurisé de ce téléphone.</string>
+    <string name="jmap_foreign_host">Le serveur JMAP indiqué pour %1$s est %2$s, qui appartient à une autre organisation. Quelqu’un se fait peut-être passer pour votre fournisseur afin d’obtenir votre mot de passe. Ne continuez avec ce serveur que si votre fournisseur vous l’a donné.</string>
 </resources>

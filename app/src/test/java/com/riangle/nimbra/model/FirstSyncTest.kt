@@ -118,7 +118,7 @@ class FirstSyncTest {
         assertEquals(FirstSyncService.Mail, AccountKind.IMAP.firstSyncService)
         assertEquals(FirstSyncService.Mail, AccountKind.JMAP.firstSyncService)
 
-        val state = AppState(phase = Phase.SignedIn, accounts = listOf(gmail, microsoft, imap, jmap), firstSyncing = setOf("m1", "j1"))
+        val state = AppState(phase = Phase.SignedIn, allAccounts = listOf(gmail, microsoft, imap, jmap), firstSyncing = setOf("m1", "j1"))
         assertEquals(FirstSyncService.Outlook, state.copy(accountId = "m1").firstSync)
         assertEquals(FirstSyncService.Mail, state.copy(accountId = "j1").firstSync)
         // Only the account shown's.
@@ -127,7 +127,7 @@ class FirstSyncTest {
     }
 
     @Test fun allInboxesShowsYourMailWhileAnyAccountComesDown() = runTest {
-        val state = AppState(phase = Phase.SignedIn, accounts = listOf(gmail, imap), accountId = "g1", inboxMergesAccounts = true)
+        val state = AppState(phase = Phase.SignedIn, allAccounts = listOf(gmail, imap), accountId = "g1", inboxMergesAccounts = true)
         assertNull(state.firstSync)
         assertEquals(FirstSyncService.Mail, state.copy(firstSyncing = setOf("i1")).firstSync)
 

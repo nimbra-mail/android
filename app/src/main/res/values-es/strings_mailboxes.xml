@@ -48,4 +48,5 @@
     <string name="row_move_to">Mover a…</string>
     <string name="report_spam">Marcar como spam</string>
     <string name="swipe_delete">Eliminar</string>
+    <string name="shared_section">COMPARTIDOS</string>
 </resources>

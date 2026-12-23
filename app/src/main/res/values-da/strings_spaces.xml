@@ -90,4 +90,7 @@
     <string name="settings_account_space_header">OMRÅDE</string>
     <string name="settings_account_space">Område</string>
     <string name="settings_account_space_detail">Kontoens mail vises kun, mens dette område er åbent.</string>
+    <string name="spaces_menu_badge_hide">Skjul fra kendetegn</string>
+    <string name="spaces_menu_badge_show">Vis i kendetegn</string>
+    <string name="settings_spaces_off_badge">Ikke i kendetegn</string>
 </resources>

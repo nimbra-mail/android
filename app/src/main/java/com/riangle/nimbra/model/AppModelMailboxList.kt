@@ -4,6 +4,7 @@ import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.SharedRole
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -23,10 +24,18 @@ fun AppState.mailboxes(accountId: String?, section: MailboxSection): List<Mailbo
 fun AppState.count(mailbox: Mailbox, accountId: String): Int = when (mailbox) {
     Mailbox.Snoozed -> snoozes[accountId]?.count { !it.onlyIfNoReply } ?: 0
     Mailbox.Reminders -> snoozes[accountId]?.count { it.onlyIfNoReply } ?: 0
-    else -> mailbox.countedLabel?.let { (label, isUnread) ->
-        (if (isUnread) unread[accountId]?.get(label) else totals[accountId]?.get(label))
+    else -> mailbox.countedLabels?.let { (labels, isUnread) ->
+        val counts = (if (isUnread) unread else totals)[accountId].orEmpty()
+        labels.sumOf { counts[it] ?: 0 }
     } ?: 0
 }
+
+/** The shared mailboxes' folders whose counts are asked for: every one. */
+internal fun AppState.sharedCounted(accountId: String): List<String> = sharedFolders[accountId].orEmpty().map { it.id }
+
+/** A shared mailbox's folder's count: its unread, or every thread of its Drafts, as the account's own. */
+fun AppState.count(folder: SharedFolder, accountId: String): Int =
+    (if (folder.role == SharedRole.DRAFTS) totals else unread)[accountId]?.get(folder.id) ?: 0
 
 /** When a snoozed thread or reminder comes back, in milliseconds. */
 fun AppState.wakeTime(key: ThreadKey): Long? =
@@ -65,7 +74,8 @@ internal suspend fun AppModel.loadSnoozes(accountId: String) {
  * Network.
  */
 internal suspend fun AppModel.refreshCounts(accountId: String) {
-    val labelIds = _state.value.mailboxes[accountId].orEmpty().mapNotNull { it.mailbox.countedLabel?.first }
+    val labelIds = _state.value.mailboxes[accountId].orEmpty().flatMap { it.mailbox.countedLabels?.first.orEmpty() } +
+        _state.value.sharedCounted(accountId)
     val counts = engine(accountId) { engine ->
         try {
             engine.counts(accountId, labelIds)

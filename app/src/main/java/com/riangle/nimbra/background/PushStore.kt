@@ -29,17 +29,26 @@ object PushConfig {
     /** The device is registered again at least this often (the server allows 30 registrations a day, accounts included). */
     const val DEVICE_INTERVAL_MS = 24 * 3_600_000L
 
+    /**
+     * The registrations (the device's and the accounts') this phone asks for in a day, at most:
+     * under the server's 30, so a run of failures never locks the phone out of the next ones.
+     */
+    const val DAILY_REGISTRATIONS = 24
+
+    /** A registration the server or the provider refused is tried again after this long, not at every sync. */
+    const val RETRY_MS = 3_600_000L
+
     /** An account's push is renewed once less than this is left of it (Gmail's watch and Graph's subscription last about a week). */
     const val RENEW_WINDOW_MS = 3 * 24 * 3_600_000L
 
     val gmailTopic: String? = BuildConfig.GMAIL_TOPIC.takeIf { it.isNotEmpty() }
 
     /**
-     * Whether this build can push: Firebase is set up (local.properties or google-services.json)
-     * and the engine can register an FCM token. Otherwise every account stays on the background
-     * check, as IMAP accounts always do, and sign-in asks for nothing push needs.
+     * Whether this build can push: Firebase is set up (local.properties or google-services.json).
+     * Otherwise every account stays on the background check, as IMAP accounts always do, and
+     * sign-in asks for nothing push needs.
      */
-    val available: Boolean get() = PushTokens.isSetUp && PushDeviceRegistration.supported
+    val available: Boolean get() = PushTokens.isSetUp
 }
 
 /**
@@ -121,6 +130,7 @@ class PushStore(private val preferences: SharedPreferences?, secrets: () -> Secr
             }
         }
         device = null
+        deviceFailure = null
     }
 
     /** The FCM token Firebase gave last (`onNewToken`), until it changes. */
@@ -139,9 +149,42 @@ class PushStore(private val preferences: SharedPreferences?, secrets: () -> Secr
         get() = decoded(DEVICE)
         set(value) = put(DEVICE, value?.let { json.encodeToString(DeviceRecord.serializer(), it) })
 
-    /** An account's push as kept: its hint, and its registration while it is pushed. */
+    /** The last time the server refused the device: the token and when. Cleared by one it takes. */
+    var deviceFailure: DeviceRecord?
+        get() = decoded(DEVICE_FAILURE)
+        set(value) = put(DEVICE_FAILURE, value?.let { json.encodeToString(DeviceRecord.serializer(), it) })
+
+    /**
+     * Takes one registration out of the day's ([PushConfig.DAILY_REGISTRATIONS]). False when none
+     * is left: the call waits for a sync once the oldest is a day old.
+     */
+    fun spendRegistration(now: Long): Boolean = synchronized(memory) {
+        val spent = spentRegistrations(now)
+        if (spent.size >= PushConfig.DAILY_REGISTRATIONS) return false
+        put(SPENT, (spent + now).joinToString(","))
+        true
+    }
+
+    /** One taken out that never reached the server (offline) counts for nothing. */
+    fun refundRegistration(now: Long) = synchronized(memory) {
+        val spent = spentRegistrations(now).toMutableList()
+        spent.remove(now)
+        put(SPENT, spent.joinToString(",").ifEmpty { null })
+    }
+
+    /** The times of the last day's registrations; a clock set back forgets those ahead of it. */
+    private fun spentRegistrations(now: Long): List<Long> =
+        string(SPENT)?.split(',')?.mapNotNull { it.toLongOrNull() }.orEmpty().filter { it <= now && now - it < 24 * 3_600_000L }
+
+    /**
+     * An account's push as kept: its hint, its registration while it is pushed, and when enabling
+     * or renewing it was last refused ([failedAt]).
+     */
     @Serializable
-    data class AccountPush(val hint: String, val registration: Registration? = null)
+    data class AccountPush(val hint: String, val registration: Registration? = null, val failedAt: Long? = null) {
+        /** Refused too lately to ask again. */
+        fun isWaiting(now: Long) = failedAt != null && now >= failedAt && now - failedAt < PushConfig.RETRY_MS
+    }
 
     /** `PushRegistration`, as kept. */
     @Serializable
@@ -225,6 +268,8 @@ class PushStore(private val preferences: SharedPreferences?, secrets: () -> Secr
         private const val DEVICE_SECRET = "device-secret"
         private const val TOKEN = "token"
         private const val DEVICE = "device"
+        private const val DEVICE_FAILURE = "deviceFailure"
+        private const val SPENT = "registrations"
         private const val ACCOUNT = "account."
         private val randomness = SecureRandom()
 

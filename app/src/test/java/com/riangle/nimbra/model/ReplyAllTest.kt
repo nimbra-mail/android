@@ -65,7 +65,7 @@ class ReplyAllTest {
     /** Before its messages are read nothing is known: Reply all stays offered, as before. */
     @Test fun itIsUnknownUntilTheMessagesAreRead() {
         val key = ThreadKey("i1", "t1")
-        val unread = AppState(accounts = listOf(imap), opened = mapOf(key to OpenedThread(row("t1"))))
+        val unread = AppState(allAccounts = listOf(imap), opened = mapOf(key to OpenedThread(row("t1"))))
         assertNull(unread.replyAllReachesOthers(key))
         val read = unread.copy(opened = mapOf(key to OpenedThread(row("t1"), listOf(mail(ben, to = listOf(Person("", "ana@example.org")), cc = listOf(ana))))))
         assertEquals(true, read.replyAllReachesOthers(key))

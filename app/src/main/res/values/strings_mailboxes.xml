@@ -59,4 +59,6 @@
     <string name="row_move_to">Move to…</string>
     <string name="report_spam">Report spam</string>
     <string name="swipe_delete">Delete</string>
+    <!-- The mailboxes shared with the account -->
+    <string name="shared_section">SHARED</string>
 </resources>

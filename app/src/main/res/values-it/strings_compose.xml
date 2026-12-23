@@ -112,4 +112,9 @@
     <string name="reset_to_saved_signature">Ripristina la firma salvata</string>
     <string name="draft_deleted_elsewhere">Questa bozza è stata eliminata da un altro dispositivo. Continua a scrivere per salvarla come nuova bozza.</string>
     <string name="draft_sent_elsewhere">Questo messaggio è già stato inviato da un altro dispositivo. Continua a scrivere per salvare le modifiche come nuova bozza.</string>
+    <string name="protection_no_key">Questo account non ha una chiave o un certificato su questo telefono, quindi il messaggio non è stato inviato.</string>
+    <string name="protection_missing_keys">Questo messaggio non può essere cifrato: non c’è una chiave o un certificato per %1$s.</string>
+    <string name="protection_not_for_address">La chiave o il certificato su questo telefono non è per %1$s, quindi il messaggio non è stato inviato.</string>
+    <string name="protection_expired">La chiave o il certificato di questo account è scaduto, quindi il messaggio non è stato inviato.</string>
+    <string name="key_import_unusable">Questa chiave o questo certificato non può essere usato per questo account.</string>
 </resources>

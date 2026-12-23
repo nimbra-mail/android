@@ -1,8 +1,8 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.background.MailNotification
-import com.riangle.nimbra.background.NotificationButton
 import com.riangle.nimbra.background.NoteText
+import com.riangle.nimbra.background.NotificationButton
 import com.riangle.nimbra.background.NotificationId
 import com.riangle.nimbra.background.NotificationPermission
 import com.riangle.nimbra.background.NotificationResponder
@@ -13,6 +13,7 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -96,7 +97,7 @@ class NotificationsTest {
 
         model.setNotifies(false, "g1")
         assertFalse(model.state.value.notifies("g1"))
-        assertEquals(setOf("g1"), model.upkeep.store.muted)
+        assertTrue("mute g1 true" in engine.base.calls)
         engine.changes["g1"] = NotifyEngine.news(listOf("b"))
         model.checkForNewMail(canAsk = true)
         assertEquals(1, notifier.shown.size)
@@ -303,16 +304,56 @@ class NotificationsTest {
         assertTrue(model.upkeep.store.scheduledReturns.isEmpty())
     }
 
+    @Test fun theMutesKeptOnThePhoneMoveToTheEngineOnce() = runTest {
+        val engine = NotifyEngine(FakeEngine(listOf(gmail, imap)))
+        val model = notifyingModel(engine, this)
+        val store = model.upkeep.store
+        store.keptMutes = setOf("i1", "gone")
+        model.start()
+        assertNull(store.keptMutes)
+        assertEquals(listOf("mute i1 true"), engine.base.calls.filter { it.startsWith("mute") })
+        assertFalse(model.state.value.notifies("i1"))
+        assertTrue(model.state.value.notifies("g1"))
+        // Unmuted since: never muted again from the phone's old list.
+        model.setNotifies(true, "i1")
+        model.reloadAccounts()
+        assertTrue(model.state.value.notifies("i1"))
+    }
+
+    @Test fun aMuteTheEngineCouldNotTakeWaitsForTheNextStart() = runTest {
+        val engine = NotifyEngine(FakeEngine(listOf(gmail, imap)))
+        engine.base.failing["mute"] = NimbraException.Failed("Disk full")
+        val model = notifyingModel(engine, this)
+        model.upkeep.store.keptMutes = setOf("i1")
+        model.start()
+        assertEquals(setOf("i1"), model.upkeep.store.keptMutes)
+        engine.base.failing.clear()
+        model.reloadAccounts()
+        assertNull(model.upkeep.store.keptMutes)
+        assertFalse(model.state.value.notifies("i1"))
+    }
+
+    @Test fun aRefusedMuteGoesBackAndSaysWhy() = runTest {
+        val engine = NotifyEngine(FakeEngine(listOf(gmail)))
+        val (model, _) = signedIn(engine, this)
+        engine.base.fail("mute", NimbraException.Failed("Disk full"))
+        model.setNotifies(false, "g1")
+        assertTrue(model.state.value.notifies("g1"))
+        assertNotNull(model.state.value.alert)
+    }
+
     @Test fun removingAnAccountForgetsItsNotifications() = runTest {
         val engine = NotifyEngine(FakeEngine(listOf(gmail, imap)))
         val (model, _) = signedIn(engine, this)
         val store = model.upkeep.store
         store.setCursor("c9", "i1")
-        store.muted = setOf("i1", "g1")
+        store.keptMutes = setOf("i1", "g1")
         store.scheduledReturns = setOf("acct:i1:a", "acct:g1:b")
         model.removeAccountNow("i1")
         assertNull(store.cursor("i1"))
-        assertEquals(setOf("g1"), store.muted)
+        // The other's mute is the engine's by now.
+        assertNull(store.keptMutes)
+        assertEquals(listOf("mute g1 true"), engine.base.calls.filter { it.startsWith("mute") })
         assertEquals(setOf("acct:g1:b"), store.scheduledReturns)
     }
 

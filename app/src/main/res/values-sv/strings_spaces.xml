@@ -90,4 +90,7 @@
     <string name="settings_account_space_header">OMRÅDE</string>
     <string name="settings_account_space">Område</string>
     <string name="settings_account_space_detail">Kontots e-post visas bara medan det här området är öppet.</string>
+    <string name="spaces_menu_badge_hide">Dölj från märket</string>
+    <string name="spaces_menu_badge_show">Visa i märket</string>
+    <string name="settings_spaces_off_badge">Inte i märket</string>
 </resources>

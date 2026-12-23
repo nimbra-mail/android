@@ -48,4 +48,5 @@
     <string name="row_move_to">Siirrä…</string>
     <string name="report_spam">Ilmoita roskapostiksi</string>
     <string name="swipe_delete">Poista</string>
+    <string name="shared_section">YHTEISET</string>
 </resources>

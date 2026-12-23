@@ -72,4 +72,5 @@
     <string name="sign_in_again_token">Fastmail godtar ikke lenger API-tokenet til denne kontoen. Lag et nytt med tilgang til Mail, og Email submission slik at Nimbra kan sende.</string>
     <string name="sign_in_again_jmap_footnote">Tjeneren godtar ikke lenger passordet til denne kontoen. Skriv det inn igjen, eller et app-passord eller en API-nøkkel hvis e-posttjenesten din lager det. Det lagres i sikker lagring på denne telefonen.</string>
     <string name="sign_in_again_footnote">Tjeneren godtar ikke lenger passordet til denne kontoen. Skriv inn det nye, eller et app-passord. Det lagres i sikker lagring på denne telefonen.</string>
+    <string name="jmap_foreign_host">JMAP-tjeneren som er oppgitt for %1$s, er %2$s, som tilhører en annen organisasjon. Noen kan utgi seg for å være leverandøren din for å få passordet ditt. Fortsett med den tjeneren bare hvis leverandøren din har gitt deg den.</string>
 </resources>

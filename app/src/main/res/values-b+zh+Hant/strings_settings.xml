@@ -207,4 +207,37 @@
     <string name="sound_gentle_ping">輕柔提示音</string>
     <string name="sound_subtle_chord">柔和和弦</string>
     <string name="sound_system">Android 系統聲音</string>
+    <string name="turn_off_account">停用帳號</string>
+    <string name="turn_on_account">啟用帳號</string>
+    <string name="turn_off_account_footnote">Nimbra 將停止檢查此帳號，也不再於收件匣中顯示它。其登入資訊和郵件會保留在這部手機上。</string>
+    <string name="account_off_footnote">Nimbra 沒有在檢查此帳號。其登入資訊和郵件仍在這部手機上。</string>
+    <string name="account_last_on">至少有一個帳號保持啟用</string>
+    <string name="account_still_sending">此帳號仍有郵件正在寄出。請稍後再停用一次。</string>
+    <string name="account_turned_off">已停用 %1$s。可在「設定 › 帳號」中重新啟用。</string>
+    <string name="always_bcc">一律密件副本</string>
+    <plurals name="address_count">
+        <item quantity="other">%d 個地址</item>
+    </plurals>
+    <string name="always_bcc_footnote">此帳號寄出的每封郵件（包括回覆與轉寄）都會以密件副本寄給這些地址。以逗號分隔。可在單封郵件的密件副本欄中移除。</string>
+    <string name="always_bcc_placeholder">archive@example.com</string>
+    <string name="mailbox_behaviors">郵件匣行為</string>
+    <string name="role_archive">封存</string>
+    <string name="role_server_default">伺服器預設</string>
+    <string name="role_default_folder">%1$s（預設）</string>
+    <string name="role_gmail_footnote">封存時也可以加上標籤。Gmail 保留自己的垃圾桶、垃圾郵件、寄件備份和草稿。</string>
+    <string name="role_missing_footnote">所選資料夾已不在伺服器上，因此使用預設資料夾。</string>
+    <string name="role_emptied_footnote">清空會永久刪除此資料夾中的所有郵件。</string>
+    <string name="role_trash_title">要將「%1$s」用作垃圾桶嗎？</string>
+    <string name="role_spam_title">要將「%1$s」用作垃圾郵件嗎？</string>
+    <string name="role_use_trash">用作垃圾桶</string>
+    <string name="role_use_spam">用作垃圾郵件</string>
+    <string name="shared_mailboxes">共用信箱</string>
+    <string name="shared_mailboxes_footnote">你在 Microsoft 365 中擁有完整存取權的信箱，例如 support@。</string>
+    <string name="shared_mailbox_remove">移除共用信箱</string>
+    <string name="shared_mailbox_unavailable">Microsoft 不允許你開啟 %1$s。請確認你擁有它的完整存取權，且已為它開啟 IMAP（你的管理員可以確認這兩項）。新的權限最多可能需要一小時才會生效。</string>
+    <string name="not_an_email_address">這不是電子郵件地址。</string>
+    <string name="shared_mailbox_own_address">這是此帳號本身的地址。請加入與它共用的信箱。</string>
+    <string name="shared_mailbox_already_there">此共用信箱已存在。</string>
+    <string name="shared_mailbox_not_microsoft">只有 Microsoft 帳號能以這種方式開啟共用信箱。</string>
+    <string name="shared_mailbox_too_many">一個帳號最多可以開啟 %1$s 個共用信箱。</string>
 </resources>

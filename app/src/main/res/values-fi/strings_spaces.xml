@@ -90,4 +90,7 @@
     <string name="settings_account_space_header">TILA</string>
     <string name="settings_account_space">Tila</string>
     <string name="settings_account_space_detail">Tilin viestit näkyvät vain, kun tämä tila on auki.</string>
+    <string name="spaces_menu_badge_hide">Piilota merkistä</string>
+    <string name="spaces_menu_badge_show">Näytä merkissä</string>
+    <string name="settings_spaces_off_badge">Ei merkissä</string>
 </resources>

@@ -207,4 +207,37 @@
     <string name="sound_gentle_ping">やさしいピン</string>
     <string name="sound_subtle_chord">控えめなコード</string>
     <string name="sound_system">Android のシステムサウンド</string>
+    <string name="turn_off_account">アカウントをオフにする</string>
+    <string name="turn_on_account">アカウントをオンにする</string>
+    <string name="turn_off_account_footnote">Nimbraはこのアカウントの確認をやめ、受信トレイに表示しません。サインインとメールはこのスマートフォンに残ります。</string>
+    <string name="account_off_footnote">Nimbraはこのアカウントを確認していません。サインインとメールはこのスマートフォンに残っています。</string>
+    <string name="account_last_on">少なくとも1つのアカウントはオンのままになります</string>
+    <string name="account_still_sending">このアカウントのメッセージをまだ送信中です。しばらくしてからもう一度オフにしてください。</string>
+    <string name="account_turned_off">%1$sをオフにしました。「設定 › アカウント」でもう一度オンにできます。</string>
+    <string name="always_bcc">常にBcc</string>
+    <plurals name="address_count">
+        <item quantity="other">%d件のアドレス</item>
+    </plurals>
+    <string name="always_bcc_footnote">このアカウントから送るすべてのメッセージ（返信と転送も）は、これらのアドレスにBccで届きます。カンマで区切ってください。メッセージごとにBcc欄から外せます。</string>
+    <string name="always_bcc_placeholder">archive@example.com</string>
+    <string name="mailbox_behaviors">メールボックスの動作</string>
+    <string name="role_archive">アーカイブ</string>
+    <string name="role_server_default">サーバーの既定</string>
+    <string name="role_default_folder">%1$s（既定）</string>
+    <string name="role_gmail_footnote">アーカイブ時にラベルを付けることもできます。ゴミ箱、迷惑メール、送信済み、下書きは Gmail のものが使われます。</string>
+    <string name="role_missing_footnote">選んだフォルダがサーバーにないため、既定のものが使われます。</string>
+    <string name="role_emptied_footnote">空にすると、このフォルダ内のすべてが完全に削除されます。</string>
+    <string name="role_trash_title">「%1$s」をゴミ箱として使いますか？</string>
+    <string name="role_spam_title">「%1$s」を迷惑メールとして使いますか？</string>
+    <string name="role_use_trash">ゴミ箱として使う</string>
+    <string name="role_use_spam">迷惑メールとして使う</string>
+    <string name="shared_mailboxes">共有メールボックス</string>
+    <string name="shared_mailboxes_footnote">Microsoft 365 でフル アクセス権を持つメールボックス (support@ など) です。</string>
+    <string name="shared_mailbox_remove">共有メールボックスを削除</string>
+    <string name="shared_mailbox_unavailable">Microsoft は %1$s を開くことを許可しませんでした。そのメールボックスへのフル アクセス権があり、IMAP が有効になっていることを確認してください (どちらも管理者が確認できます)。新しいアクセス許可が機能するまで最大 1 時間かかることがあります。</string>
+    <string name="not_an_email_address">それはメールアドレスではありません。</string>
+    <string name="shared_mailbox_own_address">それはこのアカウント自体のアドレスです。このアカウントと共有されているメールボックスを追加してください。</string>
+    <string name="shared_mailbox_already_there">その共有メールボックスはすでにあります。</string>
+    <string name="shared_mailbox_not_microsoft">この方法で共有メールボックスを開けるのは Microsoft アカウントだけです。</string>
+    <string name="shared_mailbox_too_many">1 つのアカウントで開ける共有メールボックスは最大 %1$s 個です。</string>
 </resources>

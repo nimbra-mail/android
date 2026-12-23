@@ -90,4 +90,7 @@
     <string name="settings_account_space_header">ΧΩΡΟΣ</string>
     <string name="settings_account_space">Χώρος</string>
     <string name="settings_account_space_detail">Τα μηνύματα του λογαριασμού εμφανίζονται μόνο όσο αυτός ο χώρος είναι ανοιχτός.</string>
+    <string name="spaces_menu_badge_hide">Απόκρυψη από το σήμα</string>
+    <string name="spaces_menu_badge_show">Εμφάνιση στο σήμα</string>
+    <string name="settings_spaces_off_badge">Εκτός σήματος</string>
 </resources>

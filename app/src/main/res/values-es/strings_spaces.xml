@@ -93,4 +93,7 @@
     <string name="settings_account_space_header">ESPACIO</string>
     <string name="settings_account_space">Espacio</string>
     <string name="settings_account_space_detail">Su correo solo se muestra mientras este espacio está abierto.</string>
+    <string name="spaces_menu_badge_hide">Ocultar del globo</string>
+    <string name="spaces_menu_badge_show">Mostrar en el globo</string>
+    <string name="settings_spaces_off_badge">Fuera del globo</string>
 </resources>

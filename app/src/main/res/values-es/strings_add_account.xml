@@ -72,4 +72,5 @@
     <string name="sign_in_again_token">Fastmail dejó de aceptar el token de API de esta cuenta. Crea uno nuevo con acceso a Mail y a Email submission para que Nimbra pueda enviar.</string>
     <string name="sign_in_again_jmap_footnote">El servidor dejó de aceptar la contraseña de esta cuenta. Vuelve a escribirla, o una contraseña de aplicación o una clave de API si tu servicio de correo las ofrece. Se guarda en el almacenamiento seguro de este teléfono.</string>
     <string name="sign_in_again_footnote">El servidor dejó de aceptar la contraseña de esta cuenta. Escribe la nueva o una contraseña de aplicación. Se guarda en el almacenamiento seguro de este teléfono.</string>
+    <string name="jmap_foreign_host">El servidor JMAP indicado para %1$s es %2$s, que pertenece a otra organización. Puede que alguien se esté haciendo pasar por tu proveedor para obtener tu contraseña. Continúa con ese servidor solo si te lo dio tu proveedor.</string>
 </resources>

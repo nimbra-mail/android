@@ -92,6 +92,50 @@ class JmapTest {
         assertTrue(added.isFastmail)
     }
 
+    @Test fun anotherOrganizationsServerIsAskedAboutBeforeThePasswordGoes() = runTest {
+        val engine = FakeEngine()
+        engine.jmap = JmapDiscovery("https://mail.other.net/jmap", fastmail = false, foreignHost = "mail.other.net")
+        val app = Fixture.app(engine, this)
+        app.start()
+        val setup = Fixture.setup()
+        setup.email = "Ana@example.org"
+        setup.password = "pass word"
+        setup.submit(app)
+
+        assertFalse(setup.isDone)
+        assertNull(engine.token)
+        val offer = setup.confirming!!
+        assertEquals(Words.Resource(R.string.jmap_foreign_host, listOf("example.org", "mail.other.net")), offer.message)
+        // "Not now", then Sign in again: asked again.
+        setup.confirming = null
+        setup.submit(app)
+        assertNull(engine.token)
+        assertEquals(offer, setup.confirming)
+
+        setup.useCertificateName(offer, app)
+        assertTrue(setup.isDone)
+        assertEquals("pass word", engine.token)
+        assertTrue("addJmapPassword Ana@example.org https://mail.other.net/jmap" in engine.calls)
+    }
+
+    @Test fun aYesToAnotherServerIsForItsAddressOnly() = runTest {
+        val engine = FakeEngine()
+        engine.jmap = JmapDiscovery("https://mail.other.net/jmap", fastmail = false, foreignHost = "mail.other.net")
+        engine.fail("addJmapPasswordAccount", NimbraException.Invalid("Check the password."))
+        val app = Fixture.app(engine, this)
+        app.start()
+        val setup = Fixture.setup()
+        setup.email = "ana@example.org"
+        setup.password = "wrong"
+        setup.submit(app)
+        setup.useCertificateName(setup.confirming!!, app)
+        assertFalse(setup.isDone)
+        setup.email = "ben@third.example"
+        setup.submit(app)
+        assertEquals("third.example", setup.confirming?.asked)
+        assertEquals(1, engine.calls.count { it.startsWith("addJmapPassword") })
+    }
+
     @Test fun anotherJmapServerSignsInWithThePasswordAsTyped() = runTest {
         val engine = FakeEngine()
         engine.jmap = JmapDiscovery("https://mail.example.org/.well-known/jmap", fastmail = false)

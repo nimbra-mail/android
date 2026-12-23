@@ -72,4 +72,5 @@
     <string name="sign_in_again_token">Fastmail nu mai acceptă tokenul API al acestui cont. Creați unul nou cu acces Mail, plus Email submission pentru ca Nimbra să poată trimite.</string>
     <string name="sign_in_again_jmap_footnote">Serverul nu mai acceptă parola acestui cont. Introduceți-o din nou sau o parolă de aplicație ori o cheie API, dacă serviciul de e-mail le oferă. Este păstrată în spațiul de stocare securizat de pe acest telefon.</string>
     <string name="sign_in_again_footnote">Serverul nu mai acceptă parola acestui cont. Introduceți-o pe cea nouă sau o parolă de aplicație. Este păstrată în spațiul de stocare securizat de pe acest telefon.</string>
+    <string name="jmap_foreign_host">Serverul JMAP indicat pentru %1$s este %2$s, care aparține altei organizații. Poate cineva se dă drept furnizorul dumneavoastră ca să vă afle parola. Continuați cu acest server doar dacă vi l-a dat furnizorul dumneavoastră.</string>
 </resources>

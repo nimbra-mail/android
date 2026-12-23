@@ -72,4 +72,5 @@
     <string name="sign_in_again_token">Fastmail non accetta più il token API di questo account. Creane uno nuovo con accesso a Mail e a Email submission, così Nimbra può inviare.</string>
     <string name="sign_in_again_jmap_footnote">Il server non accetta più la password di questo account. Inseriscila di nuovo, oppure una password per le app o una chiave API se il tuo servizio di posta le fornisce. Viene salvata nell’archivio sicuro di questo telefono.</string>
     <string name="sign_in_again_footnote">Il server non accetta più la password di questo account. Inserisci quella nuova, oppure una password per le app. Viene salvata nell’archivio sicuro di questo telefono.</string>
+    <string name="jmap_foreign_host">Il server JMAP indicato per %1$s è %2$s, che appartiene a un’altra organizzazione. Qualcuno potrebbe fingersi il tuo provider per ottenere la tua password. Continua con quel server solo se te l’ha dato il tuo provider.</string>
 </resources>

@@ -72,4 +72,5 @@
     <string name="sign_in_again_token">Fastmail이 이 계정의 API 토큰을 더 이상 받아들이지 않습니다. 메일 접근 권한과, Nimbra가 보낼 수 있도록 이메일 제출 권한이 있는 새 토큰을 만드십시오.</string>
     <string name="sign_in_again_jmap_footnote">서버가 이 계정의 암호를 더 이상 받아들이지 않습니다. 암호를 다시 입력하거나, 메일 서비스에서 앱 암호나 API 키를 제공한다면 그것을 입력하십시오. 이 휴대전화의 보안 저장소에 보관됩니다.</string>
     <string name="sign_in_again_footnote">서버가 이 계정의 암호를 더 이상 받아들이지 않습니다. 새 암호나 앱 암호를 입력하십시오. 이 휴대전화의 보안 저장소에 보관됩니다.</string>
+    <string name="jmap_foreign_host">%1$s의 JMAP 서버로 안내된 %2$s은(는) 다른 조직의 서버입니다. 누군가 비밀번호를 얻으려고 제공업체를 사칭하고 있을 수 있습니다. 제공업체가 알려 준 서버일 때만 그 서버로 계속하세요.</string>
 </resources>

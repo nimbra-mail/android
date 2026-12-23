@@ -112,4 +112,9 @@
     <string name="reset_to_saved_signature">Rétablir la signature enregistrée</string>
     <string name="draft_deleted_elsewhere">Ce brouillon a été supprimé depuis un autre appareil. Continuez à écrire pour l’enregistrer comme nouveau brouillon.</string>
     <string name="draft_sent_elsewhere">Ce message a déjà été envoyé depuis un autre appareil. Continuez à écrire pour enregistrer vos modifications comme nouveau brouillon.</string>
+    <string name="protection_no_key">Ce compte n’a ni clé ni certificat sur ce téléphone : le message n’a donc pas été envoyé.</string>
+    <string name="protection_missing_keys">Ce message ne peut pas être chiffré : il n’y a ni clé ni certificat pour %1$s.</string>
+    <string name="protection_not_for_address">La clé ou le certificat de ce téléphone n’est pas pour %1$s : le message n’a donc pas été envoyé.</string>
+    <string name="protection_expired">La clé ou le certificat de ce compte a expiré : le message n’a donc pas été envoyé.</string>
+    <string name="key_import_unusable">Cette clé ou ce certificat ne peut pas être utilisé pour ce compte.</string>
 </resources>

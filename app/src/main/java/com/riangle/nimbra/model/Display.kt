@@ -34,14 +34,26 @@ val Account.ownerName: String
     get() = email.substringBefore('@').split('.', '-', '_').filter { it.isNotEmpty() }
         .joinToString(" ") { word -> word.lowercase().replaceFirstChar { it.titlecase() } }
 
-/** Gmail's label for the category, whose unread count the chip shows. */
+/** The Split Inbox's categories. The engine still names Social, but lists its mail (and Forums') in Updates. */
+val SPLIT_CATEGORIES = listOf(SplitCategory.PRIMARY, SplitCategory.UPDATES, SplitCategory.PROMOTIONS)
+
+/** Gmail's label for the category, which also names it where the place is kept. */
 val SplitCategory.labelId: String
     get() = when (this) {
         SplitCategory.PRIMARY -> "CATEGORY_PERSONAL"
-        SplitCategory.UPDATES -> "CATEGORY_UPDATES"
+        SplitCategory.UPDATES, SplitCategory.SOCIAL -> "CATEGORY_UPDATES"
         SplitCategory.PROMOTIONS -> "CATEGORY_PROMOTIONS"
-        SplitCategory.SOCIAL -> "CATEGORY_SOCIAL"
     }
+
+/** Gmail's labels in the category, whose unread counts together are the chip's. */
+val SplitCategory.labelIds: List<String>
+    get() = when (this) {
+        SplitCategory.UPDATES, SplitCategory.SOCIAL -> listOf(labelId, "CATEGORY_FORUMS", "CATEGORY_SOCIAL")
+        else -> listOf(labelId)
+    }
+
+/** The category a kept place names; null for one that is no longer one (Social): the whole inbox. */
+fun splitCategory(labelId: String): SplitCategory? = SPLIT_CATEGORIES.firstOrNull { it.labelId == labelId }
 
 /** The inbox, or one of its categories. */
 fun inboxMailbox(split: SplitCategory?): Mailbox = split?.let { Mailbox.Split(it) } ?: Mailbox.Inbox

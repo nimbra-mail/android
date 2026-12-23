@@ -53,9 +53,9 @@ data class Swipes(val right: SwipeChoice, val left: SwipeChoice, val leftFull: S
      * The buttons a row in [mailbox] shows, swiped right ([towardsRight]) or left: Done where
      * it takes the thread out (an inbox) or back in (Done, Spam, Trash) and nowhere else;
      * Snooze in an inbox only; Trash as Delete forever in Trash; Read and Star as what they
-     * would change the thread to.
+     * would change the thread to. [canSnooze]: not for a shared mailbox's mail.
      */
-    fun buttons(towardsRight: Boolean, mailbox: Mailbox, isUnread: Boolean, isStarred: Boolean): List<SwipeButtonKind> =
+    fun buttons(towardsRight: Boolean, mailbox: Mailbox, isUnread: Boolean, isStarred: Boolean, canSnooze: Boolean = true): List<SwipeButtonKind> =
         (if (towardsRight) rightChoices else leftChoices).mapNotNull { choice ->
             when (choice) {
                 SwipeChoice.None -> null
@@ -64,7 +64,7 @@ data class Swipes(val right: SwipeChoice, val left: SwipeChoice, val leftFull: S
                     mailbox.restoringAction != null -> SwipeButtonKind.MoveToInbox
                     else -> null
                 }
-                SwipeChoice.Snooze -> if (mailbox.isInboxLike) SwipeButtonKind.Snooze else null
+                SwipeChoice.Snooze -> if (mailbox.isInboxLike && canSnooze) SwipeButtonKind.Snooze else null
                 SwipeChoice.Trash -> if (mailbox == Mailbox.Trash) SwipeButtonKind.DeleteForever else SwipeButtonKind.Trash
                 SwipeChoice.Read -> if (isUnread) SwipeButtonKind.Read else SwipeButtonKind.Unread
                 SwipeChoice.Star -> if (isStarred) SwipeButtonKind.Unstar else SwipeButtonKind.Star

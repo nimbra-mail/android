@@ -120,8 +120,8 @@ fun ImapSetupScreen(
     var showsPassword by remember { mutableStateOf(false) }
     // The field to focus once the form is back from the signing-in page (laid out again).
     var focusNext by remember { mutableStateOf<FocusRequester?>(null) }
-    val accounts by remember(model) { model.state.map { state -> state.accounts.map { it.email.lowercase() } } }
-        .collectAsStateWithLifecycle(model.state.value.accounts.map { it.email.lowercase() })
+    val accounts by remember(model) { model.state.map { state -> state.allAccounts.map { it.email.lowercase() } } }
+        .collectAsStateWithLifecycle(model.state.value.allAccounts.map { it.email.lowercase() })
     val address = setup.email.trim()
     val isListed = address.lowercase() in accounts
     // Whether the address was listed already when Sign in was tapped (so being listed says nothing).

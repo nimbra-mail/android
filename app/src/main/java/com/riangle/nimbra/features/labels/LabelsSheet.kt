@@ -36,19 +36,21 @@ import com.riangle.nimbra.features.mailboxes.MailboxRow
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.BulkAction
-import com.riangle.nimbra.model.endSelecting
-import com.riangle.nimbra.model.restoringAction
-import com.riangle.nimbra.model.runBulk
 import com.riangle.nimbra.model.LabelEdit
 import com.riangle.nimbra.model.LabelRequest
 import com.riangle.nimbra.model.displayName
+import com.riangle.nimbra.model.endSelecting
 import com.riangle.nimbra.model.hasLabels
 import com.riangle.nimbra.model.isInboxLike
 import com.riangle.nimbra.model.labelIds
 import com.riangle.nimbra.model.labels
+import com.riangle.nimbra.model.labelsFor
 import com.riangle.nimbra.model.moveToLabel
-import com.riangle.nimbra.model.source
+import com.riangle.nimbra.model.restoringAction
+import com.riangle.nimbra.model.runBulk
+import com.riangle.nimbra.model.sharedGroup
 import com.riangle.nimbra.model.shownSubject
+import com.riangle.nimbra.model.source
 import com.riangle.nimbra.model.toggleLabelOn
 import kotlinx.coroutines.launch
 
@@ -65,6 +67,9 @@ import kotlinx.coroutines.launch
  * tap puts the label on all of them (or takes it off all) as one job (AppModelBulkActions);
  * Move to moves them all, and offers Inbox from Done, Spam and Trash (the way back the engine
  * has for many).
+ *
+ * A shared mailbox's thread has only that mailbox's folders to go in, and no new one: mail does
+ * not move between it and the account's own.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,7 +85,8 @@ fun LabelsSheet(
     val scope = rememberCoroutineScope()
     var labelEdit by remember { mutableStateOf<LabelEdit?>(null) }
     val key = request.thread
-    val labels = state.labels(key.accountId)
+    val labels = state.labelsFor(key)
+    val shared = state.sharedGroup(key)
     // The labels every thread asked about has.
     val applied = request.threads.drop(1).fold(state.labelIds(key)) { all, thread -> all intersect state.labelIds(thread) }
     val account = state.account(key.accountId)
@@ -157,7 +163,7 @@ fun LabelsSheet(
                             tint = labelTint(label),
                             isChecked = !isMove && label.id in applied,
                             check = NimbraIcon.Done,
-                            divider = showsInbox || label.index > 0,
+                            divider = showsInbox || label != labels.first(),
                         )
                     }
                 }
@@ -169,7 +175,7 @@ fun LabelsSheet(
                     modifier = Modifier.padding(horizontal = 4.dp),
                 )
             }
-            GroupCard {
+            if (shared == null) GroupCard {
                 MailboxRow(
                     icon = NimbraIcon.Plus,
                     title = stringResource(if (hasLabels) R.string.new_label else R.string.new_folder),
@@ -180,7 +186,7 @@ fun LabelsSheet(
                     titleColor = colors.accent,
                 )
             }
-            Text(
+            if (shared == null) Text(
                 stringResource(if (hasLabels) R.string.labels_belong_to else R.string.folders_belong_to, account?.displayName.orEmpty()),
                 style = NimbraTextStyle.Footnote.style,
                 color = colors.textTertiary,

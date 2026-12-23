@@ -26,18 +26,18 @@ val Mailbox.restoringAction: ThreadAction?
     }
 
 /**
- * The label id whose counts the row shows, and whether it shows the unread threads or all
+ * The label ids whose counts the row adds up, and whether it shows the unread threads or all
  * of them (Drafts), as the Mac does. Null: no count (Trash, Sent, All Mail).
  */
-val Mailbox.countedLabel: Pair<String, Boolean>?
+val Mailbox.countedLabels: Pair<List<String>, Boolean>?
     get() = when (this) {
-        Mailbox.Inbox -> "INBOX" to true
-        is Mailbox.Split -> category.labelId to true
-        Mailbox.Important -> "IMPORTANT" to true
+        Mailbox.Inbox -> listOf("INBOX") to true
+        is Mailbox.Split -> category.labelIds to true
+        Mailbox.Important -> listOf("IMPORTANT") to true
         // Spam's unread, so a real message caught as spam is seen, as on the Mac.
-        Mailbox.Spam -> "SPAM" to true
-        Mailbox.Drafts -> "DRAFT" to false
-        is Mailbox.Label -> id to true
+        Mailbox.Spam -> listOf("SPAM") to true
+        Mailbox.Drafts -> listOf("DRAFT") to false
+        is Mailbox.Label -> listOf(id) to true
         else -> null
     }
 
@@ -66,7 +66,9 @@ val Mailbox.routeId: String
 fun mailboxOf(routeId: String): Mailbox? = when {
     routeId.startsWith("label:") -> Mailbox.Label(routeId.removePrefix("label:"))
     routeId.startsWith("split:") ->
-        SplitCategory.entries.firstOrNull { it.name.lowercase() == routeId.removePrefix("split:") }?.let { Mailbox.Split(it) }
+        // A route kept from before Social's mail went to Updates opens Updates.
+        SplitCategory.entries.firstOrNull { it.name.lowercase() == routeId.removePrefix("split:") }
+            ?.let { Mailbox.Split(if (it == SplitCategory.SOCIAL) SplitCategory.UPDATES else it) }
     else -> listOf(
         Mailbox.Inbox, Mailbox.Starred, Mailbox.Important, Mailbox.Snoozed, Mailbox.Reminders, Mailbox.Drafts,
         Mailbox.Sent, Mailbox.Done, Mailbox.AllMail, Mailbox.Spam, Mailbox.Trash,

@@ -25,9 +25,9 @@ class SpacesEngine(val inner: MailEngine, var keeper: SampleSpaces = SampleSpace
 
     override fun activeSpace(): String = keeper.active()
 
-    override fun spaceAccounts(): List<String> = keeper.listed(inner.accounts()).map { it.id }
+    override fun spaceAccounts(): List<String> = keeper.listed(inner.accounts().filter { !it.off }).map { it.id }
 
-    override fun spaceDefaultAccount(): String? = keeper.defaultAccount(inner.accounts())
+    override fun spaceDefaultAccount(): String? = keeper.defaultAccount(inner.accounts().filter { !it.off })
 
     override fun addSpace(firstName: String, name: String, icon: String?, color: String?): String =
         keeper.add(firstName, name, icon, color, palette, inner.accounts().map { it.id })
@@ -44,6 +44,8 @@ class SpacesEngine(val inner: MailEngine, var keeper: SampleSpaces = SampleSpace
     override fun switchSpace(spaceId: String) = keeper.switch(spaceId)
 
     override fun muteSpace(spaceId: String, muted: Boolean) = keeper.mute(spaceId, muted)
+
+    override fun hideSpaceFromBadge(spaceId: String, hidden: Boolean) = keeper.hideFromBadge(spaceId, hidden)
 
     override fun reviewSettingsBackup(bytes: ByteArray): BackupReview =
         BackupReview(accounts = emptyList(), added = emptyList(), missing = emptyList(), spaces = imported?.spaces()?.size?.toUInt() ?: 0u)

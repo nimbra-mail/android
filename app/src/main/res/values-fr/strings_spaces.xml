@@ -93,4 +93,7 @@
     <string name="settings_account_space_header">ESPACE</string>
     <string name="settings_account_space">Espace</string>
     <string name="settings_account_space_detail">Ses messages ne s’affichent que lorsque cet espace est ouvert.</string>
+    <string name="spaces_menu_badge_hide">Masquer de la pastille</string>
+    <string name="spaces_menu_badge_show">Afficher dans la pastille</string>
+    <string name="settings_spaces_off_badge">Hors de la pastille</string>
 </resources>

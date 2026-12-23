@@ -226,15 +226,19 @@ private fun Point(icon: NimbraIcon, title: String, detail: String, divider: Bool
     }
 }
 
-/** "2 accounts", "No accounts", with " · Muted" for a muted Space. */
+/** "2 accounts", "No accounts", with " · Muted" for a muted Space and " · Not on badge" for one the badge leaves out. */
 @Composable
-private fun spaceSummary(count: Int, muted: Boolean): String {
+private fun spaceSummary(count: Int, space: Space): String {
     val accounts = if (count == 0) {
         stringResource(R.string.settings_spaces_no_accounts)
     } else {
         pluralStringResource(R.plurals.settings_spaces_count, count, count)
     }
-    return if (muted) stringResource(R.string.settings_spaces_count_muted, accounts, stringResource(R.string.settings_spaces_muted)) else accounts
+    val marks = listOfNotNull(
+        R.string.settings_spaces_muted.takeIf { space.muted },
+        R.string.settings_spaces_off_badge.takeIf { space.hiddenFromBadge },
+    )
+    return marks.fold(accounts) { said, mark -> stringResource(R.string.settings_spaces_count_muted, said, stringResource(mark)) }
 }
 
 /** A Space's card: its chip, name and summary, Edit (the pencil), then its accounts. */
@@ -251,7 +255,7 @@ private fun SpaceCard(state: AppState, space: Space, onEdit: () -> Unit) {
             SpaceChip(space)
             Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
                 Text(space.name, style = NimbraTextStyle.BodyMedium.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(spaceSummary(accounts.size, space.muted), style = NimbraTextStyle.Footnote.style, color = colors.textTertiary)
+                Text(spaceSummary(accounts.size, space), style = NimbraTextStyle.Footnote.style, color = colors.textTertiary)
             }
             GlassIconButton(NimbraIcon.Pencil, stringResource(R.string.spaces_edit_title), onEdit, tint = colors.textSecondary)
         }
@@ -455,7 +459,7 @@ private fun SpaceOrder(
                                     SpaceChip(space)
                                     Column(Modifier.weight(1f)) {
                                         Text(space.name, style = NimbraTextStyle.BodyMedium.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                        Text(spaceSummary(state.accountsIn(space.id).size, space.muted), style = NimbraTextStyle.Footnote.style, color = colors.textTertiary)
+                                        Text(spaceSummary(state.accountsIn(space.id).size, space), style = NimbraTextStyle.Footnote.style, color = colors.textTertiary)
                                     }
                                     GlassIconButton(NimbraIcon.Trash, delete, { onDelete(space.id) }, tint = colors.accentRose)
                                 } else {

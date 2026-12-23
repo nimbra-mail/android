@@ -379,7 +379,7 @@ internal fun AppState.listingsOf(key: ThreadKey): List<ListingKey> =
     listings.filter { (listing, value) -> value.threads.any { it.isThread(key, listing) } }.map { it.key }
 
 /** Whether the thread is listed in an inbox (its account's, a split category, or every account's). */
-fun AppState.isListedInInbox(key: ThreadKey): Boolean = listingsOf(key).any { it.mailbox.isInbox }
+fun AppState.isListedInInbox(key: ThreadKey): Boolean = listingsOf(key).any { actsAs(it).isInbox }
 
 private val Mailbox.isInbox: Boolean get() = this is Mailbox.Split || this == Mailbox.Inbox
 
@@ -387,10 +387,14 @@ private val Mailbox.isInbox: Boolean get() = this is Mailbox.Split || this == Ma
  * Which messages a thread shows where it is open: in Trash only those in Trash, in Spam only
  * those in Spam, anywhere else neither ([OpenedThread.arranged]).
  */
-fun AppState.bin(openedIn: ThreadKey): MessageBin? = when (outsideInbox(openedIn)) {
-    Mailbox.Trash -> MessageBin.TRASH
-    Mailbox.Spam -> MessageBin.SPAM
-    else -> null
+fun AppState.bin(openedIn: ThreadKey): MessageBin? {
+    // None of a shared mailbox's messages is binned, in its own Trash and Spam either.
+    if (sharedGroup(openedIn) != null) return null
+    return when (outsideInbox(openedIn)) {
+        Mailbox.Trash -> MessageBin.TRASH
+        Mailbox.Spam -> MessageBin.SPAM
+        else -> null
+    }
 }
 
 /**
@@ -398,7 +402,7 @@ fun AppState.bin(openedIn: ThreadKey): MessageBin? = when (outsideInbox(openedIn
  * where Move to Inbox applies. Null when it is in an inbox.
  */
 fun AppState.outsideInbox(key: ThreadKey): Mailbox? {
-    val boxes = listingsOf(key).map { it.mailbox }
+    val boxes = listingsOf(key).map(::actsAs)
     if (boxes.any { it.isInbox }) return null
     return boxes.firstOrNull { it != Mailbox.Starred && it != Mailbox.Important }
 }
@@ -418,7 +422,7 @@ suspend fun AppModel.moveToInbox(key: ThreadKey): Removal? {
     }
     val leaves = from.takeIf { it == Mailbox.Trash || it == Mailbox.Spam || it == Mailbox.Done }
     val places = state.listings.mapNotNull { (listing, value) ->
-        if (listing.accountId != key.accountId || listing.mailbox != leaves) return@mapNotNull null
+        if (listing.accountId != key.accountId || state.actsAs(listing) != leaves) return@mapNotNull null
         val index = value.threads.indexOfFirst { it.isThread(key, listing) }
         if (index < 0) null else Removal.Place(listing, index, value.threads[index])
     }

@@ -87,4 +87,7 @@
     <string name="settings_account_space_header">스페이스</string>
     <string name="settings_account_space">스페이스</string>
     <string name="settings_account_space_detail">이 스페이스가 열려 있을 때만 메일이 표시됩니다.</string>
+    <string name="spaces_menu_badge_hide">배지에서 숨기기</string>
+    <string name="spaces_menu_badge_show">배지에 표시</string>
+    <string name="settings_spaces_off_badge">배지에서 제외됨</string>
 </resources>

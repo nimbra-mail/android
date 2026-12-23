@@ -72,4 +72,5 @@
     <string name="sign_in_again_token">Fastmail akzeptiert das API-Token dieses Kontos nicht mehr. Erstelle ein neues mit Zugriff auf Mail und auf Email submission, damit Nimbra senden kann.</string>
     <string name="sign_in_again_jmap_footnote">Der Server akzeptiert das Passwort dieses Kontos nicht mehr. Gib es erneut ein, oder ein App-Passwort oder einen API-Schlüssel, falls dein Mailanbieter welche anbietet. Es wird im sicheren Speicher auf diesem Smartphone gespeichert.</string>
     <string name="sign_in_again_footnote">Der Server akzeptiert das Passwort dieses Kontos nicht mehr. Gib das neue ein oder ein App-Passwort. Es wird im sicheren Speicher auf diesem Smartphone gespeichert.</string>
+    <string name="jmap_foreign_host">Der für %1$s angegebene JMAP-Server ist %2$s, der zu einer anderen Organisation gehört. Vielleicht gibt sich jemand als dein Anbieter aus, um an dein Passwort zu kommen. Fahre mit diesem Server nur fort, wenn dein Anbieter ihn dir genannt hat.</string>
 </resources>

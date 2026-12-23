@@ -74,7 +74,7 @@ class MailboxesTest {
 
     @Test fun sectionsFollowTheEnginesOrder() = runTest {
         val state = started(FakeEngine(listOf(gmail)), this).state.value
-        assertEquals(listOf(Mailbox.Inbox) + SplitCategory.entries.map { Mailbox.Split(it) }, state.mailboxes("g1", MailboxSection.SPLIT).map { it.mailbox })
+        assertEquals(listOf(Mailbox.Inbox) + SPLIT_CATEGORIES.map { Mailbox.Split(it) }, state.mailboxes("g1", MailboxSection.SPLIT).map { it.mailbox })
         assertEquals(listOf(Mailbox.Starred), state.mailboxes("g1", MailboxSection.MAILBOXES).map { it.mailbox })
         assertEquals(mapOf("L1" to "Travel"), state.labelNames("g1"))
     }
@@ -270,7 +270,7 @@ class MailboxesTest {
         val all = listOf(
             Mailbox.Inbox, Mailbox.Starred, Mailbox.Important, Mailbox.Snoozed, Mailbox.Reminders, Mailbox.Drafts,
             Mailbox.Sent, Mailbox.Done, Mailbox.AllMail, Mailbox.Spam, Mailbox.Trash, Mailbox.Label("Label_a:b"),
-        ) + SplitCategory.entries.map { Mailbox.Split(it) }
+        ) + SPLIT_CATEGORIES.map { Mailbox.Split(it) }
         for (mailbox in all) assertEquals(mailbox, mailboxOf(mailbox.routeId))
         assertNull(mailboxOf("nowhere"))
     }

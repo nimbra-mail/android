@@ -88,7 +88,7 @@ class PhoneSettingsBackupTest {
             Json.parseToJsonElement(
                 """{"appearance":"Dark","themeColors":"nord","inboxType":"starred-first","inboxZero":"classic","accountColors":true,
                 "swipes":{"right":"star","left":"read","leftFull":"none"},"contacts":true,"usageCounts":false,
-                "notificationButtons":["read","trash"],"notificationSound":"chord","notifies":{"ana@example.org":false,"ana@gmail.com":true}}""",
+                "notificationButtons":["read","trash"],"notificationSound":"chord"}""",
             ),
             app["android"],
         )
@@ -116,8 +116,6 @@ class PhoneSettingsBackupTest {
         assertEquals(listOf(NotificationButton.MarkRead, NotificationButton.Trash), state.notifications.buttons)
         assertEquals(NotificationSound.Chord, state.notifications.sound)
         assertEquals(NotificationSound.Chord, to.store.sound)
-        assertEquals(setOf(imap.id), state.notifications.muted)
-        assertEquals(setOf(imap.id), to.store.muted)
         // Contacts goes through its switch: Android was asked, once.
         assertEquals(1, to.contacts.requests)
         assertTrue(to.settings.contactsOn)
@@ -159,8 +157,9 @@ class PhoneSettingsBackupTest {
         assertEquals(Appearance.System, now.appearance)
         assertEquals(ThemeColors.One, now.themeColors)
         assertEquals(Swipes(SwipeChoice.Done, SwipeChoice.Snooze, SwipeChoice.Done), now.swipes)
-        // Addresses are matched in lower case, as they are written.
-        assertEquals(mapOf(gmail.email to true, imap.email to true), now.notifies)
+        // An earlier version's mutes, which the engine keeps now.
+        assertFalse(to.model.state.value.notifies(gmail.id))
+        assertTrue(to.model.state.value.notifies(imap.id))
         assertEquals(ThemeColors.One, to.model.state.value.themeColors)
     }
 
@@ -188,12 +187,12 @@ class PhoneSettingsBackupTest {
         val settings = PhoneSettings(
             Appearance.Light, ThemeColors.Meridian, Swipes(SwipeChoice.Trash, SwipeChoice.Done, SwipeChoice.Snooze), InboxType.StarredFirst,
             ZeroLook.Classic, accountColors = true, contacts = true, usageCounts = false,
-            notificationButtons = listOf(NotificationButton.Trash), notifies = mapOf("a@example.com" to false),
+            notificationButtons = listOf(NotificationButton.Trash),
         )
         val defaults = PhoneSettings(
             Appearance.System, ThemeColors.Nimbra, Swipes.standard, InboxType.Standard, ZeroLook.SunAndMoon,
             accountColors = false, contacts = false, usageCounts = true,
-            notificationButtons = NotificationButton.standard, notifies = mapOf("a@example.com" to true),
+            notificationButtons = NotificationButton.standard,
         )
         assertEquals(settings, defaults.updated(settings.encoded()))
         assertEquals(defaults, defaults.updated(JsonObject(emptyMap())))

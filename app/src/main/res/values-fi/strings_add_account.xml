@@ -72,4 +72,5 @@
     <string name="sign_in_again_token">Fastmail ei enää hyväksy tämän tilin API-tunnusta. Luo uusi, jolla on Mail-oikeus sekä Email submission -oikeus, jotta Nimbra voi lähettää.</string>
     <string name="sign_in_again_jmap_footnote">Palvelin ei enää hyväksy tämän tilin salasanaa. Kirjoita se uudelleen, tai sovellussalasana tai API-avain, jos sähköpostipalvelusi tarjoaa niitä. Se säilytetään tämän puhelimen suojatussa tallennustilassa.</string>
     <string name="sign_in_again_footnote">Palvelin ei enää hyväksy tämän tilin salasanaa. Anna uusi salasana tai sovellussalasana. Se säilytetään tämän puhelimen suojatussa tallennustilassa.</string>
+    <string name="jmap_foreign_host">Osoitteelle %1$s ilmoitettu JMAP-palvelin on %2$s, joka kuuluu toiselle organisaatiolle. Joku saattaa esiintyä palveluntarjoajanasi saadakseen salasanasi. Jatka sillä palvelimella vain, jos palveluntarjoajasi on antanut sen sinulle.</string>
 </resources>

@@ -97,4 +97,9 @@
     <string name="reset_to_saved_signature">保存した署名に戻す</string>
     <string name="draft_deleted_elsewhere">この下書きは別のデバイスで削除されました。入力を続けると新しい下書きとして保存されます。</string>
     <string name="draft_sent_elsewhere">このメッセージはすでに別のデバイスから送信されました。入力を続けると、変更は新しい下書きとして保存されます。</string>
+    <string name="protection_no_key">このアカウントの鍵または証明書がこのスマートフォンにないため、メッセージは送信されませんでした。</string>
+    <string name="protection_missing_keys">このメッセージは暗号化できません。%1$sの鍵または証明書がありません。</string>
+    <string name="protection_not_for_address">このスマートフォンの鍵または証明書は%1$s用ではないため、メッセージは送信されませんでした。</string>
+    <string name="protection_expired">このアカウントの鍵または証明書の有効期限が切れているため、メッセージは送信されませんでした。</string>
+    <string name="key_import_unusable">この鍵または証明書は、このアカウントでは使えません。</string>
 </resources>

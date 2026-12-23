@@ -90,4 +90,7 @@
     <string name="settings_account_space_header">BEREICH</string>
     <string name="settings_account_space">Bereich</string>
     <string name="settings_account_space_detail">Seine E-Mails erscheinen nur, solange dieser Bereich offen ist.</string>
+    <string name="spaces_menu_badge_hide">Im Kennzeichen ausblenden</string>
+    <string name="spaces_menu_badge_show">Im Kennzeichen zeigen</string>
+    <string name="settings_spaces_off_badge">Nicht im Kennzeichen</string>
 </resources>

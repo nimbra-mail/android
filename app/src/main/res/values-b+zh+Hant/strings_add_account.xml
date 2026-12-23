@@ -72,4 +72,5 @@
     <string name="sign_in_again_token">Fastmail 不再接受此帳號的 API 權杖。請建立新的權杖，授予「郵件」存取權，以及「電子郵件提交」權限讓 Nimbra 能寄信。</string>
     <string name="sign_in_again_jmap_footnote">伺服器不再接受此帳號的密碼。請重新輸入密碼；如果你的郵件服務提供應用程式密碼或 API 金鑰，也可以輸入。它會保存在這部手機的安全儲存空間中。</string>
     <string name="sign_in_again_footnote">伺服器不再接受此帳號的密碼。請輸入新密碼或應用程式密碼。它會保存在這部手機的安全儲存空間中。</string>
+    <string name="jmap_foreign_host">%1$s 所列的 JMAP 伺服器是 %2$s，它屬於另一個組織。可能有人冒充你的服務供應商來取得你的密碼。只有在服務供應商告訴過你這個伺服器時，才用它繼續。</string>
 </resources>

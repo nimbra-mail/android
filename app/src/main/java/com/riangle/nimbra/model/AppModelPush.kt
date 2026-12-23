@@ -1,6 +1,7 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.background.NotificationPermission
+import com.riangle.nimbra.background.PushConfig
 import com.riangle.nimbra.background.PushStore
 import com.riangle.nimbra.background.PushUpkeep
 import com.riangle.nimbra.core.Account
@@ -16,14 +17,17 @@ import com.riangle.nimbra.engine.MailEngine
 // AppModel+Push.swift; nimbra-core's docs/push.md). A thin layer over the engine's push calls:
 //
 // - The device is registered with its FCM token when the token changed or a day has passed.
-// - Each Gmail and Microsoft account whose notifications are on is pushed (`enablePush`),
-//   renewed before it ends or when the server asks (`renewPush`), and stopped (`disablePush`)
-//   when its switch or notifications go off and before it is removed. Accounts with their own
+// - Each Gmail and Microsoft account whose new mail notifies is pushed (`enablePush`), renewed
+//   before it ends or when the server asks (`renewPush`), and stopped (`disablePush`) when it is
+//   muted, turned off or in a muted Space, when notifications go off, and before it is removed. Accounts with their own
 //   servers stay on the background check, and so does one signed in before Nimbra asked for
 //   push (`NeedsConsent`) until it is signed in again.
 // - Every push is a data message: the app checks for new mail and notifies itself, as its
 //   background refresh does, so nothing shows twice (Android has no notification extension,
 //   so iOS's `PushOwnership` is not needed).
+//
+// The push server takes 30 registrations a day from a phone, accounts included: each one is
+// counted (`spendRegistration`), and one refused waits an hour before it is asked for again.
 //
 // It runs when Nimbra comes to the front, after a background refresh, when the notification
 // switches change, after a sign-in, before an account is removed, and when FCM gives a token.
@@ -43,7 +47,7 @@ internal suspend fun AppModel.syncPush(renewing: Set<String> = emptySet(), reena
     if (!push.syncing.tryLock()) return
     try {
         var server = push.store.server() ?: return
-        if (_state.value.accounts.isEmpty()) reloadAccounts()
+        if (_state.value.allAccounts.isEmpty()) reloadAccounts()
         loadNotificationSettings()
         // Read now: a sync must never stop every account's push on a permission not read yet.
         val permission = upkeep.notifier.permission()
@@ -56,7 +60,7 @@ internal suspend fun AppModel.syncPush(renewing: Set<String> = emptySet(), reena
             if (!rejected || round == 1) break
             push.store.resetDevice()
             server = push.store.server() ?: break
-            again = _state.value.accounts.map { it.id }.toSet()
+            again = _state.value.allAccounts.map { it.id }.toSet()
         }
     } finally {
         push.syncing.unlock()
@@ -67,8 +71,8 @@ internal suspend fun AppModel.syncPush(renewing: Set<String> = emptySet(), reena
 suspend fun AppModel.renewPushFor(hint: String) {
     val push = upkeep.push ?: return
     if (!openEngine()) return
-    if (_state.value.accounts.isEmpty()) reloadAccounts()
-    val account = push.store.account(hint, _state.value.accounts.map { it.id }) ?: return
+    if (_state.value.allAccounts.isEmpty()) reloadAccounts()
+    val account = push.store.account(hint, _state.value.allAccounts.map { it.id }) ?: return
     syncPush(renewing = setOf(account))
     flush()
 }
@@ -99,13 +103,17 @@ private suspend fun AppModel.pushEach(
     host: EngineHost,
 ): Boolean {
     val now = upkeep.now()
-    for (account in _state.value.accounts) {
-        val registration = push.store.account(account.id)?.registration
-        if (!on || !_state.value.notifies(account.id) || !canPush(push, account)) {
+    // Those turned off too: what they still have is stopped.
+    for (account in _state.value.allAccounts) {
+        val kept = push.store.account(account.id)
+        val registration = kept?.registration
+        if (!on || !canPush(push, account) || !notifiesNow(account.id)) {
             if (registration != null) stopPush(push, account.id, server, registration, host)
             continue
         }
         if (!deviceReady) continue
+        // Refused a moment ago: not at every sync, unless the server or a new sign-in asks.
+        if (kept?.isWaiting(now) == true && account.id !in reenabling && account.id !in renewing) continue
         val step = when {
             account.id in reenabling -> Step.Enable(registration)
             registration != null -> {
@@ -132,11 +140,16 @@ private suspend fun AppModel.registerDevice(push: PushUpkeep, server: PushServer
     val token = push.store.token ?: push.tokens.token()?.also { push.store.token = it } ?: return false
     val now = upkeep.now()
     if (!force && push.store.device?.isCurrent(token, now) == true) return true
+    val failure = push.store.deviceFailure
+    if (failure != null && failure.token == token && now >= failure.at && now - failure.at < PushConfig.RETRY_MS) return false
+    if (!push.store.spendRegistration(now)) return false
     try {
         host.call { push.registrar.register(it, server, token) }
-    } catch (_: MailError) {
+    } catch (error: MailError) {
+        if (error == MailError.Offline) push.store.refundRegistration(now) else push.store.deviceFailure = PushStore.DeviceRecord(token, now)
         return false
     }
+    push.store.deviceFailure = null
     push.store.device = PushStore.DeviceRecord(token, now)
     return true
 }
@@ -160,8 +173,11 @@ private suspend fun AppModel.pushAccount(push: PushUpkeep, id: String, step: Ste
         is Step.Enable -> { engine -> engine.enablePush(id, target, step.replacing?.engine) }
         is Step.Renew -> { engine -> engine.renewPush(id, target, step.kept.engine) }
     }
+    val now = upkeep.now()
     var answer: PushRegistration? = null
     for (attempt in 0..1) {
+        // None left today: the background check goes on until there is.
+        if (!push.store.spendRegistration(now)) return Outcome.Failed
         try {
             answer = host.call(work)
             break
@@ -169,21 +185,28 @@ private suspend fun AppModel.pushAccount(push: PushUpkeep, id: String, step: Ste
             when {
                 error == MailError.UnknownDevice && attempt == 0 ->
                     if (!registerDevice(push, server, host, force = true)) return Outcome.Failed
+                error == MailError.Offline -> {
+                    push.store.refundRegistration(now)
+                    return Outcome.Failed
+                }
                 error == MailError.DeviceRejected -> return Outcome.DeviceRejected
                 error is MailError.NeedsConsent -> {
                     push.consentNeeded.add(id)
                     return Outcome.Failed
                 }
-                // Offline, unsupported, a failed proof: the background check goes on; tried
-                // again at the next sync.
-                else -> return Outcome.Failed
+                // Unsupported, a failed proof, the server refusing: the background check goes on;
+                // tried again in an hour at the soonest.
+                else -> {
+                    push.store.setAccount((push.store.account(id) ?: PushStore.AccountPush(target.hint)).copy(failedAt = now), id)
+                    return Outcome.Failed
+                }
             }
         }
     }
     val registration = answer ?: return Outcome.Failed
     push.consentNeeded.remove(id)
     val kept = push.store.account(id) ?: PushStore.AccountPush(target.hint)
-    push.store.setAccount(kept.copy(registration = PushStore.Registration.of(registration)), id)
+    push.store.setAccount(kept.copy(registration = PushStore.Registration.of(registration), failedAt = null), id)
     return Outcome.Done
 }
 

@@ -72,4 +72,5 @@
     <string name="sign_in_again_token">Fastmail 不再接受此账户的 API 令牌。请创建一个新令牌，授予“邮件”权限，以及“邮件提交”权限以便 Nimbra 发送邮件。</string>
     <string name="sign_in_again_jmap_footnote">服务器不再接受此账户的密码。请重新输入密码；如果你的邮件服务提供 App 密码或 API 密钥，也可以输入。它保存在这台手机的安全存储中。</string>
     <string name="sign_in_again_footnote">服务器不再接受此账户的密码。请输入新密码或 App 密码。它保存在这台手机的安全存储中。</string>
+    <string name="jmap_foreign_host">%1$s 所列的 JMAP 服务器是 %2$s，它属于另一个组织。可能有人冒充你的服务提供商来获取你的密码。只有在服务提供商告诉过你这个服务器时，才用它继续。</string>
 </resources>

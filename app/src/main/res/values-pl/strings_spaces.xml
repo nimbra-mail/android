@@ -96,4 +96,7 @@
     <string name="settings_account_space_header">PRZESTRZEŃ</string>
     <string name="settings_account_space">Przestrzeń</string>
     <string name="settings_account_space_detail">Poczta tego konta jest widoczna tylko wtedy, gdy ta przestrzeń jest otwarta.</string>
+    <string name="spaces_menu_badge_hide">Ukryj z plakietki</string>
+    <string name="spaces_menu_badge_show">Pokaż na plakietce</string>
+    <string name="settings_spaces_off_badge">Poza plakietką</string>
 </resources>

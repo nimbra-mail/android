@@ -93,4 +93,7 @@
     <string name="settings_account_space_header">SPAZIO</string>
     <string name="settings_account_space">Spazio</string>
     <string name="settings_account_space_detail">La sua posta appare solo mentre questo spazio è aperto.</string>
+    <string name="spaces_menu_badge_hide">Nascondi dal badge</string>
+    <string name="spaces_menu_badge_show">Mostra nel badge</string>
+    <string name="settings_spaces_off_badge">Fuori dal badge</string>
 </resources>

@@ -105,4 +105,9 @@
     <string name="reset_to_saved_signature">Palauta tallennettu allekirjoitus</string>
     <string name="draft_deleted_elsewhere">Tämä luonnos poistettiin toisella laitteella. Jatka kirjoittamista, niin se tallennetaan uutena luonnoksena.</string>
     <string name="draft_sent_elsewhere">Tämä viesti lähetettiin jo toisella laitteella. Jatka kirjoittamista, niin muutoksesi tallennetaan uutena luonnoksena.</string>
+    <string name="protection_no_key">Tällä tilillä ei ole avainta eikä varmennetta tässä puhelimessa, joten viestiä ei lähetetty.</string>
+    <string name="protection_missing_keys">Viestiä ei voi salata: vastaanottajalle %1$s ei ole avainta eikä varmennetta.</string>
+    <string name="protection_not_for_address">Tämän puhelimen avain tai varmenne ei ole osoitteelle %1$s, joten viestiä ei lähetetty.</string>
+    <string name="protection_expired">Tämän tilin avain tai varmenne on vanhentunut, joten viestiä ei lähetetty.</string>
+    <string name="key_import_unusable">Tätä avainta tai varmennetta ei voi käyttää tällä tilillä.</string>
 </resources>

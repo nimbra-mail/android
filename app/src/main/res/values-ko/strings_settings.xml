@@ -207,4 +207,37 @@
     <string name="sound_gentle_ping">부드러운 핑</string>
     <string name="sound_subtle_chord">은은한 코드</string>
     <string name="sound_system">Android 시스템 사운드</string>
+    <string name="turn_off_account">계정 끄기</string>
+    <string name="turn_on_account">계정 켜기</string>
+    <string name="turn_off_account_footnote">Nimbra가 이 계정을 더 이상 확인하지 않고 받은 편지함에서 제외합니다. 로그인 정보와 메일은 이 휴대전화에 남아 있습니다.</string>
+    <string name="account_off_footnote">Nimbra가 이 계정을 확인하지 않고 있습니다. 로그인 정보와 메일은 이 휴대전화에 그대로 있습니다.</string>
+    <string name="account_last_on">하나 이상의 계정은 켜진 상태로 유지됩니다</string>
+    <string name="account_still_sending">이 계정의 메시지를 아직 보내는 중입니다. 잠시 후 다시 끄십시오.</string>
+    <string name="account_turned_off">%1$s 계정을 껐습니다. 설정 › 계정에서 다시 켤 수 있습니다.</string>
+    <string name="always_bcc">항상 숨은 참조</string>
+    <plurals name="address_count">
+        <item quantity="other">주소 %d개</item>
+    </plurals>
+    <string name="always_bcc_footnote">이 계정에서 보내는 모든 메시지(답장과 전달 포함)가 이 주소로 숨은 참조로 전송됩니다. 쉼표로 구분하세요. 메시지마다 숨은 참조에서 뺄 수 있습니다.</string>
+    <string name="always_bcc_placeholder">archive@example.com</string>
+    <string name="mailbox_behaviors">메일함 동작</string>
+    <string name="role_archive">보관함</string>
+    <string name="role_server_default">서버 기본값</string>
+    <string name="role_default_folder">%1$s (기본값)</string>
+    <string name="role_gmail_footnote">보관할 때 라벨도 추가할 수 있습니다. 휴지통, 스팸, 보낸편지함, 임시보관함은 Gmail의 것을 사용합니다.</string>
+    <string name="role_missing_footnote">선택한 폴더가 서버에 없어 기본값을 사용합니다.</string>
+    <string name="role_emptied_footnote">비우면 이 폴더의 모든 메일이 영구 삭제됩니다.</string>
+    <string name="role_trash_title">“%1$s”을(를) 휴지통으로 사용하겠습니까?</string>
+    <string name="role_spam_title">“%1$s”을(를) 스팸으로 사용하겠습니까?</string>
+    <string name="role_use_trash">휴지통으로 사용</string>
+    <string name="role_use_spam">스팸으로 사용</string>
+    <string name="shared_mailboxes">공유 메일함</string>
+    <string name="shared_mailboxes_footnote">Microsoft 365에서 모든 권한이 있는 메일함입니다(예: support@).</string>
+    <string name="shared_mailbox_remove">공유 메일함 제거</string>
+    <string name="shared_mailbox_unavailable">Microsoft에서 %1$s을(를) 열도록 허용하지 않았습니다. 이 메일함에 대한 모든 권한이 있는지, IMAP이 켜져 있는지 확인하십시오(관리자가 둘 다 확인할 수 있습니다). 새 권한이 적용되기까지 최대 1시간이 걸릴 수 있습니다.</string>
+    <string name="not_an_email_address">이메일 주소가 아닙니다.</string>
+    <string name="shared_mailbox_own_address">이 계정의 주소입니다. 이 계정과 공유된 메일함을 추가하십시오.</string>
+    <string name="shared_mailbox_already_there">이미 추가된 공유 메일함입니다.</string>
+    <string name="shared_mailbox_not_microsoft">이 방법으로는 Microsoft 계정만 공유 메일함을 열 수 있습니다.</string>
+    <string name="shared_mailbox_too_many">계정 하나로 공유 메일함을 최대 %1$s개까지 열 수 있습니다.</string>
 </resources>

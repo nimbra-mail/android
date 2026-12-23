@@ -68,9 +68,26 @@ class ImapSetup(
      * offers it: with a yes, it goes in that server's field and the account is checked again,
      * its certificate as usual.
      */
-    data class CertificateOffer(val incoming: Boolean, val name: String) {
-        val message: Words get() = MailError.certificateMessage(incoming, "", emptyList(), name)
+    data class CertificateOffer(
+        val incoming: Boolean,
+        val name: String,
+        /**
+         * Not a certificate's name but the JMAP server [name], which the domain [asked] lists
+         * though it belongs to another organization: nothing was sent to it, and a yes lets the
+         * sign-in go there.
+         */
+        val asked: String? = null,
+    ) {
+        val message: Words
+            get() = if (asked == null) {
+                MailError.certificateMessage(incoming, "", emptyList(), name)
+            } else {
+                Words.Resource(R.string.jmap_foreign_host, listOf(asked, name))
+            }
     }
+
+    /** The other organization's JMAP server the person said yes to, for this address. */
+    private var agreedHost: Pair<String, String>? = null
 
     /** The offer waiting for a yes (the confirmation shown over the form). */
     var confirming by mutableStateOf<CertificateOffer?>(null)
@@ -256,10 +273,16 @@ class ImapSetup(
 
     /**
      * Yes to the name offered: it goes in that server's field, and the account is checked
-     * again with it (its certificate checked under that name, as any other).
+     * again with it (its certificate checked under that name, as any other). To another
+     * organization's JMAP server: the sign-in goes to it.
      */
     suspend fun useCertificateName(offer: CertificateOffer, app: AppModel) {
         confirming = null
+        if (offer.asked != null) {
+            agreedHost = key(email) to offer.name
+            submit(app)
+            return
+        }
         if (offer.incoming) incoming = incoming.copy(host = offer.name) else outgoing = outgoing.copy(host = offer.name)
         step = Step.Servers
         usesPassword = true
@@ -269,6 +292,15 @@ class ImapSetup(
 
     private suspend fun addJmap(discovery: JmapDiscovery, app: AppModel) {
         val isToken = discovery.fastmail
+        // Another organization's server may be someone posing as the provider: asked first, with
+        // nothing sent.
+        val foreign = discovery.foreignHost
+        if (foreign != null && agreedHost != key(email) to foreign) {
+            val offer = CertificateOffer(incoming = true, name = foreign, asked = key(email).substringAfterLast('@'))
+            notice = Notice.Certificate(offer)
+            confirming = offer
+            return
+        }
         try {
             if (isToken) {
                 app.addJmapAccount(email, discovery, token)

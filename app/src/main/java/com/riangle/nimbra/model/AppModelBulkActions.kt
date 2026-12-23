@@ -336,7 +336,7 @@ internal fun AppModel.reflect(action: BulkAction, items: List<BulkItem>) {
             ThreadAction.UNSTAR -> updateMany(ids) { _, row -> row.copy(starred = false) }
             else -> Unit
         }
-        is BulkAction.Restore -> takeOut(ids) { it.mailbox == action.from }
+        is BulkAction.Restore -> takeOut(ids) { _state.value.actsAs(it) == action.from }
         is BulkAction.Snooze, BulkAction.Unsnooze -> Unit
         is BulkAction.Label -> updateMany(ids) { _, row -> row.withLabel(action.label.id) }
         is BulkAction.Unlabel -> {
@@ -345,7 +345,7 @@ internal fun AppModel.reflect(action: BulkAction, items: List<BulkItem>) {
         }
         is BulkAction.Move -> {
             updateMany(ids) { _, row -> row.withLabel(action.label.id) }
-            if (action.leavesInbox) takeOut(ids) { it.mailbox.isInboxLike }
+            if (action.leavesInbox) takeOut(ids) { _state.value.actsAs(it).isInboxLike }
         }
         is BulkAction.Unmove -> {
             updateMany(ids) { _, row -> row.copy(labels = row.labels - action.label.id) }

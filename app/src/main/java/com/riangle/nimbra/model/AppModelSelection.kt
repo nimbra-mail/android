@@ -43,7 +43,8 @@ val AppState.isAllSelected: Boolean
 val AppState.bulkOptions: BulkOptions?
     get() {
         val selection = selection ?: return null
-        return BulkOptions.of(selection.key.mailbox, selectedThreads) { id -> account(id)?.kind?.hasLabels }
+        val shared = sharedFolder(selection.key.accountId, selection.key.mailbox) != null
+        return BulkOptions.of(actsAs(selection.key), selectedThreads, { id -> account(id)?.kind?.hasLabels }, isShared = shared)
     }
 
 /** Starts selecting in [key], with [thread] picked (a row's Select). */

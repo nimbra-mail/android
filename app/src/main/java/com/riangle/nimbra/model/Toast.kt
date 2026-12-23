@@ -52,6 +52,8 @@ data class Toast(
         data class MovedToLabel(val name: String) : What
         /** A label deleted, or on an account with folders a folder; the mail it was on stays. */
         data class LabelDeleted(val folder: Boolean) : What
+        /** An account turned off, by its address. */
+        data class AccountTurnedOff(val email: String) : What
         /** A sender blocked, by their name or address. */
         data class Blocked(val name: String) : What
         /** A sender unblocked, by their name or address. */

@@ -105,4 +105,9 @@
     <string name="reset_to_saved_signature">Opgeslagen handtekening herstellen</string>
     <string name="draft_deleted_elsewhere">Dit concept is op een ander apparaat verwijderd. Schrijf verder om het als nieuw concept te bewaren.</string>
     <string name="draft_sent_elsewhere">Dit bericht is al vanaf een ander apparaat verstuurd. Schrijf verder om je wijzigingen als nieuw concept te bewaren.</string>
+    <string name="protection_no_key">Dit account heeft geen sleutel of certificaat op deze telefoon, dus het bericht is niet verzonden.</string>
+    <string name="protection_missing_keys">Dit bericht kan niet worden versleuteld: er is geen sleutel of certificaat voor %1$s.</string>
+    <string name="protection_not_for_address">De sleutel of het certificaat op deze telefoon is niet voor %1$s, dus het bericht is niet verzonden.</string>
+    <string name="protection_expired">De sleutel of het certificaat van dit account is verlopen, dus het bericht is niet verzonden.</string>
+    <string name="key_import_unusable">Deze sleutel of dit certificaat kan niet voor dit account worden gebruikt.</string>
 </resources>

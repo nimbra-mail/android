@@ -2,68 +2,72 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
-import com.riangle.nimbra.core.AccountStorage
-import com.riangle.nimbra.core.BackupReview
-import com.riangle.nimbra.core.PaletteColor
 import com.riangle.nimbra.core.AccountPhoto
-import com.riangle.nimbra.core.Authenticity
-import com.riangle.nimbra.core.AvatarSource
-import com.riangle.nimbra.core.ImageKind
-import com.riangle.nimbra.core.MailHeld
-import com.riangle.nimbra.core.OwnPicture
-import com.riangle.nimbra.core.SenderPicture
-import com.riangle.nimbra.core.SenderPictureRequest
-import com.riangle.nimbra.core.SystemContact
+import com.riangle.nimbra.core.AccountStorage
 import com.riangle.nimbra.core.ActionOutcome
 import com.riangle.nimbra.core.Alias
 import com.riangle.nimbra.core.AliasSignatureChoice
 import com.riangle.nimbra.core.AllInboxesPage
 import com.riangle.nimbra.core.AnswerKind
 import com.riangle.nimbra.core.AppPasswordProvider
-import com.riangle.nimbra.core.ChangeWatch
-import com.riangle.nimbra.core.NoHandle
-import com.riangle.nimbra.core.PendingWork
-import com.riangle.nimbra.core.SyncResult
-import com.riangle.nimbra.core.WatchOutcome
 import com.riangle.nimbra.core.AttachmentInfo
+import com.riangle.nimbra.core.Authenticity
+import com.riangle.nimbra.core.AvatarSource
+import com.riangle.nimbra.core.BackupReview
 import com.riangle.nimbra.core.CatchUpResult
-import com.riangle.nimbra.core.ScheduledOutcome
-import com.riangle.nimbra.core.ScheduledReport
-import com.riangle.nimbra.core.SentCopy
-import com.riangle.nimbra.core.DraftMessage
-import com.riangle.nimbra.core.DraftState
-import com.riangle.nimbra.core.MessageBin
-import com.riangle.nimbra.core.DraftStart
+import com.riangle.nimbra.core.ChangeWatch
 import com.riangle.nimbra.core.Discovery
+import com.riangle.nimbra.core.DraftMessage
+import com.riangle.nimbra.core.DraftStart
+import com.riangle.nimbra.core.DraftState
+import com.riangle.nimbra.core.FolderRole
 import com.riangle.nimbra.core.FoundPerson
+import com.riangle.nimbra.core.ImageKind
 import com.riangle.nimbra.core.JmapDiscovery
 import com.riangle.nimbra.core.Label
 import com.riangle.nimbra.core.LabelCount
+import com.riangle.nimbra.core.MailHeld
 import com.riangle.nimbra.core.MailMessage
+import com.riangle.nimbra.core.MailServers
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
-import com.riangle.nimbra.core.MailServers
 import com.riangle.nimbra.core.MailboxSection
+import com.riangle.nimbra.core.MessageBin
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.NoHandle
 import com.riangle.nimbra.core.OutgoingMessage
 import com.riangle.nimbra.core.OutgoingSend
+import com.riangle.nimbra.core.OwnPicture
+import com.riangle.nimbra.core.PaletteColor
+import com.riangle.nimbra.core.PendingWork
 import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.Preferences
 import com.riangle.nimbra.core.ReplyRef
+import com.riangle.nimbra.core.RoleFolder
 import com.riangle.nimbra.core.SavedDraft
+import com.riangle.nimbra.core.ScheduledOutcome
+import com.riangle.nimbra.core.ScheduledReport
 import com.riangle.nimbra.core.ScheduledSend
 import com.riangle.nimbra.core.SendOutcome
+import com.riangle.nimbra.core.SenderPicture
+import com.riangle.nimbra.core.SenderPictureRequest
+import com.riangle.nimbra.core.SentCopy
+import com.riangle.nimbra.core.SharedPlace
+import com.riangle.nimbra.core.SharedRole
+import com.riangle.nimbra.core.SignInRequest
 import com.riangle.nimbra.core.SignatureInfo
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.Space
-import com.riangle.nimbra.core.SignInRequest
 import com.riangle.nimbra.core.SplitCategory
+import com.riangle.nimbra.core.SyncResult
+import com.riangle.nimbra.core.SystemContact
 import com.riangle.nimbra.core.ThreadAction
 import com.riangle.nimbra.core.ThreadOutcome
 import com.riangle.nimbra.core.ThreadPage
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.core.UnsentReport
+import com.riangle.nimbra.core.WatchOutcome
 import com.riangle.nimbra.core.knownServers
 import com.riangle.nimbra.engine.EngineFunctions
 import com.riangle.nimbra.engine.MailEngine
@@ -152,7 +156,7 @@ class SampleEngine(
     }
 
     /** The accounts listed in the Space shown (every one without Spaces), as All inboxes lists them. */
-    private fun listedAccounts(): List<Account> = synchronized(lock) { spaceKeeper.listed(spaceKeeper.resolved(accounts)) }
+    private fun listedAccounts(): List<Account> = synchronized(lock) { spaceKeeper.listed(spaceKeeper.resolved(accounts.filter { !it.off })) }
 
     // Spaces (core's `spaces.rs`, kept by [SampleSpaces])
 
@@ -162,7 +166,7 @@ class SampleEngine(
 
     override fun spaceAccounts(): List<String> = listedAccounts().map { it.id }
 
-    override fun spaceDefaultAccount(): String? = synchronized(lock) { spaceKeeper.defaultAccount(accounts) }
+    override fun spaceDefaultAccount(): String? = synchronized(lock) { spaceKeeper.defaultAccount(accounts.filter { !it.off }) }
 
     override fun addSpace(firstName: String, name: String, icon: String?, color: String?): String {
         val hexes = palette().map { it.hex }.toSet()
@@ -184,6 +188,68 @@ class SampleEngine(
     override fun switchSpace(spaceId: String) = synchronized(lock) { spaceKeeper.switch(spaceId) }
 
     override fun muteSpace(spaceId: String, muted: Boolean) = synchronized(lock) { spaceKeeper.mute(spaceId, muted) }
+
+    override fun hideSpaceFromBadge(spaceId: String, hidden: Boolean) = synchronized(lock) { spaceKeeper.hideFromBadge(spaceId, hidden) }
+
+    /** Off, unless it is the only one on. */
+    override fun turnAccountOff(accountId: String): Boolean = synchronized(lock) {
+        account(accountId)
+        if (accounts.none { it.id != accountId && !it.off }) return false
+        change(accountId) { it.copy(off = true) }
+        true
+    }
+
+    override fun turnAccountOn(accountId: String): Boolean = synchronized(lock) {
+        val was = account(accountId).off
+        change(accountId) { it.copy(off = false) }
+        was
+    }
+
+    override fun muteAccount(accountId: String, muted: Boolean) = change(accountId) { it.copy(muted = muted) }
+
+    override fun notifiesAccount(accountId: String): Boolean = synchronized(lock) {
+        accounts.any { it.id == accountId && !it.off && !it.muted } && !spaceKeeper.muted(accountId)
+    }
+
+    override fun setAlwaysBcc(accountId: String, addresses: List<String>): List<String> {
+        val kept = addresses.distinctBy { it.lowercase() }
+        change(accountId) { it.copy(alwaysBcc = kept) }
+        return kept
+    }
+
+    override fun addSharedMailbox(accountId: String, address: String) =
+        change(accountId) { it.copy(sharedMailboxes = it.sharedMailboxes + address) }
+
+    override fun removeSharedMailbox(accountId: String, address: String): Boolean = synchronized(lock) {
+        val had = account(accountId).sharedMailboxes.any { it.equals(address, ignoreCase = true) }
+        change(accountId) { account -> account.copy(sharedMailboxes = account.sharedMailboxes.filterNot { it.equals(address, ignoreCase = true) }) }
+        had
+    }
+
+    /** The folders picked for the accounts' jobs, by account. */
+    private val roleFolders = mutableMapOf<String, MutableMap<FolderRole, String>>()
+
+    /** Gmail has only the label Archive adds; any other account, its server's own folders until one is picked. */
+    override fun roleFolders(accountId: String): List<RoleFolder> = synchronized(lock) {
+        val chosen = roleFolders[accountId].orEmpty()
+        if (account(accountId).kind == AccountKind.GMAIL) return listOf(RoleFolder(FolderRole.ARCHIVE, chosen[FolderRole.ARCHIVE], null, null))
+        val names = labels(accountId).associate { it.id to it.name }
+        FolderRole.entries.map { role ->
+            val id = chosen[role]
+            RoleFolder(role, id, id ?: "sample-${role.name}", id?.let { names[it] } ?: role.name.lowercase().replaceFirstChar(Char::uppercase))
+        }
+    }
+
+    override fun setRoleFolder(accountId: String, role: FolderRole, labelId: String?): Unit = synchronized(lock) {
+        account(accountId)
+        val chosen = roleFolders.getOrPut(accountId) { mutableMapOf() }
+        if (labelId == null) chosen -= role else chosen[role] = labelId
+    }
+
+    private fun change(accountId: String, change: (Account) -> Account) = synchronized(lock) {
+        if (accounts.none { it.id == accountId }) throw NimbraException.Invalid(UNKNOWN_ACCOUNT)
+        accounts = accounts.map { if (it.id == accountId) change(it) else it }
+    }
 
     override fun moveAccount(accountId: String, to: UInt) = synchronized(lock) {
         val list = accounts.toMutableList()
@@ -268,11 +334,13 @@ class SampleEngine(
 
     // Mailboxes
 
+    private val split = SPLIT_CATEGORIES
+
     override fun mailboxes(accountId: String): List<MailboxEntry> = synchronized(lock) {
         val gmail = account(accountId).kind == AccountKind.GMAIL
         val split = if (gmail) {
             listOf(MailboxEntry(Mailbox.Inbox, MailboxSection.SPLIT, null)) +
-                SplitCategory.entries.map { MailboxEntry(Mailbox.Split(it), MailboxSection.SPLIT, null) }
+                split.map { MailboxEntry(Mailbox.Split(it), MailboxSection.SPLIT, null) }
         } else {
             emptyList()
         }
@@ -370,7 +438,7 @@ class SampleEngine(
         val inbox = unread.filter { !labelling.isOutOfInbox(accountId, it.row.id) }
         val important = inbox.count { it.category == SplitCategory.PRIMARY }
         listOf(count("INBOX", inbox.size)) +
-            SplitCategory.entries.map { category -> count(category.labelId, inbox.count { it.category == category }) } +
+            split.map { category -> count(category.labelId, inbox.count { it.category == category }) } +
             listOf(count("DRAFT", 0, drafts), count("IMPORTANT", important)) +
             labelling.names(accountId).map { name ->
                 count(SampleData.labelId(name), unread.count { name in labelling.labelsOf(accountId, it.row.id) })
@@ -461,6 +529,12 @@ class SampleEngine(
     override fun labels(accountId: String): List<Label> = mailboxes(accountId).mapNotNull { entry ->
         val label = entry.mailbox as? Mailbox.Label ?: return@mapNotNull null
         entry.name?.let { Label(label.id, it, entry.color) }
+    } + sharedLabels(accountId)
+
+    /** The folders of the mailboxes shared with the account: an Inbox, Sent and a folder of its own, all empty. */
+    private fun sharedLabels(accountId: String): List<Label> = account(accountId).sharedMailboxes.flatMap { address ->
+        fun folder(name: String, role: SharedRole?) = Label("$address/$name", name, shared = SharedPlace(address, address.substringBefore('@'), role))
+        listOf(folder("Inbox", SharedRole.INBOX), folder("Sent Items", SharedRole.SENT), folder("Invoices", null))
     }
 
     override fun setLabelColor(accountId: String, labelId: String, color: String?): Label {
@@ -1016,8 +1090,8 @@ class SampleEngine(
     /** Nothing new arrives in the sample mail. */
     override fun checkForChanges(accountId: String, cursor: String?): SyncResult {
         account(accountId)
-        // A muted Space's new mail sends no notification, as the engine's does not.
-        val notify = synchronized(lock) { !spaceKeeper.muted(accountId) }
+        // A muted account's or Space's new mail sends no notification, as the engine's does not.
+        val notify = notifiesAccount(accountId)
         return SyncResult("sample", emptyList(), emptyList(), emptyList(), 0u, notify = notify, expired = false)
     }
 
@@ -1030,8 +1104,9 @@ class SampleEngine(
     }
 
     override fun badgeCount(): UInt = synchronized(lock) {
-        val elsewhere = if (preferences.badgeAllFolders) unreadElsewhere.values.sum() else 0u
-        items.count { it.row.unread }.toUInt() + elsewhere
+        val elsewhere = if (preferences.badgeAllFolders) unreadElsewhere.filterKeys { id -> accounts.any { it.id == id && !it.off } }.values.sum() else 0u
+        val counted = accounts.filter { !it.off && !spaceKeeper.offBadge(it.id) }.map { it.id }.toSet()
+        items.count { it.row.unread && it.account.id in counted }.toUInt() + elsewhere
     }
 
     /**

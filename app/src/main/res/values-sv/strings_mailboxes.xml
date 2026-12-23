@@ -48,4 +48,5 @@
     <string name="row_move_to">Flytta till…</string>
     <string name="report_spam">Rapportera skräppost</string>
     <string name="swipe_delete">Radera</string>
+    <string name="shared_section">GEMENSAMMA</string>
 </resources>

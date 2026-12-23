@@ -84,11 +84,11 @@ class ThreadSwipes(
         val fullSwipeTrailing: Boolean,
     )
 
-    /** The swipes of [row]'s row ([key]) in [mailbox]. */
+    /** The swipes of [row]'s row ([key]) in [mailbox]; [canSnooze]: not a shared mailbox's mail. */
     @Composable
-    fun row(row: ThreadRow, key: ThreadKey, mailbox: Mailbox = Mailbox.Inbox): Row {
+    fun row(row: ThreadRow, key: ThreadKey, mailbox: Mailbox = Mailbox.Inbox, canSnooze: Boolean = true): Row {
         val swipes = settings.value
-        fun kinds(right: Boolean) = swipes.buttons(right, mailbox, isUnread = row.unread, isStarred = row.starred)
+        fun kinds(right: Boolean) = swipes.buttons(right, mailbox, isUnread = row.unread, isStarred = row.starred, canSnooze = canSnooze)
         val leading = kinds(true)
         val trailing = kinds(false)
         return Row(

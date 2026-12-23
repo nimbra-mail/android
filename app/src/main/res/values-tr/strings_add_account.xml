@@ -72,4 +72,5 @@
     <string name="sign_in_again_token">Fastmail bu hesabın API belirtecini artık kabul etmiyor. Mail erişimi olan yeni bir tane oluşturun; Nimbra’nın gönderebilmesi için Email submission erişimi de verin.</string>
     <string name="sign_in_again_jmap_footnote">Sunucu bu hesabın parolasını artık kabul etmiyor. Parolayı yeniden girin ya da posta hizmetiniz sağlıyorsa bir uygulama parolası veya API anahtarı girin. Bu telefondaki güvenli depolama alanında saklanır.</string>
     <string name="sign_in_again_footnote">Sunucu bu hesabın parolasını artık kabul etmiyor. Yenisini veya bir uygulama parolası girin. Bu telefondaki güvenli depolama alanında saklanır.</string>
+    <string name="jmap_foreign_host">%1$s için belirtilen JMAP sunucusu, başka bir kuruluşa ait olan %2$s. Birisi parolanızı almak için sağlayıcınız gibi davranıyor olabilir. Bu sunucuyla yalnızca sağlayıcınız size verdiyse devam edin.</string>
 </resources>

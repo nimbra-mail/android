@@ -122,4 +122,8 @@
     <string name="settings_account_space_header">SPACE</string>
     <string name="settings_account_space">Space</string>
     <string name="settings_account_space_detail">Its mail shows only while this Space is open.</string>
+    <!-- Whether the app's badge counts the Space -->
+    <string name="spaces_menu_badge_hide">Hide from badge</string>
+    <string name="spaces_menu_badge_show">Show on badge</string>
+    <string name="settings_spaces_off_badge">Not on badge</string>
 </resources>

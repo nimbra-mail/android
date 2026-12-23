@@ -44,14 +44,14 @@ class PlaceTest {
     @Test fun aPlaceWhoseAccountIsGoneOpensTheDefault() = runTest {
         val engine = FakeEngine(listOf(gmail, imap))
         val settings = DeviceSettings()
-        settings.place = Place("gone", SplitCategory.SOCIAL)
+        settings.place = Place("gone", SplitCategory.PROMOTIONS)
         val model = model(engine, settings, this).also { it.start() }
         assertEquals("g1", model.state.value.accountId)
         assertNull(model.state.value.split)
         assertEquals(Place("g1", null), settings.place)
 
         // An account with one inbox has no category to put back.
-        settings.place = Place("i1", SplitCategory.SOCIAL)
+        settings.place = Place("i1", SplitCategory.PROMOTIONS)
         val other = model(engine, settings, this).also { it.start() }
         assertEquals("i1", other.state.value.accountId)
         assertNull(other.state.value.split)

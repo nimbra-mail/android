@@ -207,4 +207,37 @@
     <string name="sound_gentle_ping">轻柔提示音</string>
     <string name="sound_subtle_chord">柔和和弦</string>
     <string name="sound_system">Android 系统声音</string>
+    <string name="turn_off_account">停用账户</string>
+    <string name="turn_on_account">启用账户</string>
+    <string name="turn_off_account_footnote">Nimbra 将停止检查此账户，也不再在收件箱中显示它。其登录信息和邮件保留在这台手机上。</string>
+    <string name="account_off_footnote">Nimbra 没有在检查此账户。其登录信息和邮件仍在这台手机上。</string>
+    <string name="account_last_on">至少有一个账户保持启用</string>
+    <string name="account_still_sending">此账户仍有一封邮件正在发送。请稍后再停用。</string>
+    <string name="account_turned_off">已停用 %1$s。可在“设置 › 账户”中重新启用。</string>
+    <string name="always_bcc">始终密送</string>
+    <plurals name="address_count">
+        <item quantity="other">%d 个地址</item>
+    </plurals>
+    <string name="always_bcc_footnote">此账户发出的每封邮件（包括回复和转发）都会密送给这些地址。用逗号分隔。可在单封邮件的密送栏中移除。</string>
+    <string name="always_bcc_placeholder">archive@example.com</string>
+    <string name="mailbox_behaviors">邮箱行为</string>
+    <string name="role_archive">归档</string>
+    <string name="role_server_default">服务器默认</string>
+    <string name="role_default_folder">%1$s（默认）</string>
+    <string name="role_gmail_footnote">归档时还可以添加标签。Gmail 保留自己的废纸篓、垃圾邮件、已发送和草稿。</string>
+    <string name="role_missing_footnote">所选文件夹已不在服务器上，因此使用默认文件夹。</string>
+    <string name="role_emptied_footnote">清空会永久删除此文件夹中的所有邮件。</string>
+    <string name="role_trash_title">要将“%1$s”用作废纸篓吗？</string>
+    <string name="role_spam_title">要将“%1$s”用作垃圾邮件吗？</string>
+    <string name="role_use_trash">用作废纸篓</string>
+    <string name="role_use_spam">用作垃圾邮件</string>
+    <string name="shared_mailboxes">共享邮箱</string>
+    <string name="shared_mailboxes_footnote">你在 Microsoft 365 中拥有完全访问权限的邮箱，例如 support@。</string>
+    <string name="shared_mailbox_remove">移除共享邮箱</string>
+    <string name="shared_mailbox_unavailable">Microsoft 不允许你打开 %1$s。请检查你是否拥有它的完全访问权限，以及是否为它开启了 IMAP（你的管理员可以检查这两项）。新权限最多可能需要一小时才会生效。</string>
+    <string name="not_an_email_address">这不是电子邮件地址。</string>
+    <string name="shared_mailbox_own_address">这是此账户本身的地址。请添加与它共享的邮箱。</string>
+    <string name="shared_mailbox_already_there">该共享邮箱已存在。</string>
+    <string name="shared_mailbox_not_microsoft">只有 Microsoft 账户能以这种方式打开共享邮箱。</string>
+    <string name="shared_mailbox_too_many">一个账户最多可以打开 %1$s 个共享邮箱。</string>
 </resources>

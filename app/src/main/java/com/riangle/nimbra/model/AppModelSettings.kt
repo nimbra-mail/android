@@ -155,10 +155,10 @@ fun AppModel.addAccountFromSettings() {
  */
 internal suspend fun AppModel.removeAccountInSettings(id: String): Boolean {
     removeAccountNow(id)
-    val removed = _state.value.accounts.none { it.id == id }
+    val removed = _state.value.allAccounts.none { it.id == id }
     if (removed) {
         _state.update { it.copy(signatures = it.signatures - id) }
-        if (_state.value.accounts.isEmpty()) _state.update { it.copy(showsSettings = false) }
+        if (_state.value.allAccounts.isEmpty()) _state.update { it.copy(showsSettings = false) }
     }
     return removed
 }

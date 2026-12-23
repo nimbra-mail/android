@@ -52,6 +52,10 @@ sealed interface SettingsPage {
     @Serializable data class Addresses(val accountId: String) : SettingsPage
     @Serializable data class NewAddress(val accountId: String) : SettingsPage
     @Serializable data class Address(val accountId: String, val address: String) : SettingsPage
+    /** An account's Mail group: Always Bcc, the folders it uses and its shared mailboxes. */
+    @Serializable data class AlwaysBcc(val accountId: String) : SettingsPage
+    @Serializable data class MailboxBehaviors(val accountId: String) : SettingsPage
+    @Serializable data class SharedMailboxes(val accountId: String) : SettingsPage
     @Serializable data object Notifications : SettingsPage
     @Serializable data object BlockedSenders : SettingsPage
     @Serializable data object Appearance : SettingsPage
@@ -66,7 +70,7 @@ sealed interface SettingsPage {
     companion object {
         /**
          * Debug builds open a page of Settings at launch, for screenshots: `--es present settings
-         * --es settings account|personal|signed-out|signature|addresses|addresses-imap|address|new-address|notifications|
+         * --es settings account|personal|signed-out|signature|addresses|addresses-imap|address|new-address|always-bcc|mailbox-behaviors|notifications|
          * appearance|profile-pictures|images-from|privacy|about|spaces`
          * (`signed-out`: the account with its own servers, its password refused).
          */
@@ -78,6 +82,8 @@ sealed interface SettingsPage {
             "addresses-imap" -> listOf(Account(personal), Addresses(personal))
             "address" -> listOf(Account(work), Addresses(work), Address(work, "luan@gjokaj.dev"))
             "new-address" -> listOf(Account(personal), Addresses(personal), NewAddress(personal))
+            "always-bcc" -> listOf(Account(work), AlwaysBcc(work))
+            "mailbox-behaviors" -> listOf(Account(personal), MailboxBehaviors(personal))
             "signed-out" -> listOf(Account(personal))
             "notifications" -> listOf(Notifications)
             "blocked" -> listOf(BlockedSenders)
@@ -186,6 +192,13 @@ private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController
         composable<SettingsPage.Address> { entry ->
             val page = entry.toRoute<SettingsPage.Address>()
             AddressScreen(model, state, page.accountId, page.address, back)
+        }
+        composable<SettingsPage.AlwaysBcc> { entry -> AlwaysBccScreen(model, state, entry.toRoute<SettingsPage.AlwaysBcc>().accountId, back) }
+        composable<SettingsPage.MailboxBehaviors> { entry ->
+            MailboxBehaviorsScreen(model, state, entry.toRoute<SettingsPage.MailboxBehaviors>().accountId, back)
+        }
+        composable<SettingsPage.SharedMailboxes> { entry ->
+            SharedMailboxesScreen(model, state, entry.toRoute<SettingsPage.SharedMailboxes>().accountId, back)
         }
         composable<SettingsPage.Notifications> { NotificationSettingsScreen(model, state, back) }
         composable<SettingsPage.BlockedSenders> {

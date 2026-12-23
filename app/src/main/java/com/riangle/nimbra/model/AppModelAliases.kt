@@ -47,7 +47,7 @@ suspend fun AppModel.reloadAliases() {
     val kept = list.associateBy { it.id }
     _state.update { state ->
         state.copy(
-            accounts = state.accounts.map { account ->
+            allAccounts = state.allAccounts.map { account ->
                 val now = kept[account.id] ?: return@map account
                 account.copy(aliases = now.aliases, replyTo = now.replyTo, gmailSignature = now.gmailSignature)
             },

@@ -193,6 +193,8 @@ private fun LazyListScope.results(
         items(search.results, key = { "${it.accountId}/${it.id}" }) { row ->
             val account = row.accountId.orEmpty()
             // Where it is, in the label's place, when that is not the inbox, as the Mac's search shows it.
+            // A shared mailbox's says which one, whatever folder it is in there.
+            val shared = state.sharedFolders[account]?.firstOrNull { it.id in row.labels }
             val place = row.place?.takeIf { it != Mailbox.Inbox }
             val labels = state.labelNames(row, account)
             ThreadRowView(
@@ -200,7 +202,10 @@ private fun LazyListScope.results(
                 onClick = { onOpen(ThreadKey(account, row.id)) },
                 labels = labels,
                 labelDot = labels.firstOrNull()?.let { engineColor(state.labelColor(it, account)) },
-                pill = place?.let { RowPill(it.title(), NimbraTheme.colors.accent, it.icon) },
+                pill = when {
+                    shared != null -> RowPill(shared.mailbox, NimbraTheme.colors.accent, NimbraIcon.Users)
+                    else -> place?.let { RowPill(it.title(), NimbraTheme.colors.accent, it.icon) }
+                },
             )
         }
     }

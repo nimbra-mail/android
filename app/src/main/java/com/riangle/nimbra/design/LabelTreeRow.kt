@@ -50,7 +50,7 @@ fun labelTint(index: Int): Color {
 fun LabelTreeRow(
     node: LabelTree.Node,
     onClick: () -> Unit,
-    onLongClick: () -> Unit,
+    onLongClick: (() -> Unit)?,
     fold: () -> Unit,
     count: Int = 0,
     isFolded: Boolean = false,

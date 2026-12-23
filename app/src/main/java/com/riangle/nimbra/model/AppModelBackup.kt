@@ -67,7 +67,12 @@ suspend fun AppModel.importSettingsBackup(pending: PendingBackupImport): BackupR
         loadSignatures(account.id)
     }
     loadNotificationSettings()
-    phoneSettingsIn(pending.bytes)?.let { applyPhoneSettings(phoneSettings().updated(it)) }
+    phoneSettingsIn(pending.bytes)?.let { kept ->
+        applyPhoneSettings(phoneSettings().updated(kept))
+        // An earlier Nimbra for Android's backup, from before the engine kept the mutes.
+        val muted = PhoneSettings.mutedAddresses(kept)
+        for (account in _state.value.allAccounts) if (account.email.lowercase() in muted) setNotifies(false, account.id)
+    }
     // Its Spaces replace the phone's: the Space it shows opens where it was left, or as a new one does.
     if (done.spaces > 0u) {
         landInSpace()
@@ -78,22 +83,18 @@ suspend fun AppModel.importSettingsBackup(pending: PendingBackupImport): BackupR
 }
 
 /** What this phone keeps itself, as it is now ([PhoneSettings]). */
-internal fun AppModel.phoneSettings(): PhoneSettings {
-    val muted = upkeep.store.muted
-    return PhoneSettings(
-        appearance = device.settings.appearance,
-        themeColors = device.settings.themeColors,
-        swipes = device.settings.swipes,
-        inboxType = device.settings.inboxType,
-        zeroLook = device.settings.zeroLook,
-        accountColors = device.settings.accountColors,
-        contacts = device.settings.contactsOn,
-        usageCounts = device.settings.usageCounts,
-        notificationButtons = upkeep.store.buttons,
-        notificationSound = upkeep.store.sound,
-        notifies = _state.value.accounts.associate { it.email.lowercase() to (it.id !in muted) },
-    )
-}
+internal fun AppModel.phoneSettings(): PhoneSettings = PhoneSettings(
+    appearance = device.settings.appearance,
+    themeColors = device.settings.themeColors,
+    swipes = device.settings.swipes,
+    inboxType = device.settings.inboxType,
+    zeroLook = device.settings.zeroLook,
+    accountColors = device.settings.accountColors,
+    contacts = device.settings.contactsOn,
+    usageCounts = device.settings.usageCounts,
+    notificationButtons = upkeep.store.buttons,
+    notificationSound = upkeep.store.sound,
+)
 
 /**
  * Puts [settings] in place through Settings' own setters, so each takes effect at once as if
@@ -113,10 +114,6 @@ internal fun AppModel.applyPhoneSettings(settings: PhoneSettings) {
         if (on != (button in now.notificationButtons)) setNotificationButton(button, on)
     }
     if (settings.notificationSound != now.notificationSound) setNotificationSound(settings.notificationSound)
-    for (account in _state.value.accounts) {
-        val notifies = settings.notifies[account.email.lowercase()] ?: continue
-        if (notifies != now.notifies[account.email.lowercase()]) setNotifies(notifies, account.id)
-    }
     if (settings.contacts != now.contacts) setSystemContactsOn(settings.contacts)
 }
 

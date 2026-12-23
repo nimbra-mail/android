@@ -90,4 +90,7 @@
     <string name="settings_account_space_header">RUIMTE</string>
     <string name="settings_account_space">Ruimte</string>
     <string name="settings_account_space_detail">De e-mail ervan is alleen te zien als deze ruimte open is.</string>
+    <string name="spaces_menu_badge_hide">Verbergen uit badge</string>
+    <string name="spaces_menu_badge_show">Tonen in badge</string>
+    <string name="settings_spaces_off_badge">Niet in badge</string>
 </resources>

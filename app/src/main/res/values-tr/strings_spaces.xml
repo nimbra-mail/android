@@ -90,4 +90,7 @@
     <string name="settings_account_space_header">ALAN</string>
     <string name="settings_account_space">Alan</string>
     <string name="settings_account_space_detail">Postaları yalnızca bu alan açıkken görünür.</string>
+    <string name="spaces_menu_badge_hide">Sayıdan gizle</string>
+    <string name="spaces_menu_badge_show">Sayıda göster</string>
+    <string name="settings_spaces_off_badge">Sayıda değil</string>
 </resources>

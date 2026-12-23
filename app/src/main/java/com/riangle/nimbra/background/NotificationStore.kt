@@ -8,9 +8,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  * What the app keeps about notifications on this device, in its own preferences (iOS:
  * `NotificationStore.swift`). No mail in it: account ids and the engine's opaque cursors.
  *
- * The per-account switches live here, not in the engine: `Preferences` has one switch for
- * every account. An account whose switch is off still has its changes checked, so turning it
- * back on does not bring a backlog of notifications. [preferences] null keeps it all in
+ * Which accounts are muted is the engine's (`muteAccount`); a muted one still has its changes
+ * checked, so turning it back on does not bring a backlog of notifications. [preferences] null keeps it all in
  * memory (the demo, tests).
  */
 class NotificationStore(private val preferences: SharedPreferences? = null) {
@@ -22,10 +21,13 @@ class NotificationStore(private val preferences: SharedPreferences? = null) {
      */
     val checking = AtomicBoolean(false)
 
-    /** Accounts whose new mail does not notify. */
-    var muted: Set<String>
-        get() = strings(MUTED)
-        set(value) = put(MUTED, value)
+    /**
+     * The accounts muted before the engine kept them (up to Nimbra 0.1 on core 0.1.117): moved
+     * into it once (`adoptKeptMutes`), then null, and never written again.
+     */
+    var keptMutes: Set<String>?
+        get() = strings(MUTED).takeIf { it.isNotEmpty() }
+        set(value) = put(MUTED, value?.takeIf { it.isNotEmpty() })
 
     /** 16 · Ask was shown once (turned on or "Not now"): it does not come back by itself. */
     var asked: Boolean
@@ -75,7 +77,7 @@ class NotificationStore(private val preferences: SharedPreferences? = null) {
     /** An account removed from the device: nothing of it stays. */
     fun forget(account: String) {
         setCursor(null, account)
-        muted = muted - account
+        keptMutes = keptMutes?.minus(account)
         val its = NotificationId.group(account) + ":"
         scheduledReturns = scheduledReturns.filterNot { it.startsWith(its) }.toSet()
     }

@@ -1,13 +1,12 @@
 package com.riangle.nimbra.features.thread
 
-import com.riangle.nimbra.model.labelColor
-import com.riangle.nimbra.design.engineColor
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
-import android.provider.CalendarContract
 import android.net.Uri
+import android.provider.CalendarContract
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,13 +23,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -42,8 +42,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -72,75 +70,78 @@ import com.riangle.nimbra.design.LoadingLines
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
-import com.riangle.nimbra.design.text
 import com.riangle.nimbra.design.TabBarMeasures
 import com.riangle.nimbra.design.ThreadActionBar
 import com.riangle.nimbra.design.ThreadActionBarMeasures
+import com.riangle.nimbra.design.engineColor
+import com.riangle.nimbra.design.text
+import com.riangle.nimbra.engine.MailError
+import com.riangle.nimbra.features.labels.LabelsSheet
+import com.riangle.nimbra.features.mailboxes.icon
+import com.riangle.nimbra.features.mailboxes.title
 import com.riangle.nimbra.features.snooze.SnoozeSheet
 import com.riangle.nimbra.features.thread.web.MailNavigation
 import com.riangle.nimbra.model.Answer
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.CalendarInvite
 import com.riangle.nimbra.model.DeleteOutcome
+import com.riangle.nimbra.model.LabelRequest
 import com.riangle.nimbra.model.OpenedThread
+import com.riangle.nimbra.model.RelatedMail
 import com.riangle.nimbra.model.SenderWords
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.allowImages
 import com.riangle.nimbra.model.alwaysLoadChoices
 import com.riangle.nimbra.model.alwaysLoadImages
-import com.riangle.nimbra.model.flipReaderImages
-import com.riangle.nimbra.model.readerImagesShown
-import com.riangle.nimbra.model.readerLoadsImages
 import com.riangle.nimbra.model.attachmentFile
 import com.riangle.nimbra.model.bin
+import com.riangle.nimbra.model.blockSenderOf
+import com.riangle.nimbra.model.canReportSpam
+import com.riangle.nimbra.model.canSnooze
 import com.riangle.nimbra.model.deleteForever
+import com.riangle.nimbra.model.findRelated
+import com.riangle.nimbra.model.flipReaderImages
 import com.riangle.nimbra.model.functions
 import com.riangle.nimbra.model.gmailUrl
+import com.riangle.nimbra.model.grantFullAccessThenDelete
+import com.riangle.nimbra.model.hasLabels
 import com.riangle.nimbra.model.id
+import com.riangle.nimbra.model.isBlocked
 import com.riangle.nimbra.model.isInDrafts
 import com.riangle.nimbra.model.isOwnAddress
 import com.riangle.nimbra.model.keepUnread
-import com.riangle.nimbra.model.LabelRequest
-import com.riangle.nimbra.model.hasLabels
-import com.riangle.nimbra.model.isBlocked
-import com.riangle.nimbra.model.blockSenderOf
-import com.riangle.nimbra.model.unblockSenderOf
-import com.riangle.nimbra.features.labels.LabelsSheet
+import com.riangle.nimbra.model.labelColor
 import com.riangle.nimbra.model.labelNames
 import com.riangle.nimbra.model.loadMessages
 import com.riangle.nimbra.model.loadsImages
 import com.riangle.nimbra.model.markDoneFromThread
 import com.riangle.nimbra.model.moveToInbox
-import com.riangle.nimbra.model.RelatedMail
-import com.riangle.nimbra.model.canReportSpam
-import com.riangle.nimbra.model.findRelated
-import com.riangle.nimbra.model.reportSpam
-import com.riangle.nimbra.model.replyAllReachesOthers
-import com.riangle.nimbra.features.mailboxes.icon
-import com.riangle.nimbra.features.mailboxes.title
-import com.riangle.nimbra.model.grantFullAccessThenDelete
-import com.riangle.nimbra.model.showAlert
-import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.model.open
 import com.riangle.nimbra.model.openMailto
 import com.riangle.nimbra.model.outsideInbox
 import com.riangle.nimbra.model.ownAddresses
+import com.riangle.nimbra.model.readerImagesShown
+import com.riangle.nimbra.model.readerLoadsImages
 import com.riangle.nimbra.model.remoteImage
 import com.riangle.nimbra.model.removeAttachmentFiles
-import com.riangle.nimbra.model.showsOriginal
+import com.riangle.nimbra.model.replyAllReachesOthers
+import com.riangle.nimbra.model.reportSpam
+import com.riangle.nimbra.model.showAlert
 import com.riangle.nimbra.model.shownFrom
 import com.riangle.nimbra.model.shownSubject
+import com.riangle.nimbra.model.showsOriginal
 import com.riangle.nimbra.model.snooze
 import com.riangle.nimbra.model.startAnswer
 import com.riangle.nimbra.model.startUnsubscribe
 import com.riangle.nimbra.model.switchView
 import com.riangle.nimbra.model.toggleStar
 import com.riangle.nimbra.model.trash
+import com.riangle.nimbra.model.unblockSenderOf
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.riangle.nimbra.model.CalendarInvite
 
 /**
  * 03 · Thread: the subject beside Back in the header with Star and More, then the labels, who
@@ -258,7 +259,7 @@ fun ThreadScreen(
                     bar = column,
                     actions = listOf(
                         BarAction(NimbraIcon.Done, stringResource(R.string.done)) { scope.launch { model.markDoneFromThread(key) } },
-                        BarAction(NimbraIcon.Clock, stringResource(R.string.snooze)) { snoozing.value = true },
+                        BarAction(NimbraIcon.Clock, stringResource(R.string.snooze)) { snoozing.value = true }.takeIf { state.canSnooze(key) },
                         BarAction(NimbraIcon.Reply, stringResource(R.string.reply)) { model.startAnswer(Answer.Reply, key) },
                         // Only once the latest message shows there is someone else to answer;
                         // More has it otherwise.
@@ -350,11 +351,11 @@ fun ThreadScreen(
             ThreadActionBar(
                 actions = listOf(
                     BarAction(NimbraIcon.Done, stringResource(R.string.done)) { scope.launch { model.markDoneFromThread(key) } },
-                    BarAction(NimbraIcon.Clock, stringResource(R.string.snooze)) { snoozing.value = true },
+                    BarAction(NimbraIcon.Clock, stringResource(R.string.snooze)) { snoozing.value = true }.takeIf { state.canSnooze(key) },
                     BarAction(NimbraIcon.Trash, stringResource(if (inTrash) R.string.delete_forever else R.string.move_to_trash), ::trashOrDelete),
                     BarAction(NimbraIcon.Reply, stringResource(R.string.reply)) { model.startAnswer(Answer.Reply, key) },
                     BarAction(NimbraIcon.Forward, stringResource(R.string.forward)) { model.startAnswer(Answer.Forward, key) },
-                ),
+                ).filterNotNull(),
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()

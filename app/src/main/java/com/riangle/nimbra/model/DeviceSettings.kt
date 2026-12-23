@@ -5,7 +5,6 @@ import android.content.SharedPreferences
 import com.riangle.nimbra.background.NotificationButton
 import com.riangle.nimbra.background.NotificationSound
 import com.riangle.nimbra.background.UsageCounts
-import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.design.ThemeColors
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -85,7 +84,7 @@ class DeviceSettings(
     var place: Place?
         get() {
             val account = string(PLACE_ACCOUNT) ?: return null
-            val split = string(PLACE_SPLIT)?.let { id -> SplitCategory.entries.firstOrNull { it.labelId == id } }
+            val split = string(PLACE_SPLIT)?.let(::splitCategory)
             return Place(account, split, flag(preferences, PLACE_ALL_INBOXES, false))
         }
         set(value) {
@@ -101,7 +100,7 @@ class DeviceSettings(
      */
     fun spacePlace(spaceId: String): Place? {
         val account = string(SPACE_PLACE + spaceId + ".account") ?: return null
-        val split = string(SPACE_PLACE + spaceId + ".split")?.let { id -> SplitCategory.entries.firstOrNull { it.labelId == id } }
+        val split = string(SPACE_PLACE + spaceId + ".split")?.let(::splitCategory)
         return Place(account, split, flag(preferences, SPACE_PLACE + spaceId + ".allInboxes", false))
     }
 
@@ -200,11 +199,6 @@ data class PhoneSettings(
     val notificationButtons: List<NotificationButton>,
     /** Settings › Notifications › Notification sound. */
     val notificationSound: NotificationSound = NotificationSound.NimbraChime,
-    /**
-     * Settings › Notifications, each account's switch, by its address in lower case: account
-     * ids are this phone's own, the address is what another phone knows it by.
-     */
-    val notifies: Map<String, Boolean>,
 ) {
     /** The `app.android` object. */
     fun encoded(): JsonObject = buildJsonObject {
@@ -222,19 +216,16 @@ data class PhoneSettings(
         put(Key.USAGE_COUNTS, usageCounts)
         putJsonArray(Key.NOTIFICATION_BUTTONS) { notificationButtons.forEach { add(JsonPrimitive(it.saved)) } }
         put(Key.NOTIFICATION_SOUND, notificationSound.saved)
-        putJsonObject(Key.NOTIFIES) { notifies.toSortedMap().forEach { (address, on) -> put(address, on) } }
     }
 
     /**
      * These settings with each one [backup] (an `app.android` object) holds in its place. A
      * value missing, of the wrong type or unknown to this version (a later one's) leaves the
-     * setting as it is. An account's switch is taken only for an account this phone has.
+     * setting as it is.
      */
     fun updated(backup: JsonObject): PhoneSettings {
         val swiped = backup[Key.SWIPES] as? JsonObject
         fun swipe(key: String, current: SwipeChoice) = SwipeChoice.of(swiped?.text(key)) ?: current
-        val notifiesNow = (backup[Key.NOTIFIES] as? JsonObject)
-            ?.let { kept -> notifies.mapValues { (address, on) -> kept.flag(address) ?: on } }
         return PhoneSettings(
             appearance = backup.text(Key.APPEARANCE)?.let { name -> Appearance.entries.firstOrNull { it.name == name } } ?: appearance,
             themeColors = backup.text(Key.THEME_COLORS)?.let { key -> ThemeColors.entries.firstOrNull { it.key == key } } ?: themeColors,
@@ -246,7 +237,6 @@ data class PhoneSettings(
             usageCounts = backup.flag(Key.USAGE_COUNTS) ?: usageCounts,
             notificationButtons = buttons(backup[Key.NOTIFICATION_BUTTONS]) ?: notificationButtons,
             notificationSound = NotificationSound.known(backup.text(Key.NOTIFICATION_SOUND)) ?: notificationSound,
-            notifies = notifiesNow ?: notifies,
         )
     }
 
@@ -268,10 +258,17 @@ data class PhoneSettings(
         const val NOTIFIES = "notifies"
     }
 
-    private companion object {
-        fun JsonObject.text(key: String): String? = (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.content
+    companion object {
+        /**
+         * The accounts an earlier version's backup muted, by their address in lower case: it kept
+         * each one's switch here. The engine's own part of a backup has them now.
+         */
+        fun mutedAddresses(backup: JsonObject): Set<String> =
+            (backup[Key.NOTIFIES] as? JsonObject)?.let { kept -> kept.keys.filter { kept.flag(it) == false }.map { it.lowercase() }.toSet() }.orEmpty()
 
-        fun JsonObject.flag(key: String): Boolean? = (this[key] as? JsonPrimitive)?.takeIf { !it.isString }?.booleanOrNull
+        private fun JsonObject.text(key: String): String? = (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.content
+
+        private fun JsonObject.flag(key: String): Boolean? = (this[key] as? JsonPrimitive)?.takeIf { !it.isString }?.booleanOrNull
 
         /** A list of buttons, each one this version knows; null for anything else. */
         fun buttons(element: JsonElement?): List<NotificationButton>? {

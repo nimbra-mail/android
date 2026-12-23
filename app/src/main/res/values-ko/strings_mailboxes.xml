@@ -48,4 +48,5 @@
     <string name="row_move_to">이동…</string>
     <string name="report_spam">스팸 신고</string>
     <string name="swipe_delete">삭제</string>
+    <string name="shared_section">공유</string>
 </resources>

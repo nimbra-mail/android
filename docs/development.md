@@ -57,7 +57,7 @@ nimbra.gmailTopic=projects/<pub/sub project>/topics/gmail-push
 
 or drop the Firebase console's `google-services.json` (gitignored too) into `app/`: the build reads the client for `com.riangle.nimbra` from it. There is no Google Services plugin: the app starts Firebase itself (`PushTokens`), only in a build that pushes, with token auto-init off, Firebase's own start provider removed, and nothing of Firebase but Messaging (no analytics). Without the values, or with any of the wrong shape, the push service is left out of the manifest, sign-in asks for nothing push needs, and every account keeps the background check. `nimbra.gmailTopic` is the relay's Pub/Sub topic (its README); without it Gmail accounts stay on the background check while Microsoft's are pushed.
 
-The relay must have FCM turned on (`FCM_*` in its README) and the Android Google client id in `GOOGLE_CLIENT_IDS`. Registering the phone's FCM token needs the engine's `registerPushDeviceFcm`, which comes in a core release after 0.1.117: until the app is on it, `PushDeviceRegistration.supported` is false and push stays off.
+The relay must have FCM turned on (`FCM_*` in its README) and the Android Google client id in `GOOGLE_CLIENT_IDS`. The server takes 30 registrations a day from a phone, accounts included, so the app registers only when the FCM token changed or a day passed, and counts what it spends (`PushStore.spendRegistration`).
 
 ### Usage counts
 

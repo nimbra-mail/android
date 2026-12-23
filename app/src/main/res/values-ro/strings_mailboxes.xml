@@ -48,4 +48,5 @@
     <string name="row_move_to">Mută în…</string>
     <string name="report_spam">Raportează ca spam</string>
     <string name="swipe_delete">Șterge</string>
+    <string name="shared_section">PARTAJATE</string>
 </resources>

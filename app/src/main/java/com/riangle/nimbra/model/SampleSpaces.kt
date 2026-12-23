@@ -57,6 +57,9 @@ class SampleSpaces(
     /** Whether new mail of [account] stays silent for its Space. */
     fun muted(account: String): Boolean = list.size >= 2 && list.any { it.id == spaceOf(account) && it.muted }
 
+    /** Whether the badge leaves out the mail of [account] for its Space. */
+    fun offBadge(account: String): Boolean = list.size >= 2 && list.any { it.id == spaceOf(account) && it.hiddenFromBadge }
+
     /**
      * Each account's Space and the Space shown as they resolve now, written down (core's
      * `pin_spaces`), so a change to the list (a new first Space) moves no account.
@@ -136,6 +139,11 @@ class SampleSpaces(
     fun mute(id: String, muted: Boolean) {
         find(id)
         list = list.map { if (it.id == id) it.copy(muted = muted) else it }
+    }
+
+    fun hideFromBadge(id: String, hidden: Boolean) {
+        find(id)
+        list = list.map { if (it.id == id) it.copy(hiddenFromBadge = hidden) else it }
     }
 
     private fun find(id: String): Space =

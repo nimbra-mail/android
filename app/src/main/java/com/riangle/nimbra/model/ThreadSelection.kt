@@ -103,9 +103,9 @@ data class BulkOptions(
         /**
          * What the bar offers for [picked] (each thread with its row) in [mailbox]. [hasLabels]:
          * whether an account keeps labels (Gmail) rather than folders; null for an account not
-         * known.
+         * known. [isShared]: the list is a shared mailbox's, whose mail does not snooze.
          */
-        fun of(mailbox: Mailbox, picked: List<Pair<ThreadKey, ThreadRow>>, hasLabels: (String) -> Boolean?): BulkOptions {
+        fun of(mailbox: Mailbox, picked: List<Pair<ThreadKey, ThreadRow>>, hasLabels: (String) -> Boolean?, isShared: Boolean = false): BulkOptions {
             val restoring = mailbox.restoringAction
             val accounts = picked.map { it.first.accountId }.toSet()
             val account = accounts.singleOrNull()
@@ -119,7 +119,7 @@ data class BulkOptions(
                 star = if (picked.isNotEmpty() && picked.all { it.second.starred }) ThreadAction.UNSTAR else ThreadAction.STAR,
                 accountId = account,
                 canLabel = account?.let(hasLabels) ?: false,
-                canSnooze = mailbox.isInboxLike,
+                canSnooze = mailbox.isInboxLike && !isShared,
                 canReportSpam = mailbox != Mailbox.Spam && mailbox != Mailbox.Trash,
                 deletesForever = mailbox == Mailbox.Trash,
             )

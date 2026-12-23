@@ -26,17 +26,15 @@ fun AppState.labels(accountId: String?): List<MailLabel> {
 /** The labels a thread has, by id. */
 fun AppState.labelIds(key: ThreadKey): Set<String> {
     val on = row(key)?.labels.orEmpty().toSet()
-    return labels(key.accountId).map { it.id }.filter { it in on }.toSet()
+    return labelsFor(key).map { it.id }.filter { it in on }.toSet()
 }
 
 /** The account's labels fetched again, then its list of mailboxes. Network. */
 suspend fun AppModel.refreshLabels(accountId: String) {
-    val boxes = engine(accountId) { engine ->
-        engine.labels(accountId)
-        engine.mailboxes(accountId)
-    } ?: return
+    val (labels, boxes) = engine(accountId) { engine -> engine.labels(accountId) to engine.mailboxes(accountId) } ?: return
     reached(accountId)
-    _state.update { it.copy(mailboxes = it.mailboxes + (accountId to boxes)) }
+    val shared = SharedFolder.of(labels)
+    _state.update { it.copy(mailboxes = it.mailboxes + (accountId to boxes), sharedFolders = it.sharedFolders + (accountId to shared)) }
 }
 
 /**
@@ -153,14 +151,15 @@ fun AppState.source(key: ThreadKey): Mailbox {
     val holding = listings.filter { (listing, value) ->
         value.threads.any { it.id == key.threadId && (it.accountId ?: listing.accountId) == key.accountId }
     }.keys
-    if (holding.any { it.mailbox.isInboxLike }) return Mailbox.Inbox
-    return holding.firstOrNull { it.accountId == key.accountId }?.mailbox ?: Mailbox.AllMail
+    // A shared mailbox's Inbox is an inbox to the engine, which acts within that mailbox.
+    if (holding.any { actsAs(it).isInboxLike }) return Mailbox.Inbox
+    return holding.firstOrNull { it.accountId == key.accountId }?.let(::actsAs) ?: Mailbox.AllMail
 }
 
 /** Takes a thread out of the account's inboxes and All inboxes (a move, Done). */
 internal fun AppModel.removeFromInboxes(key: ThreadKey) = _state.update { state ->
     state.copy(listings = state.listings.mapValues { (listing, value) ->
-        if ((listing.accountId == key.accountId || listing.isEveryAccount) && listing.mailbox.isInboxLike) {
+        if ((listing.accountId == key.accountId || listing.isEveryAccount) && state.actsAs(listing).isInboxLike) {
             value.copy(threads = value.threads.filterNot { it.isThread(key, listing) })
         } else {
             value

@@ -3,7 +3,9 @@ package com.riangle.nimbra.engine
 import androidx.annotation.StringRes
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.AppPasswordProvider
+import com.riangle.nimbra.core.KeyImportProblem
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.ProtectionProblem
 import com.riangle.nimbra.model.Words
 
 /**
@@ -80,6 +82,15 @@ sealed class MailError : Exception() {
      */
     data class CertificateName(val incoming: Boolean, val host: String, val names: List<String>, val suggested: String?) : MailError()
 
+    /**
+     * The message asks to be signed or encrypted and cannot be ([problem]: a recipient without a
+     * key, an account without one). Nothing was sent or saved.
+     */
+    data class Protection(val problem: ProtectionProblem) : MailError()
+
+    /** A key or certificate file that cannot be used, and why. Nothing was kept. */
+    data class KeyImport(val problem: KeyImportProblem) : MailError()
+
     /** The alert's title. */
     @get:StringRes
     val title: Int
@@ -107,6 +118,8 @@ sealed class MailError : Exception() {
             Unsupported -> Words.Resource(R.string.error_unsupported)
             UnknownDevice, DeviceRejected -> Words.Resource(R.string.error_failed)
             is CertificateName -> certificateMessage(incoming, host, names, suggested)
+            is Protection -> protectionMessage(problem)
+            is KeyImport -> Words.Resource(R.string.key_import_unusable)
             is NotConfigured -> when (provider) {
                 OAuthProvider.Google -> Words.Resource(R.string.sign_in_google_not_set_up)
                 OAuthProvider.Microsoft -> Words.Resource(R.string.sign_in_microsoft_not_set_up)
@@ -136,7 +149,17 @@ sealed class MailError : Exception() {
             is NimbraException.UnknownDevice -> UnknownDevice
             is NimbraException.DeviceRejected -> DeviceRejected
             is NimbraException.CertificateName -> CertificateName(error.incoming, error.host, error.names, error.suggested)
+            is NimbraException.Protection -> Protection(error.problem)
+            is NimbraException.KeyImport -> KeyImport(error.problem)
             else -> Worded(R.string.error_failed)
+        }
+
+        /** Why a message cannot be signed or encrypted as it asks, with who it is about. */
+        fun protectionMessage(problem: ProtectionProblem): Words = when (problem) {
+            is ProtectionProblem.MissingKeys -> Words.Listing(R.string.protection_missing_keys, emptyList(), problem.addresses)
+            is ProtectionProblem.NoKey -> Words.Resource(R.string.protection_no_key)
+            is ProtectionProblem.NotForAddress -> Words.Resource(R.string.protection_not_for_address, listOf(problem.address))
+            is ProtectionProblem.Expired -> Words.Resource(R.string.protection_expired)
         }
 
         /**

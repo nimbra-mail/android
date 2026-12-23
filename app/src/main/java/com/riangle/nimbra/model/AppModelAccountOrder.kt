@@ -12,11 +12,11 @@ import kotlinx.coroutines.launch
  * refuses (the alert says why).
  */
 fun AppModel.moveAccount(from: Int, to: Int) {
-    val accounts = _state.value.accounts
+    val accounts = _state.value.allAccounts
     if (from !in accounts.indices || to !in accounts.indices || from == to) return
     val id = accounts[from].id
     val moved = accounts.toMutableList().apply { add(to, removeAt(from)) }
-    _state.update { it.copy(accounts = moved) }
+    _state.update { it.copy(allAccounts = moved) }
     work.launch {
         engine(id, report = true) { it.moveAccount(id, to.toUInt()) }
         reloadAccounts()
@@ -32,6 +32,6 @@ fun AppModel.moveListedAccount(from: Int, to: Int) {
     val state = _state.value
     val listed = state.spaceAccounts
     if (from !in listed.indices || to !in listed.indices || from == to) return
-    val all = state.accounts.map { it.id }
+    val all = state.allAccounts.map { it.id }
     moveAccount(all.indexOf(listed[from].id), all.indexOf(listed[to].id))
 }

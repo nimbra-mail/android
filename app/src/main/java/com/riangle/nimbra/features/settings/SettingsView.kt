@@ -80,14 +80,14 @@ fun SettingsView(state: AppState, actions: SettingsActions, backup: @Composable 
     SettingsScreen(stringResource(R.string.settings), SheetLeading.Close, actions.close, scroll) {
         SettingsHeader(stringResource(R.string.accounts_header))
         GroupCard {
-            state.accounts.forEachIndexed { index, account ->
+            state.allAccounts.forEachIndexed { index, account ->
                 SettingsAccountRow(account, divider = index > 0) { actions.open(SettingsPage.Account(account.id)) }
             }
             ListRow(
                 stringResource(R.string.add_account),
                 icon = NimbraIcon.Plus,
                 titleColor = NimbraTheme.colors.accent,
-                divider = state.accounts.isNotEmpty(),
+                divider = state.allAccounts.isNotEmpty(),
                 iconSlot = 28.dp,
                 onClick = actions.addAccount,
             )
@@ -198,7 +198,7 @@ fun SettingsView(state: AppState, actions: SettingsActions, backup: @Composable 
     }
 }
 
-/** The kit's Account Row in Settings: the photo (28), name and address, its colour's dot, and the chevron. */
+/** The kit's Account Row in Settings: the photo (28), name and address, its colour's dot (Off, when it is turned off), and the chevron. */
 @Composable
 private fun SettingsAccountRow(account: Account, divider: Boolean, onClick: () -> Unit) {
     val colors = NimbraTheme.colors
@@ -218,7 +218,7 @@ private fun SettingsAccountRow(account: Account, divider: Boolean, onClick: () -
                 Text(account.displayName, style = NimbraTextStyle.Body.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(account.email, style = NimbraTextStyle.Footnote.style, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            AccountColorDot(account)
+            if (account.off) ListRowValue(stringResource(R.string.setting_off)) else AccountColorDot(account)
             ListRowChevron()
         }
     }

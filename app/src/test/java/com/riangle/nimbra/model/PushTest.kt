@@ -146,6 +146,45 @@ class PushTest {
         assertEquals(listOf("disable g1"), engine.pushCalls)
     }
 
+    @Test fun anAccountTurnedOffStopsItsPushAndGetsItBackOnceOn() = runTest {
+        val (model, engine) = pushing(this, listOf(FakeEngine.gmail, microsoft))
+        model.start()
+        model.syncPush()
+        engine.pushCalls.clear()
+        assertTrue(model.turnOffAccountNow("m1"))
+        assertEquals(listOf("disable m1"), engine.pushCalls)
+        engine.pushCalls.clear()
+        model.syncPush()
+        assertEquals(emptyList<String>(), engine.pushCalls)
+        model.turnOnAccountNow("m1")
+        assertEquals(listOf("enable m1"), engine.pushCalls)
+    }
+
+    @Test fun aRefusedAccountIsNotAskedAgainForAnHour() = runTest {
+        val clock = longArrayOf(now)
+        val (model, engine) = pushing(this, listOf(microsoft), now = { clock[0] })
+        engine.refuses += "m1"
+        model.syncPush()
+        model.syncPush()
+        assertEquals(listOf("enable m1"), engine.pushCalls.filter { it.startsWith("enable") })
+        clock[0] += PushConfig.RETRY_MS
+        engine.refuses.clear()
+        model.syncPush()
+        assertEquals(2, engine.pushCalls.count { it.startsWith("enable") })
+    }
+
+    @Test fun aDaysRegistrationsStayUnderTheServersLimit() {
+        val store = PushStore(null) { MemorySecrets() }
+        repeat(PushConfig.DAILY_REGISTRATIONS - 1) { assertTrue(store.spendRegistration(now + it)) }
+        assertTrue(store.spendRegistration(now + 1_000))
+        assertFalse(store.spendRegistration(now + 1_500))
+        // One that never reached the server is given back.
+        store.refundRegistration(now + 1_000)
+        assertTrue(store.spendRegistration(now + 2_000))
+        assertFalse(store.spendRegistration(now + 3_000))
+        assertTrue(store.spendRegistration(now + DAY + 60_000))
+    }
+
     @Test fun aSignInFromBeforePushIsSetAsideUntilSignedInAgain() = runTest {
         val (model, engine, push) = pushing(this, listOf(microsoft))
         engine.needsConsent += "m1"
@@ -236,6 +275,8 @@ private class PushEngine(val base: NotifyEngine) : MailEngine by base {
     val pushCalls = mutableListOf<String>()
     /** Accounts whose sign-in is from before push. */
     val needsConsent = mutableSetOf<String>()
+    /** Accounts the push server refuses. */
+    val refuses = mutableSetOf<String>()
     /** A device id whose key the server refuses. */
     var rejectDevice: String? = null
 
@@ -246,6 +287,7 @@ private class PushEngine(val base: NotifyEngine) : MailEngine by base {
 
     private fun answer(accountId: String, target: PushTarget): PushRegistration {
         if (accountId in needsConsent) throw NimbraException.NeedsConsent(accountId)
+        if (accountId in refuses) throw NimbraException.Failed("refused")
         if (target.server.deviceId == rejectDevice) throw NimbraException.DeviceRejected()
         val graph = base.accounts().first { it.id == accountId }.kind == AccountKind.MICROSOFT
         return PushRegistration(

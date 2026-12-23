@@ -244,4 +244,42 @@
     <string name="sound_gentle_ping">Gentle Ping</string>
     <string name="sound_subtle_chord">Subtle Chord</string>
     <string name="sound_system">Android System Sound</string>
+    <!-- An account's page: turning it off, Always Bcc -->
+    <string name="turn_off_account">Turn off this account</string>
+    <string name="turn_on_account">Turn on this account</string>
+    <string name="turn_off_account_footnote">Nimbra stops checking it and leaves it out of your inboxes. Its sign-in and mail stay on this phone.</string>
+    <string name="account_off_footnote">Nimbra isn’t checking this account. Its sign-in and mail are still on this phone.</string>
+    <string name="account_last_on">At least one account stays on</string>
+    <string name="account_still_sending">A message from this account is still being sent. Turn it off again in a moment.</string>
+    <!-- %1$s: the account's address -->
+    <string name="account_turned_off">Turned off %1$s. Turn it on again in Settings › Accounts.</string>
+    <string name="always_bcc">Always Bcc</string>
+    <plurals name="address_count">
+        <item quantity="one">%d address</item>
+        <item quantity="other">%d addresses</item>
+    </plurals>
+    <string name="always_bcc_footnote">Every message this account sends, replies and forwards too, goes to these addresses as Bcc. Separate them with commas. Remove one from a message in its Bcc.</string>
+    <string name="always_bcc_placeholder">archive@example.com</string>
+    <!-- Mailbox behaviors: the folder used for each job. %1$s: a folder's name -->
+    <string name="mailbox_behaviors">Mailbox behaviors</string>
+    <string name="role_archive">Archive</string>
+    <string name="role_server_default">Server default</string>
+    <string name="role_default_folder">%1$s (default)</string>
+    <string name="role_gmail_footnote">Archiving can also add a label. Gmail keeps its own Trash, Spam, Sent and Drafts.</string>
+    <string name="role_missing_footnote">The folder picked is gone from the server, so its default is used.</string>
+    <string name="role_emptied_footnote">Emptying it deletes everything in this folder for good.</string>
+    <string name="role_trash_title">Use “%1$s” as Trash?</string>
+    <string name="role_spam_title">Use “%1$s” as Spam?</string>
+    <string name="role_use_trash">Use as Trash</string>
+    <string name="role_use_spam">Use as Spam</string>
+    <!-- Microsoft 365 shared mailboxes. %1$s: the address, or how many an account opens at most -->
+    <string name="shared_mailboxes">Shared mailboxes</string>
+    <string name="shared_mailboxes_footnote">Mailboxes you have Full Access to in Microsoft 365, such as support@.</string>
+    <string name="shared_mailbox_remove">Remove shared mailbox</string>
+    <string name="shared_mailbox_unavailable">Microsoft didn’t let you open %1$s. Check that you have Full Access to it and that IMAP is on for it (your admin can check both). A new permission can take up to an hour to work.</string>
+    <string name="not_an_email_address">That is not an email address.</string>
+    <string name="shared_mailbox_own_address">That is this account’s own address. Add a mailbox shared with it.</string>
+    <string name="shared_mailbox_already_there">That shared mailbox is already there.</string>
+    <string name="shared_mailbox_not_microsoft">Only a Microsoft account can open a shared mailbox this way.</string>
+    <string name="shared_mailbox_too_many">An account can open at most %1$s shared mailboxes.</string>
 </resources>

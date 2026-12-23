@@ -96,4 +96,7 @@
     <string name="settings_account_space_header">ПРОСТІР</string>
     <string name="settings_account_space">Простір</string>
     <string name="settings_account_space_detail">Пошта облікового запису видна, лише поки відкрито цей простір.</string>
+    <string name="spaces_menu_badge_hide">Сховати зі значка</string>
+    <string name="spaces_menu_badge_show">Показувати на значку</string>
+    <string name="settings_spaces_off_badge">Не на значку</string>
 </resources>

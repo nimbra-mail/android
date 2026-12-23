@@ -28,6 +28,7 @@ fun AppModel.startCompose() {
         val composer = Composer(Composer.Kind.New, from, functions)
         composer.alias = _state.value.account(from)?.newMessageAlias
         composer.signature = startingSignature(from, composer.alias)
+        composer.applyAlwaysBcc(_state.value.alwaysBcc(from))
         present(composer)
     }
 }
@@ -60,6 +61,7 @@ fun AppModel.startAnswer(answer: Answer, to: ThreadKey) {
         composer.signature = started.signature?.let { Composer.Signature(it) }
         // From the alias the answered message was sent to, as on the Mac.
         composer.alias = _state.value.account(to.accountId)?.alias(started.from)
+        composer.applyAlwaysBcc(_state.value.alwaysBcc(to.accountId))
         present(composer)
     }
 }
@@ -108,6 +110,7 @@ fun AppModel.openDraft(thread: ThreadKey) {
         val composer = Composer.draft(draft, thread.accountId, functions)
         composer.alias = _state.value.account(thread.accountId)?.alias(draft.from?.address)
         composer.isKeptDraft = true
+        composer.recognizeAlwaysBcc(_state.value.alwaysBcc(thread.accountId))
         composer.listedAs = thread
         composer.inDraftsAt = now()
         composer.signature?.let { signature ->
@@ -138,6 +141,7 @@ fun AppModel.openMailto(link: String): Boolean {
     val composer = Composer.mailto(mailto, from, functions)
     val alias = state.account(from)?.newMessageAlias
     composer.alias = alias
+    composer.applyAlwaysBcc(state.alwaysBcc(from))
     present(composer)
     work.launch {
         val signature = startingSignature(from, alias)
@@ -163,6 +167,7 @@ fun AppModel.startUnsubscribe(to: String, subject: String, body: String, account
     composer.text = body
     composer.written = if (body.isEmpty()) "<div><br></div>" else functions.textToHtml(body)
     composer.signature = null
+    composer.applyAlwaysBcc(_state.value.alwaysBcc(accountId))
     present(composer)
 }
 

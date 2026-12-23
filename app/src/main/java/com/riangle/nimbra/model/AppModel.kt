@@ -77,8 +77,11 @@ data class ThreadKey(val accountId: String, val threadId: String)
 /** The app's state, as the iOS app's `AppModel` keeps it. */
 data class AppState(
     val phase: Phase = Phase.Starting,
-    /** The accounts on this device, in the engine's order. */
-    val accounts: List<Account> = emptyList(),
+    /**
+     * Every account on this device, those turned off too, in the engine's order: what Settings
+     * lists. Everything that shows, checks, sends or counts mail reads [accounts].
+     */
+    val allAccounts: List<Account> = emptyList(),
     /** The account the Inbox shows: always one of [spaceAccounts], null in an empty Space. */
     val accountId: String? = null,
     /** The Spaces, in the switcher's order; none with fewer than two (AppModelSpaces). */
@@ -96,6 +99,8 @@ data class AppState(
     val listings: Map<ListingKey, Listing> = emptyMap(),
     /** Each account's mailboxes in order, as the engine lists them. */
     val mailboxes: Map<String, List<MailboxEntry>> = emptyMap(),
+    /** The folders of the shared mailboxes each account opens, once listed by its server (SharedMailboxes). */
+    val sharedFolders: Map<String, List<SharedFolder>> = emptyMap(),
     /** Unread threads per account, by label id ("INBOX", "CATEGORY_PERSONAL"). */
     val unread: Map<String, Map<String, Int>> = emptyMap(),
     /** Total threads per account, by label id ("DRAFT" for Drafts' count). */
@@ -204,6 +209,12 @@ data class AppState(
      */
     val firstSyncing: Set<String> = emptySet(),
 ) {
+    /**
+     * The accounts that are on, in order. One turned off (Settings, its page) is nowhere but in
+     * Settings: the engine refuses to list, check or send for it.
+     */
+    val accounts: List<Account> = if (allAccounts.none { it.off }) allAccounts else allAccounts.filterNot { it.off }
+
     val account: Account? get() = accounts.firstOrNull { it.id == accountId }
 
     /**
@@ -213,8 +224,8 @@ data class AppState(
      */
     val showsOffline: Boolean get() = isOffline && (!hasNetwork || isOfflineConfirmed)
 
-    /** The account with [id]: a merged row's own, for instance. */
-    fun account(id: String): Account? = accounts.firstOrNull { it.id == id }
+    /** The account with [id], on or off: a merged row's own, for instance. */
+    fun account(id: String): Account? = allAccounts.firstOrNull { it.id == id }
 
     /**
      * The accounts listed in the Space shown, in the accounts' order: Mailboxes' accounts, All
@@ -254,9 +265,9 @@ data class AppState(
      * inbox. Merged, every account's together.
      */
     fun unreadCount(category: SplitCategory?): Int {
-        val label = category?.labelId ?: "INBOX"
-        if (isInboxMerged) return spaceAccounts.sumOf { unread[it.id]?.get(label) ?: 0 }
-        return accountId?.let { unread[it]?.get(label) } ?: 0
+        val labels = category?.labelIds ?: listOf("INBOX")
+        val shown = if (isInboxMerged) spaceAccounts.map { it.id } else listOfNotNull(accountId)
+        return shown.sumOf { id -> labels.sumOf { unread[id]?.get(it) ?: 0 } }
     }
 
     /** Unread threads in an account's inbox. */
@@ -450,7 +461,7 @@ class AppModel(
             val place = restoreAccount()
             reloadAccounts()
             restoreSplit(place)
-            val signedIn = _state.value.accounts.isNotEmpty()
+            val signedIn = _state.value.allAccounts.isNotEmpty()
             _state.update { it.copy(phase = if (signedIn) Phase.SignedIn else Phase.Welcome) }
             // Gmail's Send mail as addresses and JMAP identities, for From, while the inbox comes up.
             work.launch { refreshListedAliases() }
@@ -485,7 +496,7 @@ class AppModel(
             }
             val signedOut = if (error is MailError.SignedOut || error is MailError.NeedsAppPassword) {
                 // The engine names the account; null is an address being added, not one listed.
-                val gone = named?.takeIf { id -> state.accounts.any { it.id == id } } ?: accountId
+                val gone = named?.takeIf { id -> state.allAccounts.any { it.id == id } } ?: accountId
                 if (gone != null) state.signedOut + gone else state.signedOut
             } else {
                 state.signedOut

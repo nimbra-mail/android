@@ -93,4 +93,7 @@
     <string name="settings_account_space_header">SPAȚIU</string>
     <string name="settings_account_space">Spațiu</string>
     <string name="settings_account_space_detail">Mesajele contului apar doar cât timp acest spațiu este deschis.</string>
+    <string name="spaces_menu_badge_hide">Ascunde din insignă</string>
+    <string name="spaces_menu_badge_show">Arată în insignă</string>
+    <string name="settings_spaces_off_badge">Nu e în insignă</string>
 </resources>

@@ -215,9 +215,9 @@ fun AppState.labelNames(row: ThreadRow, listingAccount: String): List<String> {
 internal fun AppModel.countedLabels(accountId: String): List<String> {
     val state = _state.value
     val split = state.hasSplitInbox(accountId)
-    val labels = state.mailboxes[accountId].orEmpty().mapNotNull { (it.mailbox as? Mailbox.Label)?.id }
+    val labels = state.mailboxes[accountId].orEmpty().mapNotNull { (it.mailbox as? Mailbox.Label)?.id } + state.sharedCounted(accountId)
     return listOf("INBOX") +
-        (if (split) SplitCategory.entries.map { it.labelId } else emptyList()) +
+        state.splitCategories(accountId).flatMap { it.labelIds } +
         (if (split) listOf("IMPORTANT") else emptyList()) +
         listOf("DRAFT", "SPAM") +
         labels
@@ -271,3 +271,7 @@ internal fun AppModel.beginLoadingMore(key: ListingKey): Boolean {
     }
     return claimed
 }
+
+/** The Split Inbox's categories the account has, as the engine lists them. */
+fun AppState.splitCategories(accountId: String): List<SplitCategory> =
+    mailboxes[accountId].orEmpty().mapNotNull { (it.mailbox as? Mailbox.Split)?.category }

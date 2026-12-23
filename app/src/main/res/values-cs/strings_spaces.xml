@@ -96,4 +96,7 @@
     <string name="settings_account_space_header">PROSTOR</string>
     <string name="settings_account_space">Prostor</string>
     <string name="settings_account_space_detail">Pošta účtu se ukazuje, jen když je tento prostor otevřený.</string>
+    <string name="spaces_menu_badge_hide">Skrýt z odznaku</string>
+    <string name="spaces_menu_badge_show">Zobrazit v odznaku</string>
+    <string name="settings_spaces_off_badge">Mimo odznak</string>
 </resources>

@@ -21,8 +21,14 @@ import kotlinx.coroutines.launch
  * the Space shown, else the Space's default is shown (none in an empty Space).
  */
 internal suspend fun AppModel.reloadAccounts() {
-    val accounts = engine(null) { it.accounts() } ?: return
+    var all = engine(null) { it.accounts() } ?: return
+    if (upkeep.store.keptMutes != null) {
+        adoptKeptMutes(all)
+        all = engine(null) { it.accounts() } ?: return
+    }
+    val accounts = all.filterNot { it.off }
     val spaces = readSpaces(accounts)
+    val known = all.map { it.id }.toSet()
     val ids = accounts.map { it.id }.toSet()
     var rescoped: Set<ListingKey> = emptySet()
     var changedScope = false
@@ -41,7 +47,7 @@ internal suspend fun AppModel.reloadAccounts() {
         changedScope = scopeChanged
         rescoped = if (scopeChanged) state.listings.keys.filter { it.isEveryAccount }.toSet() else emptySet()
         state.copy(
-            accounts = accounts,
+            allAccounts = all,
             accountId = shown,
             split = if (shown == state.accountId) state.split else null,
             spaces = spaces.spaces,
@@ -51,7 +57,7 @@ internal suspend fun AppModel.reloadAccounts() {
             // All inboxes needs two accounts in the Space shown.
             showsEveryAccount = state.showsEveryAccount && (!spacesOn || listed.size > 1),
             listings = state.listings.filterKeys { (it.isEveryAccount && it !in rescoped) || it.accountId in ids },
-            signedOut = state.signedOut intersect ids,
+            signedOut = state.signedOut intersect known,
         )
     }
     // Every-account loads still on their way were another Space's: they keep nothing.
@@ -107,14 +113,9 @@ internal suspend fun AppModel.removeAccountNow(id: String) {
     // Its drafts saved here are gone with it.
     savedDrafts.keys.removeAll { it.accountId == id }
     photosAsked -= id
+    putAwayAccount(id)
     _state.update { state ->
         state.copy(
-            listings = state.listings.filterKeys { it.accountId != id },
-            mailboxes = state.mailboxes - id,
-            unread = state.unread - id,
-            totals = state.totals - id,
-            snoozes = state.snoozes - id,
-            opened = state.opened.filterKeys { it.accountId != id },
             accountPictures = state.accountPictures.copy(
                 photos = state.accountPictures.photos - id,
                 chosen = state.accountPictures.chosen - id,
@@ -126,13 +127,36 @@ internal suspend fun AppModel.removeAccountNow(id: String) {
     upkeep.store.forget(id)
     forgetFirstSync(id)
     reloadAccounts()
-    if (_state.value.accounts.isEmpty()) {
+    if (_state.value.allAccounts.isEmpty()) {
         // The engine forgot the cards with the last account: the switch goes off too.
         systemContacts.reset()
         _state.update { it.copy(phase = Phase.Welcome) }
     } else {
         showInbox()
     }
+}
+
+/**
+ * What the screens hold of an account goes (it was removed, or turned off): its lists, its rows
+ * in every account's lists, its threads, counts and snoozes.
+ */
+internal fun AppModel.putAwayAccount(id: String) = _state.update { state ->
+    state.copy(
+        listings = state.listings.filterKeys { it.accountId != id }.mapValues { (key, listing) ->
+            if (key.isEveryAccount) listing.copy(threads = listing.threads.filter { it.accountId != id }) else listing
+        },
+        mailboxes = state.mailboxes - id,
+        sharedFolders = state.sharedFolders - id,
+        unread = state.unread - id,
+        totals = state.totals - id,
+        snoozes = state.snoozes - id,
+        scheduledSends = state.scheduledSends - id,
+        opened = state.opened.filterKeys { it.accountId != id },
+        search = state.search.copy(results = state.search.results.filter { it.accountId != id }),
+        lastShown = state.lastShown?.takeIf { it.accountId != id },
+        selection = state.selection?.takeIf { it.key.accountId != id && !it.key.isEveryAccount },
+        firstSyncing = state.firstSyncing - id,
+    )
 }
 
 /** An account that signs in with an API token: a JMAP account on Fastmail's own server. */
@@ -322,7 +346,7 @@ suspend fun AppModel.addJmapPasswordAccount(email: String, discovery: JmapDiscov
  */
 suspend fun AppModel.updateJmapToken(accountId: String, token: String): PasswordRefusal? {
     val host = host ?: return PasswordRefusal(Words.Resource(R.string.still_opening))
-    val fastmail = _state.value.accounts.firstOrNull { it.id == accountId }?.isFastmail ?: true
+    val fastmail = _state.value.account(accountId)?.isFastmail ?: true
     val given = if (fastmail) token.trim() else token
     try {
         host.call { it.updateJmapToken(accountId, given) }

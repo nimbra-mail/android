@@ -90,4 +90,7 @@
     <string name="settings_account_space_header">HAPËSIRA</string>
     <string name="settings_account_space">Hapësira</string>
     <string name="settings_account_space_detail">Posta e saj shfaqet vetëm kur kjo hapësirë është e hapur.</string>
+    <string name="spaces_menu_badge_hide">Fshih nga numëruesi</string>
+    <string name="spaces_menu_badge_show">Shfaq në numërues</string>
+    <string name="settings_spaces_off_badge">Jashtë numëruesit</string>
 </resources>

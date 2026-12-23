@@ -16,11 +16,12 @@ import com.riangle.nimbra.R
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.design.ChipLabel
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.splitCategories
 
 /** The split inbox's chips: Inbox (all of it) first, then Gmail's categories with their unread counts. */
 @Composable
 fun SplitChips(state: AppState, onSplit: (SplitCategory?) -> Unit, modifier: Modifier = Modifier) {
-    val chips = listOf<SplitCategory?>(null) + SplitCategory.entries
+    val chips = listOf<SplitCategory?>(null) + state.account?.let { state.splitCategories(it.id) }.orEmpty()
     LazyRow(
         contentPadding = PaddingValues(horizontal = 20.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -44,7 +45,6 @@ fun SplitChips(state: AppState, onSplit: (SplitCategory?) -> Unit, modifier: Mod
 fun SplitCategory?.title(): Int = when (this) {
     null -> R.string.inbox
     SplitCategory.PRIMARY -> R.string.split_primary
-    SplitCategory.UPDATES -> R.string.split_updates
+    SplitCategory.UPDATES, SplitCategory.SOCIAL -> R.string.split_updates
     SplitCategory.PROMOTIONS -> R.string.split_promotions
-    SplitCategory.SOCIAL -> R.string.split_social
 }

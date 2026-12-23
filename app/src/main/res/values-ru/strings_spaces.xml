@@ -96,4 +96,7 @@
     <string name="settings_account_space_header">ПРОСТРАНСТВО</string>
     <string name="settings_account_space">Пространство</string>
     <string name="settings_account_space_detail">Почта аккаунта видна, только пока открыто это пространство.</string>
+    <string name="spaces_menu_badge_hide">Скрыть с наклейки</string>
+    <string name="spaces_menu_badge_show">Показывать на наклейке</string>
+    <string name="settings_spaces_off_badge">Не на наклейке</string>
 </resources>

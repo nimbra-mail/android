@@ -55,6 +55,7 @@ fun LazyListScope.threadSections(
     time: ((ThreadRow) -> String?)? = null,
     swipes: ThreadSwipes? = null,
     mailbox: Mailbox = Mailbox.Inbox,
+    canSnooze: Boolean = true,
     menu: ((ThreadRow, ThreadKey) -> List<RowMenuItem>)? = null,
     accountOf: (ThreadRow) -> String = { it.accountId.orEmpty() },
     inDrafts: Boolean = false,
@@ -69,7 +70,7 @@ fun LazyListScope.threadSections(
         val inset = LocalListInset.current
         val key = ThreadKey(accountOf(row), row.id)
         // Selecting: a tap picks the row; it neither opens nor swipes, and has no menu.
-        val swiped = if (selecting == null) swipes?.row(row, key, mailbox) else null
+        val swiped = if (selecting == null) swipes?.row(row, key, mailbox, canSnooze) else null
         val leading = swiped?.leading.orEmpty()
         val trailing = swiped?.trailing.orEmpty()
         val items = if (selecting == null) menu?.invoke(row, key).orEmpty() else emptyList()

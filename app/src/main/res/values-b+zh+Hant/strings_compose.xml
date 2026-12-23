@@ -97,4 +97,9 @@
     <string name="reset_to_saved_signature">恢復已儲存的簽名</string>
     <string name="draft_deleted_elsewhere">此草稿已在其他裝置上刪除。繼續撰寫即可將它儲存為新草稿。</string>
     <string name="draft_sent_elsewhere">此郵件已從其他裝置寄出。繼續撰寫即可將你的變更儲存為新草稿。</string>
+    <string name="protection_no_key">這部手機上沒有此帳號的金鑰或憑證，因此郵件未傳送。</string>
+    <string name="protection_missing_keys">無法加密此郵件：沒有 %1$s 的金鑰或憑證。</string>
+    <string name="protection_not_for_address">這部手機上的金鑰或憑證不適用於 %1$s，因此郵件未傳送。</string>
+    <string name="protection_expired">此帳號的金鑰或憑證已過期，因此郵件未傳送。</string>
+    <string name="key_import_unusable">該金鑰或憑證無法用於此帳號。</string>
 </resources>

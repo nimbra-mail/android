@@ -72,4 +72,5 @@
     <string name="sign_in_again_token">Fastmail nuk e pranon më tokenin API të kësaj llogarie. Krijoni një të ri me qasje Mail, si dhe Email submission që Nimbra të mund të dërgojë.</string>
     <string name="sign_in_again_jmap_footnote">Serveri nuk e pranon më fjalëkalimin e kësaj llogarie. Futeni përsëri, ose një fjalëkalim aplikacioni ose çelës API nëse shërbimi juaj i postës i krijon. Ruhet në hapësirën e sigurt të ruajtjes në këtë telefon.</string>
     <string name="sign_in_again_footnote">Serveri nuk e pranon më fjalëkalimin e kësaj llogarie. Futni të riun, ose një fjalëkalim aplikacioni. Ruhet në hapësirën e sigurt të ruajtjes në këtë telefon.</string>
+    <string name="jmap_foreign_host">Serveri JMAP i treguar për %1$s është %2$s, që i përket një organizate tjetër. Dikush mund të hiqet si ofruesi juaj për të marrë fjalëkalimin tuaj. Vazhdoni me këtë server vetëm nëse jua ka dhënë ofruesi juaj.</string>
 </resources>

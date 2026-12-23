@@ -60,7 +60,7 @@ fun AppModel.pickAccountColor(id: String, color: String?) {
  * (Settings › Appearance › Account colors), as the Mac's `stripe_hex` gives it ([accountStripes]).
  * Null with one account, which has no rows to tell apart, and for an account no longer there.
  */
-fun AppModel.accountStripe(id: String): String? = accountStripes(_state.value.accounts, palette().map { it.hex })[id]
+fun AppModel.accountStripe(id: String): String? = accountStripes(_state.value.allAccounts, palette().map { it.hex })[id]
 
 /** Each account's colour for its rows in a list of several accounts ([accountStripe]): none with one account. */
 fun accountStripes(accounts: List<com.riangle.nimbra.core.Account>, palette: List<String>): Map<String, String> {
@@ -93,8 +93,9 @@ private suspend fun AppModel.rereadLook(id: String) {
     changeAccount(id) { it.copy(nickname = kept.nickname, color = kept.color) }
 }
 
-private fun AppModel.changeAccount(id: String, change: (com.riangle.nimbra.core.Account) -> com.riangle.nimbra.core.Account) =
-    _state.update { state -> state.copy(accounts = state.accounts.map { if (it.id == id) change(it) else it }) }
+/** Changes an account as shown, on or off, until the engine lists them again. */
+internal fun AppModel.changeAccount(id: String, change: (com.riangle.nimbra.core.Account) -> com.riangle.nimbra.core.Account) =
+    _state.update { state -> state.copy(allAccounts = state.allAccounts.map { if (it.id == id) change(it) else it }) }
 
 // Label colours
 

@@ -48,4 +48,5 @@
     <string name="row_move_to">Переместить в…</string>
     <string name="report_spam">Сообщить о спаме</string>
     <string name="swipe_delete">Удалить</string>
+    <string name="shared_section">ОБЩИЕ</string>
 </resources>

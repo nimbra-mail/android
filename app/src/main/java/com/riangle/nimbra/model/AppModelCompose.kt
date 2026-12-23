@@ -222,6 +222,8 @@ suspend fun AppModel.setFrom(accountId: String, alias: Alias? = null, composer: 
         composerChanged(composer)
         return
     }
+    // Always Bcc is the account's: the old one's addresses go, the new one's come.
+    composer.applyAlwaysBcc(_state.value.alwaysBcc(accountId))
     composer.followReplyHome(old)
     val draft = composer.draftId
     if (draft != null && !composer.isSaving) {

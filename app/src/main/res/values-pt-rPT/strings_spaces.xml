@@ -93,4 +93,7 @@
     <string name="settings_account_space_header">ESPAÇO</string>
     <string name="settings_account_space">Espaço</string>
     <string name="settings_account_space_detail">O e-mail desta conta só aparece enquanto este espaço está aberto.</string>
+    <string name="spaces_menu_badge_hide">Ocultar do indicador</string>
+    <string name="spaces_menu_badge_show">Mostrar no indicador</string>
+    <string name="settings_spaces_off_badge">Fora do indicador</string>
 </resources>

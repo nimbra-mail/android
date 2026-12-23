@@ -10,7 +10,10 @@ import com.riangle.nimbra.core.Discovery
 import com.riangle.nimbra.core.DraftParts
 import com.riangle.nimbra.core.DraftQuote
 import com.riangle.nimbra.core.JmapDiscovery
+import com.riangle.nimbra.core.FolderRole
+import com.riangle.nimbra.core.Label
 import com.riangle.nimbra.core.LabelCount
+import com.riangle.nimbra.core.RoleFolder
 import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
@@ -26,7 +29,6 @@ import com.riangle.nimbra.core.Preferences
 import com.riangle.nimbra.core.SendLaterTime
 import com.riangle.nimbra.core.SnoozeTime
 import com.riangle.nimbra.core.SnoozedThread
-import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadAction
 import com.riangle.nimbra.core.ThreadOutcome
 import com.riangle.nimbra.core.ThreadPage
@@ -111,12 +113,70 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
 
     override fun accounts(): List<Account> = accountList
 
+    // An account's own settings, kept as the engine keeps them
+
+    /** The labels each account's server lists. */
+    val labelLists = mutableMapOf<String, List<Label>>()
+    var roles = listOf<RoleFolder>()
+
+    private fun change(accountId: String, change: (Account) -> Account) {
+        if (accountList.none { it.id == accountId }) throw NimbraException.Invalid("No such account.")
+        accountList = accountList.map { if (it.id == accountId) change(it) else it }
+    }
+
+    override fun turnAccountOff(accountId: String): Boolean {
+        called("turnOff", accountId)
+        if (accountList.none { it.id != accountId && !it.off }) return false
+        change(accountId) { it.copy(off = true) }
+        return true
+    }
+
+    override fun turnAccountOn(accountId: String): Boolean {
+        called("turnOn", accountId)
+        change(accountId) { it.copy(off = false) }
+        return true
+    }
+
+    override fun muteAccount(accountId: String, muted: Boolean) {
+        called("mute", accountId, muted)
+        change(accountId) { it.copy(muted = muted) }
+    }
+
+    override fun setAlwaysBcc(accountId: String, addresses: List<String>): List<String> {
+        called("alwaysBcc", accountId, addresses)
+        change(accountId) { it.copy(alwaysBcc = addresses) }
+        return addresses
+    }
+
+    override fun labels(accountId: String): List<Label> {
+        called("labels", accountId)
+        return labelLists[accountId].orEmpty()
+    }
+
+    override fun roleFolders(accountId: String): List<RoleFolder> {
+        called("roleFolders", accountId)
+        return roles
+    }
+
+    override fun setRoleFolder(accountId: String, role: FolderRole, labelId: String?) = called("setRole", accountId, role, labelId)
+
+    override fun addSharedMailbox(accountId: String, address: String) {
+        called("addShared", accountId, address)
+        change(accountId) { it.copy(sharedMailboxes = it.sharedMailboxes + address) }
+    }
+
+    override fun removeSharedMailbox(accountId: String, address: String): Boolean {
+        called("removeShared", accountId, address)
+        change(accountId) { it.copy(sharedMailboxes = it.sharedMailboxes - address) }
+        return true
+    }
+
     override fun mailboxes(accountId: String): List<MailboxEntry> {
         called("mailboxes", accountId)
         val gmail = accountList.first { it.id == accountId }.kind == AccountKind.GMAIL
         val split = if (gmail) {
             listOf(MailboxEntry(Mailbox.Inbox, MailboxSection.SPLIT, null)) +
-                SplitCategory.entries.map { MailboxEntry(Mailbox.Split(it), MailboxSection.SPLIT, null) }
+                SPLIT_CATEGORIES.map { MailboxEntry(Mailbox.Split(it), MailboxSection.SPLIT, null) }
         } else {
             emptyList()
         }

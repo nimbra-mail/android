@@ -8,6 +8,7 @@ import com.riangle.nimbra.core.Alias
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.DraftMessage
 import com.riangle.nimbra.core.MailtoDraft
+import com.riangle.nimbra.core.MessageProtection
 import com.riangle.nimbra.core.OutgoingFile
 import com.riangle.nimbra.core.OutgoingMessage
 import com.riangle.nimbra.core.Person
@@ -75,6 +76,18 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
     var typingCc by mutableStateOf("")
     var typingBcc by mutableStateOf("")
     var showsCcBcc by mutableStateOf(false)
+    /**
+     * The addresses Always Bcc put in Bcc for the account it is from ([applyAlwaysBcc]): they go
+     * when From changes to another account. The person may take any of them out.
+     */
+    var alwaysBcc: List<String> = emptyList()
+        private set
+    /**
+     * A reopened draft was saved to be encrypted: it is saved and sent so or not at all, never
+     * in the clear.
+     */
+    var protection: MessageProtection? = null
+        private set
     var subject by mutableStateOf("")
     /** What was written, as the editor's HTML (a `<div>` per line, as on the Mac). */
     var written by mutableStateOf("")
@@ -143,7 +156,8 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
     /** Anything typed or attached. */
     val hasContent: Boolean
         get() = text.isNotBlank() ||
-            (to + cc + bcc).isNotEmpty() ||
+            // Always Bcc's own addresses are nothing written.
+            (to + cc + bcc.filterNot { it.isIn(alwaysBcc) }).isNotEmpty() ||
             listOf(typingTo, typingCc, typingBcc).any { it.isNotBlank() } ||
             subject.isNotBlank() ||
             files.isNotEmpty() || kept.isNotEmpty()
@@ -196,6 +210,27 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
     }
 
     /**
+     * Always Bcc (Settings, the account's Addresses): puts its [addresses] in Bcc, in place of
+     * those put there for another account (the ones still there), leaving out any already in To,
+     * Cc or Bcc. Cc and Bcc show when it adds one, so what goes out is seen.
+     */
+    fun applyAlwaysBcc(addresses: List<String>) {
+        val before = alwaysBcc
+        val kept = bcc.filterNot { it.isIn(before) }
+        val typed = listOf(typingTo, typingCc, typingBcc).flatMap { it.split(',', ';') }.map(Recipients::address)
+        val added = mutableListOf<String>()
+        for (address in addresses) if (!address.isIn(to + cc + kept + typed + added)) added += address
+        if (kept.size != bcc.size || added.isNotEmpty()) bcc = kept + added
+        alwaysBcc = added
+        if (added.isNotEmpty()) showsCcBcc = true
+    }
+
+    /** A saved draft reopened: its Bcc stays as it was saved, and those of [addresses] in it go if From changes account. */
+    fun recognizeAlwaysBcc(addresses: List<String>) {
+        alwaysBcc = addresses.filter { it.isIn(bcc) }
+    }
+
+    /**
      * From changed from [old] to [from]: a reply keeps its thread only from its own account
      * (the engine sends one with an empty thread id as a new thread there).
      */
@@ -238,6 +273,7 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
                 kept = kept,
                 reply = reply,
                 from = alias?.let { Person(it.name, it.address) },
+                protection = protection,
             )
         }
 
@@ -270,6 +306,7 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
             composer.quoted = draft.quoted
             composer.kept = draft.attachments
             composer.reply = draft.reply
+            composer.protection = draft.protection?.takeIf { it.encrypt }
             composer.draftId = draft.id
             return composer
         }
@@ -311,6 +348,9 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
         private val divTag = Regex("""</?div\b""")
     }
 }
+
+/** Whether the address is among [addresses], in any case. */
+private fun String.isIn(addresses: List<String>) = addresses.any { it.equals(this, ignoreCase = true) }
 
 /** How an answer is composed: a forward of either kind only differs in what it starts with. */
 val Answer.composerKind: Composer.Kind

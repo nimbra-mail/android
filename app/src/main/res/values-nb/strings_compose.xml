@@ -105,4 +105,9 @@
     <string name="reset_to_saved_signature">Tilbakestill til lagret signatur</string>
     <string name="draft_deleted_elsewhere">Dette utkastet ble slettet fra en annen enhet. Fortsett å skrive for å lagre det som et nytt utkast.</string>
     <string name="draft_sent_elsewhere">Denne meldingen er allerede sendt fra en annen enhet. Fortsett å skrive for å lagre endringene som et nytt utkast.</string>
+    <string name="protection_no_key">Denne kontoen har ingen nøkkel eller noe sertifikat på denne telefonen, så meldingen ble ikke sendt.</string>
+    <string name="protection_missing_keys">Denne meldingen kan ikke krypteres: det finnes ingen nøkkel eller noe sertifikat for %1$s.</string>
+    <string name="protection_not_for_address">Nøkkelen eller sertifikatet på denne telefonen er ikke for %1$s, så meldingen ble ikke sendt.</string>
+    <string name="protection_expired">Nøkkelen eller sertifikatet til denne kontoen er utløpt, så meldingen ble ikke sendt.</string>
+    <string name="key_import_unusable">Denne nøkkelen eller dette sertifikatet kan ikke brukes for denne kontoen.</string>
 </resources>

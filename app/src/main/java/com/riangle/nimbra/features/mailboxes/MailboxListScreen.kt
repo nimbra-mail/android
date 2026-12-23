@@ -1,6 +1,5 @@
 package com.riangle.nimbra.features.mailboxes
 
-import com.riangle.nimbra.model.labelColor
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -15,9 +14,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Text
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -25,8 +26,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -35,6 +34,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.SharedRole
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.design.GlassIconButton
 import com.riangle.nimbra.design.LoadingRows
@@ -43,30 +43,33 @@ import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.PullToCheckBox
-import com.riangle.nimbra.design.gap
 import com.riangle.nimbra.design.RowPill
+import com.riangle.nimbra.design.gap
 import com.riangle.nimbra.features.inbox.ChromeRow
 import com.riangle.nimbra.features.inbox.ThreadSwipes
-import com.riangle.nimbra.features.inboxzero.InboxZeroView
 import com.riangle.nimbra.features.inbox.threadSections
+import com.riangle.nimbra.features.inboxzero.InboxZeroView
 import com.riangle.nimbra.features.selection.SelectionHeaderRow
 import com.riangle.nimbra.features.selection.SelectsThreads
 import com.riangle.nimbra.features.selection.rowSelecting
-import com.riangle.nimbra.model.isSelecting
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.LabelEdit
 import com.riangle.nimbra.model.ListingKey
 import com.riangle.nimbra.model.MailDate
+import com.riangle.nimbra.model.MailLabel
 import com.riangle.nimbra.model.ThreadGroup
 import com.riangle.nimbra.model.ThreadKey
+import com.riangle.nimbra.model.actsAs
+import com.riangle.nimbra.model.binOf
 import com.riangle.nimbra.model.displayName
+import com.riangle.nimbra.model.hasLabels
 import com.riangle.nimbra.model.isInboxLike
+import com.riangle.nimbra.model.isSelecting
+import com.riangle.nimbra.model.labelColor
 import com.riangle.nimbra.model.labelNames
 import com.riangle.nimbra.model.labels
-import com.riangle.nimbra.model.hasLabels
-import com.riangle.nimbra.model.LabelEdit
-import com.riangle.nimbra.model.MailLabel
+import com.riangle.nimbra.model.sharedFolder
 import com.riangle.nimbra.model.wakeTime
-import com.riangle.nimbra.model.binOf
 import kotlinx.coroutines.delay
 
 /**
@@ -124,6 +127,7 @@ fun MailboxListScreen(
     }
     // A label's own list: every row has it, so the pill shows the row's next label instead, as Gmail does.
     val ownLabel = (key.mailbox as? Mailbox.Label)?.let { state.labelNames(key.accountId)[it.id] }
+    val shared = state.sharedFolder(key.accountId, key.mailbox)
     val label = (key.mailbox as? Mailbox.Label)?.let { box -> state.labels(key.accountId).firstOrNull { it.id == box.id } }
     LaunchedEffect(key) { onShow() }
     val selecting = swipes?.selecting
@@ -177,14 +181,16 @@ fun MailboxListScreen(
                             pill = pill,
                             time = wake(state, key),
                             swipes = swipes,
-                            mailbox = key.mailbox,
+                            mailbox = state.actsAs(key),
+                            canSnooze = shared == null,
                             menu = swipes?.let { swipes ->
-                                { row, thread -> rowMenuItems(state, row, thread, key.mailbox, swipes.menu) { swipes.selecting.begin(key, thread) } }
+                                { row, thread -> rowMenuItems(state, row, thread, state.actsAs(key), swipes.menu) { swipes.selecting.begin(key, thread) } }
                             },
                             selecting = state.rowSelecting(key, selecting),
                             accountOf = { row -> row.accountId ?: key.accountId },
                             inDrafts = key.mailbox == Mailbox.Drafts,
-                            ownCopies = key.mailbox == Mailbox.Drafts || key.mailbox == Mailbox.Sent,
+                            ownCopies = key.mailbox == Mailbox.Drafts || key.mailbox == Mailbox.Sent ||
+                                shared?.role == SharedRole.DRAFTS || shared?.role == SharedRole.SENT,
                             listsEveryAccount = key.isEveryAccount,
                         )
                         if (listing?.nextPage != null) {
@@ -284,7 +290,8 @@ object EmptyBinDemo {
 internal fun listTitle(state: AppState, key: ListingKey): String {
     if (key == ListingKey.allInboxes) return stringResource(R.string.all_inboxes)
     val label = (key.mailbox as? Mailbox.Label)?.let { state.labelNames(key.accountId)[it.id] }
-    return key.mailbox.title(label)
+    // A shared mailbox's folder, by its name there.
+    return key.mailbox.title(label ?: state.sharedFolder(key.accountId, key.mailbox)?.label?.name)
 }
 
 /**
@@ -296,7 +303,8 @@ internal fun listSubtitle(state: AppState, key: ListingKey): String? = when {
     key == ListingKey.allInboxes -> MailDate.today()
     key.isEveryAccount -> stringResource(R.string.all_accounts)
     key.mailbox == Mailbox.Reminders -> stringResource(R.string.if_nobody_replies)
-    else -> state.account(key.accountId)?.displayName
+    // A shared mailbox's folder: the mailbox it is in.
+    else -> state.sharedFolder(key.accountId, key.mailbox)?.mailbox ?: state.account(key.accountId)?.displayName
 }
 
 /** Inboxes by today and earlier, Snoozed and Reminders by when they come back, the rest by how long ago. */
@@ -305,7 +313,7 @@ private fun groups(state: AppState, key: ListingKey, threads: List<ThreadRow>): 
     return when {
         key.mailbox == Mailbox.Snoozed || key.mailbox == Mailbox.Reminders ->
             ThreadGroup.group(threads.sortedBy(::woken), ThreadGroup.Kind.Upcoming, date = ::woken)
-        key.mailbox.isInboxLike -> ThreadGroup.group(threads, ThreadGroup.Kind.Inbox)
+        state.actsAs(key).isInboxLike -> ThreadGroup.group(threads, ThreadGroup.Kind.Inbox)
         else -> ThreadGroup.group(threads, ThreadGroup.Kind.Past)
     }
 }

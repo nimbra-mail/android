@@ -56,8 +56,8 @@ fun ThreadRow.shownSender(drafts: Boolean, words: SenderWords): String {
 /** A name, not the stand-in a listing may have put for none. */
 private fun isName(name: String, words: SenderWords) = name.isNotEmpty() && name != "Unknown sender" && name != words.unknownSender
 
-/** The addresses the user sends from: every account's. */
-val AppState.ownAddresses: List<String> get() = accounts.map { it.email } + accounts.flatMap { account -> account.aliases.map { it.address } }
+/** The addresses the user sends from: every account's, on or off. */
+val AppState.ownAddresses: List<String> get() = allAccounts.map { it.email } + allAccounts.flatMap { account -> account.aliases.map { it.address } }
 
 /** Whether the address is one the user sends from (any case). */
 fun AppState.isOwnAddress(address: String): Boolean = ownAddresses.any { it.equals(address, ignoreCase = true) }
