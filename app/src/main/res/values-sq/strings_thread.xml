@@ -132,4 +132,6 @@
         <item quantity="other">%1$s, %2$s dhe %3$d të tjerë</item>
     </plurals>
     <string name="shows_hidden_messages">Shfaq mesazhet e fshehura</string>
+    <string name="full_link">Lidhja e plotë</string>
+    <string name="event_all_day">Gjithë ditën</string>
 </resources>

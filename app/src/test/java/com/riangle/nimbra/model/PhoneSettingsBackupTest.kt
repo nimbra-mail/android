@@ -1,6 +1,7 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.background.NotificationButton
+import com.riangle.nimbra.background.NotificationSound
 import com.riangle.nimbra.background.NotificationStore
 import com.riangle.nimbra.core.BackupReview
 import com.riangle.nimbra.design.ThemeColors
@@ -63,6 +64,7 @@ class PhoneSettingsBackupTest {
         setSystemContactsOn(true)
         setNotificationButton(NotificationButton.Done, false)
         setNotificationButton(NotificationButton.Trash, true)
+        setNotificationSound(NotificationSound.Chord)
         setNotifies(false, imap.id)
     }
 
@@ -86,7 +88,7 @@ class PhoneSettingsBackupTest {
             Json.parseToJsonElement(
                 """{"appearance":"Dark","themeColors":"nord","inboxType":"starred-first","inboxZero":"classic","accountColors":true,
                 "swipes":{"right":"star","left":"read","leftFull":"none"},"contacts":true,"usageCounts":false,
-                "notificationButtons":["read","trash"],"notifies":{"ana@example.org":false,"ana@gmail.com":true}}""",
+                "notificationButtons":["read","trash"],"notificationSound":"chord","notifies":{"ana@example.org":false,"ana@gmail.com":true}}""",
             ),
             app["android"],
         )
@@ -112,6 +114,8 @@ class PhoneSettingsBackupTest {
         assertFalse(state.settings.usageCounts)
         assertFalse(to.settings.usageCounts)
         assertEquals(listOf(NotificationButton.MarkRead, NotificationButton.Trash), state.notifications.buttons)
+        assertEquals(NotificationSound.Chord, state.notifications.sound)
+        assertEquals(NotificationSound.Chord, to.store.sound)
         assertEquals(setOf(imap.id), state.notifications.muted)
         assertEquals(setOf(imap.id), to.store.muted)
         // Contacts goes through its switch: Android was asked, once.
@@ -136,7 +140,7 @@ class PhoneSettingsBackupTest {
             backupWith(
                 """{"appearance":"Purple","themeColors":7,"inboxType":null,"inboxZero":["classic"],"accountColors":"false",
                 "swipes":{"right":"fling","left":true},"contacts":0,"usageCounts":"yes",
-                "notificationButtons":["done","explode"],"notifies":{"ana@example.org":"on","nobody@example.com":true}}""",
+                "notificationButtons":["done","explode"],"notificationSound":"siren","notifies":{"ana@example.org":"on","nobody@example.com":true}}""",
             ),
         )
         assertEquals(before, to.model.phoneSettings())

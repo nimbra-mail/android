@@ -204,4 +204,10 @@
     <string name="inbox_type">Typ doručené pošty</string>
     <string name="inbox_type_default">Výchozí</string>
     <string name="inbox_type_starred_first">Nejdřív s hvězdičkou</string>
+    <string name="notification_sound">Zvuk oznámení</string>
+    <string name="sound_nimbra_chime">Zvonek Nimbra (výchozí)</string>
+    <string name="sound_classic_bell">Klasický zvonek</string>
+    <string name="sound_gentle_ping">Jemné cinknutí</string>
+    <string name="sound_subtle_chord">Tichý akord</string>
+    <string name="sound_system">Systémový zvuk Android</string>
 </resources>

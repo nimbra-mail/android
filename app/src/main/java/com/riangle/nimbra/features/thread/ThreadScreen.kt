@@ -46,7 +46,9 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -174,7 +176,11 @@ fun ThreadScreen(
     var wasShown by remember { mutableStateOf(false) }
     var left by remember { mutableStateOf(false) }
     val layout = LocalThreadLayout.current
-    var link by remember { mutableStateOf<String?>(null) }
+    // A tapped web link, waiting for the person to open it, and its whole address.
+    var link by remember { mutableStateOf<LinkConfirmation?>(null) }
+    var fullLink by remember { mutableStateOf<String?>(null) }
+    val accessibility = LocalDensity.current.fontScale >= ACCESSIBILITY_FONT_SCALE
+    val availableHeight = LocalConfiguration.current.screenHeightDp.toFloat()
     var unsubscribePage by remember { mutableStateOf<String?>(null) }
     var deleting by remember { mutableStateOf(false) }
     var needsAccess by remember { mutableStateOf(false) }
@@ -188,6 +194,8 @@ fun ThreadScreen(
     var revealedMiddle by remember { mutableStateOf(false) }
     var downloading by remember { mutableStateOf(setOf<String>()) }
     var labelling by remember { mutableStateOf<LabelRequest?>(null) }
+    // A calendar invitation's event, shown before it goes to the calendar app.
+    var adding by remember { mutableStateOf<PendingInvite?>(null) }
 
     LaunchedEffect(key) { model.open(key) }
     // Opens on what is new, once: reading it does not fold it again.
@@ -210,7 +218,12 @@ fun ThreadScreen(
 
     fun follow(url: String) {
         if (!MailNavigation.leavesApp(url)) return
-        if (url.startsWith("mailto:", ignoreCase = true)) model.openMailto(url) else link = url
+        if (url.startsWith("mailto:", ignoreCase = true)) {
+            model.openMailto(url)
+            return
+        }
+        val confirmation = LinkConfirmation(url, accessibility, availableHeight)
+        if (confirmation.opensFullLinkDirectly) fullLink = url else link = confirmation
     }
     fun file(attachment: AttachmentInfo, use: (File) -> Unit) {
         if (attachment.attachmentId in downloading) return
@@ -315,13 +328,14 @@ fun ThreadScreen(
                     follow = ::follow,
                     openFile = { attachment -> file(attachment) { openFile(context, it, attachment.mime) } },
                     shareFile = { attachment -> file(attachment) { shareFile(context, it, attachment.mime) } },
-                    // A calendar invitation: the calendar app's new event, filled from it; a file
-                    // with no event in it opens as any other.
+                    // A calendar invitation: its event in Add to Calendar first, then the calendar
+                    // app's new event, filled from it; a file with no event in it opens as any other.
                     addToCalendar = { attachment ->
                         file(attachment) { written ->
                             scope.launch {
                                 val invite = withContext(Dispatchers.IO) { CalendarInvite.read(written) }
-                                if (invite == null || !addToCalendar(context, invite)) openFile(context, written, attachment.mime)
+                                if (invite == null) openFile(context, written, attachment.mime)
+                                else adding = PendingInvite(invite, written, attachment.mime)
                             }
                         }
                     },
@@ -354,7 +368,25 @@ fun ThreadScreen(
             scope.launch { model.snooze(key, untilMs, onlyIfNoReply) }
         }
     }
-    link?.let { url -> LinkDialog(url, open = { browse(context, url) }, copyLink = { copy(context, url) }, dismiss = { link = null }) }
+    link?.let { confirmation ->
+        LinkDialog(
+            confirmation,
+            open = { browse(context, confirmation.url) },
+            copyLink = { copy(context, confirmation.url) },
+            fullLink = { fullLink = confirmation.url },
+            dismiss = { link = null },
+        )
+    }
+    adding?.let { pending ->
+        AddToCalendarSheet(
+            pending.invite,
+            add = { if (!addToCalendar(context, pending.invite)) openFile(context, pending.file, pending.mime) },
+            onDismiss = { adding = null },
+        )
+    }
+    fullLink?.let { url ->
+        FullLinkSheet(url, open = { browse(context, url) }, copyLink = { copy(context, url) }, onDismiss = { fullLink = null })
+    }
     unsubscribePage?.let { url ->
         UnsubscribeDialog(MailNavigation.shownHost(url), open = { browse(context, url) }, dismiss = { unsubscribePage = null })
     }
@@ -664,17 +696,20 @@ private fun AsideLine(thread: OpenedThread?, bin: MessageBin?, showing: Boolean,
     }
 }
 
-/** A tapped web link: its real host and address first, then opening it outside Nimbra or the clipboard. */
+/**
+ * A tapped web link: its real host and address first (iOS's link confirmation), front-trimmed
+ * when long, then opening it outside Nimbra, the clipboard, or Full Link for the exact address.
+ */
 @Composable
-private fun LinkDialog(url: String, open: () -> Unit, copyLink: () -> Unit, dismiss: () -> Unit) {
+private fun LinkDialog(confirmation: LinkConfirmation, open: () -> Unit, copyLink: () -> Unit, fullLink: () -> Unit, dismiss: () -> Unit) {
     val colors = NimbraTheme.colors
     AlertDialog(
         onDismissRequest = dismiss,
         containerColor = colors.surfaceRaised,
         titleContentColor = colors.textPrimary,
         textContentColor = colors.textSecondary,
-        title = { Text(MailNavigation.shownHost(url), style = NimbraTextStyle.Headline.style) },
-        text = { Text(url, style = NimbraTextStyle.Footnote.style, maxLines = 6, overflow = TextOverflow.Ellipsis) },
+        title = { Text(confirmation.title, style = NimbraTextStyle.Headline.style) },
+        text = { Text(confirmation.preview, style = NimbraTextStyle.Footnote.style, maxLines = 6, overflow = TextOverflow.Ellipsis) },
         confirmButton = {
             Column(horizontalAlignment = Alignment.End) {
                 TextButton(onClick = { dismiss(); open() }) {
@@ -683,6 +718,11 @@ private fun LinkDialog(url: String, open: () -> Unit, copyLink: () -> Unit, dism
                 TextButton(onClick = { dismiss(); copyLink() }) {
                     Text(stringResource(R.string.copy_link), style = NimbraTextStyle.Body.style, color = colors.accent)
                 }
+                if (confirmation.isShortened) {
+                    TextButton(onClick = { dismiss(); fullLink() }) {
+                        Text(stringResource(R.string.full_link), style = NimbraTextStyle.Body.style, color = colors.accent)
+                    }
+                }
                 TextButton(onClick = dismiss) {
                     Text(stringResource(R.string.cancel), style = NimbraTextStyle.Body.style, color = colors.accent)
                 }
@@ -690,6 +730,12 @@ private fun LinkDialog(url: String, open: () -> Unit, copyLink: () -> Unit, dism
         },
     )
 }
+
+/** A calendar invitation read from its downloaded [file], waiting in Add to Calendar. */
+private class PendingInvite(val invite: CalendarInvite, val file: File, val mime: String)
+
+/** The text size from which the link's dialog shortens more (iOS's accessibility sizes). */
+private const val ACCESSIBILITY_FONT_SCALE = 1.5f
 
 /** A list's unsubscribe page: it opens in the browser after the person confirms (the page asks again). */
 @Composable

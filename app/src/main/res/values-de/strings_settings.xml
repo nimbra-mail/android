@@ -202,4 +202,10 @@
     <string name="inbox_type">Posteingangstyp</string>
     <string name="inbox_type_default">Standard</string>
     <string name="inbox_type_starred_first">Markierte zuerst</string>
+    <string name="notification_sound">Mitteilungston</string>
+    <string name="sound_nimbra_chime">Nimbra-Klang (Standard)</string>
+    <string name="sound_classic_bell">Klassische Glocke</string>
+    <string name="sound_gentle_ping">Sanfter Ping</string>
+    <string name="sound_subtle_chord">Dezenter Akkord</string>
+    <string name="sound_system">Android-Systemton</string>
 </resources>

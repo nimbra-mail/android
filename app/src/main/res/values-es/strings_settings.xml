@@ -203,4 +203,10 @@
     <string name="inbox_type">Tipo de bandeja de entrada</string>
     <string name="inbox_type_default">Predeterminada</string>
     <string name="inbox_type_starred_first">Destacados primero</string>
+    <string name="notification_sound">Sonido de notificación</string>
+    <string name="sound_nimbra_chime">Campanilla de Nimbra (predeterminada)</string>
+    <string name="sound_classic_bell">Campana clásica</string>
+    <string name="sound_gentle_ping">Ping suave</string>
+    <string name="sound_subtle_chord">Acorde sutil</string>
+    <string name="sound_system">Sonido del sistema Android</string>
 </resources>

@@ -132,4 +132,6 @@
         <item quantity="other">%1$s, %2$s ve %3$d kişi daha</item>
     </plurals>
     <string name="shows_hidden_messages">Gizli iletileri gösterir</string>
+    <string name="full_link">Tam bağlantı</string>
+    <string name="event_all_day">Tüm gün</string>
 </resources>

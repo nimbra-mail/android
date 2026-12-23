@@ -150,4 +150,6 @@
         <item quantity="other">%1$s, %2$s i %3$d innej osoby</item>
     </plurals>
     <string name="shows_hidden_messages">Pokazuje ukryte wiadomości</string>
+    <string name="full_link">Pełny link</string>
+    <string name="event_all_day">Cały dzień</string>
 </resources>

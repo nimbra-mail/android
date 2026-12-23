@@ -132,4 +132,6 @@
         <item quantity="other">%1$s, %2$s och %3$d till</item>
     </plurals>
     <string name="shows_hidden_messages">Visar de dolda meddelandena</string>
+    <string name="full_link">Hela länken</string>
+    <string name="event_all_day">Heldag</string>
 </resources>

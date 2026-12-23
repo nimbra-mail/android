@@ -132,4 +132,6 @@
         <item quantity="other">%1$s, %2$s und %3$d weitere</item>
     </plurals>
     <string name="shows_hidden_messages">Zeigt die ausgeblendeten Nachrichten</string>
+    <string name="full_link">Vollständiger Link</string>
+    <string name="event_all_day">Ganztägig</string>
 </resources>

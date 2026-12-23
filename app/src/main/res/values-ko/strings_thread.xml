@@ -123,4 +123,6 @@
         <item quantity="other">%1$s, %2$s 외 %3$d명</item>
     </plurals>
     <string name="shows_hidden_messages">숨겨진 메시지를 표시합니다</string>
+    <string name="full_link">전체 링크</string>
+    <string name="event_all_day">종일</string>
 </resources>

@@ -3,6 +3,7 @@ package com.riangle.nimbra.model
 import android.content.Context
 import android.content.SharedPreferences
 import com.riangle.nimbra.background.NotificationButton
+import com.riangle.nimbra.background.NotificationSound
 import com.riangle.nimbra.background.UsageCounts
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.design.ThemeColors
@@ -197,6 +198,8 @@ data class PhoneSettings(
     val usageCounts: Boolean,
     /** Settings › Notifications › Notification buttons. */
     val notificationButtons: List<NotificationButton>,
+    /** Settings › Notifications › Notification sound. */
+    val notificationSound: NotificationSound = NotificationSound.NimbraChime,
     /**
      * Settings › Notifications, each account's switch, by its address in lower case: account
      * ids are this phone's own, the address is what another phone knows it by.
@@ -218,6 +221,7 @@ data class PhoneSettings(
         put(Key.CONTACTS, contacts)
         put(Key.USAGE_COUNTS, usageCounts)
         putJsonArray(Key.NOTIFICATION_BUTTONS) { notificationButtons.forEach { add(JsonPrimitive(it.saved)) } }
+        put(Key.NOTIFICATION_SOUND, notificationSound.saved)
         putJsonObject(Key.NOTIFIES) { notifies.toSortedMap().forEach { (address, on) -> put(address, on) } }
     }
 
@@ -241,6 +245,7 @@ data class PhoneSettings(
             contacts = backup.flag(Key.CONTACTS) ?: contacts,
             usageCounts = backup.flag(Key.USAGE_COUNTS) ?: usageCounts,
             notificationButtons = buttons(backup[Key.NOTIFICATION_BUTTONS]) ?: notificationButtons,
+            notificationSound = NotificationSound.known(backup.text(Key.NOTIFICATION_SOUND)) ?: notificationSound,
             notifies = notifiesNow ?: notifies,
         )
     }
@@ -259,6 +264,7 @@ data class PhoneSettings(
         const val CONTACTS = DeviceSettings.CONTACTS
         const val USAGE_COUNTS = UsageCounts.ON_KEY
         const val NOTIFICATION_BUTTONS = "notificationButtons"
+        const val NOTIFICATION_SOUND = "notificationSound"
         const val NOTIFIES = "notifies"
     }
 

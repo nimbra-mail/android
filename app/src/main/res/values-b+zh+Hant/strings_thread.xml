@@ -123,4 +123,6 @@
         <item quantity="other">%1$s、%2$s 及其他 %3$d 人</item>
     </plurals>
     <string name="shows_hidden_messages">顯示隱藏的郵件</string>
+    <string name="full_link">完整連結</string>
+    <string name="event_all_day">全天</string>
 </resources>

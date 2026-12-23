@@ -132,4 +132,6 @@
         <item quantity="other">%1$s, %2$s και %3$d ακόμη</item>
     </plurals>
     <string name="shows_hidden_messages">Εμφανίζει τα κρυμμένα μηνύματα</string>
+    <string name="full_link">Πλήρης σύνδεσμος</string>
+    <string name="event_all_day">Ολοήμερο</string>
 </resources>

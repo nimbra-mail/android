@@ -123,4 +123,6 @@
         <item quantity="other">%1$s、%2$s、ほか%3$d人</item>
     </plurals>
     <string name="shows_hidden_messages">非表示のメッセージを表示します</string>
+    <string name="full_link">リンク全体</string>
+    <string name="event_all_day">終日</string>
 </resources>

@@ -50,6 +50,9 @@ interface Notifier {
     /** The unread count new notifications carry, for the launcher's badge. */
     suspend fun setBadge(count: Int)
 
+    /** New mail and snoozes' returns play [sound] from now on (Settings › Notifications). */
+    fun setSound(sound: NotificationSound) = Unit
+
     /** No notifications: previews, and the tests that are not about them. */
     object None : Notifier {
         override suspend fun permission() = NotificationPermission.Denied

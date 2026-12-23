@@ -150,4 +150,6 @@
         <item quantity="other">%1$s, %2$s и ещё %3$d</item>
     </plurals>
     <string name="shows_hidden_messages">Показывает скрытые письма</string>
+    <string name="full_link">Полная ссылка</string>
+    <string name="event_all_day">Весь день</string>
 </resources>

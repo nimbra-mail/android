@@ -201,4 +201,10 @@
     <string name="inbox_type">受信ボックスの種類</string>
     <string name="inbox_type_default">デフォルト</string>
     <string name="inbox_type_starred_first">スター付きを先頭に</string>
+    <string name="notification_sound">通知サウンド</string>
+    <string name="sound_nimbra_chime">Nimbra チャイム（デフォルト）</string>
+    <string name="sound_classic_bell">クラシックベル</string>
+    <string name="sound_gentle_ping">やさしいピン</string>
+    <string name="sound_subtle_chord">控えめなコード</string>
+    <string name="sound_system">Android のシステムサウンド</string>
 </resources>

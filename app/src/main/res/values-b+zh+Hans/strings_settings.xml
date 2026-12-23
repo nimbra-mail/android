@@ -201,4 +201,10 @@
     <string name="inbox_type">收件箱类型</string>
     <string name="inbox_type_default">默认</string>
     <string name="inbox_type_starred_first">星标优先</string>
+    <string name="notification_sound">通知声音</string>
+    <string name="sound_nimbra_chime">Nimbra 铃声（默认）</string>
+    <string name="sound_classic_bell">经典铃声</string>
+    <string name="sound_gentle_ping">轻柔提示音</string>
+    <string name="sound_subtle_chord">柔和和弦</string>
+    <string name="sound_system">Android 系统声音</string>
 </resources>

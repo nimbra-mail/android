@@ -132,4 +132,6 @@
         <item quantity="other">%1$s, %2$s en %3$d anderen</item>
     </plurals>
     <string name="shows_hidden_messages">Toont de verborgen berichten</string>
+    <string name="full_link">Volledige link</string>
+    <string name="event_all_day">Hele dag</string>
 </resources>

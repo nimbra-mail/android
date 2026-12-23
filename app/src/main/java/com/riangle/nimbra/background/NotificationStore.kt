@@ -62,6 +62,11 @@ class NotificationStore(private val preferences: SharedPreferences? = null) {
             ?: NotificationButton.standard
         set(value) = put(BUTTONS, value.joinToString(",") { it.saved })
 
+    /** The notification sound chosen in Settings, Nimbra's chime until one is. */
+    var sound: NotificationSound
+        get() = NotificationSound.of(string(SOUND))
+        set(value) = put(SOUND, value.saved)
+
     /** Where `check_for_changes` reads from next for an account. */
     fun cursor(account: String): String? = string(CURSOR + account)
 
@@ -114,6 +119,7 @@ class NotificationStore(private val preferences: SharedPreferences? = null) {
         private const val SCHEDULED = "scheduledReturns"
         private const val PENDING = "pendingReturns"
         private const val BUTTONS = "buttons"
+        private const val SOUND = "sound"
 
         @Volatile private var live: NotificationStore? = null
 

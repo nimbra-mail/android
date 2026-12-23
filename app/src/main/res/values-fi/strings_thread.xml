@@ -132,4 +132,6 @@
         <item quantity="other">%1$s, %2$s ja %3$d muuta</item>
     </plurals>
     <string name="shows_hidden_messages">Näyttää piilotetut viestit</string>
+    <string name="full_link">Koko linkki</string>
+    <string name="event_all_day">Koko päivä</string>
 </resources>

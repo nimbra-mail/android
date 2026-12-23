@@ -204,4 +204,10 @@
     <string name="inbox_type">Тип «Вхідних»</string>
     <string name="inbox_type_default">Стандартний</string>
     <string name="inbox_type_starred_first">Спершу із зірочкою</string>
+    <string name="notification_sound">Звук сповіщень</string>
+    <string name="sound_nimbra_chime">Дзвінок Nimbra (стандартний)</string>
+    <string name="sound_classic_bell">Класичний дзвіночок</string>
+    <string name="sound_gentle_ping">М’який сигнал</string>
+    <string name="sound_subtle_chord">Тихий акорд</string>
+    <string name="sound_system">Системний звук Android</string>
 </resources>

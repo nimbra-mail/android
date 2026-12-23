@@ -4,7 +4,6 @@ import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
-import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -17,17 +16,21 @@ import android.media.AudioAttributes
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.app.Person
 import androidx.core.content.ContextCompat
-import androidx.core.net.toUri
+import androidx.core.content.pm.ShortcutInfoCompat
+import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.core.graphics.drawable.IconCompat
 import com.riangle.nimbra.MainActivity
 import com.riangle.nimbra.R
 import com.riangle.nimbra.model.AvatarImage
 import com.riangle.nimbra.model.NOTIFICATION_PICTURE_PIXELS
 
 /**
- * The system's notifications (iOS: `SystemNotifier`): the new mail channel, a thread's buttons
- * (Done, Mark as read and Delete, as Settings › Notifications chooses), and a tap that opens the
- * thread ([NotificationResponder]). Each is posted
+ * The system's notifications (iOS: `SystemNotifier`): the new mail channel of the sound chosen
+ * in Settings ([NotificationSound]), new mail from a sender with a picture as a message from
+ * them, a thread's buttons (Done, Mark as read and Delete, as Settings › Notifications chooses),
+ * and a tap that opens the thread ([NotificationResponder]). Each is posted
  * with its [NotificationId] as its tag, so a thread's replaces its own and only alerts once,
  * and bundled by account under a summary. A snooze's return waits for its time ([SnoozeAlarms]).
  */
@@ -42,6 +45,21 @@ class SystemNotifier private constructor(private val context: Context, private v
 
     /** The unread count posted notifications carry, which launchers show on the icon. */
     @Volatile private var badge = 0
+
+    /** The sound chosen in Settings: new mail posts on its channel. */
+    @Volatile private var sound = store.sound
+
+    override fun setSound(sound: NotificationSound) {
+        this.sound = sound
+        makeChannel(context, sound)
+    }
+
+    /** The chosen sound's channel, made again if it went (deleted by another sound's choice in another process). */
+    private fun channel(): String {
+        val sound = sound
+        if (context.getSystemService(NotificationManager::class.java).getNotificationChannel(sound.channel) == null) makeChannel(context, sound)
+        return sound.channel
+    }
 
     override suspend fun permission(): NotificationPermission = when {
         manager.areNotificationsEnabled() && granted() -> NotificationPermission.Allowed
@@ -69,7 +87,7 @@ class SystemNotifier private constructor(private val context: Context, private v
         val title = notification.title.resolve(resources)
         val body = notification.body.resolve(resources)
         val text = notification.subtitle.ifEmpty { body }
-        val builder = NotificationCompat.Builder(context, CHANNEL)
+        val builder = NotificationCompat.Builder(context, channel())
             .setSmallIcon(R.drawable.ic_mail)
             .setColor(ContextCompat.getColor(context, R.color.accent))
             .setContentTitle(title)
@@ -90,7 +108,7 @@ class SystemNotifier private constructor(private val context: Context, private v
                 },
             )
         // The sender's picture beside it, as Messages and Mail show theirs.
-        notification.picture?.let(::largeIcon)?.let { builder.setLargeIcon(it) }
+        notification.picture?.let(::largeIcon)?.let { picture -> fromSender(builder, notification, picture, title, body) }
         // The buttons chosen in Settings run without opening the app, after the device is
         // unlocked: they change mail.
         if (notification.hasActions) {
@@ -102,9 +120,66 @@ class SystemNotifier private constructor(private val context: Context, private v
             manager.notify(notification.id, NOTE, builder.build())
             // Android bundles a group only under a summary of its own: one per account.
             manager.notify(notification.group, SUMMARY, summary(notification.group))
+            pruneShortcuts()
         } catch (_: SecurityException) {
             // Turned off between the check and the post: nothing shows.
         }
+    }
+
+    /**
+     * New mail from a sender with a picture as a message from them (iOS: `SenderIntent`): the
+     * sender as its person with their picture, the subject leading the first words, in the
+     * conversation of its thread, which a conversation shortcut of its own puts in Android's
+     * Conversations (kept off the launcher, and taken away with the notification). Whatever
+     * fails leaves the picture as the large icon, as before.
+     */
+    private fun fromSender(builder: NotificationCompat.Builder, notification: MailNotification, picture: Bitmap, title: String, body: String) {
+        val from = notification.sender
+        if (from == null || notification.thread == null) {
+            builder.setLargeIcon(picture)
+            return
+        }
+        val icon = IconCompat.createWithBitmap(picture)
+        val sender = Person.Builder()
+            .setName(title.ifEmpty { from.address })
+            .setIcon(icon)
+            .setKey(from.address.lowercase())
+            .setUri("mailto:${from.address}")
+            .build()
+        // The person the conversation is with is the sender; "me" is only named, never shown.
+        val me = Person.Builder().setName(context.getString(R.string.you)).build()
+        val text = listOf(notification.subtitle, body).filter { it.isNotEmpty() }.joinToString("\n")
+        builder.setStyle(NotificationCompat.MessagingStyle(me).addMessage(text, System.currentTimeMillis(), sender))
+        val shortcut = try {
+            ShortcutInfoCompat.Builder(context, notification.id)
+                .setShortLabel(sender.name ?: from.address)
+                .setLongLived(true)
+                .setPerson(sender)
+                .setIcon(icon)
+                .setIntent(mainActivity(context).setAction(Intent.ACTION_VIEW))
+                .setExcludedFromSurfaces(ShortcutInfoCompat.SURFACE_LAUNCHER)
+                .build()
+                .also { ShortcutManagerCompat.pushDynamicShortcut(context, it) }
+        } catch (_: RuntimeException) {
+            // Refused (rate-limited, or no shortcuts here): a message without its conversation.
+            null
+        }
+        if (shortcut != null) builder.setShortcutInfo(shortcut) else builder.setLargeIcon(picture)
+    }
+
+    /**
+     * Takes away the conversation shortcuts ([fromSender]) whose notification is gone, so no
+     * sender's name or picture stays with the system after their mail was read or dismissed.
+     */
+    private fun pruneShortcuts() {
+        val shown = context.getSystemService(NotificationManager::class.java).activeNotifications
+            .filter { it.id == NOTE }.mapNotNull { it.tag }.toSet()
+        val gone = try {
+            ShortcutManagerCompat.getDynamicShortcuts(context).map { it.id }.filter { NotificationId.parse(it) != null && it !in shown }
+        } catch (_: RuntimeException) {
+            return
+        }
+        if (gone.isNotEmpty()) runCatching { ShortcutManagerCompat.removeLongLivedShortcuts(context, gone) }
     }
 
     /** A thread's action ([what]) on its notification, which asks for the device to be unlocked first. */
@@ -117,7 +192,7 @@ class SystemNotifier private constructor(private val context: Context, private v
      * The summary that bundles an account's notifications ([group]): silent (its threads'
      * notifications alert), and a tap opens the app. Android shows it only collapsed.
      */
-    private fun summary(group: String) = NotificationCompat.Builder(context, CHANNEL)
+    private fun summary(group: String) = NotificationCompat.Builder(context, channel())
         .setSmallIcon(R.drawable.ic_mail)
         .setColor(ContextCompat.getColor(context, R.color.accent))
         .setContentTitle(context.getString(R.string.app_name))
@@ -147,6 +222,7 @@ class SystemNotifier private constructor(private val context: Context, private v
     override fun withdraw(delivered: Collection<String>) {
         if (delivered.isEmpty()) return
         for (id in delivered) manager.cancel(id, NOTE)
+        pruneShortcuts()
         // A summary left with nothing under it goes too.
         val active = context.getSystemService(NotificationManager::class.java).activeNotifications
         val bundling = active.filter { it.id == NOTE }.mapNotNull { it.notification.group }.toSet()
@@ -197,10 +273,10 @@ class SystemNotifier private constructor(private val context: Context, private v
 
     companion object {
         /**
-         * The new mail channel, with Nimbra's chime. A channel's sound is fixed once it is made,
-         * so the chime came with a new id; [OLD_CHANNELS] are deleted.
+         * The new mail channels made before: a channel's sound is fixed once it is made, so the
+         * chime came with a new id (Nimbra's chime's, `new_mail`), and each other sound has a
+         * channel of its own ([NotificationSound.channel]). These are deleted.
          */
-        const val CHANNEL = "new_mail"
         private val OLD_CHANNELS = listOf("mail")
         /** Every notification's number under its tag (the tag is what tells them apart). */
         private const val NOTE = 1
@@ -222,23 +298,40 @@ class SystemNotifier private constructor(private val context: Context, private v
                 live ?: SystemNotifier(context.applicationContext, store).also { live = it }
             }
 
+        /** The new mail channel at launch, for the sound chosen in Settings. */
+        fun makeChannel(context: Context) = makeChannel(context, NotificationStore.live(context).sound)
+
         /**
-         * The new mail channel, made once at launch: its name and what it is for, as Settings
-         * shows them, and Nimbra's chime, the Mac's (res/raw/mail.ogg, from iOS's mail.caf).
+         * [sound]'s new mail channel: its name and what it is for, as Settings shows them, and
+         * the sound. Made for a newly chosen sound, it takes what the person changed in the
+         * channel it replaces (importance, vibration, lights, the lock screen, the dot), and the
+         * other sounds' channels are deleted, so Android's settings show the one that plays.
          */
-        fun makeChannel(context: Context) {
-            val channel = NotificationChannel(CHANNEL, context.getString(R.string.notification_channel_mail), NotificationManager.IMPORTANCE_DEFAULT)
-            channel.description = context.getString(R.string.notification_channel_mail_about)
-            channel.setShowBadge(true)
-            val chime = "${ContentResolver.SCHEME_ANDROID_RESOURCE}://${context.packageName}/${R.raw.mail}".toUri()
-            val attributes = AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_NOTIFICATION)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                .build()
-            channel.setSound(chime, attributes)
+        fun makeChannel(context: Context, sound: NotificationSound) {
             val manager = context.getSystemService(NotificationManager::class.java)
             for (old in OLD_CHANNELS) manager.deleteNotificationChannel(old)
-            manager.createNotificationChannel(channel)
+            val others = NotificationSound.entries.filter { it != sound }
+            if (manager.getNotificationChannel(sound.channel) == null) {
+                val channel = NotificationChannel(sound.channel, context.getString(R.string.notification_channel_mail), NotificationManager.IMPORTANCE_DEFAULT)
+                channel.description = context.getString(R.string.notification_channel_mail_about)
+                channel.setShowBadge(true)
+                others.firstNotNullOfOrNull { manager.getNotificationChannel(it.channel) }?.let { before ->
+                    channel.importance = before.importance
+                    channel.enableVibration(before.shouldVibrate())
+                    channel.vibrationPattern = before.vibrationPattern
+                    channel.enableLights(before.shouldShowLights())
+                    channel.lightColor = before.lightColor
+                    channel.lockscreenVisibility = before.lockscreenVisibility
+                    channel.setShowBadge(before.canShowBadge())
+                }
+                val attributes = AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build()
+                channel.setSound(sound.uri(context), attributes)
+                manager.createNotificationChannel(channel)
+            }
+            for (other in others) manager.deleteNotificationChannel(other.channel)
         }
 
         /** A tap's intent for MainActivity. */

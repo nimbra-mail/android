@@ -203,4 +203,10 @@
     <string name="inbox_type">Tipo di Posta in arrivo</string>
     <string name="inbox_type_default">Predefinita</string>
     <string name="inbox_type_starred_first">Prima gli Speciali</string>
+    <string name="notification_sound">Suono delle notifiche</string>
+    <string name="sound_nimbra_chime">Rintocco Nimbra (predefinito)</string>
+    <string name="sound_classic_bell">Campanello classico</string>
+    <string name="sound_gentle_ping">Ping delicato</string>
+    <string name="sound_subtle_chord">Accordo discreto</string>
+    <string name="sound_system">Suono di sistema Android</string>
 </resources>

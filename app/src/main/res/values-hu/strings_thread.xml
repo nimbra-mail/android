@@ -132,4 +132,6 @@
         <item quantity="other">%1$s, %2$s és még %3$d személy</item>
     </plurals>
     <string name="shows_hidden_messages">Megjeleníti a rejtett üzeneteket</string>
+    <string name="full_link">Teljes hivatkozás</string>
+    <string name="event_all_day">Egész nap</string>
 </resources>

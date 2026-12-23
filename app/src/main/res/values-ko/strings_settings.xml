@@ -201,4 +201,10 @@
     <string name="inbox_type">받은 편지함 유형</string>
     <string name="inbox_type_default">기본</string>
     <string name="inbox_type_starred_first">별표 표시 우선</string>
+    <string name="notification_sound">알림 사운드</string>
+    <string name="sound_nimbra_chime">Nimbra 차임 (기본)</string>
+    <string name="sound_classic_bell">클래식 벨</string>
+    <string name="sound_gentle_ping">부드러운 핑</string>
+    <string name="sound_subtle_chord">은은한 코드</string>
+    <string name="sound_system">Android 시스템 사운드</string>
 </resources>

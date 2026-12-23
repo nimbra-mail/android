@@ -154,4 +154,8 @@
         <item quantity="other">%1$s, %2$s and %3$d others</item>
     </plurals>
     <string name="shows_hidden_messages">Shows the hidden messages</string>
+    <!-- A shortened link’s exact address (iOS: FullLinkSheet). -->
+    <string name="full_link">Full Link</string>
+    <!-- Add to Calendar’s preview of the event: an event of whole days. -->
+    <string name="event_all_day">All day</string>
 </resources>

@@ -202,4 +202,10 @@
     <string name="inbox_type">Bejövő típusa</string>
     <string name="inbox_type_default">Alapértelmezett</string>
     <string name="inbox_type_starred_first">Csillagozottak elöl</string>
+    <string name="notification_sound">Értesítési hang</string>
+    <string name="sound_nimbra_chime">Nimbra csengő (alapértelmezett)</string>
+    <string name="sound_classic_bell">Klasszikus csengő</string>
+    <string name="sound_gentle_ping">Halk pittyenés</string>
+    <string name="sound_subtle_chord">Visszafogott akkord</string>
+    <string name="sound_system">Android rendszerhang</string>
 </resources>

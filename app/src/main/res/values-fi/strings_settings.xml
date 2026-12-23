@@ -202,4 +202,10 @@
     <string name="inbox_type">Saapuneiden tyyppi</string>
     <string name="inbox_type_default">Oletus</string>
     <string name="inbox_type_starred_first">Tähdelliset ensin</string>
+    <string name="notification_sound">Ilmoitusääni</string>
+    <string name="sound_nimbra_chime">Nimbran kilahdus (oletus)</string>
+    <string name="sound_classic_bell">Perinteinen kello</string>
+    <string name="sound_gentle_ping">Pehmeä piippaus</string>
+    <string name="sound_subtle_chord">Hienovarainen sointu</string>
+    <string name="sound_system">Androidin järjestelmäääni</string>
 </resources>

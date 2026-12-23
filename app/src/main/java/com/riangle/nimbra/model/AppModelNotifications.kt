@@ -5,6 +5,7 @@ import com.riangle.nimbra.background.NotificationButton
 import com.riangle.nimbra.background.NotificationId
 import com.riangle.nimbra.background.NotificationPermission
 import com.riangle.nimbra.background.NotificationResponder
+import com.riangle.nimbra.background.NotificationSound
 import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.NimbraException
@@ -44,6 +45,8 @@ data class NotificationsState(
     val notifiedThread: ThreadKey? = null,
     /** The buttons new-mail notifications show, as chosen in Settings. */
     val buttons: List<NotificationButton> = NotificationButton.standard,
+    /** The sound new mail and snoozes' returns play, as chosen in Settings. */
+    val sound: NotificationSound = NotificationSound.NimbraChime,
 )
 
 private fun AppModel.updateNotifications(change: (NotificationsState) -> NotificationsState) =
@@ -54,7 +57,7 @@ private fun AppModel.updateNotifications(change: (NotificationsState) -> Notific
 /** Reads again whether Android lets Nimbra notify, and the per-account switches. */
 internal suspend fun AppModel.loadNotificationSettings() {
     val permission = upkeep.notifier.permission()
-    updateNotifications { it.copy(permission = permission, muted = upkeep.store.muted, buttons = upkeep.store.buttons) }
+    updateNotifications { it.copy(permission = permission, muted = upkeep.store.muted, buttons = upkeep.store.buttons, sound = upkeep.store.sound) }
 }
 
 /**
@@ -65,6 +68,16 @@ fun AppModel.setNotificationButton(button: NotificationButton, on: Boolean) {
     val buttons = NotificationButton.setting(button, on, upkeep.store.buttons)
     upkeep.store.buttons = buttons
     updateNotifications { it.copy(buttons = buttons) }
+}
+
+/**
+ * Settings › Notifications › Notification sound: kept, and new mail and the snoozes' returns
+ * play it from the next one (Android: on the sound's own channel).
+ */
+fun AppModel.setNotificationSound(sound: NotificationSound) {
+    upkeep.store.sound = sound
+    upkeep.notifier.setSound(sound)
+    updateNotifications { it.copy(sound = sound) }
 }
 
 /** "Turn on notifications" (16 · Ask): the system's prompt; allowed, the badge follows at once. */

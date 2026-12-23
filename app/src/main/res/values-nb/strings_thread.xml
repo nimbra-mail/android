@@ -132,4 +132,6 @@
         <item quantity="other">%1$s, %2$s og %3$d andre</item>
     </plurals>
     <string name="shows_hidden_messages">Viser de skjulte meldingene</string>
+    <string name="full_link">Hele lenken</string>
+    <string name="event_all_day">Hele dagen</string>
 </resources>

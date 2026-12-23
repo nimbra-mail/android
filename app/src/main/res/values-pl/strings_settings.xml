@@ -204,4 +204,10 @@
     <string name="inbox_type">Typ skrzynki</string>
     <string name="inbox_type_default">Domyślny</string>
     <string name="inbox_type_starred_first">Najpierw z gwiazdką</string>
+    <string name="notification_sound">Dźwięk powiadomień</string>
+    <string name="sound_nimbra_chime">Dzwonek Nimbra (domyślny)</string>
+    <string name="sound_classic_bell">Klasyczny dzwonek</string>
+    <string name="sound_gentle_ping">Delikatny sygnał</string>
+    <string name="sound_subtle_chord">Subtelny akord</string>
+    <string name="sound_system">Dźwięk systemowy Android</string>
 </resources>

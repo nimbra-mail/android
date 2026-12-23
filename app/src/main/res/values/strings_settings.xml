@@ -237,4 +237,11 @@
     <string name="inbox_type">Inbox type</string>
     <string name="inbox_type_default">Default</string>
     <string name="inbox_type_starred_first">Starred first</string>
+    <!-- Settings › Notifications › Notification sound (iOS: NotificationSoundOption). -->
+    <string name="notification_sound">Notification sound</string>
+    <string name="sound_nimbra_chime">Nimbra Chime (Default)</string>
+    <string name="sound_classic_bell">Classic Bell</string>
+    <string name="sound_gentle_ping">Gentle Ping</string>
+    <string name="sound_subtle_chord">Subtle Chord</string>
+    <string name="sound_system">Android System Sound</string>
 </resources>

@@ -202,4 +202,10 @@
     <string name="inbox_type">Gelen Kutusu türü</string>
     <string name="inbox_type_default">Varsayılan</string>
     <string name="inbox_type_starred_first">Önce yıldızlılar</string>
+    <string name="notification_sound">Bildirim sesi</string>
+    <string name="sound_nimbra_chime">Nimbra zili (varsayılan)</string>
+    <string name="sound_classic_bell">Klasik zil</string>
+    <string name="sound_gentle_ping">Hafif ping</string>
+    <string name="sound_subtle_chord">Hafif akor</string>
+    <string name="sound_system">Android sistem sesi</string>
 </resources>

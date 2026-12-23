@@ -203,4 +203,10 @@
     <string name="inbox_type">Tipo de Caixa de Entrada</string>
     <string name="inbox_type_default">Padrão</string>
     <string name="inbox_type_starred_first">Com estrela primeiro</string>
+    <string name="notification_sound">Som de notificação</string>
+    <string name="sound_nimbra_chime">Toque Nimbra (padrão)</string>
+    <string name="sound_classic_bell">Sino clássico</string>
+    <string name="sound_gentle_ping">Ping suave</string>
+    <string name="sound_subtle_chord">Acorde sutil</string>
+    <string name="sound_system">Som do sistema Android</string>
 </resources>

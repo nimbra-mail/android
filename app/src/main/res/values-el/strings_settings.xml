@@ -202,4 +202,10 @@
     <string name="inbox_type">Τύπος εισερχομένων</string>
     <string name="inbox_type_default">Προεπιλογή</string>
     <string name="inbox_type_starred_first">Πρώτα με αστέρι</string>
+    <string name="notification_sound">Ήχος γνωστοποίησης</string>
+    <string name="sound_nimbra_chime">Κουδούνισμα Nimbra (προεπιλογή)</string>
+    <string name="sound_classic_bell">Κλασικό κουδούνι</string>
+    <string name="sound_gentle_ping">Απαλό ping</string>
+    <string name="sound_subtle_chord">Διακριτική συγχορδία</string>
+    <string name="sound_system">Ήχος συστήματος Android</string>
 </resources>

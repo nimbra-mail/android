@@ -202,4 +202,10 @@
     <string name="inbox_type">Lloji i kutisë hyrëse</string>
     <string name="inbox_type_default">E parazgjedhur</string>
     <string name="inbox_type_starred_first">Të preferuarat në krye</string>
+    <string name="notification_sound">Tingulli i njoftimeve</string>
+    <string name="sound_nimbra_chime">Zilja e Nimbra (e parazgjedhur)</string>
+    <string name="sound_classic_bell">Zile klasike</string>
+    <string name="sound_gentle_ping">Tingëllim i butë</string>
+    <string name="sound_subtle_chord">Akord i lehtë</string>
+    <string name="sound_system">Tingulli i sistemit Android</string>
 </resources>

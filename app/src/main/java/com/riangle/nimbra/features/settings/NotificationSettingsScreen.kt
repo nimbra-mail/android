@@ -2,9 +2,12 @@ package com.riangle.nimbra.features.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.riangle.nimbra.R
 import com.riangle.nimbra.background.NotificationButton
+import com.riangle.nimbra.background.NotificationSound
+import com.riangle.nimbra.background.NotificationSoundPreview
 import com.riangle.nimbra.design.GroupCard
 import com.riangle.nimbra.design.GroupFootnote
 import com.riangle.nimbra.design.MenuRow
@@ -19,12 +22,13 @@ import com.riangle.nimbra.model.loadNotificationSettings
 import com.riangle.nimbra.model.notifies
 import com.riangle.nimbra.model.setNotifies
 import com.riangle.nimbra.model.setNotificationButton
+import com.riangle.nimbra.model.setNotificationSound
 import com.riangle.nimbra.model.setPreference
 import com.riangle.nimbra.model.standardPreferences
 
 /**
  * 08 · Settings · Notifications (iOS: NotificationSettingsView): whether new mail notifies,
- * about which folders (the Mac's Notify about), with a sound, the badge, which accounts notify, and the buttons a notification shows (the
+ * about which folders (the Mac's Notify about), with a sound and which one, the badge, which accounts notify, and the buttons a notification shows (the
  * Mac's Notification buttons). What is notified is Notifications' own work; this page keeps
  * the switches (the engine's preferences, each account's, and the buttons, kept on the device).
  */
@@ -52,6 +56,19 @@ fun NotificationSettingsScreen(model: AppModel, state: AppState, onBack: () -> U
                 { on -> model.setPreference { it.copy(notificationSound = on) } },
                 icon = NimbraIcon.Bell, enabled = preferences.notifications,
             )
+            if (preferences.notifications && preferences.notificationSound) {
+                val context = LocalContext.current
+                MenuRow(
+                    stringResource(R.string.notification_sound),
+                    selection = state.notifications.sound,
+                    options = NotificationSound.entries.map { it to stringResource(it.label) },
+                    onSelect = { sound ->
+                        NotificationSoundPreview.play(context, sound)
+                        model.setNotificationSound(sound)
+                    },
+                    icon = NimbraIcon.Bell,
+                )
+            }
             ToggleRow(
                 stringResource(R.string.badge_app_icon), preferences.badge,
                 { on -> model.setPreference { it.copy(badge = on) } },

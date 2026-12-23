@@ -203,4 +203,10 @@
     <string name="inbox_type">Tip de inbox</string>
     <string name="inbox_type_default">Implicit</string>
     <string name="inbox_type_starred_first">Întâi cele cu stea</string>
+    <string name="notification_sound">Sunet pentru notificări</string>
+    <string name="sound_nimbra_chime">Clopoțel Nimbra (implicit)</string>
+    <string name="sound_classic_bell">Clopoțel clasic</string>
+    <string name="sound_gentle_ping">Ping discret</string>
+    <string name="sound_subtle_chord">Acord discret</string>
+    <string name="sound_system">Sunet de sistem Android</string>
 </resources>

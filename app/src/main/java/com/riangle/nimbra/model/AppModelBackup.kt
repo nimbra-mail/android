@@ -90,6 +90,7 @@ internal fun AppModel.phoneSettings(): PhoneSettings {
         contacts = device.settings.contactsOn,
         usageCounts = device.settings.usageCounts,
         notificationButtons = upkeep.store.buttons,
+        notificationSound = upkeep.store.sound,
         notifies = _state.value.accounts.associate { it.email.lowercase() to (it.id !in muted) },
     )
 }
@@ -111,6 +112,7 @@ internal fun AppModel.applyPhoneSettings(settings: PhoneSettings) {
         val on = button in settings.notificationButtons
         if (on != (button in now.notificationButtons)) setNotificationButton(button, on)
     }
+    if (settings.notificationSound != now.notificationSound) setNotificationSound(settings.notificationSound)
     for (account in _state.value.accounts) {
         val notifies = settings.notifies[account.email.lowercase()] ?: continue
         if (notifies != now.notifies[account.email.lowercase()]) setNotifies(notifies, account.id)

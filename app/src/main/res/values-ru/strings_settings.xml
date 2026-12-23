@@ -204,4 +204,10 @@
     <string name="inbox_type">Вид входящих</string>
     <string name="inbox_type_default">По умолчанию</string>
     <string name="inbox_type_starred_first">Сначала помеченные</string>
+    <string name="notification_sound">Звук уведомлений</string>
+    <string name="sound_nimbra_chime">Звонок Nimbra (по умолчанию)</string>
+    <string name="sound_classic_bell">Классический колокольчик</string>
+    <string name="sound_gentle_ping">Мягкий сигнал</string>
+    <string name="sound_subtle_chord">Тихий аккорд</string>
+    <string name="sound_system">Системный звук Android</string>
 </resources>

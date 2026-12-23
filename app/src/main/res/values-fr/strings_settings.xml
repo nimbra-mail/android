@@ -203,4 +203,10 @@
     <string name="inbox_type">Type de boîte de réception</string>
     <string name="inbox_type_default">Par défaut</string>
     <string name="inbox_type_starred_first">Suivis en premier</string>
+    <string name="notification_sound">Son des notifications</string>
+    <string name="sound_nimbra_chime">Carillon Nimbra (par défaut)</string>
+    <string name="sound_classic_bell">Cloche classique</string>
+    <string name="sound_gentle_ping">Ping léger</string>
+    <string name="sound_subtle_chord">Accord discret</string>
+    <string name="sound_system">Son du système Android</string>
 </resources>
