@@ -43,6 +43,8 @@ import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.AccountSecurity
+import com.riangle.nimbra.core.SecurityScheme
 import com.riangle.nimbra.core.SignatureInfo
 import com.riangle.nimbra.design.AccountAvatar
 import com.riangle.nimbra.design.AccountPictureButton
@@ -69,6 +71,7 @@ import com.riangle.nimbra.model.clearAccountMailConfirmed
 import com.riangle.nimbra.model.displayName
 import com.riangle.nimbra.model.domain
 import com.riangle.nimbra.model.keepAccountNickname
+import com.riangle.nimbra.model.loadKeys
 import com.riangle.nimbra.model.loadSignatures
 import com.riangle.nimbra.model.ownerName
 import com.riangle.nimbra.model.palette
@@ -157,7 +160,7 @@ fun AccountSettingsScreen(model: AppModel, state: AppState, accountId: String, o
                     ListRowChevron()
                 }
             }
-            MailGroup(model, account, open)
+            MailGroup(model, account, state.accountKeys[accountId]?.security, open)
         }
         when {
             // Off: turned on first.
@@ -373,11 +376,21 @@ private fun Profile(account: Account, state: AppState, onChoose: () -> Unit, onR
  * and, for Microsoft, the mailboxes shared with it.
  */
 @Composable
-private fun MailGroup(model: AppModel, account: Account, open: (SettingsPage) -> Unit) {
+private fun MailGroup(model: AppModel, account: Account, security: AccountSecurity?, open: (SettingsPage) -> Unit) {
+    LaunchedEffect(account.id) { model.loadKeys(account.id) }
     SettingsHeader(stringResource(R.string.settings_mail_header))
     GroupCard {
         AlwaysBccRow(account, open)
         ToggleRow(stringResource(R.string.spaces_menu_mute), account.muted, { muted -> model.setNotifies(!muted, account.id) }, icon = NimbraIcon.BellOff)
+        ListRow(stringResource(R.string.security), icon = NimbraIcon.Shield, onClick = { open(SettingsPage.Security(account.id)) }) {
+            // The standard its new messages use.
+            when (security?.scheme) {
+                SecurityScheme.OPEN_PGP -> ListRowValue(stringResource(R.string.openpgp))
+                SecurityScheme.SMIME -> ListRowValue(stringResource(R.string.smime))
+                null -> Unit
+            }
+            ListRowChevron()
+        }
         ListRow(stringResource(R.string.mailbox_behaviors), icon = NimbraIcon.Folder, onClick = { open(SettingsPage.MailboxBehaviors(account.id)) }) {
             ListRowChevron()
         }

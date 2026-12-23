@@ -124,7 +124,7 @@ fun BackupGroup(model: AppModel, state: AppState) {
 private const val JSON = "application/json"
 
 /** The name the person sees for a picked document, as its provider gives it; null without one. */
-private fun ContentResolver.displayName(uri: Uri): String? = try {
+internal fun ContentResolver.displayName(uri: Uri): String? = try {
     query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
         if (cursor.moveToFirst()) cursor.getString(0) else null
     }

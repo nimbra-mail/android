@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.BlockKind
+import com.riangle.nimbra.core.EncryptionState
 import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.design.AttachmentPill
 import com.riangle.nimbra.design.Icon
@@ -109,6 +110,16 @@ class MessageActions(
     val copyLink: (MailMessage) -> (() -> Unit)? = { null },
     /** Show images, or Hide images, for the conversation in the reader. */
     val flipReaderImages: () -> Unit = {},
+    /** What a message's seal means. */
+    val showSecurity: (MailMessage) -> Unit = {},
+    /** The key a message was signed with, in Settings, to compare. */
+    val compareKey: (String) -> Unit = {},
+    /** The account's Security in Settings, for a message that is locked. */
+    val openAccountSecurity: () -> Unit = {},
+    /** Whether an attachment is an OpenPGP key, and whether to offer Add key for it. */
+    val isKey: (AttachmentInfo) -> Boolean = { false },
+    val offersKey: (AttachmentInfo) -> Boolean = { false },
+    val addKey: (AttachmentInfo) -> Unit = {},
 )
 
 /**
@@ -137,7 +148,7 @@ fun MessageView(
     var showsDetails by remember { mutableStateOf(false) }
     var wasOpen by remember { mutableStateOf(isOpen) }
     var htmlIsReady by remember { mutableStateOf(false) }
-    val showsHtml = reading.showsOriginal && message.html != null
+    val showsHtml = reading.showsOriginal && message.html != null && message.security?.encryption != EncryptionState.LOCKED
     val bodyIsReady = !showsHtml || htmlIsReady
     LaunchedEffect(isOpen) { if (isOpen) wasOpen = true }
     // A mail view that never says it drew still shows, after a while.
@@ -171,6 +182,13 @@ fun MessageView(
                     Column(Modifier.padding(top = 14.dp)) { MessageDetails(message, actions.isOwn, actions.findRelated, actions.avatarColor, actions.copyLink) }
                 }
                 Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    message.security?.let { security ->
+                        MessageSeals(security, open = { actions.showSecurity(message) })
+                        val signer = security.signature?.signer
+                        if (security.signerKeyChanged && signer != null) {
+                            ChangedKeyNotice(signer.addresses.firstOrNull() ?: message.from.address) { actions.compareKey(signer.fingerprint) }
+                        }
+                    }
                     BodyParts(message, reading, actions, downloading) { htmlIsReady = true }
                 }
             }
@@ -205,7 +223,10 @@ private fun BodyParts(message: MailMessage, reading: MessageReading, actions: Me
             always = { actions.alwaysLoad(it, message) },
         )
     }
+    val locked = message.security?.takeIf { it.encryption == EncryptionState.LOCKED }
     when {
+        // Nothing of it can be read: why, never an empty message.
+        locked != null -> LockedNotice(locked.scheme, actions.openAccountSecurity)
         reading.showsOriginal && html != null -> MailWebView(
             html = html,
             images = reading.loadsImages,
@@ -238,7 +259,9 @@ private fun BodyParts(message: MailMessage, reading: MessageReading, actions: Me
             open = { actions.openFile(file) },
             share = { actions.shareFile(file) },
             addToCalendar = { actions.addToCalendar(file) },
+            isKey = actions.isKey(file),
         )
+        if (actions.offersKey(file)) AttachedKeyNotice(enabled = file.attachmentId !in downloading) { actions.addKey(file) }
     }
 }
 

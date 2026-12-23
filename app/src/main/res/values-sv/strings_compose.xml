@@ -105,9 +105,5 @@
     <string name="reset_to_saved_signature">Återställ den sparade signaturen</string>
     <string name="draft_deleted_elsewhere">Utkastet raderades från en annan enhet. Fortsätt skriva för att spara det som ett nytt utkast.</string>
     <string name="draft_sent_elsewhere">Meddelandet har redan skickats från en annan enhet. Fortsätt skriva för att spara dina ändringar som ett nytt utkast.</string>
-    <string name="protection_no_key">Kontot har ingen nyckel eller något certifikat på den här telefonen, så meddelandet skickades inte.</string>
-    <string name="protection_missing_keys">Meddelandet kan inte krypteras: det finns ingen nyckel eller något certifikat för %1$s.</string>
     <string name="protection_not_for_address">Nyckeln eller certifikatet på den här telefonen är inte för %1$s, så meddelandet skickades inte.</string>
-    <string name="protection_expired">Kontots nyckel eller certifikat har gått ut, så meddelandet skickades inte.</string>
-    <string name="key_import_unusable">Den nyckeln eller det certifikatet kan inte användas för det här kontot.</string>
 </resources>

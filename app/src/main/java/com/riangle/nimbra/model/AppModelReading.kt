@@ -1,19 +1,19 @@
 package com.riangle.nimbra.model
 
+import com.riangle.nimbra.R
 import com.riangle.nimbra.core.ActionOutcome
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.Authenticity
+import com.riangle.nimbra.core.EncryptionState
 import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MessageBin
 import com.riangle.nimbra.core.ThreadAction
 import com.riangle.nimbra.core.ThreadRow
-import com.riangle.nimbra.R
 import com.riangle.nimbra.engine.EngineFunctions
 import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.engine.MailError
-import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -198,6 +198,7 @@ suspend fun AppModel.loadMessages(key: ThreadKey) {
         val arranged = summary.arranged(read.messages, bin)
         val latest = arranged.messages.last()
         val row = arranged.row.copy(
+            subject = protectedSubject(arranged.messages, arranged.row.subject),
             messageCount = arranged.messages.size.toUInt(),
             sender = latest.from.name,
             senderAddress = latest.from.address,
@@ -316,17 +317,22 @@ private const val REMOTE_IMAGES_KEPT = 200
 // Files
 
 /**
- * Downloads an attachment into a protected file of its own for opening and sharing
- * ([AttachmentFiles]). Network. Null when it failed (said in a notice).
+ * Downloads an attachment for opening and sharing: into a protected file of its own
+ * ([AttachmentFiles]), or for an encrypted message kept in memory only ([SealedFiles]). Network. Null when it failed (said in a notice).
  */
-suspend fun AppModel.attachmentFile(attachment: AttachmentInfo, key: ThreadKey): File? {
+suspend fun AppModel.attachmentFile(attachment: AttachmentInfo, key: ThreadKey): HandedFile? {
     val data = engine(key.accountId, report = true) {
         it.downloadAttachment(key.accountId, attachment.messageId, attachment.attachmentId)
     } ?: return null
     reached(key.accountId)
     val files = files ?: return null
+    // Anything but a message known to have come in the clear stays off the disk.
+    val message = _state.value.opened[key]?.withAside?.messages?.firstOrNull { it.messageId == attachment.messageId }
+    if (message == null || (message.security?.encryption ?: EncryptionState.NONE) != EncryptionState.NONE) {
+        return SealedFiles.keep(data, attachment.name, files.fallbackName, key)
+    }
     return try {
-        withContext(Dispatchers.IO) { files.write(data, attachment.name, key) }
+        HandedFile.OnDisk(withContext(Dispatchers.IO) { files.write(data, attachment.name, key) })
     } catch (error: IOException) {
         _state.update { it.copy(alert = MailError.Worded(R.string.attachment_not_opened)) }
         null
@@ -335,6 +341,7 @@ suspend fun AppModel.attachmentFile(attachment: AttachmentInfo, key: ThreadKey):
 
 /** Removes the files written for a thread: it was left. */
 fun AppModel.removeAttachmentFiles(key: ThreadKey) {
+    SealedFiles.remove(key)
     val files = files ?: return
     work.launch(Dispatchers.IO) { files.remove(key) }
 }

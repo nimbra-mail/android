@@ -11,7 +11,7 @@ import java.util.UUID
  * thread is left. Other apps reach a file only through the FileProvider's grant for that one
  * file (`res/xml/attachment_paths.xml`). [fallbackName] names a file that came with none.
  */
-class AttachmentFiles(val root: File, private val fallbackName: String) {
+class AttachmentFiles(val root: File, val fallbackName: String) {
     /** What an earlier launch left (it quit before the thread was left) goes before the first file of this one. */
     private var cleared = false
 

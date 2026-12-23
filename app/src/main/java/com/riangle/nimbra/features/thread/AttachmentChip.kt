@@ -55,7 +55,7 @@ val AttachmentInfo.kind: String
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun AttachmentChip(attachment: AttachmentInfo, downloading: Boolean, open: () -> Unit, share: () -> Unit, addToCalendar: () -> Unit) {
+fun AttachmentChip(attachment: AttachmentInfo, downloading: Boolean, open: () -> Unit, share: () -> Unit, addToCalendar: () -> Unit, isKey: Boolean = false) {
     val colors = NimbraTheme.colors
     val context = LocalContext.current
     val shape = RoundedCornerShape(14.dp)
@@ -94,7 +94,7 @@ fun AttachmentChip(attachment: AttachmentInfo, downloading: Boolean, open: () ->
                     overflow = TextOverflow.MiddleEllipsis,
                 )
                 Text(
-                    "${attachment.kind} · ${Formatter.formatShortFileSize(context, attachment.size.toLong())}",
+                    "${if (isKey) stringResource(R.string.openpgp_key) else attachment.kind} · ${Formatter.formatShortFileSize(context, attachment.size.toLong())}",
                     style = NimbraTextStyle.Caption.style,
                     color = colors.textTertiary,
                 )

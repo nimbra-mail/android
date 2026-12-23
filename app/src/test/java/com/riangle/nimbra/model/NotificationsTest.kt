@@ -6,8 +6,12 @@ import com.riangle.nimbra.background.NotificationButton
 import com.riangle.nimbra.background.NotificationId
 import com.riangle.nimbra.background.NotificationPermission
 import com.riangle.nimbra.background.NotificationResponder
+import com.riangle.nimbra.core.EncryptionState
+import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.MessageSecurity
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.SecurityScheme
 import com.riangle.nimbra.core.SyncResult
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
@@ -85,6 +89,40 @@ class NotificationsTest {
         // The next look reads from where this one ended.
         model.checkForNewMail(canAsk = true)
         assertTrue("check g1 c2" in engine.base.calls)
+    }
+
+    @Test fun whatWasDecryptedNeverShowsInANotification() = runTest {
+        val engine = NotifyEngine(FakeEngine(listOf(gmail)))
+        val (model, notifier) = signedIn(engine, this)
+        model.checkForNewMail(canAsk = true)
+        val sealed = FakeEngine.message("m1").copy(security = MessageSecurity(SecurityScheme.OPEN_PGP, null, EncryptionState.DECRYPTED, false))
+        engine.base.kept["a"] = MailThread("a", listOf(sealed))
+        engine.base.kept["b"] = MailThread("b", listOf(FakeEngine.message("m2").copy(protectedSubject = "Offer")))
+        engine.base.kept["c"] = MailThread("c", listOf(FakeEngine.message("m3")))
+        engine.changes["g1"] = NotifyEngine.news(listOf("a", "b", "c"), unread = listOf("a", "b", "c"))
+        model.checkForNewMail(canAsk = true)
+        val shown = notifier.shown.associateBy { it.thread }
+        assertEquals(NoteText.EncryptedMessage, shown["a"]!!.body)
+        assertEquals("", shown["a"]!!.subtitle)
+        assertEquals(NoteText.EncryptedMessage, shown["b"]!!.body)
+        assertTrue(shown["c"]!!.body is NoteText.Verbatim)
+        // A thread that cannot be looked at says no more than one that is encrypted.
+        engine.base.failing["cachedThread"] = NimbraException.Failed("no")
+        engine.changes["g1"] = NotifyEngine.news(listOf("d"), unread = listOf("d"))
+        model.checkForNewMail(canAsk = true)
+        assertEquals(NoteText.EncryptedMessage, notifier.shown.last().body)
+    }
+
+    @Test fun anEncryptedSnoozeComesBackWithoutItsSubject() = runTest {
+        val engine = NotifyEngine(FakeEngine(listOf(gmail)))
+        val sealed = FakeEngine.message("m1").copy(security = MessageSecurity(SecurityScheme.OPEN_PGP, null, EncryptionState.DECRYPTED, false))
+        engine.base.kept["a"] = MailThread("a", listOf(sealed))
+        engine.base.snoozedThreads["g1"] = listOf(NotifyEngine.snoozed("a", "g1", 1_800_000_000_000 + 3_600_000))
+        val (model, notifier) = signedIn(engine, this)
+        model.scheduleSnoozeReturns()
+        val back = notifier.pending.values.single()
+        assertEquals(NoteText.BackFromSnooze, back.title)
+        assertEquals(NoteText.EncryptedMessage, back.body)
     }
 
     @Test fun soundFollowsPreferencesAndAnAccountCanBeSwitchedOff() = runTest {

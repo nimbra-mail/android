@@ -73,7 +73,7 @@ private suspend fun AppModel.putAwayComposers(id: String): Boolean {
         val left = unsaved()
         if (left.isNotEmpty()) {
             unsavedComposers += left
-            sayNotSaved()
+            sayNotSaved(left.firstNotNullOfOrNull { it.saveRefused })
             return false
         }
         if (open == null) return true
@@ -87,14 +87,15 @@ private suspend fun AppModel.putAwayComposers(id: String): Boolean {
         saveDraft(open)
         // Typed in while it was saving: saved again. Not saved at all: it stays open.
         if (open.isDirty && open.savedEdits == saved && !open.isSaving) {
-            sayNotSaved()
+            sayNotSaved(open.saveRefused)
             return false
         }
     }
 }
 
-private fun AppModel.sayNotSaved() =
-    _state.update { it.copy(alert = if (it.isOffline) MailError.Offline else MailError.Worded(R.string.error_failed)) }
+/** [refused]: it cannot be protected as it asks, which says more than a failure. */
+private fun AppModel.sayNotSaved(refused: MailError? = null) =
+    _state.update { it.copy(alert = refused ?: if (it.isOffline) MailError.Offline else MailError.Worded(R.string.error_failed)) }
 
 private suspend fun AppModel.turnOff(id: String): Boolean {
     val account = _state.value.accounts.firstOrNull { it.id == id } ?: return false

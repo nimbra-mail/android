@@ -127,10 +127,6 @@
     <!-- Under the fields, when the draft being written was deleted, or sent (Gmail), from elsewhere while it was open. -->
     <string name="draft_deleted_elsewhere">This draft was deleted from another device. Keep writing to save it as a new draft.</string>
     <string name="draft_sent_elsewhere">This message was already sent from another device. Keep writing to save your changes as a new draft.</string>
-    <!-- A message that asks to be signed or encrypted and cannot be. %1$s: the recipients, or the address; then a key or certificate file that cannot be used -->
-    <string name="protection_no_key">This account has no key or certificate on this phone, so the message was not sent.</string>
-    <string name="protection_missing_keys">This message can’t be encrypted: there is no key or certificate for %1$s.</string>
+    <!-- A message that asks to be signed or encrypted and cannot be. %1$s: the address -->
     <string name="protection_not_for_address">The key or certificate on this phone is not for %1$s, so the message was not sent.</string>
-    <string name="protection_expired">This account’s key or certificate has expired, so the message was not sent.</string>
-    <string name="key_import_unusable">That key or certificate can’t be used for this account.</string>
 </resources>

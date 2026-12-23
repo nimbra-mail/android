@@ -37,6 +37,8 @@ class ComposeEngine(val base: FakeEngine, private val now: () -> Long) : MailEng
     /** What `deliver` answers, one by one; `Sent` once they run out. */
     val outcomes = mutableListOf<SendOutcome>()
     val sends = mutableListOf<SampleSend>()
+    /** What was handed to `queueSend` and `scheduleSend`, with the account it was to go from. */
+    val queued = mutableListOf<Pair<String, OutgoingMessage>>()
     var unsent = UnsentReport(emptyList(), emptyList())
     var catchUp = CatchUpResult(0u, 0u, emptyList(), true)
     val waiting = mutableMapOf<String, Int>()
@@ -104,6 +106,7 @@ class ComposeEngine(val base: FakeEngine, private val now: () -> Long) : MailEng
         val send = SampleSend(accountId, message, at) { if (outcomes.isEmpty()) SendOutcome.Sent else outcomes.removeAt(0) }
         send.copy = sentCopy
         sends += send
+        queued += accountId to message
         return send
     }
 
@@ -131,6 +134,7 @@ class ComposeEngine(val base: FakeEngine, private val now: () -> Long) : MailEng
 
     override fun scheduleSend(accountId: String, message: OutgoingMessage, draftId: String?, atMs: Long): ScheduledSend {
         record("schedule $atMs", "scheduleSend")
+        queued += accountId to message
         return ScheduledSend(draftId ?: "d-later", atMs, message.subject).also { scheduled += it }
     }
 

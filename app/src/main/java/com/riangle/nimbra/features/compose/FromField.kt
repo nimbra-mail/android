@@ -44,14 +44,14 @@ import com.riangle.nimbra.model.displayName
  * From, 13 · Compose · From · Aliases). Picking one changes only this message. (iOS: FromField.)
  */
 @Composable
-fun FromField(account: Account?, alias: Alias?, isPicking: Boolean, pick: () -> Unit, modifier: Modifier = Modifier) {
+fun FromField(account: Account?, alias: Alias?, isPicking: Boolean, pick: () -> Unit, modifier: Modifier = Modifier, seal: (@Composable () -> Unit)? = null) {
     val colors = NimbraTheme.colors
     val address = alias?.address ?: account?.email.orEmpty()
     val label = stringResource(R.string.compose_from)
     val hint = stringResource(R.string.compose_from_hint)
     ComposeField(label, modifier, tap = pick) {
         Row(
-            Modifier
+            (if (seal == null) Modifier else Modifier.weight(1f))
                 .clickable(onClick = pick)
                 .clearAndSetSemantics {
                     contentDescription = "$label, $address"
@@ -72,6 +72,8 @@ fun FromField(account: Account?, alias: Alias?, isPicking: Boolean, pick: () -> 
             )
             Icon(NimbraIcon.Down, size = 14.dp, tint = colors.textTertiary)
         }
+        // Sign and Encrypt, for an account that can.
+        seal?.invoke()
     }
 }
 

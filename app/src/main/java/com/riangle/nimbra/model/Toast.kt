@@ -95,6 +95,13 @@ data class Toast(
         /** Unsubscribe by mail while a message is being written. */
         data object FinishWriting : What
 
+        /** People's OpenPGP keys imported. */
+        data class KeysAdded(val count: Int) : What
+        /** The key attached to a message added, for [address]. */
+        data class KeyAdded(val address: String) : What
+        /** A key's file written where the person picked, as [name]. */
+        data class KeyFileSaved(val name: String) : What
+
         // Links to an email (`nimbra://message/…`).
 
         data object LinkCopied : What

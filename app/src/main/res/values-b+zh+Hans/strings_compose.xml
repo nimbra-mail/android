@@ -97,9 +97,5 @@
     <string name="reset_to_saved_signature">恢复已保存的签名</string>
     <string name="draft_deleted_elsewhere">此草稿已在另一台设备上删除。继续撰写即可将其存储为新草稿。</string>
     <string name="draft_sent_elsewhere">此邮件已从另一台设备发送。继续撰写即可将你的更改存储为新草稿。</string>
-    <string name="protection_no_key">这台手机上没有此账户的密钥或证书，因此邮件未发送。</string>
-    <string name="protection_missing_keys">无法加密此邮件：没有 %1$s 的密钥或证书。</string>
     <string name="protection_not_for_address">这台手机上的密钥或证书不适用于 %1$s，因此邮件未发送。</string>
-    <string name="protection_expired">此账户的密钥或证书已过期，因此邮件未发送。</string>
-    <string name="key_import_unusable">该密钥或证书无法用于此账户。</string>
 </resources>

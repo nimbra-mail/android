@@ -20,24 +20,29 @@ import kotlinx.coroutines.flow.update
 
 /**
  * Sends the composer's message: checked and kept by the engine, then held for the undo time.
- * What the engine refuses (no recipient, too large) stays in the composer as a notice.
+ * What the engine refuses (no recipient, too large) stays in the composer as a notice, and what
+ * cannot be signed or encrypted as it asks as a card ([sealable]). [without] is what the person
+ * allowed this sending to go without.
  */
-suspend fun AppModel.send(composer: Composer) {
+suspend fun AppModel.send(composer: Composer, without: SendWithout? = null) {
     if (composer.isSending) return
     composer.isSending = true
     draftSaves.remove(composer.id)?.cancel()
     // A draft save that is out finishes first: sending uses that draft up.
     while (composer.isSaving) composeSleep(100)
-    val account = composer.from
-    pickUpUnsent(account)
-    val message = composer.outgoing
+    composer.block = null
+    pickUpUnsent(composer.from)
+    val (account, message) = sealable(composer, sendAtMs = null, without) ?: run {
+        composer.isSending = false
+        return
+    }
     val draftId = composer.draftId
     val send = try {
         val host = host ?: throw MailError.NotFound
         host.call { it.queueSend(account, message, draftId) }
     } catch (error: MailError) {
         composer.isSending = false
-        composer.notice = refusal(error, account)
+        refused(error, composer, account, sendAtMs = null, without)
         return
     }
     if (_state.value.composer?.id == composer.id) _state.update { it.copy(composer = null) }
@@ -55,7 +60,7 @@ suspend fun AppModel.send(composer: Composer) {
 }
 
 /** What the composer says when the engine would not take the message. */
-private fun AppModel.refusal(error: MailError, accountId: String): Words = when (error) {
+internal fun AppModel.refusal(error: MailError, accountId: String): Words = when (error) {
     is MailError.Invalid -> Words.Verbatim(error.reason)
     is MailError.Failed -> Words.Verbatim(error.reason)
     else -> {
@@ -207,22 +212,25 @@ val AppModel.sendLaterTimes: List<SendLaterTime> get() = functions.sendLaterTime
 
 /**
  * Send later: saves the draft and keeps it for [atMs]. Nimbra sends it when it next runs at or
- * after that time. False (with a notice in the composer) when it could not.
+ * after that time. False (with a notice or a card in the composer) when it could not.
  */
-suspend fun AppModel.scheduleSend(composer: Composer, atMs: Long): Boolean {
+suspend fun AppModel.scheduleSend(composer: Composer, atMs: Long, without: SendWithout? = null): Boolean {
     if (composer.isSending) return false
     composer.isSending = true
     draftSaves.remove(composer.id)?.cancel()
     while (composer.isSaving) composeSleep(100)
-    val account = composer.from
-    val message = composer.outgoing
+    composer.block = null
+    val (account, message) = sealable(composer, atMs, without) ?: run {
+        composer.isSending = false
+        return false
+    }
     val draftId = composer.draftId
     val scheduled = try {
         val host = host ?: throw MailError.NotFound
         host.call { it.scheduleSend(account, message, draftId, atMs) }
     } catch (error: MailError) {
         composer.isSending = false
-        composer.notice = refusal(error, account)
+        refused(error, composer, account, atMs, without)
         return false
     }
     reached(account)

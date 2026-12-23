@@ -120,6 +120,10 @@ sealed interface SettingsOpening {
     data object Home : SettingsOpening
     data class Addresses(val accountId: String) : SettingsOpening
     data class NewSignature(val accountId: String) : SettingsOpening
+    /** A key in the key book (a message's seal, Compare fingerprint). */
+    data class Key(val fingerprint: String) : SettingsOpening
+    /** An account's Security (a locked message, a message its account has no key for). */
+    data class Security(val accountId: String) : SettingsOpening
 }
 
 /** Opens 08 · Settings ([opening] says where): what it lists is read again as it opens. */
@@ -144,12 +148,9 @@ fun AppModel.closeSettings() = _state.update { it.copy(showsSettings = false) }
 fun AppModel.settingsClosed() {
     if (_state.value.showsSettings) return
     if (!addsAccountAfterSettings) {
-        val state = _state.value
-        val unsaved = unsavedComposers.firstOrNull { composer -> state.accounts.any { it.id == composer.from } } ?: return
-        if (state.composer == null) {
-            unsavedComposers -= unsaved
-            present(unsaved)
-        }
+        // A key or certificate may have come or gone: the menu of what is written follows.
+        _state.value.composer?.let { open -> work.launch { loadSecurity(open) } }
+        showUnsaved()
         return
     }
     addsAccountAfterSettings = false

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="openpgp" translatable="false">OpenPGP</string>
+    <string name="smime" translatable="false">S/MIME</string>
+    <!-- An account's Security and Settings › Keys: OpenPGP keys and S/MIME certificates -->
+    <string name="security">Security</string>
+    <string name="make_a_key">Make a key</string>
+    <string name="make_key">Make key</string>
+    <string name="import_a_key">Import a key</string>
+    <string name="openpgp_footnote">Sign your mail and read mail encrypted for you. Make a key, or import yours as an .asc, .gpg or .key file.</string>
+    <string name="import_a_certificate">Import a certificate</string>
+    <string name="smime_footnote">Sign your mail and read mail encrypted for you. Import your certificate as a .p12 or .pfx file.</string>
+    <string name="openpgp_key">OpenPGP key</string>
+    <string name="smime_certificate">S/MIME certificate</string>
+    <string name="fingerprint">Fingerprint</string>
+    <!-- %1$s: the kind of key ("Ed25519"); then the dates it was made and expires -->
+    <string name="key_details">%1$s, created %2$s</string>
+    <string name="key_details_expires">%1$s, created %2$s, expires %3$s</string>
+    <string name="export_public_key">Export public key</string>
+    <string name="back_up_secret_key">Back up secret key</string>
+    <string name="public_key_footnote">Share your public key so people can encrypt mail to you and check your signature.</string>
+    <string name="sign">Sign</string>
+    <string name="encrypt">Encrypt</string>
+    <string name="attach_my_public_key">Attach my public key</string>
+    <string name="openpgp_encrypt_footnote">Only recipients whose OpenPGP key Nimbra has can read encrypted mail. Change it for one message in Compose.</string>
+    <string name="smime_encrypt_footnote">Only recipients with a certificate can read them. Nimbra has a recipient’s certificate once they send you signed mail.</string>
+    <string name="remove_key">Remove key</string>
+    <string name="remove_certificate">Remove certificate</string>
+    <string name="remove_key_ask">Remove the OpenPGP key for %1$s?</string>
+    <string name="remove_key_footnote">Mail encrypted for it won’t open on this phone until you import it again. Back it up first if this is its only copy.</string>
+    <string name="remove_certificate_ask">Remove the certificate for %1$s?</string>
+    <string name="remove_certificate_footnote">Mail encrypted for it won’t open on this phone until you import it again.</string>
+    <string name="new_mail_uses">New mail uses</string>
+    <string name="new_mail_uses_footnote">This account has an S/MIME certificate and an OpenPGP key. Pick the one new messages are signed and encrypted with.</string>
+    <string name="certificate_subject">Subject</string>
+    <string name="issued_by">Issued by</string>
+    <string name="valid_until">Valid until</string>
+    <!-- Importing: %1$s in the alert is the account's address -->
+    <string name="paste_from_clipboard">Paste from clipboard</string>
+    <string name="choose_a_file">Choose a file</string>
+    <string name="key_file_footnote">An .asc, .gpg or .key file, or a key you copied.</string>
+    <string name="certificate_file_footnote">A .p12 or .pfx file with your certificate and its private key.</string>
+    <string name="no_key_on_clipboard">There is no key on the clipboard.</string>
+    <string name="passphrase">Passphrase</string>
+    <string name="passphrase_footnote">This key is protected with a passphrase. Nimbra asks for it once and keeps the key in the Android Keystore, never the file or its passphrase.</string>
+    <string name="certificate_password_footnote">The password the file was exported with. Nimbra keeps the certificate in the Android Keystore, never the file or its password.</string>
+    <string name="import_button">Import</string>
+    <string name="make_key_ask">Make an OpenPGP key?</string>
+    <string name="make_key_detail">Nimbra makes a key for %1$s and keeps it in the Android Keystore on this phone. Back it up after, so you don’t lose it.</string>
+    <string name="key_unreadable">That file isn’t an OpenPGP key.</string>
+    <string name="key_wrong_passphrase">That passphrase doesn’t unlock the key.</string>
+    <string name="key_no_secret">That’s a public key. Import the secret key to sign and read encrypted mail.</string>
+    <string name="key_not_for_address">This key is for another address than this account’s.</string>
+    <string name="key_unusable">This key has expired, was revoked, or can’t be used.</string>
+    <string name="certificate_unreadable">That file couldn’t be read.</string>
+    <string name="certificate_wrong_password">That password doesn’t open the file.</string>
+    <string name="certificate_no_key">The file has a certificate but no private key. Export it again with its key.</string>
+    <string name="certificate_not_for_mail">This certificate isn’t for signing or encrypting mail.</string>
+    <string name="certificate_not_for_address">This certificate is for another address than this account’s.</string>
+    <string name="certificate_expired">This certificate has expired.</string>
+    <string name="key_backup_footnote">Anyone with this file can read mail encrypted for you and sign as you. Keep it somewhere safe.</string>
+    <string name="backup_passphrase_footnote">Protects the file. You’ll need it to import the key again. Leave it empty to save the key without one.</string>
+    <string name="backup_no_passphrase">Without a passphrase, anyone who gets this file can read your encrypted mail and sign as you.</string>
+    <string name="save_key_file">Save</string>
+    <!-- %1$s: the file's name -->
+    <string name="key_file_saved">Saved %1$s.</string>
+    <string name="key_file_not_saved">The file couldn’t be saved.</string>
+    <!-- People's keys. %1$s: an address -->
+    <string name="keys">Keys</string>
+    <string name="peoples_keys">People’s OpenPGP keys</string>
+    <string name="peoples_keys_footnote">The keys Nimbra encrypts mail to people with, and checks their signatures with.</string>
+    <string name="import_a_public_key">Import a public key</string>
+    <string name="no_keys_yet">No keys yet</string>
+    <string name="no_keys_yet_footnote">Nimbra adds one when you import it, find it while writing, or add it from a message.</string>
+    <plurals name="keys_added">
+        <item quantity="one">Added %1$d key.</item>
+        <item quantity="other">Added %1$d keys.</item>
+    </plurals>
+    <string name="origin_imported">Imported</string>
+    <string name="origin_mail">From their mail</string>
+    <string name="origin_domain">From their domain</string>
+    <string name="origin_server">From keys.openpgp.org</string>
+    <string name="origin_attached">Attached to a message</string>
+    <string name="origin_manual">Added by you</string>
+    <string name="trust_unverified">Not verified</string>
+    <string name="trust_verified">Verified</string>
+    <string name="trust_changed">Changed</string>
+    <string name="trust">Trust</string>
+    <string name="key_added_by">Added</string>
+    <string name="verify">Verify</string>
+    <string name="mark_as_verified">Mark as verified</string>
+    <string name="verify_footnote">Compare this fingerprint with %1$s. Ask them to read theirs to you, in person or on a call. Mark it verified only if every group matches.</string>
+    <string name="remove_book_key_ask">Remove the key for %1$s?</string>
+    <string name="remove_book_key_footnote">Mail to %1$s can’t be encrypted until Nimbra has a key for them again.</string>
+    <string name="key_changed">This key changed</string>
+    <string name="key_changed_detail">The OpenPGP key for %1$s changed. Before you trust it, check with them that the new fingerprint is theirs.</string>
+    <string name="key_before">Before</string>
+    <string name="key_now">Now</string>
+    <string name="accept_new_key">Accept new key</string>
+    <string name="keep_old_key">Keep old key</string>
+    <string name="key_changed_footnote">If they didn’t make a new key, keep the old one: someone else may have sent this one.</string>
+    <!-- A message's seal and its details -->
+    <string name="seal_signed">Signed</string>
+    <string name="seal_signed_encrypted">Signed and encrypted</string>
+    <string name="seal_encrypted">Encrypted</string>
+    <string name="seal_key_not_verified">Signed, key not verified</string>
+    <string name="seal_not_verified">Signature not verified</string>
+    <string name="seal_mismatch">Signer doesn’t match</string>
+    <string name="seal_invalid">Signature invalid</string>
+    <string name="seal_locked">Can’t decrypt</string>
+    <string name="seal_trusted_detail_openpgp">The signature is valid and you verified this OpenPGP key. The message hasn’t changed since it was signed.</string>
+    <string name="seal_trusted_detail_smime">The signature is valid and its certificate is trusted. The message hasn’t changed since it was signed.</string>
+    <string name="seal_encrypted_detail">This message was encrypted for you, and decrypted on this phone.</string>
+    <string name="seal_unverified_detail_openpgp">The signature is valid. To be sure the key is the sender’s, compare its fingerprint with them, then mark it verified in Settings.</string>
+    <string name="seal_unverified_detail_smime">The signature is valid, but its certificate comes from an authority this phone doesn’t trust.</string>
+    <string name="seal_mismatch_detail_openpgp">The signature is valid, but its OpenPGP key is for another address than the sender’s.</string>
+    <string name="seal_mismatch_detail_smime">The signature is valid, but its certificate is for another address than the sender’s.</string>
+    <string name="seal_invalid_detail">The message changed after it was signed, or the signature is damaged.</string>
+    <string name="seal_locked_detail_openpgp">This message is encrypted with OpenPGP. Add your OpenPGP key in Settings to read it.</string>
+    <string name="seal_locked_detail_smime">This message is encrypted for a certificate that isn’t on this phone. Import it in Settings to read it.</string>
+    <string name="signed_by">Signed by</string>
+    <string name="signing_key">Key</string>
+    <string name="compare_fingerprint">Compare fingerprint</string>
+    <string name="attached_key">This message has an OpenPGP key attached. Add it to write to its owner encrypted.</string>
+    <string name="add_key">Add key</string>
+    <string name="key_added_for">Added the OpenPGP key for %1$s.</string>
+    <string name="attached_key_not_added">That key couldn’t be added.</string>
+    <!-- In place of the subject and words of mail that was encrypted, in a notification -->
+    <string name="encrypted_message">Encrypted message</string>
+    <!-- Compose: signing and encrypting. %1$s: who has no key, or why -->
+    <string name="sign_and_encrypt">Sign and encrypt</string>
+    <string name="protection_off">Off</string>
+    <string name="send_unencrypted">Send unencrypted</string>
+    <string name="send_unsigned">Send unsigned</string>
+    <string name="draft_not_saved_because">Draft not saved: %1$s</string>
+    <string name="own_key_not_attached">Your public key couldn’t be attached.</string>
+    <string name="openpgp_no_key">This message asks to be signed or encrypted, but this account has no OpenPGP key on this phone. Turn both off, or add a key in Settings.</string>
+    <string name="smime_no_certificate">This message asks to be signed or encrypted, but this account has no certificate on this phone. Turn both off, or import the certificate in Settings.</string>
+    <plurals name="openpgp_missing_keys">
+        <item quantity="one">Can’t encrypt for %1$s: there is no OpenPGP key for them yet.</item>
+        <item quantity="other">Can’t encrypt for %1$s: there are no OpenPGP keys for them yet.</item>
+    </plurals>
+    <plurals name="smime_missing_certificates">
+        <item quantity="one">Can’t encrypt for %1$s: there is no certificate for them yet. A signed message from them brings one.</item>
+        <item quantity="other">Can’t encrypt for %1$s: there are no certificates for them yet. A signed message from each brings one.</item>
+    </plurals>
+    <plurals name="find_key">
+        <item quantity="one">Find key</item>
+        <item quantity="other">Find keys</item>
+    </plurals>
+    <plurals name="finding_key">
+        <item quantity="one">Looking for the key…</item>
+        <item quantity="other">Looking for the keys…</item>
+    </plurals>
+    <plurals name="no_key_on_domain">
+        <item quantity="one">Their own domain doesn’t publish a key. You can search keys.openpgp.org, which then learns whose key you looked for.</item>
+        <item quantity="other">Their own domains don’t publish keys. You can search keys.openpgp.org, which then learns whose keys you looked for.</item>
+    </plurals>
+    <plurals name="no_key_on_server">
+        <item quantity="one">keys.openpgp.org has no key for them either. Ask them to send you their key, or turn off Encrypt.</item>
+        <item quantity="other">keys.openpgp.org has no keys for them either. Ask them to send you their keys, or turn off Encrypt.</item>
+    </plurals>
+    <string name="search_keyserver">Search keys.openpgp.org</string>
+    <string name="key_search_failed">The search didn’t work: %1$s</string>
+    <string name="keys_found">Found the keys. You can send it encrypted now.</string>
+    <!-- A key taken out since; and what a backup’s file name ends with -->
+    <string name="key_not_in_book">This key is no longer in Nimbra.</string>
+    <string name="key_backup_file">secret</string>
+</resources>

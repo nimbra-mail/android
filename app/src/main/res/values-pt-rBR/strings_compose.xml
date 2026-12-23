@@ -112,9 +112,5 @@
     <string name="reset_to_saved_signature">Restaurar a assinatura salva</string>
     <string name="draft_deleted_elsewhere">Este rascunho foi excluído em outro dispositivo. Continue escrevendo para salvá-lo como um novo rascunho.</string>
     <string name="draft_sent_elsewhere">Esta mensagem já foi enviada de outro dispositivo. Continue escrevendo para salvar suas alterações como um novo rascunho.</string>
-    <string name="protection_no_key">Esta conta não tem chave nem certificado neste celular, então a mensagem não foi enviada.</string>
-    <string name="protection_missing_keys">Esta mensagem não pode ser criptografada: não há chave nem certificado para %1$s.</string>
     <string name="protection_not_for_address">A chave ou o certificado neste celular não é para %1$s, então a mensagem não foi enviada.</string>
-    <string name="protection_expired">A chave ou o certificado desta conta expirou, então a mensagem não foi enviada.</string>
-    <string name="key_import_unusable">Esta chave ou este certificado não pode ser usado nesta conta.</string>
 </resources>

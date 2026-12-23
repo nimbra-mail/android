@@ -3,6 +3,7 @@ package com.riangle.nimbra.model
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
 import java.net.URI
 import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
@@ -42,9 +43,17 @@ data class CalendarInvite(
          * The event of a downloaded invitation, read off the main thread: its first megabyte, as
          * UTF-8 or else Latin-1. Null when it has none, or cannot be read.
          */
-        fun read(file: File): CalendarInvite? {
+        fun read(file: File): CalendarInvite? = read { file.inputStream() }
+
+        /** The same of an attachment as it was made ready to hand on. */
+        fun read(file: HandedFile): CalendarInvite? = when (file) {
+            is HandedFile.OnDisk -> read(file.file)
+            is HandedFile.InMemory -> read { file.bytes.inputStream() }
+        }
+
+        private fun read(open: () -> InputStream): CalendarInvite? {
             val bytes = try {
-                file.inputStream().use { stream ->
+                open().use { stream ->
                     val out = ByteArrayOutputStream()
                     val buffer = ByteArray(8192)
                     while (out.size() < MOST_BYTES) {

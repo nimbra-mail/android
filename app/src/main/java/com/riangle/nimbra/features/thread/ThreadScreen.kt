@@ -38,6 +38,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -56,11 +57,13 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.riangle.nimbra.BuildConfig
 import com.riangle.nimbra.R
+import com.riangle.nimbra.app.SealedAttachments
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MessageBin
+import com.riangle.nimbra.core.MessageSecurity
 import com.riangle.nimbra.core.Unsubscribe
 import com.riangle.nimbra.design.BarAction
 import com.riangle.nimbra.design.FloatingChrome
@@ -87,11 +90,15 @@ import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.CalendarInvite
 import com.riangle.nimbra.model.DeleteOutcome
+import com.riangle.nimbra.model.HandedFile
+import com.riangle.nimbra.model.KEY_FILE_LIMIT
 import com.riangle.nimbra.model.LabelRequest
 import com.riangle.nimbra.model.OpenedThread
 import com.riangle.nimbra.model.RelatedMail
 import com.riangle.nimbra.model.SenderWords
+import com.riangle.nimbra.model.SettingsOpening
 import com.riangle.nimbra.model.ThreadKey
+import com.riangle.nimbra.model.addAttachedKey
 import com.riangle.nimbra.model.allowImages
 import com.riangle.nimbra.model.alwaysLoadChoices
 import com.riangle.nimbra.model.alwaysLoadImages
@@ -116,6 +123,7 @@ import com.riangle.nimbra.model.isOwnAddress
 import com.riangle.nimbra.model.keepUnread
 import com.riangle.nimbra.model.labelColor
 import com.riangle.nimbra.model.labelNames
+import com.riangle.nimbra.model.loadKeys
 import com.riangle.nimbra.model.loadMessages
 import com.riangle.nimbra.model.loadsImages
 import com.riangle.nimbra.model.markDoneFromThread
@@ -124,6 +132,7 @@ import com.riangle.nimbra.model.moveToInbox
 import com.riangle.nimbra.model.open
 import com.riangle.nimbra.model.openMailto
 import com.riangle.nimbra.model.openMessageLink
+import com.riangle.nimbra.model.openSettings
 import com.riangle.nimbra.model.outsideInbox
 import com.riangle.nimbra.model.ownAddresses
 import com.riangle.nimbra.model.ownAddressesByAccount
@@ -144,7 +153,6 @@ import com.riangle.nimbra.model.switchView
 import com.riangle.nimbra.model.toggleStar
 import com.riangle.nimbra.model.trash
 import com.riangle.nimbra.model.unblockSenderOf
-import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -236,7 +244,7 @@ fun ThreadScreen(
         val confirmation = LinkConfirmation(url, accessibility, availableHeight)
         if (confirmation.opensFullLinkDirectly) fullLink = url else link = confirmation
     }
-    fun file(attachment: AttachmentInfo, use: (File) -> Unit) {
+    fun file(attachment: AttachmentInfo, use: (HandedFile) -> Unit) {
         if (attachment.attachmentId in downloading) return
         downloading = downloading + attachment.attachmentId
         scope.launch {
@@ -608,8 +616,36 @@ private fun Messages(
             ),
         ) { coloring = null }
     }
-    val actions = remember(model, key) {
+    var explained by remember(key) { mutableStateOf<MessageSecurity?>(null) }
+    explained?.let { security -> SecuritySheet(model, security) { explained = null } }
+    // A key attached: Add key is offered to an account that writes encrypted itself, until it is added.
+    val holdsKeyFile = thread.messages.any { message -> message.attachments.any { functions.isOpenpgpKeyFile(it.mime) } }
+    LaunchedEffect(key.accountId, holdsKeyFile) { if (holdsKeyFile) model.loadKeys(key.accountId) }
+    val canAddKeys = state.accountKeys[key.accountId]?.security?.hasOpenpgpKey == true
+    val addedKeys = remember(key) { mutableStateListOf<String>() }
+    var addingKey by remember(key) { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val actions = remember(model, key, canAddKeys) {
         MessageActions(
+            showSecurity = { explained = it.security },
+            compareKey = { model.openSettings(SettingsOpening.Key(it)) },
+            openAccountSecurity = { model.openSettings(SettingsOpening.Security(key.accountId)) },
+            isKey = { functions.isOpenpgpKeyFile(it.mime) },
+            offersKey = {
+                canAddKeys && functions.isOpenpgpKeyFile(it.mime) && it.size <= KEY_FILE_LIMIT.toULong() && "${it.messageId}/${it.attachmentId}" !in addedKeys
+            },
+            addKey = { file ->
+                if (!addingKey) {
+                    addingKey = true
+                    scope.launch {
+                        try {
+                            if (model.addAttachedKey(file, key.accountId)) addedKeys += "${file.messageId}/${file.attachmentId}"
+                        } finally {
+                            addingKey = false
+                        }
+                    }
+                }
+            },
             fetch = { model.remoteImage(it) },
             open = follow,
             loadImages = { model.allowImages(it) },
@@ -758,7 +794,7 @@ private fun LinkDialog(confirmation: LinkConfirmation, open: () -> Unit, copyLin
 }
 
 /** A calendar invitation read from its downloaded [file], waiting in Add to Calendar. */
-private class PendingInvite(val invite: CalendarInvite, val file: File, val mime: String)
+private class PendingInvite(val invite: CalendarInvite, val file: HandedFile, val mime: String)
 
 /** The text size from which the link's dialog shortens more (iOS's accessibility sizes). */
 private const val ACCESSIBILITY_FONT_SCALE = 1.5f
@@ -810,12 +846,14 @@ private fun browse(context: Context, url: String) {
     }
 }
 
-/** The FileProvider's address for a written attachment: readable only by the app it is handed to. */
-private fun shared(context: Context, file: File): Uri =
-    FileProvider.getUriForFile(context, "${BuildConfig.APPLICATION_ID}.attachments", file)
+/** An attachment's address, from the FileProvider or from memory: readable only by the app it is handed to. */
+private fun shared(context: Context, file: HandedFile): Uri = when (file) {
+    is HandedFile.OnDisk -> FileProvider.getUriForFile(context, "${BuildConfig.APPLICATION_ID}.attachments", file.file)
+    is HandedFile.InMemory -> SealedAttachments.uri(file)
+}
 
 /** Opens a downloaded attachment in the app the phone has for it. */
-private fun openFile(context: Context, file: File, mime: String) {
+private fun openFile(context: Context, file: HandedFile, mime: String) {
     val uri = shared(context, file)
     val intent = Intent(Intent.ACTION_VIEW)
         .setDataAndType(uri, safeMime(mime))
@@ -852,7 +890,7 @@ private fun addToCalendar(context: Context, invite: CalendarInvite): Boolean {
 }
 
 /** Shares a downloaded attachment through the system's share sheet. */
-private fun shareFile(context: Context, file: File, mime: String) {
+private fun shareFile(context: Context, file: HandedFile, mime: String) {
     val uri = shared(context, file)
     val intent = Intent(Intent.ACTION_SEND)
         .setType(safeMime(mime))

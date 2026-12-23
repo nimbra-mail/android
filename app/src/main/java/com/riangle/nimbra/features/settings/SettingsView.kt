@@ -119,6 +119,12 @@ fun SettingsView(state: AppState, actions: SettingsActions, backup: @Composable 
                 if (blocked > 0) ListRowValue("%,d".format(blocked))
                 ListRowChevron()
             }
+            // People's OpenPGP keys.
+            ListRow(stringResource(R.string.keys), icon = NimbraIcon.Key, onClick = { actions.open(SettingsPage.Keys) }) {
+                val keys = state.keyBook.orEmpty().size
+                if (keys > 0) ListRowValue("%,d".format(keys))
+                ListRowChevron()
+            }
         }
         GroupFootnote(stringResource(R.string.check_for_mail_footnote))
 

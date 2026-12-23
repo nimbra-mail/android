@@ -530,7 +530,9 @@ class ReadingTest {
         val (model, engine) = openable(after = null, files = files)
         engine.files["att-1"] = "%PDF".toByteArray()
         val attachment = AttachmentInfo("m1", "att-1", "../../Plan.pdf", "application/pdf", 4u)
-        val file = model.attachmentFile(attachment, key)!!
+        engine.threads["t1"] = thread("t1", null)
+        model.open(key)
+        val file = (model.attachmentFile(attachment, key) as HandedFile.OnDisk).file
         assertEquals("Plan.pdf", file.name)
         assertTrue(file.path.startsWith(files.folder(key).path))
         assertArrayEquals("%PDF".toByteArray(), file.readBytes())

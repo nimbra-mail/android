@@ -113,9 +113,5 @@
     <string name="reset_to_saved_signature">Revino la semnătura salvată</string>
     <string name="draft_deleted_elsewhere">Ciorna a fost ștearsă de pe alt dispozitiv. Continuați să scrieți pentru a o salva ca ciornă nouă.</string>
     <string name="draft_sent_elsewhere">Mesajul a fost deja trimis de pe alt dispozitiv. Continuați să scrieți pentru a salva modificările ca ciornă nouă.</string>
-    <string name="protection_no_key">Acest cont nu are o cheie sau un certificat pe acest telefon, așa că mesajul nu a fost trimis.</string>
-    <string name="protection_missing_keys">Acest mesaj nu poate fi criptat: nu există o cheie sau un certificat pentru %1$s.</string>
     <string name="protection_not_for_address">Cheia sau certificatul de pe acest telefon nu este pentru %1$s, așa că mesajul nu a fost trimis.</string>
-    <string name="protection_expired">Cheia sau certificatul acestui cont a expirat, așa că mesajul nu a fost trimis.</string>
-    <string name="key_import_unusable">Această cheie sau acest certificat nu poate fi folosit pentru acest cont.</string>
 </resources>

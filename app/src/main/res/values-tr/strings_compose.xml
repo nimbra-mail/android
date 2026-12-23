@@ -105,9 +105,5 @@
     <string name="reset_to_saved_signature">Kayıtlı imzaya geri dön</string>
     <string name="draft_deleted_elsewhere">Bu taslak başka bir cihazdan silindi. Yeni bir taslak olarak kaydetmek için yazmaya devam edin.</string>
     <string name="draft_sent_elsewhere">Bu ileti başka bir cihazdan zaten gönderildi. Değişikliklerinizi yeni bir taslak olarak kaydetmek için yazmaya devam edin.</string>
-    <string name="protection_no_key">Bu hesabın bu telefonda anahtarı veya sertifikası yok, bu yüzden ileti gönderilmedi.</string>
-    <string name="protection_missing_keys">Bu ileti şifrelenemiyor: %1$s için anahtar veya sertifika yok.</string>
     <string name="protection_not_for_address">Bu telefondaki anahtar veya sertifika %1$s için değil, bu yüzden ileti gönderilmedi.</string>
-    <string name="protection_expired">Bu hesabın anahtarının veya sertifikasının süresi dolmuş, bu yüzden ileti gönderilmedi.</string>
-    <string name="key_import_unusable">Bu anahtar veya sertifika bu hesap için kullanılamaz.</string>
 </resources>

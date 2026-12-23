@@ -105,9 +105,5 @@
     <string name="reset_to_saved_signature">Rikthe nënshkrimin e ruajtur</string>
     <string name="draft_deleted_elsewhere">Kjo skicë u fshi nga një pajisje tjetër. Vazhdoni të shkruani për ta ruajtur si skicë të re.</string>
     <string name="draft_sent_elsewhere">Ky mesazh është dërguar tashmë nga një pajisje tjetër. Vazhdoni të shkruani për t’i ruajtur ndryshimet si skicë të re.</string>
-    <string name="protection_no_key">Kjo llogari nuk ka çelës ose certifikatë në këtë telefon, prandaj mesazhi nuk u dërgua.</string>
-    <string name="protection_missing_keys">Ky mesazh nuk mund të enkriptohet: nuk ka çelës ose certifikatë për %1$s.</string>
     <string name="protection_not_for_address">Çelësi ose certifikata në këtë telefon nuk është për %1$s, prandaj mesazhi nuk u dërgua.</string>
-    <string name="protection_expired">Çelësi ose certifikata e kësaj llogarie ka skaduar, prandaj mesazhi nuk u dërgua.</string>
-    <string name="key_import_unusable">Ky çelës ose certifikatë nuk mund të përdoret për këtë llogari.</string>
 </resources>

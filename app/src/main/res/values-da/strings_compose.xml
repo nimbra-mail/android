@@ -105,9 +105,5 @@
     <string name="reset_to_saved_signature">Gendan den gemte signatur</string>
     <string name="draft_deleted_elsewhere">Denne kladde blev slettet fra en anden enhed. Skriv videre for at gemme den som en ny kladde.</string>
     <string name="draft_sent_elsewhere">Denne besked er allerede sendt fra en anden enhed. Skriv videre for at gemme dine ændringer som en ny kladde.</string>
-    <string name="protection_no_key">Kontoen har ingen nøgle eller intet certifikat på denne telefon, så beskeden blev ikke sendt.</string>
-    <string name="protection_missing_keys">Beskeden kan ikke krypteres: der er ingen nøgle eller intet certifikat til %1$s.</string>
     <string name="protection_not_for_address">Nøglen eller certifikatet på denne telefon er ikke til %1$s, så beskeden blev ikke sendt.</string>
-    <string name="protection_expired">Kontoens nøgle eller certifikat er udløbet, så beskeden blev ikke sendt.</string>
-    <string name="key_import_unusable">Den nøgle eller det certifikat kan ikke bruges til denne konto.</string>
 </resources>

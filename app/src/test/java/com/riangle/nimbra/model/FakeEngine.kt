@@ -2,8 +2,10 @@ package com.riangle.nimbra.model
 
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.key
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.AccountSecurity
 import com.riangle.nimbra.core.ActionOutcome
 import com.riangle.nimbra.core.AllInboxesPage
 import com.riangle.nimbra.core.AttachmentInfo
@@ -14,6 +16,7 @@ import com.riangle.nimbra.core.DraftQuote
 import com.riangle.nimbra.core.FolderRole
 import com.riangle.nimbra.core.JmapDiscovery
 import com.riangle.nimbra.core.KeptSignaturePicture
+import com.riangle.nimbra.core.KnownOpenPgpKey
 import com.riangle.nimbra.core.Label
 import com.riangle.nimbra.core.LabelCount
 import com.riangle.nimbra.core.MailMessage
@@ -23,11 +26,19 @@ import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.MailtoDraft
+import com.riangle.nimbra.core.MessageProtection
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.OpenPgpKey
+import com.riangle.nimbra.core.OpenPgpKeyTrust
+import com.riangle.nimbra.core.OutgoingFile
+import com.riangle.nimbra.core.OutgoingMessage
 import com.riangle.nimbra.core.PaletteColor
 import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.Preferences
+import com.riangle.nimbra.core.ProtectionProblem
 import com.riangle.nimbra.core.RoleFolder
+import com.riangle.nimbra.core.SecurityCertificate
+import com.riangle.nimbra.core.SecurityScheme
 import com.riangle.nimbra.core.SendLaterTime
 import com.riangle.nimbra.core.SignInRequest
 import com.riangle.nimbra.core.SignaturePicturePlacement
@@ -322,6 +333,113 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
         accountList = accountList + account
         return account
     }
+
+    // Signing and encrypting
+
+    /** What `accountSecurity` says of an account; one without a key or a certificate otherwise. */
+    val securities = mutableMapOf<String, AccountSecurity>()
+    /** Why `protectionProblem` says a message cannot go as it asks; null when it can. */
+    var problem: (OutgoingMessage) -> ProtectionProblem? = { null }
+    /** The accounts' own keys, their certificates, and the key book. */
+    val ownKeys = mutableMapOf<String, OpenPgpKey>()
+    val certificates = mutableMapOf<String, SecurityCertificate>()
+    val book = mutableListOf<KnownOpenPgpKey>()
+    /** Whose keys a search brings: on their own domain, and on the key server. */
+    val onDomain = mutableSetOf<String>()
+    val onServer = mutableSetOf<String>()
+    var keyless = listOf<String>()
+
+    override fun accountSecurity(accountId: String): AccountSecurity {
+        failing["accountSecurity"]?.let { throw it }
+        failingOnce.remove("accountSecurity")?.let { throw it }
+        return securities[accountId] ?: AccountSecurity(false, false, null, MessageProtection(false, false, SecurityScheme.SMIME))
+    }
+
+    override fun protectionProblem(accountId: String, message: OutgoingMessage): ProtectionProblem? {
+        called("protectionProblem", accountId)
+        return problem(message)
+    }
+
+    override fun setDefaultProtection(accountId: String, sign: Boolean, encrypt: Boolean) {
+        called("setDefaultProtection", accountId, sign, encrypt)
+        val now = accountSecurity(accountId)
+        securities[accountId] = now.copy(protection = now.protection.copy(sign = sign, encrypt = encrypt))
+    }
+
+    override fun chooseSecurityScheme(accountId: String, scheme: SecurityScheme) {
+        called("chooseScheme", accountId, scheme)
+        val now = accountSecurity(accountId)
+        securities[accountId] = now.copy(scheme = scheme, protection = now.protection.copy(scheme = scheme))
+    }
+
+    override fun refreshOpenpgpKey(accountId: String) {}
+
+    override fun openpgpKey(accountId: String): OpenPgpKey? = ownKeys[accountId]
+
+    override fun generateOpenpgpKey(accountId: String): OpenPgpKey {
+        called("generateKey", accountId)
+        return SecurityFixture.key("own-$accountId").also { ownKeys[accountId] = it }
+    }
+
+    override fun importOpenpgpKey(accountId: String, bytes: ByteArray, passphrase: String?): OpenPgpKey {
+        called("importKey", accountId, if (passphrase == null) "locked" else "unlocked")
+        return SecurityFixture.key("imported").also { ownKeys[accountId] = it }
+    }
+
+    override fun removeOpenpgpKey(accountId: String) {
+        called("removeKey", accountId)
+        ownKeys -= accountId
+    }
+
+    override fun openpgpPublicKeyFile(accountId: String): OutgoingFile? =
+        ownKeys[accountId]?.let { OutgoingFile("OpenPGP_$accountId.asc", "application/pgp-keys", accountId.toByteArray()) }
+
+    override fun exportOpenpgpPublicKey(accountId: String): String? = ownKeys[accountId]?.let { "public $accountId" }
+
+    override fun exportOpenpgpBackup(accountId: String, passphrase: String?): String? {
+        called("backup", accountId, if (passphrase == null) "open" else "locked")
+        return ownKeys[accountId]?.let { "secret $accountId" }
+    }
+
+    override fun smimeCertificate(accountId: String): SecurityCertificate? = certificates[accountId]
+
+    override fun importSmimeCertificate(accountId: String, p12: ByteArray, password: String): SecurityCertificate {
+        called("importCertificate", accountId)
+        return SecurityFixture.certificate.also { certificates[accountId] = it }
+    }
+
+    override fun openpgpBook(): List<KnownOpenPgpKey> = book.toList()
+
+    override fun openpgpKnownKey(fingerprint: String): KnownOpenPgpKey? = book.firstOrNull { it.key.fingerprint == fingerprint }
+
+    override fun openpgpKeyBefore(fingerprint: String): KnownOpenPgpKey? = book.firstOrNull { it.trust != OpenPgpKeyTrust.CHANGED }
+
+    override fun importOpenpgpPublicKeys(bytes: ByteArray): List<OpenPgpKey> {
+        called("importPublicKeys", bytes.size)
+        return listOf(SecurityFixture.key("a"), SecurityFixture.key("b"))
+    }
+
+    override fun verifyOpenpgpKey(fingerprint: String) {
+        called("verifyKey", fingerprint)
+        book.replaceAll { if (it.key.fingerprint == fingerprint) it.copy(trust = OpenPgpKeyTrust.VERIFIED) else it }
+    }
+
+    override fun removeOpenpgpBookKey(fingerprint: String) {
+        called("removeBookKey", fingerprint)
+        book.removeAll { it.key.fingerprint == fingerprint }
+    }
+
+    override fun discoverOpenpgpKey(accountId: String, address: String): OpenPgpKey? {
+        called("discover", address)
+        return if (address in onDomain) SecurityFixture.key(address).also { keyless = keyless - address } else null
+    }
+
+    override fun searchOpenpgpKeyserver(address: String): OpenPgpKey? {
+        called("keyserver", address)
+        return if (address in onServer) SecurityFixture.key(address).also { keyless = keyless - address } else null
+    }
+
+    override fun missingOpenpgpKeys(addresses: List<String>): List<String> = addresses.filter { it in keyless }
 
     // Reading and actions
 

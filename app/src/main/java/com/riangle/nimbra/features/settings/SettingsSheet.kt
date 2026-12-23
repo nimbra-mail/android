@@ -3,10 +3,9 @@ package com.riangle.nimbra.features.settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.padding
-import com.riangle.nimbra.app.regular.ComposeSheet
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -26,13 +25,16 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.riangle.nimbra.app.regular.ComposeSheet
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.features.blocking.BlockedSendersScreen
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.SampleSecurity
 import com.riangle.nimbra.model.SettingsOpening
 import com.riangle.nimbra.model.addAccountFromSettings
 import com.riangle.nimbra.model.closeSettings
+import com.riangle.nimbra.model.loadKeyBook
 import com.riangle.nimbra.model.sendNewMessagesFrom
 import com.riangle.nimbra.model.setPreference
 import com.riangle.nimbra.model.setSwipes
@@ -56,6 +58,15 @@ sealed interface SettingsPage {
     @Serializable data class AlwaysBcc(val accountId: String) : SettingsPage
     @Serializable data class MailboxBehaviors(val accountId: String) : SettingsPage
     @Serializable data class SharedMailboxes(val accountId: String) : SettingsPage
+    /** What the account signs and encrypts with, its OpenPGP key's own page, and importing a key or a certificate. */
+    @Serializable data class Security(val accountId: String) : SettingsPage
+    @Serializable data class SecurityKey(val accountId: String) : SettingsPage
+    @Serializable data class ImportKey(val accountId: String) : SettingsPage
+    @Serializable data class ImportCertificate(val accountId: String) : SettingsPage
+    /** People's OpenPGP keys, one of them, and importing one. */
+    @Serializable data object Keys : SettingsPage
+    @Serializable data class Key(val fingerprint: String) : SettingsPage
+    @Serializable data object ImportPublicKey : SettingsPage
     @Serializable data object Notifications : SettingsPage
     @Serializable data object BlockedSenders : SettingsPage
     @Serializable data object Appearance : SettingsPage
@@ -70,7 +81,7 @@ sealed interface SettingsPage {
     companion object {
         /**
          * Debug builds open a page of Settings at launch, for screenshots: `--es present settings
-         * --es settings account|personal|signed-out|signature|addresses|addresses-imap|address|new-address|always-bcc|mailbox-behaviors|notifications|
+         * --es settings account|personal|signed-out|signature|addresses|addresses-imap|address|new-address|always-bcc|mailbox-behaviors|security|security-none|security-key|import-key|import-certificate|keys|key|key-changed|notifications|
          * appearance|profile-pictures|images-from|privacy|about|spaces`
          * (`signed-out`: the account with its own servers, its password refused).
          */
@@ -84,6 +95,14 @@ sealed interface SettingsPage {
             "new-address" -> listOf(Account(personal), Addresses(personal), NewAddress(personal))
             "always-bcc" -> listOf(Account(work), AlwaysBcc(work))
             "mailbox-behaviors" -> listOf(Account(personal), MailboxBehaviors(personal))
+            "security" -> listOf(Account(work), Security(work))
+            "security-none" -> listOf(Account(personal), Security(personal))
+            "security-key" -> listOf(Account(work), Security(work), SecurityKey(work))
+            "import-key" -> listOf(Account(personal), Security(personal), ImportKey(personal))
+            "import-certificate" -> listOf(Account(personal), Security(personal), ImportCertificate(personal))
+            "keys" -> listOf(Keys)
+            "key" -> listOf(Keys, Key(SampleSecurity.JONAH_KEY))
+            "key-changed" -> listOf(Keys, Key(SampleSecurity.ANA_NEW_KEY))
             "signed-out" -> listOf(Account(personal))
             "notifications" -> listOf(Notifications)
             "blocked" -> listOf(BlockedSenders)
@@ -156,6 +175,8 @@ private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController
             SettingsOpening.Home -> SettingsPage.Home
             is SettingsOpening.Addresses -> SettingsPage.Addresses(opening.accountId)
             is SettingsOpening.NewSignature -> SettingsPage.Signature(opening.accountId, null)
+            is SettingsOpening.Key -> SettingsPage.Key(opening.fingerprint)
+            is SettingsOpening.Security -> SettingsPage.Security(opening.accountId)
         }
     }
     val back: () -> Unit = { if (!nav.popBackStack()) close() }
@@ -166,6 +187,7 @@ private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController
     }
     NavHost(nav, startDestination = start) {
         composable<SettingsPage.Home> {
+            LaunchedEffect(Unit) { model.loadKeyBook() }
             SettingsView(
                 state,
                 SettingsActions(
@@ -200,6 +222,17 @@ private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController
         composable<SettingsPage.SharedMailboxes> { entry ->
             SharedMailboxesScreen(model, state, entry.toRoute<SettingsPage.SharedMailboxes>().accountId, back)
         }
+        composable<SettingsPage.Security> { entry ->
+            SecurityScreen(model, state, entry.toRoute<SettingsPage.Security>().accountId, isStart(entry), open, back)
+        }
+        composable<SettingsPage.SecurityKey> { entry -> SecurityKeyScreen(model, state, entry.toRoute<SettingsPage.SecurityKey>().accountId, back) }
+        composable<SettingsPage.ImportKey> { entry -> ImportKeyScreen(model, entry.toRoute<SettingsPage.ImportKey>().accountId, back) }
+        composable<SettingsPage.ImportCertificate> { entry ->
+            ImportCertificateScreen(model, entry.toRoute<SettingsPage.ImportCertificate>().accountId, back)
+        }
+        composable<SettingsPage.Keys> { KeysScreen(model, state, open, back) }
+        composable<SettingsPage.Key> { entry -> KeyScreen(model, entry.toRoute<SettingsPage.Key>().fingerprint, isStart(entry), back) }
+        composable<SettingsPage.ImportPublicKey> { ImportPublicKeyScreen(model, back) }
         composable<SettingsPage.Notifications> { NotificationSettingsScreen(model, state, back) }
         composable<SettingsPage.BlockedSenders> {
             BlockedSendersScreen(

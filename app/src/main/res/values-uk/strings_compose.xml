@@ -121,9 +121,5 @@
     <string name="reset_to_saved_signature">Повернути збережений підпис</string>
     <string name="draft_deleted_elsewhere">Цю чернетку видалено на іншому пристрої. Пишіть далі, щоб зберегти її як нову чернетку.</string>
     <string name="draft_sent_elsewhere">Цей лист уже надіслано з іншого пристрою. Пишіть далі, щоб зберегти зміни як нову чернетку.</string>
-    <string name="protection_no_key">На цьому телефоні немає ключа або сертифіката для цього облікового запису, тому лист не надіслано.</string>
-    <string name="protection_missing_keys">Цей лист не можна зашифрувати: немає ключа або сертифіката для %1$s.</string>
     <string name="protection_not_for_address">Ключ або сертифікат на цьому телефоні не для %1$s, тому лист не надіслано.</string>
-    <string name="protection_expired">Термін дії ключа або сертифіката цього облікового запису минув, тому лист не надіслано.</string>
-    <string name="key_import_unusable">Цей ключ або сертифікат не можна використати для цього облікового запису.</string>
 </resources>

@@ -10,9 +10,10 @@ import com.riangle.nimbra.core.DraftMessage
 import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.MessageSecurity
+import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.SignatureInfo
 import com.riangle.nimbra.core.SnoozedThread
-import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.TextBlock
 import com.riangle.nimbra.core.TextSpan
@@ -105,7 +106,7 @@ object SampleData {
                     // New since the thread was last read: it opens on these (`Folding.opening`).
                     message(jonah, listOf(mira, me), daysAgo(1), "Numbers look right to me. Looping Luan in for final sign-off.", unread = true),
                     message(
-                        mira, listOf(me, jonah), at(9, 41), unread = true, body =
+                        mira, listOf(me, jonah), at(9, 41), unread = true, security = SampleSecurity.miras, body =
                         "Hi Luan,\n\nFinal deck is attached with the updated timeline. We pushed the public launch to " +
                             "December 9, so the new onboarding flow gets one more round of testing.\n\nTwo things before " +
                             "Friday: the pricing tiers on slide 14, and a date for the press embargo.",
@@ -127,8 +128,11 @@ object SampleData {
             item(
                 work, "audit", "Component audit", SplitCategory.PRIMARY, unread = true,
                 messages = listOf(
-                    message(elena, listOf(jonah), daysAgo(1), "Can you look at the menus before the review?"),
-                    message(jonah, listOf(me), at(8, 47), "Two edge cases with focus rings in dark mode, and the menu spacing.", unread = true),
+                    message(
+                        elena, listOf(jonah), daysAgo(1), "Can you look at the menus before the review?",
+                        files = listOf(SampleFile("OpenPGP_0xC49F06A15DE7B813.asc", "application/pgp-keys", 3_180u)),
+                    ),
+                    message(jonah, listOf(me), at(8, 47), "Two edge cases with focus rings in dark mode, and the menu spacing.", unread = true, security = SampleSecurity.jonahs),
                 ),
             ),
             item(
@@ -377,6 +381,7 @@ object SampleData {
         unsubscribe: String? = null,
         files: List<SampleFile> = emptyList(),
         unread: Boolean = false,
+        security: MessageSecurity? = null,
     ): MailMessage {
         val id = "<$timestampMs@sample.nimbra>"
         // What the user wrote is the account's own copy (its Sent or Drafts), with no check.
@@ -402,6 +407,7 @@ object SampleData {
             authenticity = if (own) Authenticity.UNKNOWN else Authenticity.PASS,
             ownCopy = own,
             unread = unread,
+            security = security,
         )
     }
 }

@@ -121,8 +121,12 @@ interface EngineFunctions {
     /** The name a settings backup is offered under ("Nimbra Settings.json"). */
     fun settingsBackupFileName(): String
 
+    /** Whether an attachment's type is an OpenPGP key someone sent. */
+    fun isOpenpgpKeyFile(mime: String): Boolean = mime.trim().equals("application/pgp-keys", ignoreCase = true)
+
     /** The engine's own. */
     object Live : EngineFunctions {
+        override fun isOpenpgpKeyFile(mime: String) = com.riangle.nimbra.core.isOpenpgpKeyFile(mime)
         override fun undoAction(action: ThreadAction) = com.riangle.nimbra.core.undoAction(action)
         override fun imagesLoad(preferences: Preferences, address: String, authenticity: Authenticity) =
             com.riangle.nimbra.core.imagesLoad(preferences, address, authenticity)

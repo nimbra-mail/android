@@ -3,6 +3,7 @@ package com.riangle.nimbra.model
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.riangle.nimbra.core.Account
+import com.riangle.nimbra.core.KnownOpenPgpKey
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailboxSection
@@ -205,6 +206,12 @@ data class AppState(
     val contacts: ContactsState = ContactsState(),
     /** Each account's signatures as Settings last read them (iOS: `signatures`); none until read. */
     val signatures: Map<String, List<com.riangle.nimbra.core.SignatureInfo>> = emptyMap(),
+    /** What each account signs and encrypts with, once its Security was opened; no secret in it. */
+    val accountKeys: Map<String, AccountKeys> = emptyMap(),
+    /** Accounts whose keys the phone would not hand over, and why. */
+    val keysRefused: Map<String, Words> = emptyMap(),
+    /** Other people's OpenPGP keys (Settings › Keys); null until read. */
+    val keyBook: List<KnownOpenPgpKey>? = null,
     /**
      * Accounts whose inbox is coming down for the first time: nothing kept on the device, and
      * never listed here (AppModelFirstSync). The card over the tab bar says so ([firstSync]).

@@ -112,9 +112,5 @@
     <string name="reset_to_saved_signature">Restablecer la firma guardada</string>
     <string name="draft_deleted_elsewhere">Este borrador se eliminó desde otro dispositivo. Sigue escribiendo para guardarlo como un borrador nuevo.</string>
     <string name="draft_sent_elsewhere">Este mensaje ya se envió desde otro dispositivo. Sigue escribiendo para guardar tus cambios como un borrador nuevo.</string>
-    <string name="protection_no_key">Esta cuenta no tiene clave ni certificado en este teléfono, así que el mensaje no se envió.</string>
-    <string name="protection_missing_keys">Este mensaje no se puede cifrar: no hay clave ni certificado para %1$s.</string>
     <string name="protection_not_for_address">La clave o el certificado de este teléfono no es para %1$s, así que el mensaje no se envió.</string>
-    <string name="protection_expired">La clave o el certificado de esta cuenta ha caducado, así que el mensaje no se envió.</string>
-    <string name="key_import_unusable">Esa clave o ese certificado no se puede usar para esta cuenta.</string>
 </resources>

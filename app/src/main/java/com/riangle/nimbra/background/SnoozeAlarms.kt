@@ -34,6 +34,7 @@ internal class SnoozeAlarms(private val context: Context, private val store: Not
             .putExtra(THREAD, notification.thread)
             .putExtra(REMINDER, notification.title == NoteText.NoReplyYet)
             .putExtra(SUBJECT, (notification.body as? NoteText.Verbatim)?.text.orEmpty())
+            .putExtra(ENCRYPTED, notification.body == NoteText.EncryptedMessage)
             .putExtra(SOUND, notification.sound)
         val pending = PendingIntent.getBroadcast(context, notification.id.hashCode(), intent, SystemNotifier.FLAGS)
         try {
@@ -74,6 +75,7 @@ internal class SnoozeAlarms(private val context: Context, private val store: Not
         private const val THREAD = "nimbra.thread"
         private const val REMINDER = "nimbra.reminder"
         private const val SUBJECT = "nimbra.subject"
+        private const val ENCRYPTED = "nimbra.encrypted"
         private const val SOUND = "nimbra.sound"
 
         /** The return an alarm stands for, to show now; null for an intent that is not one. */
@@ -85,7 +87,7 @@ internal class SnoozeAlarms(private val context: Context, private val store: Not
             return MailNotification(
                 id = id, account = about.account, thread = thread,
                 title = if (intent.getBooleanExtra(REMINDER, false)) NoteText.NoReplyYet else NoteText.BackFromSnooze,
-                body = NoteText.Verbatim(intent.getStringExtra(SUBJECT).orEmpty()),
+                body = if (intent.getBooleanExtra(ENCRYPTED, false)) NoteText.EncryptedMessage else NoteText.Verbatim(intent.getStringExtra(SUBJECT).orEmpty()),
                 sound = intent.getBooleanExtra(SOUND, true), isReturn = true,
             )
         }

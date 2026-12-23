@@ -6,6 +6,7 @@ import com.riangle.nimbra.core.AppPasswordProvider
 import com.riangle.nimbra.core.KeyImportProblem
 import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.ProtectionProblem
+import com.riangle.nimbra.core.SecurityScheme
 import com.riangle.nimbra.model.Words
 
 /**
@@ -119,7 +120,7 @@ sealed class MailError : Exception() {
             UnknownDevice, DeviceRejected -> Words.Resource(R.string.error_failed)
             is CertificateName -> certificateMessage(incoming, host, names, suggested)
             is Protection -> protectionMessage(problem)
-            is KeyImport -> Words.Resource(R.string.key_import_unusable)
+            is KeyImport -> keyImportMessage(problem, SecurityScheme.OPEN_PGP)
             is NotConfigured -> when (provider) {
                 OAuthProvider.Google -> Words.Resource(R.string.sign_in_google_not_set_up)
                 OAuthProvider.Microsoft -> Words.Resource(R.string.sign_in_microsoft_not_set_up)
@@ -154,13 +155,40 @@ sealed class MailError : Exception() {
             else -> Worded(R.string.error_failed)
         }
 
-        /** Why a message cannot be signed or encrypted as it asks, with who it is about. */
+        /** Why a message cannot be signed or encrypted as it asks, with who it is about and what to do. */
         fun protectionMessage(problem: ProtectionProblem): Words = when (problem) {
-            is ProtectionProblem.MissingKeys -> Words.Listing(R.string.protection_missing_keys, emptyList(), problem.addresses)
-            is ProtectionProblem.NoKey -> Words.Resource(R.string.protection_no_key)
+            is ProtectionProblem.MissingKeys -> Words.Counted(
+                if (problem.scheme == SecurityScheme.OPEN_PGP) R.plurals.openpgp_missing_keys else R.plurals.smime_missing_certificates,
+                problem.addresses,
+            )
+            is ProtectionProblem.NoKey ->
+                Words.Resource(if (problem.scheme == SecurityScheme.OPEN_PGP) R.string.openpgp_no_key else R.string.smime_no_certificate)
             is ProtectionProblem.NotForAddress -> Words.Resource(R.string.protection_not_for_address, listOf(problem.address))
-            is ProtectionProblem.Expired -> Words.Resource(R.string.protection_expired)
+            is ProtectionProblem.Expired ->
+                Words.Resource(if (problem.scheme == SecurityScheme.OPEN_PGP) R.string.key_unusable else R.string.certificate_expired)
         }
+
+        /** Why a key or certificate file was not taken, as the Mac says it. */
+        fun keyImportMessage(problem: KeyImportProblem, scheme: SecurityScheme): Words = Words.Resource(
+            when (scheme) {
+                SecurityScheme.OPEN_PGP -> when (problem) {
+                    KeyImportProblem.NEEDS_PASSPHRASE -> R.string.passphrase_footnote
+                    KeyImportProblem.WRONG_PASSPHRASE -> R.string.key_wrong_passphrase
+                    KeyImportProblem.UNREADABLE -> R.string.key_unreadable
+                    KeyImportProblem.NO_SECRET_KEY -> R.string.key_no_secret
+                    KeyImportProblem.NOT_FOR_ADDRESS -> R.string.key_not_for_address
+                    KeyImportProblem.UNUSABLE, KeyImportProblem.NOT_FOR_MAIL, KeyImportProblem.EXPIRED -> R.string.key_unusable
+                }
+                SecurityScheme.SMIME -> when (problem) {
+                    KeyImportProblem.NEEDS_PASSPHRASE, KeyImportProblem.WRONG_PASSPHRASE -> R.string.certificate_wrong_password
+                    KeyImportProblem.UNREADABLE -> R.string.certificate_unreadable
+                    KeyImportProblem.NO_SECRET_KEY -> R.string.certificate_no_key
+                    KeyImportProblem.NOT_FOR_ADDRESS -> R.string.certificate_not_for_address
+                    KeyImportProblem.UNUSABLE, KeyImportProblem.NOT_FOR_MAIL -> R.string.certificate_not_for_mail
+                    KeyImportProblem.EXPIRED -> R.string.certificate_expired
+                }
+            },
+        )
 
         /**
          * A certificate for other names, as the Mac says it: with a name to use, the offer

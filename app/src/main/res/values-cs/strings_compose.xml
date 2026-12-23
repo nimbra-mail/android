@@ -121,9 +121,5 @@
     <string name="reset_to_saved_signature">Obnovit uložený podpis</string>
     <string name="draft_deleted_elsewhere">Tento koncept byl smazán z jiného zařízení. Piš dál a uloží se jako nový koncept.</string>
     <string name="draft_sent_elsewhere">Tato zpráva už byla odeslána z jiného zařízení. Piš dál a změny se uloží jako nový koncept.</string>
-    <string name="protection_no_key">Tento účet nemá v tomto telefonu žádný klíč ani certifikát, takže zpráva nebyla odeslána.</string>
-    <string name="protection_missing_keys">Tuto zprávu nelze zašifrovat: pro %1$s není žádný klíč ani certifikát.</string>
     <string name="protection_not_for_address">Klíč nebo certifikát v tomto telefonu není pro %1$s, takže zpráva nebyla odeslána.</string>
-    <string name="protection_expired">Platnost klíče nebo certifikátu tohoto účtu vypršela, takže zpráva nebyla odeslána.</string>
-    <string name="key_import_unusable">Tento klíč nebo certifikát nelze pro tento účet použít.</string>
 </resources>

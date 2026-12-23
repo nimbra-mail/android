@@ -121,9 +121,5 @@
     <string name="reset_to_saved_signature">Вернуть сохранённую подпись</string>
     <string name="draft_deleted_elsewhere">Этот черновик удалён на другом устройстве. Продолжайте писать, чтобы сохранить его как новый черновик.</string>
     <string name="draft_sent_elsewhere">Это письмо уже отправлено с другого устройства. Продолжайте писать, чтобы сохранить изменения как новый черновик.</string>
-    <string name="protection_no_key">На этом телефоне нет ключа или сертификата для этого аккаунта, поэтому письмо не отправлено.</string>
-    <string name="protection_missing_keys">Это письмо нельзя зашифровать: нет ключа или сертификата для %1$s.</string>
     <string name="protection_not_for_address">Ключ или сертификат на этом телефоне не для %1$s, поэтому письмо не отправлено.</string>
-    <string name="protection_expired">Срок действия ключа или сертификата этого аккаунта истёк, поэтому письмо не отправлено.</string>
-    <string name="key_import_unusable">Этот ключ или сертификат нельзя использовать для этого аккаунта.</string>
 </resources>

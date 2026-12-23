@@ -118,6 +118,15 @@ class DeviceSettings(
 
     fun setLoadedOnce(accountId: String, loaded: Boolean) = put(preferences, LOADED_ONCE + accountId, if (loaded) true else null)
 
+    /**
+     * Security › Attach my public key: the account's new messages go with it. Off until turned on.
+     * The account's, by its id on this phone, as its key is: not in a settings backup, which
+     * carries no key either. Forgotten with the account.
+     */
+    fun attachesOwnKey(accountId: String): Boolean = flag(preferences, ATTACHES_KEY + accountId, false)
+
+    fun setAttachesOwnKey(accountId: String, on: Boolean) = put(preferences, ATTACHES_KEY + accountId, if (on) true else null)
+
     private fun string(key: String): String? = synchronized(memory) {
         preferences?.getString(key, null) ?: memory[key] as String?
     }
@@ -155,6 +164,7 @@ class DeviceSettings(
         private const val PLACE_ALL_INBOXES = "place.allInboxes"
         /** Followed by the account id. */
         private const val LOADED_ONCE = "loadedOnce."
+        private const val ATTACHES_KEY = "attachesOwnKey."
         /** Followed by the Space's id and the part of its place. */
         private const val SPACE_PLACE = "spacePlace."
 

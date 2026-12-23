@@ -77,6 +77,12 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/attachment_paths" />
         </provider>
+        <!-- Attachments of encrypted mail, from memory: never written as files. -->
+        <provider
+            android:name=".app.SealedAttachments"
+            android:authorities="${applicationId}.sealed"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <!-- Done and Mark as read on a thread's notification. -->
         <receiver
             android:name=".background.NotificationActionReceiver"

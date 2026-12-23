@@ -30,6 +30,7 @@ fun AppModel.startCompose() {
         composer.alias = _state.value.account(from)?.newMessageAlias
         composer.signature = startingSignature(from, composer.alias)
         composer.applyAlwaysBcc(_state.value.alwaysBcc(from))
+        startProtected(composer)
         present(composer)
     }
 }
@@ -45,8 +46,12 @@ fun AppModel.startAnswer(answer: Answer, to: ThreadKey) {
         val state = _state.value
         val date = state.opened[to]?.latest?.timestampMs ?: state.thread(to)?.timestampMs ?: now()
         val dateText = answerDate.format(Instant.ofEpochMilli(date).atZone(ZoneId.systemDefault()))
-        val started = engine(to.accountId, report = true) {
-            it.startAnswer(to.accountId, to.threadId, answer.kind, dateText)
+        // What it answers is read again: an answer to encrypted mail is encrypted from the start,
+        // and one whose conversation cannot be read does not start.
+        val (started, asked) = engine(to.accountId, report = true) {
+            val started = it.startAnswer(to.accountId, to.threadId, answer.kind, dateText)
+            val thread = it.cachedThread(to.accountId, to.threadId) ?: it.readThread(to.accountId, to.threadId)
+            started to answerProtection(thread.messages)
         } ?: return@launch
         val composer = Composer(answer.composerKind, to.accountId, functions)
         composer.answers = to
@@ -63,8 +68,15 @@ fun AppModel.startAnswer(answer: Answer, to: ThreadKey) {
         // From the alias the answered message was sent to, as on the Mac.
         composer.alias = _state.value.account(to.accountId)?.alias(started.from)
         composer.applyAlwaysBcc(_state.value.alwaysBcc(to.accountId))
+        composer.protection = asked
+        startProtected(composer)
         present(composer)
     }
+}
+
+/** Reads what the account's new messages ask for; one it cannot be read for says so, and is not saved or sent until it is. */
+private suspend fun AppModel.startProtected(composer: Composer) {
+    ensureProtection(composer)?.let { composer.notice = refusal(it, composer.from) }
 }
 
 /** The answered message's date, as the quote's "On … wrote:" line says it. */
@@ -122,6 +134,7 @@ fun AppModel.openDraft(thread: ThreadKey) {
                 ?: known.firstOrNull { SignaturePictures.SCHEME in it.html && signatureShown(it.html) == signature.html }
             composer.signature = signature.copy(id = same?.id)
         }
+        loadSecurity(composer)
         present(composer)
     }
 }
@@ -154,6 +167,7 @@ fun AppModel.openMailto(link: String): Boolean {
     work.launch {
         val signature = startingSignature(from, alias)
         if (composer.signature == null && composer.from == from && composer.alias == alias) composer.signature = signature
+        startProtected(composer)
     }
     return true
 }
@@ -187,7 +201,10 @@ fun AppModel.startUnsubscribe(to: String, subject: String, body: String, account
     composer.written = if (body.isEmpty()) "<div><br></div>" else functions.textToHtml(body)
     composer.signature = null
     composer.applyAlwaysBcc(_state.value.alwaysBcc(accountId))
+    // Exactly what the list asked for: no key with it.
+    composer.wantsKey = false
     present(composer)
+    work.launch { startProtected(composer) }
 }
 
 // The outbox, for the background work

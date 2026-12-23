@@ -114,8 +114,11 @@ internal suspend fun AppModel.removeAccountNow(id: String) {
     savedDrafts.keys.removeAll { it.accountId == id }
     photosAsked -= id
     putAwayAccount(id)
+    device.settings.setAttachesOwnKey(id, false)
     _state.update { state ->
         state.copy(
+            accountKeys = state.accountKeys - id,
+            keysRefused = state.keysRefused - id,
             accountPictures = state.accountPictures.copy(
                 photos = state.accountPictures.photos - id,
                 chosen = state.accountPictures.chosen - id,

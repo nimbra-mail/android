@@ -121,9 +121,5 @@
     <string name="reset_to_saved_signature">Przywróć zapisany podpis</string>
     <string name="draft_deleted_elsewhere">Ta wersja robocza została usunięta na innym urządzeniu. Pisz dalej, aby zapisać ją jako nową.</string>
     <string name="draft_sent_elsewhere">Ta wiadomość została już wysłana z innego urządzenia. Pisz dalej, aby zapisać zmiany jako nową wersję roboczą.</string>
-    <string name="protection_no_key">To konto nie ma klucza ani certyfikatu na tym telefonie, więc wiadomość nie została wysłana.</string>
-    <string name="protection_missing_keys">Tej wiadomości nie można zaszyfrować: brak klucza lub certyfikatu dla %1$s.</string>
     <string name="protection_not_for_address">Klucz lub certyfikat na tym telefonie nie jest dla %1$s, więc wiadomość nie została wysłana.</string>
-    <string name="protection_expired">Klucz lub certyfikat tego konta wygasł, więc wiadomość nie została wysłana.</string>
-    <string name="key_import_unusable">Tego klucza lub certyfikatu nie można użyć na tym koncie.</string>
 </resources>

@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.riangle.nimbra.core.AccountSecurity
 import com.riangle.nimbra.core.Alias
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.DraftMessage
@@ -15,6 +16,7 @@ import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.ReplyRef
 import com.riangle.nimbra.core.SignatureInfo
 import com.riangle.nimbra.engine.EngineFunctions
+import com.riangle.nimbra.engine.MailError
 import java.util.concurrent.atomic.AtomicLong
 
 /**
@@ -56,7 +58,13 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
     }
 
     /** A file attached from this phone. Each is its own, even with the same name and bytes. */
-    class File(val name: String, val mime: String, val bytes: ByteArray) {
+    class File(
+        val name: String,
+        val mime: String,
+        val bytes: ByteArray,
+        /** The account's own public key (Attach my public key), not a file the person picked. */
+        val isOwnKey: Boolean = false,
+    ) {
         val id: Long = ids.incrementAndGet()
     }
 
@@ -83,11 +91,28 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
     var alwaysBcc: List<String> = emptyList()
         private set
     /**
-     * A reopened draft was saved to be encrypted: it is saved and sent so or not at all, never
-     * in the clear.
+     * What it asks for: signed, encrypted or both; null for neither. It is saved and sent so or
+     * not at all, never with less: only [AppModel.setProtection] (the person) takes anything away.
      */
-    var protection: MessageProtection? = null
-        private set
+    var protection by mutableStateOf<MessageProtection?>(null)
+        internal set
+    /** What the account it is from signs and encrypts with, once read; null while it is not known. */
+    var security by mutableStateOf<AccountSecurity?>(null)
+        internal set
+    /**
+     * The account whose new messages' protection is in [protection]. Any other than [from] means
+     * it is still to be read: nothing is saved or sent until it is ([AppModel.ensureProtection]).
+     */
+    internal var defaultsOf: String? = null
+    /** The account's public key as a file, to attach and to tell in a draft; null without one. */
+    internal var ownKey by mutableStateOf<OutgoingFile?>(null)
+    /** Attach my public key as asked before the key of the account in From is there; null to go by Settings. */
+    internal var wantsKey: Boolean? = null
+    /** Why it was not sent as it asks, until the person decides. */
+    var block by mutableStateOf<ProtectionBlock?>(null)
+        internal set
+    /** Its last save was refused, or not tried, because it cannot be protected as it asks: what it says is only here. */
+    internal var saveRefused: MailError? = null
     var subject by mutableStateOf("")
     /** What was written, as the editor's HTML (a `<div>` per line, as on the Mac). */
     var written by mutableStateOf("")
@@ -160,7 +185,34 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
             (to + cc + bcc.filterNot { it.isIn(alwaysBcc) }).isNotEmpty() ||
             listOf(typingTo, typingCc, typingBcc).any { it.isNotBlank() } ||
             subject.isNotBlank() ||
-            files.isNotEmpty() || kept.isNotEmpty()
+            files.any { !it.isOwnKey } || kept.isNotEmpty()
+
+    /** The account's public key goes with it. */
+    val attachesKey: Boolean get() = files.any { it.isOwnKey } || kept.any(::isOwnKey)
+
+    /** Whether a file kept in a reopened draft is the account's public key, by its name (it has the key's id in it). */
+    private fun isOwnKey(file: AttachmentInfo): Boolean = ownKey?.let { file.name == it.name && file.mime.equals(it.mime, ignoreCase = true) } == true
+
+    /** Puts the account's public key on it. False when the account has none, or it cannot be read. */
+    internal fun attachKey(): Boolean {
+        if (attachesKey) return true
+        val key = ownKey ?: return false
+        files += File(key.name, key.mime, key.bytes, isOwnKey = true)
+        return true
+    }
+
+    internal fun detachKey() {
+        files = files.filterNot { it.isOwnKey }
+        kept = kept.filterNot(::isOwnKey)
+    }
+
+    /** What decides whether it can be protected as it asks, as it is now. */
+    val about: ProtectionAbout
+        get() = ProtectionAbout(
+            from, alias?.address?.lowercase(),
+            listOf(Recipients.field(to, typingTo), Recipients.field(cc, typingCc), Recipients.field(bcc, typingBcc)),
+            protection,
+        )
 
     fun chips(field: Field): List<String> = when (field) {
         Field.To -> to
@@ -306,7 +358,9 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
             composer.quoted = draft.quoted
             composer.kept = draft.attachments
             composer.reply = draft.reply
-            composer.protection = draft.protection?.takeIf { it.encrypt }
+            composer.protection = draft.protection?.orNone()
+            // As it was saved: the account's defaults are for new messages.
+            composer.defaultsOf = from
             composer.draftId = draft.id
             return composer
         }

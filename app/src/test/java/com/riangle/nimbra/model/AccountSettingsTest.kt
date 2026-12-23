@@ -491,10 +491,10 @@ class AccountSettingsTest {
 
     @Test fun whyAMessageCannotBeEncryptedNamesWhoItIsAbout() {
         val missing = MailError.from(NimbraException.Protection(ProtectionProblem.MissingKeys(SecurityScheme.OPEN_PGP, listOf("ana@example.com"))))
-        assertEquals(Words.Listing(R.string.protection_missing_keys, emptyList(), listOf("ana@example.com")), missing.words)
+        assertEquals(Words.Counted(R.plurals.openpgp_missing_keys, listOf("ana@example.com")), missing.words)
         val other = MailError.from(NimbraException.Protection(ProtectionProblem.NotForAddress(SecurityScheme.SMIME, "ben@example.com")))
         assertEquals(Words.Resource(R.string.protection_not_for_address, listOf("ben@example.com")), other.words)
         val key = MailError.from(NimbraException.KeyImport(KeyImportProblem.WRONG_PASSPHRASE))
-        assertEquals(Words.Resource(R.string.key_import_unusable), key.words)
+        assertEquals(Words.Resource(R.string.key_wrong_passphrase), key.words)
     }
 }

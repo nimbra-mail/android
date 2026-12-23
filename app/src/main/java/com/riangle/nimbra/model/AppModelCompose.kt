@@ -55,6 +55,9 @@ fun AppModel.close(composer: Composer) {
         } finally {
             closingComposers -= composer
         }
+        // It cannot be saved as it asks to be: what was written comes back rather than going.
+        if (composer.saveRefused != null && composer.isDirty && composer.hasContent) keepUnsaved(composer)
+        showUnsaved()
         if (composer.draftId == null) return@launch
         refreshDrafts(composer.from)
     }
@@ -80,6 +83,7 @@ fun AppModel.discard(composer: Composer) {
         val account = composer.from
         engine(account) { it.deleteDraft(account, draft) }
     }
+    showUnsaved()
 }
 
 /** Forgets a draft saved here ([followDraft]) once it is sent or discarded: no row opens it by its id any more. */
@@ -96,6 +100,7 @@ fun AppModel.forgetDraft(draft: String) {
 fun AppModel.composerChanged(composer: Composer) {
     composer.changed()
     composer.notice = null
+    dropStaleBlock(composer)
     val pause = if (composer.files.isEmpty() && composer.kept.isEmpty()) 2_500L else 10_000L
     draftSaves.remove(composer.id)?.cancel()
     draftSaves[composer.id] = work.launch {
@@ -107,7 +112,8 @@ fun AppModel.composerChanged(composer: Composer) {
 
 /**
  * Saves the composer's message to its account's Drafts, new or over its draft. [explicit]
- * saves even what has not changed.
+ * saves even what has not changed. One that asks to be signed or encrypted is saved so (the
+ * engine encrypts it for its writer alone) or not at all, and the composer says why.
  */
 suspend fun AppModel.saveDraft(composer: Composer, explicit: Boolean = false) {
     if (composer.isSending) return
@@ -118,11 +124,26 @@ suspend fun AppModel.saveDraft(composer: Composer, explicit: Boolean = false) {
     if (!explicit && !(composer.isDirty && composer.hasContent)) return
     composer.isSaving = true
     composer.resave = false
+    composer.saveRefused = null
+    ensureProtection(composer)?.let { error ->
+        handle(error, composer.from, report = false)
+        draftNotSaved(error, composer)
+        return
+    }
     val account = composer.from
     val message = composer.outgoing
     val draftId = composer.draftId
     val edits = composer.edits
-    val saved = engine(account) { it.saveDraft(account, draftId, message) }
+    val saved = try {
+        host?.call { it.saveDraft(account, draftId, message) }
+    } catch (error: MailError) {
+        handle(error, account, report = false)
+        if (error is MailError.Protection || (error == MailError.SecretStore && message.protection != null)) {
+            draftNotSaved(error, composer)
+            return
+        }
+        null
+    }
     composer.isSaving = false
     if (saved != null) {
         reached(account)
@@ -140,6 +161,13 @@ suspend fun AppModel.saveDraft(composer: Composer, explicit: Boolean = false) {
         }
     }
     if (composer.resave && !composer.isSending) saveDraft(composer)
+}
+
+/** A draft that cannot be protected as it asks: never saved with less. */
+private fun draftNotSaved(error: MailError, composer: Composer) {
+    composer.isSaving = false
+    composer.saveRefused = error
+    composer.notice = Words.Because(R.string.draft_not_saved_because, error.words)
 }
 
 // A draft changed elsewhere
@@ -227,6 +255,7 @@ suspend fun AppModel.setFrom(accountId: String, alias: Alias? = null, composer: 
         composerChanged(composer)
         return
     }
+    composer.leaveSecurityBehind()
     // Always Bcc is the account's: the old one's addresses go, the new one's come.
     composer.applyAlwaysBcc(_state.value.alwaysBcc(accountId))
     composer.followReplyHome(old)
@@ -239,6 +268,8 @@ suspend fun AppModel.setFrom(accountId: String, alias: Alias? = null, composer: 
         work.launch { engine(old) { it.deleteDraft(old, draft) } }
     }
     composerChanged(composer)
+    // What it asked stays; the new account's defaults come on top. Send and saving wait for them too.
+    ensureProtection(composer)?.let { composer.notice = refusal(it, accountId) }
 }
 
 /** The account's signatures (Settings makes them). Disk. */

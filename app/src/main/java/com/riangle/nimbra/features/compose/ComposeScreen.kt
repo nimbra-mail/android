@@ -116,11 +116,13 @@ import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.ComposeDemo
 import com.riangle.nimbra.model.Composer
 import com.riangle.nimbra.model.SettingsOpening
+import com.riangle.nimbra.model.Words
 import com.riangle.nimbra.model.attach
 import com.riangle.nimbra.model.close
 import com.riangle.nimbra.model.composerChanged
 import com.riangle.nimbra.model.discard
 import com.riangle.nimbra.model.editSignature
+import com.riangle.nimbra.model.findKeys
 import com.riangle.nimbra.model.fromAccounts
 import com.riangle.nimbra.model.functions
 import com.riangle.nimbra.model.openSettings
@@ -131,7 +133,10 @@ import com.riangle.nimbra.model.resetSignature
 import com.riangle.nimbra.model.scheduleSend
 import com.riangle.nimbra.model.send
 import com.riangle.nimbra.model.sendLaterTimes
+import com.riangle.nimbra.model.sendWithout
+import com.riangle.nimbra.model.setAttachesKey
 import com.riangle.nimbra.model.setFrom
+import com.riangle.nimbra.model.setProtection
 import com.riangle.nimbra.model.setSignature
 import com.riangle.nimbra.model.signatureShown
 import com.riangle.nimbra.model.signatures
@@ -191,6 +196,7 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
     var noticeHeight by remember { mutableFloatStateOf(0f) }
     val fieldsScroll = rememberScrollState()
     val bringers = remember { Composer.Field.entries.associateWith { BringIntoViewRequester() } }
+    val cardBringer = remember { BringIntoViewRequester() }
     val subjectBringer = remember { BringIntoViewRequester() }
     var isSubjectFocused by remember { mutableStateOf(false) }
     // The frames are kept in the window and read in the column under the status bar, where
@@ -356,6 +362,17 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
                                 isPickingFrom = !isPickingFrom
                             },
                             modifier = Modifier.frame { fromFrame = it },
+                            seal = if (composer.showsProtection) {
+                                {
+                                    ProtectionSeal(
+                                        composer,
+                                        set = { sign, encrypt -> model.setProtection(sign, encrypt, composer) },
+                                        attach = { model.setAttachesKey(it, composer) },
+                                    )
+                                }
+                            } else {
+                                null
+                            },
                         )
                         for (field in Composer.Field.entries) {
                             if (field != Composer.Field.To && !composer.showsCcBcc) continue
@@ -399,6 +416,16 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
                                 }
                             }
                         }
+                        composer.block?.let { block ->
+                            // Brought into sight: Send was tapped, and did not send.
+                            LaunchedEffect(block) { cardBringer.bringIntoView() }
+                            ProtectionCard(
+                                block,
+                                look = { model.findKeys(composer, onServer = it) },
+                                sendWithout = { model.sendWithout(composer) },
+                                modifier = Modifier.bringIntoViewRequester(cardBringer).padding(horizontal = 16.dp, vertical = 10.dp),
+                            )
+                        }
                         SubjectField(
                             composer, subjectFocus, onChange = { model.composerChanged(composer) },
                             modifier = Modifier
@@ -418,7 +445,9 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
                     }
                     composer.notice?.let { notice ->
                         Box(Modifier.onSizeChanged { noticeHeight = it.height.toFloat() }) {
-                            NoticeRow(NimbraIcon.Alert, colors.accentRose, notice.text(), textColor = colors.textSecondary, modifier = Modifier.padding(horizontal = 4.dp))
+                            // The one notice with good news: the keys were found.
+                            val found = notice == Words.Resource(R.string.keys_found)
+                            NoticeRow(if (found) NimbraIcon.ShieldCheck else NimbraIcon.Alert, if (found) colors.accentMint else colors.accentRose, notice.text(), textColor = colors.textSecondary, modifier = Modifier.padding(horizontal = 4.dp))
                             RowDivider(Modifier.align(Alignment.TopStart))
                         }
                     }

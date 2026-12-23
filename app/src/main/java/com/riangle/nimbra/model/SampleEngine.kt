@@ -3,6 +3,7 @@ package com.riangle.nimbra.model
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.AccountPhoto
+import com.riangle.nimbra.core.AccountSecurity
 import com.riangle.nimbra.core.AccountStorage
 import com.riangle.nimbra.core.ActionOutcome
 import com.riangle.nimbra.core.Alias
@@ -24,6 +25,8 @@ import com.riangle.nimbra.core.FolderRole
 import com.riangle.nimbra.core.FoundPerson
 import com.riangle.nimbra.core.ImageKind
 import com.riangle.nimbra.core.JmapDiscovery
+import com.riangle.nimbra.core.KeyImportProblem
+import com.riangle.nimbra.core.KnownOpenPgpKey
 import com.riangle.nimbra.core.Label
 import com.riangle.nimbra.core.LabelCount
 import com.riangle.nimbra.core.LinkedMessage
@@ -37,6 +40,8 @@ import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.MessageBin
 import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.NoHandle
+import com.riangle.nimbra.core.OpenPgpKey
+import com.riangle.nimbra.core.OutgoingFile
 import com.riangle.nimbra.core.OutgoingMessage
 import com.riangle.nimbra.core.OutgoingSend
 import com.riangle.nimbra.core.OwnPicture
@@ -44,12 +49,15 @@ import com.riangle.nimbra.core.PaletteColor
 import com.riangle.nimbra.core.PendingWork
 import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.Preferences
+import com.riangle.nimbra.core.ProtectionProblem
 import com.riangle.nimbra.core.ReplyRef
 import com.riangle.nimbra.core.RoleFolder
 import com.riangle.nimbra.core.SavedDraft
 import com.riangle.nimbra.core.ScheduledOutcome
 import com.riangle.nimbra.core.ScheduledReport
 import com.riangle.nimbra.core.ScheduledSend
+import com.riangle.nimbra.core.SecurityCertificate
+import com.riangle.nimbra.core.SecurityScheme
 import com.riangle.nimbra.core.SendOutcome
 import com.riangle.nimbra.core.SenderPicture
 import com.riangle.nimbra.core.SenderPictureRequest
@@ -1100,6 +1108,65 @@ class SampleEngine(
     }
 
     // Staying current and notifications (iOS: SampleEngine.swift)
+
+    private val security = SampleSecurity(accounts)
+
+    override fun accountSecurity(accountId: String): AccountSecurity = synchronized(lock) { security.of(accountId) }
+
+    override fun protectionProblem(accountId: String, message: OutgoingMessage): ProtectionProblem? =
+        synchronized(lock) { security.problem(accountId, message) }
+
+    override fun setDefaultProtection(accountId: String, sign: Boolean, encrypt: Boolean) = synchronized(lock) { security.ask(accountId, sign, encrypt) }
+
+    override fun chooseSecurityScheme(accountId: String, scheme: SecurityScheme) = synchronized(lock) { security.choose(accountId, scheme) }
+
+    override fun openpgpKey(accountId: String): OpenPgpKey? = synchronized(lock) { security.key(accountId) }
+
+    override fun refreshOpenpgpKey(accountId: String) {}
+
+    override fun generateOpenpgpKey(accountId: String): OpenPgpKey = synchronized(lock) { security.make(account(accountId)) }
+
+    /** The sample mail has no key to import: every file reads as none. */
+    override fun importOpenpgpKey(accountId: String, bytes: ByteArray, passphrase: String?): OpenPgpKey =
+        throw NimbraException.KeyImport(KeyImportProblem.UNREADABLE)
+
+    override fun removeOpenpgpKey(accountId: String) = synchronized(lock) { security.removeKey(accountId) }
+
+    override fun exportOpenpgpPublicKey(accountId: String): String? = SampleSecurity.PUBLIC_KEY.takeIf { openpgpKey(accountId) != null }
+
+    override fun exportOpenpgpBackup(accountId: String, passphrase: String?): String? = exportOpenpgpPublicKey(accountId)
+
+    override fun openpgpPublicKeyFile(accountId: String): OutgoingFile? = openpgpKey(accountId)?.let { key ->
+        OutgoingFile("OpenPGP_0x${key.fingerprint.replace(" ", "").takeLast(16)}.asc", "application/pgp-keys", SampleSecurity.PUBLIC_KEY.toByteArray())
+    }
+
+    override fun smimeCertificate(accountId: String): SecurityCertificate? = synchronized(lock) { security.certificate(accountId) }
+
+    override fun importSmimeCertificate(accountId: String, p12: ByteArray, password: String): SecurityCertificate =
+        throw NimbraException.KeyImport(KeyImportProblem.UNREADABLE)
+
+    override fun removeSmimeCertificate(accountId: String) = synchronized(lock) { security.removeCertificate(accountId) }
+
+    override fun openpgpBook(): List<KnownOpenPgpKey> = synchronized(lock) { security.book() }
+
+    override fun openpgpKnownKey(fingerprint: String): KnownOpenPgpKey? = synchronized(lock) { security.known(fingerprint) }
+
+    override fun openpgpKeyBefore(fingerprint: String): KnownOpenPgpKey? = synchronized(lock) { security.before(fingerprint) }
+
+    override fun importOpenpgpPublicKeys(bytes: ByteArray): List<OpenPgpKey> = throw NimbraException.KeyImport(KeyImportProblem.UNREADABLE)
+
+    override fun verifyOpenpgpKey(fingerprint: String) = synchronized(lock) { security.verify(fingerprint) }
+
+    override fun removeOpenpgpBookKey(fingerprint: String) = synchronized(lock) { security.remove(fingerprint) }
+
+    override fun missingOpenpgpKeys(addresses: List<String>): List<String> = synchronized(lock) { security.missing(addresses) }
+
+    override fun discoverOpenpgpKey(accountId: String, address: String): OpenPgpKey? = null
+
+    override fun searchOpenpgpKeyserver(address: String): OpenPgpKey? = null
+
+    override fun addAttachedOpenpgpKey(accountId: String, messageId: String, attachmentId: String): List<OpenPgpKey> =
+        synchronized(lock) { security.attached() }
 
     override fun flush(): Boolean = true
 

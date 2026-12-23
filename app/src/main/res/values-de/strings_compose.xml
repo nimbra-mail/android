@@ -105,9 +105,5 @@
     <string name="reset_to_saved_signature">Gespeicherte Signatur wiederherstellen</string>
     <string name="draft_deleted_elsewhere">Dieser Entwurf wurde auf einem anderen Gerät gelöscht. Schreib weiter, um ihn als neuen Entwurf zu speichern.</string>
     <string name="draft_sent_elsewhere">Diese Nachricht wurde bereits von einem anderen Gerät gesendet. Schreib weiter, um deine Änderungen als neuen Entwurf zu speichern.</string>
-    <string name="protection_no_key">Dieses Konto hat auf diesem Smartphone weder Schlüssel noch Zertifikat, daher wurde die Nachricht nicht gesendet.</string>
-    <string name="protection_missing_keys">Diese Nachricht kann nicht verschlüsselt werden: Für %1$s gibt es keinen Schlüssel und kein Zertifikat.</string>
     <string name="protection_not_for_address">Der Schlüssel oder das Zertifikat auf diesem Smartphone ist nicht für %1$s, daher wurde die Nachricht nicht gesendet.</string>
-    <string name="protection_expired">Der Schlüssel oder das Zertifikat dieses Kontos ist abgelaufen, daher wurde die Nachricht nicht gesendet.</string>
-    <string name="key_import_unusable">Dieser Schlüssel oder dieses Zertifikat kann für dieses Konto nicht verwendet werden.</string>
 </resources>

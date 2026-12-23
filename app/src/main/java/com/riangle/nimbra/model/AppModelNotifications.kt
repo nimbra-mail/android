@@ -8,6 +8,7 @@ import com.riangle.nimbra.background.NotificationResponder
 import com.riangle.nimbra.background.NotificationSound
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.Authenticity
+import com.riangle.nimbra.core.EncryptionState
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.SnoozedThread
@@ -179,7 +180,7 @@ internal suspend fun AppModel.checkForNewMail(canAsk: Boolean) {
             val notes = MailNotification.newMail(result, account, muted = !notifiesNow(account), sound = preferences.notificationSound)
             if (notes.isEmpty()) continue
             when {
-                state.notifications.permission == NotificationPermission.Allowed -> for (note in withPictures(notes)) upkeep.notifier.post(note)
+                state.notifications.permission == NotificationPermission.Allowed -> for (note in withPictures(withholding(notes))) upkeep.notifier.post(note)
                 state.notifications.permission == NotificationPermission.NotAsked && canAsk && !store.asked ->
                     updateNotifications { it.copy(isAsking = true) }
                 else -> Unit
@@ -188,6 +189,21 @@ internal suspend fun AppModel.checkForNewMail(canAsk: Boolean) {
     } finally {
         store.checking.set(false)
     }
+}
+
+/**
+ * [notes] with those of encrypted conversations saying only that ([MailNotification.withheld]):
+ * once a message was read, its row's subject and first words are what was decrypted. One that
+ * cannot be looked at is held back the same way. Disk.
+ */
+private suspend fun AppModel.withholding(notes: List<MailNotification>): List<MailNotification> = notes.map { note ->
+    val thread = note.thread ?: return@map note
+    val isEncrypted = engine(null) { engine ->
+        engine.cachedThread(note.account, thread)?.messages.orEmpty().any { message ->
+            message.protectedSubject != null || (message.security?.encryption ?: EncryptionState.NONE) != EncryptionState.NONE
+        }
+    }
+    if (isEncrypted == false) note else note.withheld()
 }
 
 // Snoozes
@@ -222,7 +238,7 @@ internal suspend fun AppModel.scheduleSnoozeReturns() {
     // Muted, or in a muted Space.
     val shown = _state.value
     val silent = shown.accounts.map { it.id }.filterNot { shown.notifiesNewMail(it) }.toSet()
-    val returns = MailNotification.returns(snoozed, upkeep.now(), silent, preferences.notificationSound)
+    val returns = withholding(MailNotification.returns(snoozed, upkeep.now(), silent, preferences.notificationSound))
     val wanted = returns.map { it.id }.toSet()
     notifier.cancel(pending.filter { it !in wanted })
     for (note in returns) notifier.post(note)
@@ -279,7 +295,7 @@ internal suspend fun AppModel.wakeDueSnoozes() {
         // Its alarm went off already: it showed. Still waiting (late, or lost to a restart): now instead.
         val showed = scheduled.remove(note.id) && note.id !in waiting
         if (note.id in waiting) upkeep.notifier.cancel(listOf(note.id))
-        if (!showed && canNotify && state.notifiesNewMail(note.account)) upkeep.notifier.post(note)
+        if (!showed && canNotify && state.notifiesNewMail(note.account)) withholding(listOf(note)).forEach { upkeep.notifier.post(it) }
     }
     store.scheduledReturns = scheduled
 }
