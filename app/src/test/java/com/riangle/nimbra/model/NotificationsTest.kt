@@ -125,6 +125,18 @@ class NotificationsTest {
         assertEquals(NoteText.EncryptedMessage, back.body)
     }
 
+    @Test fun aSnoozeNotKeptHereNamesItsSenderNotItsSubject() = runTest {
+        val engine = NotifyEngine(FakeEngine(listOf(gmail)))
+        engine.base.kept["b"] = MailThread("b", listOf(FakeEngine.message("m2")))
+        engine.base.snoozedThreads["g1"] = listOf("a", "b").map { NotifyEngine.snoozed(it, "g1", 1_800_000_000_000 + 3_600_000) }
+        val (model, notifier) = signedIn(engine, this)
+        model.scheduleSnoozeReturns()
+        val back = notifier.pending.values.associateBy { it.thread }
+        // Its messages are gone, so its subject may be one that was decrypted.
+        assertEquals(NoteText.Verbatim("Ben"), back["a"]!!.body)
+        assertEquals(NoteText.Verbatim("Subject b"), back["b"]!!.body)
+    }
+
     @Test fun soundFollowsPreferencesAndAnAccountCanBeSwitchedOff() = runTest {
         val engine = NotifyEngine(FakeEngine(listOf(gmail)))
         engine.settings = engine.settings.copy(notificationSound = false)

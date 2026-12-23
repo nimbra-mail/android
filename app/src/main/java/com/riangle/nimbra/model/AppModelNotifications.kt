@@ -1,6 +1,7 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.background.MailNotification
+import com.riangle.nimbra.background.NoteText
 import com.riangle.nimbra.background.NotificationButton
 import com.riangle.nimbra.background.NotificationId
 import com.riangle.nimbra.background.NotificationPermission
@@ -194,17 +195,27 @@ internal suspend fun AppModel.checkForNewMail(canAsk: Boolean) {
 /**
  * [notes] with those of encrypted conversations saying only that ([MailNotification.withheld]):
  * once a message was read, its row's subject and first words are what was decrypted. One that
- * cannot be looked at is held back the same way. Disk.
+ * cannot be looked at is held back the same way. New mail not kept here is as the server lists
+ * it, with nothing decrypted. A snooze's subject was kept with it, and may be a decrypted one:
+ * unless its messages are here to say it is not, it shows who wrote instead ([senders], by the
+ * notification's id, only for snoozes). Disk.
  */
-private suspend fun AppModel.withholding(notes: List<MailNotification>): List<MailNotification> = notes.map { note ->
+private suspend fun AppModel.withholding(notes: List<MailNotification>, senders: Map<String, String>? = null): List<MailNotification> = notes.map { note ->
     val thread = note.thread ?: return@map note
-    val isEncrypted = engine(null) { engine ->
-        engine.cachedThread(note.account, thread)?.messages.orEmpty().any { message ->
-            message.protectedSubject != null || (message.security?.encryption ?: EncryptionState.NONE) != EncryptionState.NONE
-        }
+    val kept = engine(null) { listOf(it.cachedThread(note.account, thread)) }
+    val messages = kept?.single()?.messages.orEmpty()
+    val isEncrypted = messages.any { it.protectedSubject != null || (it.security?.encryption ?: EncryptionState.NONE) != EncryptionState.NONE }
+    when {
+        isEncrypted -> note.withheld()
+        senders != null && messages.isEmpty() -> note.copy(subtitle = "", body = NoteText.Verbatim(senders[note.id].orEmpty()))
+        kept == null -> note.withheld()
+        else -> note
     }
-    if (isEncrypted == false) note else note.withheld()
 }
+
+/** Who wrote each snoozed conversation, by its notification's id: never encrypted, unlike its subject. */
+private fun sendersOf(snoozed: List<Pair<String, SnoozedThread>>): Map<String, String> =
+    snoozed.associate { (account, thread) -> MailNotification.id(thread.accountId ?: account, thread.threadId) to thread.sender }
 
 // Snoozes
 
@@ -238,7 +249,7 @@ internal suspend fun AppModel.scheduleSnoozeReturns() {
     // Muted, or in a muted Space.
     val shown = _state.value
     val silent = shown.accounts.map { it.id }.filterNot { shown.notifiesNewMail(it) }.toSet()
-    val returns = withholding(MailNotification.returns(snoozed, upkeep.now(), silent, preferences.notificationSound))
+    val returns = withholding(MailNotification.returns(snoozed, upkeep.now(), silent, preferences.notificationSound), sendersOf(snoozed))
     val wanted = returns.map { it.id }.toSet()
     notifier.cancel(pending.filter { it !in wanted })
     for (note in returns) notifier.post(note)
@@ -295,7 +306,7 @@ internal suspend fun AppModel.wakeDueSnoozes() {
         // Its alarm went off already: it showed. Still waiting (late, or lost to a restart): now instead.
         val showed = scheduled.remove(note.id) && note.id !in waiting
         if (note.id in waiting) upkeep.notifier.cancel(listOf(note.id))
-        if (!showed && canNotify && state.notifiesNewMail(note.account)) withholding(listOf(note)).forEach { upkeep.notifier.post(it) }
+        if (!showed && canNotify && state.notifiesNewMail(note.account)) withholding(listOf(note), sendersOf(listOf(account to thread))).forEach { upkeep.notifier.post(it) }
     }
     store.scheduledReturns = scheduled
 }
