@@ -23,24 +23,72 @@ fun AppModel.turnOffAccount(id: String) {
 /**
  * Turns an account off. A message of it still being sent goes first: the alert says so, and so it
  * does for the only account on. What shows moves to another account of its Space, else of
- * another. Whether it is off now. Disk, then the network to stop its push.
+ * another. What is being written from it is saved to its Drafts first: not saved, it stays open
+ * and the account on. Whether it is off now. Network for that draft, disk, then the network to
+ * stop its push.
  */
-internal suspend fun AppModel.turnOffAccountNow(id: String): Boolean {
-    val before = _state.value
-    val account = before.accounts.firstOrNull { it.id == id } ?: return false
+internal suspend fun AppModel.turnOffAccountNow(id: String): Boolean = switching(id) { turnOff(id) } ?: false
+
+/** Runs [work] unless the account is being turned off or on already (null then). */
+private suspend fun <T> AppModel.switching(id: String, work: suspend () -> T): T? {
+    if (id in _state.value.switchingAccounts) return null
+    _state.update { it.copy(switchingAccounts = it.switchingAccounts + id) }
+    try {
+        return work()
+    } finally {
+        _state.update { it.copy(switchingAccounts = it.switchingAccounts - id) }
+    }
+}
+
+/**
+ * Saves what is being written from the account and closes it, before the engine refuses its
+ * saves; one closed a moment ago finishes its save too. False, with why in the alert, while a
+ * message of the account is being sent, or when it could not be saved: it stays open then.
+ */
+private suspend fun AppModel.putAwayComposer(id: String): Boolean {
+    while (true) {
+        val state = _state.value
+        val composer = state.composer?.takeIf { it.from == id }
+        // In its undo time or being handed over: the engine hears of it only once it is out.
+        if (composer?.isSending == true || state.outbox.any { it.accountId == id }) {
+            handle(MailError.Worded(R.string.account_still_sending), id, report = true)
+            return false
+        }
+        if (composer?.isSaving == true || closingComposers.any { it.from == id }) {
+            composeSleep(200)
+            continue
+        }
+        if (composer == null) return true
+        if (!composer.isDirty || !composer.hasContent) {
+            // Nothing waits between this look and its closing, so nothing typed falls between.
+            draftSaves.remove(composer.id)?.cancel()
+            _state.update { it.copy(composer = null) }
+            return true
+        }
+        val saved = composer.savedEdits
+        saveDraft(composer)
+        // Typed in while it was saving: saved again. Not saved at all: it stays open.
+        if (composer.isDirty && composer.savedEdits == saved && !composer.isSaving) {
+            val why = if (_state.value.isOffline) MailError.Offline else MailError.Worded(R.string.error_failed)
+            _state.update { it.copy(alert = why) }
+            return false
+        }
+    }
+}
+
+private suspend fun AppModel.turnOff(id: String): Boolean {
+    val account = _state.value.accounts.firstOrNull { it.id == id } ?: return false
     val host = host ?: return false
-    val sending = MailError.Worded(R.string.account_still_sending)
-    if (before.outbox.any { it.accountId == id }) {
-        handle(sending, id, report = true)
+    if (!_state.value.canTurnOff(id)) {
+        handle(MailError.Worded(R.string.account_last_on), id, report = true)
         return false
     }
-    // Written to its store first: it closes.
-    before.composer?.takeIf { it.from == id }?.let { close(it) }
+    if (!putAwayComposer(id)) return false
     val off = try {
         host.call { it.turnAccountOff(id) }
     } catch (error: MailError) {
         // The engine refuses while a message of it is on its way.
-        handle(if (error is MailError.Invalid) sending else error, id, report = true)
+        handle(if (error is MailError.Invalid) MailError.Worded(R.string.account_still_sending) else error, id, report = true)
         return false
     }
     if (!off) {
@@ -83,6 +131,10 @@ fun AppModel.turnOnAccount(id: String) {
  * waited in it goes out. Disk, then network.
  */
 internal suspend fun AppModel.turnOnAccountNow(id: String) {
+    switching(id) { turnOn(id) }
+}
+
+private suspend fun AppModel.turnOn(id: String) {
     engine(id, report = true) { it.turnAccountOn(id) } ?: return
     // Every account's lists still on their way lack its mail.
     spaceGeneration++

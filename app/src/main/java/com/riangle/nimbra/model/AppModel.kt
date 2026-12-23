@@ -174,6 +174,8 @@ data class AppState(
     val notifications: NotificationsState = NotificationsState(),
     /** The message being written, while 04 · Compose is up (iOS: `composer`). */
     val composer: Composer? = null,
+    /** Accounts being turned off or on right now: a second tap does nothing. */
+    val switchingAccounts: Set<String> = emptySet(),
     /** Messages sent from the composer and on their way (held for Undo, then handed over). */
     val outbox: List<OutboxItem> = emptyList(),
     /** Messages waiting for the connection, by account. */
@@ -376,6 +378,8 @@ class AppModel(
 
     /** Each composer's draft save, waiting for typing to pause. */
     internal val draftSaves = mutableMapOf<Long, Job>()
+    /** Composers that closed and are still saving what was written ([close]). */
+    internal val closingComposers = mutableSetOf<Composer>()
     /**
      * Drafts saved here, by the Drafts threads they were listed under: Gmail moves a draft that
      * is not a reply to a new thread at every save, so its rows open it by its draft id.

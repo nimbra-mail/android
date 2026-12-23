@@ -29,6 +29,8 @@ class ComposeEngine(val base: FakeEngine, private val now: () -> Long) : MailEng
     var start: DraftStart? = null
     var draft: DraftMessage? = null
     val savedDrafts = mutableListOf<OutgoingMessage>()
+    /** Runs once, while the next draft save is out. */
+    var whileSaving: (() -> Unit)? = null
     /** The thread every save answers with, instead of `t<n>` ("" when not known). */
     var savedThread: String? = null
     var contacts = listOf<Person>()
@@ -68,6 +70,9 @@ class ComposeEngine(val base: FakeEngine, private val now: () -> Long) : MailEng
 
     override fun saveDraft(accountId: String, draftId: String?, message: OutgoingMessage): SavedDraft {
         record("saveDraft $accountId ${draftId ?: "new"}", "saveDraft")
+        // As the engine: an account turned off is never opened.
+        if (accounts().any { it.id == accountId && it.off }) throw NimbraException.Invalid("Turned off.")
+        whileSaving?.let { whileSaving = null; it() }
         savedDrafts += message
         val id = draftId ?: "d${savedDrafts.size}"
         return SavedDraft(id, "m${savedDrafts.size}", savedThread ?: "t${savedDrafts.size}")

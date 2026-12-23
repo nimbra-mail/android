@@ -183,7 +183,7 @@ fun AccountSettingsScreen(model: AppModel, state: AppState, accountId: String, o
                 icon = NimbraIcon.Power,
                 divider = false,
                 // One account always stays on.
-                enabled = account.off || state.canTurnOff(accountId),
+                enabled = accountId !in state.switchingAccounts && (account.off || state.canTurnOff(accountId)),
                 onClick = { if (account.off) model.turnOnAccount(accountId) else model.turnOffAccount(accountId) },
             )
         }

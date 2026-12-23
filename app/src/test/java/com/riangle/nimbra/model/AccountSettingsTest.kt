@@ -70,6 +70,116 @@ class AccountSettingsTest {
         assertTrue(engine.calls.none { "g1" in it.split(' ') })
     }
 
+    /** A model with a message being written from g1, not saved yet. */
+    private suspend fun TestScope.writing(): Triple<AppModel, ComposeEngine, Composer> {
+        val engine = ComposeEngine(FakeEngine(listOf(gmail, imap))) { 0L }
+        val model = FakeEngine.model(engine, this)
+        model.start()
+        model.startCompose()
+        val composer = model.state.value.composer!!
+        assertEquals("g1", composer.from)
+        composer.text = "Hello"
+        composer.written = "<div>Hello</div>"
+        composer.changed()
+        engine.base.calls.clear()
+        return Triple(model, engine, composer)
+    }
+
+    private fun ComposeEngine.savesAndSwitches() = base.calls.filter { it.startsWith("saveDraft") || it.startsWith("turnOff") }
+
+    @Test fun whatIsBeingWrittenIsSavedBeforeItsAccountGoesOff() = runTest {
+        val (model, engine, composer) = writing()
+        assertTrue(model.turnOffAccountNow("g1"))
+        assertEquals(listOf("saveDraft g1 new", "turnOff g1"), engine.savesAndSwitches())
+        assertEquals("Hello", engine.savedDrafts.single().body)
+        assertFalse(composer.isDirty)
+        assertNull(model.state.value.composer)
+        assertTrue(model.state.value.switchingAccounts.isEmpty())
+    }
+
+    @Test fun whatIsTypedDuringTheSaveIsSavedToo() = runTest {
+        val (model, engine, composer) = writing()
+        engine.whileSaving = {
+            composer.text = "Hello there"
+            composer.changed()
+        }
+        assertTrue(model.turnOffAccountNow("g1"))
+        assertEquals(listOf("saveDraft g1 new", "saveDraft g1 d1", "turnOff g1"), engine.savesAndSwitches())
+        assertEquals("Hello there", engine.savedDrafts.last().body)
+    }
+
+    @Test fun aSaveAlreadyOutAndItsNextOneFinishFirst() = runTest {
+        for (closes in listOf(false, true)) {
+            val (model, engine, composer) = writing()
+            // A save is out, and what was typed since waits for it.
+            composer.isSaving = true
+            composer.resave = true
+            var waits = 0
+            model.composeSleep = {
+                assertTrue(engine.savesAndSwitches().none { call -> call.startsWith("turnOff") })
+                if (++waits == 3) composer.isSaving = false
+                kotlinx.coroutines.delay(it)
+            }
+            if (closes) {
+                model.close(composer)
+                assertNull(model.state.value.composer)
+                // The save that was out comes back and saves again, as saveDraft does.
+                model.composeSleep = {
+                    assertTrue(engine.savesAndSwitches().none { call -> call.startsWith("turnOff") })
+                    if (++waits == 2) {
+                        composer.isSaving = false
+                        model.saveDraft(composer)
+                    }
+                    kotlinx.coroutines.delay(it)
+                }
+            }
+            assertTrue(model.turnOffAccountNow("g1"))
+            assertEquals(listOf("saveDraft g1 new", "turnOff g1"), engine.savesAndSwitches())
+            assertFalse(composer.isDirty)
+        }
+    }
+
+    @Test fun aDraftThatCannotBeSavedKeepsTheAccountOn() = runTest {
+        for ((error, alert) in listOf(
+            NimbraException.Offline() to MailError.Offline,
+            NimbraException.Failed("No.") to MailError.Worded(R.string.error_failed),
+        )) {
+            val (model, engine, composer) = writing()
+            engine.fail("saveDraft", error)
+            assertFalse(model.turnOffAccountNow("g1"))
+            assertEquals(listOf("saveDraft g1 new"), engine.savesAndSwitches())
+            assertEquals(composer, model.state.value.composer)
+            assertTrue(composer.isDirty)
+            assertFalse(model.state.value.account("g1")!!.off)
+            assertEquals(alert, model.state.value.alert)
+            assertTrue(model.state.value.switchingAccounts.isEmpty())
+        }
+    }
+
+    @Test fun aComposerThatIsSendingKeepsTheAccountOn() = runTest {
+        val (model, engine, composer) = writing()
+        composer.isSending = true
+        assertFalse(model.turnOffAccountNow("g1"))
+        assertTrue(engine.savesAndSwitches().isEmpty())
+        assertEquals(composer, model.state.value.composer)
+        assertFalse(model.state.value.account("g1")!!.off)
+        assertEquals(Words.Resource(R.string.account_still_sending), model.state.value.alert?.words)
+    }
+
+    @Test fun aSecondTapWhileItIsTurningOffDoesNothing() = runTest {
+        val (model, engine, composer) = writing()
+        composer.isSaving = true
+        var second: Boolean? = null
+        model.composeSleep = {
+            assertEquals(setOf("g1"), model.state.value.switchingAccounts)
+            second = model.turnOffAccountNow("g1")
+            composer.isSaving = false
+        }
+        assertTrue(model.turnOffAccountNow("g1"))
+        assertEquals(false, second)
+        assertEquals(1, engine.base.calls.count { it == "turnOff g1" })
+    }
+
     @Test fun anAccountOffAtTheStartIsNeverAskedFor() = runTest {
         val (model, engine) = started(gmail.copy(off = true), imap)
         assertEquals("i1", model.state.value.accountId)
