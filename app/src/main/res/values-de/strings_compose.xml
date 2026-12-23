@@ -106,4 +106,7 @@
     <string name="draft_deleted_elsewhere">Dieser Entwurf wurde auf einem anderen Gerät gelöscht. Schreib weiter, um ihn als neuen Entwurf zu speichern.</string>
     <string name="draft_sent_elsewhere">Diese Nachricht wurde bereits von einem anderen Gerät gesendet. Schreib weiter, um deine Änderungen als neuen Entwurf zu speichern.</string>
     <string name="protection_not_for_address">Der Schlüssel oder das Zertifikat auf diesem Smartphone ist nicht für %1$s, daher wurde die Nachricht nicht gesendet.</string>
+    <string name="held_send_title">Eine geplante Nachricht wurde nicht gesendet</string>
+    <string name="held_send_body">Öffne Nimbra, um den Grund zu sehen.</string>
+    <string name="held_send_unreadable">Nimbra kann ihren Entwurf auf diesem Smartphone nicht lesen.</string>
 </resources>

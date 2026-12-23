@@ -59,4 +59,9 @@
     <string name="label_deleted">Etiketa u fshi. Posta që e kishte është ende atje.</string>
     <string name="folder_deleted">Dosja u fshi. Posta që ishte në të është ende atje.</string>
     <string name="undo">Zhbëj</string>
+    <string name="always_show_in">Shfaq gjithmonë te…</string>
+    <string name="category_automatic">Automatike</string>
+    <string name="sender_sorted">Mesazhet nga %1$s shkojnë tani te %2$s.</string>
+    <string name="sender_sorted_gmail">Nimbra do t’i kërkojë Gmail-it t’i mbajë mesazhet nga %1$s te %2$s.</string>
+    <string name="sender_sorted_automatic">Nimbra i rendit përsëri vetë mesazhet nga %1$s.</string>
 </resources>

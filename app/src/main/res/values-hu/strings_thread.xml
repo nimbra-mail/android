@@ -138,4 +138,9 @@
     <string name="link_copied">Hivatkozás másolva</string>
     <string name="link_not_found">A Nimbra nem találta ezt az e-mailt a fiókjaiban.</string>
     <string name="link_not_understood">A Nimbra nem tudja megnyitni ezt a hivatkozást.</string>
+    <string name="more_files">+%1$s további</string>
+    <plurals name="more_files_label">
+        <item quantity="one">%d további melléklet megjelenítése</item>
+        <item quantity="other">%d további melléklet megjelenítése</item>
+    </plurals>
 </resources>

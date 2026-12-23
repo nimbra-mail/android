@@ -225,6 +225,8 @@ private suspend fun AppModel.settle(action: BulkAction, went: List<BulkItem>) {
     if (action is BulkAction.Snooze || action == BulkAction.Unsnooze) {
         for (account in accounts) loadSnoozes(account)
         scheduleSnoozeReturns()
+        // A message's row takes its whole conversation with it.
+        for (item in went.filter { it.key.isMessage }.distinctBy { it.key.accountId }) relistMessagesAfter(item.key)
     }
     // Read or out of the inbox: its notification goes too.
     if (action == BulkAction.Apply(ThreadAction.MARK_READ) || action.removesEverywhere || action.takesOutOfInbox) {

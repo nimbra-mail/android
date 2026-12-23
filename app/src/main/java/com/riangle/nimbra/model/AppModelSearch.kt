@@ -1,8 +1,11 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.R
+import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.FoundPerson
+import com.riangle.nimbra.core.ThreadPage
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.engine.MailError
 import java.text.Normalizer
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.coroutines.coroutineContext
@@ -86,7 +89,8 @@ fun AppState.localMatches(query: String, accountId: String, limit: Int = 8): Lis
     return listings.entries
         .filter { (key, _) -> key.accountId == accountId || key.isEveryAccount }
         .flatMap { (key, listing) -> listing.threads.map { it.copy(accountId = it.accountId ?: key.accountId) } }
-        .filter { it.accountId == accountId && seen.add(it.id) }
+        // Only rows of the kind the server's results are: conversations, or messages.
+        .filter { it.accountId == accountId && isMessageRow(it.id) == searchesMessages && seen.add(it.id) }
         .filter { row ->
             val text = folded(
                 (listOf(row.sender, row.senderAddress.orEmpty(), row.subject, row.snippet) +
@@ -96,6 +100,37 @@ fun AppState.localMatches(query: String, accountId: String, limit: Int = 8): Lis
         }
         .sortedByDescending { it.timestampMs }
         .take(limit)
+}
+
+/** Whether Search finds messages, one a row, as the lists show them. */
+private val AppState.searchesMessages: Boolean get() = preferences?.conversations == false
+
+/** A page of the server's results: conversations, or messages. */
+private suspend fun AppModel.searched(account: String, query: String, page: String?): ThreadPage? =
+    if (_state.value.searchesMessages) engine(account) { it.searchMessages(account, query, page, SEARCH_PAGE) }
+    else engine(account) { it.search(account, query, page, SEARCH_PAGE) }
+
+/**
+ * Whether the results in [rows] that do not say (Gmail's) have files attached, asked apart from
+ * them as the lists' are ([askAttachmentFlags]). A failure leaves them without a paperclip. Network.
+ */
+private suspend fun AppModel.askSearchFiles(account: String, query: String, rows: List<ThreadRow>) {
+    val unknown = rows.filter { it.hasAttachments == null }
+    if (unknown.isEmpty() || _state.value.account(account)?.kind != AccountKind.GMAIL) return
+    val host = host ?: return
+    for (run in unknown.chunked(ATTACHMENT_RUN)) {
+        val facts = try {
+            host.call { it.searchAttachmentFacts(account, query, run.map { row -> row.id }, run.maxOf { row -> row.timestampMs }) }
+        } catch (error: MailError) {
+            return
+        }
+        val files = run.map { it.id }.zip(facts.map { it.files }).toMap()
+        _state.update { state ->
+            state.copy(search = state.search.copy(results = state.search.results.map { row ->
+                if (row.accountId == account && row.hasAttachments == null) row.copy(hasAttachments = files[row.id]) else row
+            }))
+        }
+    }
 }
 
 /** Shows the device's matches for what is typed, at once. */
@@ -121,17 +156,19 @@ suspend fun AppModel.find(typed: String, anywhere: Boolean = false) {
     // One letter is too little to ask the server about.
     if (trimmed.length < 2) return
     _state.update { it.copy(search = it.search.copy(isFinding = true)) }
-    try {
-        val page = engine(account) { it.search(account, query, null, SEARCH_PAGE) } ?: return
+    val page = try {
+        val page = searched(account, query, null) ?: return
         coroutineContext.ensureActive()
         reached(account)
         val found = page.threads.map { it.copy(accountId = account) }
         val known = found.map { it.id }.toSet()
         val merged = (found + local.filter { it.id !in known }).sortedByDescending { it.timestampMs }
         _state.update { it.copy(search = it.search.copy(results = merged, nextPage = page.nextPage)) }
+        page
     } finally {
         _state.update { it.copy(search = it.search.copy(isFinding = false)) }
     }
+    askSearchFiles(account, query, page.threads)
 }
 
 /** The server's next page of results. Network. */
@@ -142,16 +179,18 @@ suspend fun AppModel.findMore(typed: String, anywhere: Boolean = false) {
     val next = search.nextPage ?: return
     if (search.isFinding) return
     _state.update { it.copy(search = it.search.copy(isFinding = true)) }
-    try {
-        val page = engine(account) { it.search(account, query, next, SEARCH_PAGE) } ?: return
+    val page = try {
+        val page = searched(account, query, next) ?: return
         _state.update { state ->
             val known = state.search.results.map { it.id }.toSet()
             val more = page.threads.map { it.copy(accountId = account) }.filter { it.id !in known }
             state.copy(search = state.search.copy(results = state.search.results + more, nextPage = page.nextPage))
         }
+        page
     } finally {
         _state.update { it.copy(search = it.search.copy(isFinding = false)) }
     }
+    askSearchFiles(account, query, page.threads)
 }
 
 /** Search closed: nothing of it stays. */

@@ -10,7 +10,6 @@ import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.engine.OAuthConfig
 import com.riangle.nimbra.core.SnoozedThread
-import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadPage
 import com.riangle.nimbra.model.FakeEngine.Companion.gmail
 import com.riangle.nimbra.model.FakeEngine.Companion.gmail2
@@ -74,7 +73,7 @@ class MailboxesTest {
 
     @Test fun sectionsFollowTheEnginesOrder() = runTest {
         val state = started(FakeEngine(listOf(gmail)), this).state.value
-        assertEquals(listOf(Mailbox.Inbox) + SPLIT_CATEGORIES.map { Mailbox.Split(it) }, state.mailboxes("g1", MailboxSection.SPLIT).map { it.mailbox })
+        assertEquals(listOf(Mailbox.Inbox) + InboxSplit.gmail.map { it.mailbox }, state.mailboxes("g1", MailboxSection.SPLIT).map { it.mailbox })
         assertEquals(listOf(Mailbox.Starred), state.mailboxes("g1", MailboxSection.MAILBOXES).map { it.mailbox })
         assertEquals(mapOf("L1" to "Travel"), state.labelNames("g1"))
     }
@@ -161,7 +160,7 @@ class MailboxesTest {
         assertEquals(3, state.unreadCount(null))
 
         // A category lists every Gmail account's.
-        model.selectSplit(SplitCategory.UPDATES)
+        model.selectSplit(InboxSplit.UPDATES)
         assertEquals(listOf("payout", "issues"), model.state.value.inboxListing?.threads?.map { it.id })
 
         // The account menu picks one account's inbox, at its whole Inbox.
@@ -270,7 +269,7 @@ class MailboxesTest {
         val all = listOf(
             Mailbox.Inbox, Mailbox.Starred, Mailbox.Important, Mailbox.Snoozed, Mailbox.Reminders, Mailbox.Drafts,
             Mailbox.Sent, Mailbox.Done, Mailbox.AllMail, Mailbox.Spam, Mailbox.Trash, Mailbox.Label("Label_a:b"),
-        ) + SPLIT_CATEGORIES.map { Mailbox.Split(it) }
+        ) + InboxSplit.gmail.map { it.mailbox }
         for (mailbox in all) assertEquals(mailbox, mailboxOf(mailbox.routeId))
         assertNull(mailboxOf("nowhere"))
     }

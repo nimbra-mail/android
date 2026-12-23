@@ -63,4 +63,9 @@
     <string name="label_deleted">Usunięto etykietę. Poczta, na której była, nadal istnieje.</string>
     <string name="folder_deleted">Usunięto folder. Poczta, która w nim była, nadal istnieje.</string>
     <string name="undo">Cofnij</string>
+    <string name="always_show_in">Zawsze pokazuj w…</string>
+    <string name="category_automatic">Automatycznie</string>
+    <string name="sender_sorted">Poczta od %1$s trafia teraz tutaj: %2$s.</string>
+    <string name="sender_sorted_gmail">Nimbra poprosi Gmaila, by umieszczał pocztę od %1$s tutaj: %2$s.</string>
+    <string name="sender_sorted_automatic">Nimbra znowu samo sortuje pocztę od %1$s.</string>
 </resources>

@@ -59,4 +59,9 @@
     <string name="label_deleted">Η ετικέτα διαγράφηκε. Η αλληλογραφία που την είχε είναι ακόμη εκεί.</string>
     <string name="folder_deleted">Ο φάκελος διαγράφηκε. Η αλληλογραφία που ήταν μέσα του είναι ακόμη εκεί.</string>
     <string name="undo">Αναίρεση</string>
+    <string name="always_show_in">Εμφάνιση πάντα σε…</string>
+    <string name="category_automatic">Αυτόματα</string>
+    <string name="sender_sorted">Τα μηνύματα από %1$s πηγαίνουν πλέον εδώ: %2$s.</string>
+    <string name="sender_sorted_gmail">Το Nimbra θα ζητήσει από το Gmail να βάζει τα μηνύματα από %1$s εδώ: %2$s.</string>
+    <string name="sender_sorted_automatic">Το Nimbra ταξινομεί ξανά μόνο του τα μηνύματα από %1$s.</string>
 </resources>

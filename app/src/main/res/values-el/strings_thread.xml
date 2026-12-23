@@ -138,4 +138,9 @@
     <string name="link_copied">Ο σύνδεσμος αντιγράφηκε</string>
     <string name="link_not_found">Το Nimbra δεν βρήκε αυτό το email στους λογαριασμούς σας.</string>
     <string name="link_not_understood">Το Nimbra δεν μπορεί να ανοίξει αυτόν τον σύνδεσμο.</string>
+    <string name="more_files">+%1$s ακόμη</string>
+    <plurals name="more_files_label">
+        <item quantity="one">Εμφάνιση %d ακόμη συνημμένου</item>
+        <item quantity="other">Εμφάνιση %d ακόμη συνημμένων</item>
+    </plurals>
 </resources>

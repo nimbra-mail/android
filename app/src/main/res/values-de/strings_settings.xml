@@ -258,4 +258,20 @@
     <string name="signature_picture_not_picture">Nimbra kann diese Datei nicht verwenden. Wähle ein Bild im Format PNG, JPEG, GIF oder WebP.</string>
     <string name="signature_picture_too_detailed">Dieses Bild ist für eine Signatur zu detailreich. Ein einfacheres Logo eignet sich am besten.</string>
     <string name="signature_picture_not_saved">Das Bild konnte nicht auf diesem Smartphone gespeichert werden.</string>
+    <string name="inbox_categories">Posteingangskategorien</string>
+    <string name="inbox_categories_footnote">Kategorien (Personen, Benachrichtigungen, Newsletter) oder Wichtig und Sonstiges.</string>
+    <string name="categories_style">Kategorien</string>
+    <string name="categories_important_other">Wichtig &amp; Sonstiges</string>
+    <string name="sort_on_gmail">Auch in Gmail sortieren</string>
+    <string name="sort_on_gmail_footnote">Verschiebt automatische E-Mails auch in Gmail selbst aus „Allgemein“ und lässt dich wählen, wohin die E-Mails eines Absenders kommen.</string>
+    <string name="sort_on_gmail_question">Auch in Gmail sortieren?</string>
+    <string name="sort_on_gmail_explained">Nimbra verschiebt automatische E-Mails in Gmail selbst aus „Allgemein“, also auf allen deinen Geräten. Wenn du es später ausschaltest, werden sie nicht zurückverschoben.</string>
+    <string name="important_only">Nur bei wichtiger Mail benachrichtigen</string>
+    <string name="important_only_categories">Nur Personen und Benachrichtigungen.</string>
+    <string name="important_only_important">Nur Wichtig.</string>
+    <string name="group_conversations">Nachrichten zu Konversationen gruppieren</string>
+    <string name="group_conversations_footnote">Antworten stehen zusammen in einer Zeile. Aus, zeigt die Liste jede E-Mail einzeln. Listen und Suche brauchen dann eine Verbindung.</string>
+    <string name="show_attachments">Anhänge anzeigen</string>
+    <string name="attachments_below">Unter der Nachricht</string>
+    <string name="attachments_above">Über der Nachricht</string>
 </resources>

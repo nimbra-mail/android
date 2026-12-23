@@ -57,4 +57,9 @@
     <string name="label_deleted">标签已删除。带有该标签的邮件仍在原处。</string>
     <string name="folder_deleted">文件夹已删除。其中的邮件仍在原处。</string>
     <string name="undo">撤销</string>
+    <string name="always_show_in">始终显示在…</string>
+    <string name="category_automatic">自动</string>
+    <string name="sender_sorted">%1$s 的邮件现在归入“%2$s”。</string>
+    <string name="sender_sorted_gmail">Nimbra 会请 Gmail 将 %1$s 的邮件归入“%2$s”。</string>
+    <string name="sender_sorted_automatic">Nimbra 会重新自动分类 %1$s 的邮件。</string>
 </resources>

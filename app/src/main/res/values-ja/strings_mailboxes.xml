@@ -52,4 +52,10 @@
     <plurals name="row_more_people">
         <item quantity="other">%1$s ほか%2$d人</item>
     </plurals>
+    <string name="category_people">人</string>
+    <string name="category_notifications">通知</string>
+    <string name="category_newsletters">ニュースレター</string>
+    <string name="category_other">その他</string>
+    <string name="inbox_categories_of">受信トレイのカテゴリ · %1$s</string>
+    <string name="messages_unavailable">これらのメールはこのスマートフォンに保存されておらず、今は取得できませんでした。</string>
 </resources>

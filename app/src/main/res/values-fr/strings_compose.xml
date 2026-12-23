@@ -113,4 +113,7 @@
     <string name="draft_deleted_elsewhere">Ce brouillon a été supprimé depuis un autre appareil. Continuez à écrire pour l’enregistrer comme nouveau brouillon.</string>
     <string name="draft_sent_elsewhere">Ce message a déjà été envoyé depuis un autre appareil. Continuez à écrire pour enregistrer vos modifications comme nouveau brouillon.</string>
     <string name="protection_not_for_address">La clé ou le certificat de ce téléphone n’est pas pour %1$s : le message n’a donc pas été envoyé.</string>
+    <string name="held_send_title">Un message programmé n’a pas été envoyé</string>
+    <string name="held_send_body">Ouvrez Nimbra pour savoir pourquoi.</string>
+    <string name="held_send_unreadable">Nimbra ne peut pas lire son brouillon sur ce téléphone.</string>
 </resources>

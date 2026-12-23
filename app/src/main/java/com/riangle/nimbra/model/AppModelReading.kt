@@ -108,10 +108,11 @@ internal const val INBOX_READ_AHEAD = 10
 
 /**
  * Reads each thread the device does not keep yet from the server and keeps it, one at a time.
- * Not marked read, and nothing shown changes. Null when there is nothing.
+ * Not marked read, and nothing shown changes. A message listed on its own has nowhere to be kept,
+ * and is left out. Null when there is nothing.
  */
 private fun AppModel.keepAhead(keys: List<ThreadKey>): Job? {
-    val ahead = keys.filter { it.accountId.isNotEmpty() && _state.value.opened[it]?.messages.isNullOrEmpty() }
+    val ahead = keys.filter { it.accountId.isNotEmpty() && !it.isMessage && _state.value.opened[it]?.messages.isNullOrEmpty() }
     val host = host ?: return null
     if (ahead.isEmpty()) return null
     return work.launch {
@@ -132,7 +133,7 @@ private fun AppModel.keepAhead(keys: List<ThreadKey>): Job? {
 /** Preferences as reading follows them. Disk. */
 internal suspend fun AppModel.loadReadingOptions() {
     val read = engine(null) { it.preferences() to it.markReadAfterMs() } ?: return
-    _state.update { it.copy(preferences = read.first, readingOptions = ReadingOptions.of(read.first, read.second)) }
+    keepPreferences(read.first) { it.copy(readingOptions = ReadingOptions.of(read.first, read.second)) }
 }
 
 /**
@@ -164,9 +165,9 @@ suspend fun AppModel.loadMessages(key: ThreadKey) {
     val host = host ?: return
     if (_state.value.thread(key) == null) return
     _state.update { it.copy(unreadable = it.unreadable - key, unreadableReasons = it.unreadableReasons - key) }
-    val work: (MailEngine) -> MailThread = { engine ->
-        engine.cachedThread(key.accountId, key.threadId) ?: engine.readThread(key.accountId, key.threadId)
-    }
+    // One already read stays as it is: a message's own is not kept, so offline it is still here.
+    if (key.isMessage && _state.value.opened[key]?.messages?.isNotEmpty() == true) return
+    val work: (MailEngine) -> MailThread = { it.threadOf(key) }
     // Why it failed, to show in place; none for the connection, which the thread says itself.
     var reason: Words? = null
     val read = try {
@@ -386,9 +387,7 @@ internal fun AppState.listingsOf(key: ThreadKey): List<ListingKey> =
     listings.filter { (listing, value) -> value.threads.any { it.isThread(key, listing) } }.map { it.key }
 
 /** Whether the thread is listed in an inbox (its account's, a split category, or every account's). */
-fun AppState.isListedInInbox(key: ThreadKey): Boolean = listingsOf(key).any { actsAs(it).isInbox }
-
-private val Mailbox.isInbox: Boolean get() = this is Mailbox.Split || this == Mailbox.Inbox
+fun AppState.isListedInInbox(key: ThreadKey): Boolean = listingsOf(key).any { actsAs(it).isInboxLike }
 
 /**
  * Which messages a thread shows where it is open: in Trash only those in Trash, in Spam only
@@ -410,7 +409,7 @@ fun AppState.bin(openedIn: ThreadKey): MessageBin? {
  */
 fun AppState.outsideInbox(key: ThreadKey): Mailbox? {
     val boxes = listingsOf(key).map(::actsAs)
-    if (boxes.any { it.isInbox }) return null
+    if (boxes.any { it.isInboxLike }) return null
     return boxes.firstOrNull { it != Mailbox.Starred && it != Mailbox.Important }
 }
 

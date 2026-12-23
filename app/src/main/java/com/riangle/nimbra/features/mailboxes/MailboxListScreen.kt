@@ -68,6 +68,7 @@ import com.riangle.nimbra.model.isSelecting
 import com.riangle.nimbra.model.labelColor
 import com.riangle.nimbra.model.labelNames
 import com.riangle.nimbra.model.labels
+import com.riangle.nimbra.model.namesAsGmail
 import com.riangle.nimbra.model.sharedFolder
 import com.riangle.nimbra.model.wakeTime
 import kotlinx.coroutines.delay
@@ -207,6 +208,7 @@ fun MailboxListScreen(
                     listing?.isListed == true -> item(key = "empty") {
                         EmptyMailboxView(key.mailbox, title, Modifier.padding(top = 200.dp))
                     }
+                    listing?.isUnavailable == true -> item(key = "unavailable") { MessagesUnavailable(onRefresh) }
                     else -> item(key = "loading") { LoadingRows(stringResource(R.string.loading_mail)) }
                 }
             }
@@ -291,7 +293,7 @@ internal fun listTitle(state: AppState, key: ListingKey): String {
     if (key == ListingKey.allInboxes) return stringResource(R.string.all_inboxes)
     val label = (key.mailbox as? Mailbox.Label)?.let { state.labelNames(key.accountId)[it.id] }
     // A shared mailbox's folder, by its name there.
-    return key.mailbox.title(label ?: state.sharedFolder(key.accountId, key.mailbox)?.label?.name)
+    return key.mailbox.title(label ?: state.sharedFolder(key.accountId, key.mailbox)?.label?.name, state.namesAsGmail(key))
 }
 
 /**

@@ -59,4 +59,9 @@
     <string name="label_deleted">Címke törölve. A levelek, amelyeken rajta volt, megmaradtak.</string>
     <string name="folder_deleted">Mappa törölve. A levelek, amelyek benne voltak, megmaradtak.</string>
     <string name="undo">Visszavonás</string>
+    <string name="always_show_in">Mindig itt jelenjen meg…</string>
+    <string name="category_automatic">Automatikus</string>
+    <string name="sender_sorted">%1$s levelei mostantól ide kerülnek: %2$s.</string>
+    <string name="sender_sorted_gmail">A Nimbra megkéri a Gmailt, hogy %1$s leveleit ide sorolja: %2$s.</string>
+    <string name="sender_sorted_automatic">A Nimbra újra magától rendezi %1$s leveleit.</string>
 </resources>

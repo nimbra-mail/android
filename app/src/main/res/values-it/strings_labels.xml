@@ -61,4 +61,9 @@
     <string name="label_deleted">Etichetta eliminata. La posta a cui era applicata è ancora lì.</string>
     <string name="folder_deleted">Cartella eliminata. La posta che conteneva è ancora lì.</string>
     <string name="undo">Annulla</string>
+    <string name="always_show_in">Mostra sempre in…</string>
+    <string name="category_automatic">Automatico</string>
+    <string name="sender_sorted">La posta di %1$s ora va in %2$s.</string>
+    <string name="sender_sorted_gmail">Nimbra chiederà a Gmail di tenere la posta di %1$s in %2$s.</string>
+    <string name="sender_sorted_automatic">Nimbra ordina di nuovo da solo la posta di %1$s.</string>
 </resources>

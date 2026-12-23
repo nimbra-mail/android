@@ -106,4 +106,7 @@
     <string name="draft_deleted_elsewhere">Dette utkastet ble slettet fra en annen enhet. Fortsett å skrive for å lagre det som et nytt utkast.</string>
     <string name="draft_sent_elsewhere">Denne meldingen er allerede sendt fra en annen enhet. Fortsett å skrive for å lagre endringene som et nytt utkast.</string>
     <string name="protection_not_for_address">Nøkkelen eller sertifikatet på denne telefonen er ikke for %1$s, så meldingen ble ikke sendt.</string>
+    <string name="held_send_title">En planlagt melding ble ikke sendt</string>
+    <string name="held_send_body">Åpne Nimbra for å se hvorfor.</string>
+    <string name="held_send_unreadable">Nimbra kan ikke lese utkastet på denne telefonen.</string>
 </resources>

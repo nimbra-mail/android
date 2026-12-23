@@ -113,4 +113,7 @@
     <string name="draft_deleted_elsewhere">Questa bozza è stata eliminata da un altro dispositivo. Continua a scrivere per salvarla come nuova bozza.</string>
     <string name="draft_sent_elsewhere">Questo messaggio è già stato inviato da un altro dispositivo. Continua a scrivere per salvare le modifiche come nuova bozza.</string>
     <string name="protection_not_for_address">La chiave o il certificato su questo telefono non è per %1$s, quindi il messaggio non è stato inviato.</string>
+    <string name="held_send_title">Un messaggio programmato non è stato inviato</string>
+    <string name="held_send_body">Apri Nimbra per sapere perché.</string>
+    <string name="held_send_unreadable">Nimbra non riesce a leggere la sua bozza su questo telefono.</string>
 </resources>

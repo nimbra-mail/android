@@ -51,7 +51,7 @@ suspend fun AppModel.sender(key: ThreadKey): Person? {
         if (address.isNotEmpty() && address.lowercase() !in own) return Person(row.sender, address)
     }
     val messages = _state.value.opened[key]?.messages?.takeIf { it.isNotEmpty() }
-        ?: engine(key.accountId) { it.cachedThread(key.accountId, key.threadId) ?: it.readThread(key.accountId, key.threadId) }?.messages.orEmpty()
+        ?: engine(key.accountId) { it.threadOf(key) }?.messages.orEmpty()
     return messages.lastOrNull { it.from.address.isNotEmpty() && it.from.address.lowercase() !in own }?.from
 }
 
@@ -76,6 +76,7 @@ suspend fun AppModel.blockSender(key: ThreadKey) {
     reached(key.accountId)
     loadBlocked(key.accountId)
     withdrawNotifications(setOf(key))
+    relistMessagesAfter(key)
     val name = person.name.ifEmpty { person.address }
     // Six seconds, as the Mac's Undo pill.
     show(Toast(Toast.What.Blocked(name), durationMs = 6_000)) { undoBlock(person.address, key) }

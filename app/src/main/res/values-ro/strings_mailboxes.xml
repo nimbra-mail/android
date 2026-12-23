@@ -54,4 +54,10 @@
         <item quantity="few">%1$s și încă %2$d</item>
         <item quantity="other">%1$s și încă %2$d</item>
     </plurals>
+    <string name="category_people">Persoane</string>
+    <string name="category_notifications">Notificări</string>
+    <string name="category_newsletters">Buletine informative</string>
+    <string name="category_other">Altele</string>
+    <string name="inbox_categories_of">CATEGORIILE CĂSUȚEI DE INTRARE · %1$s</string>
+    <string name="messages_unavailable">Aceste e-mailuri nu sunt păstrate pe telefon, iar Nimbra nu le-a putut prelua acum.</string>
 </resources>

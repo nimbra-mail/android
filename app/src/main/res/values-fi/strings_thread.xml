@@ -138,4 +138,9 @@
     <string name="link_copied">Linkki kopioitu</string>
     <string name="link_not_found">Nimbra ei löytänyt sitä sähköpostia tileiltäsi.</string>
     <string name="link_not_understood">Nimbra ei voi avata sitä linkkiä.</string>
+    <string name="more_files">+%1$s lisää</string>
+    <plurals name="more_files_label">
+        <item quantity="one">Näytä %d liite lisää</item>
+        <item quantity="other">Näytä %d liitettä lisää</item>
+    </plurals>
 </resources>

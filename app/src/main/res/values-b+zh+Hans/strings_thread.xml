@@ -129,4 +129,8 @@
     <string name="link_copied">已拷贝链接</string>
     <string name="link_not_found">Nimbra 在你的账户中找不到这封邮件。</string>
     <string name="link_not_understood">Nimbra 无法打开该链接。</string>
+    <string name="more_files">另外 %1$s 个</string>
+    <plurals name="more_files_label">
+        <item quantity="other">显示另外 %d 个附件</item>
+    </plurals>
 </resources>

@@ -59,4 +59,9 @@
     <string name="label_deleted">Label verwijderd. De e-mail met dit label is er nog.</string>
     <string name="folder_deleted">Map verwijderd. De e-mail die erin stond, is er nog.</string>
     <string name="undo">Herstel</string>
+    <string name="always_show_in">Altijd tonen in…</string>
+    <string name="category_automatic">Automatisch</string>
+    <string name="sender_sorted">E-mail van %1$s gaat nu naar %2$s.</string>
+    <string name="sender_sorted_gmail">Nimbra vraagt Gmail om e-mail van %1$s in %2$s te zetten.</string>
+    <string name="sender_sorted_automatic">Nimbra sorteert e-mail van %1$s weer zelf.</string>
 </resources>

@@ -57,4 +57,9 @@
     <string name="label_deleted">ラベルを削除しました。ラベルが付いていたメールはそのまま残っています。</string>
     <string name="folder_deleted">フォルダを削除しました。中にあったメールはそのまま残っています。</string>
     <string name="undo">取り消す</string>
+    <string name="always_show_in">常に表示する場所…</string>
+    <string name="category_automatic">自動</string>
+    <string name="sender_sorted">%1$sからのメールは今後「%2$s」に入ります。</string>
+    <string name="sender_sorted_gmail">%1$sからのメールを「%2$s」に入れるよう、NimbraがGmailに依頼します。</string>
+    <string name="sender_sorted_automatic">%1$sからのメールは、再びNimbraが自動で振り分けます。</string>
 </resources>

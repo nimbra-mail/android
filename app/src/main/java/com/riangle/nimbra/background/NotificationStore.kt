@@ -69,6 +69,18 @@ class NotificationStore(private val preferences: SharedPreferences? = null) {
         get() = NotificationSound.of(string(SOUND))
         set(value) = put(SOUND, value.saved)
 
+    /**
+     * The Send later messages held back that the person was told of in the app, and those a
+     * notification was shown for (AppModelHeldSends): ids and times, nothing of the messages.
+     */
+    var toldHeldSends: Set<String>
+        get() = strings(HELD_TOLD)
+        set(value) = put(HELD_TOLD, value)
+
+    var notifiedHeldSends: Set<String>
+        get() = strings(HELD_NOTIFIED)
+        set(value) = put(HELD_NOTIFIED, value)
+
     /** Where `check_for_changes` reads from next for an account. */
     fun cursor(account: String): String? = string(CURSOR + account)
 
@@ -120,6 +132,8 @@ class NotificationStore(private val preferences: SharedPreferences? = null) {
         private const val CURSOR = "cursor."
         private const val SCHEDULED = "scheduledReturns"
         private const val PENDING = "pendingReturns"
+        private const val HELD_TOLD = "heldSendsTold"
+        private const val HELD_NOTIFIED = "heldSendsNotified"
         private const val BUTTONS = "buttons"
         private const val SOUND = "sound"
 

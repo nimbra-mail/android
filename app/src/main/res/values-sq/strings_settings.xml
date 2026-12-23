@@ -258,4 +258,20 @@
     <string name="signature_picture_not_picture">Nimbra nuk mund ta përdorë këtë skedar. Zgjidhni një figurë PNG, JPEG, GIF ose WebP.</string>
     <string name="signature_picture_too_detailed">Kjo figurë ka shumë detaje për një nënshkrim. Një logo më e thjeshtë funksionon më mirë.</string>
     <string name="signature_picture_not_saved">Figura nuk u ruajt dot në këtë telefon.</string>
+    <string name="inbox_categories">Kategoritë e kutisë hyrëse</string>
+    <string name="inbox_categories_footnote">Kategori (Njerëz, Njoftime, Buletine) ose Të rëndësishme dhe Të tjera.</string>
+    <string name="categories_style">Kategori</string>
+    <string name="categories_important_other">Të rëndësishme dhe të tjera</string>
+    <string name="sort_on_gmail">Rendit edhe në Gmail</string>
+    <string name="sort_on_gmail_footnote">Zhvendos email-et automatike jashtë Kryesore në vetë Gmail dhe ju lejon të zgjidhni ku shkojnë email-et e një dërguesi.</string>
+    <string name="sort_on_gmail_question">Rendit edhe në Gmail?</string>
+    <string name="sort_on_gmail_explained">Nimbra do t’i zhvendosë mesazhet automatike jashtë Kryesores në vetë Gmail-in, pra në çdo pajisje tuajën. Çaktivizimi më vonë nuk i kthen mbrapsht.</string>
+    <string name="important_only">Njofto vetëm për postën e rëndësishme</string>
+    <string name="important_only_categories">Vetëm Njerëz dhe Njoftime.</string>
+    <string name="important_only_important">Vetëm Të rëndësishme.</string>
+    <string name="group_conversations">Grupo mesazhet në biseda</string>
+    <string name="group_conversations_footnote">Përgjigjet qëndrojnë bashkë në një rresht. Kur është çaktivizuar, lista tregon çdo mesazh më vete. Listat dhe kërkimi kanë atëherë nevojë për lidhje.</string>
+    <string name="show_attachments">Shfaq bashkëngjitjet</string>
+    <string name="attachments_below">Poshtë mesazhit</string>
+    <string name="attachments_above">Sipër mesazhit</string>
 </resources>

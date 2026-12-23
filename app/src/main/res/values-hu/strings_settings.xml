@@ -258,4 +258,20 @@
     <string name="signature_picture_not_picture">A Nimbra nem tudja használni ezt a fájlt. Válasszon PNG, JPEG, GIF vagy WebP képet.</string>
     <string name="signature_picture_too_detailed">Ez a kép túl részletes egy aláíráshoz. Egy egyszerűbb logó működik a legjobban.</string>
     <string name="signature_picture_not_saved">A képet nem sikerült menteni ezen a telefonon.</string>
+    <string name="inbox_categories">Beérkezett kategóriák</string>
+    <string name="inbox_categories_footnote">Kategóriák (Személyek, Értesítések, Hírlevelek) vagy Fontos és Egyéb.</string>
+    <string name="categories_style">Kategóriák</string>
+    <string name="categories_important_other">Fontos és egyéb</string>
+    <string name="sort_on_gmail">Rendezés a Gmailben is</string>
+    <string name="sort_on_gmail_footnote">Magában a Gmailben is kiveszi az automatikus leveleket az Elsődleges kategóriából, és kiválaszthatod, hová kerüljenek egy feladó levelei.</string>
+    <string name="sort_on_gmail_question">Rendezés a Gmailben is?</string>
+    <string name="sort_on_gmail_explained">A Nimbra magában a Gmailben helyezi át az automatikus leveleket az Elsődlegesből, így minden eszközödön átkerülnek. A későbbi kikapcsolás nem hozza vissza őket.</string>
+    <string name="important_only">Csak a fontos levelekről értesítsen</string>
+    <string name="important_only_categories">Csak Személyek és Értesítések.</string>
+    <string name="important_only_important">Csak Fontos.</string>
+    <string name="group_conversations">Üzenetek csoportosítása beszélgetésekbe</string>
+    <string name="group_conversations_footnote">A válaszok egy sorban vannak együtt. Kikapcsolva a lista minden e-mailt külön mutat. A listákhoz és a kereséshez ekkor kapcsolat kell.</string>
+    <string name="show_attachments">Mellékletek helye</string>
+    <string name="attachments_below">Az üzenet alatt</string>
+    <string name="attachments_above">Az üzenet fölött</string>
 </resources>

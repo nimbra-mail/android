@@ -138,4 +138,9 @@
     <string name="link_copied">Lidhja u kopjua</string>
     <string name="link_not_found">Nimbra nuk e gjeti këtë email në llogaritë tuaja.</string>
     <string name="link_not_understood">Nimbra nuk mund ta hapë këtë lidhje.</string>
+    <string name="more_files">+%1$s të tjera</string>
+    <plurals name="more_files_label">
+        <item quantity="one">Shfaq edhe %d bashkëngjitje</item>
+        <item quantity="other">Shfaq edhe %d bashkëngjitje</item>
+    </plurals>
 </resources>

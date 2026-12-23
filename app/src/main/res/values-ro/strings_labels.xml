@@ -61,4 +61,9 @@
     <string name="label_deleted">Etichetă ștearsă. E-mailurile care o aveau sunt încă acolo.</string>
     <string name="folder_deleted">Dosar șters. E-mailurile din el sunt încă acolo.</string>
     <string name="undo">Anulează</string>
+    <string name="always_show_in">Afișează mereu în…</string>
+    <string name="category_automatic">Automat</string>
+    <string name="sender_sorted">E-mailurile de la %1$s ajung acum în %2$s.</string>
+    <string name="sender_sorted_gmail">Nimbra îi va cere Gmail să pună e-mailurile de la %1$s în %2$s.</string>
+    <string name="sender_sorted_automatic">Nimbra sortează din nou singur e-mailurile de la %1$s.</string>
 </resources>

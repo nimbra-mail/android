@@ -156,4 +156,11 @@
     <string name="link_copied">Odkaz zkopírován</string>
     <string name="link_not_found">Nimbra ten e-mail ve vašich účtech nenašla.</string>
     <string name="link_not_understood">Nimbra tento odkaz neumí otevřít.</string>
+    <string name="more_files">+%1$s další</string>
+    <plurals name="more_files_label">
+        <item quantity="one">Zobrazit %d další přílohu</item>
+        <item quantity="few">Zobrazit %d další přílohy</item>
+        <item quantity="many">Zobrazit %d další přílohy</item>
+        <item quantity="other">Zobrazit %d dalších příloh</item>
+    </plurals>
 </resources>

@@ -29,7 +29,12 @@ internal suspend fun AppModel.refreshAll() {
         if (account.id == state.accountId && merged == null) state.inboxKey else ListingKey(account.id, Mailbox.Inbox)
     }
     coroutineScope {
-        for (key in keys) launch { refresh(key) }
+        for (key in keys) {
+            launch {
+                // Messages are fetched for the list shown only: nothing keeps the others'.
+                if (state.listsMessages(key.mailbox) && key != state.inboxKey) refreshBehindMessages(key) else refresh(key)
+            }
+        }
     }
     if (merged != null) {
         refreshEvery(merged.mailbox)

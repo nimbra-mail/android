@@ -1,6 +1,7 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.Alias
+import com.riangle.nimbra.core.DraftMessage
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.ScheduledOutcome
 import com.riangle.nimbra.core.ScheduledReport
@@ -11,6 +12,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 
 // What other areas call to write and send (iOS: AppModel+ComposeHooks.swift): the Thread
 // screen (`startAnswer`, `startUnsubscribe`), Drafts (`openDraft`), the tab bar
@@ -50,8 +52,8 @@ fun AppModel.startAnswer(answer: Answer, to: ThreadKey) {
         // and one whose conversation cannot be read does not start.
         val (started, asked) = engine(to.accountId, report = true) {
             val started = it.startAnswer(to.accountId, to.threadId, answer.kind, dateText)
-            val thread = it.cachedThread(to.accountId, to.threadId) ?: it.readThread(to.accountId, to.threadId)
-            started to answerProtection(thread.messages)
+            // From one message's row, that message alone is answered, whatever came after it.
+            started to answerProtection(it.threadOf(to).messages)
         } ?: return@launch
         val composer = Composer(answer.composerKind, to.accountId, functions)
         composer.answers = to
@@ -120,23 +122,29 @@ fun AppModel.openDraft(thread: ThreadKey) {
             return@launch
         }
         reached(thread.accountId)
-        val composer = Composer.draft(draft, thread.accountId, functions)
-        composer.alias = _state.value.account(thread.accountId)?.alias(draft.from?.address)
-        composer.isKeptDraft = true
-        composer.recognizeAlwaysBcc(_state.value.alwaysBcc(thread.accountId))
-        composer.listedAs = thread
-        composer.inDraftsAt = now()
-        composer.signature?.let { signature ->
-            // Its id, when it is one of the account's signatures as they are now.
-            val known = signatures(thread.accountId)
-            // One with a picture comes back with the picture itself in it.
-            val same = known.firstOrNull { it.html == signature.html }
-                ?: known.firstOrNull { SignaturePictures.SCHEME in it.html && signatureShown(it.html) == signature.html }
-            composer.signature = signature.copy(id = same?.id)
-        }
-        loadSecurity(composer)
-        present(composer)
+        openDraft(draft, thread)
     }
+}
+
+/** Opens a draft just read to go on writing it; [thread]: its row in Drafts. */
+internal suspend fun AppModel.openDraft(draft: DraftMessage, thread: ThreadKey): Composer {
+    val composer = Composer.draft(draft, thread.accountId, functions)
+    composer.alias = _state.value.account(thread.accountId)?.alias(draft.from?.address)
+    composer.isKeptDraft = true
+    composer.recognizeAlwaysBcc(_state.value.alwaysBcc(thread.accountId))
+    composer.listedAs = thread
+    composer.inDraftsAt = now()
+    composer.signature?.let { signature ->
+        // Its id, when it is one of the account's signatures as they are now.
+        val known = signatures(thread.accountId)
+        // One with a picture comes back with the picture itself in it.
+        val same = known.firstOrNull { it.html == signature.html }
+            ?: known.firstOrNull { SignaturePictures.SCHEME in it.html && signatureShown(it.html) == signature.html }
+        composer.signature = signature.copy(id = same?.id)
+    }
+    loadSecurity(composer)
+    present(composer)
+    return composer
 }
 
 /** The engine found no draft for the thread: core's `DraftGone`, which arrives as `NotFound` or as its own words. */
@@ -212,17 +220,20 @@ fun AppModel.startUnsubscribe(to: String, subject: String, body: String, account
 /**
  * Catches every account up: what an earlier run left (`unsent`), Send later that is due
  * (`sendDueWithReport`), then what waited for the connection (`catchUp`). Safe to call often:
- * from the front (`stayOnTime`) and from a background refresh (`runBackgroundRefresh`).
+ * from the front (`stayOnTime`) and from a background refresh (`runBackgroundRefresh`,
+ * [inBackground]).
  */
-suspend fun AppModel.catchUpOutbox() {
+suspend fun AppModel.catchUpOutbox(inBackground: Boolean = false) {
     // Signed in, or a background refresh's model, which lists the accounts without starting.
     if (_state.value.accounts.isEmpty()) return
     for (account in _state.value.accounts.map { it.id }) {
         pickUpUnsent(account)
-        val reports = engine(account) { it.sendDueWithReport(account) } ?: emptyList()
+        // Never while one of them is being taken off to be opened (openHeldSend).
+        val reports = sendLaterLock.withLock { engine(account) { it.sendDueWithReport(account) } } ?: emptyList()
         scheduledReported(reports)
         loadPendingWork(account)
         loadScheduled(account)
+        checkHeldSends(account, inBackground)
         val state = _state.value
         if ((state.waitingMessages[account] ?: 0) <= 0 && (state.queuedChanges[account] ?: 0) <= 0) continue
         val done = engine(account) { it.catchUp(account) } ?: continue

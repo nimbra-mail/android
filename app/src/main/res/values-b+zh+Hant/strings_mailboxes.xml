@@ -52,4 +52,10 @@
     <plurals name="row_more_people">
         <item quantity="other">%1$s及另外 %2$d 人</item>
     </plurals>
+    <string name="category_people">聯絡人</string>
+    <string name="category_notifications">通知</string>
+    <string name="category_newsletters">電子報</string>
+    <string name="category_other">其他</string>
+    <string name="inbox_categories_of">收件匣類別 · %1$s</string>
+    <string name="messages_unavailable">這些郵件不保存在手機上，Nimbra 目前無法取得。</string>
 </resources>

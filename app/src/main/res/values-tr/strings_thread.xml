@@ -138,4 +138,9 @@
     <string name="link_copied">Bağlantı kopyalandı</string>
     <string name="link_not_found">Nimbra bu e-postayı hesaplarınızda bulamadı.</string>
     <string name="link_not_understood">Nimbra bu bağlantıyı açamıyor.</string>
+    <string name="more_files">+%1$s daha</string>
+    <plurals name="more_files_label">
+        <item quantity="one">%d ek daha göster</item>
+        <item quantity="other">%d ek daha göster</item>
+    </plurals>
 </resources>

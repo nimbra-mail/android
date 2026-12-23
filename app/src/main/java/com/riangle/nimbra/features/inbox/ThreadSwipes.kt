@@ -17,6 +17,7 @@ import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.SwipeAction
 import com.riangle.nimbra.design.SwipeRole
 import com.riangle.nimbra.features.labels.LabelsSheet
+import com.riangle.nimbra.features.mailboxes.SenderCategoryDialog
 import com.riangle.nimbra.features.mailboxes.ThreadRowActions
 import com.riangle.nimbra.features.mailboxes.openInBrowser
 import com.riangle.nimbra.features.selection.ListSelecting
@@ -147,6 +148,7 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
     var snoozing by remember { mutableStateOf<ThreadKey?>(null) }
     var deleting by remember { mutableStateOf<ThreadKey?>(null) }
     var needsAccess by remember { mutableStateOf<ThreadKey?>(null) }
+    var sorting by remember { mutableStateOf<ThreadKey?>(null) }
     var labelling by remember { mutableStateOf<LabelRequest?>(null) }
     // Selecting: the Snooze sheet for how many are picked, and those to delete forever.
     var snoozingMany by remember { mutableStateOf<Int?>(null) }
@@ -165,6 +167,7 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
         )
     }
     needsAccess?.let { key -> FullAccessDialog(grant = { model.grantFullAccessThenDelete(key) { needsAccess = key } }, dismiss = { needsAccess = null }) }
+    sorting?.let { key -> SenderCategoryDialog(model, key) { sorting = null } }
     labelling?.let { request ->
         // Move to offers Inbox where the thread is not in one (Done, Spam, Trash, a label).
         LabelsSheet(
@@ -218,6 +221,7 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
                 reportSpam = { scope.launch { model.reportSpam(it) } },
                 findRelated = { related, key, person -> model.findRelated(related, key, person) },
                 copyLink = { key -> scope.launch { model.messageLink(key)?.let { copyLink(context, model, it) } } },
+                sortSender = { sorting = it },
                 openInGmail = { openInBrowser(context, it) },
             ),
             selecting = ListSelecting(

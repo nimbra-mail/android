@@ -98,4 +98,7 @@
     <string name="draft_deleted_elsewhere">此草稿已在其他裝置上刪除。繼續撰寫即可將它儲存為新草稿。</string>
     <string name="draft_sent_elsewhere">此郵件已從其他裝置寄出。繼續撰寫即可將你的變更儲存為新草稿。</string>
     <string name="protection_not_for_address">這部手機上的金鑰或憑證不適用於 %1$s，因此郵件未傳送。</string>
+    <string name="held_send_title">一封排程郵件未傳送</string>
+    <string name="held_send_body">開啟 Nimbra 查看原因。</string>
+    <string name="held_send_unreadable">Nimbra 無法在這部手機上讀取其草稿。</string>
 </resources>

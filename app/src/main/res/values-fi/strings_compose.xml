@@ -106,4 +106,7 @@
     <string name="draft_deleted_elsewhere">Tämä luonnos poistettiin toisella laitteella. Jatka kirjoittamista, niin se tallennetaan uutena luonnoksena.</string>
     <string name="draft_sent_elsewhere">Tämä viesti lähetettiin jo toisella laitteella. Jatka kirjoittamista, niin muutoksesi tallennetaan uutena luonnoksena.</string>
     <string name="protection_not_for_address">Tämän puhelimen avain tai varmenne ei ole osoitteelle %1$s, joten viestiä ei lähetetty.</string>
+    <string name="held_send_title">Ajastettua viestiä ei lähetetty</string>
+    <string name="held_send_body">Avaa Nimbra nähdäksesi syyn.</string>
+    <string name="held_send_unreadable">Nimbra ei pysty lukemaan sen luonnosta tällä puhelimella.</string>
 </resources>

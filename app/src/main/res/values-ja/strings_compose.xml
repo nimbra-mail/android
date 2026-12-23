@@ -98,4 +98,7 @@
     <string name="draft_deleted_elsewhere">この下書きは別のデバイスで削除されました。入力を続けると新しい下書きとして保存されます。</string>
     <string name="draft_sent_elsewhere">このメッセージはすでに別のデバイスから送信されました。入力を続けると、変更は新しい下書きとして保存されます。</string>
     <string name="protection_not_for_address">このスマートフォンの鍵または証明書は%1$s用ではないため、メッセージは送信されませんでした。</string>
+    <string name="held_send_title">送信予定のメッセージが送信されませんでした</string>
+    <string name="held_send_body">Nimbraを開いて理由を確認してください。</string>
+    <string name="held_send_unreadable">このスマートフォンでは Nimbra が下書きを読み取れません。</string>
 </resources>

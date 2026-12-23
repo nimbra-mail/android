@@ -256,4 +256,20 @@
     <string name="signature_picture_not_picture">Nimbra 無法使用該檔案。請選擇 PNG、JPEG、GIF 或 WebP 圖片。</string>
     <string name="signature_picture_too_detailed">這張圖片用於簽名太過複雜。簡單一點的標誌效果最好。</string>
     <string name="signature_picture_not_saved">無法將圖片保存到這部手機上。</string>
+    <string name="inbox_categories">收件匣類別</string>
+    <string name="inbox_categories_footnote">類別（聯絡人、通知、電子報）或「重要郵件」和「其他」。</string>
+    <string name="categories_style">類別</string>
+    <string name="categories_important_other">重要郵件和其他</string>
+    <string name="sort_on_gmail">同時在 Gmail 中分類</string>
+    <string name="sort_on_gmail_footnote">在 Gmail 本身中也將自動傳送的郵件移出「主要」，並可選擇某位寄件者的郵件歸入哪裡。</string>
+    <string name="sort_on_gmail_question">同時在 Gmail 中分類？</string>
+    <string name="sort_on_gmail_explained">Nimbra 會在 Gmail 中直接將自動郵件移出「主要」類別，因此會在你的所有裝置上移動。日後關閉此選項不會將其移回。</string>
+    <string name="important_only">只通知重要郵件</string>
+    <string name="important_only_categories">只限聯絡人和通知。</string>
+    <string name="important_only_important">只限重要郵件。</string>
+    <string name="group_conversations">將郵件分組為對話</string>
+    <string name="group_conversations_footnote">回覆會合併在同一列。關閉後，列表會個別顯示每封郵件。此時列表和搜尋需要連線。</string>
+    <string name="show_attachments">附件顯示位置</string>
+    <string name="attachments_below">郵件下方</string>
+    <string name="attachments_above">郵件上方</string>
 </resources>

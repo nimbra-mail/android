@@ -59,4 +59,9 @@
     <string name="label_deleted">Etiketten er slettet. E-posten den var på, er der fortsatt.</string>
     <string name="folder_deleted">Mappen er slettet. E-posten som lå i den, er der fortsatt.</string>
     <string name="undo">Angre</string>
+    <string name="always_show_in">Vis alltid i…</string>
+    <string name="category_automatic">Automatisk</string>
+    <string name="sender_sorted">E-post fra %1$s havner nå i %2$s.</string>
+    <string name="sender_sorted_gmail">Nimbra ber Gmail om å ha e-post fra %1$s i %2$s.</string>
+    <string name="sender_sorted_automatic">Nimbra sorterer igjen e-post fra %1$s selv.</string>
 </resources>

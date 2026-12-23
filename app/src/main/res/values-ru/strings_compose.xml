@@ -122,4 +122,7 @@
     <string name="draft_deleted_elsewhere">Этот черновик удалён на другом устройстве. Продолжайте писать, чтобы сохранить его как новый черновик.</string>
     <string name="draft_sent_elsewhere">Это письмо уже отправлено с другого устройства. Продолжайте писать, чтобы сохранить изменения как новый черновик.</string>
     <string name="protection_not_for_address">Ключ или сертификат на этом телефоне не для %1$s, поэтому письмо не отправлено.</string>
+    <string name="held_send_title">Запланированное письмо не отправлено</string>
+    <string name="held_send_body">Откройте Nimbra, чтобы узнать причину.</string>
+    <string name="held_send_unreadable">Nimbra не может прочитать его черновик на этом телефоне.</string>
 </resources>

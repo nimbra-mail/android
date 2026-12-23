@@ -63,4 +63,9 @@
     <string name="label_deleted">Štítek smazán. Pošta, která ho měla, zůstává.</string>
     <string name="folder_deleted">Složka smazána. Pošta, která v ní byla, zůstává.</string>
     <string name="undo">Zpět</string>
+    <string name="always_show_in">Vždy zobrazit v…</string>
+    <string name="category_automatic">Automaticky</string>
+    <string name="sender_sorted">Pošta od %1$s teď patří do %2$s.</string>
+    <string name="sender_sorted_gmail">Nimbra požádá Gmail, aby poštu od %1$s řadil do %2$s.</string>
+    <string name="sender_sorted_automatic">Nimbra poštu od %1$s znovu třídí sama.</string>
 </resources>

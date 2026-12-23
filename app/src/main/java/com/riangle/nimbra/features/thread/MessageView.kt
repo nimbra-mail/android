@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,6 +24,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
@@ -61,6 +64,7 @@ import com.riangle.nimbra.design.LoadingLines
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.PillButton
 import com.riangle.nimbra.design.SenderAvatar
 import com.riangle.nimbra.features.thread.web.MailDocument
 import com.riangle.nimbra.features.thread.web.MailWebView
@@ -89,6 +93,8 @@ data class MessageReading(
     val readerLoadsImages: Boolean = false,
     /** Settings' Show images in reader mode, which the conversation may show otherwise. */
     val readerImagesSetting: Boolean = true,
+    /** The files come before the text (Settings › Show attachments). */
+    val attachmentsAbove: Boolean = false,
 )
 
 /** What a message's parts do: fetch an image, follow a link, load images, open or share a file. */
@@ -197,7 +203,7 @@ fun MessageView(
 }
 
 @Composable
-private fun BodyParts(message: MailMessage, reading: MessageReading, actions: MessageActions, downloading: Set<String>, ready: () -> Unit) {
+private fun ColumnScope.BodyParts(message: MailMessage, reading: MessageReading, actions: MessageActions, downloading: Set<String>, ready: () -> Unit) {
     val colors = NimbraTheme.colors
     val html = message.html
     val readerHasImages = message.blocks.any { it.kind is BlockKind.Image }
@@ -223,6 +229,7 @@ private fun BodyParts(message: MailMessage, reading: MessageReading, actions: Me
             always = { actions.alwaysLoad(it, message) },
         )
     }
+    if (reading.attachmentsAbove) MessageFiles(message.attachments, actions, downloading, above = true)
     val locked = message.security?.takeIf { it.encryption == EncryptionState.LOCKED }
     when {
         // Nothing of it can be read: why, never an empty message.
@@ -252,7 +259,25 @@ private fun BodyParts(message: MailMessage, reading: MessageReading, actions: Me
             Text(message.text, style = NimbraTextStyle.Reading.style.scaled(reading.textScale), color = colors.textSecondary)
         }
     }
-    for (file in message.attachments) {
+    if (!reading.attachmentsAbove) MessageFiles(message.attachments, actions, downloading)
+}
+
+/** How many files show above a message's text before the rest fold behind "+3 more". */
+internal const val FILES_ABOVE = 2
+
+/** The files a message shows above its text ([above]) or below it, and how many are folded away. */
+internal fun shownFiles(count: Int, above: Boolean, all: Boolean): Int =
+    if (!above || all || count <= FILES_ABOVE) count else FILES_ABOVE
+
+/**
+ * A message's files. [above] its text, only the first few until the rest are asked for, so the
+ * text is not pushed off the screen.
+ */
+@Composable
+private fun ColumnScope.MessageFiles(files: List<AttachmentInfo>, actions: MessageActions, downloading: Set<String>, above: Boolean = false) {
+    var all by rememberSaveable { mutableStateOf(false) }
+    val shown = shownFiles(files.size, above, all)
+    for (file in files.take(shown)) {
         AttachmentChip(
             attachment = file,
             downloading = file.attachmentId in downloading,
@@ -262,6 +287,14 @@ private fun BodyParts(message: MailMessage, reading: MessageReading, actions: Me
             isKey = actions.isKey(file),
         )
         if (actions.offersKey(file)) AttachedKeyNotice(enabled = file.attachmentId !in downloading) { actions.addKey(file) }
+    }
+    val rest = files.size - shown
+    if (rest > 0) {
+        val label = pluralStringResource(R.plurals.more_files_label, rest, rest)
+        PillButton(
+            stringResource(R.string.more_files, rest.toString()), accent = false,
+            modifier = Modifier.semantics { contentDescription = label },
+        ) { all = true }
     }
 }
 

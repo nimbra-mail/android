@@ -357,7 +357,7 @@ object SampleData {
             messageCount = messages.size.toUInt(),
             unread = unread,
             starred = starred,
-            labels = listOf("INBOX") + listOfNotNull(category?.labelId) + labels.map(::labelId),
+            labels = listOf("INBOX") + listOfNotNull(category?.let { InboxSplit.of(Mailbox.Split(it)) }?.labelIds?.first()) + labels.map(::labelId),
             participants = messages.map { it.from.name.substringBefore(' ') }.distinct().joinToString(", "),
             loaded = true,
             brandDomain = null,

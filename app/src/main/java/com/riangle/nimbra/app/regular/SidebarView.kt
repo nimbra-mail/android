@@ -33,7 +33,6 @@ import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxSection
-import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.design.AccountAvatar
 import com.riangle.nimbra.design.GlassIconButton
 import com.riangle.nimbra.design.Icon
@@ -52,6 +51,7 @@ import com.riangle.nimbra.features.mailboxes.title
 import com.riangle.nimbra.features.spaces.SpaceSwitcherHost
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.InboxSplit
 import com.riangle.nimbra.model.LabelEdit
 import com.riangle.nimbra.model.LabelTree
 import com.riangle.nimbra.model.ListChoice
@@ -66,6 +66,7 @@ import com.riangle.nimbra.model.id
 import com.riangle.nimbra.model.inboxMailbox
 import com.riangle.nimbra.model.labels
 import com.riangle.nimbra.model.mailboxes
+import com.riangle.nimbra.model.namesAsGmail
 import com.riangle.nimbra.model.selectAccount
 import com.riangle.nimbra.model.selectSplit
 import com.riangle.nimbra.model.setShowsEveryAccount
@@ -73,7 +74,9 @@ import com.riangle.nimbra.model.sharedMailboxes
 import com.riangle.nimbra.model.showEveryAccountsMailboxes
 import com.riangle.nimbra.model.showMailboxes
 import com.riangle.nimbra.model.shownSpace
-import com.riangle.nimbra.model.splitCategories
+import com.riangle.nimbra.model.shownSplit
+import com.riangle.nimbra.model.splits
+import com.riangle.nimbra.model.splits
 
 /**
  * The kit's iPad/Sidebar (iOS: SidebarView): Mailboxes with the button that hides it
@@ -214,23 +217,23 @@ private fun LazyListScope.sections(
     onEditLabel: (LabelEdit) -> Unit,
 ) {
     val name = account.displayName.uppercase()
-    fun inbox(category: SplitCategory?) = item(key = "inbox-${category?.name}") {
+    fun inbox(category: InboxSplit?) = item(key = "inbox-${category?.name}") {
         val mailbox = inboxMailbox(category)
         SidebarRow(
             mailbox.icon,
-            mailbox.title(),
+            mailbox.title(asGmail = state.namesAsGmail(account.id)),
             onClick = {
                 onList(ListChoice.Inbox)
                 model.selectSplit(category)
             },
             count = state.unreadCount(category),
-            isSelected = list == ListChoice.Inbox && state.split == category,
+            isSelected = list == ListChoice.Inbox && state.shownSplit == category,
         )
     }
     if (state.hasSplitInbox(account.id)) {
-        header("split") { stringResource(R.string.split_inbox_of, name) }
+        header("split") { stringResource(if (state.namesAsGmail(account.id)) R.string.split_inbox_of else R.string.inbox_categories_of, name) }
         inbox(null)
-        for (category in state.splitCategories(account.id)) inbox(category)
+        for (category in state.splits(account.id)) inbox(category)
         header("mailbox") { stringResource(R.string.mailbox_of, name) }
     } else {
         header("mailbox") { stringResource(R.string.mailbox_of, name) }

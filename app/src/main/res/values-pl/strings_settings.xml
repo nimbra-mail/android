@@ -262,4 +262,20 @@
     <string name="signature_picture_not_picture">Nimbra nie może użyć tego pliku. Wybierz obraz PNG, JPEG, GIF albo WebP.</string>
     <string name="signature_picture_too_detailed">Ten obraz jest zbyt szczegółowy jak na podpis. Najlepiej sprawdzi się prostsze logo.</string>
     <string name="signature_picture_not_saved">Nie udało się zapisać obrazu na tym telefonie.</string>
+    <string name="inbox_categories">Kategorie odebranych</string>
+    <string name="inbox_categories_footnote">Kategorie (Osoby, Powiadomienia, Newslettery) albo Ważne i Inne.</string>
+    <string name="categories_style">Kategorie</string>
+    <string name="categories_important_other">Ważne i inne</string>
+    <string name="sort_on_gmail">Sortuj też w Gmailu</string>
+    <string name="sort_on_gmail_footnote">Przenosi automatyczne wiadomości z kategorii Główne w samym Gmailu i pozwala wybrać, dokąd trafia poczta od nadawcy.</string>
+    <string name="sort_on_gmail_question">Sortuj też w Gmailu?</string>
+    <string name="sort_on_gmail_explained">Nimbra będzie przenosić automatyczną pocztę z kategorii Główne w samym Gmailu, więc na wszystkich Twoich urządzeniach. Późniejsze wyłączenie jej nie przywróci.</string>
+    <string name="important_only">Powiadamiaj tylko o ważnej poczcie</string>
+    <string name="important_only_categories">Tylko Osoby i Powiadomienia.</string>
+    <string name="important_only_important">Tylko Ważne.</string>
+    <string name="group_conversations">Grupuj wiadomości w wątki</string>
+    <string name="group_conversations_footnote">Odpowiedzi są razem w jednym wierszu. Po wyłączeniu lista pokazuje każdą wiadomość osobno. Listy i wyszukiwanie wymagają wtedy połączenia.</string>
+    <string name="show_attachments">Pokazuj załączniki</string>
+    <string name="attachments_below">Pod wiadomością</string>
+    <string name="attachments_above">Nad wiadomością</string>
 </resources>

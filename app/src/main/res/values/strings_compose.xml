@@ -129,4 +129,8 @@
     <string name="draft_sent_elsewhere">This message was already sent from another device. Keep writing to save your changes as a new draft.</string>
     <!-- A message that asks to be signed or encrypted and cannot be. %1$s: the address -->
     <string name="protection_not_for_address">The key or certificate on this phone is not for %1$s, so the message was not sent.</string>
+    <!-- Send later: a message that was due but can't be protected as asked. The notification never names it -->
+    <string name="held_send_title">A scheduled message was not sent</string>
+    <string name="held_send_body">Open Nimbra to see why.</string>
+    <string name="held_send_unreadable">Nimbra can’t read its draft on this phone.</string>
 </resources>

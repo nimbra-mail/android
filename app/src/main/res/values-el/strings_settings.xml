@@ -258,4 +258,20 @@
     <string name="signature_picture_not_picture">Το Nimbra δεν μπορεί να χρησιμοποιήσει αυτό το αρχείο. Επιλέξτε μια εικόνα PNG, JPEG, GIF ή WebP.</string>
     <string name="signature_picture_too_detailed">Αυτή η εικόνα έχει πολλές λεπτομέρειες για υπογραφή. Ένα πιο απλό λογότυπο ταιριάζει καλύτερα.</string>
     <string name="signature_picture_not_saved">Δεν ήταν δυνατή η αποθήκευση της εικόνας σε αυτό το τηλέφωνο.</string>
+    <string name="inbox_categories">Κατηγορίες εισερχομένων</string>
+    <string name="inbox_categories_footnote">Κατηγορίες (Άτομα, Ειδοποιήσεις, Ενημερωτικά δελτία) ή Σημαντικά και Άλλα.</string>
+    <string name="categories_style">Κατηγορίες</string>
+    <string name="categories_important_other">Σημαντικά &amp; Άλλα</string>
+    <string name="sort_on_gmail">Ταξινόμηση και στο Gmail</string>
+    <string name="sort_on_gmail_footnote">Μετακινεί τα αυτόματα μηνύματα εκτός της κατηγορίας Κύρια στο ίδιο το Gmail και σας αφήνει να επιλέξετε πού πηγαίνουν τα μηνύματα ενός αποστολέα.</string>
+    <string name="sort_on_gmail_question">Ταξινόμηση και στο Gmail;</string>
+    <string name="sort_on_gmail_explained">Το Nimbra θα μετακινεί την αυτοματοποιημένη αλληλογραφία έξω από την Κύρια μέσα στο ίδιο το Gmail, άρα σε κάθε συσκευή σας. Αν το απενεργοποιήσετε αργότερα, δεν επιστρέφει.</string>
+    <string name="important_only">Ειδοποίηση μόνο για σημαντικά μηνύματα</string>
+    <string name="important_only_categories">Μόνο Άτομα και Ειδοποιήσεις.</string>
+    <string name="important_only_important">Μόνο Σημαντικά.</string>
+    <string name="group_conversations">Ομαδοποίηση μηνυμάτων σε συζητήσεις</string>
+    <string name="group_conversations_footnote">Οι απαντήσεις μένουν μαζί σε μία γραμμή. Όταν είναι ανενεργό, η λίστα δείχνει κάθε email χωριστά. Οι λίστες και η αναζήτηση χρειάζονται τότε σύνδεση.</string>
+    <string name="show_attachments">Εμφάνιση συνημμένων</string>
+    <string name="attachments_below">Κάτω από το μήνυμα</string>
+    <string name="attachments_above">Πάνω από το μήνυμα</string>
 </resources>

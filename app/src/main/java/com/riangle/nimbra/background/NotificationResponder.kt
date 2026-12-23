@@ -54,7 +54,7 @@ object NotificationResponder {
     fun opened(intent: Intent?): Opened? {
         if (intent?.action != OPEN) return null
         val id = intent.getStringExtra(ID) ?: return null
-        if (NotificationId.parse(id) == null) return null
+        if (NotificationId.parse(id) == null && NotificationId.heldSendAccount(id) == null) return null
         return Opened(id, intent.getStringExtra(SUBJECT).orEmpty())
     }
 

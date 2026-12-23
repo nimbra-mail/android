@@ -129,4 +129,8 @@
     <string name="link_copied">リンクをコピーしました</string>
     <string name="link_not_found">そのメールはお使いのアカウントに見つかりませんでした。</string>
     <string name="link_not_understood">Nimbra はそのリンクを開けません。</string>
+    <string name="more_files">他%1$s件</string>
+    <plurals name="more_files_label">
+        <item quantity="other">添付ファイルをあと%d件表示</item>
+    </plurals>
 </resources>

@@ -59,4 +59,9 @@
     <string name="label_deleted">Tunniste poistettiin. Viestit, joissa se oli, ovat yhä tallessa.</string>
     <string name="folder_deleted">Kansio poistettiin. Siinä olleet viestit ovat yhä tallessa.</string>
     <string name="undo">Kumoa</string>
+    <string name="always_show_in">Näytä aina kohteessa…</string>
+    <string name="category_automatic">Automaattinen</string>
+    <string name="sender_sorted">Viestit lähettäjältä %1$s menevät nyt tänne: %2$s.</string>
+    <string name="sender_sorted_gmail">Nimbra pyytää Gmailia pitämään viestit lähettäjältä %1$s täällä: %2$s.</string>
+    <string name="sender_sorted_automatic">Nimbra lajittelee taas itse viestit lähettäjältä %1$s.</string>
 </resources>

@@ -90,6 +90,7 @@ import com.riangle.nimbra.model.id
 import com.riangle.nimbra.model.labelNames
 import com.riangle.nimbra.model.labels
 import com.riangle.nimbra.model.mailboxes
+import com.riangle.nimbra.model.namesAsGmail
 import com.riangle.nimbra.model.sharedMailboxes
 import com.riangle.nimbra.model.shownSpace
 
@@ -323,7 +324,7 @@ private fun AccountSections(state: AppState, account: Account, actions: Mailboxe
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val split = state.mailboxes(account.id, MailboxSection.SPLIT)
         if (split.isNotEmpty()) {
-            SectionHeader(stringResource(R.string.split_inbox_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
+            SectionHeader(stringResource(if (state.namesAsGmail(account.id)) R.string.split_inbox_of else R.string.inbox_categories_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
             MailboxCard(state, account, split.map { it.mailbox }, actions)
         }
         SectionHeader(stringResource(R.string.mailbox_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
@@ -468,7 +469,7 @@ private fun MailboxCard(state: AppState, account: Account, mailboxes: List<Mailb
         mailboxes.forEachIndexed { index, mailbox ->
             MailboxRow(
                 icon = mailbox.icon,
-                title = mailbox.title((mailbox as? Mailbox.Label)?.let { names[it.id] }),
+                title = mailbox.title((mailbox as? Mailbox.Label)?.let { names[it.id] }, state.namesAsGmail(account.id)),
                 onClick = { actions.open(ListingKey(account.id, mailbox)) },
                 count = state.count(mailbox, account.id),
                 divider = index > 0,

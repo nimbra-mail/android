@@ -138,4 +138,9 @@
     <string name="link_copied">Lenken er kopiert</string>
     <string name="link_not_found">Nimbra fant ikke den e-posten i kontoene dine.</string>
     <string name="link_not_understood">Nimbra kan ikke åpne den lenken.</string>
+    <string name="more_files">+%1$s til</string>
+    <plurals name="more_files_label">
+        <item quantity="one">Vis %d vedlegg til</item>
+        <item quantity="other">Vis %d vedlegg til</item>
+    </plurals>
 </resources>

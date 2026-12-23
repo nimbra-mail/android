@@ -1,6 +1,5 @@
 package com.riangle.nimbra.model
 
-import com.riangle.nimbra.core.SplitCategory
 import kotlinx.coroutines.flow.update
 
 // Where the inbox was left (iOS: AppModel+Place.swift): the account shown, its Split Inbox
@@ -12,7 +11,7 @@ import kotlinx.coroutines.flow.update
  * The account the inbox shows and its category (null: the whole Inbox), and whether All
  * inboxes was picked (Mailboxes, the sidebar).
  */
-data class Place(val accountId: String, val split: SplitCategory?, val allInboxes: Boolean = false)
+data class Place(val accountId: String, val split: InboxSplit?, val allInboxes: Boolean = false)
 
 /**
  * Keeps the account, category and All inboxes shown, once the launch has put back the last
@@ -42,8 +41,9 @@ internal fun AppModel.restoreAccount(): Place? {
  */
 internal fun AppModel.restoreSplit(place: Place?) {
     val state = _state.value
-    if (place != null && place.accountId == state.accountId && state.hasSplitInbox(state.accountId)) {
-        _state.update { it.copy(split = place.split) }
+    if (place != null && place.accountId == state.accountId) {
+        // One the account no longer has (another style) opens the whole inbox.
+        _state.update { it.copy(split = place.split?.takeIf { split -> split in it.splits(place.accountId) }) }
     }
     if (place != null && place.allInboxes && state.spaceAccounts.size > 1) {
         _state.update { it.copy(showsEveryAccount = true) }

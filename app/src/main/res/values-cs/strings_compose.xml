@@ -122,4 +122,7 @@
     <string name="draft_deleted_elsewhere">Tento koncept byl smazán z jiného zařízení. Piš dál a uloží se jako nový koncept.</string>
     <string name="draft_sent_elsewhere">Tato zpráva už byla odeslána z jiného zařízení. Piš dál a změny se uloží jako nový koncept.</string>
     <string name="protection_not_for_address">Klíč nebo certifikát v tomto telefonu není pro %1$s, takže zpráva nebyla odeslána.</string>
+    <string name="held_send_title">Naplánovaná zpráva nebyla odeslána</string>
+    <string name="held_send_body">Důvod zjistíte v Nimbře.</string>
+    <string name="held_send_unreadable">Nimbra nemůže na tomto telefonu přečíst její koncept.</string>
 </resources>

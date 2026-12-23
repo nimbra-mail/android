@@ -122,4 +122,7 @@
     <string name="draft_deleted_elsewhere">Цю чернетку видалено на іншому пристрої. Пишіть далі, щоб зберегти її як нову чернетку.</string>
     <string name="draft_sent_elsewhere">Цей лист уже надіслано з іншого пристрою. Пишіть далі, щоб зберегти зміни як нову чернетку.</string>
     <string name="protection_not_for_address">Ключ або сертифікат на цьому телефоні не для %1$s, тому лист не надіслано.</string>
+    <string name="held_send_title">Запланований лист не надіслано</string>
+    <string name="held_send_body">Відкрийте Nimbra, щоб дізнатися чому.</string>
+    <string name="held_send_unreadable">Nimbra не може прочитати його чернетку на цьому телефоні.</string>
 </resources>

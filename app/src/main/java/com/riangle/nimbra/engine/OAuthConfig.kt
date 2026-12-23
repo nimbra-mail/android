@@ -39,6 +39,9 @@ data class OAuthConfig(
             microsoftClientId = microsoftClientId,
             // Sign-ins also ask for what push needs, only in a build that can push.
             push = PushConfig.available,
+            // An account's inbox can be divided on this device (AppModelCategories); each keeps
+            // its own style, so nothing changes until one is chosen.
+            inboxCategories = true,
         )
 
     /** Where the provider's page sends the browser back, or null when it isn't set up. */

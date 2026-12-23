@@ -258,4 +258,20 @@
     <string name="signature_picture_not_picture">Nimbra ei voi käyttää tätä tiedostoa. Valitse PNG-, JPEG-, GIF- tai WebP-kuva.</string>
     <string name="signature_picture_too_detailed">Kuva on liian yksityiskohtainen allekirjoitukseen. Yksinkertaisempi logo toimii parhaiten.</string>
     <string name="signature_picture_not_saved">Kuvaa ei voitu tallentaa tässä puhelimessa.</string>
+    <string name="inbox_categories">Saapuneiden luokat</string>
+    <string name="inbox_categories_footnote">Luokat (Ihmiset, Ilmoitukset, Uutiskirjeet) tai Tärkeät ja Muut.</string>
+    <string name="categories_style">Luokat</string>
+    <string name="categories_important_other">Tärkeät ja muut</string>
+    <string name="sort_on_gmail">Lajittele myös Gmailissa</string>
+    <string name="sort_on_gmail_footnote">Siirtää automaattiset viestit pois Ensisijainen-luokasta myös itse Gmailissa ja antaa valita, minne lähettäjän viestit menevät.</string>
+    <string name="sort_on_gmail_question">Lajittele myös Gmailissa?</string>
+    <string name="sort_on_gmail_explained">Nimbra siirtää automaattiset viestit pois Ensisijaisesta itse Gmailissa, joten ne siirtyvät kaikilla laitteillasi. Asetuksen poistaminen myöhemmin ei palauta niitä.</string>
+    <string name="important_only">Ilmoita vain tärkeästä postista</string>
+    <string name="important_only_categories">Vain Ihmiset ja Ilmoitukset.</string>
+    <string name="important_only_important">Vain Tärkeät.</string>
+    <string name="group_conversations">Ryhmittele viestit keskusteluiksi</string>
+    <string name="group_conversations_footnote">Vastaukset ovat yhdessä samalla rivillä. Pois päältä lista näyttää jokaisen viestin erikseen. Luettelot ja haku tarvitsevat silloin yhteyden.</string>
+    <string name="show_attachments">Näytä liitteet</string>
+    <string name="attachments_below">Viestin alla</string>
+    <string name="attachments_above">Viestin yllä</string>
 </resources>

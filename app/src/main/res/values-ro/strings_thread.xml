@@ -147,4 +147,10 @@
     <string name="link_copied">Link copiat</string>
     <string name="link_not_found">Nimbra nu a găsit acest e-mail în conturile dvs.</string>
     <string name="link_not_understood">Nimbra nu poate deschide acest link.</string>
+    <string name="more_files">Încă %1$s</string>
+    <plurals name="more_files_label">
+        <item quantity="one">Arată încă %d atașament</item>
+        <item quantity="few">Arată încă %d atașamente</item>
+        <item quantity="other">Arată încă %d de atașamente</item>
+    </plurals>
 </resources>

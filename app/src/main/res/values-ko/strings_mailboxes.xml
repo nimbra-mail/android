@@ -52,4 +52,10 @@
     <plurals name="row_more_people">
         <item quantity="other">%1$s 외 %2$d명</item>
     </plurals>
+    <string name="category_people">사람</string>
+    <string name="category_notifications">알림</string>
+    <string name="category_newsletters">뉴스레터</string>
+    <string name="category_other">기타</string>
+    <string name="inbox_categories_of">받은편지함 카테고리 · %1$s</string>
+    <string name="messages_unavailable">이 메일은 휴대전화에 보관되지 않으며, 지금 가져올 수 없었습니다.</string>
 </resources>

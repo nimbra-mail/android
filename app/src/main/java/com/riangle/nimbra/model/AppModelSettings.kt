@@ -12,8 +12,15 @@ import kotlinx.coroutines.launch
 /** Reads the engine's preferences. Disk. Null when they could not be read. */
 internal suspend fun AppModel.loadPreferences(): Preferences? {
     val read = engine(null) { it.preferences() } ?: return null
-    _state.update { it.copy(preferences = read) }
+    keepPreferences(read)
     return read
+}
+
+/** The preferences as the engine has them (with [also]); lists follow when they group otherwise than shown. */
+internal fun AppModel.keepPreferences(read: Preferences, also: (AppState) -> AppState = { it }) {
+    val before = _state.value.preferences
+    _state.update { also(it.copy(preferences = read)) }
+    if (before != null && before.conversations != read.conversations) work.launch { rowsChanged() }
 }
 
 /**
@@ -49,6 +56,7 @@ internal suspend fun AppModel.updatePreference(change: (Preferences) -> Preferen
         // Images in the reader on or off: everywhere at once, no conversation kept otherwise.
         _state.update { it.copy(readerImagesFlipped = emptySet()) }
     }
+    if (changed.conversations != before.conversations) rowsChanged()
     if (changed.notifyAllFolders != before.notifyAllFolders) {
         // Every pushed account's push is made again for the folders it now covers.
         syncPush(renewing = _state.value.accounts.map { it.id }.toSet())

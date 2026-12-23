@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.KnownOpenPgpKey
+import com.riangle.nimbra.core.InboxCategories
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailboxSection
@@ -11,7 +12,6 @@ import com.riangle.nimbra.core.Preferences
 import com.riangle.nimbra.core.ScheduledSend
 import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.Space
-import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.design.ThemeColors
 import com.riangle.nimbra.engine.EngineHost
@@ -62,6 +62,11 @@ data class Listing(
      * be empty (an inbox the device has listed before), before it is brought up to date.
      */
     val isKept: Boolean = false,
+    /**
+     * Its messages, one a row, could not be fetched and none is listed: they are not kept on
+     * the phone (AppModelMessages), so the list says so rather than wait.
+     */
+    val isUnavailable: Boolean = false,
     val isRefreshing: Boolean = false,
     val isLoadingMore: Boolean = false,
 ) {
@@ -96,7 +101,11 @@ data class AppState(
     /** How many times a Space was landed in (`landInSpace`): the tablet's list follows each. */
     val spaceLandings: Int = 0,
     /** The split inbox's category shown; null for the whole Inbox. */
-    val split: SplitCategory? = null,
+    val split: InboxSplit? = null,
+    /** How each account's inbox is divided and which of it notifies, once asked (AppModelCategories). */
+    val categories: Map<String, InboxCategories> = emptyMap(),
+    /** The accounts whose inbox categories were chosen on this phone ([namesAsGmail]). */
+    val chosenCategories: Set<String> = emptySet(),
     val listings: Map<ListingKey, Listing> = emptyMap(),
     /** Each account's mailboxes in order, as the engine lists them. */
     val mailboxes: Map<String, List<MailboxEntry>> = emptyMap(),
@@ -185,6 +194,8 @@ data class AppState(
     val queuedChanges: Map<String, Int> = emptyMap(),
     /** Each account's Send later messages, soonest first. */
     val scheduledSends: Map<String, List<ScheduledSend>> = emptyMap(),
+    /** Send later that was due and cannot be protected as it asks, to say once each (AppModelHeldSends). */
+    val heldSends: List<HeldSend> = emptyList(),
     /** The colors picked in Settings › Appearance › Colors, on the side [appearance] picks. */
     val themeColors: ThemeColors = ThemeColors.Nimbra,
     /** What a swipe on a thread's row does (Settings › Swipe Actions), kept on this phone. */
@@ -261,7 +272,7 @@ data class AppState(
         get() = if (isInboxMerged) spaceAccounts.any { hasSplitInbox(it.id) } else hasSplitInbox(accountId)
 
     /** The mailbox the Inbox tab lists: the category picked, or the whole inbox. */
-    val inboxMailbox: Mailbox get() = if (inboxHasSplit) com.riangle.nimbra.model.inboxMailbox(split) else Mailbox.Inbox
+    val inboxMailbox: Mailbox get() = inboxMailbox(shownSplit)
 
     /** The Inbox tab's listing: every account's (merged), else the account's. */
     val inboxKey: ListingKey?
@@ -273,9 +284,11 @@ data class AppState(
      * Unread threads in a split inbox category of the account shown, or (null) in its whole
      * inbox. Merged, every account's together.
      */
-    fun unreadCount(category: SplitCategory?): Int {
+    fun unreadCount(category: InboxSplit?): Int {
         val labels = category?.labelIds ?: listOf("INBOX")
-        val shown = if (isInboxMerged) spaceAccounts.map { it.id } else listOfNotNull(accountId)
+        val shown = (if (isInboxMerged) spaceAccounts.map { it.id } else listOfNotNull(accountId))
+            // An account with no categories is in none, whatever was counted before.
+            .filter { category == null || hasSplitInbox(it) }
         return shown.sumOf { id -> labels.sumOf { unread[id]?.get(it) ?: 0 } }
     }
 
@@ -321,6 +334,7 @@ class AppModel(
             inboxType = device.settings.inboxType,
             zeroLook = device.settings.zeroLook,
             accountColors = device.settings.accountColors,
+            chosenCategories = device.settings.chosenCategories,
             settings = SettingsState(usageCounts = device.settings.usageCounts),
         ),
     )
@@ -448,6 +462,13 @@ class AppModel(
      * never shows in another. Read and written on the main thread.
      */
     internal var spaceGeneration = 0
+    /**
+     * Bumped when lists go from conversations to one row per message or back (`rowsChanged`):
+     * a load started before keeps nothing it brings. Read and written on the main thread.
+     */
+    internal var rowsGeneration = 0
+    /** Where each account's next page starts in an every-account list of messages (AppModelMessages). Main thread. */
+    internal val everyMessagesNext = mutableMapOf<Mailbox, Map<String, String>>()
 
     /**
      * A sign-in whose page is out: the provider, the engine's request, the scheme its answer
@@ -482,6 +503,8 @@ class AppModel(
             val place = restoreAccount()
             reloadAccounts()
             restoreSplit(place)
+            // How the lists read (conversations, or one row per message) before the first is listed.
+            loadPreferences()
             val signedIn = _state.value.allAccounts.isNotEmpty()
             _state.update { it.copy(phase = if (signedIn) Phase.SignedIn else Phase.Welcome) }
             // Gmail's Send mail as addresses and JMAP identities, for From, while the inbox comes up.

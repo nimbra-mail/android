@@ -17,19 +17,20 @@ import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.model.AppState
-import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.model.LabelRequest
 import com.riangle.nimbra.model.RelatedMail
-import com.riangle.nimbra.model.isOwnAddress
-import com.riangle.nimbra.model.relatedPerson
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.gmailUrl
 import com.riangle.nimbra.model.hasLabels
 import com.riangle.nimbra.model.isInboxLike
+import com.riangle.nimbra.model.isOwnAddress
+import com.riangle.nimbra.model.relatedPerson
 import com.riangle.nimbra.model.restoringAction
+import com.riangle.nimbra.model.sortsSender
 
 /**
  * What a row's long-press menu does in the Inbox and a mailbox's list (iOS: ThreadRowMenu),
@@ -50,6 +51,8 @@ class ThreadRowActions(
     val findRelated: (RelatedMail, ThreadKey, String?) -> Unit,
     /** Copy Nimbra link: to the thread's latest message. */
     val copyLink: (ThreadKey) -> Unit,
+    /** Always show in…: the category the sender's mail goes to. */
+    val sortSender: (ThreadKey) -> Unit,
     val openInGmail: (String) -> Unit,
 )
 
@@ -72,7 +75,7 @@ data class RowMenuItem(
 /**
  * A row's menu in [mailbox], as the Mac's row actions (desktop's `menus.rs`): Mark as read or
  * unread, Star or Remove star, Mark done (an inbox) or Move to inbox (Done, Spam, Trash),
- * Label… (accounts with labels) and Move to…; then Move to trash (Delete forever in Trash) and
+ * Label… (accounts with labels), Move to… and Always show in… (where Nimbra sorts the inbox); then Move to trash (Delete forever in Trash) and
  * Report spam (not in Spam or Trash); then Find related (mail from the other person, all mail
  * with them, mail with the subject: each one the thread has what it needs for); then Copy
  * Nimbra link, and Open in Gmail for a Gmail account's thread. Where the list can select, Select comes first, picking
@@ -103,6 +106,7 @@ fun rowMenuItems(
         add(RowMenuItem(R.string.row_label, 0) { actions.label(LabelRequest(key, LabelRequest.Mode.Label)) })
     }
     add(RowMenuItem(R.string.row_move_to, 0) { actions.label(LabelRequest(key, LabelRequest.Mode.Move)) })
+    if (state.sortsSender(key)) add(RowMenuItem(R.string.always_show_in, 0) { actions.sortSender(key) })
     if (mailbox == Mailbox.Trash) {
         add(RowMenuItem(R.string.delete_forever, 1, destructive = true) { actions.deleteForever(key) })
     } else {

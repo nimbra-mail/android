@@ -49,6 +49,13 @@ class ComposeEngine(val base: FakeEngine, private val now: () -> Long) : MailEng
     var sentCopy: SentCopy? = null
     /** What `fileSentCopies` answers for an account, once; none kept after. */
     val keptCopies = mutableMapOf<String, SentCopy>()
+    /** Runs once, while the next `sendDueWithReport` is out, before anything is sent. */
+    var whileSendingDue: (() -> Unit)? = null
+    /** Runs once, while the next `draft` is being read. */
+    var whileReadingDraft: (() -> Unit)? = null
+    /** `sendDueWithReport` sends what is listed and due, as the engine does once it can; the drafts that went. */
+    var sendsDue = false
+    val sentDue = mutableListOf<String>()
     private val failing = mutableMapOf<String, NimbraException>()
 
     /** The next call to [method] throws [error]. */
@@ -89,6 +96,7 @@ class ComposeEngine(val base: FakeEngine, private val now: () -> Long) : MailEng
 
     override fun draft(accountId: String, draftId: String): DraftMessage {
         record("draftByID $draftId", "draft")
+        whileReadingDraft?.let { whileReadingDraft = null; it() }
         return draft ?: throw NimbraException.NotFound()
     }
 
@@ -147,6 +155,12 @@ class ComposeEngine(val base: FakeEngine, private val now: () -> Long) : MailEng
 
     override fun sendDueWithReport(accountId: String): List<ScheduledReport> {
         record("sendDue $accountId", "sendDue")
+        val listed = scheduled.filter { it.atMs <= now() }
+        whileSendingDue?.let { whileSendingDue = null; it() }
+        if (sendsDue) {
+            sentDue += listed.map { it.draftId }
+            scheduled -= listed.toSet()
+        }
         return dueReports.toList().also { dueReports.clear() }
     }
 

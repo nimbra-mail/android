@@ -53,4 +53,10 @@
         <item quantity="one">%1$s en %2$d ander</item>
         <item quantity="other">%1$s en %2$d anderen</item>
     </plurals>
+    <string name="category_people">Personen</string>
+    <string name="category_notifications">Meldingen</string>
+    <string name="category_newsletters">Nieuwsbrieven</string>
+    <string name="category_other">Overig</string>
+    <string name="inbox_categories_of">INBOXCATEGORIEËN · %1$s</string>
+    <string name="messages_unavailable">Deze e-mails worden niet op de telefoon bewaard en Nimbra kon ze nu niet ophalen.</string>
 </resources>

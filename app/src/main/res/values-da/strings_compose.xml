@@ -106,4 +106,7 @@
     <string name="draft_deleted_elsewhere">Denne kladde blev slettet fra en anden enhed. Skriv videre for at gemme den som en ny kladde.</string>
     <string name="draft_sent_elsewhere">Denne besked er allerede sendt fra en anden enhed. Skriv videre for at gemme dine ændringer som en ny kladde.</string>
     <string name="protection_not_for_address">Nøglen eller certifikatet på denne telefon er ikke til %1$s, så beskeden blev ikke sendt.</string>
+    <string name="held_send_title">En planlagt besked blev ikke sendt</string>
+    <string name="held_send_body">Åbn Nimbra for at se hvorfor.</string>
+    <string name="held_send_unreadable">Nimbra kan ikke læse kladden på denne telefon.</string>
 </resources>

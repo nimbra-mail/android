@@ -69,8 +69,6 @@ private suspend fun AppModel.openLinked(key: ThreadKey) {
  */
 suspend fun AppModel.messageLink(key: ThreadKey): String? {
     val messages = _state.value.opened[key]?.messages?.takeIf { it.isNotEmpty() }
-        ?: engine(key.accountId, report = true) { engine ->
-            (engine.cachedThread(key.accountId, key.threadId) ?: engine.readThread(key.accountId, key.threadId)).messages
-        }
+        ?: engine(key.accountId, report = true) { it.threadOf(key).messages }
     return messages?.asReversed()?.firstNotNullOfOrNull { functions.messageLink(it.messageId) }
 }

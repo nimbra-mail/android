@@ -65,6 +65,7 @@ internal suspend fun AppModel.reloadAccounts() {
     if (rescoped.isNotEmpty()) everyListingsRescoped(rescoped)
     for (account in accounts) {
         loadMailboxes(account.id)
+        loadCategories(account.id)
         loadCachedCounts(account.id)
     }
 }
@@ -115,9 +116,12 @@ internal suspend fun AppModel.removeAccountNow(id: String) {
     photosAsked -= id
     putAwayAccount(id)
     device.settings.setAttachesOwnKey(id, false)
+    device.settings.chosenCategories -= id
     _state.update { state ->
         state.copy(
             accountKeys = state.accountKeys - id,
+            categories = state.categories - id,
+            chosenCategories = state.chosenCategories - id,
             keysRefused = state.keysRefused - id,
             accountPictures = state.accountPictures.copy(
                 photos = state.accountPictures.photos - id,
@@ -128,6 +132,7 @@ internal suspend fun AppModel.removeAccountNow(id: String) {
     }
     // Its notification cursor and switch go too.
     upkeep.store.forget(id)
+    forgetHeldSends(id)
     forgetFirstSync(id)
     reloadAccounts()
     if (_state.value.allAccounts.isEmpty()) {

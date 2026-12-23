@@ -81,6 +81,7 @@ import com.riangle.nimbra.design.engineColor
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.features.labels.LabelsSheet
+import com.riangle.nimbra.features.mailboxes.SenderCategoryDialog
 import com.riangle.nimbra.features.mailboxes.icon
 import com.riangle.nimbra.features.mailboxes.title
 import com.riangle.nimbra.features.snooze.SnoozeSheet
@@ -123,6 +124,7 @@ import com.riangle.nimbra.model.isOwnAddress
 import com.riangle.nimbra.model.keepUnread
 import com.riangle.nimbra.model.labelColor
 import com.riangle.nimbra.model.labelNames
+import com.riangle.nimbra.model.loadCategories
 import com.riangle.nimbra.model.loadKeys
 import com.riangle.nimbra.model.loadMessages
 import com.riangle.nimbra.model.loadsImages
@@ -147,6 +149,7 @@ import com.riangle.nimbra.model.shownFrom
 import com.riangle.nimbra.model.shownSubject
 import com.riangle.nimbra.model.showsOriginal
 import com.riangle.nimbra.model.snooze
+import com.riangle.nimbra.model.sortsSender
 import com.riangle.nimbra.model.startAnswer
 import com.riangle.nimbra.model.startUnsubscribe
 import com.riangle.nimbra.model.switchView
@@ -209,6 +212,8 @@ fun ThreadScreen(
     var revealedMiddle by remember { mutableStateOf(false) }
     var downloading by remember { mutableStateOf(setOf<String>()) }
     var labelling by remember { mutableStateOf<LabelRequest?>(null) }
+    var sortingSender by remember { mutableStateOf(false) }
+    LaunchedEffect(key.accountId) { if (key.accountId !in state.categories) model.loadCategories(key.accountId) }
     // A calendar invitation's event, shown before it goes to the calendar app.
     var adding by remember { mutableStateOf<PendingInvite?>(null) }
 
@@ -270,6 +275,7 @@ fun ThreadScreen(
                     trash = { scope.launch { model.trash(key) } },
                     reportSpam = { scope.launch { model.reportSpam(key) } },
                     label = { labelling = LabelRequest(key, it) },
+                    sortSender = { sortingSender = true },
                 )
             }
             if (column != null) {
@@ -415,6 +421,7 @@ fun ThreadScreen(
             dismiss = { deleting = false },
         )
     }
+    if (sortingSender) SenderCategoryDialog(model, key) { sortingSender = false }
     labelling?.let { request ->
         LabelsSheet(
             model = model,
@@ -486,6 +493,7 @@ private fun More(
     trash: () -> Unit,
     reportSpam: () -> Unit,
     label: (LabelRequest.Mode) -> Unit,
+    sortSender: () -> Unit,
 ) {
     val colors = NimbraTheme.colors
     val scope = rememberCoroutineScope()
@@ -515,6 +523,7 @@ private fun More(
         item(R.string.label_action, NimbraIcon.Tag) { label(LabelRequest.Mode.Label) }
     }
     item(R.string.move_to, NimbraIcon.Folder) { label(LabelRequest.Mode.Move) }
+    if (state.sortsSender(key)) item(R.string.always_show_in, NimbraIcon.Inbox, run = sortSender)
     val starred = state.thread(key)?.starred == true
     item(if (starred) R.string.remove_star else R.string.star, NimbraIcon.Star) { scope.launch { model.toggleStar(key) } }
     HorizontalDivider(color = colors.borderSubtle)
@@ -691,6 +700,7 @@ private fun Messages(
                             readerShowsImages = state.readerImagesShown(key),
                             readerLoadsImages = state.readerLoadsImages(message, key, functions),
                             readerImagesSetting = state.readingOptions.readerImages,
+                            attachmentsAbove = state.readingOptions.attachmentsAbove,
                         ),
                         actions = actions,
                         downloading = downloading,

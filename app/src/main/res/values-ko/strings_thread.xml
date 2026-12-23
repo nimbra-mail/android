@@ -129,4 +129,8 @@
     <string name="link_copied">링크를 복사했습니다</string>
     <string name="link_not_found">계정에서 해당 이메일을 찾지 못했습니다.</string>
     <string name="link_not_understood">Nimbra에서 이 링크를 열 수 없습니다.</string>
+    <string name="more_files">+%1$s개 더</string>
+    <plurals name="more_files_label">
+        <item quantity="other">첨부파일 %d개 더 보기</item>
+    </plurals>
 </resources>

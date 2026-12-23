@@ -1,8 +1,6 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.Account
-import com.riangle.nimbra.core.Mailbox
-import com.riangle.nimbra.core.SplitCategory
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -33,30 +31,6 @@ val Account.domain: String get() = email.substringAfterLast('@')
 val Account.ownerName: String
     get() = email.substringBefore('@').split('.', '-', '_').filter { it.isNotEmpty() }
         .joinToString(" ") { word -> word.lowercase().replaceFirstChar { it.titlecase() } }
-
-/** The Split Inbox's categories. The engine still names Social, but lists its mail (and Forums') in Updates. */
-val SPLIT_CATEGORIES = listOf(SplitCategory.PRIMARY, SplitCategory.UPDATES, SplitCategory.PROMOTIONS)
-
-/** Gmail's label for the category, which also names it where the place is kept. */
-val SplitCategory.labelId: String
-    get() = when (this) {
-        SplitCategory.PRIMARY -> "CATEGORY_PERSONAL"
-        SplitCategory.UPDATES, SplitCategory.SOCIAL -> "CATEGORY_UPDATES"
-        SplitCategory.PROMOTIONS -> "CATEGORY_PROMOTIONS"
-    }
-
-/** Gmail's labels in the category, whose unread counts together are the chip's. */
-val SplitCategory.labelIds: List<String>
-    get() = when (this) {
-        SplitCategory.UPDATES, SplitCategory.SOCIAL -> listOf(labelId, "CATEGORY_FORUMS", "CATEGORY_SOCIAL")
-        else -> listOf(labelId)
-    }
-
-/** The category a kept place names; null for one that is no longer one (Social): the whole inbox. */
-fun splitCategory(labelId: String): SplitCategory? = SPLIT_CATEGORIES.firstOrNull { it.labelId == labelId }
-
-/** The inbox, or one of its categories. */
-fun inboxMailbox(split: SplitCategory?): Mailbox = split?.let { Mailbox.Split(it) } ?: Mailbox.Inbox
 
 /** How a date reads in the app's lists and threads, as the iOS app's `MailDate`. */
 object MailDate {

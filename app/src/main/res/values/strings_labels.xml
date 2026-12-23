@@ -68,4 +68,10 @@
     <string name="label_deleted">Label deleted. The mail it was on is still there.</string>
     <string name="folder_deleted">Folder deleted. The mail it was on is still there.</string>
     <string name="undo">Undo</string>
+    <!-- A sender's mail in one category for good: the menu, then the toasts. %1$s: the sender, %2$s: the category -->
+    <string name="always_show_in">Always show in…</string>
+    <string name="category_automatic">Automatic</string>
+    <string name="sender_sorted">Mail from %1$s now goes to %2$s.</string>
+    <string name="sender_sorted_gmail">Nimbra will ask Gmail to keep mail from %1$s in %2$s.</string>
+    <string name="sender_sorted_automatic">Nimbra sorts mail from %1$s by itself again.</string>
 </resources>

@@ -1,6 +1,8 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.CatchUpResult
+import com.riangle.nimbra.core.CategoryStyle
+import com.riangle.nimbra.core.InboxCategory
 import com.riangle.nimbra.core.MovedToDrafts
 import com.riangle.nimbra.core.SentCopy
 import java.util.concurrent.atomic.AtomicLong
@@ -36,6 +38,8 @@ data class Toast(
 
     /** What the toast tells. */
     sealed interface What {
+        /** "Always show in…": [name]'s mail goes to [category] (null: Automatic), which Gmail is only asked to do ([onGmail]). */
+        data class SenderSorted(val name: String, val category: InboxCategory?, val onGmail: Boolean, val style: CategoryStyle?) : What
         data object MarkedDone : What
         data object MovedToTrash : What
         /** Reported as spam (Undo: Not spam). */

@@ -12,6 +12,7 @@ import com.riangle.nimbra.core.SentCopy
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.ToastView
+import com.riangle.nimbra.features.mailboxes.title
 import com.riangle.nimbra.features.selection.bulkRunning
 import com.riangle.nimbra.features.selection.bulkSummary
 import com.riangle.nimbra.features.selection.deletedManyForever
@@ -30,6 +31,10 @@ import java.time.format.FormatStyle
 @Composable
 fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, onCancel: () -> Unit = {}) {
     val (icon, text) = when (val what = toast.what) {
+        is Toast.What.SenderSorted -> NimbraIcon.Inbox to when (val category = what.category) {
+            null -> stringResource(R.string.sender_sorted_automatic, what.name)
+            else -> stringResource(if (what.onGmail) R.string.sender_sorted_gmail else R.string.sender_sorted, what.name, stringResource(category.title(what.style)))
+        }
         is Toast.What.LabelCreated -> NimbraIcon.Tag to stringResource(R.string.label_created, what.name)
         is Toast.What.MovedToLabel -> NimbraIcon.Folder to stringResource(R.string.moved_to_label, what.name)
         is Toast.What.AccountTurnedOff -> NimbraIcon.Power to stringResource(R.string.account_turned_off, what.email)

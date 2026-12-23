@@ -44,6 +44,8 @@ import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.AccountSecurity
+import com.riangle.nimbra.core.CategoryStyle
+import com.riangle.nimbra.core.InboxCategories
 import com.riangle.nimbra.core.SecurityScheme
 import com.riangle.nimbra.core.SignatureInfo
 import com.riangle.nimbra.design.AccountAvatar
@@ -56,6 +58,7 @@ import com.riangle.nimbra.design.GroupFootnote
 import com.riangle.nimbra.design.ListRow
 import com.riangle.nimbra.design.ListRowChevron
 import com.riangle.nimbra.design.ListRowValue
+import com.riangle.nimbra.design.MenuRow
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
@@ -71,18 +74,22 @@ import com.riangle.nimbra.model.clearAccountMailConfirmed
 import com.riangle.nimbra.model.displayName
 import com.riangle.nimbra.model.domain
 import com.riangle.nimbra.model.keepAccountNickname
+import com.riangle.nimbra.model.loadCategories
 import com.riangle.nimbra.model.loadKeys
 import com.riangle.nimbra.model.loadSignatures
+import com.riangle.nimbra.model.notifyImportantOnly
 import com.riangle.nimbra.model.ownerName
 import com.riangle.nimbra.model.palette
 import com.riangle.nimbra.model.pickAccountColor
 import com.riangle.nimbra.model.pickAvatarColor
+import com.riangle.nimbra.model.pickCategoryStyle
 import com.riangle.nimbra.model.pictureUnopened
 import com.riangle.nimbra.model.removeAccountInSettings
 import com.riangle.nimbra.model.removeAccountPicture
 import com.riangle.nimbra.model.setNotifies
 import com.riangle.nimbra.model.showStorage
 import com.riangle.nimbra.model.signIn
+import com.riangle.nimbra.model.sortOnGmail
 import com.riangle.nimbra.model.turnOffAccount
 import com.riangle.nimbra.model.turnOnAccount
 import kotlinx.coroutines.Dispatchers
@@ -160,6 +167,7 @@ fun AccountSettingsScreen(model: AppModel, state: AppState, accountId: String, o
                     ListRowChevron()
                 }
             }
+            CategoriesGroup(model, account, state.categories[accountId])
             MailGroup(model, account, state.accountKeys[accountId]?.security, open)
         }
         when {
@@ -401,6 +409,64 @@ private fun MailGroup(model: AppModel, account: Account, security: AccountSecuri
             }
         }
     }
+}
+
+/**
+ * How the account's inbox is divided: off, categories, or Important and Other; which of it
+ * notifies; and for Gmail, whether Nimbra also moves mail in Gmail itself, asked first with
+ * what it does there.
+ */
+@Composable
+private fun CategoriesGroup(model: AppModel, account: Account, categories: InboxCategories?) {
+    LaunchedEffect(account.id) { model.loadCategories(account.id) }
+    if (categories == null) return
+    val style = categories.style
+    val divided = style != CategoryStyle.OFF
+    val sortsOnGmail = divided && account.kind == AccountKind.GMAIL
+    var asksGmail by rememberSaveable { mutableStateOf(false) }
+    if (asksGmail) {
+        AskDialog(
+            stringResource(R.string.sort_on_gmail_question),
+            stringResource(R.string.sort_on_gmail_explained),
+            confirm = stringResource(R.string.continue_word),
+            makes = true,
+            onDismiss = { asksGmail = false },
+        ) { model.sortOnGmail(account.id, true) }
+    }
+    GroupCard {
+        MenuRow(
+            stringResource(R.string.inbox_categories),
+            selection = style,
+            options = listOf(
+                CategoryStyle.OFF to stringResource(R.string.setting_off),
+                CategoryStyle.CATEGORIES to stringResource(R.string.categories_style),
+                CategoryStyle.IMPORTANT_OTHER to stringResource(R.string.categories_important_other),
+            ),
+            onSelect = { model.pickCategoryStyle(account.id, it) },
+            icon = NimbraIcon.Inbox,
+            divider = false,
+        )
+        if (divided) {
+            ToggleRow(stringResource(R.string.important_only), categories.importantOnly, { model.notifyImportantOnly(account.id, it) }, icon = NimbraIcon.Bell)
+        }
+        if (sortsOnGmail) {
+            ToggleRow(
+                stringResource(R.string.sort_on_gmail), categories.sortOnGmail,
+                { on -> if (on) asksGmail = true else model.sortOnGmail(account.id, false) }, icon = NimbraIcon.Sort,
+            )
+        }
+    }
+    GroupFootnote(
+        listOfNotNull(
+            stringResource(R.string.inbox_categories_footnote),
+            when (style) {
+                CategoryStyle.OFF -> null
+                CategoryStyle.CATEGORIES -> stringResource(R.string.important_only) + ": " + stringResource(R.string.important_only_categories)
+                CategoryStyle.IMPORTANT_OTHER -> stringResource(R.string.important_only) + ": " + stringResource(R.string.important_only_important)
+            },
+            if (sortsOnGmail) stringResource(R.string.sort_on_gmail) + ": " + stringResource(R.string.sort_on_gmail_footnote) else null,
+        ).joinToString("\n"),
+    )
 }
 
 /** The account's signatures, the default marked, then New signature. */

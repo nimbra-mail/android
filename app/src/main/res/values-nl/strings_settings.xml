@@ -258,4 +258,20 @@
     <string name="signature_picture_not_picture">Nimbra kan dat bestand niet gebruiken. Kies een PNG-, JPEG-, GIF- of WebP-afbeelding.</string>
     <string name="signature_picture_too_detailed">Die afbeelding is te gedetailleerd voor een handtekening. Een eenvoudiger logo werkt het best.</string>
     <string name="signature_picture_not_saved">De afbeelding kon niet op deze telefoon worden bewaard.</string>
+    <string name="inbox_categories">Inboxcategorieën</string>
+    <string name="inbox_categories_footnote">Categorieën (Personen, Meldingen, Nieuwsbrieven) of Belangrijk en Overig.</string>
+    <string name="categories_style">Categorieën</string>
+    <string name="categories_important_other">Belangrijk en overig</string>
+    <string name="sort_on_gmail">Ook in Gmail sorteren</string>
+    <string name="sort_on_gmail_footnote">Verplaatst automatische e-mails ook in Gmail zelf uit Primair en laat je kiezen waar de e-mail van een afzender komt.</string>
+    <string name="sort_on_gmail_question">Ook in Gmail sorteren?</string>
+    <string name="sort_on_gmail_explained">Nimbra verplaatst automatische e-mail in Gmail zelf uit Primair, dus op al je apparaten. Als je dit later uitzet, wordt die niet teruggezet.</string>
+    <string name="important_only">Alleen melden bij belangrijke mail</string>
+    <string name="important_only_categories">Alleen Personen en Meldingen.</string>
+    <string name="important_only_important">Alleen Belangrijk.</string>
+    <string name="group_conversations">Berichten groeperen in gesprekken</string>
+    <string name="group_conversations_footnote">Antwoorden staan samen op één rij. Uit, toont de lijst elke e-mail apart. Lijsten en zoeken hebben dan een verbinding nodig.</string>
+    <string name="show_attachments">Bijlagen tonen</string>
+    <string name="attachments_below">Onder het bericht</string>
+    <string name="attachments_above">Boven het bericht</string>
 </resources>

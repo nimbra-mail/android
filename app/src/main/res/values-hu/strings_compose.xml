@@ -106,4 +106,7 @@
     <string name="draft_deleted_elsewhere">Ezt a piszkozatot egy másik eszközről törölték. Írjon tovább, hogy új piszkozatként mentse.</string>
     <string name="draft_sent_elsewhere">Ezt az üzenetet már elküldték egy másik eszközről. Írjon tovább, hogy a módosításait új piszkozatként mentse.</string>
     <string name="protection_not_for_address">Az ezen a telefonon lévő kulcs vagy tanúsítvány nem ehhez a címhez tartozik: %1$s, ezért az üzenet nem lett elküldve.</string>
+    <string name="held_send_title">Egy ütemezett üzenet nem lett elküldve</string>
+    <string name="held_send_body">Nyisd meg a Nimbrát az okért.</string>
+    <string name="held_send_unreadable">A Nimbra nem tudja elolvasni a piszkozatát ezen a telefonon.</string>
 </resources>

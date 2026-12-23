@@ -259,4 +259,20 @@
     <string name="signature_picture_not_picture">Nimbra ne peut pas utiliser ce fichier. Choisissez une image PNG, JPEG, GIF ou WebP.</string>
     <string name="signature_picture_too_detailed">Cette image est trop détaillée pour une signature. Un logo plus simple convient mieux.</string>
     <string name="signature_picture_not_saved">L’image n’a pas pu être enregistrée sur votre téléphone.</string>
+    <string name="inbox_categories">Catégories de la boîte de réception</string>
+    <string name="inbox_categories_footnote">Catégories (Personnes, Notifications, Newsletters) ou Important et Autres.</string>
+    <string name="categories_style">Catégories</string>
+    <string name="categories_important_other">Important et autres</string>
+    <string name="sort_on_gmail">Trier aussi dans Gmail</string>
+    <string name="sort_on_gmail_footnote">Déplace les e-mails automatiques hors de Principale dans Gmail même, et vous laisse choisir où vont les e-mails d’un expéditeur.</string>
+    <string name="sort_on_gmail_question">Trier aussi dans Gmail ?</string>
+    <string name="sort_on_gmail_explained">Nimbra déplacera les e-mails automatiques hors de Principale dans Gmail même, donc sur tous vos appareils. Désactiver ce réglage plus tard ne les ramène pas.</string>
+    <string name="important_only">Notifier seulement le courrier important</string>
+    <string name="important_only_categories">Seulement Personnes et Notifications.</string>
+    <string name="important_only_important">Seulement Important.</string>
+    <string name="group_conversations">Regrouper les messages en conversations</string>
+    <string name="group_conversations_footnote">Les réponses sont réunies sur une seule ligne. Désactivé, la liste affiche chaque e-mail séparément. Les listes et la recherche ont alors besoin d’une connexion.</string>
+    <string name="show_attachments">Afficher les pièces jointes</string>
+    <string name="attachments_below">Sous le message</string>
+    <string name="attachments_above">Au-dessus du message</string>
 </resources>

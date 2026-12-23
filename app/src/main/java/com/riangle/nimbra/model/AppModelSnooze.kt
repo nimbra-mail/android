@@ -44,6 +44,8 @@ suspend fun AppModel.snooze(key: ThreadKey, untilMs: Long, onlyIfNoReply: Boolea
     loadSnoozes(key.accountId)
     // Out of the inbox until it comes back: its notification goes too.
     withdrawNotifications(setOf(key))
+    // One message's row puts its whole conversation away: its other rows go too.
+    relistMessagesAfter(key)
     shown ?: return null
     val undo = SnoozeUndo(key, shown, untilMs, onlyIfNoReply, places)
     // Longer with TalkBack on, so there is time to reach Undo.
@@ -74,6 +76,7 @@ private suspend fun AppModel.unsnooze(key: ThreadKey, undo: SnoozeUndo?) {
         }
     }
     loadSnoozes(key.accountId)
+    if (undo != null) relistMessagesAfter(key)
     val inbox = _state.value.inboxKey
     if (undo == null && inbox != null && (inbox.isEveryAccount || inbox.accountId == key.accountId)) refreshListing(inbox)
 }

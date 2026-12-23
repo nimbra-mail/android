@@ -1,5 +1,6 @@
 package com.riangle.nimbra.features.inbox
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -13,24 +14,27 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
-import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.design.ChipLabel
 import com.riangle.nimbra.model.AppState
-import com.riangle.nimbra.model.splitCategories
+import com.riangle.nimbra.model.InboxSplit
+import com.riangle.nimbra.model.inboxSplits
+import com.riangle.nimbra.model.namesAsGmail
+import com.riangle.nimbra.model.shownSplit
 
-/** The split inbox's chips: Inbox (all of it) first, then Gmail's categories with their unread counts. */
+/** The inbox's chips: Inbox (all of it) first, then its categories with their unread counts. */
 @Composable
-fun SplitChips(state: AppState, onSplit: (SplitCategory?) -> Unit, modifier: Modifier = Modifier) {
-    val chips = listOf<SplitCategory?>(null) + state.account?.let { state.splitCategories(it.id) }.orEmpty()
+fun SplitChips(state: AppState, onSplit: (InboxSplit?) -> Unit, modifier: Modifier = Modifier) {
+    val chips = listOf<InboxSplit?>(null) + state.inboxSplits
+    val asGmail = state.namesAsGmail(state.accountId.takeUnless { state.isInboxMerged })
     LazyRow(
         contentPadding = PaddingValues(horizontal = 20.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = modifier,
     ) {
         items(chips) { category ->
-            val isSelected = category == state.split
+            val isSelected = category == state.shownSplit
             ChipLabel(
-                title = stringResource(category.title()),
+                title = stringResource(category.title(asGmail)),
                 isSelected = isSelected,
                 count = state.unreadCount(category),
                 modifier = Modifier
@@ -41,10 +45,13 @@ fun SplitChips(state: AppState, onSplit: (SplitCategory?) -> Unit, modifier: Mod
     }
 }
 
-/** The whole Inbox (null) or a category's name. */
-fun SplitCategory?.title(): Int = when (this) {
+/** The whole Inbox (null) or a category's name; [asGmail]: as Gmail names its own ([namesAsGmail]). */
+@StringRes
+fun InboxSplit?.title(asGmail: Boolean): Int = when (this) {
     null -> R.string.inbox
-    SplitCategory.PRIMARY -> R.string.split_primary
-    SplitCategory.UPDATES, SplitCategory.SOCIAL -> R.string.split_updates
-    SplitCategory.PROMOTIONS -> R.string.split_promotions
+    InboxSplit.IMPORTANT -> R.string.mailbox_important
+    InboxSplit.PRIMARY -> if (asGmail) R.string.split_primary else R.string.category_people
+    InboxSplit.UPDATES -> if (asGmail) R.string.split_updates else R.string.category_notifications
+    InboxSplit.PROMOTIONS -> if (asGmail) R.string.split_promotions else R.string.category_newsletters
+    InboxSplit.OTHER -> R.string.category_other
 }

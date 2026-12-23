@@ -55,4 +55,10 @@
         <item quantity="many">%1$s i %2$d innych osób</item>
         <item quantity="other">%1$s i %2$d innej osoby</item>
     </plurals>
+    <string name="category_people">Osoby</string>
+    <string name="category_notifications">Powiadomienia</string>
+    <string name="category_newsletters">Newslettery</string>
+    <string name="category_other">Inne</string>
+    <string name="inbox_categories_of">KATEGORIE ODEBRANYCH · %1$s</string>
+    <string name="messages_unavailable">Te wiadomości nie są przechowywane w telefonie, a Nimbra nie mogło ich teraz pobrać.</string>
 </resources>

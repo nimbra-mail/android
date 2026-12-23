@@ -113,4 +113,7 @@
     <string name="draft_deleted_elsewhere">Este borrador se eliminó desde otro dispositivo. Sigue escribiendo para guardarlo como un borrador nuevo.</string>
     <string name="draft_sent_elsewhere">Este mensaje ya se envió desde otro dispositivo. Sigue escribiendo para guardar tus cambios como un borrador nuevo.</string>
     <string name="protection_not_for_address">La clave o el certificado de este teléfono no es para %1$s, así que el mensaje no se envió.</string>
+    <string name="held_send_title">No se ha enviado un mensaje programado</string>
+    <string name="held_send_body">Abre Nimbra para ver por qué.</string>
+    <string name="held_send_unreadable">Nimbra no puede leer su borrador en este teléfono.</string>
 </resources>

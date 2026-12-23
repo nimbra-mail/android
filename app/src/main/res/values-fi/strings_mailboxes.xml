@@ -53,4 +53,10 @@
         <item quantity="one">%1$s ja %2$d muu</item>
         <item quantity="other">%1$s ja %2$d muuta</item>
     </plurals>
+    <string name="category_people">Ihmiset</string>
+    <string name="category_notifications">Ilmoitukset</string>
+    <string name="category_newsletters">Uutiskirjeet</string>
+    <string name="category_other">Muut</string>
+    <string name="inbox_categories_of">SAAPUNEIDEN LUOKAT · %1$s</string>
+    <string name="messages_unavailable">Näitä viestejä ei säilytetä puhelimessa, eikä Nimbra saanut niitä haettua nyt.</string>
 </resources>

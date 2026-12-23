@@ -59,4 +59,9 @@
     <string name="label_deleted">Etiketten raderades. E-posten som hade den finns kvar.</string>
     <string name="folder_deleted">Mappen raderades. E-posten som låg i den finns kvar.</string>
     <string name="undo">Ångra</string>
+    <string name="always_show_in">Visa alltid i…</string>
+    <string name="category_automatic">Automatiskt</string>
+    <string name="sender_sorted">E-post från %1$s hamnar nu i %2$s.</string>
+    <string name="sender_sorted_gmail">Nimbra ber Gmail att lägga e-post från %1$s i %2$s.</string>
+    <string name="sender_sorted_automatic">Nimbra sorterar åter e-post från %1$s själv.</string>
 </resources>

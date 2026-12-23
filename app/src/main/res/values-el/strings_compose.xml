@@ -106,4 +106,7 @@
     <string name="draft_deleted_elsewhere">Αυτό το πρόχειρο διαγράφηκε από άλλη συσκευή. Συνεχίστε να γράφετε για να το αποθηκεύσετε ως νέο πρόχειρο.</string>
     <string name="draft_sent_elsewhere">Αυτό το μήνυμα έχει ήδη σταλεί από άλλη συσκευή. Συνεχίστε να γράφετε για να αποθηκεύσετε τις αλλαγές σας ως νέο πρόχειρο.</string>
     <string name="protection_not_for_address">Το κλειδί ή πιστοποιητικό σε αυτό το τηλέφωνο δεν είναι για %1$s, οπότε το μήνυμα δεν στάλθηκε.</string>
+    <string name="held_send_title">Ένα προγραμματισμένο μήνυμα δεν στάλθηκε</string>
+    <string name="held_send_body">Ανοίξτε το Nimbra για να δείτε γιατί.</string>
+    <string name="held_send_unreadable">Το Nimbra δεν μπορεί να διαβάσει το πρόχειρό του σε αυτό το τηλέφωνο.</string>
 </resources>

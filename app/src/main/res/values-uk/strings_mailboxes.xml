@@ -55,4 +55,10 @@
         <item quantity="many">%1$s і ще %2$d</item>
         <item quantity="other">%1$s і ще %2$d</item>
     </plurals>
+    <string name="category_people">Люди</string>
+    <string name="category_notifications">Сповіщення</string>
+    <string name="category_newsletters">Розсилки</string>
+    <string name="category_other">Інше</string>
+    <string name="inbox_categories_of">КАТЕГОРІЇ ВХІДНИХ · %1$s</string>
+    <string name="messages_unavailable">Ці листи не зберігаються на телефоні, і Nimbra зараз не змогла їх отримати.</string>
 </resources>

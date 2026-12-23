@@ -98,4 +98,7 @@
     <string name="draft_deleted_elsewhere">此草稿已在另一台设备上删除。继续撰写即可将其存储为新草稿。</string>
     <string name="draft_sent_elsewhere">此邮件已从另一台设备发送。继续撰写即可将你的更改存储为新草稿。</string>
     <string name="protection_not_for_address">这台手机上的密钥或证书不适用于 %1$s，因此邮件未发送。</string>
+    <string name="held_send_title">一封定时邮件未发送</string>
+    <string name="held_send_body">打开 Nimbra 查看原因。</string>
+    <string name="held_send_unreadable">Nimbra 无法在此手机上读取其草稿。</string>
 </resources>

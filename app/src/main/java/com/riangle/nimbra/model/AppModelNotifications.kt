@@ -406,6 +406,7 @@ internal suspend fun AppModel.updateBadge() {
  * (`notifiedThread`).
  */
 fun AppModel.openNotification(id: String, subject: String) {
+    if (NotificationId.heldSendAccount(id) != null) return showHeldSend(id)
     work.launch {
         state.first { it.phase != Phase.Starting }
         answerNotification(id, NotificationResponder.OPEN, subject)

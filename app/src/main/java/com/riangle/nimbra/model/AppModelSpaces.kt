@@ -1,7 +1,6 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.Account
-import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.Space
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -166,7 +165,7 @@ internal fun AppModel.landInSpace(on: String? = null) {
     val members = state.spaceAccounts
     val ids = members.map { it.id }
     val place = state.activeSpace.takeIf { it.isNotEmpty() }?.let { device.settings.spacePlace(it) }
-    val landing: Triple<String?, Boolean, SplitCategory?> = when {
+    val landing: Triple<String?, Boolean, InboxSplit?> = when {
         on != null && on in ids -> Triple(on, false, null)
         place != null && place.accountId in ids && (!place.allInboxes || ids.size > 1) ->
             Triple(place.accountId, place.allInboxes, place.split)
@@ -178,7 +177,7 @@ internal fun AppModel.landInSpace(on: String? = null) {
         it.copy(
             accountId = account,
             showsEveryAccount = every,
-            split = split?.takeIf { _ -> it.hasSplitInbox(account) },
+            split = split?.takeIf { kept -> account != null && kept in it.splits(account) },
             selection = null,
             spaceLandings = it.spaceLandings + 1,
         )

@@ -262,4 +262,20 @@
     <string name="signature_picture_not_picture">Nimbra tento soubor nemůže použít. Vyberte obrázek PNG, JPEG, GIF nebo WebP.</string>
     <string name="signature_picture_too_detailed">Obrázek je na podpis příliš detailní. Nejlépe poslouží jednodušší logo.</string>
     <string name="signature_picture_not_saved">Obrázek se na tomto zařízení nepodařilo uložit.</string>
+    <string name="inbox_categories">Kategorie doručené pošty</string>
+    <string name="inbox_categories_footnote">Kategorie (Lidé, Oznámení, Zpravodaje) nebo Důležité a Ostatní.</string>
+    <string name="categories_style">Kategorie</string>
+    <string name="categories_important_other">Důležité a ostatní</string>
+    <string name="sort_on_gmail">Třídit i v Gmailu</string>
+    <string name="sort_on_gmail_footnote">Přesouvá automatické e-maily z kategorie Primární přímo v Gmailu a umožní vám vybrat, kam patří pošta od odesílatele.</string>
+    <string name="sort_on_gmail_question">Třídit i v Gmailu?</string>
+    <string name="sort_on_gmail_explained">Nimbra bude přesouvat automatickou poštu z kategorie Primární přímo v Gmailu, takže se přesune na všech vašich zařízeních. Pozdější vypnutí ji nevrátí zpět.</string>
+    <string name="important_only">Upozorňovat jen na důležitou poštu</string>
+    <string name="important_only_categories">Jen Lidé a Oznámení.</string>
+    <string name="important_only_important">Jen Důležité.</string>
+    <string name="group_conversations">Seskupovat zprávy do konverzací</string>
+    <string name="group_conversations_footnote">Odpovědi jsou spolu v jednom řádku. Když je vypnuto, seznam ukazuje každý e-mail zvlášť. Seznamy a hledání pak potřebují připojení.</string>
+    <string name="show_attachments">Zobrazit přílohy</string>
+    <string name="attachments_below">Pod zprávou</string>
+    <string name="attachments_above">Nad zprávou</string>
 </resources>

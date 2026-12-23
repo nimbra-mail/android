@@ -9,9 +9,9 @@ import com.riangle.nimbra.core.ThreadRow
 // its kit icon and what it counts, as the Mac's sidebar draws them. Names are resources, in
 // the screens (`features/mailboxes/MailboxTitles.kt`).
 
-/** The inbox or a Split Inbox category: Done takes a thread out of it. */
+/** The inbox or one of its categories: Done takes a thread out of it. */
 val Mailbox.isInboxLike: Boolean
-    get() = this == Mailbox.Inbox || this is Mailbox.Split
+    get() = this == Mailbox.Inbox || InboxSplit.of(this) != null
 
 /**
  * What takes a thread out of this mailbox and back to the inbox, where the Mac's Done does
@@ -32,7 +32,7 @@ val Mailbox.restoringAction: ThreadAction?
 val Mailbox.countedLabels: Pair<List<String>, Boolean>?
     get() = when (this) {
         Mailbox.Inbox -> listOf("INBOX") to true
-        is Mailbox.Split -> category.labelIds to true
+        is Mailbox.Split, Mailbox.Priority, Mailbox.Other -> InboxSplit.of(this)?.let { it.labelIds to true }
         Mailbox.Important -> listOf("IMPORTANT") to true
         // Spam's unread, so a real message caught as spam is seen, as on the Mac.
         Mailbox.Spam -> listOf("SPAM") to true
@@ -49,6 +49,8 @@ val Mailbox.routeId: String
     get() = when (this) {
         Mailbox.Inbox -> "inbox"
         is Mailbox.Split -> "split:" + category.name.lowercase()
+        Mailbox.Priority -> "priority"
+        Mailbox.Other -> "other"
         Mailbox.Starred -> "starred"
         Mailbox.Important -> "important"
         Mailbox.Snoozed -> "snoozed"
@@ -70,7 +72,7 @@ fun mailboxOf(routeId: String): Mailbox? = when {
         SplitCategory.entries.firstOrNull { it.name.lowercase() == routeId.removePrefix("split:") }
             ?.let { Mailbox.Split(if (it == SplitCategory.SOCIAL) SplitCategory.UPDATES else it) }
     else -> listOf(
-        Mailbox.Inbox, Mailbox.Starred, Mailbox.Important, Mailbox.Snoozed, Mailbox.Reminders, Mailbox.Drafts,
+        Mailbox.Inbox, Mailbox.Priority, Mailbox.Other, Mailbox.Starred, Mailbox.Important, Mailbox.Snoozed, Mailbox.Reminders, Mailbox.Drafts,
         Mailbox.Sent, Mailbox.Done, Mailbox.AllMail, Mailbox.Spam, Mailbox.Trash,
     ).firstOrNull { it.routeId == routeId }
 }

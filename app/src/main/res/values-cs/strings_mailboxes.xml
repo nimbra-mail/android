@@ -55,4 +55,10 @@
         <item quantity="many">%1$s a %2$d dalších</item>
         <item quantity="other">%1$s a %2$d dalších</item>
     </plurals>
+    <string name="category_people">Lidé</string>
+    <string name="category_notifications">Oznámení</string>
+    <string name="category_newsletters">Zpravodaje</string>
+    <string name="category_other">Ostatní</string>
+    <string name="inbox_categories_of">KATEGORIE DORUČENÉ POŠTY · %1$s</string>
+    <string name="messages_unavailable">Tyto e-maily v telefonu uložené nejsou a Nimbra je teď nemohla získat.</string>
 </resources>

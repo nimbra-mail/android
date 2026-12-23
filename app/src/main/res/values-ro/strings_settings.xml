@@ -260,4 +260,20 @@
     <string name="signature_picture_not_picture">Nimbra nu poate folosi acest fișier. Alegeți o imagine PNG, JPEG, GIF sau WebP.</string>
     <string name="signature_picture_too_detailed">Imaginea are prea multe detalii pentru o semnătură. Un logo mai simplu funcționează cel mai bine.</string>
     <string name="signature_picture_not_saved">Imaginea nu a putut fi salvată pe acest telefon.</string>
+    <string name="inbox_categories">Categoriile căsuței de intrare</string>
+    <string name="inbox_categories_footnote">Categorii (Persoane, Notificări, Buletine informative) sau Importante și Altele.</string>
+    <string name="categories_style">Categorii</string>
+    <string name="categories_important_other">Importante și altele</string>
+    <string name="sort_on_gmail">Sortează și în Gmail</string>
+    <string name="sort_on_gmail_footnote">Mută mesajele automate din Principale chiar în Gmail și vă lasă să alegeți unde ajung mesajele unui expeditor.</string>
+    <string name="sort_on_gmail_question">Sortează și în Gmail?</string>
+    <string name="sort_on_gmail_explained">Nimbra va muta e-mailurile automate din Principal chiar în Gmail, deci pe toate dispozitivele tale. Dacă dezactivezi mai târziu, ele nu sunt mutate înapoi.</string>
+    <string name="important_only">Notifică doar pentru e-mailurile importante</string>
+    <string name="important_only_categories">Doar Persoane și Notificări.</string>
+    <string name="important_only_important">Doar Importante.</string>
+    <string name="group_conversations">Grupează mesajele în conversații</string>
+    <string name="group_conversations_footnote">Răspunsurile stau împreună pe un rând. Dezactivat, lista arată fiecare e-mail separat. Listele și căutarea au atunci nevoie de o conexiune.</string>
+    <string name="show_attachments">Afișează atașamentele</string>
+    <string name="attachments_below">Sub mesaj</string>
+    <string name="attachments_above">Deasupra mesajului</string>
 </resources>

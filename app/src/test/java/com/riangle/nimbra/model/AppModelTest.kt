@@ -1,6 +1,5 @@
 package com.riangle.nimbra.model
 
-import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.engine.EngineHost
 import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.engine.OAuthConfig
@@ -47,10 +46,10 @@ class AppModelTest {
     @Test fun showsACategory() = runTest {
         val model = model(this)
         model.start()
-        model.selectSplit(SplitCategory.UPDATES)
+        model.selectSplit(InboxSplit.UPDATES)
         val state = model.state.value
         assertEquals(listOf("payout", "issues"), state.inboxListing?.threads?.map { it.id })
-        assertEquals(1, state.unreadCount(SplitCategory.UPDATES))
+        assertEquals(1, state.unreadCount(InboxSplit.UPDATES))
     }
 
     @Test fun opensAThread() = runTest {

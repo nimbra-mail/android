@@ -53,4 +53,10 @@
         <item quantity="one">%1$s y %2$d más</item>
         <item quantity="other">%1$s y %2$d más</item>
     </plurals>
+    <string name="category_people">Personas</string>
+    <string name="category_notifications">Notificaciones</string>
+    <string name="category_newsletters">Boletines</string>
+    <string name="category_other">Otros</string>
+    <string name="inbox_categories_of">CATEGORÍAS DE LA BANDEJA DE ENTRADA · %1$s</string>
+    <string name="messages_unavailable">Estos correos no se guardan en este teléfono y Nimbra no ha podido obtenerlos ahora.</string>
 </resources>

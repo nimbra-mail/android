@@ -39,13 +39,19 @@ suspend fun AppModel.stayOnTime() {
     work.launch { syncPush() }
     catchUpOutbox()
     var caughtUp = upkeep.now()
+    // The deadline last looked at: one still there (a message that cannot go yet) is past, and
+    // is tried again in a minute, not over and over.
+    var tried: Long? = null
     while (currentCoroutineContext().isActive) {
         val deadline = nextDeadline()
-        val wait = ((deadline ?: (upkeep.now() + 60_000)) - upkeep.now()).coerceIn(1_000, 60_000)
+        val wait = ((deadline ?: (upkeep.now() + 60_000)) - upkeep.now()).coerceIn(if (deadline != null && deadline == tried) 60_000 else 1_000, 60_000)
         upkeep.sleep(wait)
         if (!currentCoroutineContext().isActive) break
         val due = deadline != null && deadline <= upkeep.now()
-        if (due) wakeDueSnoozes()
+        if (due) {
+            tried = deadline
+            wakeDueSnoozes()
+        }
         if (due || upkeep.now() - caughtUp >= OUTBOX_CATCH_UP_MS) {
             catchUpOutbox()
             caughtUp = upkeep.now()
@@ -96,7 +102,8 @@ suspend fun AppModel.runBackgroundRefresh(budget: Duration = BackgroundRefresh.b
         wakeDueSnoozes()
         checkForNewMail(canAsk = false)
         withdrawReadNotificationsInBackground()
-        catchUpOutbox()
+        // The app in front says it itself.
+        catchUpOutbox(inBackground = inBackground || _state.value.phase != Phase.SignedIn)
         // Renews what is about to end, and brings back push lost meanwhile.
         syncPush()
     }

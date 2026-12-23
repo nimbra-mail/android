@@ -30,6 +30,8 @@ data class ReadingOptions(
     val textScale: Float = 1f,
     /** Newest message first in a conversation (Settings › Appearance). */
     val newestFirst: Boolean = false,
+    /** A message's files show above its text, else below it (Settings › Appearance). */
+    val attachmentsAbove: Boolean = false,
     /** How long a thread stays open before it counts as read; null: only when the person says so. */
     val markReadAfterMs: Long? = 0,
 ) {
@@ -42,6 +44,7 @@ data class ReadingOptions(
             readerImages = preferences.readerImages,
             textScale = preferences.textSize.scale,
             newestFirst = preferences.newestFirst,
+            attachmentsAbove = preferences.attachmentsAbove,
             markReadAfterMs = markReadAfterMs?.toLong(),
         )
     }

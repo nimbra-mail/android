@@ -1,7 +1,9 @@
 package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.AllInboxesPage
 import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.ThreadRow
 import kotlinx.coroutines.flow.update
 
 // All inboxes (11 · All inboxes) and every account's other mailboxes (06 · Mailboxes ·
@@ -57,6 +59,7 @@ internal suspend fun AppModel.showEvery(mailbox: Mailbox) {
  * that cannot be reached is left out; all of them failing is the error. Network.
  */
 internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
+    if (_state.value.listsMessages(mailbox)) return refreshEveryMessages(mailbox)
     val key = ListingKey.every(mailbox)
     loadCachedEvery(mailbox)
     if (!beginRefreshing(key)) return
@@ -74,8 +77,13 @@ internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
         if (page == null) return
         // A full page from some account means it may have more.
         val mayHaveMore = page.threads.groupBy { it.accountId.orEmpty() }.values.any { it.size >= perAccount.toInt() }
+        // What the device keeps past the page (an account's older mail), and of an account that
+        // did not answer all of it, stays listed: a list does not shorten as it comes up to date.
+        val kept = engine(null) { if (mailbox == Mailbox.Inbox) it.cachedAllInboxes() else it.cachedEveryMailbox(mailbox) }
+        if (generation != spaceGeneration) return
+        val merged = everyUpToDate(page, kept ?: _state.value.listings[key]?.threads.orEmpty(), perAccount.toInt())
         // Every account's whole listing only when none failed.
-        val rows = keepingOutLeft(page.threads, key, fresh = page.failedAccounts == 0u)
+        val rows = keepingOutLeft(merged, key, fresh = page.failedAccounts == 0u)
         _state.update { state ->
             val listing = (state.listings[key] ?: Listing()).copy(
                 threads = rows,
@@ -104,13 +112,53 @@ internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
     }
 }
 
+/**
+ * Every account's newest rows, just fetched ([page], at most [perAccount] of each), over what
+ * the device keeps ([kept]), newest first and each once: an account's older kept rows follow
+ * its fresh ones where the two meet ([olderThan]), and an account that could not be reached
+ * keeps its own.
+ */
+internal fun everyUpToDate(page: AllInboxesPage, kept: List<ThreadRow>, perAccount: Int): List<ThreadRow> {
+    val fresh = page.threads.groupBy { it.accountId }
+    // Each account that answered is counted there (`labelId` is its id).
+    val answered = page.unread.map { it.labelId }.toSet() + fresh.keys
+    val older = kept.groupBy { it.accountId }.flatMap { (account, rows) ->
+        when {
+            account !in answered -> if (page.failedAccounts > 0u) rows else emptyList()
+            else -> fresh[account].orEmpty().let { olderThan(it, rows, whole = it.size < perAccount) }
+        }
+    }
+    return (page.threads + older).distinctBy { it.accountId to it.id }.sortedByDescending { it.timestampMs }
+}
+
+/** The most of one account's threads the engine lists for every account at once. */
+private const val EVERY_MOST = 480
+
+/**
+ * How many of each account's threads the next page asks for: a page more than the shortest
+ * listed of those that may have more, so it brings rows not listed yet.
+ */
+internal fun nextPerAccount(listed: List<ThreadRow>, now: UInt): UInt {
+    val full = listed.groupingBy { it.accountId }.eachCount().values.filter { it >= now.toInt() }.minOrNull() ?: now.toInt()
+    val page = ALL_INBOXES_PAGE.toInt()
+    return ((full + page - 1) / page * page + page).coerceAtMost(EVERY_MOST).toUInt()
+}
+
 /** The next page of every account's [mailbox]: a page more of each account. Network. */
 internal suspend fun AppModel.loadMoreEvery(mailbox: Mailbox) {
+    if (_state.value.listsMessages(mailbox)) return loadMoreEveryMessages(mailbox)
     val key = ListingKey.every(mailbox)
     val listing = _state.value.listings[key] ?: return
     if (listing.nextPage == null || !beginLoadingMore(key)) return
     try {
-        everyPerAccount[mailbox] = (everyPerAccount[mailbox] ?: ALL_INBOXES_PAGE) + ALL_INBOXES_PAGE
+        val now = everyPerAccount[mailbox] ?: ALL_INBOXES_PAGE
+        val next = nextPerAccount(listing.threads, now)
+        if (next <= now) {
+            // As far as the engine lists every account's together.
+            updateListingIfPresent(key) { it.copy(nextPage = null) }
+            return
+        }
+        everyPerAccount[mailbox] = next
         refreshEvery(mailbox)
     } finally {
         updateListingIfPresent(key) { it.copy(isLoadingMore = false) }
@@ -124,7 +172,7 @@ internal suspend fun AppModel.loadMoreEvery(mailbox: Mailbox) {
  */
 private suspend fun AppModel.loadCachedEvery(mailbox: Mailbox) {
     val key = ListingKey.every(mailbox)
-    if (_state.value.listings[key] != null) return
+    if (_state.value.listings[key] != null || _state.value.listsMessages(mailbox)) return
     // Kept only while the Space it was read for is still shown.
     val generation = spaceGeneration
     // All inboxes is the engine's every inbox; its own call says so.

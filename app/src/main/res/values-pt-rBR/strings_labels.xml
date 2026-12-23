@@ -61,4 +61,9 @@
     <string name="label_deleted">Marcador excluído. Os e-mails que o tinham continuam lá.</string>
     <string name="folder_deleted">Pasta excluída. Os e-mails que estavam nela continuam lá.</string>
     <string name="undo">Desfazer</string>
+    <string name="always_show_in">Sempre mostrar em…</string>
+    <string name="category_automatic">Automático</string>
+    <string name="sender_sorted">Os e-mails de %1$s agora vão para %2$s.</string>
+    <string name="sender_sorted_gmail">O Nimbra vai pedir ao Gmail que coloque os e-mails de %1$s em %2$s.</string>
+    <string name="sender_sorted_automatic">O Nimbra voltou a organizar sozinho os e-mails de %1$s.</string>
 </resources>

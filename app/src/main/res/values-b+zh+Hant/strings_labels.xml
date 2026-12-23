@@ -57,4 +57,9 @@
     <string name="label_deleted">標籤已刪除。帶有此標籤的郵件仍在原處。</string>
     <string name="folder_deleted">資料夾已刪除。其中的郵件仍在原處。</string>
     <string name="undo">還原</string>
+    <string name="always_show_in">一律顯示於…</string>
+    <string name="category_automatic">自動</string>
+    <string name="sender_sorted">%1$s 的郵件現在歸入「%2$s」。</string>
+    <string name="sender_sorted_gmail">Nimbra 會請 Gmail 將 %1$s 的郵件歸入「%2$s」。</string>
+    <string name="sender_sorted_automatic">Nimbra 會重新自動分類 %1$s 的郵件。</string>
 </resources>

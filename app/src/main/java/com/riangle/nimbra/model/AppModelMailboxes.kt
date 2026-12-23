@@ -1,12 +1,13 @@
 package com.riangle.nimbra.model
 
+import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.LabelCount
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.NimbraException
-import com.riangle.nimbra.core.SplitCategory
 import com.riangle.nimbra.core.ThreadPage
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.engine.MailEngine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -25,6 +26,8 @@ internal suspend fun AppModel.loadInbox() {
     // The account or category shown changed: kept for the next launch (AppModelPlace).
     keepPlace()
     val key = _state.value.inboxKey ?: return
+    // Whether it lists conversations or messages.
+    if (_state.value.preferences == null) loadPreferences()
     // An inbox with nothing kept and never listed: the first-sync card while it comes.
     checkFirstSyncShown()
     if (key.isEveryAccount) {
@@ -35,7 +38,7 @@ internal suspend fun AppModel.loadInbox() {
 }
 
 /** Shows a split inbox category, or (null) the whole inbox. */
-fun AppModel.selectSplit(category: SplitCategory?) {
+fun AppModel.selectSplit(category: InboxSplit?) {
     if (category == _state.value.split) return
     _state.update { it.copy(split = category) }
     showInbox()
@@ -82,9 +85,12 @@ internal suspend fun AppModel.show(key: ListingKey) {
  * so an empty one is Inbox zero before the network answers. Disk.
  */
 internal suspend fun AppModel.loadCached(key: ListingKey) {
+    // Messages listed one by one are not kept.
+    if (_state.value.listsMessages(key.mailbox)) return
+    val generation = rowsGeneration
     val cached = engine(key.accountId) { it.cachedThreads(key.accountId, key.mailbox) } ?: return
     // Only while nothing lists it yet: a second reader, or a refresh, came first.
-    if (_state.value.listings[key] != null) return
+    if (generation != rowsGeneration || _state.value.listings[key] != null) return
     val rows = keepingOutLeft(cached, key, fresh = false)
     val kept = key.mailbox == Mailbox.Inbox && device.settings.loadedOnce(key.accountId)
     var applied = false
@@ -101,30 +107,26 @@ internal suspend fun AppModel.loadCached(key: ListingKey) {
  * account's mailboxes and counts. One refresh of a listing at a time. Network.
  */
 internal suspend fun AppModel.refresh(key: ListingKey) {
+    if (_state.value.listsMessages(key.mailbox)) {
+        refreshBehindMessages(key)
+        refreshMessages(key)
+        return
+    }
     // What the device keeps first, whichever asks first (the launch's inbox, or the refresh
     // of every account beside it), so nothing waits on the network for it.
     if (_state.value.listings[key] == null) loadCached(key)
     if (!beginRefreshing(key)) return
+    val generation = rowsGeneration
     try {
         val started = upkeep.now()
         val labelIds = countedLabels(key.accountId)
         val fetched = engine(key.accountId) { engine ->
-            val page = try {
-                engine.refreshMailbox(key.accountId, key.mailbox)
-            } catch (expired: NimbraException.HistoryExpired) {
-                // The change feed was too old: the engine lists it afresh on the next try.
-                engine.refreshMailbox(key.accountId, key.mailbox)
-            }
+            val page = engine.refreshKept(key.accountId, key.mailbox)
             val rows = engine.cachedThreads(key.accountId, key.mailbox)
             val boxes = engine.mailboxes(key.accountId)
-            // The server's counts; what was kept when they cannot be fetched.
-            val counts = try {
-                engine.counts(key.accountId, labelIds)
-            } catch (error: NimbraException) {
-                engine.cachedCounts(key.accountId)
-            }
-            Refreshed(page, rows, boxes, counts)
+            Refreshed(page, rows, boxes, engine.countsNow(key.accountId, labelIds))
         }
+        if (generation != rowsGeneration) return
         if (fetched == null) {
             if (key.mailbox.isInboxLike) firstSyncEnded(key.accountId, succeeded = false)
             return
@@ -152,7 +154,38 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
         if (key.mailbox.isInboxLike) firstSyncEnded(key.accountId, succeeded = true)
         askAttachmentFlags(key)
     } finally {
-        updateListingIfPresent(key) { it.copy(isRefreshing = false) }
+        if (generation == rowsGeneration) updateListingIfPresent(key) { it.copy(isRefreshing = false) }
+    }
+}
+
+/** The server's counts; what was kept when they cannot be fetched. */
+private fun MailEngine.countsNow(accountId: String, labelIds: List<String>): List<LabelCount> = try {
+    counts(accountId, labelIds)
+} catch (error: NimbraException) {
+    cachedCounts(accountId)
+}
+
+/**
+ * What [refresh] keeps up besides its rows, for a list of messages: the account's mailboxes and
+ * counts, and for an inbox its conversations as kept, which notifications and the first sync go
+ * by. Network.
+ */
+internal suspend fun AppModel.refreshBehindMessages(key: ListingKey) {
+    val started = upkeep.now()
+    val labelIds = countedLabels(key.accountId)
+    val fetched = engine(key.accountId) { engine ->
+        if (key.mailbox == Mailbox.Inbox) engine.refreshKept(key.accountId, key.mailbox)
+        engine.mailboxes(key.accountId) to engine.countsNow(key.accountId, labelIds)
+    }
+    if (key.mailbox.isInboxLike) firstSyncEnded(key.accountId, succeeded = fetched != null)
+    if (fetched == null) return
+    reached(key.accountId)
+    if (key.mailbox == Mailbox.Inbox) {
+        upkeep.inboxCurrentSince[key.accountId] = started
+        fileKeptCopies(key.accountId, checked = true)
+    }
+    _state.update { state ->
+        state.withCounts(key.accountId, fetched.second).copy(mailboxes = state.mailboxes + (key.accountId to fetched.first))
     }
 }
 
@@ -160,11 +193,14 @@ private class Refreshed(val page: ThreadPage, val rows: List<ThreadRow>, val box
 
 /** The next page of a mailbox, kept after what is listed. Network. */
 internal suspend fun AppModel.loadMore(key: ListingKey) {
+    if (_state.value.listsMessages(key.mailbox)) return loadMoreMessages(key)
+    val generation = rowsGeneration
     val listing = _state.value.listings[key] ?: return
     val next = listing.nextPage ?: return
     if (!beginLoadingMore(key)) return
     try {
         val more = engine(key.accountId) { it.loadMore(key.accountId, key.mailbox, next) } ?: return
+        if (generation != rowsGeneration) return
         reached(key.accountId)
         val known = _state.value.listings[key]?.threads.orEmpty().map { it.id }.toSet()
         val added = keepingOutLeft(more.threads.filter { it.id !in known }, key, fresh = false)
@@ -178,7 +214,7 @@ internal suspend fun AppModel.loadMore(key: ListingKey) {
         }
         askAttachmentFlags(key)
     } finally {
-        updateListingIfPresent(key) { it.copy(isLoadingMore = false) }
+        if (generation == rowsGeneration) updateListingIfPresent(key) { it.copy(isLoadingMore = false) }
     }
 }
 
@@ -214,11 +250,10 @@ fun AppState.labelNames(row: ThreadRow, listingAccount: String): List<String> {
  */
 internal fun AppModel.countedLabels(accountId: String): List<String> {
     val state = _state.value
-    val split = state.hasSplitInbox(accountId)
     val labels = state.mailboxes[accountId].orEmpty().mapNotNull { (it.mailbox as? Mailbox.Label)?.id } + state.sharedCounted(accountId)
     return listOf("INBOX") +
-        state.splitCategories(accountId).flatMap { it.labelIds } +
-        (if (split) listOf("IMPORTANT") else emptyList()) +
+        state.splits(accountId).flatMap { it.labelIds }.distinct() +
+        (if (state.account(accountId)?.kind == AccountKind.GMAIL) listOf("IMPORTANT") else emptyList()) +
         listOf("DRAFT", "SPAM") +
         labels
 }
@@ -271,7 +306,3 @@ internal fun AppModel.beginLoadingMore(key: ListingKey): Boolean {
     }
     return claimed
 }
-
-/** The Split Inbox's categories the account has, as the engine lists them. */
-fun AppState.splitCategories(accountId: String): List<SplitCategory> =
-    mailboxes[accountId].orEmpty().mapNotNull { (it.mailbox as? Mailbox.Split)?.category }

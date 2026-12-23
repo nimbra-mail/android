@@ -459,23 +459,23 @@ class AccountSettingsTest {
 
     @Test fun updatesCountsForumsAndSocialToo() = runTest {
         val (model, _) = started(gmail)
-        assertEquals(SPLIT_CATEGORIES, model.state.value.splitCategories("g1"))
+        assertEquals(InboxSplit.gmail, model.state.value.splits("g1"))
         val asked = model.countedLabels("g1")
         assertTrue(asked.containsAll(listOf("CATEGORY_PERSONAL", "CATEGORY_UPDATES", "CATEGORY_FORUMS", "CATEGORY_SOCIAL", "CATEGORY_PROMOTIONS")))
         val counts = listOf("CATEGORY_UPDATES" to 3u, "CATEGORY_FORUMS" to 4u, "CATEGORY_SOCIAL" to 5u, "CATEGORY_PROMOTIONS" to 7u, "CATEGORY_PERSONAL" to 1u)
         model._state.update { state -> state.withCounts("g1", counts.map { (id, unread) -> LabelCount(id, unread, unread) }) }
         val state = model.state.value
-        assertEquals(12, state.unreadCount(SplitCategory.UPDATES))
-        assertEquals(7, state.unreadCount(SplitCategory.PROMOTIONS))
-        assertEquals(1, state.unreadCount(SplitCategory.PRIMARY))
+        assertEquals(12, state.unreadCount(InboxSplit.UPDATES))
+        assertEquals(7, state.unreadCount(InboxSplit.PROMOTIONS))
+        assertEquals(1, state.unreadCount(InboxSplit.PRIMARY))
         // Its row in Mailboxes and the sidebar says the same.
         assertEquals(12, state.count(Mailbox.Split(SplitCategory.UPDATES), "g1"))
     }
 
     @Test fun aPlaceKeptInSocialOpensWithoutIt() {
         // The inbox's and a Space's place: the whole inbox. A route: Updates, where the mail is.
-        assertNull(splitCategory("CATEGORY_SOCIAL"))
-        assertEquals(SplitCategory.UPDATES, splitCategory("CATEGORY_UPDATES"))
+        assertNull(InboxSplit.saved("CATEGORY_SOCIAL"))
+        assertEquals(InboxSplit.UPDATES, InboxSplit.saved("CATEGORY_UPDATES"))
         assertEquals(Mailbox.Split(SplitCategory.UPDATES), mailboxOf("split:social"))
     }
 

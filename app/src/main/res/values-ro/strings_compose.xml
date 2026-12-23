@@ -114,4 +114,7 @@
     <string name="draft_deleted_elsewhere">Ciorna a fost ștearsă de pe alt dispozitiv. Continuați să scrieți pentru a o salva ca ciornă nouă.</string>
     <string name="draft_sent_elsewhere">Mesajul a fost deja trimis de pe alt dispozitiv. Continuați să scrieți pentru a salva modificările ca ciornă nouă.</string>
     <string name="protection_not_for_address">Cheia sau certificatul de pe acest telefon nu este pentru %1$s, așa că mesajul nu a fost trimis.</string>
+    <string name="held_send_title">Un mesaj programat nu a fost trimis</string>
+    <string name="held_send_body">Deschide Nimbra ca să vezi de ce.</string>
+    <string name="held_send_unreadable">Nimbra nu poate citi ciorna lui pe acest telefon.</string>
 </resources>

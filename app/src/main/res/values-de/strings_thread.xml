@@ -138,4 +138,9 @@
     <string name="link_copied">Link kopiert</string>
     <string name="link_not_found">Nimbra hat diese E-Mail in deinen Konten nicht gefunden.</string>
     <string name="link_not_understood">Nimbra kann diesen Link nicht öffnen.</string>
+    <string name="more_files">+%1$s weitere</string>
+    <plurals name="more_files_label">
+        <item quantity="one">%d weiteren Anhang zeigen</item>
+        <item quantity="other">%d weitere Anhänge zeigen</item>
+    </plurals>
 </resources>

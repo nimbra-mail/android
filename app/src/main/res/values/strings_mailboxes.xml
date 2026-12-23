@@ -66,4 +66,11 @@
         <item quantity="one">%1$s and %2$d more</item>
         <item quantity="other">%1$s and %2$d more</item>
     </plurals>
+    <!-- The inbox categories, as the Mac names them (Gmail's own keep Gmail's names until the person chooses); %1$s: the account -->
+    <string name="category_people">People</string>
+    <string name="category_notifications">Notifications</string>
+    <string name="category_newsletters">Newsletters</string>
+    <string name="category_other">Other</string>
+    <string name="inbox_categories_of">INBOX CATEGORIES · %1$s</string>
+    <string name="messages_unavailable">These emails aren’t kept on this phone, and Nimbra couldn’t get them now.</string>
 </resources>

@@ -121,6 +121,7 @@ private suspend fun AppModel.turnOff(id: String): Boolean {
     putAwayAccount(id)
     // Its next look starts afresh, so turning it on brings no backlog of notifications.
     upkeep.store.setCursor(null, id)
+    forgetHeldSends(id)
     upkeep.notifier.withdraw(upkeep.notifier.delivered().map { it.id }.filter { NotificationId.parse(it)?.account == id })
     reloadAccounts()
     val now = _state.value

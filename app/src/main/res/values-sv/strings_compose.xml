@@ -106,4 +106,7 @@
     <string name="draft_deleted_elsewhere">Utkastet raderades från en annan enhet. Fortsätt skriva för att spara det som ett nytt utkast.</string>
     <string name="draft_sent_elsewhere">Meddelandet har redan skickats från en annan enhet. Fortsätt skriva för att spara dina ändringar som ett nytt utkast.</string>
     <string name="protection_not_for_address">Nyckeln eller certifikatet på den här telefonen är inte för %1$s, så meddelandet skickades inte.</string>
+    <string name="held_send_title">Ett schemalagt meddelande skickades inte</string>
+    <string name="held_send_body">Öppna Nimbra för att se varför.</string>
+    <string name="held_send_unreadable">Nimbra kan inte läsa utkastet på den här telefonen.</string>
 </resources>

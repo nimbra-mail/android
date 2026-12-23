@@ -8,12 +8,16 @@ import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.AccountSecurity
 import com.riangle.nimbra.core.ActionOutcome
 import com.riangle.nimbra.core.AllInboxesPage
+import com.riangle.nimbra.core.AttachmentFacts
 import com.riangle.nimbra.core.AttachmentInfo
 import com.riangle.nimbra.core.Authenticity
+import com.riangle.nimbra.core.CategoryStyle
 import com.riangle.nimbra.core.Discovery
 import com.riangle.nimbra.core.DraftParts
 import com.riangle.nimbra.core.DraftQuote
 import com.riangle.nimbra.core.FolderRole
+import com.riangle.nimbra.core.InboxCategories
+import com.riangle.nimbra.core.InboxCategory
 import com.riangle.nimbra.core.JmapDiscovery
 import com.riangle.nimbra.core.KeptSignaturePicture
 import com.riangle.nimbra.core.KnownOpenPgpKey
@@ -189,15 +193,83 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
 
     override fun mailboxes(accountId: String): List<MailboxEntry> {
         called("mailboxes", accountId)
-        val gmail = accountList.first { it.id == accountId }.kind == AccountKind.GMAIL
-        val split = if (gmail) {
-            listOf(MailboxEntry(Mailbox.Inbox, MailboxSection.SPLIT, null)) +
-                SPLIT_CATEGORIES.map { MailboxEntry(Mailbox.Split(it), MailboxSection.SPLIT, null) }
-        } else {
-            emptyList()
+        val splits = when (categoriesOf(accountId).style) {
+            CategoryStyle.OFF -> emptyList()
+            CategoryStyle.CATEGORIES -> InboxSplit.gmail
+            CategoryStyle.IMPORTANT_OTHER -> listOf(InboxSplit.IMPORTANT, InboxSplit.OTHER)
+        }
+        val split = if (splits.isEmpty()) emptyList() else {
+            listOf(MailboxEntry(Mailbox.Inbox, MailboxSection.SPLIT, null)) + splits.map { MailboxEntry(it.mailbox, MailboxSection.SPLIT, null) }
         }
         return split + MailboxEntry(Mailbox.Starred, MailboxSection.MAILBOXES, null) +
             MailboxEntry(Mailbox.Label("L1"), MailboxSection.LABELS, "Travel")
+    }
+
+    // Inbox categories, kept as the engine keeps them: Gmail's own until one is chosen
+
+    val categories = mutableMapOf<String, InboxCategories>()
+    val senderCategories = mutableMapOf<String, InboxCategory>()
+
+    private fun categoriesOf(accountId: String): InboxCategories {
+        val gmail = accountList.firstOrNull { it.id == accountId }?.kind == AccountKind.GMAIL
+        return categories[accountId] ?: InboxCategories(if (gmail) CategoryStyle.CATEGORIES else CategoryStyle.OFF, false, false, emptyList())
+    }
+
+    override fun inboxCategories(accountId: String): InboxCategories = categoriesOf(accountId)
+
+    override fun setCategoryStyle(accountId: String, style: CategoryStyle) {
+        called("setCategoryStyle", accountId, style)
+        categories[accountId] = categoriesOf(accountId).copy(style = style)
+    }
+
+    override fun setSortOnGmail(accountId: String, on: Boolean) {
+        called("setSortOnGmail", accountId, on)
+        categories[accountId] = categoriesOf(accountId).copy(sortOnGmail = on)
+    }
+
+    override fun setImportantOnly(accountId: String, on: Boolean) {
+        called("setImportantOnly", accountId, on)
+        categories[accountId] = categoriesOf(accountId).copy(importantOnly = on)
+    }
+
+    override fun senderCategory(accountId: String, address: String): InboxCategory? {
+        called("senderCategory", address)
+        return senderCategories[address]
+    }
+
+    override fun chooseSenderCategory(accountId: String, address: String, category: InboxCategory?) {
+        called("chooseSenderCategory", address, category)
+        if (category == null) senderCategories -= address else senderCategories[address] = category
+    }
+
+    // One message a row
+
+    /** What `messagesPage` brings, by listing and page (null: the first). */
+    val messagePages = mutableMapOf<Pair<ListingKey, String?>, ThreadPage>()
+    /** What `readMessage` reads, by row id. */
+    val readMessages = mutableMapOf<String, MailThread>()
+    var foundMessages = ThreadPage(emptyList(), null)
+    val facts = mutableMapOf<String, Boolean>()
+
+    override fun messagesPage(accountId: String, mailbox: Mailbox, page: String?, limit: UInt): ThreadPage {
+        called("messagesPage", accountId, mailbox.routeId, page, limit)
+        if (mailbox == Mailbox.Snoozed || mailbox == Mailbox.Reminders) throw NimbraException.Invalid("Not one message a row.")
+        return messagePages[ListingKey(accountId, mailbox) to page] ?: ThreadPage(emptyList(), null)
+    }
+
+    override fun readMessage(accountId: String, rowId: String): MailThread {
+        called("readMessage", rowId)
+        return readMessages[rowId] ?: throw NimbraException.NotFound()
+    }
+
+    override fun searchMessages(accountId: String, query: String, page: String?, limit: UInt): ThreadPage {
+        called("searchMessages", query, page)
+        return foundMessages
+    }
+
+    override fun searchAttachmentFacts(accountId: String, query: String, threadIds: List<String>, newestMs: Long): List<AttachmentFacts> {
+        called("searchAttachmentFacts", threadIds.joinToString(","))
+        return threadIds.map { AttachmentFacts(facts[it], null) }
     }
 
     override fun cachedThreads(accountId: String, mailbox: Mailbox): List<ThreadRow> {
@@ -231,14 +303,18 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
         return snoozedThreads[accountId].orEmpty()
     }
 
+    /** What the device keeps of every inbox, when not what the server lists; and the accounts that do not answer. */
+    var keptInboxRows: List<ThreadRow>? = null
+    val unreachable = mutableSetOf<String>()
+
     override fun cachedAllInboxes(): List<ThreadRow> {
         called("cachedAllInboxes")
-        return allInboxRows
+        return keptInboxRows ?: allInboxRows
     }
 
     override fun allInboxes(perAccount: UInt): AllInboxesPage {
         called("allInboxes", perAccount)
-        return page(allInboxRows)
+        return page(allInboxRows.filter { it.accountId !in unreachable }.groupBy { it.accountId }.values.flatMap { it.take(perAccount.toInt()) }.sortedByDescending { it.timestampMs })
     }
 
     override fun cachedEveryMailbox(mailbox: Mailbox): List<ThreadRow> {
@@ -506,7 +582,7 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
 
     private fun page(rows: List<ThreadRow>): AllInboxesPage {
         val unread = rows.filter { it.unread }.groupBy { it.accountId.orEmpty() }
-        return AllInboxesPage(rows, accountList.map { LabelCount(it.id, (unread[it.id]?.size ?: 0).toUInt(), 0u) }, 0u)
+        return AllInboxesPage(rows, accountList.filter { it.id !in unreachable }.map { LabelCount(it.id, (unread[it.id]?.size ?: 0).toUInt(), 0u) }, unreachable.size.toUInt())
     }
 
     companion object {

@@ -53,4 +53,10 @@
         <item quantity="one">%1$s och %2$d till</item>
         <item quantity="other">%1$s och %2$d till</item>
     </plurals>
+    <string name="category_people">Personer</string>
+    <string name="category_notifications">Aviseringar</string>
+    <string name="category_newsletters">Nyhetsbrev</string>
+    <string name="category_other">Övrigt</string>
+    <string name="inbox_categories_of">INKORGSKATEGORIER · %1$s</string>
+    <string name="messages_unavailable">De här mejlen sparas inte på telefonen, och Nimbra kunde inte hämta dem nu.</string>
 </resources>

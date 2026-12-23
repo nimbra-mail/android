@@ -27,6 +27,7 @@ class ThreadRowMenuTest {
         deleteForever = { ran += "delete ${it.threadId}" },
         reportSpam = { ran += "spam ${it.threadId}" },
         findRelated = { related, key, person -> ran += "related $related ${key.threadId} $person" },
+        sortSender = { ran += "sort ${it.threadId}" },
         copyLink = { ran += "link ${it.threadId}" },
         openInGmail = { ran += it },
     )

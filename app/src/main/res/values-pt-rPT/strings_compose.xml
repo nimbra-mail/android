@@ -113,4 +113,7 @@
     <string name="draft_deleted_elsewhere">Este rascunho foi eliminado noutro dispositivo. Continue a escrever para o guardar como novo rascunho.</string>
     <string name="draft_sent_elsewhere">Esta mensagem já foi enviada noutro dispositivo. Continue a escrever para guardar as alterações como novo rascunho.</string>
     <string name="protection_not_for_address">A chave ou o certificado neste telemóvel não é para %1$s, por isso a mensagem não foi enviada.</string>
+    <string name="held_send_title">Uma mensagem agendada não foi enviada</string>
+    <string name="held_send_body">Abra o Nimbra para ver o motivo.</string>
+    <string name="held_send_unreadable">O Nimbra não consegue ler o rascunho neste telemóvel.</string>
 </resources>

@@ -299,4 +299,22 @@
     <string name="signature_picture_not_picture">Nimbra can\'t use that file. Choose a PNG, JPEG, GIF or WebP picture.</string>
     <string name="signature_picture_too_detailed">That picture is too detailed for a signature. A simpler logo works best.</string>
     <string name="signature_picture_not_saved">The picture couldn\'t be saved on this phone.</string>
+    <!-- An account's page: how its inbox is divided -->
+    <string name="inbox_categories">Inbox categories</string>
+    <string name="inbox_categories_footnote">Categories (People, Notifications, Newsletters) or Important and Other.</string>
+    <string name="categories_style">Categories</string>
+    <string name="categories_important_other">Important &amp; Other</string>
+    <string name="sort_on_gmail">Sort on Gmail too</string>
+    <string name="sort_on_gmail_footnote">Moves automated mail out of Primary in Gmail itself, and lets you pick where a sender\'s mail goes.</string>
+    <string name="sort_on_gmail_question">Sort on Gmail too?</string>
+    <string name="sort_on_gmail_explained">Nimbra will move automated mail out of Primary in Gmail itself, so it moves on every device you use. Turning this off later doesn’t move it back.</string>
+    <string name="important_only">Notify only for important mail</string>
+    <string name="important_only_categories">Only People and Notifications.</string>
+    <string name="important_only_important">Only Important.</string>
+    <!-- Appearance: one row per email, and where attachments show -->
+    <string name="group_conversations">Group messages into conversations</string>
+    <string name="group_conversations_footnote">Replies sit together in one row. Off, the list shows each email on its own. Lists and search then need a connection.</string>
+    <string name="show_attachments">Show attachments</string>
+    <string name="attachments_below">Below message</string>
+    <string name="attachments_above">Above message</string>
 </resources>

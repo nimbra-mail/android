@@ -63,4 +63,9 @@
     <string name="label_deleted">Мітку видалено. Листи, на яких вона була, залишилися на місці.</string>
     <string name="folder_deleted">Папку видалено. Листи, що були в ній, залишилися на місці.</string>
     <string name="undo">Скасувати</string>
+    <string name="always_show_in">Завжди показувати в…</string>
+    <string name="category_automatic">Автоматично</string>
+    <string name="sender_sorted">Листи від %1$s тепер потрапляють сюди: %2$s.</string>
+    <string name="sender_sorted_gmail">Nimbra попросить Gmail розміщувати листи від %1$s сюди: %2$s.</string>
+    <string name="sender_sorted_automatic">Nimbra знову сама сортує листи від %1$s.</string>
 </resources>

@@ -53,4 +53,10 @@
         <item quantity="one">%1$s ve %2$d kişi daha</item>
         <item quantity="other">%1$s ve %2$d kişi daha</item>
     </plurals>
+    <string name="category_people">Kişiler</string>
+    <string name="category_notifications">Bildirimler</string>
+    <string name="category_newsletters">Bültenler</string>
+    <string name="category_other">Diğer</string>
+    <string name="inbox_categories_of">GELEN KUTUSU KATEGORİLERİ · %1$s</string>
+    <string name="messages_unavailable">Bu e-postalar telefonda saklanmaz ve Nimbra şu anda onları alamadı.</string>
 </resources>

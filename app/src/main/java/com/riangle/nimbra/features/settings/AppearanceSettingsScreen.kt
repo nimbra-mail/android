@@ -104,6 +104,10 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
                 icon = NimbraIcon.Star,
             )
             ToggleRow(
+                stringResource(R.string.group_conversations), preferences.conversations,
+                { on -> model.setPreference { it.copy(conversations = on) } }, icon = NimbraIcon.Mail,
+            )
+            ToggleRow(
                 stringResource(R.string.newest_message_first), preferences.newestFirst,
                 { on -> model.setPreference { it.copy(newestFirst = on) } }, icon = NimbraIcon.Sort,
             )
@@ -123,6 +127,7 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
         }
         // The size applies to the text of emails only: the rest of the app follows the phone's font size.
         GroupFootnote(stringResource(R.string.text_size_footnote))
+        GroupFootnote(stringResource(R.string.group_conversations_footnote))
 
         SettingsHeader(stringResource(R.string.reading_header))
         GroupCard {
@@ -146,6 +151,13 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
                 if (preferences.imagesFrom.isNotEmpty()) ListRowValue("%,d".format(preferences.imagesFrom.size))
                 ListRowChevron()
             }
+            MenuRow(
+                stringResource(R.string.show_attachments),
+                selection = preferences.attachmentsAbove,
+                options = listOf(false to stringResource(R.string.attachments_below), true to stringResource(R.string.attachments_above)),
+                onSelect = { above -> model.setPreference { it.copy(attachmentsAbove = above) } },
+                icon = NimbraIcon.Clip,
+            )
             MenuRow(
                 stringResource(R.string.mark_as_read_setting),
                 selection = preferences.markRead,

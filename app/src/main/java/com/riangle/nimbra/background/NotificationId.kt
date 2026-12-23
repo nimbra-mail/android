@@ -15,6 +15,14 @@ object NotificationId {
     /** An account's notifications are grouped under this. */
     fun group(account: String) = "acct:$account"
 
+    /** A Send later message that could not go ([MailNotification.heldSend]); no thread's, so nothing a thread's does touches it. */
+    fun heldSend(account: String, draft: String) = "send:$account:$draft"
+
+    /** The account a [heldSend] id is of; null for any other text. */
+    fun heldSendAccount(id: String): String? =
+        id.takeIf { it.startsWith("send:") }?.removePrefix("send:")?.split(':', limit = 2)
+            ?.takeIf { it.size == 2 && it.all(String::isNotEmpty) }?.first()
+
     /** What an id is about: the account, and the thread (null for the summary). */
     data class About(val account: String, val thread: String?)
 

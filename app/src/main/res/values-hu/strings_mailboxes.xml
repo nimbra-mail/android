@@ -53,4 +53,10 @@
         <item quantity="one">%1$s és még %2$d</item>
         <item quantity="other">%1$s és még %2$d</item>
     </plurals>
+    <string name="category_people">Személyek</string>
+    <string name="category_notifications">Értesítések</string>
+    <string name="category_newsletters">Hírlevelek</string>
+    <string name="category_other">Egyéb</string>
+    <string name="inbox_categories_of">BEÉRKEZETT KATEGÓRIÁK · %1$s</string>
+    <string name="messages_unavailable">Ezek a levelek nincsenek a telefonon, és a Nimbra most nem tudta lekérni őket.</string>
 </resources>

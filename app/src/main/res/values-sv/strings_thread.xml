@@ -138,4 +138,9 @@
     <string name="link_copied">Länken har kopierats</string>
     <string name="link_not_found">Nimbra hittade inte det mejlet i dina konton.</string>
     <string name="link_not_understood">Nimbra kan inte öppna den länken.</string>
+    <string name="more_files">+%1$s till</string>
+    <plurals name="more_files_label">
+        <item quantity="one">Visa %d bilaga till</item>
+        <item quantity="other">Visa %d bilagor till</item>
+    </plurals>
 </resources>

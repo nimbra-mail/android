@@ -138,4 +138,9 @@
     <string name="link_copied">Link gekopieerd</string>
     <string name="link_not_found">Nimbra kon die e-mail niet vinden in je accounts.</string>
     <string name="link_not_understood">Nimbra kan die link niet openen.</string>
+    <string name="more_files">+%1$s meer</string>
+    <plurals name="more_files_label">
+        <item quantity="one">Nog %d bijlage tonen</item>
+        <item quantity="other">Nog %d bijlagen tonen</item>
+    </plurals>
 </resources>

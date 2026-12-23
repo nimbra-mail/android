@@ -258,4 +258,20 @@
     <string name="signature_picture_not_picture">Nimbra bu dosyayı kullanamıyor. PNG, JPEG, GIF veya WebP biçiminde bir resim seçin.</string>
     <string name="signature_picture_too_detailed">Bu resim bir imza için fazla ayrıntılı. En iyisi daha sade bir logo.</string>
     <string name="signature_picture_not_saved">Resim bu telefon üzerine kaydedilemedi.</string>
+    <string name="inbox_categories">Gelen kutusu kategorileri</string>
+    <string name="inbox_categories_footnote">Kategoriler (Kişiler, Bildirimler, Bültenler) ya da Önemli ve Diğer.</string>
+    <string name="categories_style">Kategoriler</string>
+    <string name="categories_important_other">Önemli ve diğer</string>
+    <string name="sort_on_gmail">Gmail’de de sırala</string>
+    <string name="sort_on_gmail_footnote">Otomatik e-postaları Gmail’in kendisinde de Birincil’den çıkarır ve bir gönderenin e-postalarının nereye gideceğini seçmenizi sağlar.</string>
+    <string name="sort_on_gmail_question">Gmail’de de sırala?</string>
+    <string name="sort_on_gmail_explained">Nimbra otomatik postaları Gmail’in kendisinde Birincil’den taşır, yani kullandığınız her cihazda taşınır. Daha sonra kapatmak onları geri getirmez.</string>
+    <string name="important_only">Yalnızca önemli postalar için bildir</string>
+    <string name="important_only_categories">Yalnızca Kişiler ve Bildirimler.</string>
+    <string name="important_only_important">Yalnızca Önemli.</string>
+    <string name="group_conversations">İletileri görüşmeler halinde grupla</string>
+    <string name="group_conversations_footnote">Yanıtlar tek bir satırda bir arada durur. Kapalıyken liste her e-postayı ayrı gösterir. Listeler ve arama bu durumda bağlantı gerektirir.</string>
+    <string name="show_attachments">Ekleri göster</string>
+    <string name="attachments_below">Mesajın altında</string>
+    <string name="attachments_above">Mesajın üstünde</string>
 </resources>

@@ -258,4 +258,20 @@
     <string name="signature_picture_not_picture">Nimbra kan inte använda den filen. Välj en PNG-, JPEG-, GIF- eller WebP-bild.</string>
     <string name="signature_picture_too_detailed">Bilden är för detaljerad för en signatur. En enklare logotyp fungerar bäst.</string>
     <string name="signature_picture_not_saved">Bilden kunde inte sparas på den här telefonen.</string>
+    <string name="inbox_categories">Inkorgskategorier</string>
+    <string name="inbox_categories_footnote">Kategorier (Personer, Aviseringar, Nyhetsbrev) eller Viktigt och Övrigt.</string>
+    <string name="categories_style">Kategorier</string>
+    <string name="categories_important_other">Viktigt och övrigt</string>
+    <string name="sort_on_gmail">Sortera även i Gmail</string>
+    <string name="sort_on_gmail_footnote">Flyttar automatiska mejl från Primärt i själva Gmail och låter dig välja var en avsändares mejl hamnar.</string>
+    <string name="sort_on_gmail_question">Sortera även i Gmail?</string>
+    <string name="sort_on_gmail_explained">Nimbra flyttar automatisk e-post från Primär i själva Gmail, så den flyttas på alla dina enheter. Om du stänger av det senare flyttas den inte tillbaka.</string>
+    <string name="important_only">Avisera bara om viktig e-post</string>
+    <string name="important_only_categories">Bara Personer och Aviseringar.</string>
+    <string name="important_only_important">Bara Viktigt.</string>
+    <string name="group_conversations">Gruppera meddelanden i konversationer</string>
+    <string name="group_conversations_footnote">Svar hamnar tillsammans på en rad. Avstängt visar listan varje mejl för sig. Listor och sökning kräver då en anslutning.</string>
+    <string name="show_attachments">Visa bilagor</string>
+    <string name="attachments_below">Under meddelandet</string>
+    <string name="attachments_above">Ovanför meddelandet</string>
 </resources>

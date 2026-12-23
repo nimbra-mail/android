@@ -61,6 +61,15 @@ data class MailNotification(
         fun id(account: String, thread: String) = NotificationId.thread(account, thread)
 
         /**
+         * A Send later message that was due and cannot be protected as it asks. It names neither
+         * its subject nor who it is to: either may be what was to be encrypted.
+         */
+        fun heldSend(account: String, draft: String, sound: Boolean) = MailNotification(
+            id = NotificationId.heldSend(account, draft), account = account, thread = null,
+            title = NoteText.HeldSend, body = NoteText.HeldSendWhy, sound = sound,
+        )
+
+        /**
          * New mail from `check_for_changes`, as the Mac shows it: nothing when notifications are
          * off (`notify`) or the account's switch is off; one notification for each thread the
          * engine names (the first few, blocked senders already left out), then one that counts
@@ -130,6 +139,8 @@ sealed interface NoteText {
     data object BackFromSnooze : NoteText
     data object NoReplyYet : NoteText
     data object EncryptedMessage : NoteText
+    data object HeldSend : NoteText
+    data object HeldSendWhy : NoteText
 
     fun resolve(resources: Resources): String = when (this) {
         is Verbatim -> text
@@ -138,5 +149,7 @@ sealed interface NoteText {
         BackFromSnooze -> resources.getString(R.string.back_from_snooze)
         NoReplyYet -> resources.getString(R.string.no_reply_yet)
         EncryptedMessage -> resources.getString(R.string.encrypted_message)
+        HeldSend -> resources.getString(R.string.held_send_title)
+        HeldSendWhy -> resources.getString(R.string.held_send_body)
     }
 }

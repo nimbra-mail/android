@@ -53,4 +53,10 @@
         <item quantity="one">%1$s και %2$d ακόμη</item>
         <item quantity="other">%1$s και %2$d ακόμη</item>
     </plurals>
+    <string name="category_people">Άτομα</string>
+    <string name="category_notifications">Ειδοποιήσεις</string>
+    <string name="category_newsletters">Ενημερωτικά δελτία</string>
+    <string name="category_other">Άλλα</string>
+    <string name="inbox_categories_of">ΚΑΤΗΓΟΡΙΕΣ ΕΙΣΕΡΧΟΜΕΝΩΝ · %1$s</string>
+    <string name="messages_unavailable">Αυτά τα μηνύματα δεν φυλάσσονται στο τηλέφωνο και το Nimbra δεν μπόρεσε να τα λάβει τώρα.</string>
 </resources>

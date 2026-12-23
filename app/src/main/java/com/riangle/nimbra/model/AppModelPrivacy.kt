@@ -29,6 +29,7 @@ internal suspend fun AppModel.clearKeptMailNow() {
         for (account in _state.value.allAccounts) device.settings.setLoadedOnce(account.id, false)
         synchronized(remoteImages) { remoteImages.clear() }
         everyPerAccount.clear()
+        everyMessagesNext.clear()
         // Learnt again from the mail as it downloads.
         contactsLearnt.clear()
         _state.update { state ->
