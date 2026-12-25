@@ -231,14 +231,40 @@ fun AppModel.switchView(message: MailMessage) = _state.update {
  * Whether a message's remote images load: the original view follows Preferences (Load remote
  * images, or a sender whose images always load and whose message passed DMARC: the engine's
  * `imagesLoad`), the reader asks every time, as on the Mac. The user's own copies follow the
- * plain setting. "Load images" allows them for the session.
+ * plain setting. "Load images" allows them for the session: the only way in Spam and Trash
+ * ([isBinned]), and in a conversation with a message S/MIME decrypted ([isChangeable]) unless
+ * its sender is listed and passed DMARC.
  */
-fun AppState.loadsImages(message: MailMessage, functions: EngineFunctions): Boolean {
+fun AppState.loadsImages(message: MailMessage, thread: ThreadKey, functions: EngineFunctions): Boolean {
     if (message.id in imagesAllowed) return true
-    if (!showsOriginal(message)) return false
-    if (message.ownCopy) return readingOptions.loadImages
-    val rule = (preferences ?: standardPreferences).copy(loadImages = readingOptions.loadImages, imagesFrom = readingOptions.imagesFrom)
+    if (!showsOriginal(message) || isBinned(message, thread)) return false
+    val loadImages = readingOptions.loadImages && conversation(message, thread).none { it.isChangeable }
+    if (message.ownCopy) return loadImages
+    if (message.isChangeable && message.authenticity != Authenticity.PASS) return false
+    val rule = (preferences ?: standardPreferences).copy(loadImages = loadImages, imagesFrom = readingOptions.imagesFrom)
     return functions.imagesLoad(rule, message.from.address, message.authenticity)
+}
+
+/**
+ * Whether a message is in Spam or Trash, or its conversation in Spam, wherever it is open (a
+ * search finds it too): an image loading there tells a spammer that someone reads the address.
+ * Trash counts because spam is deleted into it. A conversation with only some message deleted
+ * is not, but that message is.
+ */
+fun AppState.isBinned(message: MailMessage, thread: ThreadKey): Boolean =
+    message.bin != null || conversation(message, thread).any { it.bin == MessageBin.SPAM } || isListedOnlyInBins(thread)
+
+/** A message with the others of its conversation, those set aside too. */
+private fun AppState.conversation(message: MailMessage, thread: ThreadKey): List<MailMessage> =
+    listOf(message) + opened[thread]?.let { it.messages + it.aside }.orEmpty()
+
+/**
+ * Whether every list a thread is in is a Trash or a Spam: for messages that do not say where
+ * they are (kept before they did, or a shared mailbox's, whose folders are its own).
+ */
+private fun AppState.isListedOnlyInBins(key: ThreadKey): Boolean {
+    val lists = listingsOf(key)
+    return lists.isNotEmpty() && lists.all { binOf(actsAs(it)) != null }
 }
 
 // Images in the reader
@@ -261,7 +287,7 @@ fun AppModel.flipReaderImages(thread: ThreadKey) = _state.update {
  */
 fun AppState.readerLoadsImages(message: MailMessage, thread: ThreadKey, functions: EngineFunctions): Boolean {
     if (!readerImagesShown(thread)) return false
-    return loadsImages(message, functions) || !readingOptions.readerImages
+    return loadsImages(message, thread, functions) || !readingOptions.readerImages
 }
 
 /** "Load images": this message's remote images, for the session. */
@@ -270,10 +296,11 @@ fun AppModel.allowImages(message: MailMessage) = _state.update { it.copy(imagesA
 /**
  * What "Always from" adds to the senders whose images always load for this message: its
  * address, and its domain. Empty unless the message passed DMARC (a forged sender is never
- * trusted), is someone else's, and its sender is not listed already.
+ * trusted), is someone else's, is not in Spam or Trash (where the list loads nothing), and its
+ * sender is not listed already.
  */
-fun AppState.alwaysLoadChoices(message: MailMessage, functions: EngineFunctions): List<ImagesSource> {
-    if (message.authenticity != Authenticity.PASS || message.ownCopy ||
+fun AppState.alwaysLoadChoices(message: MailMessage, thread: ThreadKey, functions: EngineFunctions): List<ImagesSource> {
+    if (message.authenticity != Authenticity.PASS || message.ownCopy || isBinned(message, thread) ||
         functions.imagesListed(readingOptions.imagesFrom, message.from.address)
     ) {
         return emptyList()
@@ -287,8 +314,8 @@ fun AppState.alwaysLoadChoices(message: MailMessage, functions: EngineFunctions)
  * Always loads remote images from the message's sender or their domain: added to Preferences
  * (read again first, so nothing else changes), and the message's load at once.
  */
-fun AppModel.alwaysLoadImages(source: ImagesSource, message: MailMessage) {
-    if (source !in _state.value.alwaysLoadChoices(message, functions)) return
+fun AppModel.alwaysLoadImages(source: ImagesSource, message: MailMessage, thread: ThreadKey) {
+    if (source !in _state.value.alwaysLoadChoices(message, thread, functions)) return
     allowImages(message)
     work.launch {
         val preferences = loadPreferences() ?: return@launch
