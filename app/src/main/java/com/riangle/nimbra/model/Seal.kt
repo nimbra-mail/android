@@ -3,6 +3,7 @@ package com.riangle.nimbra.model
 import androidx.annotation.StringRes
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.EncryptionState
+import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.core.MessageSecurity
 import com.riangle.nimbra.core.SecurityScheme
 import com.riangle.nimbra.core.SignatureVerdict
@@ -66,3 +67,11 @@ val MessageSecurity.seals: List<Seal>
 /** The Subject to show of a conversation: the newest its messages' encryption hid, else what the list says. */
 internal fun protectedSubject(messages: List<com.riangle.nimbra.core.MailMessage>, listed: String): String =
     messages.lastOrNull { !it.protectedSubject.isNullOrBlank() }?.protectedSubject ?: listed
+
+/**
+ * S/MIME decrypted it, and its encryption does not show that it was changed on the way: an
+ * image put around the secret text would send it to whoever changed it (EFAIL). OpenPGP mail
+ * that was changed is never decrypted.
+ */
+val MailMessage.isChangeable: Boolean
+    get() = security?.let { it.scheme == SecurityScheme.SMIME && it.encryption == EncryptionState.DECRYPTED } == true
