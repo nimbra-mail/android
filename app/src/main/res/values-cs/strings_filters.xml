@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="one">Odpovídá %d existující zpráva</item>
+        <item quantity="few">Odpovídají %d existující zprávy</item>
+        <item quantity="many">Odpovídá %d existující zprávy</item>
+        <item quantity="other">Odpovídá %d existujících zpráv</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="one">Použít na %d existující zprávu</item>
+        <item quantity="few">Použít na %d existující zprávy</item>
+        <item quantity="many">Použít na %d existující zprávy</item>
+        <item quantity="other">Použít na %d existujících zpráv</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="one">Použito na %d zprávu.</item>
+        <item quantity="few">Použito na %d zprávy.</item>
+        <item quantity="many">Použito na %d zprávy.</item>
+        <item quantity="other">Použito na %d zpráv.</item>
+    </plurals>
+    <string name="filters_title">Filtry</string>
+    <string name="filters_what">Třídit novou poštu hned po doručení.</string>
+    <string name="filters_none">Žádné filtry</string>
+    <string name="filters_how">Filtr vytvoříte volbou Filtrovat podobné zprávy v nabídce ⋯ u zprávy nebo volbou Nový filtr.</string>
+    <string name="filters_new">Nový filtr</string>
+    <string name="filters_edit">Upravit filtr</string>
+    <string name="filters_delete">Smazat</string>
+    <string name="filters_when">Když nová pošta odpovídá</string>
+    <string name="filters_do">Provést</string>
+    <string name="filters_from">Od</string>
+    <string name="filters_to">Komu</string>
+    <string name="filters_subject">Předmět</string>
+    <string name="filters_words">Obsahuje slova</string>
+    <string name="filters_without">Neobsahuje</string>
+    <string name="filters_attachment">Má přílohu</string>
+    <string name="filters_from_placeholder">Jméno, adresa nebo doména</string>
+    <string name="filters_any">Cokoli</string>
+    <string name="filters_archive">Přeskočit doručenou poštu</string>
+    <string name="filters_read">Označit jako přečtené</string>
+    <string name="filters_star">Označit hvězdičkou</string>
+    <string name="filters_label">Přidat štítky</string>
+    <string name="filters_move">Přesunout do složky</string>
+    <string name="filters_place_none">Žádná</string>
+    <string name="filters_trash">Přesunout do koše</string>
+    <string name="filters_also">Použít na existující zprávy</string>
+    <string name="filters_create">Vytvořit filtr</string>
+    <string name="filters_save">Uložit</string>
+    <string name="filters_gone">Tento štítek nebo složka už neexistuje. Upravte filtr a vyberte jiný.</string>
+    <string name="filters_needs_match">Přidejte něco, co pošta musí obsahovat.</string>
+    <string name="filters_needs_action">Vyberte, co má filtr dělat.</string>
+    <string name="filters_too_many">Účet může mít nejvýše 200 filtrů.</string>
+    <string name="filters_cannot_use">Toto hledání ve filtru použít nejde. Odeberte, co zná jen hledání Gmailu, nebo ho zkraťte.</string>
+    <string name="filters_not_saved">Filtr se nepodařilo uložit. Zkuste to znovu.</string>
+    <string name="filters_not_applied">Na existující zprávy se ho nepodařilo použít. Zkontrolujte připojení a zkuste to znovu úpravou filtru.</string>
+    <string name="filters_does_archive">přeskočit doručenou poštu</string>
+    <string name="filters_does_read">označit jako přečtené</string>
+    <string name="filters_does_star">označit hvězdičkou</string>
+    <string name="filters_does_label">štítek %1$s</string>
+    <string name="filters_does_move">přesunout do %1$s</string>
+    <string name="filters_does_trash">přesunout do koše</string>
+    <string name="filters_like_this">Filtrovat podobné zprávy</string>
+    <string name="filters_tap">Klepnutím na slovo vybereš jen poštu, která ho má v předmětu.</string>
+    <string name="filters_only">Jen pošta, která má v předmětu %1$s.</string>
+    <string name="filters_another">Přidat další</string>
+    <string name="filters_or">nebo</string>
+    <string name="filters_and">a</string>
+    <string name="filters_anyone">Kdokoli z %1$s</string>
+    <string name="filters_kept">Pošta doručená, když je Nimbra zavřená, se roztřídí, až ji příště otevřeš. Filtry jsou uložené v tomto zařízení.</string>
+    <string name="filters_newest">Nejnovější z nich. Tvoje vlastní pošta se nikdy nefiltruje.</string>
+    <string name="filters_created">Filtr vytvořen</string>
+    <string name="filters_saved">Filtr uložen</string>
+    <string name="filters_deleted">Filtr smazán</string>
+    <string name="filters_zero">Neodpovídá žádná existující zpráva</string>
+    <string name="filters_many">Odpovídá 500 nebo více existujících zpráv</string>
+</resources>

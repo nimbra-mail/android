@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="one">%d vorhandene Nachricht passt</item>
+        <item quantity="other">%d vorhandene Nachrichten passen</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="one">Auf %d vorhandene Nachricht anwenden</item>
+        <item quantity="other">Auf %d vorhandene Nachrichten anwenden</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="one">Auf %d Nachricht angewendet.</item>
+        <item quantity="other">Auf %d Nachrichten angewendet.</item>
+    </plurals>
+    <string name="filters_title">Filter</string>
+    <string name="filters_what">Neue E-Mails beim Eingang sortieren.</string>
+    <string name="filters_none">Keine Filter</string>
+    <string name="filters_how">Wähle zum Erstellen „Ähnliche Nachrichten filtern“ im ⋯-Menü einer Nachricht oder „Neuer Filter“.</string>
+    <string name="filters_new">Neuer Filter</string>
+    <string name="filters_edit">Filter bearbeiten</string>
+    <string name="filters_delete">Löschen</string>
+    <string name="filters_when">Wenn neue E-Mails Folgendes erfüllen</string>
+    <string name="filters_do">Dann</string>
+    <string name="filters_from">Von</string>
+    <string name="filters_to">An</string>
+    <string name="filters_subject">Betreff</string>
+    <string name="filters_words">Enthält die Wörter</string>
+    <string name="filters_without">Enthält nicht</string>
+    <string name="filters_attachment">Mit Anhang</string>
+    <string name="filters_from_placeholder">Name, Adresse oder Domain</string>
+    <string name="filters_any">Beliebig</string>
+    <string name="filters_archive">Posteingang überspringen</string>
+    <string name="filters_read">Als gelesen markieren</string>
+    <string name="filters_star">Mit Stern markieren</string>
+    <string name="filters_label">Labels zuweisen</string>
+    <string name="filters_move">In Ordner verschieben</string>
+    <string name="filters_place_none">Keiner</string>
+    <string name="filters_trash">In den Papierkorb</string>
+    <string name="filters_also">Auf vorhandene Nachrichten anwenden</string>
+    <string name="filters_create">Filter erstellen</string>
+    <string name="filters_save">Speichern</string>
+    <string name="filters_gone">Dieses Label oder dieser Ordner existiert nicht mehr. Bearbeite den Filter, um einen anderen zu wählen.</string>
+    <string name="filters_needs_match">Gib etwas an, das passende E-Mails enthalten müssen.</string>
+    <string name="filters_needs_action">Wähle aus, was der Filter tun soll.</string>
+    <string name="filters_too_many">Ein Konto hat höchstens 200 Filter.</string>
+    <string name="filters_cannot_use">Ein Filter kann diese Suche nicht verwenden. Entferne, was nur die Gmail-Suche kennt, oder kürze sie.</string>
+    <string name="filters_not_saved">Der Filter konnte nicht gespeichert werden. Versuche es noch einmal.</string>
+    <string name="filters_not_applied">Er konnte nicht auf vorhandene Nachrichten angewendet werden. Prüfe deine Verbindung und bearbeite den Filter, um es noch einmal zu versuchen.</string>
+    <string name="filters_does_archive">Posteingang überspringen</string>
+    <string name="filters_does_read">als gelesen markieren</string>
+    <string name="filters_does_star">mit Stern markieren</string>
+    <string name="filters_does_label">Label %1$s</string>
+    <string name="filters_does_move">nach %1$s verschieben</string>
+    <string name="filters_does_trash">in den Papierkorb</string>
+    <string name="filters_like_this">Ähnliche Nachrichten filtern</string>
+    <string name="filters_tap">Tippe auf ein Wort, um nur E-Mails mit diesem Wort im Betreff zu erfassen.</string>
+    <string name="filters_only">Nur E-Mails mit %1$s im Betreff.</string>
+    <string name="filters_another">Weiteres hinzufügen</string>
+    <string name="filters_or">oder</string>
+    <string name="filters_and">und</string>
+    <string name="filters_anyone">Alle bei %1$s</string>
+    <string name="filters_kept">E-Mails, die eintreffen, während Nimbra geschlossen ist, werden beim nächsten Öffnen sortiert. Filter werden auf diesem Gerät gespeichert.</string>
+    <string name="filters_newest">Die neuesten. Deine eigenen E-Mails werden nie gefiltert.</string>
+    <string name="filters_created">Filter erstellt</string>
+    <string name="filters_saved">Filter gespeichert</string>
+    <string name="filters_deleted">Filter gelöscht</string>
+    <string name="filters_zero">Keine vorhandenen Nachrichten passen</string>
+    <string name="filters_many">500 oder mehr vorhandene Nachrichten passen</string>
+</resources>

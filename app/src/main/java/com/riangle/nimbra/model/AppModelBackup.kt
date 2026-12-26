@@ -67,6 +67,7 @@ suspend fun AppModel.importSettingsBackup(pending: PendingBackupImport): BackupR
         loadSignatures(account.id)
     }
     loadNotificationSettings()
+    loadFilters()
     // The colours picked for avatars come with it.
     avatarColors.readAgain()
     phoneSettingsIn(pending.bytes)?.let { kept ->
@@ -192,5 +193,12 @@ fun importedSentence(name: String, review: BackupReview, listed: (List<String>) 
         else -> Words.Resource(R.string.backup_imported_add_many, listOf(name, listed(review.missing)))
     }
     if (review.added.isNotEmpty()) sentence += Words.Resource(R.string.backup_sign_in_to, listOf(listed(review.added)))
+    if (review.filtersLeftOut > 0u) sentence += Words.Number(R.plurals.backup_filters_skipped, review.filtersLeftOut.toInt())
     return sentence
+}
+
+/** What an import does to the filters here, before it is done: nothing it replaces, only what it adds, and how much of that throws mail away. */
+fun addedFiltersSentence(review: BackupReview): List<Words> = buildList {
+    if (review.filters > 0u) add(Words.Number(R.plurals.backup_replace_filters, review.filters.toInt()))
+    if (review.trashFilters > 0u) add(Words.Number(R.plurals.backup_replace_filters_trash, review.trashFilters.toInt()))
 }

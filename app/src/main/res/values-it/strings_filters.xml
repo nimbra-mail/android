@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="one">%d messaggio esistente corrisponde</item>
+        <item quantity="many">%d messaggi esistenti corrispondono</item>
+        <item quantity="other">%d messaggi esistenti corrispondono</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="one">Applica a %d messaggio esistente</item>
+        <item quantity="many">Applica a %d messaggi esistenti</item>
+        <item quantity="other">Applica a %d messaggi esistenti</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="one">Applicato a %d messaggio.</item>
+        <item quantity="many">Applicato a %d messaggi.</item>
+        <item quantity="other">Applicato a %d messaggi.</item>
+    </plurals>
+    <string name="filters_title">Filtri</string>
+    <string name="filters_what">Ordina la nuova posta all’arrivo.</string>
+    <string name="filters_none">Nessun filtro</string>
+    <string name="filters_how">Per crearne uno, scegli Filtra messaggi simili nel menu ⋯ di un messaggio, oppure Nuovo filtro.</string>
+    <string name="filters_new">Nuovo filtro</string>
+    <string name="filters_edit">Modifica filtro</string>
+    <string name="filters_delete">Elimina</string>
+    <string name="filters_when">Quando la nuova posta corrisponde a</string>
+    <string name="filters_do">Fai questo</string>
+    <string name="filters_from">Da</string>
+    <string name="filters_to">A</string>
+    <string name="filters_subject">Oggetto</string>
+    <string name="filters_words">Contiene le parole</string>
+    <string name="filters_without">Non contiene</string>
+    <string name="filters_attachment">Con allegato</string>
+    <string name="filters_from_placeholder">Nome, indirizzo o dominio</string>
+    <string name="filters_any">Qualsiasi</string>
+    <string name="filters_archive">Salta la posta in arrivo</string>
+    <string name="filters_read">Segna come letto</string>
+    <string name="filters_star">Aggiungi a Speciali</string>
+    <string name="filters_label">Applica etichette</string>
+    <string name="filters_move">Sposta nella cartella</string>
+    <string name="filters_place_none">Nessuna</string>
+    <string name="filters_trash">Sposta nel cestino</string>
+    <string name="filters_also">Applica ai messaggi esistenti</string>
+    <string name="filters_create">Crea filtro</string>
+    <string name="filters_save">Salva</string>
+    <string name="filters_gone">Quell’etichetta o cartella non esiste più. Modifica il filtro per sceglierne un’altra.</string>
+    <string name="filters_needs_match">Aggiungi qualcosa che la posta deve avere per corrispondere.</string>
+    <string name="filters_needs_action">Scegli cosa deve fare il filtro.</string>
+    <string name="filters_too_many">Un account può avere al massimo 200 filtri.</string>
+    <string name="filters_cannot_use">Un filtro non può usare questa ricerca. Togli ciò che solo la ricerca di Gmail conosce o accorciala.</string>
+    <string name="filters_not_saved">Non è stato possibile salvare il filtro. Riprova.</string>
+    <string name="filters_not_applied">Non è stato possibile applicarlo ai messaggi esistenti. Controlla la connessione, poi modifica il filtro per riprovare.</string>
+    <string name="filters_does_archive">salta la posta in arrivo</string>
+    <string name="filters_does_read">segna come letto</string>
+    <string name="filters_does_star">aggiungi a Speciali</string>
+    <string name="filters_does_label">etichetta %1$s</string>
+    <string name="filters_does_move">sposta in %1$s</string>
+    <string name="filters_does_trash">sposta nel cestino</string>
+    <string name="filters_like_this">Filtra messaggi simili</string>
+    <string name="filters_tap">Tocca una parola per prendere solo la posta che la contiene nell’oggetto.</string>
+    <string name="filters_only">Solo la posta con %1$s nell’oggetto.</string>
+    <string name="filters_another">Aggiungi altro</string>
+    <string name="filters_or">o</string>
+    <string name="filters_and">e</string>
+    <string name="filters_anyone">Chiunque di %1$s</string>
+    <string name="filters_kept">La posta che arriva mentre Nimbra è chiuso viene ordinata alla prossima apertura. I filtri sono salvati su questo dispositivo.</string>
+    <string name="filters_newest">I più recenti. La tua posta non viene mai filtrata.</string>
+    <string name="filters_created">Filtro creato</string>
+    <string name="filters_saved">Filtro salvato</string>
+    <string name="filters_deleted">Filtro eliminato</string>
+    <string name="filters_zero">Nessun messaggio esistente corrisponde</string>
+    <string name="filters_many">500 o più messaggi esistenti corrispondono</string>
+</resources>

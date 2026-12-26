@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="other">기존 메시지 %d개 일치</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="other">기존 메시지 %d개에 적용</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="other">메시지 %d개에 적용했습니다.</item>
+    </plurals>
+    <string name="filters_title">필터</string>
+    <string name="filters_what">새 메일이 도착하면 분류합니다.</string>
+    <string name="filters_none">필터 없음</string>
+    <string name="filters_how">만들려면 메시지의 ⋯ 메뉴에서 이와 같은 메시지 필터링을 선택하거나 새 필터를 선택하세요.</string>
+    <string name="filters_new">새 필터</string>
+    <string name="filters_edit">필터 편집</string>
+    <string name="filters_delete">삭제</string>
+    <string name="filters_when">새 메일이 다음과 일치하면</string>
+    <string name="filters_do">실행할 작업</string>
+    <string name="filters_from">보낸사람</string>
+    <string name="filters_to">받는사람</string>
+    <string name="filters_subject">제목</string>
+    <string name="filters_words">포함하는 단어</string>
+    <string name="filters_without">제외할 단어</string>
+    <string name="filters_attachment">첨부파일 있음</string>
+    <string name="filters_from_placeholder">이름, 주소 또는 도메인</string>
+    <string name="filters_any">모두</string>
+    <string name="filters_archive">받은편지함 건너뛰기</string>
+    <string name="filters_read">읽음으로 표시</string>
+    <string name="filters_star">별표 표시</string>
+    <string name="filters_label">라벨 적용</string>
+    <string name="filters_move">폴더로 이동</string>
+    <string name="filters_place_none">없음</string>
+    <string name="filters_trash">휴지통으로 이동</string>
+    <string name="filters_also">기존 메시지에 적용</string>
+    <string name="filters_create">필터 만들기</string>
+    <string name="filters_save">저장</string>
+    <string name="filters_gone">해당 라벨 또는 폴더가 더 이상 없습니다. 필터를 편집해 다른 것을 선택하세요.</string>
+    <string name="filters_needs_match">메일이 일치하려면 포함해야 할 조건을 추가하세요.</string>
+    <string name="filters_needs_action">필터가 할 작업을 선택하세요.</string>
+    <string name="filters_too_many">계정당 필터는 최대 200개입니다.</string>
+    <string name="filters_cannot_use">필터에 이 검색을 사용할 수 없습니다. Gmail 검색에서만 쓰는 검색어를 빼거나 더 짧게 줄이십시오.</string>
+    <string name="filters_not_saved">필터를 저장할 수 없습니다. 다시 시도하십시오.</string>
+    <string name="filters_not_applied">기존 메시지에 적용할 수 없습니다. 연결을 확인한 다음 필터를 편집하여 다시 시도하십시오.</string>
+    <string name="filters_does_archive">받은편지함 건너뛰기</string>
+    <string name="filters_does_read">읽음으로 표시</string>
+    <string name="filters_does_star">별표 표시</string>
+    <string name="filters_does_label">라벨 %1$s</string>
+    <string name="filters_does_move">%1$s(으)로 이동</string>
+    <string name="filters_does_trash">휴지통으로 이동</string>
+    <string name="filters_like_this">이와 같은 메시지 필터링</string>
+    <string name="filters_tap">단어를 탭하면 제목에 그 단어가 있는 메일만 일치합니다.</string>
+    <string name="filters_only">제목에 %1$s이(가) 있는 메일만.</string>
+    <string name="filters_another">추가</string>
+    <string name="filters_or">또는</string>
+    <string name="filters_and">그리고</string>
+    <string name="filters_anyone">%1$s의 모든 사람</string>
+    <string name="filters_kept">Nimbra가 닫혀 있는 동안 도착한 메일은 다음에 열 때 분류됩니다. 필터는 이 기기에 저장됩니다.</string>
+    <string name="filters_newest">가장 최근 메일입니다. 내가 보낸 메일은 필터링되지 않습니다.</string>
+    <string name="filters_created">필터를 만들었습니다</string>
+    <string name="filters_saved">필터를 저장했습니다</string>
+    <string name="filters_deleted">필터를 삭제했습니다</string>
+    <string name="filters_zero">일치하는 기존 메시지 없음</string>
+    <string name="filters_many">기존 메시지 500개 이상 일치</string>
+</resources>

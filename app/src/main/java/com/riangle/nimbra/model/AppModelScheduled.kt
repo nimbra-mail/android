@@ -123,7 +123,7 @@ suspend fun AppModel.cancelScheduled(scheduled: ScheduledSend, accountId: String
 suspend fun AppModel.changeScheduled(scheduled: ScheduledSend, accountId: String, atMs: Long): ScheduledChange {
     if (atMs <= upkeep.now()) return ScheduledChange.Failed
     val change = changingScheduled(accountId, scheduled) { listed ->
-        val moved = engine(accountId, report = true) { it.reschedule(accountId, listed.draftId, atMs) } ?: return@changingScheduled ScheduledChange.Failed
+        val moved = engine(accountId, report = true) { it.scheduleAgain(accountId, listed.draftId, atMs) } ?: return@changingScheduled ScheduledChange.Failed
         reached(accountId)
         show(Toast(Toast.What.Rescheduled(moved.atMs)))
         ScheduledChange.Made
@@ -140,7 +140,7 @@ suspend fun AppModel.sendScheduledNow(scheduled: ScheduledSend, accountId: Strin
     val change = changingScheduled(accountId, scheduled, isSending = true) { listed ->
         val now = upkeep.now()
         val due = if (listed.atMs <= now) listed else {
-            engine(accountId, report = true) { it.reschedule(accountId, listed.draftId, now) } ?: return@changingScheduled ScheduledChange.Failed
+            engine(accountId, report = true) { it.scheduleAgain(accountId, listed.draftId, now) } ?: return@changingScheduled ScheduledChange.Failed
         }
         val reports = sendDue(accountId).orEmpty()
         scheduledReported(reports)
@@ -248,7 +248,7 @@ private suspend fun AppModel.hasEditsOnDisk(accountId: String, due: Set<String>,
 }
 
 /** The draft saved again for [atMs], then its old time taken off when the save gave it another id (IMAP, JMAP). */
-private fun MailEngine.reschedule(accountId: String, draftId: String, atMs: Long): ScheduledSend =
+private fun MailEngine.scheduleAgain(accountId: String, draftId: String, atMs: Long): ScheduledSend =
     replacingSchedule(accountId, draftId) { scheduleSend(accountId, draft(accountId, draftId).asKept, draftId, atMs) }
 
 /** [schedule]s the message of [draftId] anew; its old time goes when the draft has another id since. */

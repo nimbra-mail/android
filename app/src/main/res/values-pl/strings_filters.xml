@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="one">Pasuje %d istniejąca wiadomość</item>
+        <item quantity="few">Pasują %d istniejące wiadomości</item>
+        <item quantity="many">Pasuje %d istniejących wiadomości</item>
+        <item quantity="other">Pasuje %d istniejącej wiadomości</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="one">Zastosuj do %d istniejącej wiadomości</item>
+        <item quantity="few">Zastosuj do %d istniejących wiadomości</item>
+        <item quantity="many">Zastosuj do %d istniejących wiadomości</item>
+        <item quantity="other">Zastosuj do %d istniejącej wiadomości</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="one">Zastosowano do %d wiadomości.</item>
+        <item quantity="few">Zastosowano do %d wiadomości.</item>
+        <item quantity="many">Zastosowano do %d wiadomości.</item>
+        <item quantity="other">Zastosowano do %d wiadomości.</item>
+    </plurals>
+    <string name="filters_title">Filtry</string>
+    <string name="filters_what">Porządkuj nową pocztę, gdy przychodzi.</string>
+    <string name="filters_none">Brak filtrów</string>
+    <string name="filters_how">Aby utworzyć filtr, wybierz Filtruj podobne wiadomości w menu ⋯ wiadomości lub Nowy filtr.</string>
+    <string name="filters_new">Nowy filtr</string>
+    <string name="filters_edit">Edytuj filtr</string>
+    <string name="filters_delete">Usuń</string>
+    <string name="filters_when">Gdy nowa poczta pasuje do</string>
+    <string name="filters_do">Wykonaj</string>
+    <string name="filters_from">Od</string>
+    <string name="filters_to">Do</string>
+    <string name="filters_subject">Temat</string>
+    <string name="filters_words">Zawiera słowa</string>
+    <string name="filters_without">Nie zawiera</string>
+    <string name="filters_attachment">Ma załącznik</string>
+    <string name="filters_from_placeholder">Nazwa, adres lub domena</string>
+    <string name="filters_any">Dowolne</string>
+    <string name="filters_archive">Pomiń skrzynkę odbiorczą</string>
+    <string name="filters_read">Oznacz jako przeczytane</string>
+    <string name="filters_star">Oznacz gwiazdką</string>
+    <string name="filters_label">Dodaj etykiety</string>
+    <string name="filters_move">Przenieś do folderu</string>
+    <string name="filters_place_none">Brak</string>
+    <string name="filters_trash">Przenieś do kosza</string>
+    <string name="filters_also">Zastosuj do istniejących wiadomości</string>
+    <string name="filters_create">Utwórz filtr</string>
+    <string name="filters_save">Zapisz</string>
+    <string name="filters_gone">Ta etykieta lub folder już nie istnieje. Edytuj filtr, aby wybrać inny.</string>
+    <string name="filters_needs_match">Dodaj coś, co poczta musi zawierać, aby pasowała.</string>
+    <string name="filters_needs_action">Wybierz, co ma robić filtr.</string>
+    <string name="filters_too_many">Konto może mieć najwyżej 200 filtrów.</string>
+    <string name="filters_cannot_use">Filtr nie może użyć tego wyszukiwania. Usuń to, co zna tylko wyszukiwarka Gmaila, albo je skróć.</string>
+    <string name="filters_not_saved">Nie udało się zapisać filtra. Spróbuj ponownie.</string>
+    <string name="filters_not_applied">Nie udało się zastosować go do istniejących wiadomości. Sprawdź połączenie i edytuj filtr, aby spróbować ponownie.</string>
+    <string name="filters_does_archive">pomiń skrzynkę odbiorczą</string>
+    <string name="filters_does_read">oznacz jako przeczytane</string>
+    <string name="filters_does_star">oznacz gwiazdką</string>
+    <string name="filters_does_label">etykieta %1$s</string>
+    <string name="filters_does_move">przenieś do %1$s</string>
+    <string name="filters_does_trash">przenieś do kosza</string>
+    <string name="filters_like_this">Filtruj podobne wiadomości</string>
+    <string name="filters_tap">Stuknij słowo, aby wybierać tylko pocztę, która ma je w temacie.</string>
+    <string name="filters_only">Tylko poczta, która ma w temacie %1$s.</string>
+    <string name="filters_another">Dodaj kolejne</string>
+    <string name="filters_or">lub</string>
+    <string name="filters_and">i</string>
+    <string name="filters_anyone">Każdy z %1$s</string>
+    <string name="filters_kept">Poczta, która przyjdzie, gdy Nimbra jest zamknięta, zostanie uporządkowana przy następnym otwarciu. Filtry są przechowywane na tym urządzeniu.</string>
+    <string name="filters_newest">Najnowsze z nich. Twoja własna poczta nigdy nie jest filtrowana.</string>
+    <string name="filters_created">Utworzono filtr</string>
+    <string name="filters_saved">Zapisano filtr</string>
+    <string name="filters_deleted">Usunięto filtr</string>
+    <string name="filters_zero">Żadna istniejąca wiadomość nie pasuje</string>
+    <string name="filters_many">Pasuje 500 lub więcej istniejących wiadomości</string>
+</resources>

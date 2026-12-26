@@ -27,4 +27,16 @@
         <item quantity="many">Ses %1$d espaces remplacent les vôtres.</item>
         <item quantity="other">Ses %1$d espaces remplacent les vôtres.</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="one">Il ajoute %1$d filtre aux vôtres.</item>
+        <item quantity="other">Il ajoute %1$d filtres aux vôtres.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="one">%1$d d’entre eux place des e-mails dans la corbeille.</item>
+        <item quantity="other">%1$d d’entre eux placent des e-mails dans la corbeille.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="one">%1$d filtre n’a pas pu être ajouté.</item>
+        <item quantity="other">%1$d filtres n’ont pas pu être ajoutés.</item>
+    </plurals>
 </resources>

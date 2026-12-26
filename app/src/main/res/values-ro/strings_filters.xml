@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="one">Se potrivește %d mesaj existent</item>
+        <item quantity="few">Se potrivesc %d mesaje existente</item>
+        <item quantity="other">Se potrivesc %d de mesaje existente</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="one">Aplică pentru %d mesaj existent</item>
+        <item quantity="few">Aplică pentru %d mesaje existente</item>
+        <item quantity="other">Aplică pentru %d de mesaje existente</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="one">Aplicat la %d mesaj.</item>
+        <item quantity="few">Aplicat la %d mesaje.</item>
+        <item quantity="other">Aplicat la %d de mesaje.</item>
+    </plurals>
+    <string name="filters_title">Filtre</string>
+    <string name="filters_what">Sortează e-mailurile noi pe măsură ce sosesc.</string>
+    <string name="filters_none">Niciun filtru</string>
+    <string name="filters_how">Pentru a crea unul, alege Filtrează mesaje similare din meniul ⋯ al unui mesaj sau Filtru nou.</string>
+    <string name="filters_new">Filtru nou</string>
+    <string name="filters_edit">Editează filtrul</string>
+    <string name="filters_delete">Șterge</string>
+    <string name="filters_when">Când un e-mail nou se potrivește cu</string>
+    <string name="filters_do">Fă asta</string>
+    <string name="filters_from">De la</string>
+    <string name="filters_to">Către</string>
+    <string name="filters_subject">Subiect</string>
+    <string name="filters_words">Conține cuvintele</string>
+    <string name="filters_without">Nu conține</string>
+    <string name="filters_attachment">Are atașament</string>
+    <string name="filters_from_placeholder">Nume, adresă sau domeniu</string>
+    <string name="filters_any">Oricare</string>
+    <string name="filters_archive">Omite Inboxul</string>
+    <string name="filters_read">Marchează ca citit</string>
+    <string name="filters_star">Marchează cu stea</string>
+    <string name="filters_label">Aplică etichete</string>
+    <string name="filters_move">Mută în dosar</string>
+    <string name="filters_place_none">Niciunul</string>
+    <string name="filters_trash">Mută în coșul de gunoi</string>
+    <string name="filters_also">Aplică mesajelor existente</string>
+    <string name="filters_create">Creează filtru</string>
+    <string name="filters_save">Salvează</string>
+    <string name="filters_gone">Eticheta sau dosarul nu mai există. Editează filtrul pentru a alege altul.</string>
+    <string name="filters_needs_match">Adaugă ceva ce trebuie să conțină e-mailul.</string>
+    <string name="filters_needs_action">Alege ce să facă filtrul.</string>
+    <string name="filters_too_many">Un cont poate avea cel mult 200 de filtre.</string>
+    <string name="filters_cannot_use">Un filtru nu poate folosi această căutare. Scoateți ce cunoaște doar căutarea Gmail sau scurtați-o.</string>
+    <string name="filters_not_saved">Filtrul nu a putut fi salvat. Încercați din nou.</string>
+    <string name="filters_not_applied">Nu a putut fi aplicat mesajelor existente. Verificați conexiunea, apoi editați filtrul pentru a încerca din nou.</string>
+    <string name="filters_does_archive">omite Inboxul</string>
+    <string name="filters_does_read">marchează ca citit</string>
+    <string name="filters_does_star">marchează cu stea</string>
+    <string name="filters_does_label">eticheta %1$s</string>
+    <string name="filters_does_move">mută în %1$s</string>
+    <string name="filters_does_trash">mută în coșul de gunoi</string>
+    <string name="filters_like_this">Filtrează mesaje similare</string>
+    <string name="filters_tap">Atinge un cuvânt ca să se potrivească doar e-mailurile care îl au în subiect.</string>
+    <string name="filters_only">Doar e-mailurile cu %1$s în subiect.</string>
+    <string name="filters_another">Adaugă încă unul</string>
+    <string name="filters_or">sau</string>
+    <string name="filters_and">și</string>
+    <string name="filters_anyone">Oricine de la %1$s</string>
+    <string name="filters_kept">E-mailurile care sosesc cât Nimbra este închis sunt sortate data viitoare când îl deschizi. Filtrele sunt păstrate pe acest dispozitiv.</string>
+    <string name="filters_newest">Cele mai noi. E-mailurile tale nu sunt filtrate niciodată.</string>
+    <string name="filters_created">Filtru creat</string>
+    <string name="filters_saved">Filtru salvat</string>
+    <string name="filters_deleted">Filtru șters</string>
+    <string name="filters_zero">Niciun mesaj existent nu se potrivește</string>
+    <string name="filters_many">Se potrivesc 500 sau mai multe mesaje existente</string>
+</resources>

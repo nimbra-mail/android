@@ -27,4 +27,17 @@
         <item quantity="few">Cele %1$d spații ale sale le înlocuiesc pe ale dvs.</item>
         <item quantity="other">Cele %1$d de spații ale sale le înlocuiesc pe ale dvs.</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="one">Adaugă %1$d filtru la ale dvs.</item>
+        <item quantity="few">Adaugă %1$d filtre la ale dvs.</item>
+        <item quantity="other">Adaugă %1$d de filtre la ale dvs.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="other">%1$d dintre ele mută e-mailuri în coșul de gunoi.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="one">%1$d filtru nu a putut fi adăugat.</item>
+        <item quantity="few">%1$d filtre nu au putut fi adăugate.</item>
+        <item quantity="other">%1$d de filtre nu au putut fi adăugate.</item>
+    </plurals>
 </resources>

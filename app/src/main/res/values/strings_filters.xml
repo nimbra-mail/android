@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A filter's page: how much mail it catches now. -->
+    <plurals name="filters_match">
+        <item quantity="one">%d existing message matches</item>
+        <item quantity="other">%d existing messages match</item>
+    </plurals>
+    <!-- A filter's page: a switch. -->
+    <plurals name="filters_apply">
+        <item quantity="one">Apply to %d existing message</item>
+        <item quantity="other">Apply to %d existing messages</item>
+    </plurals>
+    <!-- After a filter was applied to mail already there. -->
+    <plurals name="filters_done">
+        <item quantity="one">Done to %d message.</item>
+        <item quantity="other">Done to %d messages.</item>
+    </plurals>
+    <!-- Settings: the row and page of mail filters. -->
+    <string name="filters_title">Filters</string>
+    <!-- Under Filters. -->
+    <string name="filters_what">Sort new mail as it arrives.</string>
+    <!-- Filters: none made yet. -->
+    <string name="filters_none">No filters</string>
+    <!-- Filters: none made yet, how to make one. -->
+    <string name="filters_how">To make one, choose Filter messages like this in a message\'s ⋯ menu, or New filter.</string>
+    <!-- Makes a mail filter, and the title of its page. -->
+    <string name="filters_new">New filter</string>
+    <!-- The page that changes a mail filter. -->
+    <string name="filters_edit">Edit filter</string>
+    <!-- Deletes a mail filter. -->
+    <string name="filters_delete">Delete</string>
+    <!-- A filter's page: over what it looks for. -->
+    <string name="filters_when">When new mail matches</string>
+    <!-- A filter's page: over what it does. -->
+    <string name="filters_do">Do this</string>
+    <!-- A filter's field: the sender. -->
+    <string name="filters_from">From</string>
+    <!-- A filter's field: the recipient. -->
+    <string name="filters_to">To</string>
+    <!-- A filter's field. -->
+    <string name="filters_subject">Subject</string>
+    <!-- A filter's field. -->
+    <string name="filters_words">Has the words</string>
+    <!-- A filter's field: words that leave a mail out. -->
+    <string name="filters_without">Doesn\'t have</string>
+    <!-- A filter looks for mail with a file. -->
+    <string name="filters_attachment">Has an attachment</string>
+    <!-- In a filter's empty From field. -->
+    <string name="filters_from_placeholder">Name, address or domain</string>
+    <!-- In a filter's empty To or Subject field. -->
+    <string name="filters_any">Any</string>
+    <!-- What a filter does. -->
+    <string name="filters_archive">Skip the inbox</string>
+    <!-- What a filter does. -->
+    <string name="filters_read">Mark as read</string>
+    <!-- What a filter does. -->
+    <string name="filters_star">Star it</string>
+    <!-- What a filter does, where mail can have several labels. -->
+    <string name="filters_label">Apply labels</string>
+    <!-- What a filter does, where mail is in one folder. -->
+    <string name="filters_move">Move to folder</string>
+    <!-- No label or folder picked in a filter. -->
+    <string name="filters_place_none">None</string>
+    <!-- What a filter does. -->
+    <string name="filters_trash">Move to Trash</string>
+    <!-- A filter's page: a switch. -->
+    <string name="filters_also">Apply to existing messages</string>
+    <!-- Saves a new mail filter. -->
+    <string name="filters_create">Create filter</string>
+    <!-- Saves a changed mail filter. -->
+    <string name="filters_save">Save</string>
+    <!-- In the list, under a filter whose label no longer exists. -->
+    <string name="filters_gone">That label or folder is gone. Edit the filter to pick another.</string>
+    <!-- Why a filter cannot be saved. -->
+    <string name="filters_needs_match">Add something mail must have to match.</string>
+    <!-- Why a filter cannot be saved. -->
+    <string name="filters_needs_action">Choose something for the filter to do.</string>
+    <!-- Why a filter cannot be saved. -->
+    <string name="filters_too_many">An account keeps at most 200 filters.</string>
+    <!-- Why a filter cannot be saved. -->
+    <string name="filters_cannot_use">A filter can’t use this search. Take out what only Gmail’s search knows, or make it shorter.</string>
+    <!-- Saving a filter failed. -->
+    <string name="filters_not_saved">The filter could not be saved. Try again.</string>
+    <!-- The filter is saved, but not done to mail already there. -->
+    <string name="filters_not_applied">It could not be applied to existing messages. Check your connection, then edit the filter to try again.</string>
+    <!-- What a filter does, in a list: Skip the inbox, mark as read. -->
+    <string name="filters_does_archive">skip the inbox</string>
+    <!-- What a filter does, in a list. -->
+    <string name="filters_does_read">mark as read</string>
+    <!-- What a filter does, in a list. -->
+    <string name="filters_does_star">star it</string>
+    <!-- What a filter does, in a list. The label. -->
+    <string name="filters_does_label">label %1$s</string>
+    <!-- What a filter does, in a list. The folder. -->
+    <string name="filters_does_move">move to %1$s</string>
+    <!-- What a filter does, in a list. -->
+    <string name="filters_does_trash">move to Trash</string>
+    <!-- A message's menu: opens a new filter filled in from it. -->
+    <string name="filters_like_this">Filter messages like this</string>
+    <!-- A new filter made from a mail: under the words of its subject. -->
+    <string name="filters_tap">Tap a word to only match mail with it in the subject.</string>
+    <!-- A new filter made from a mail: the words picked in its subject, as “a” or “b”. -->
+    <string name="filters_only">Only mail with %1$s in its subject.</string>
+    <!-- In a filter's field that has a value: type one more. -->
+    <string name="filters_another">Add another</string>
+    <!-- Between two values of a filter's field: either is enough. -->
+    <string name="filters_or">or</string>
+    <!-- Between two lines of a filter: both are needed. -->
+    <string name="filters_and">and</string>
+    <!-- A filter's From: everyone of the sender's domain. -->
+    <string name="filters_anyone">Anyone at %1$s</string>
+    <!-- Under the list of filters. -->
+    <string name="filters_kept">Mail that arrives while Nimbra is closed is sorted the next time you open it. Filters are kept on this device.</string>
+    <!-- Under the mail a filter catches now, when not all of it is shown. -->
+    <string name="filters_newest">The newest ones. Your own mail is never filtered.</string>
+    <!-- After making a filter. -->
+    <string name="filters_created">Filter created</string>
+    <!-- After changing a filter. -->
+    <string name="filters_saved">Filter saved</string>
+    <!-- After deleting a filter, with Undo. -->
+    <string name="filters_deleted">Filter deleted</string>
+    <!-- A filter's page: how much mail it catches now. -->
+    <string name="filters_zero">No existing messages match</string>
+    <!-- A filter's page: how much mail it catches now. -->
+    <string name="filters_many">500 or more existing messages match</string>
+</resources>

@@ -26,4 +26,16 @@
         <item quantity="one">De %1$d ruimtes erin vervangen de jouwe.</item>
         <item quantity="other">De %1$d ruimtes erin vervangen de jouwe.</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="one">Het voegt %1$d filter toe aan de jouwe.</item>
+        <item quantity="other">Het voegt %1$d filters toe aan de jouwe.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="one">%1$d daarvan verplaatst mail naar de prullenbak.</item>
+        <item quantity="other">%1$d daarvan verplaatsen mail naar de prullenbak.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="one">%1$d filter kon niet worden toegevoegd.</item>
+        <item quantity="other">%1$d filters konden niet worden toegevoegd.</item>
+    </plurals>
 </resources>

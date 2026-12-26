@@ -50,6 +50,7 @@ import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.features.addaccount.AddAccountSheet
 import com.riangle.nimbra.features.compose.ComposeScreen
 import com.riangle.nimbra.features.notifications.NotificationAskSheet
+import com.riangle.nimbra.features.filters.FilterSheet
 import com.riangle.nimbra.features.settings.SettingsSheet
 import com.riangle.nimbra.features.welcome.WelcomeScreen
 import com.riangle.nimbra.model.AddAccountStart
@@ -138,6 +139,7 @@ fun NimbraApp(model: AppModel) {
                 ComposeScreen(model, state, composer)
             }
         }
+        FilterSheet(model, state, centred = window.layout == AppLayout.Regular, width = window.width, height = window.height)
         if (state.showsSettings) SettingsSheet(model, state, centred = window.layout == AppLayout.Regular, width = window.width, height = window.height)
     }
     state.addingAccount?.let { start -> AddAccount(model, start, state.isSigningIn) }

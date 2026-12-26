@@ -23,6 +23,7 @@ import com.riangle.nimbra.core.Discovery
 import com.riangle.nimbra.core.DraftMessage
 import com.riangle.nimbra.core.DraftStart
 import com.riangle.nimbra.core.DraftState
+import com.riangle.nimbra.core.FilterProblem
 import com.riangle.nimbra.core.FolderRole
 import com.riangle.nimbra.core.FoundPerson
 import com.riangle.nimbra.core.ImageKind
@@ -36,6 +37,7 @@ import com.riangle.nimbra.core.LabelCount
 import com.riangle.nimbra.core.LinkedMessage
 import com.riangle.nimbra.core.MailHeld
 import com.riangle.nimbra.core.MailMessage
+import com.riangle.nimbra.core.MailFilter
 import com.riangle.nimbra.core.MailServers
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
@@ -440,8 +442,60 @@ class SampleEngine(
     override fun searchMessages(accountId: String, query: String, page: String?, limit: UInt): ThreadPage = synchronized(lock) {
         if (offline) throw NimbraException.Offline()
         val found = search(accountId, query, page, limit).threads.map { it.id }.toSet()
-        ThreadPage(messages.of(samples(accountId).filter { it.row.id in found }).map { it.row }, null)
+        // A filter's search, with its own words ("or", phrases), finds the messages it is about.
+        val rows = if (found.isEmpty()) filterMatches(accountId, query).map { it.row }
+        else messages.of(samples(accountId).filter { it.row.id in found }).map { it.row }
+        ThreadPage(rows, null)
     }
+
+    // Mail filters (AppModelFilters)
+
+    private val filterKeeper = SampleFilters(ids)
+
+    /** The messages a filter's search finds, newest first: none the user wrote, nor in Trash or Spam. */
+    private fun filterMatches(accountId: String, query: String): List<SampleMessages.One> {
+        val own = account(accountId).email
+        val out = setOf(Mailbox.Trash, Mailbox.Spam, Mailbox.Drafts, Mailbox.Sent)
+        val kept = (items + filed.filter { it.mailbox !in out }.map { it.item }).filter { it.account.id == accountId }
+        return messages.of(kept).filter { one ->
+            val message = one.thread.messages.first()
+            !message.ownCopy && !message.from.address.equals(own, ignoreCase = true) && SampleFilters.matches(one, query)
+        }
+    }
+
+    override fun filters(accountId: String): List<MailFilter> = synchronized(lock) { filterKeeper.list(account(accountId).id) }
+
+    override fun filterProblem(accountId: String, filter: MailFilter): FilterProblem? =
+        synchronized(lock) { filterKeeper.problem(account(accountId).id, filter) }
+
+    override fun saveFilter(accountId: String, filter: MailFilter): MailFilter = synchronized(lock) { filterKeeper.save(account(accountId).id, filter) }
+
+    override fun deleteFilter(accountId: String, filterId: String) = synchronized(lock) { filterKeeper.delete(accountId, filterId) }
+
+    override fun moveFilter(accountId: String, filterId: String, to: UInt) = synchronized(lock) { filterKeeper.move(accountId, filterId, to.toInt()) }
+
+    override fun countFilterMatches(accountId: String, query: String): UInt = synchronized(lock) {
+        if (offline) throw NimbraException.Offline()
+        filterMatches(accountId, query).size.toUInt()
+    }
+
+    /** Done to the conversations of the messages found: the demo's lists are of conversations. */
+    override fun applyFilter(accountId: String, filter: MailFilter): UInt = synchronized(lock) {
+        if (offline) throw NimbraException.Offline()
+        val found = filterMatches(accountId, filter.query)
+        val inbox = items.map { it.row.id }.toSet()
+        for (id in found.map { it.item.row.id }.distinct()) {
+            if (filter.markRead) apply(accountId, id, ThreadAction.MARK_READ)
+            if (filter.star) apply(accountId, id, ThreadAction.STAR)
+            if (filter.labelIds.isNotEmpty()) labelling.relabel(accountId, id, filter.labelIds, emptyList())
+            filter.moveTo?.let { labelling.move(accountId, id, it, fromInbox = id in inbox) }
+            if (filter.trash) apply(accountId, id, ThreadAction.TRASH) else if (filter.archive && id in inbox) apply(accountId, id, ThreadAction.DONE)
+        }
+        found.size.toUInt()
+    }
+
+    /** Nothing came while the demo was closed. */
+    override fun sweepFilters(accountId: String): UInt = 0u
 
     override fun searchAttachmentFacts(accountId: String, query: String, threadIds: List<String>, newestMs: Long): List<AttachmentFacts> =
         threadIds.map { AttachmentFacts(files = null, invite = null) }

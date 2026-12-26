@@ -176,6 +176,8 @@ internal suspend fun AppModel.checkForNewMail(canAsk: Boolean) {
             // The badge counts all folders: what is unread outside the inbox, kept for it.
             if (preferences.badgeAllFolders) countUnreadElsewhere(account)
             if (result.expired) shownInbox(account)?.let { refresh(it) }
+            // Its filters ran in that check, after the inbox was listed: what they took out or marked is listed again.
+            else if (result.changedThreads.isNotEmpty() && engine(account) { it.filters(account) }?.isNotEmpty() == true) relistFiltered(account)
             val state = _state.value
             // Silent when the account is muted or its Space is (the engine's `notify` says so too).
             val notes = MailNotification.newMail(result, account, muted = !notifiesNow(account), sound = preferences.notificationSound)

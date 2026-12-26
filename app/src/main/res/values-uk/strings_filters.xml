@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="one">Відповідає %d наявний лист</item>
+        <item quantity="few">Відповідають %d наявні листи</item>
+        <item quantity="many">Відповідають %d наявних листів</item>
+        <item quantity="other">Відповідає %d наявного листа</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="one">Застосувати до %d наявного листа</item>
+        <item quantity="few">Застосувати до %d наявних листів</item>
+        <item quantity="many">Застосувати до %d наявних листів</item>
+        <item quantity="other">Застосувати до %d наявного листа</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="one">Застосовано до %d листа.</item>
+        <item quantity="few">Застосовано до %d листів.</item>
+        <item quantity="many">Застосовано до %d листів.</item>
+        <item quantity="other">Застосовано до %d листа.</item>
+    </plurals>
+    <string name="filters_title">Фільтри</string>
+    <string name="filters_what">Сортувати нову пошту, щойно вона надходить.</string>
+    <string name="filters_none">Немає фільтрів</string>
+    <string name="filters_how">Щоб створити фільтр, виберіть «Фільтрувати схожі листи» в меню ⋯ листа або «Новий фільтр».</string>
+    <string name="filters_new">Новий фільтр</string>
+    <string name="filters_edit">Змінити фільтр</string>
+    <string name="filters_delete">Видалити</string>
+    <string name="filters_when">Коли новий лист відповідає</string>
+    <string name="filters_do">Дії</string>
+    <string name="filters_from">Від</string>
+    <string name="filters_to">Кому</string>
+    <string name="filters_subject">Тема</string>
+    <string name="filters_words">Містить слова</string>
+    <string name="filters_without">Не містить</string>
+    <string name="filters_attachment">Має вкладення</string>
+    <string name="filters_from_placeholder">Ім’я, адреса або домен</string>
+    <string name="filters_any">Будь-які</string>
+    <string name="filters_archive">Пропустити «Вхідні»</string>
+    <string name="filters_read">Позначити як прочитане</string>
+    <string name="filters_star">Позначити зірочкою</string>
+    <string name="filters_label">Додати мітки</string>
+    <string name="filters_move">Перемістити до папки</string>
+    <string name="filters_place_none">Немає</string>
+    <string name="filters_trash">Перемістити в кошик</string>
+    <string name="filters_also">Застосувати до наявних листів</string>
+    <string name="filters_create">Створити фільтр</string>
+    <string name="filters_save">Зберегти</string>
+    <string name="filters_gone">Цієї мітки чи папки більше немає. Змініть фільтр, щоб вибрати іншу.</string>
+    <string name="filters_needs_match">Додайте те, що має бути в листі.</string>
+    <string name="filters_needs_action">Виберіть, що має робити фільтр.</string>
+    <string name="filters_too_many">В обліковому записі може бути не більше 200 фільтрів.</string>
+    <string name="filters_cannot_use">Фільтр не може використовувати цей пошук. Приберіть те, що розуміє лише пошук Gmail, або скоротіть його.</string>
+    <string name="filters_not_saved">Не вдалося зберегти фільтр. Спробуйте ще раз.</string>
+    <string name="filters_not_applied">Не вдалося застосувати його до наявних листів. Перевірте з’єднання та змініть фільтр, щоб спробувати ще раз.</string>
+    <string name="filters_does_archive">пропустити «Вхідні»</string>
+    <string name="filters_does_read">позначити як прочитане</string>
+    <string name="filters_does_star">позначити зірочкою</string>
+    <string name="filters_does_label">мітка %1$s</string>
+    <string name="filters_does_move">перемістити до %1$s</string>
+    <string name="filters_does_trash">перемістити в кошик</string>
+    <string name="filters_like_this">Фільтрувати схожі листи</string>
+    <string name="filters_tap">Торкніться слова, щоб відповідали лише листи з ним у темі.</string>
+    <string name="filters_only">Лише листи, у темі яких є %1$s.</string>
+    <string name="filters_another">Додати ще</string>
+    <string name="filters_or">або</string>
+    <string name="filters_and">і</string>
+    <string name="filters_anyone">Усі з %1$s</string>
+    <string name="filters_kept">Пошта, що надходить, поки Nimbra закрита, сортується, коли ви відкриєте її знову. Фільтри зберігаються на цьому пристрої.</string>
+    <string name="filters_newest">Найновіші. Ваші власні листи ніколи не фільтруються.</string>
+    <string name="filters_created">Фільтр створено</string>
+    <string name="filters_saved">Фільтр збережено</string>
+    <string name="filters_deleted">Фільтр видалено</string>
+    <string name="filters_zero">Немає відповідних листів</string>
+    <string name="filters_many">Відповідає 500 або більше наявних листів</string>
+</resources>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="one">%d olemassa oleva viesti vastaa</item>
+        <item quantity="other">%d olemassa olevaa viestiä vastaa</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="one">Käytä %d olemassa olevaan viestiin</item>
+        <item quantity="other">Käytä %d olemassa olevaan viestiin</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="one">Tehty %d viestille.</item>
+        <item quantity="other">Tehty %d viestille.</item>
+    </plurals>
+    <string name="filters_title">Suodattimet</string>
+    <string name="filters_what">Lajittele uudet viestit saapuessaan.</string>
+    <string name="filters_none">Ei suodattimia</string>
+    <string name="filters_how">Luo suodatin valitsemalla viestin ⋯-valikosta Suodata tällaiset viestit tai Uusi suodatin.</string>
+    <string name="filters_new">Uusi suodatin</string>
+    <string name="filters_edit">Muokkaa suodatinta</string>
+    <string name="filters_delete">Poista</string>
+    <string name="filters_when">Kun uusi viesti vastaa ehtoja</string>
+    <string name="filters_do">Tee tämä</string>
+    <string name="filters_from">Lähettäjä</string>
+    <string name="filters_to">Vastaanottaja</string>
+    <string name="filters_subject">Aihe</string>
+    <string name="filters_words">Sisältää sanat</string>
+    <string name="filters_without">Ei sisällä</string>
+    <string name="filters_attachment">Sisältää liitteen</string>
+    <string name="filters_from_placeholder">Nimi, osoite tai verkkotunnus</string>
+    <string name="filters_any">Mikä tahansa</string>
+    <string name="filters_archive">Ohita saapuneet</string>
+    <string name="filters_read">Merkitse luetuksi</string>
+    <string name="filters_star">Merkitse tähdellä</string>
+    <string name="filters_label">Lisää tunnisteet</string>
+    <string name="filters_move">Siirrä kansioon</string>
+    <string name="filters_place_none">Ei mitään</string>
+    <string name="filters_trash">Siirrä roskakoriin</string>
+    <string name="filters_also">Käytä olemassa oleviin viesteihin</string>
+    <string name="filters_create">Luo suodatin</string>
+    <string name="filters_save">Tallenna</string>
+    <string name="filters_gone">Tunnistetta tai kansiota ei enää ole. Valitse toinen muokkaamalla suodatinta.</string>
+    <string name="filters_needs_match">Lisää jotain, mitä viestissä on oltava.</string>
+    <string name="filters_needs_action">Valitse, mitä suodatin tekee.</string>
+    <string name="filters_too_many">Tilillä voi olla enintään 200 suodatinta.</string>
+    <string name="filters_cannot_use">Suodatin ei voi käyttää tätä hakua. Poista se, minkä vain Gmailin haku tuntee, tai lyhennä hakua.</string>
+    <string name="filters_not_saved">Suodatinta ei voitu tallentaa. Yritä uudelleen.</string>
+    <string name="filters_not_applied">Sitä ei voitu käyttää olemassa oleviin viesteihin. Tarkista yhteytesi ja yritä uudelleen muokkaamalla suodatinta.</string>
+    <string name="filters_does_archive">ohita saapuneet</string>
+    <string name="filters_does_read">merkitse luetuksi</string>
+    <string name="filters_does_star">merkitse tähdellä</string>
+    <string name="filters_does_label">tunniste %1$s</string>
+    <string name="filters_does_move">siirrä kansioon %1$s</string>
+    <string name="filters_does_trash">siirrä roskakoriin</string>
+    <string name="filters_like_this">Suodata tällaiset viestit</string>
+    <string name="filters_tap">Napauta sanaa, niin suodatin poimii vain viestit, joiden aiheessa se on.</string>
+    <string name="filters_only">Vain viestit, joiden aiheessa on %1$s.</string>
+    <string name="filters_another">Lisää toinen</string>
+    <string name="filters_or">tai</string>
+    <string name="filters_and">ja</string>
+    <string name="filters_anyone">Kaikki osoitteesta %1$s</string>
+    <string name="filters_kept">Viestit, jotka saapuvat Nimbran ollessa suljettuna, lajitellaan, kun avaat sen seuraavan kerran. Suodattimet tallennetaan tälle laitteelle.</string>
+    <string name="filters_newest">Uusimmat. Omia viestejäsi ei koskaan suodateta.</string>
+    <string name="filters_created">Suodatin luotu</string>
+    <string name="filters_saved">Suodatin tallennettu</string>
+    <string name="filters_deleted">Suodatin poistettu</string>
+    <string name="filters_zero">Mikään olemassa oleva viesti ei vastaa</string>
+    <string name="filters_many">Vähintään 500 olemassa olevaa viestiä vastaa</string>
+</resources>

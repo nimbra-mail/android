@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="one">Coincide %d mensaje existente</item>
+        <item quantity="many">Coinciden %d mensajes existentes</item>
+        <item quantity="other">Coinciden %d mensajes existentes</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="one">Aplicar a %d mensaje existente</item>
+        <item quantity="many">Aplicar a %d mensajes existentes</item>
+        <item quantity="other">Aplicar a %d mensajes existentes</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="one">Aplicado a %d mensaje.</item>
+        <item quantity="many">Aplicado a %d mensajes.</item>
+        <item quantity="other">Aplicado a %d mensajes.</item>
+    </plurals>
+    <string name="filters_title">Filtros</string>
+    <string name="filters_what">Ordena el correo nuevo cuando llega.</string>
+    <string name="filters_none">No hay filtros</string>
+    <string name="filters_how">Para crear uno, elige Filtrar mensajes como este en el menú ⋯ de un mensaje, o Nuevo filtro.</string>
+    <string name="filters_new">Nuevo filtro</string>
+    <string name="filters_edit">Editar filtro</string>
+    <string name="filters_delete">Eliminar</string>
+    <string name="filters_when">Cuando el correo nuevo coincida con</string>
+    <string name="filters_do">Hacer esto</string>
+    <string name="filters_from">De</string>
+    <string name="filters_to">Para</string>
+    <string name="filters_subject">Asunto</string>
+    <string name="filters_words">Contiene las palabras</string>
+    <string name="filters_without">No contiene</string>
+    <string name="filters_attachment">Tiene archivo adjunto</string>
+    <string name="filters_from_placeholder">Nombre, dirección o dominio</string>
+    <string name="filters_any">Cualquiera</string>
+    <string name="filters_archive">Omitir la bandeja de entrada</string>
+    <string name="filters_read">Marcar como leído</string>
+    <string name="filters_star">Destacar</string>
+    <string name="filters_label">Aplicar etiquetas</string>
+    <string name="filters_move">Mover a carpeta</string>
+    <string name="filters_place_none">Ninguna</string>
+    <string name="filters_trash">Mover a la papelera</string>
+    <string name="filters_also">Aplicar a mensajes existentes</string>
+    <string name="filters_create">Crear filtro</string>
+    <string name="filters_save">Guardar</string>
+    <string name="filters_gone">Esa etiqueta o carpeta ya no existe. Edita el filtro para elegir otra.</string>
+    <string name="filters_needs_match">Añade algo que deba tener el correo para coincidir.</string>
+    <string name="filters_needs_action">Elige qué debe hacer el filtro.</string>
+    <string name="filters_too_many">Una cuenta puede tener como máximo 200 filtros.</string>
+    <string name="filters_cannot_use">Un filtro no puede usar esta búsqueda. Quita lo que solo entiende la búsqueda de Gmail o acórtala.</string>
+    <string name="filters_not_saved">No se ha podido guardar el filtro. Inténtalo de nuevo.</string>
+    <string name="filters_not_applied">No se ha podido aplicar a los mensajes existentes. Comprueba tu conexión y edita el filtro para volver a intentarlo.</string>
+    <string name="filters_does_archive">omitir la bandeja de entrada</string>
+    <string name="filters_does_read">marcar como leído</string>
+    <string name="filters_does_star">destacar</string>
+    <string name="filters_does_label">etiqueta %1$s</string>
+    <string name="filters_does_move">mover a %1$s</string>
+    <string name="filters_does_trash">mover a la papelera</string>
+    <string name="filters_like_this">Filtrar mensajes como este</string>
+    <string name="filters_tap">Toca una palabra para que solo coincida el correo que la tiene en el asunto.</string>
+    <string name="filters_only">Solo correo con %1$s en el asunto.</string>
+    <string name="filters_another">Añadir otro</string>
+    <string name="filters_or">o</string>
+    <string name="filters_and">y</string>
+    <string name="filters_anyone">Cualquiera de %1$s</string>
+    <string name="filters_kept">El correo que llega mientras Nimbra está cerrado se ordena la próxima vez que lo abras. Los filtros se guardan en este dispositivo.</string>
+    <string name="filters_newest">Los más recientes. Tu propio correo nunca se filtra.</string>
+    <string name="filters_created">Filtro creado</string>
+    <string name="filters_saved">Filtro guardado</string>
+    <string name="filters_deleted">Filtro eliminado</string>
+    <string name="filters_zero">No coincide ningún mensaje existente</string>
+    <string name="filters_many">Coinciden 500 o más mensajes existentes</string>
+</resources>

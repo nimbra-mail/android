@@ -111,12 +111,13 @@ data class RowPill(val name: String, val dot: Color, val icon: NimbraIcon? = nul
  * colour: a bar down the row's left edge, its whole height, so one account's rows read as
  * one bar (iOS: ThreadRow's accountStripe).
  *
- * [title] takes the names' place (Scheduled's "To: Ana"), the faces staying theirs.
+ * [title] takes the names' place (Scheduled's "To: Ana"), the faces staying theirs. Without
+ * [onClick] it is only shown (the mail a filter catches), on whatever is under it.
  */
 @Composable
 fun ThreadRowView(
     row: ThreadRow,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
     accountId: String? = row.accountId,
     labels: List<String> = emptyList(),
     labelDot: Color? = null,
@@ -164,7 +165,7 @@ fun ThreadRowView(
                     drawRect(stripe, size = Size(AccountStripeWidth.toPx(), size.height))
                 },
             )
-            .background(colors.bgList)
+            .then(if (onClick == null) Modifier else Modifier.background(colors.bgList))
             .padding(horizontal = inset)
             // The phone's rows keep their square press.
             .then(
@@ -172,9 +173,12 @@ fun ThreadRowView(
                 else Modifier.clip(highlight).background(if (selectedNow) colors.surfaceSelected else Color.Transparent, highlight),
             )
             .then(if (onShiftClick == null) Modifier else Modifier.pointerInput(Unit) { shift.follow(this) })
-            .combinedClickable(
-                onClick = { if (shift.held && onShiftClick != null) onShiftClick() else onClick() },
-                onLongClick = onLongClick,
+            .then(
+                if (onClick == null) Modifier
+                else Modifier.combinedClickable(
+                    onClick = { if (shift.held && onShiftClick != null) onShiftClick() else onClick() },
+                    onLongClick = onLongClick,
+                ),
             )
             .semantics(mergeDescendants = true) {
                 if (row.unread) stateDescription = unreadText

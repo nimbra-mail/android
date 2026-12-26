@@ -11,6 +11,7 @@ import com.riangle.nimbra.model.Words
 fun Words.text(): String = when (this) {
     is Words.Resource -> stringResource(id, *args.toTypedArray())
     is Words.Verbatim -> text
+    is Words.Number -> pluralStringResource(id, count, count)
     is Words.Counted -> pluralStringResource(id, list.size, Words.joined(list, LocalConfiguration.current.locales[0]))
     is Words.At -> stringResource(id, Words.time(atMs))
     is Words.Because -> stringResource(id, why.text())

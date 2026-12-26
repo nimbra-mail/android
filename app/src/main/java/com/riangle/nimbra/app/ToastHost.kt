@@ -91,6 +91,11 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, o
         is Toast.What.BinAlreadyEmpty -> NimbraIcon.Trash to stringResource(R.string.bin_already_empty, binName(what.spam))
         is Toast.What.BinEmptied -> NimbraIcon.Trash to pluralStringResource(R.plurals.bin_emptied, what.count, what.count, binName(what.spam))
         is Toast.What.BinNotEmptied -> NimbraIcon.Alert to stringResource(R.string.bin_not_emptied, binName(what.spam))
+        is Toast.What.FilterSaved -> NimbraIcon.Sort to stringResource(if (what.isNew) R.string.filters_created else R.string.filters_saved)
+        is Toast.What.FilterDone -> NimbraIcon.Sort to pluralStringResource(R.plurals.filters_done, what.count, what.count)
+        Toast.What.FilterNotApplied -> NimbraIcon.Alert to stringResource(R.string.filters_not_applied)
+        Toast.What.FilterDeleted -> NimbraIcon.Trash to stringResource(R.string.filters_deleted)
+        Toast.What.FilterNotSaved -> NimbraIcon.Alert to stringResource(R.string.filters_not_saved)
         is Toast.What.BulkRunning -> what.action.icon to bulkRunning(what)
         is Toast.What.BulkDone -> when {
             what.failed > 0 -> NimbraIcon.Alert
@@ -111,6 +116,7 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, o
         cancel = if (toast.cancel != null) stringResource(R.string.cancel) else null,
         onCancel = onCancel,
         progress = toast.progress,
+        isWorking = (toast.what as? Toast.What.FilterSaved)?.applying == true,
     )
 }
 
