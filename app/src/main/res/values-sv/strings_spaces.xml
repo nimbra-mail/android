@@ -39,6 +39,12 @@
         <item quantity="one">%1$s, %2$d oläst, tystat</item>
         <item quantity="other">%1$s, %2$d olästa, tystat</item>
     </plurals>
+    <string name="spaces_button">Områden, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Områden, %1$s, %2$d oläst i andra</item>
+        <item quantity="other">Områden, %1$s, %2$d olästa i andra</item>
+    </plurals>
+    <string name="show_tabs">Visa flikar</string>
     <string name="spaces_reorder">Ändra ordning</string>
     <string name="spaces_color_none">Ingen färg</string>
     <string name="spaces_color_red">Röd</string>
@@ -74,11 +80,11 @@
     <string name="settings_spaces_point_inbox">En egen inkorg</string>
     <string name="settings_spaces_point_inbox_detail">Brevlådor, Alla inkorgar, sökning och menyn Från visar bara områdets konton.</string>
     <string name="settings_spaces_point_switch">Byt på ett ögonblick</string>
-    <string name="settings_spaces_point_switch_detail">Längst ned i Brevlådor, eller genom att svepa åt sidan.</string>
+    <string name="settings_spaces_point_switch_detail">Längst ned på skärmen, eller genom att svepa åt sidan i Brevlådor.</string>
     <string name="settings_spaces_point_mute">Tyst när det är tystat</string>
     <string name="settings_spaces_point_mute_detail">Ett tystat område skickar inga notiser och visar inget märke, bara en grå prick.</string>
     <string name="settings_spaces_new_note">Välj dess konton när du skapar det. Resten stannar där de är.</string>
-    <string name="settings_spaces_intro">Varje område har en egen inkorg, sökning och Från-meny. Byt längst ned i Brevlådor; tryck länge på ett område för att se dess meny.</string>
+    <string name="settings_spaces_intro">Varje område har en egen inkorg, sökning och Från-meny. Byt längst ned på skärmen; tryck länge på ett område för att se dess meny.</string>
     <string name="settings_spaces_reorder_intro">Dra ett område för att ändra dess plats i områdesväljaren.</string>
     <string name="settings_spaces_no_accounts">Inga konton</string>
     <plurals name="settings_spaces_count">

@@ -39,6 +39,12 @@
         <item quantity="one">%1$s, %2$d e palexuar, e heshtur</item>
         <item quantity="other">%1$s, %2$d të palexuara, e heshtur</item>
     </plurals>
+    <string name="spaces_button">Hapësirat, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Hapësirat, %1$s, %2$d e palexuar në të tjerat</item>
+        <item quantity="other">Hapësirat, %1$s, %2$d të palexuara në të tjerat</item>
+    </plurals>
+    <string name="show_tabs">Shfaq skedat</string>
     <string name="spaces_reorder">Rirendit</string>
     <string name="spaces_color_none">Pa ngjyrë</string>
     <string name="spaces_color_red">E kuqe</string>
@@ -74,11 +80,11 @@
     <string name="settings_spaces_point_inbox">Kutia e vet hyrëse</string>
     <string name="settings_spaces_point_inbox_detail">Kutitë postare, Të gjitha kutitë hyrëse, kërkimi dhe menyja Nga shfaqin vetëm llogaritë e hapësirës.</string>
     <string name="settings_spaces_point_switch">Kaloni në një çast</string>
-    <string name="settings_spaces_point_switch_detail">Nga fundi i Kutive postare, ose duke rrëshqitur anash.</string>
+    <string name="settings_spaces_point_switch_detail">Në fund të ekranit, ose duke rrëshqitur anash te Kutitë postare.</string>
     <string name="settings_spaces_point_mute">Qetësi kur heshtet</string>
     <string name="settings_spaces_point_mute_detail">Një hapësirë e heshtur nuk dërgon njoftime dhe nuk shfaq numërues, vetëm një pikë gri.</string>
     <string name="settings_spaces_new_note">Zgjidhni llogaritë e saj kur e krijoni. Të tjerat mbeten siç janë.</string>
-    <string name="settings_spaces_intro">Çdo hapësirë ka kutinë e vet hyrëse, kërkimin dhe menynë Nga. Kaloni nga fundi i Kutive postare; mbani të shtypur një hapësirë për menynë e saj.</string>
+    <string name="settings_spaces_intro">Çdo hapësirë ka kutinë e vet hyrëse, kërkimin dhe menynë Nga. Kaloni nga fundi i ekranit; mbani të shtypur një hapësirë për menynë e saj.</string>
     <string name="settings_spaces_reorder_intro">Tërhiqni një hapësirë për të ndryshuar vendin e saj te ndërruesi.</string>
     <string name="settings_spaces_no_accounts">Asnjë llogari</string>
     <plurals name="settings_spaces_count">

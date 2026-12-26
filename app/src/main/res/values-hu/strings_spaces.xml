@@ -39,6 +39,12 @@
         <item quantity="one">%1$s, %2$d olvasatlan, némítva</item>
         <item quantity="other">%1$s, %2$d olvasatlan, némítva</item>
     </plurals>
+    <string name="spaces_button">Terek, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Terek, %1$s, %2$d olvasatlan a többiben</item>
+        <item quantity="other">Terek, %1$s, %2$d olvasatlan a többiben</item>
+    </plurals>
+    <string name="show_tabs">Lapok megjelenítése</string>
     <string name="spaces_reorder">Átrendezés</string>
     <string name="spaces_color_none">Nincs szín</string>
     <string name="spaces_color_red">Piros</string>
@@ -74,11 +80,11 @@
     <string name="settings_spaces_point_inbox">Saját beérkezett mappa</string>
     <string name="settings_spaces_point_inbox_detail">A Postafiókok, az Összes bejövő, a keresés és a Feladó menü csak a tér fiókjait mutatja.</string>
     <string name="settings_spaces_point_switch">Váltás egy pillanat alatt</string>
-    <string name="settings_spaces_point_switch_detail">A Postafiókok alján, vagy oldalra húzással.</string>
+    <string name="settings_spaces_point_switch_detail">A képernyő alján, vagy oldalra húzással a Postafiókokban.</string>
     <string name="settings_spaces_point_mute">Csend némítva</string>
     <string name="settings_spaces_point_mute_detail">Egy némított tér nem küld értesítést, és nem mutat jelvényt, csak egy szürke pöttyöt.</string>
     <string name="settings_spaces_new_note">A fiókjait a létrehozásakor választhatja ki. A többi marad, ahol van.</string>
-    <string name="settings_spaces_intro">Minden térnek saját beérkezett mappája, keresése és Feladó menüje van. Váltson a Postafiókok alján; egy teret hosszan megérintve megnyílik a menüje.</string>
+    <string name="settings_spaces_intro">Minden térnek saját beérkezett mappája, keresése és Feladó menüje van. Váltson a képernyő alján; egy teret hosszan megérintve megnyílik a menüje.</string>
     <string name="settings_spaces_reorder_intro">Húzzon egy teret, hogy megváltoztassa a helyét a térváltóban.</string>
     <string name="settings_spaces_no_accounts">Nincs fiók</string>
     <plurals name="settings_spaces_count">

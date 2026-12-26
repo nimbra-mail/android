@@ -43,6 +43,14 @@
         <item quantity="many">%1$s, nepřečtené: %2$d, ztlumeno</item>
         <item quantity="other">%1$s, nepřečtené: %2$d, ztlumeno</item>
     </plurals>
+    <string name="spaces_button">Prostory, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Prostory, %1$s, nepřečtené v ostatních: %2$d</item>
+        <item quantity="few">Prostory, %1$s, nepřečtené v ostatních: %2$d</item>
+        <item quantity="many">Prostory, %1$s, nepřečtené v ostatních: %2$d</item>
+        <item quantity="other">Prostory, %1$s, nepřečtené v ostatních: %2$d</item>
+    </plurals>
+    <string name="show_tabs">Zobrazit karty</string>
     <string name="spaces_reorder">Změnit pořadí</string>
     <string name="spaces_color_none">Bez barvy</string>
     <string name="spaces_color_red">Červená</string>
@@ -78,11 +86,11 @@
     <string name="settings_spaces_point_inbox">Vlastní doručená pošta</string>
     <string name="settings_spaces_point_inbox_detail">Schránky, Všechny doručené, hledání a nabídka Od ukazují jen účty daného prostoru.</string>
     <string name="settings_spaces_point_switch">Přepnutí v mžiku</string>
-    <string name="settings_spaces_point_switch_detail">Dole ve Schránkách, nebo přejetím do strany.</string>
+    <string name="settings_spaces_point_switch_detail">Dole na obrazovce, nebo přejetím do strany ve Schránkách.</string>
     <string name="settings_spaces_point_mute">Ticho, když je ztlumený</string>
     <string name="settings_spaces_point_mute_detail">Ztlumený prostor neposílá oznámení a neukazuje odznak, jen šedou tečku.</string>
     <string name="settings_spaces_new_note">Účty mu vybereš při vytvoření. Ostatní zůstanou, kde jsou.</string>
-    <string name="settings_spaces_intro">Každý prostor má vlastní doručenou poštu, hledání a nabídku Od. Přepínej dole ve Schránkách; podržením prostoru otevřeš jeho nabídku.</string>
+    <string name="settings_spaces_intro">Každý prostor má vlastní doručenou poštu, hledání a nabídku Od. Přepínej dole na obrazovce; podržením prostoru otevřeš jeho nabídku.</string>
     <string name="settings_spaces_reorder_intro">Přetažením prostoru změníš jeho místo v přepínači.</string>
     <string name="settings_spaces_no_accounts">Žádné účty</string>
     <plurals name="settings_spaces_count">

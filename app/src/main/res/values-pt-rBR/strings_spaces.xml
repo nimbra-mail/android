@@ -41,6 +41,13 @@
         <item quantity="many">%1$s, %2$d não lidas, silenciado</item>
         <item quantity="other">%1$s, %2$d não lidas, silenciado</item>
     </plurals>
+    <string name="spaces_button">Espaços, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Espaços, %1$s, %2$d não lida em outros</item>
+        <item quantity="many">Espaços, %1$s, %2$d não lidas em outros</item>
+        <item quantity="other">Espaços, %1$s, %2$d não lidas em outros</item>
+    </plurals>
+    <string name="show_tabs">Mostrar abas</string>
     <string name="spaces_reorder">Reordenar</string>
     <string name="spaces_color_none">Sem cor</string>
     <string name="spaces_color_red">Vermelho</string>
@@ -76,11 +83,11 @@
     <string name="settings_spaces_point_inbox">Caixa de entrada própria</string>
     <string name="settings_spaces_point_inbox_detail">Caixas de correio, Todas as caixas de entrada, a busca e o menu De mostram só as contas do espaço.</string>
     <string name="settings_spaces_point_switch">Troque em um instante</string>
-    <string name="settings_spaces_point_switch_detail">Pela parte de baixo de Caixas de correio ou deslizando para o lado.</string>
+    <string name="settings_spaces_point_switch_detail">Na parte de baixo da tela, ou deslizando para o lado em Caixas de correio.</string>
     <string name="settings_spaces_point_mute">Tranquilo quando silenciado</string>
     <string name="settings_spaces_point_mute_detail">Um espaço silenciado não envia notificações nem mostra indicador, só um ponto cinza.</string>
     <string name="settings_spaces_new_note">Escolha as contas dele ao criá-lo. As outras ficam como estão.</string>
-    <string name="settings_spaces_intro">Cada espaço tem sua própria caixa de entrada, busca e menu De. Troque pela parte de baixo de Caixas de correio; toque e segure um espaço para ver o menu dele.</string>
+    <string name="settings_spaces_intro">Cada espaço tem sua própria caixa de entrada, busca e menu De. Troque pela parte de baixo da tela; toque e segure um espaço para ver o menu dele.</string>
     <string name="settings_spaces_reorder_intro">Arraste um espaço para mudar o lugar dele no seletor.</string>
     <string name="settings_spaces_no_accounts">Nenhuma conta</string>
     <plurals name="settings_spaces_count">

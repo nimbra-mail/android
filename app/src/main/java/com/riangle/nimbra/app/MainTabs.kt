@@ -16,13 +16,19 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -57,7 +63,9 @@ import com.riangle.nimbra.features.scheduled.ScheduledScreen
 import com.riangle.nimbra.features.search.SearchScreen
 import com.riangle.nimbra.features.selection.SelectionActionBar
 import com.riangle.nimbra.features.selection.SelectionActionBarHeight
-import com.riangle.nimbra.features.spaces.SpaceSwitcherHost
+import com.riangle.nimbra.features.spaces.SpacesBar
+import com.riangle.nimbra.features.spaces.foldsSpaces
+import com.riangle.nimbra.features.spaces.rememberSpacesBarState
 import com.riangle.nimbra.features.thread.ThreadScreen
 import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
@@ -114,7 +122,8 @@ import kotlinx.serialization.Serializable
 /**
  * Inbox and Mailboxes in the floating tab bar, and Compose beside it (iOS: MainTabView).
  * Each tab keeps its own stack; the open tab tapped again goes back to its first page, or up
- * to its top. The bar slides away under a thread or Search and back as they close.
+ * to its top. The bar slides away under a thread or Search and back as they close. With Spaces
+ * it folds between the tabs and the Spaces ([SpacesBar]).
  */
 @Composable
 fun MainTabs(model: AppModel, state: AppState) {
@@ -135,6 +144,10 @@ fun MainTabs(model: AppModel, state: AppState) {
     val showsBar = (destination == null || !destination.coversTabBar()) && !selecting
     val bottomInset = TabBarMeasures.height + TabBarMeasures.bottomGap + 16.dp +
         WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+
+    // The Spaces, beside the tabs; folded whenever the bar goes.
+    val spacesBar = rememberSpacesBarState()
+    LaunchedEffect(showsBar) { if (!showsBar) spacesBar.fold() }
 
     // The phone's Inbox is every account's, as the iPhone's is.
     LaunchedEffect(Unit) { model.setInboxMergesAccounts(true) }
@@ -157,6 +170,21 @@ fun MainTabs(model: AppModel, state: AppState) {
     LaunchedEffect(destination) {
         if (destination != null && !destination.isSearch() && !destination.isThread()) model.endRelatedSearch()
     }
+    // Another Space shown: a mailbox left open in the one before is not its own, so Mailboxes is
+    // back on its first page, in front or kept behind the Inbox (iOS: MainTabView). Before the
+    // accounts are read there is no Space to tell; one shown while the tabs were away counts.
+    // Before the notified thread below, whose Space is shown first.
+    var spaceSeen by rememberSaveable { mutableStateOf("") }
+    var spaceChanges by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(state.activeSpace, state.allAccounts.isEmpty()) {
+        if (state.allAccounts.isEmpty() || state.activeSpace == spaceSeen) return@LaunchedEffect
+        val isAnother = spaceSeen.isNotEmpty()
+        spaceSeen = state.activeSpace
+        if (isAnother) {
+            nav.emptyMailboxes()
+            spaceChanges++
+        }
+    }
     // A tapped notification's thread opens in the Inbox, as a tap on its row does.
     LaunchedEffect(state.notifications.notifiedThread) {
         val notified = state.notifications.notifiedThread ?: return@LaunchedEffect
@@ -167,7 +195,7 @@ fun MainTabs(model: AppModel, state: AppState) {
     }
 
     Box(Modifier.fillMaxSize()) {
-        NavHost(nav, startDestination = InboxTab) {
+        NavHost(nav, startDestination = InboxTab, modifier = Modifier.foldsSpaces(spacesBar)) {
             navigation<InboxTab>(startDestination = InboxRoute) {
                 composable<InboxRoute> {
                     InboxScreen(
@@ -184,6 +212,8 @@ fun MainTabs(model: AppModel, state: AppState) {
                         onMarkAllRead = { model.markAllRead(ListChoice.Inbox) },
                         onAddAccount = { model.addAccount(AddAccountStart.Providers) },
                         onSettings = { model.openSettings() },
+                        // At its top once another Space is shown, also when it was changed on Mailboxes.
+                        list = key(spaceChanges) { rememberLazyListState() },
                         swipes = swipes,
                     )
                 }
@@ -218,7 +248,6 @@ fun MainTabs(model: AppModel, state: AppState) {
                             addAccount = { model.addAccount(AddAccountStart.Providers) },
                             settings = { model.openSettings() },
                             editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
-                            spaceSwitcher = { modifier -> SpaceSwitcherHost(model, state, modifier) },
                             switchSpaceBy = { model.switchSpaceBy(it) },
                             moveHere = { id -> state.shownSpace?.let { model.setAccountSpace(id, it.id) } },
                         ),
@@ -277,14 +306,32 @@ fun MainTabs(model: AppModel, state: AppState) {
             enter = slideInVertically(spring(dampingRatio = 1f, stiffness = 400f)) { it * 2 } + fadeIn(tween(250)),
             exit = slideOutVertically(tween(350)) { it * 2 } + fadeOut(tween(250)),
         ) {
-            TabBar(
-                items = AppTab.entries.map { TabBarItem(it.icon, stringResource(it.title)) },
-                selected = tab.ordinal,
-                onSelect = { index -> select(nav, AppTab.entries[index], tab, reselections) },
-                composeLabel = stringResource(R.string.compose),
-                onCompose = { model.startCompose() },
-                modifier = Modifier.navigationBarsPadding().padding(bottom = TabBarMeasures.bottomGap),
-            )
+            val tabs = AppTab.entries.map { TabBarItem(it.icon, stringResource(it.title)) }
+            val onSelect: (Int) -> Unit = { index -> select(nav, AppTab.entries[index], tab, reselections) }
+            val place = Modifier.navigationBarsPadding().padding(bottom = TabBarMeasures.bottomGap)
+            // Without Spaces (the first is made in Settings) the bar is the tabs and Compose alone.
+            if (state.spaces.isEmpty()) {
+                TabBar(
+                    items = tabs,
+                    selected = tab.ordinal,
+                    onSelect = onSelect,
+                    composeLabel = stringResource(R.string.compose),
+                    onCompose = { model.startCompose() },
+                    modifier = place,
+                )
+            } else {
+                SpacesBar(
+                    model = model,
+                    state = state,
+                    bar = spacesBar,
+                    tabs = tabs,
+                    selectedTab = tab.ordinal,
+                    onSelectTab = onSelect,
+                    compose = TabBarItem(NimbraIcon.Compose, stringResource(R.string.compose)),
+                    onCompose = { model.startCompose() },
+                    modifier = place,
+                )
+            }
         }
 
         AnimatedVisibility(
@@ -342,6 +389,15 @@ private fun select(nav: NavHostController, chosen: AppTab, open: AppTab, reselec
         popUpTo(nav.graph.findStartDestination().id) { saveState = true }
         launchSingleTop = true
         restoreState = true
+    }
+}
+
+/** Mailboxes back on its first page, whichever tab is open: the Inbox's own stack stays as it is. */
+private fun NavHostController.emptyMailboxes() {
+    if (currentDestination?.hierarchy?.any { it.hasRoute(MailboxesTab::class) } == true) {
+        popBackStack(MailboxesRoute, inclusive = false)
+    } else {
+        clearBackStack(MailboxesTab)
     }
 }
 

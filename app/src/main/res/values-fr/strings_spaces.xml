@@ -41,6 +41,13 @@
         <item quantity="many">%1$s, %2$d non lus, en sourdine</item>
         <item quantity="other">%1$s, %2$d non lus, en sourdine</item>
     </plurals>
+    <string name="spaces_button">Espaces, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Espaces, %1$s, %2$d non lu dans les autres</item>
+        <item quantity="many">Espaces, %1$s, %2$d non lus dans les autres</item>
+        <item quantity="other">Espaces, %1$s, %2$d non lus dans les autres</item>
+    </plurals>
+    <string name="show_tabs">Afficher les onglets</string>
     <string name="spaces_reorder">Réorganiser</string>
     <string name="spaces_color_none">Aucune couleur</string>
     <string name="spaces_color_red">Rouge</string>
@@ -76,11 +83,11 @@
     <string name="settings_spaces_point_inbox">Sa propre boîte de réception</string>
     <string name="settings_spaces_point_inbox_detail">Boîtes aux lettres, Toutes les boîtes de réception, la recherche et le menu De n’affichent que les comptes de l’espace.</string>
     <string name="settings_spaces_point_switch">Changez en un instant</string>
-    <string name="settings_spaces_point_switch_detail">Depuis le bas de Boîtes aux lettres, ou en balayant sur le côté.</string>
+    <string name="settings_spaces_point_switch_detail">En bas de l’écran, ou en balayant de côté dans Boîtes aux lettres.</string>
     <string name="settings_spaces_point_mute">Calme en sourdine</string>
     <string name="settings_spaces_point_mute_detail">Un espace en sourdine n’envoie aucune notification et n’affiche aucune pastille, seulement un point gris.</string>
     <string name="settings_spaces_new_note">Choisissez ses comptes en le créant. Les autres restent où ils sont.</string>
-    <string name="settings_spaces_intro">Chaque espace a sa propre boîte de réception, sa recherche et son menu De. Changez depuis le bas de Boîtes aux lettres ; maintenez un espace appuyé pour ouvrir son menu.</string>
+    <string name="settings_spaces_intro">Chaque espace a sa propre boîte de réception, sa recherche et son menu De. Changez depuis le bas de l’écran ; maintenez un espace appuyé pour ouvrir son menu.</string>
     <string name="settings_spaces_reorder_intro">Faites glisser un espace pour changer sa place dans le sélecteur.</string>
     <string name="settings_spaces_no_accounts">Aucun compte</string>
     <plurals name="settings_spaces_count">

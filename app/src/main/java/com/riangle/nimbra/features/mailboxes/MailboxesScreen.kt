@@ -114,7 +114,7 @@ class MailboxesActions(
     val settings: (() -> Unit)? = null,
     /** Asks for a label's name and place, or to confirm deleting it, while the edit is set (`LabelEditing`). */
     val editLabels: (@Composable (edit: LabelEdit?, done: () -> Unit) -> Unit)? = null,
-    /** The Space switcher at the bottom, above the tab bar (`SpaceSwitcherHost`); none where Spaces are not offered. */
+    /** The Space switcher at the bottom, above the tab bar (`SpaceSwitcherHost`); none on the phone, whose bar has the Spaces. */
     val spaceSwitcher: (@Composable (Modifier) -> Unit)? = null,
     /** A sideways swipe: the next Space (1) or the previous (-1). */
     val switchSpaceBy: ((Int) -> Unit)? = null,

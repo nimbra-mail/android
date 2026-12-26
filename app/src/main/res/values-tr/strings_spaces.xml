@@ -39,6 +39,12 @@
         <item quantity="one">%1$s, %2$d okunmamış, sessizde</item>
         <item quantity="other">%1$s, %2$d okunmamış, sessizde</item>
     </plurals>
+    <string name="spaces_button">Alanlar, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Alanlar, %1$s, diğerlerinde %2$d okunmamış</item>
+        <item quantity="other">Alanlar, %1$s, diğerlerinde %2$d okunmamış</item>
+    </plurals>
+    <string name="show_tabs">Sekmeleri göster</string>
     <string name="spaces_reorder">Yeniden sırala</string>
     <string name="spaces_color_none">Renk yok</string>
     <string name="spaces_color_red">Kırmızı</string>
@@ -74,11 +80,11 @@
     <string name="settings_spaces_point_inbox">Kendi gelen kutusu</string>
     <string name="settings_spaces_point_inbox_detail">Posta Kutuları, Tüm gelen kutuları, arama ve Kimden menüsü yalnızca alanın hesaplarını gösterir.</string>
     <string name="settings_spaces_point_switch">Anında geçiş</string>
-    <string name="settings_spaces_point_switch_detail">Posta Kutularının altından ya da yana kaydırarak.</string>
+    <string name="settings_spaces_point_switch_detail">Ekranın altından ya da Posta Kutularında yana kaydırarak.</string>
     <string name="settings_spaces_point_mute">Sessizdeyken sakin</string>
     <string name="settings_spaces_point_mute_detail">Sessizdeki bir alan bildirim göndermez ve sayı göstermez, yalnızca gri bir nokta gösterir.</string>
     <string name="settings_spaces_new_note">Hesaplarını oluştururken seçin. Diğerleri olduğu gibi kalır.</string>
-    <string name="settings_spaces_intro">Her alanın kendi gelen kutusu, araması ve Kimden menüsü vardır. Posta Kutularının altından geçiş yapın; menüsü için bir alana basılı tutun.</string>
+    <string name="settings_spaces_intro">Her alanın kendi gelen kutusu, araması ve Kimden menüsü vardır. Ekranın altından geçiş yapın; menüsü için bir alana basılı tutun.</string>
     <string name="settings_spaces_reorder_intro">Değiştiricideki yerini değiştirmek için bir alanı sürükleyin.</string>
     <string name="settings_spaces_no_accounts">Hesap yok</string>
     <plurals name="settings_spaces_count">

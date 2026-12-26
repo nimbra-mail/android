@@ -37,6 +37,11 @@
     <plurals name="spaces_item_unread_muted">
         <item quantity="other">%1$s、未読%2$d件、ミュート中</item>
     </plurals>
+    <string name="spaces_button">スペース、%1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="other">スペース、%1$s、ほかに未読%2$d件</item>
+    </plurals>
+    <string name="show_tabs">タブを表示</string>
     <string name="spaces_reorder">並べ替え</string>
     <string name="spaces_color_none">カラーなし</string>
     <string name="spaces_color_red">レッド</string>
@@ -72,11 +77,11 @@
     <string name="settings_spaces_point_inbox">専用の受信トレイ</string>
     <string name="settings_spaces_point_inbox_detail">メールボックス、すべての受信ボックス、検索、差出人メニューには、そのスペースのアカウントだけが表示されます。</string>
     <string name="settings_spaces_point_switch">すばやく切り替え</string>
-    <string name="settings_spaces_point_switch_detail">メールボックスの下部、または横にスワイプして切り替えます。</string>
+    <string name="settings_spaces_point_switch_detail">画面の下部、またはメールボックスを横にスワイプして切り替えます。</string>
     <string name="settings_spaces_point_mute">ミュート中は静かに</string>
     <string name="settings_spaces_point_mute_detail">ミュート中のスペースは通知を送らず、バッジも表示しません。グレイの点だけが表示されます。</string>
     <string name="settings_spaces_new_note">作成するときにアカウントを選びます。ほかのアカウントはそのままです。</string>
-    <string name="settings_spaces_intro">スペースごとに専用の受信トレイ、検索、差出人メニューがあります。メールボックスの下部で切り替え、スペースを長押しするとメニューが開きます。</string>
+    <string name="settings_spaces_intro">スペースごとに専用の受信トレイ、検索、差出人メニューがあります。画面の下部で切り替え、スペースを長押しするとメニューが開きます。</string>
     <string name="settings_spaces_reorder_intro">スペースをドラッグして、切り替えでの位置を変更します。</string>
     <string name="settings_spaces_no_accounts">アカウントなし</string>
     <plurals name="settings_spaces_count">
