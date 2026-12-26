@@ -49,6 +49,7 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.TabBar
 import com.riangle.nimbra.design.TabBarItem
 import com.riangle.nimbra.design.TabBarMeasures
+import com.riangle.nimbra.features.gatekeeper.GatekeeperScreen
 import com.riangle.nimbra.features.inbox.InboxScreen
 import com.riangle.nimbra.features.inbox.LocalListInset
 import com.riangle.nimbra.features.inbox.LocalThreadSelection
@@ -67,6 +68,7 @@ import com.riangle.nimbra.features.search.SearchScreen
 import com.riangle.nimbra.features.selection.SelectionActionBar
 import com.riangle.nimbra.features.selection.SelectionActionBarHeight
 import com.riangle.nimbra.features.spaces.SpaceSwitcherHost
+import com.riangle.nimbra.features.templates.TemplatesScreen
 import com.riangle.nimbra.features.thread.LocalThreadLayout
 import com.riangle.nimbra.features.thread.ThreadLayout
 import com.riangle.nimbra.features.thread.ThreadScreen
@@ -77,6 +79,7 @@ import com.riangle.nimbra.model.ListChoice
 import com.riangle.nimbra.model.ListingKey
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.addAccount
+import com.riangle.nimbra.model.answerSender
 import com.riangle.nimbra.model.cancelToast
 import com.riangle.nimbra.model.endRelatedSearch
 import com.riangle.nimbra.model.isSelecting
@@ -106,6 +109,7 @@ import com.riangle.nimbra.model.shownSpace
 import com.riangle.nimbra.model.startCompose
 import com.riangle.nimbra.model.switchSpaceBy
 import com.riangle.nimbra.model.undoToast
+import com.riangle.nimbra.model.waiting
 
 /**
  * A foldable's open screen, and any window from 600 to 900 dp wide (iOS: DuoSplitView, the
@@ -136,7 +140,11 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
     var mailbox by remember { mutableStateOf<ListingKey?>(if (state.showsEveryAccount) ListingKey.allInboxes else null) }
     // Scheduled listed there instead.
     var scheduled by remember { mutableStateOf<ListChoice.Scheduled?>(null) }
+    // The templates listed there instead.
+    var templates by rememberSaveable { mutableStateOf(false) }
     var pushed by remember { mutableStateOf<ThreadKey?>(null) }
+    // Gatekeeper's list in the Inbox's place, of an account or of every one.
+    var gatekeeper by remember { mutableStateOf<ListChoice.Gatekeeper?>(null) }
     var searching by rememberSaveable { mutableStateOf(false) }
     var searchThread by remember { mutableStateOf<ThreadKey?>(null) }
     val swipes = threadSwipes(model, state)
@@ -149,13 +157,16 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
         if (state.spaceLandings == 0) return@LaunchedEffect
         mailbox = if (state.showsEveryAccount) ListingKey.allInboxes else null
         scheduled = null
+        templates = false
         selection = null
         pushed = null
+        gatekeeper = null
     }
     // A tapped notification's thread opens beside the Inbox.
     LaunchedEffect(state.notifications.notifiedThread) {
         val notified = state.notifications.notifiedThread ?: return@LaunchedEffect
         tab = AppTab.Inbox
+        gatekeeper = null
         selection = notified
         model.notifiedThreadShown()
     }
@@ -176,10 +187,27 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
     BackHandler(!searching && pushed != null) { pushed = null }
     BackHandler(!searching && pushed == null && mailbox != null && tab == AppTab.Mailboxes) { mailbox = null }
     BackHandler(!searching && scheduled != null && tab == AppTab.Mailboxes) { scheduled = null }
+    BackHandler(!searching && templates && tab == AppTab.Mailboxes) { templates = false }
+    BackHandler(!searching && gatekeeper != null && tab == AppTab.Inbox) { gatekeeper = null }
     BackHandler(!searching && !showsList) { showsList = true }
+    val openGatekeeper: (String?) -> Unit = {
+        tab = AppTab.Inbox
+        gatekeeper = ListChoice.Gatekeeper(it)
+        selection = null
+        showsList = true
+    }
+    // The answer about the sender of a mail opened from there.
+    val answer: ((Boolean) -> Unit)? = gatekeeper?.let { shown ->
+        { accept ->
+            selection?.let { model.answerSender(it, accept) }
+            selection = null
+            showsList = true
+            if (model.state.value.waiting(shown.accountId).isEmpty()) gatekeeper = null
+        }
+    }
 
     // 07 · Inbox zero: the Inbox is empty, and listed; one sky behind both sides.
-    val isInboxZero = tab == AppTab.Inbox && state.inboxListing?.threads.isNullOrEmpty() && state.inboxListing?.isListed == true
+    val isInboxZero = tab == AppTab.Inbox && gatekeeper == null && state.inboxListing?.threads.isNullOrEmpty() && state.inboxListing?.isListed == true
     val sidebarButton = @Composable {
         GlassIconButton(NimbraIcon.Sidebar, stringResource(if (showsList) R.string.hide_list else R.string.show_list), { showsList = !showsList })
     }
@@ -192,8 +220,8 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
         if (!showsList) {
             // The thread alone: its text in a 560 dp column centred on the screen.
             CompositionLocalProvider(LocalThreadLayout provides ThreadLayout(maxWidth = ReadingWidth + 40.dp)) {
-                Detail(model, state, tab, selection, mailbox, scheduled, pushed, swipes, sidebarButton, isInboxZero,
-                    onSelect = { selection = it }, onPush = { pushed = it }, onMailbox = { mailbox = it }, onScheduledClosed = { scheduled = null })
+                Detail(model, state, tab, selection, mailbox, scheduled, templates, pushed, swipes, sidebarButton, isInboxZero,
+                    onSelect = { selection = it }, onPush = { pushed = it }, onMailbox = { mailbox = it }, onScheduledClosed = { scheduled = null }, onTemplatesClosed = { templates = false }, onGatekeeper = openGatekeeper, onAnswer = answer)
             }
         } else {
             Row(Modifier.fillMaxSize()) {
@@ -203,13 +231,23 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
                         onMailbox = { key ->
                             mailbox = key
                             scheduled = null
+                            templates = false
                             pushed = null
                         },
                         onScheduled = {
                             scheduled = ListChoice.Scheduled(it)
+                            templates = false
+                            pushed = null
+                        },
+                        onTemplates = {
+                            templates = true
+                            scheduled = null
                             pushed = null
                         },
                         onSearch = { searching = true },
+                        gatekeeper = gatekeeper,
+                        onGatekeeper = openGatekeeper,
+                        onGatekeeperClosed = { gatekeeper = null },
                     )
                     Toasts(model, state, Modifier.align(Alignment.BottomCenter), above = TabBarMeasures.height + TabBarMeasures.bottomGap + 12.dp)
                     // Selecting in the Inbox: the selection's actions take the tab bar's place.
@@ -239,10 +277,10 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
                 // as wide as the hinge; none across Inbox zero's sky.
                 Box(Modifier.width(threadStart - listWidth).fillMaxHeight().background(if (isInboxZero) Color.Transparent else colors.borderSubtle))
                 Box(Modifier.weight(1f).fillMaxHeight()) {
-                    Detail(model, state, tab, selection, mailbox, scheduled, pushed, swipes, sidebarButton, isInboxZero,
-                        onSelect = { selection = it }, onPush = { pushed = it }, onMailbox = { mailbox = it }, onScheduledClosed = { scheduled = null })
+                    Detail(model, state, tab, selection, mailbox, scheduled, templates, pushed, swipes, sidebarButton, isInboxZero,
+                        onSelect = { selection = it }, onPush = { pushed = it }, onMailbox = { mailbox = it }, onScheduledClosed = { scheduled = null }, onTemplatesClosed = { templates = false }, onGatekeeper = openGatekeeper, onAnswer = answer)
                     // Selecting in the list on this side (Mailboxes): its actions over the list's foot.
-                    val detailList = if (tab == AppTab.Mailboxes && pushed == null && scheduled == null) mailbox ?: state.inboxKey else null
+                    val detailList = if (tab == AppTab.Mailboxes && pushed == null && scheduled == null && !templates) mailbox ?: state.inboxKey else null
                     SlidingBar(state.isSelecting(detailList), Modifier.align(Alignment.BottomCenter)) {
                         SelectionActionBar(state, swipes.selecting, Modifier.navigationBarsPadding().padding(start = 8.dp, end = 8.dp, bottom = 8.dp))
                     }
@@ -274,8 +312,16 @@ private fun ListSide(
     onSelect: (ThreadKey) -> Unit,
     onMailbox: (ListingKey) -> Unit,
     onScheduled: (accountId: String?) -> Unit,
+    onTemplates: () -> Unit,
     onSearch: () -> Unit,
+    gatekeeper: ListChoice.Gatekeeper?,
+    onGatekeeper: (accountId: String?) -> Unit,
+    onGatekeeperClosed: () -> Unit,
 ) {
+    if (tab == AppTab.Inbox && gatekeeper != null) {
+        GatekeeperScreen(model, state, gatekeeper.accountId, bottomInset, onOpen = onSelect, onBack = onGatekeeperClosed, selection = selection)
+        return
+    }
     when (tab) {
         // Narrower than a phone (portrait's 300 dp): the title leads the bar, and rows leave their pill out.
         AppTab.Inbox -> CompositionLocalProvider(
@@ -302,6 +348,7 @@ private fun ListSide(
                 showsInboxZero = false,
                 showsChips = !isInboxZero,
                 titleLeads = isNarrow,
+                onGatekeeper = onGatekeeper,
             )
         }
         // A mailbox opens beside them, not over them.
@@ -321,6 +368,7 @@ private fun ListSide(
                 },
                 open = onMailbox,
                 openScheduled = onScheduled,
+                openTemplates = onTemplates,
                 moveAccount = { from, to -> model.moveListedAccount(from, to) },
                 setAppearance = { model.setAppearance(it) },
                 addAccount = { model.addAccount(AddAccountStart.Providers) },
@@ -346,6 +394,7 @@ private fun Detail(
     selection: ThreadKey?,
     mailbox: ListingKey?,
     scheduled: ListChoice.Scheduled?,
+    templates: Boolean,
     pushed: ThreadKey?,
     swipes: ThreadSwipes,
     sidebarButton: @Composable () -> Unit,
@@ -354,6 +403,9 @@ private fun Detail(
     onPush: (ThreadKey?) -> Unit,
     onMailbox: (ListingKey?) -> Unit,
     onScheduledClosed: () -> Unit,
+    onTemplatesClosed: () -> Unit,
+    onGatekeeper: (accountId: String?) -> Unit,
+    onAnswer: ((accept: Boolean) -> Unit)?,
 ) {
     val colors = NimbraTheme.colors
     // The list in front: an opened thread's neighbours are read ahead from it first.
@@ -363,6 +415,7 @@ private fun Detail(
         tab == AppTab.Mailboxes && pushed != null -> key(pushed) {
             ThreadScreen(model, state, pushed) { onPush(null) }
         }
+        tab == AppTab.Mailboxes && templates -> TemplatesScreen(model, state, bottomInset = 24.dp, onBack = onTemplatesClosed)
         tab == AppTab.Mailboxes && scheduled != null -> key(scheduled) {
             ScheduledScreen(model, state, scheduled.accountId, bottomInset = 24.dp, onSearch = null, onBack = onScheduledClosed)
         }
@@ -384,6 +437,7 @@ private fun Detail(
                 editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
                 emptyBin = { emptying, done -> EmptyBinDialogs(model, state, emptying, done) },
                 swipes = swipes,
+                onGatekeeper = onGatekeeper,
             )
         }
         // 06 · Mailboxes · Open: the account's inbox beside them, its threads opening over it.
@@ -400,6 +454,7 @@ private fun Detail(
             onOpen = { row -> onPush(ThreadKey(row.accountOf(state.inboxKey?.accountId), row.id)) },
             onMarkAllRead = { model.markAllRead(ListChoice.Inbox) },
             swipes = swipes,
+            onGatekeeper = onGatekeeper,
         )
         selection != null -> key(selection) {
             ThreadScreen(
@@ -409,6 +464,7 @@ private fun Detail(
                 leading = sidebarButton,
                 // Done, trashed or snoozed: the thread has left the inbox, and its side empties.
                 onGone = { onSelect(null) },
+                onAnswer = onAnswer,
                 onBack = { onSelect(null) },
             )
         }

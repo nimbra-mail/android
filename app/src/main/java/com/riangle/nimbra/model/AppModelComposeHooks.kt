@@ -3,6 +3,7 @@ package com.riangle.nimbra.model
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Alias
 import com.riangle.nimbra.core.DraftMessage
+import com.riangle.nimbra.core.MailTemplate
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.ScheduledOutcome
 import com.riangle.nimbra.core.ScheduledReport
@@ -24,9 +25,10 @@ import kotlinx.coroutines.sync.withLock
 
 /**
  * A new, empty message from the account shown, from Gmail's default address (as in Gmail),
- * with that address's signature. From the Compose button beside the tab bar.
+ * with that address's signature. From the Compose button beside the tab bar; from Mailboxes ›
+ * Templates, with a [template]'s subject and text in it.
  */
-fun AppModel.startCompose() {
+fun AppModel.startCompose(template: MailTemplate? = null) {
     val from = _state.value.defaultFrom ?: return
     work.launch {
         val composer = Composer(Composer.Kind.New, from, functions)
@@ -34,6 +36,10 @@ fun AppModel.startCompose() {
         composer.signature = startingSignature(from, composer.alias)
         composer.applyAlwaysBcc(_state.value.alwaysBcc(from))
         startProtected(composer)
+        if (template != null) {
+            composer.subject = template.subject
+            composer.template = template.html
+        }
         present(composer)
     }
 }

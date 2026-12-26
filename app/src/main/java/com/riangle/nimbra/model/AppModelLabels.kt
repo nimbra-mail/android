@@ -178,6 +178,7 @@ internal fun AppModel.changeRow(key: ThreadKey, change: (ThreadRow) -> ThreadRow
             else value.copy(threads = value.threads.map { if (it.isThread(key, listing)) change(it) else it })
         },
         search = state.search.copy(results = state.search.results.map { if (it.isThread(key, null)) change(it) else it }),
+        waitingMail = if (state.waitingRow(key) == null) state.waitingMail else state.waitingMail.map { if (it.waitingKey == key) change(it) else it },
         opened = state.opened[key]?.let { state.opened + (key to it.copy(row = change(it.row))) } ?: state.opened,
     )
 }

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Шаблоны</string>
+    <string name="template_search">Поиск шаблонов</string>
+    <string name="template_none">Нет сохранённых шаблонов</string>
+    <string name="template_how">Чтобы создать шаблон, напишите письмо и выберите «Сохранить как шаблон». Чтобы обновить шаблон, сохраните новую версию под тем же названием.</string>
+    <string name="template_tap_to_add">Коснитесь шаблона, чтобы добавить его в письмо.</string>
+    <string name="template_tap_to_start">Коснитесь шаблона, чтобы начать с него письмо.</string>
+    <string name="template_each_device">Они общие для всех аккаунтов. На каждом устройстве свои шаблоны, и резервная копия настроек их сохраняет.</string>
+    <string name="template_not_found">Ни в названии, ни в теме шаблонов этого нет.</string>
+    <string name="template_save_as">Сохранить как шаблон…</string>
+    <string name="template_save_title">Сохранить как шаблон</string>
+    <string name="template_save_detail">Сохраняет тему и текст письма. Получатели, вложения, подпись и цитата не сохраняются.</string>
+    <string name="template_name">Название шаблона</string>
+    <string name="template_untitled">Без названия</string>
+    <string name="template_replace">Заменить</string>
+    <string name="template_save">Сохранить</string>
+    <string name="template_replaces">Шаблон с таким названием уже есть. Заменить его?</string>
+    <string name="template_replace_how">Чтобы заменить существующий шаблон, введите его название.</string>
+    <string name="template_saved">Сохранено как шаблон «%1$s»</string>
+    <string name="template_empty">Напишите что-нибудь в письме, чтобы сохранить его как шаблон.</string>
+    <string name="template_too_large">Слишком большой для шаблона. Уберите изображение и попробуйте снова.</string>
+    <string name="template_full">Шаблонов может быть не больше %1$s. Удалите один в разделе «Почтовые ящики › Шаблоны».</string>
+    <string name="template_no_room">Для шаблонов больше нет места. Удалите один в разделе «Почтовые ящики › Шаблоны».</string>
+    <string name="template_taken">Шаблон с таким названием уже есть.</string>
+    <string name="template_rename">Переименовать</string>
+    <string name="template_delete">Удалить шаблон</string>
+    <string name="template_deleted">«%1$s» удалён</string>
+</resources>

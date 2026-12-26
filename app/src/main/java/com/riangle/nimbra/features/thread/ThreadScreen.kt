@@ -80,6 +80,7 @@ import com.riangle.nimbra.design.ThreadActionBarMeasures
 import com.riangle.nimbra.design.engineColor
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.MailError
+import com.riangle.nimbra.features.gatekeeper.GatekeeperQuestion
 import com.riangle.nimbra.features.labels.LabelsSheet
 import com.riangle.nimbra.features.mailboxes.SenderCategoryDialog
 import com.riangle.nimbra.features.mailboxes.icon
@@ -156,6 +157,8 @@ import com.riangle.nimbra.model.switchView
 import com.riangle.nimbra.model.toggleStar
 import com.riangle.nimbra.model.trash
 import com.riangle.nimbra.model.unblockSenderOf
+import com.riangle.nimbra.model.waitingName
+import com.riangle.nimbra.model.waitingRow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -166,6 +169,9 @@ import kotlinx.coroutines.withContext
  * floating glass bar. Opening it reads its messages and marks it read as Preferences say; links
  * show their address before they leave the app. Done, trashed or snoozed from here, it closes
  * ([onGone], else [onBack]). (iOS: ThreadView.)
+ *
+ * Opened from Gatekeeper, [onAnswer] takes the answer about its sender: the question is above the
+ * subject for as long as they wait, and Block sender is that Block.
  *
  * On a foldable, [leading] takes Back's place (the button that hides the list). Beside the
  * list on a tablet, [column] is its top bar instead (iOS: ThreadColumn's toolbar), the subject
@@ -182,12 +188,16 @@ fun ThreadScreen(
     column: ThreadColumnBar? = null,
     snoozing: MutableState<Boolean> = remember { mutableStateOf(false) },
     onGone: (() -> Unit)? = null,
+    onAnswer: ((accept: Boolean) -> Unit)? = null,
     onBack: () -> Unit,
 ) {
     val colors = NimbraTheme.colors
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val row = state.thread(key)
+    // Who waits for an answer, while they do.
+    val asked = if (onAnswer != null) state.waitingRow(key) else null
+    val subjectLeads = column != null || onAnswer != null
     val opened = state.opened[key]
     val untitled = stringResource(R.string.untitled)
     val subject = shownSubject(row?.subject.orEmpty(), untitled)
@@ -276,6 +286,7 @@ fun ThreadScreen(
                     reportSpam = { scope.launch { model.reportSpam(key) } },
                     label = { labelling = LabelRequest(key, it) },
                     sortSender = { sortingSender = true },
+                    blockSender = { if (asked != null && onAnswer != null) onAnswer(false) else model.blockSenderOf(key) },
                 )
             }
             if (column != null) {
@@ -296,7 +307,7 @@ fun ThreadScreen(
                     more = more,
                 )
             } else Header(
-                subject = if (row != null) subject else "",
+                subject = if (row != null && !subjectLeads) subject else "",
                 starred = row?.starred == true,
                 onBack = onBack,
                 leading = leading,
@@ -325,8 +336,9 @@ fun ThreadScreen(
                 verticalArrangement = Arrangement.spacedBy(ThreadLayout.spacing),
             ) {
                 if (row == null) return@Column
-                // Beside the list, the subject leads the page (iOS: SubjectTitle).
-                if (column != null) {
+                if (asked != null && onAnswer != null) GatekeeperQuestion(asked.waitingName, onAnswer)
+                // Beside the list, or under Gatekeeper's question, the subject leads the page (iOS: SubjectTitle).
+                if (subjectLeads) {
                     Text(subject, style = NimbraTextStyle.Subject.style, color = colors.textPrimary, modifier = Modifier.semantics { heading() })
                 }
                 val labels = state.labelNames(row, key.accountId)
@@ -494,6 +506,7 @@ private fun More(
     reportSpam: () -> Unit,
     label: (LabelRequest.Mode) -> Unit,
     sortSender: () -> Unit,
+    blockSender: () -> Unit,
 ) {
     val colors = NimbraTheme.colors
     val scope = rememberCoroutineScope()
@@ -530,7 +543,7 @@ private fun More(
     if (state.isBlocked(key)) {
         item(R.string.unblock_sender, NimbraIcon.Ban) { model.unblockSenderOf(key) }
     } else {
-        item(R.string.block_sender, NimbraIcon.Ban, destructive = true) { model.blockSenderOf(key) }
+        item(R.string.block_sender, NimbraIcon.Ban, destructive = true, run = blockSender)
     }
     val latest = thread?.latest
     if (latest?.html != null) {

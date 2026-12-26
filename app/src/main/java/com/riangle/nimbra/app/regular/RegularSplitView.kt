@@ -20,8 +20,8 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -55,6 +55,7 @@ import com.riangle.nimbra.features.inbox.threadSwipes
 import com.riangle.nimbra.features.inboxzero.InboxZeroView
 import com.riangle.nimbra.features.labels.LabelEditing
 import com.riangle.nimbra.features.search.SearchScreen
+import com.riangle.nimbra.features.selection.SelectionActionBarHeight
 import com.riangle.nimbra.features.thread.ThreadScreen
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
@@ -62,6 +63,8 @@ import com.riangle.nimbra.model.LabelEdit
 import com.riangle.nimbra.model.ListChoice
 import com.riangle.nimbra.model.ListingKey
 import com.riangle.nimbra.model.ThreadKey
+import com.riangle.nimbra.model.answerSender
+import com.riangle.nimbra.model.cancelToast
 import com.riangle.nimbra.model.endRelatedSearch
 import com.riangle.nimbra.model.isInboxZero
 import com.riangle.nimbra.model.nextSelection
@@ -70,8 +73,7 @@ import com.riangle.nimbra.model.refreshMailbox
 import com.riangle.nimbra.model.setInboxMergesAccounts
 import com.riangle.nimbra.model.threadKeys
 import com.riangle.nimbra.model.undoToast
-import com.riangle.nimbra.features.selection.SelectionActionBarHeight
-import com.riangle.nimbra.model.cancelToast
+import com.riangle.nimbra.model.waiting
 
 /**
  * The tablet's layout (the regular width, `AppLayout.Regular`; iOS: RegularSplitView): the
@@ -143,12 +145,20 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
         floatsSidebar = false
     }
 
+    fun closeGatekeeper() {
+        val closed = list as? ListChoice.Gatekeeper ?: return
+        choose(if (closed.accountId == null) ListChoice.Listing(ListingKey.allInboxes) else ListChoice.Inbox)
+    }
+
+    fun closeTemplates() = choose(if (state.showsEveryAccount) ListChoice.Listing(ListingKey.allInboxes) else ListChoice.Inbox)
+
     // The first thread is shown at once, and another when the list changes under it: the next
     // one after a thread that left it (Done, snoozed, trashed), as the Mac moves on.
     val listed = state.threadKeys(list)
     var before by remember(list) { mutableStateOf(emptyList<ThreadKey>()) }
     LaunchedEffect(listed) {
-        selection = nextSelection(before, listed, selection)
+        // A new sender's mail is opened by a tap only.
+        selection = if (list is ListChoice.Gatekeeper) selection?.takeIf { it in listed } else nextSelection(before, listed, selection)
         before = listed
     }
     // All inboxes picked again at Inbox zero: no list shows to bring it up to date.
@@ -178,6 +188,8 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
     LaunchedEffect(searching) { if (!searching) model.endRelatedSearch() }
     BackHandler(searching) { if (searchThread != null) searchThread = null else searching = false }
     BackHandler(isThreadFullScreen && !searching) { setFullScreen(false) }
+    BackHandler(list is ListChoice.Gatekeeper && !searching && !isThreadFullScreen && !floatsSidebar) { closeGatekeeper() }
+    BackHandler(list == ListChoice.Templates && !searching && !floatsSidebar) { closeTemplates() }
     BackHandler(floatsSidebar) { floatsSidebar = false }
 
     // The sidebar beside the list, not floating.
@@ -205,6 +217,9 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
             isSidebarHidden = !sidebarInline,
             onShowSidebar = { setSidebar(true) },
             onLabelGone = { choose(ListChoice.Inbox) },
+            onGatekeeper = { choose(ListChoice.Gatekeeper(it)) },
+            onGatekeeperClosed = ::closeGatekeeper,
+            onTemplatesClosed = ::closeTemplates,
             swipes = swipes,
             modifier = modifier,
         )
@@ -245,6 +260,13 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
                     hideColumns = if (isLandscape) ({ setFullScreen(true) }) else null,
                     back = { setFullScreen(false) },
                     keys = if (searching) null else keys,
+                    onAnswer = (list as? ListChoice.Gatekeeper)?.let { shown ->
+                        { key, accept ->
+                            model.answerSender(key, accept)
+                            setFullScreen(false)
+                            if (model.state.value.waiting(shown.accountId).isEmpty()) closeGatekeeper()
+                        }
+                    },
                     modifier = Modifier.weight(1f),
                 )
             }

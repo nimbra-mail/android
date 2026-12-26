@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d nový odesílatel čeká na odpověď</item>
+        <item quantity="few">%d noví odesílatelé čekají na odpověď</item>
+        <item quantity="many">%d nového odesílatele čeká na odpověď</item>
+        <item quantity="other">%d nových odesílatelů čeká na odpověď</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">První zpráva od někoho, koho neznáte, čeká v Gatekeeper, dokud odesílatele nepřijmete nebo nezablokujete. V doručené poště se nezobrazí a neupozorní. Ostatní poštovní aplikace ji ukazují dál.</string>
+    <string name="gatekeeper_each_device">Každé zařízení má svůj vlastní Gatekeeper: odesílatele přijměte v telefonu i v počítači. Zablokovaný odesílatel je zablokovaný všude.</string>
+    <string name="gatekeeper_intro">Tito lidé vám píšou poprvé. Když je přijmete, jejich pošta půjde do doručené pošty.</string>
+    <string name="gatekeeper_empty_title">Nikdo nečeká</string>
+    <string name="gatekeeper_empty_line">Pošta od lidí, které neznáte, tu čeká na vaši odpověď.</string>
+    <string name="gatekeeper_ask">%1$s vám píše poprvé. Přijímat poštu od tohoto odesílatele?</string>
+    <string name="gatekeeper_accept">Přijmout</string>
+    <string name="gatekeeper_block">Blokovat</string>
+    <string name="gatekeeper_accepted">%1$s vám teď může psát</string>
+    <string name="gatekeeper_blocked">Zablokováno: %1$s</string>
+    <string name="gatekeeper_offline">Jste offline. Zablokování odesílatele vyžaduje připojení.</string>
+    <string name="gatekeeper_not_saved">Toto nastavení se nepodařilo změnit.</string>
+</resources>

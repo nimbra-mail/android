@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d nieuwe afzender wacht op antwoord</item>
+        <item quantity="other">%d nieuwe afzenders wachten op antwoord</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">De eerste e-mail van iemand die je niet kent wacht in Gatekeeper tot je diegene accepteert of blokkeert. Die staat niet in je inbox en geeft geen melding. Andere mailapps tonen de e-mail nog wel.</string>
+    <string name="gatekeeper_each_device">Elk apparaat heeft zijn eigen Gatekeeper: accepteer een afzender op je telefoon en op je computer. Een geblokkeerde afzender is overal geblokkeerd.</string>
+    <string name="gatekeeper_intro">Deze mensen schrijven je voor het eerst. Accepteer ze, dan gaat hun e-mail naar je inbox.</string>
+    <string name="gatekeeper_empty_title">Er wacht niemand</string>
+    <string name="gatekeeper_empty_line">E-mail van mensen die je niet kent wacht hier op je antwoord.</string>
+    <string name="gatekeeper_ask">%1$s schrijft je voor het eerst. E-mail accepteren?</string>
+    <string name="gatekeeper_accept">Accepteren</string>
+    <string name="gatekeeper_block">Blokkeren</string>
+    <string name="gatekeeper_accepted">%1$s kan je nu schrijven</string>
+    <string name="gatekeeper_blocked">%1$s geblokkeerd</string>
+    <string name="gatekeeper_offline">Je bent offline. Een afzender blokkeren vraagt om een verbinding.</string>
+    <string name="gatekeeper_not_saved">Deze instelling kon niet worden gewijzigd.</string>
+</resources>

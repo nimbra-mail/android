@@ -108,6 +108,8 @@ class MailboxesActions(
     val open: (ListingKey) -> Unit,
     /** Scheduled: an account's, or every one's of the Space (null). */
     val openScheduled: (accountId: String?) -> Unit,
+    /** Templates, the same for every account and Space. */
+    val openTemplates: () -> Unit,
     val moveAccount: (from: Int, to: Int) -> Unit,
     val setAppearance: (Appearance) -> Unit,
     val addAccount: (() -> Unit)? = null,
@@ -123,7 +125,7 @@ class MailboxesActions(
 )
 
 /**
- * 06 · Mailboxes: All inboxes and the accounts, then the selected account's Split Inbox,
+ * 06 · Mailboxes: All inboxes and the accounts, Templates, then the selected account's Split Inbox,
  * mailboxes and labels, in the engine's order as the Mac's sidebar lists them; with All
  * inboxes selected, every account's mailboxes. Each opens its list. Edit puts the accounts
  * in order (06 · Mailboxes · Edit accounts).
@@ -190,8 +192,10 @@ fun MailboxesScreen(
                                 item(key = "empty-space-${emptySpace.id}") {
                                     EmptySpaceView(state, emptySpace, actions.addAccount, onMoveHere = { actions.moveHere?.invoke(it) })
                                 }
+                                item(key = "templates") { TemplatesCard(state, actions) }
                             } else {
                                 item(key = "accounts") { AccountsSection(state, actions, onEdit = { isEditing = true }) }
+                                item(key = "templates") { TemplatesCard(state, actions) }
                                 if (state.showsEveryAccount) {
                                     item(key = "every") { EveryAccountSection(state, actions) }
                                 } else {
@@ -292,6 +296,20 @@ private fun AccountsSection(state: AppState, actions: MailboxesActions, onEdit: 
                 )
             }
         }
+    }
+}
+
+/** Templates, in a card of its own: every account uses them. */
+@Composable
+private fun TemplatesCard(state: AppState, actions: MailboxesActions) {
+    GroupCard(Modifier.padding(top = 4.dp)) {
+        MailboxRow(
+            icon = NimbraIcon.FileText,
+            title = stringResource(R.string.template_title),
+            onClick = actions.openTemplates,
+            count = state.templates.saved?.size ?: 0,
+            divider = false,
+        )
     }
 }
 

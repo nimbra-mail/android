@@ -61,6 +61,7 @@ suspend fun AppModel.importSettingsBackup(pending: PendingBackupImport): BackupR
     val done = engine(null, report = true) { it.importSettingsBackup(pending.bytes) } ?: return@backingUp null
     reloadAccounts()
     loadPreferences()
+    loadTemplates()
     val added = done.added.map { it.lowercase() }.toSet()
     for (account in _state.value.accounts) {
         if (account.email.lowercase() in added) _state.update { it.copy(signedOut = it.signedOut + account.id) }

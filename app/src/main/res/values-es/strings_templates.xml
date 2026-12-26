@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Plantillas</string>
+    <string name="template_search">Buscar plantillas</string>
+    <string name="template_none">No hay plantillas guardadas</string>
+    <string name="template_how">Para crear una plantilla, escribe un mensaje y elige Guardar como plantilla. Para actualizarla, guarda la nueva versión con el mismo nombre.</string>
+    <string name="template_tap_to_add">Toca una para añadirla a tu mensaje.</string>
+    <string name="template_tap_to_start">Toca una para empezar un mensaje con ella.</string>
+    <string name="template_each_device">Las usan todas las cuentas. Cada dispositivo tiene las suyas, y una copia de seguridad de los ajustes las incluye.</string>
+    <string name="template_not_found">Ninguna plantilla tiene esto en el nombre ni en el asunto.</string>
+    <string name="template_save_as">Guardar como plantilla…</string>
+    <string name="template_save_title">Guardar como plantilla</string>
+    <string name="template_save_detail">Guarda el asunto y el mensaje. No incluye destinatarios, adjuntos, tu firma ni el texto citado.</string>
+    <string name="template_name">Nombre de la plantilla</string>
+    <string name="template_untitled">Sin título</string>
+    <string name="template_replace">Reemplazar</string>
+    <string name="template_save">Guardar</string>
+    <string name="template_replaces">Ya existe una plantilla con este nombre. ¿Reemplazarla?</string>
+    <string name="template_replace_how">Para reemplazar una plantilla existente, escribe su nombre.</string>
+    <string name="template_saved">Guardado como plantilla «%1$s»</string>
+    <string name="template_empty">Escribe algo en el mensaje para guardarlo como plantilla.</string>
+    <string name="template_too_large">Demasiado grande para una plantilla. Quita una imagen y vuelve a intentarlo.</string>
+    <string name="template_full">Puedes tener hasta %1$s plantillas. Elimina una en Buzones › Plantillas.</string>
+    <string name="template_no_room">No queda espacio para más plantillas. Elimina una en Buzones › Plantillas.</string>
+    <string name="template_taken">Ya hay otra plantilla con este nombre.</string>
+    <string name="template_rename">Cambiar nombre</string>
+    <string name="template_delete">Eliminar plantilla</string>
+    <string name="template_deleted">«%1$s» eliminada</string>
+</resources>

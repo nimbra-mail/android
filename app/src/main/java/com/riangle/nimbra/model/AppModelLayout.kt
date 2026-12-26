@@ -14,15 +14,20 @@ import kotlinx.coroutines.launch
 sealed interface ListChoice {
     data object Inbox : ListChoice
     data class Listing(val key: ListingKey) : ListChoice
+    /** Who waits for an answer in Gatekeeper, of an account or (null) of every one of the Space. */
+    data class Gatekeeper(val accountId: String?) : ListChoice
     /** Scheduled, of an account or of every one of the Space (null): messages, not threads. */
     data class Scheduled(val accountId: String?) : ListChoice
+    /** The templates, every account's. */
+    data object Templates : ListChoice
 }
 
 /** The threads a list column shows, in its order (the inbox as its filter lets through). */
 fun AppState.threads(choice: ListChoice): List<ThreadRow> = when (choice) {
     ListChoice.Inbox -> inboxFilter.apply(inboxListing?.threads.orEmpty())
     is ListChoice.Listing -> listings[choice.key]?.threads.orEmpty()
-    is ListChoice.Scheduled -> emptyList()
+    is ListChoice.Gatekeeper -> waiting(choice.accountId)
+    is ListChoice.Scheduled, ListChoice.Templates -> emptyList()
 }
 
 /** The key of each thread a list column shows, in its order. */
@@ -30,7 +35,7 @@ fun AppState.threadKeys(choice: ListChoice): List<ThreadKey> {
     val listing = when (choice) {
         ListChoice.Inbox -> inboxKey
         is ListChoice.Listing -> choice.key
-        is ListChoice.Scheduled -> null
+        is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates -> null
     }
     return threads(choice).map { ThreadKey(it.accountId ?: listing?.accountId.orEmpty(), it.id) }
 }
@@ -39,7 +44,7 @@ fun AppState.threadKeys(choice: ListChoice): List<ThreadKey> {
 fun AppState.isLoading(choice: ListChoice): Boolean = when (choice) {
     ListChoice.Inbox -> inboxListing?.threads.isNullOrEmpty() && inboxListing?.isListed != true
     is ListChoice.Listing -> listings[choice.key]?.threads.isNullOrEmpty() && listings[choice.key]?.isListed != true
-    is ListChoice.Scheduled -> false
+    is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates -> false
 }
 
 /**
@@ -50,7 +55,7 @@ fun AppState.isInboxZero(choice: ListChoice): Boolean = when (choice) {
     ListChoice.Inbox -> inboxListing?.threads.isNullOrEmpty() && inboxListing?.isListed == true
     is ListChoice.Listing -> choice.key == ListingKey.allInboxes &&
         listings[choice.key]?.threads.isNullOrEmpty() && listings[choice.key]?.isListed == true
-    is ListChoice.Scheduled -> false
+    is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates -> false
 }
 
 /**

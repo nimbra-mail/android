@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d remitente nuevo por responder</item>
+        <item quantity="many">%d remitentes nuevos por responder</item>
+        <item quantity="other">%d remitentes nuevos por responder</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">El primer correo de alguien que no conoces espera en Gatekeeper hasta que lo aceptes o lo bloquees. No aparece en Recibidos ni avisa. Las demás apps de correo lo siguen mostrando.</string>
+    <string name="gatekeeper_each_device">Cada dispositivo tiene su propio Gatekeeper: acepta a un remitente en el teléfono y en el ordenador. Si lo bloqueas, queda bloqueado en todos.</string>
+    <string name="gatekeeper_intro">Estas personas te escriben por primera vez. Si las aceptas, su correo llegará a Recibidos.</string>
+    <string name="gatekeeper_empty_title">Nadie está esperando</string>
+    <string name="gatekeeper_empty_line">El correo de personas que no conoces espera aquí tu respuesta.</string>
+    <string name="gatekeeper_ask">%1$s te escribe por primera vez. ¿Aceptar su correo?</string>
+    <string name="gatekeeper_accept">Aceptar</string>
+    <string name="gatekeeper_block">Bloquear</string>
+    <string name="gatekeeper_accepted">%1$s ya puede escribirte</string>
+    <string name="gatekeeper_blocked">Se bloqueó a %1$s</string>
+    <string name="gatekeeper_offline">No tienes conexión. Para bloquear a un remitente hace falta conexión.</string>
+    <string name="gatekeeper_not_saved">No se pudo cambiar este ajuste.</string>
+</resources>

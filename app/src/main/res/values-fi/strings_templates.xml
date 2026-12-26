@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Mallipohjat</string>
+    <string name="template_search">Hae mallipohjia</string>
+    <string name="template_none">Ei tallennettuja mallipohjia</string>
+    <string name="template_how">Luo mallipohja kirjoittamalla viesti ja valitsemalla Tallenna mallipohjaksi. Päivitä mallipohja tallentamalla uusi versio samalla nimellä.</string>
+    <string name="template_tap_to_add">Lisää mallipohja viestiisi napauttamalla sitä.</string>
+    <string name="template_tap_to_start">Aloita viesti mallipohjasta napauttamalla sitä.</string>
+    <string name="template_each_device">Kaikki tilit käyttävät niitä. Jokaisella laitteella on omansa, ja asetusten varmuuskopio sisältää ne.</string>
+    <string name="template_not_found">Tätä ei löydy minkään mallipohjan nimestä tai aiheesta.</string>
+    <string name="template_save_as">Tallenna mallipohjaksi…</string>
+    <string name="template_save_title">Tallenna mallipohjaksi</string>
+    <string name="template_save_detail">Tallentaa aiheen ja viestin. Vastaanottajat, liitteet, allekirjoitus ja lainattu teksti eivät tallennu.</string>
+    <string name="template_name">Mallipohjan nimi</string>
+    <string name="template_untitled">Nimetön</string>
+    <string name="template_replace">Korvaa</string>
+    <string name="template_save">Tallenna</string>
+    <string name="template_replaces">Tämänniminen mallipohja on jo olemassa. Korvataanko se?</string>
+    <string name="template_replace_how">Korvaa olemassa oleva mallipohja kirjoittamalla sen nimi.</string>
+    <string name="template_saved">Tallennettu mallipohjaksi ”%1$s”</string>
+    <string name="template_empty">Kirjoita viestiin jotain, jotta voit tallentaa sen mallipohjaksi.</string>
+    <string name="template_too_large">Liian suuri mallipohjaksi. Poista kuva ja yritä uudelleen.</string>
+    <string name="template_full">Mallipohjia voi olla enintään %1$s. Poista jokin kohdassa Postilaatikot › Mallipohjat.</string>
+    <string name="template_no_room">Mallipohjille ei ole enää tilaa. Poista jokin kohdassa Postilaatikot › Mallipohjat.</string>
+    <string name="template_taken">Toisella mallipohjalla on jo tämä nimi.</string>
+    <string name="template_rename">Nimeä uudelleen</string>
+    <string name="template_delete">Poista mallipohja</string>
+    <string name="template_deleted">”%1$s” poistettu</string>
+</resources>

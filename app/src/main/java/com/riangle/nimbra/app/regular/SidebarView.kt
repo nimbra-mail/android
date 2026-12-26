@@ -82,7 +82,7 @@ import com.riangle.nimbra.model.switchSpaceBy
 
 /**
  * The kit's iPad/Sidebar (iOS: SidebarView): Mailboxes with the button that hides it
- * ([onHide]), Search, the accounts (All inboxes first), the account's Split Inbox and
+ * ([onHide]), Search, the accounts (All inboxes first), Templates, the account's Split Inbox and
  * mailboxes (or, with All inboxes, every account's), its labels, and Settings at the foot
  * ([onSettings]). Picking one shows it in the list ([onList]); a label held has its menu ([onEditLabel]).
  */
@@ -119,6 +119,7 @@ fun SidebarView(
         CompositionLocalProvider(LocalAccountTint provides if (state.showsEveryAccount) null else state.account?.tint) {
             LazyColumn(Modifier.weight(1f).spaceSwipes(switchSpaceBy.takeIf { state.spaces.size > 1 }), contentPadding = PaddingValues(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 accounts(model, state, list, onList)
+                templates(state, list, onList)
                 if (state.showsEveryAccount) {
                     everyAccount(state, list, onList)
                 } else {
@@ -193,6 +194,22 @@ private fun LazyListScope.accounts(model: AppModel, state: AppState, list: ListC
                 count = state.inboxUnread(account.id),
                 isSelected = !state.showsEveryAccount && account.id == state.accountId,
             ) { AccountAvatar(account, size = 24.dp, initialsSize = 9f) }
+        }
+    }
+}
+
+/** Templates, a little under the accounts: every account uses them. */
+private fun LazyListScope.templates(state: AppState, list: ListChoice, onList: (ListChoice) -> Unit) {
+    item(key = "templates") {
+        CompositionLocalProvider(LocalAccountTint provides null) {
+            SidebarRow(
+                NimbraIcon.FileText,
+                stringResource(R.string.template_title),
+                onClick = { onList(ListChoice.Templates) },
+                modifier = Modifier.padding(top = 10.dp),
+                count = state.templates.saved?.size ?: 0,
+                isSelected = list == ListChoice.Templates,
+            )
         }
     }
 }

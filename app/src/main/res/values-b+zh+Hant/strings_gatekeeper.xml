@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="other">%d 位新寄件人等待答覆</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">陌生人的第一封郵件會在 Gatekeeper 中等待，直到你接受或封鎖對方。它不會顯示在收件匣中，也不會通知你。其他郵件 App 仍會顯示它。</string>
+    <string name="gatekeeper_each_device">每部裝置都有自己的 Gatekeeper：請在手機和電腦上分別接受寄件人。被封鎖的寄件人在所有裝置上都會被封鎖。</string>
+    <string name="gatekeeper_intro">這些人第一次寫信給你。接受後，其郵件會進入收件匣。</string>
+    <string name="gatekeeper_empty_title">沒有人在等待</string>
+    <string name="gatekeeper_empty_line">陌生人的郵件會在這裡等待你的答覆。</string>
+    <string name="gatekeeper_ask">%1$s 第一次寫信給你。要接受其郵件嗎？</string>
+    <string name="gatekeeper_accept">接受</string>
+    <string name="gatekeeper_block">封鎖</string>
+    <string name="gatekeeper_accepted">%1$s 現在可以寫信給你了</string>
+    <string name="gatekeeper_blocked">已封鎖 %1$s</string>
+    <string name="gatekeeper_offline">你已離線。封鎖寄件人需要網路連線。</string>
+    <string name="gatekeeper_not_saved">無法更改此設定。</string>
+</resources>

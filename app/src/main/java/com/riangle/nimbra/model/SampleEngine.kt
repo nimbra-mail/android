@@ -19,6 +19,7 @@ import com.riangle.nimbra.core.BackupReview
 import com.riangle.nimbra.core.CatchUpResult
 import com.riangle.nimbra.core.CategoryStyle
 import com.riangle.nimbra.core.ChangeWatch
+import com.riangle.nimbra.core.DeletedTemplate
 import com.riangle.nimbra.core.Discovery
 import com.riangle.nimbra.core.DraftMessage
 import com.riangle.nimbra.core.DraftStart
@@ -37,6 +38,7 @@ import com.riangle.nimbra.core.LinkedMessage
 import com.riangle.nimbra.core.MailHeld
 import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.core.MailServers
+import com.riangle.nimbra.core.MailTemplate
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
@@ -117,6 +119,10 @@ class SampleEngine(
     private val draftsSentElsewhere: Boolean = false,
     /** Its Spaces: none, or the demo's (`--ez sampleSpaces true`, [SampleSpaces.sample]). */
     private val spaceKeeper: SampleSpaces = SampleSpaces(),
+    /** Who waits in Gatekeeper, on for every account: none when it has no mail at all (the demo's Inbox zero). */
+    unanswered: List<SampleData.Item> = if (items.isEmpty()) emptyList() else SampleData.waiting(),
+    /** Its templates: the demo's five. */
+    private val templateKeeper: SampleTemplates = SampleTemplates(SampleTemplates.sample),
 ) : MailEngine by unsupportedEngine() {
     private val lock = Any()
     /** The accounts whose inbox was listed (all of them, but in the first-sync demo). */
@@ -129,10 +135,16 @@ class SampleEngine(
     private val items = items.toMutableList()
     /** Threads outside the inboxes (Drafts, Sent, Done, Trash, Spam), each in its mailbox. */
     private val filed = SampleData.filed().filter { it.item.account.id in ids }.toMutableList()
+    /** The first mail of the people who wait in Gatekeeper, out of every list. */
+    private val held = unanswered.filter { it.account.id in ids }.toMutableList()
+    /** Gatekeeper's switch, by account. */
+    private val screeners = ids.associateWith { true }.toMutableMap()
+    /** The threads of the people answered in Gatekeeper, for Undo, by account and address. */
+    private val answered = mutableMapOf<Pair<String, String>, List<String>>()
     private val snoozed = SampleData.reminders().filter { it.accountId in ids }.toMutableList()
     /** Labels, the threads they are on, and blocked senders, as they change. */
     private val labelling = SampleLabelling(
-        items + filed.map { it.item },
+        items + held + filed.map { it.item },
         SampleData.labels.filterKeys { it in ids },
         SampleData.blocked.filterKeys { it in ids },
     )
@@ -592,7 +604,7 @@ class SampleEngine(
     // Reading
 
     override fun cachedThread(accountId: String, threadId: String): MailThread? = synchronized(lock) {
-        (items + filed.map { it.item }).firstOrNull { it.account.id == accountId && it.row.id == threadId }?.thread
+        (items + held + filed.map { it.item }).firstOrNull { it.account.id == accountId && it.row.id == threadId }?.thread
     }
 
     override fun findLinkedMessage(messageId: String): LinkedMessage? = synchronized(lock) {
@@ -603,7 +615,7 @@ class SampleEngine(
 
     override fun threadSummary(accountId: String, threadId: String): ThreadRow = synchronized(lock) {
         if (isMessageRow(threadId)) return messages.one(threadId, samples(accountId)).row
-        (items + filed.map { it.item }).firstOrNull { it.account.id == accountId && it.row.id == threadId }?.row ?: throw MailError.NotFound
+        (items + held + filed.map { it.item }).firstOrNull { it.account.id == accountId && it.row.id == threadId }?.row ?: throw MailError.NotFound
     }
 
     override fun readThread(accountId: String, threadId: String): MailThread =
@@ -739,6 +751,16 @@ class SampleEngine(
             }
             return ActionOutcome.DONE
         }
+        val waits = held.indexOfFirst { it.account.id == accountId && it.row.id == threadId }
+        if (waits >= 0) {
+            when (action) {
+                ThreadAction.DONE -> filed += SampleData.Filed(held.removeAt(waits), Mailbox.Done)
+                ThreadAction.TRASH -> filed += SampleData.Filed(held.removeAt(waits), Mailbox.Trash)
+                ThreadAction.SPAM -> filed += SampleData.Filed(held.removeAt(waits), Mailbox.Spam)
+                else -> held[waits] = held[waits].let { it.copy(row = it.row.changed(action)) }
+            }
+            return ActionOutcome.DONE
+        }
         val at = filed.indexOfFirst { it.item.account.id == accountId && it.item.row.id == threadId }
         if (at < 0) throw MailError.NotFound
         val one = filed[at]
@@ -796,9 +818,70 @@ class SampleEngine(
         }
     }
 
+    // Gatekeeper (core's `screener.rs`)
+
+    override fun screenerOn(accountId: String): Boolean = synchronized(lock) { screeners[accountId] == true }
+
+    /** Off, what waited is in the inbox again. */
+    override fun setScreener(accountId: String, on: Boolean) = synchronized(lock) {
+        account(accountId)
+        screeners[accountId] = on
+        if (!on) letIn(held.filter { it.account.id == accountId })
+    }
+
+    override fun screenerWaiting(accountId: String?): List<ThreadRow> = synchronized(lock) {
+        val listed = if (accountId != null) setOf(accountId) else listedAccounts().map { it.id }.toSet()
+        held.filter { it.account.id in listed }.map { row(it.account.id, it, null) }.sortedByDescending { it.timestampMs }
+    }
+
+    /** Nobody new writes in the sample mail. */
+    override fun checkScreener(accountId: String?): List<ThreadRow> {
+        if (offline) throw NimbraException.Offline()
+        return screenerWaiting(accountId)
+    }
+
+    override fun letSenderIn(accountId: String, address: String) = synchronized(lock) {
+        val theirs = heldFrom(accountId, address)
+        answered[accountId to address.lowercase()] = theirs.map { it.row.id }
+        letIn(theirs)
+    }
+
+    override fun blockWaitingSender(accountId: String, address: String) {
+        if (offline) throw NimbraException.Offline()
+        synchronized(lock) {
+            val theirs = heldFrom(accountId, address)
+            answered[accountId to address.lowercase()] = theirs.map { it.row.id }
+            letIn(theirs)
+            labelling.block(accountId, address, null, fromInbox = true)
+            for (item in theirs) labelling.block(accountId, address, item.row.id, fromInbox = true)
+        }
+    }
+
+    override fun undoSenderAnswer(accountId: String, address: String) = synchronized(lock) {
+        val threads = answered.remove(accountId to address.lowercase()).orEmpty()
+        if (labelling.blocked(accountId).any { it.equals(address, ignoreCase = true) }) {
+            if (offline) throw NimbraException.Offline()
+            labelling.unblock(accountId, address, null)
+            for (id in threads) labelling.unblock(accountId, address, id)
+        }
+        val back = items.filter { it.account.id == accountId && it.row.id in threads }
+        items.removeAll(back)
+        held += back
+        Unit
+    }
+
+    private fun heldFrom(accountId: String, address: String) =
+        held.filter { it.account.id == accountId && it.row.senderAddress.equals(address, ignoreCase = true) }
+
+    private fun letIn(theirs: List<SampleData.Item>) {
+        held.removeAll(theirs)
+        items += theirs
+    }
+
     override fun deleteThread(accountId: String, threadId: String) = synchronized(lock) {
         if (isMessageRow(threadId)) messages.delete(threadId)
         items.removeAll { it.account.id == accountId && it.row.id == threadId }
+        held.removeAll { it.account.id == accountId && it.row.id == threadId }
         filed.removeAll { it.item.account.id == accountId && it.item.row.id == threadId }
         snoozed.removeAll { it.accountId == accountId && it.threadId == threadId }
         Unit
@@ -1173,6 +1256,19 @@ class SampleEngine(
 
     /** The sample keeps nothing from a backup: it says what it would have done. */
     override fun importSettingsBackup(bytes: ByteArray): BackupReview = reviewSettingsBackup(bytes)
+
+    override fun templates(): List<MailTemplate> = synchronized(lock) { templateKeeper.all() }
+
+    override fun templateNamed(name: String): MailTemplate? = synchronized(lock) { templateKeeper.named(name) }
+
+    override fun saveTemplate(name: String, untitled: String, subject: String, html: String): MailTemplate =
+        synchronized(lock) { templateKeeper.save(name, untitled, subject, html) }
+
+    override fun renameTemplate(templateId: String, name: String) = synchronized(lock) { templateKeeper.rename(templateId, name) }
+
+    override fun deleteTemplate(templateId: String): DeletedTemplate? = synchronized(lock) { templateKeeper.delete(templateId) }
+
+    override fun restoreTemplate(deleted: DeletedTemplate) = synchronized(lock) { templateKeeper.restore(deleted) }
 
     override fun keptAccountPhoto(accountId: String): ByteArray? {
         account(accountId)

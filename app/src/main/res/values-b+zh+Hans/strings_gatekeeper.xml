@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="other">%d 位新发件人等待答复</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">陌生人的第一封邮件会在 Gatekeeper 中等待，直到你接受或阻止对方。它不会显示在收件箱中，也不会发出通知。其他邮件应用仍会显示它。</string>
+    <string name="gatekeeper_each_device">每台设备都有自己的 Gatekeeper：请在手机和电脑上分别接受发件人。被阻止的发件人在所有设备上都会被阻止。</string>
+    <string name="gatekeeper_intro">这些人首次给你发邮件。接受后，其邮件会进入收件箱。</string>
+    <string name="gatekeeper_empty_title">没有人在等待</string>
+    <string name="gatekeeper_empty_line">陌生人的邮件会在这里等待你的答复。</string>
+    <string name="gatekeeper_ask">%1$s 首次给你发邮件。要接受其邮件吗？</string>
+    <string name="gatekeeper_accept">接受</string>
+    <string name="gatekeeper_block">阻止</string>
+    <string name="gatekeeper_accepted">%1$s 现在可以给你发邮件了</string>
+    <string name="gatekeeper_blocked">已阻止 %1$s</string>
+    <string name="gatekeeper_offline">你已离线。阻止发件人需要网络连接。</string>
+    <string name="gatekeeper_not_saved">无法更改此设置。</string>
+</resources>

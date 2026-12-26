@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">템플릿</string>
+    <string name="template_search">템플릿 검색</string>
+    <string name="template_none">저장된 템플릿이 없습니다</string>
+    <string name="template_how">템플릿을 만들려면 메시지를 쓴 다음 템플릿으로 저장을 선택하세요. 업데이트하려면 새 버전을 같은 이름으로 저장하세요.</string>
+    <string name="template_tap_to_add">탭하면 메시지에 추가됩니다.</string>
+    <string name="template_tap_to_start">탭하면 해당 템플릿으로 메시지를 시작합니다.</string>
+    <string name="template_each_device">모든 계정에서 사용합니다. 템플릿은 기기마다 따로 있으며 설정 백업에 포함됩니다.</string>
+    <string name="template_not_found">이름이나 제목에 이 내용이 있는 템플릿이 없습니다.</string>
+    <string name="template_save_as">템플릿으로 저장…</string>
+    <string name="template_save_title">템플릿으로 저장</string>
+    <string name="template_save_detail">제목과 본문을 저장합니다. 받는 사람, 첨부 파일, 서명, 인용문은 포함되지 않습니다.</string>
+    <string name="template_name">템플릿 이름</string>
+    <string name="template_untitled">제목 없음</string>
+    <string name="template_replace">바꾸기</string>
+    <string name="template_save">저장</string>
+    <string name="template_replaces">이 이름의 템플릿이 이미 있습니다. 바꾸겠습니까?</string>
+    <string name="template_replace_how">기존 템플릿을 바꾸려면 그 이름을 입력하세요.</string>
+    <string name="template_saved">“%1$s” 템플릿으로 저장했습니다</string>
+    <string name="template_empty">템플릿으로 저장하려면 본문에 내용을 작성하세요.</string>
+    <string name="template_too_large">템플릿으로 저장하기에 너무 큽니다. 이미지를 빼고 다시 시도하세요.</string>
+    <string name="template_full">템플릿은 최대 %1$s개까지 만들 수 있습니다. 메일상자 › 템플릿에서 하나를 삭제하세요.</string>
+    <string name="template_no_room">템플릿을 저장할 공간이 없습니다. 메일상자 › 템플릿에서 하나를 삭제하십시오.</string>
+    <string name="template_taken">같은 이름의 템플릿이 이미 있습니다.</string>
+    <string name="template_rename">이름 변경</string>
+    <string name="template_delete">템플릿 삭제</string>
+    <string name="template_deleted">“%1$s” 삭제됨</string>
+</resources>

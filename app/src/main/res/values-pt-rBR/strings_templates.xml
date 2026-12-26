@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Modelos</string>
+    <string name="template_search">Buscar modelos</string>
+    <string name="template_none">Nenhum modelo salvo</string>
+    <string name="template_how">Para criar um modelo, escreva uma mensagem e escolha Salvar como modelo. Para atualizar, salve a nova versão com o mesmo nome.</string>
+    <string name="template_tap_to_add">Toque em um para adicioná-lo à mensagem.</string>
+    <string name="template_tap_to_start">Toque em um para começar uma mensagem com ele.</string>
+    <string name="template_each_device">Todas as contas os usam. Cada dispositivo tem os seus, e um backup dos ajustes os inclui.</string>
+    <string name="template_not_found">Nenhum modelo tem isso no nome ou no assunto.</string>
+    <string name="template_save_as">Salvar como modelo…</string>
+    <string name="template_save_title">Salvar como modelo</string>
+    <string name="template_save_detail">Salva o assunto e a mensagem. Destinatários, anexos, sua assinatura e o texto citado não são incluídos.</string>
+    <string name="template_name">Nome do modelo</string>
+    <string name="template_untitled">Sem título</string>
+    <string name="template_replace">Substituir</string>
+    <string name="template_save">Salvar</string>
+    <string name="template_replaces">Já existe um modelo com este nome. Substituir?</string>
+    <string name="template_replace_how">Para substituir um modelo existente, digite o nome dele.</string>
+    <string name="template_saved">Salvo como modelo “%1$s”</string>
+    <string name="template_empty">Escreva algo na mensagem para salvá-la como modelo.</string>
+    <string name="template_too_large">Grande demais para um modelo. Remova uma imagem e tente de novo.</string>
+    <string name="template_full">Você pode ter até %1$s modelos. Exclua um em Caixas de correio › Modelos.</string>
+    <string name="template_no_room">Não há mais espaço para modelos. Exclua um em Caixas de correio › Modelos.</string>
+    <string name="template_taken">Outro modelo já tem este nome.</string>
+    <string name="template_rename">Renomear</string>
+    <string name="template_delete">Excluir modelo</string>
+    <string name="template_deleted">“%1$s” excluído</string>
+</resources>

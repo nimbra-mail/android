@@ -44,6 +44,8 @@ enum class NimbraIcon(@DrawableRes val drawable: Int) {
     Eye(R.drawable.ic_eye),
     EyeOff(R.drawable.ic_eye_off),
     File(R.drawable.ic_file),
+    FilePlus(R.drawable.ic_file_plus),
+    FileText(R.drawable.ic_file_text),
     Folder(R.drawable.ic_folder),
     Forward(R.drawable.ic_forward),
     Heart(R.drawable.ic_heart),

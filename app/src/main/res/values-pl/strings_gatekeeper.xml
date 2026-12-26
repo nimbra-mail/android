@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d nowy nadawca czeka na odpowiedź</item>
+        <item quantity="few">%d nowi nadawcy czekają na odpowiedź</item>
+        <item quantity="many">%d nowych nadawców czeka na odpowiedź</item>
+        <item quantity="other">%d nowego nadawcy czeka na odpowiedź</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">Pierwsza wiadomość od osoby, której nie znasz, czeka w Gatekeeper, aż przyjmiesz lub zablokujesz nadawcę. Nie pojawia się w Odebranych i nie powiadamia. Inne aplikacje pocztowe nadal ją pokazują.</string>
+    <string name="gatekeeper_each_device">Każde urządzenie ma własny Gatekeeper: przyjmij nadawcę na telefonie i na komputerze. Zablokowany nadawca jest zablokowany na wszystkich.</string>
+    <string name="gatekeeper_intro">Te osoby piszą do Ciebie po raz pierwszy. Gdy je przyjmiesz, ich poczta będzie trafiać do Odebranych.</string>
+    <string name="gatekeeper_empty_title">Nikt nie czeka</string>
+    <string name="gatekeeper_empty_line">Poczta od osób, których nie znasz, czeka tu na Twoją odpowiedź.</string>
+    <string name="gatekeeper_ask">%1$s pisze do Ciebie po raz pierwszy. Przyjmować pocztę od tego nadawcy?</string>
+    <string name="gatekeeper_accept">Przyjmij</string>
+    <string name="gatekeeper_block">Zablokuj</string>
+    <string name="gatekeeper_accepted">%1$s może już do Ciebie pisać</string>
+    <string name="gatekeeper_blocked">Zablokowano: %1$s</string>
+    <string name="gatekeeper_offline">Jesteś offline. Zablokowanie nadawcy wymaga połączenia.</string>
+    <string name="gatekeeper_not_saved">Nie udało się zmienić tego ustawienia.</string>
+</resources>

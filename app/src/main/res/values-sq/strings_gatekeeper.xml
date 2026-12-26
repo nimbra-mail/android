@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d dërgues i ri pret përgjigje</item>
+        <item quantity="other">%d dërgues të rinj presin përgjigje</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">Posta e parë nga dikush që nuk e njeh pret te Gatekeeper derisa ta pranosh ose ta bllokosh. Nuk shfaqet te kutia hyrëse dhe nuk njofton. Aplikacionet e tjera të postës e shfaqin ende.</string>
+    <string name="gatekeeper_each_device">Çdo pajisje ka Gatekeeper-in e vet: pranoje dërguesin në telefon dhe në kompjuter. Dërguesi i bllokuar është i bllokuar në të gjitha.</string>
+    <string name="gatekeeper_intro">Këta persona po të shkruajnë për herë të parë. Pranoji dhe posta e tyre shkon te kutia hyrëse.</string>
+    <string name="gatekeeper_empty_title">Askush nuk po pret</string>
+    <string name="gatekeeper_empty_line">Posta nga njerëz që nuk i njeh pret këtu përgjigjen tënde.</string>
+    <string name="gatekeeper_ask">%1$s po të shkruan për herë të parë. Ta pranosh postën?</string>
+    <string name="gatekeeper_accept">Prano</string>
+    <string name="gatekeeper_block">Blloko</string>
+    <string name="gatekeeper_accepted">%1$s tani mund të të shkruajë</string>
+    <string name="gatekeeper_blocked">U bllokua %1$s</string>
+    <string name="gatekeeper_offline">Je jashtë linje. Bllokimi i një dërguesi kërkon lidhje.</string>
+    <string name="gatekeeper_not_saved">Ky cilësim nuk u ndryshua dot.</string>
+</resources>

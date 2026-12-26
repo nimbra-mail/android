@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Sablonok</string>
+    <string name="template_search">Keresés a sablonok között</string>
+    <string name="template_none">Nincsenek mentett sablonok</string>
+    <string name="template_how">Sablon létrehozásához írjon egy üzenetet, és válassza a Mentés sablonként lehetőséget. Frissítéshez mentse az új változatot ugyanazzal a névvel.</string>
+    <string name="template_tap_to_add">Koppintson egyre, hogy az üzenetéhez adja.</string>
+    <string name="template_tap_to_start">Koppintson egyre, hogy azzal kezdjen üzenetet.</string>
+    <string name="template_each_device">Minden fiók használja őket. Minden eszköznek sajátjai vannak, és a beállítások biztonsági mentése tartalmazza őket.</string>
+    <string name="template_not_found">Egyik sablon nevében vagy tárgyában sem szerepel ez.</string>
+    <string name="template_save_as">Mentés sablonként…</string>
+    <string name="template_save_title">Mentés sablonként</string>
+    <string name="template_save_detail">A tárgyat és az üzenetet menti. A címzettek, mellékletek, az aláírás és az idézett szöveg nem kerül bele.</string>
+    <string name="template_name">Sablon neve</string>
+    <string name="template_untitled">Névtelen</string>
+    <string name="template_replace">Csere</string>
+    <string name="template_save">Mentés</string>
+    <string name="template_replaces">Már van ilyen nevű sablon. Lecseréli?</string>
+    <string name="template_replace_how">Meglévő sablon cseréjéhez írja be annak nevét.</string>
+    <string name="template_saved">Mentve sablonként: „%1$s”</string>
+    <string name="template_empty">Írjon valamit az üzenetbe, hogy sablonként menthesse.</string>
+    <string name="template_too_large">Túl nagy egy sablonhoz. Vegyen ki egy képet, és próbálja újra.</string>
+    <string name="template_full">Legfeljebb %1$s sablonja lehet. Töröljön egyet a Postafiókok › Sablonok részben.</string>
+    <string name="template_no_room">Nincs több hely a sablonoknak. Töröljön egyet itt: Postafiókok › Sablonok.</string>
+    <string name="template_taken">Már van másik sablon ezzel a névvel.</string>
+    <string name="template_rename">Átnevezés</string>
+    <string name="template_delete">Sablon törlése</string>
+    <string name="template_deleted">„%1$s” törölve</string>
+</resources>

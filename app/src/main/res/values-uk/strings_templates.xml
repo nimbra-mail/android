@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Шаблони</string>
+    <string name="template_search">Пошук шаблонів</string>
+    <string name="template_none">Немає збережених шаблонів</string>
+    <string name="template_how">Щоб створити шаблон, напишіть лист і виберіть «Зберегти як шаблон». Щоб оновити шаблон, збережіть нову версію під тією самою назвою.</string>
+    <string name="template_tap_to_add">Торкніться шаблону, щоб додати його до листа.</string>
+    <string name="template_tap_to_start">Торкніться шаблону, щоб почати з нього лист.</string>
+    <string name="template_each_device">Вони спільні для всіх облікових записів. На кожному пристрої свої шаблони, і резервна копія параметрів їх зберігає.</string>
+    <string name="template_not_found">Ні в назві, ні в темі шаблонів цього немає.</string>
+    <string name="template_save_as">Зберегти як шаблон…</string>
+    <string name="template_save_title">Зберегти як шаблон</string>
+    <string name="template_save_detail">Зберігає тему й текст листа. Одержувачі, вкладення, підпис і цитата не зберігаються.</string>
+    <string name="template_name">Назва шаблону</string>
+    <string name="template_untitled">Без назви</string>
+    <string name="template_replace">Замінити</string>
+    <string name="template_save">Зберегти</string>
+    <string name="template_replaces">Шаблон із такою назвою вже є. Замінити його?</string>
+    <string name="template_replace_how">Щоб замінити наявний шаблон, введіть його назву.</string>
+    <string name="template_saved">Збережено як шаблон «%1$s»</string>
+    <string name="template_empty">Напишіть щось у листі, щоб зберегти його як шаблон.</string>
+    <string name="template_too_large">Завеликий для шаблону. Приберіть зображення й спробуйте ще раз.</string>
+    <string name="template_full">Шаблонів може бути не більше %1$s. Видаліть один у розділі «Поштові скриньки › Шаблони».</string>
+    <string name="template_no_room">Для шаблонів більше немає місця. Видаліть один у розділі «Поштові скриньки › Шаблони».</string>
+    <string name="template_taken">Шаблон із такою назвою вже є.</string>
+    <string name="template_rename">Перейменувати</string>
+    <string name="template_delete">Видалити шаблон</string>
+    <string name="template_deleted">«%1$s» видалено</string>
+</resources>

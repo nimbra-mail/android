@@ -95,6 +95,8 @@ fun ThreadColumn(
     hideColumns: (() -> Unit)?,
     back: () -> Unit,
     keys: MailKeys?,
+    /** Answers the sender of a mail picked in Gatekeeper's list; null in any other. */
+    onAnswer: ((ThreadKey, accept: Boolean) -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val colors = NimbraTheme.colors
@@ -167,6 +169,7 @@ fun ThreadColumn(
                         snoozing = snoozing,
                         // Done, snoozed or trashed: the list moves the selection on.
                         onGone = {},
+                        onAnswer = onAnswer?.let { answer -> { accept -> answer(shown, accept) } },
                         onBack = back,
                     )
                 }

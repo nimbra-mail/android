@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Vorlagen</string>
+    <string name="template_search">Vorlagen durchsuchen</string>
+    <string name="template_none">Keine gespeicherten Vorlagen</string>
+    <string name="template_how">Schreib eine Nachricht und wähle „Als Vorlage speichern“, um eine Vorlage zu erstellen. Zum Aktualisieren speicherst du die neue Version unter demselben Namen.</string>
+    <string name="template_tap_to_add">Tippe auf eine, um sie in deine Nachricht einzufügen.</string>
+    <string name="template_tap_to_start">Tippe auf eine, um damit eine Nachricht zu beginnen.</string>
+    <string name="template_each_device">Alle Konten nutzen sie. Jedes Gerät hat seine eigenen, und eine Sicherung der Einstellungen nimmt sie mit.</string>
+    <string name="template_not_found">Keine Vorlage hat das im Namen oder Betreff.</string>
+    <string name="template_save_as">Als Vorlage speichern …</string>
+    <string name="template_save_title">Als Vorlage speichern</string>
+    <string name="template_save_detail">Speichert Betreff und Nachricht. Empfänger, Anhänge, deine Signatur und zitierter Text werden nicht übernommen.</string>
+    <string name="template_name">Name der Vorlage</string>
+    <string name="template_untitled">Ohne Titel</string>
+    <string name="template_replace">Ersetzen</string>
+    <string name="template_save">Speichern</string>
+    <string name="template_replaces">Es gibt schon eine Vorlage mit diesem Namen. Ersetzen?</string>
+    <string name="template_replace_how">Gib den Namen einer vorhandenen Vorlage ein, um sie zu ersetzen.</string>
+    <string name="template_saved">Als Vorlage „%1$s“ gespeichert</string>
+    <string name="template_empty">Schreib etwas in die Nachricht, um sie als Vorlage zu speichern.</string>
+    <string name="template_too_large">Zu groß für eine Vorlage. Entferne ein Bild und versuche es noch einmal.</string>
+    <string name="template_full">Du kannst höchstens %1$s Vorlagen haben. Lösche eine in Postfächer › Vorlagen.</string>
+    <string name="template_no_room">Für weitere Vorlagen ist kein Platz mehr. Lösche eine in Postfächer › Vorlagen.</string>
+    <string name="template_taken">Eine andere Vorlage hat schon diesen Namen.</string>
+    <string name="template_rename">Umbenennen</string>
+    <string name="template_delete">Vorlage löschen</string>
+    <string name="template_deleted">„%1$s“ gelöscht</string>
+</resources>

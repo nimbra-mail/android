@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Shabllonet</string>
+    <string name="template_search">Kërko te shabllonet</string>
+    <string name="template_none">Nuk ka shabllone të ruajtura</string>
+    <string name="template_how">Për të krijuar një shabllon, shkruani një mesazh dhe zgjidhni Ruaje si shabllon. Për ta përditësuar, ruajeni versionin e ri me të njëjtin emër.</string>
+    <string name="template_tap_to_add">Prekni një për ta shtuar te mesazhi juaj.</string>
+    <string name="template_tap_to_start">Prekni një për të nisur një mesazh me të.</string>
+    <string name="template_each_device">I përdorin të gjitha llogaritë. Çdo pajisje ka të vetat dhe kopja rezervë e preferencave i përfshin.</string>
+    <string name="template_not_found">Asnjë shabllon nuk e ka këtë në emër apo në subjekt.</string>
+    <string name="template_save_as">Ruaje si shabllon…</string>
+    <string name="template_save_title">Ruaje si shabllon</string>
+    <string name="template_save_detail">Ruan subjektin dhe mesazhin. Marrësit, bashkëngjitjet, nënshkrimi dhe teksti i cituar nuk përfshihen.</string>
+    <string name="template_name">Emri i shabllonit</string>
+    <string name="template_untitled">Pa titull</string>
+    <string name="template_replace">Zëvendësoje</string>
+    <string name="template_save">Ruaje</string>
+    <string name="template_replaces">Ka tashmë një shabllon me këtë emër. Të zëvendësohet?</string>
+    <string name="template_replace_how">Për të zëvendësuar një shabllon ekzistues, jepni emrin e tij.</string>
+    <string name="template_saved">U ruajt si shablloni “%1$s”</string>
+    <string name="template_empty">Shkruani diçka në mesazh për ta ruajtur si shabllon.</string>
+    <string name="template_too_large">Shumë i madh për shabllon. Hiqni një figurë dhe riprovoni.</string>
+    <string name="template_full">Mund të keni deri në %1$s shabllone. Fshini një te Kutitë postare › Shabllonet.</string>
+    <string name="template_no_room">Nuk ka më vend për shabllone. Fshini një te Kutitë postare › Shabllonet.</string>
+    <string name="template_taken">Një shabllon tjetër e ka këtë emër.</string>
+    <string name="template_rename">Riemërtoje</string>
+    <string name="template_delete">Fshije shabllonin</string>
+    <string name="template_deleted">“%1$s” u fshi</string>
+</resources>

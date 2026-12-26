@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">テンプレート</string>
+    <string name="template_search">テンプレートを検索</string>
+    <string name="template_none">保存済みのテンプレートはありません</string>
+    <string name="template_how">テンプレートを作るには、メッセージを書いて「テンプレートとして保存」を選びます。更新するには、新しい内容を同じ名前で保存します。</string>
+    <string name="template_tap_to_add">タップするとメッセージに追加されます。</string>
+    <string name="template_tap_to_start">タップするとそのテンプレートでメッセージを書き始めます。</string>
+    <string name="template_each_device">すべてのアカウントで使えます。テンプレートはデバイスごとに別々で、設定のバックアップに含まれます。</string>
+    <string name="template_not_found">名前や件名にこの言葉を含むテンプレートはありません。</string>
+    <string name="template_save_as">テンプレートとして保存…</string>
+    <string name="template_save_title">テンプレートとして保存</string>
+    <string name="template_save_detail">件名と本文を保存します。宛先、添付ファイル、署名、引用文は含まれません。</string>
+    <string name="template_name">テンプレート名</string>
+    <string name="template_untitled">無題</string>
+    <string name="template_replace">置き換える</string>
+    <string name="template_save">保存</string>
+    <string name="template_replaces">この名前のテンプレートはすでにあります。置き換えますか？</string>
+    <string name="template_replace_how">既存のテンプレートを置き換えるには、その名前を入力します。</string>
+    <string name="template_saved">テンプレート「%1$s」として保存しました</string>
+    <string name="template_empty">テンプレートとして保存するには、本文に何か書いてください。</string>
+    <string name="template_too_large">テンプレートには大きすぎます。画像を減らしてもう一度お試しください。</string>
+    <string name="template_full">テンプレートは最大 %1$s 個までです。「メールボックス › テンプレート」で削除してください。</string>
+    <string name="template_no_room">テンプレートの保存容量がいっぱいです。「メールボックス › テンプレート」で1つ削除してください。</string>
+    <string name="template_taken">同じ名前のテンプレートがすでにあります。</string>
+    <string name="template_rename">名前を変更</string>
+    <string name="template_delete">テンプレートを削除</string>
+    <string name="template_deleted">「%1$s」を削除しました</string>
+</resources>

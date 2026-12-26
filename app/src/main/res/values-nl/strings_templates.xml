@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Sjablonen</string>
+    <string name="template_search">Sjablonen zoeken</string>
+    <string name="template_none">Geen bewaarde sjablonen</string>
+    <string name="template_how">Schrijf een bericht en kies Bewaren als sjabloon om een sjabloon te maken. Bewaar de nieuwe versie onder dezelfde naam om het bij te werken.</string>
+    <string name="template_tap_to_add">Tik op een sjabloon om het aan je bericht toe te voegen.</string>
+    <string name="template_tap_to_start">Tik op een sjabloon om er een bericht mee te beginnen.</string>
+    <string name="template_each_device">Alle accounts gebruiken ze. Elk apparaat heeft zijn eigen sjablonen en een reservekopie van de instellingen neemt ze mee.</string>
+    <string name="template_not_found">Geen enkel sjabloon heeft dit in de naam of het onderwerp.</string>
+    <string name="template_save_as">Bewaren als sjabloon…</string>
+    <string name="template_save_title">Bewaren als sjabloon</string>
+    <string name="template_save_detail">Bewaart het onderwerp en het bericht. Ontvangers, bijlagen, je handtekening en geciteerde tekst worden niet meegenomen.</string>
+    <string name="template_name">Naam van sjabloon</string>
+    <string name="template_untitled">Naamloos</string>
+    <string name="template_replace">Vervangen</string>
+    <string name="template_save">Bewaren</string>
+    <string name="template_replaces">Er bestaat al een sjabloon met deze naam. Vervangen?</string>
+    <string name="template_replace_how">Voer de naam van een bestaand sjabloon in om het te vervangen.</string>
+    <string name="template_saved">Bewaard als sjabloon “%1$s”</string>
+    <string name="template_empty">Schrijf iets in het bericht om het als sjabloon te bewaren.</string>
+    <string name="template_too_large">Te groot voor een sjabloon. Haal een afbeelding weg en probeer het opnieuw.</string>
+    <string name="template_full">Je kunt maximaal %1$s sjablonen hebben. Verwijder er een in Mailboxen › Sjablonen.</string>
+    <string name="template_no_room">Er is geen ruimte meer voor sjablonen. Verwijder er een in Mailboxen › Sjablonen.</string>
+    <string name="template_taken">Een ander sjabloon heeft al deze naam.</string>
+    <string name="template_rename">Naam wijzigen</string>
+    <string name="template_delete">Sjabloon verwijderen</string>
+    <string name="template_deleted">“%1$s” verwijderd</string>
+</resources>
