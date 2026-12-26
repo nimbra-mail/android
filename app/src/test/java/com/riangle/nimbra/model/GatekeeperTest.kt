@@ -39,7 +39,8 @@ class GatekeeperTest {
         val model = started(engine(from("nora", "n1"), from("nora", "n2", seconds = 1_700_000_300), from("hotel", "h1", seconds = 1_700_000_200)), this)
         assertEquals(listOf("n2", "h1", "n1"), model.waits)
         assertEquals(listOf("n2", "h1"), model.state.value.waitingPeople(inbox).map { it.id })
-        // Over an inbox only.
+        // Over a whole inbox only.
+        assertTrue(model.state.value.waitingPeople(ListingKey("i1", InboxSplit.PRIMARY.mailbox)).isEmpty())
         assertTrue(model.state.value.waitingPeople(ListingKey("i1", Mailbox.Sent)).isEmpty())
         assertTrue(model.state.value.waitingPeople(null as ListingKey?).isEmpty())
     }

@@ -140,7 +140,7 @@ fun InboxScreen(
                 if (chips) {
                     item(key = "chips") { SplitChips(state, onSplit, Modifier.padding(top = 12.dp, bottom = 16.dp)) }
                 }
-                if (isLineShown && onGatekeeper != null) waitingLine(state, key, onGatekeeper, overSky = isZero)
+                if (isLineShown) waitingLine(state, key, onGatekeeper, overSky = isZero)
                 when {
                     threads.isNotEmpty() -> {
                         if (!chips && !isLineShown) item(key = "gap") { Spacer(Modifier.height(12.dp)) }
