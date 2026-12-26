@@ -5,7 +5,6 @@ import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.engine.EngineHost
 import com.riangle.nimbra.engine.OAuthConfig
 import com.riangle.nimbra.model.FakeEngine.Companion.gmail
-import com.riangle.nimbra.model.FakeEngine.Companion.gmail2
 import com.riangle.nimbra.model.FakeEngine.Companion.imap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -30,8 +29,6 @@ class ListLookTest {
         device = Device(settings = settings),
     ).also { it.start() }
 
-    private val enginePalette = FakeFunctions().colorPalette().map { it.hex }
-
     @Test fun theCalmListIsTheDefault() {
         assertFalse(DeviceSettings().accountColors)
         assertFalse(AppState().accountColors)
@@ -48,17 +45,23 @@ class ListLookTest {
         assertEquals("#16a766", model.accountStripe("i1"))
     }
 
-    @Test fun withoutAColourARowTakesThePalettesColourOfItsAccountsPlace() = runTest {
-        val outlook = Account(id = "o1", email = "ana@outlook.com", kind = AccountKind.MICROSOFT, isDefault = false, aliases = emptyList())
-        val model = model(listOf(gmail, gmail2, outlook), this)
-        assertEquals(enginePalette[0], model.accountStripe("g1"))
-        assertEquals(enginePalette[1], model.accountStripe("g2"))
-        assertEquals(enginePalette[2], model.accountStripe("o1"))
+    @Test fun theFirstAccountsWithoutAColourTakeOnesEasyToTellApart() = runTest {
+        val ids = (1..5).map { "a$it" }
+        val accounts = ids.map { Account(id = it, email = "$it@example.org", kind = AccountKind.IMAP, isDefault = it == "a1", aliases = emptyList()) }
+        val model = model(accounts, this)
+        // Red, blue, yellow, green, purple.
+        assertEquals(listOf("#fb4c2f", "#4a86e8", "#fad165", "#16a766", "#a479e2"), ids.map { model.accountStripe(it) })
+    }
+
+    // Against the tests' copy of the engine's palette: no engine library is loaded here.
+    @Test fun theAutomaticColoursAreTheEnginesPaletteEachOnce() {
+        assertEquals(FakeFunctions().colorPalette().map { it.hex }.sorted(), AUTOMATIC_ACCOUNT_COLORS.sorted())
+        assertEquals(AUTOMATIC_ACCOUNT_COLORS.size, AUTOMATIC_ACCOUNT_COLORS.toSet().size)
     }
 
     @Test fun oneAccountHasNoRowsToTellApart() = runTest {
         assertNull(model(listOf(gmail), this).accountStripe("g1"))
-        assertEquals(emptyMap<String, String>(), accountStripes(listOf(gmail), enginePalette))
+        assertEquals(emptyMap<String, String>(), accountStripes(listOf(gmail)))
     }
 
     @Test fun anAccountNoLongerThereHasNoColour() = runTest {

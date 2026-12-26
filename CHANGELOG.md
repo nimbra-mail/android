@@ -80,6 +80,7 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 - **Notifications for mail filed in your folders stay until you read it.** With Notify about set to All folders, a notification for new mail a filter files in your own folders and labels went away as soon as the inbox was checked, while the mail was still unread. It now stays until the mail is read, deleted, or moved to Trash or Spam.
 
 ### Changed
+- **Account colors that are easier to tell apart.** Accounts you chose no color for now take theirs in the same order as on desktop: red, blue, yellow, green, then purple, so the first few no longer look alike. The color of such an account may change once; a color you chose stays.
 - **Rows name everyone in a conversation.** A row shows the people who wrote, with how many more there are, and two faces when two people write; Sent and Drafts name who it goes to (core 0.1.118).
 - **Email links can say who to write from.** A `mailto:` link that asks for a From address starts the message from it when it is one of your own accounts or addresses, and leaves From alone for any other (core 0.1.118).
 - **Updates has Gmail's Social mail too.** Split Inbox now shows Primary, Updates and Promotions, as on the Mac: mail Gmail files in Social and Forums is in Updates, and counted there (core 0.1.118).
