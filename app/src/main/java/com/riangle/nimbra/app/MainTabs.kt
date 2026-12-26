@@ -23,8 +23,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -52,6 +52,7 @@ import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.TabBar
 import com.riangle.nimbra.design.TabBarItem
 import com.riangle.nimbra.design.TabBarMeasures
+import com.riangle.nimbra.features.gatekeeper.GatekeeperScreen
 import com.riangle.nimbra.features.inbox.InboxScreen
 import com.riangle.nimbra.features.inbox.threadSwipes
 import com.riangle.nimbra.features.labels.LabelEditing
@@ -74,6 +75,7 @@ import com.riangle.nimbra.model.ListChoice
 import com.riangle.nimbra.model.ListingKey
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.addAccount
+import com.riangle.nimbra.model.answerSender
 import com.riangle.nimbra.model.cancelToast
 import com.riangle.nimbra.model.endRelatedSearch
 import com.riangle.nimbra.model.isSelecting
@@ -104,6 +106,7 @@ import com.riangle.nimbra.model.shownSpace
 import com.riangle.nimbra.model.startCompose
 import com.riangle.nimbra.model.switchSpaceBy
 import com.riangle.nimbra.model.undoToast
+import com.riangle.nimbra.model.waiting
 import kotlinx.serialization.Serializable
 
 // Each tab keeps its own stack (a graph of its own, saved and restored as the tab changes).
@@ -111,6 +114,9 @@ import kotlinx.serialization.Serializable
 @Serializable private data object InboxRoute
 @Serializable private data class InboxThreadRoute(val accountId: String, val threadId: String)
 @Serializable private data object InboxSearchRoute
+/** Gatekeeper's list, of an account or (null) of every one of the Space, and a mail opened from it. */
+@Serializable private data class GatekeeperRoute(val accountId: String?)
+@Serializable private data class GatekeeperThreadRoute(val accountId: String, val threadId: String, val listed: String?)
 @Serializable private data object MailboxesTab
 @Serializable private data object MailboxesRoute
 @Serializable private data class MailboxRoute(val accountId: String, val mailbox: String)
@@ -118,6 +124,8 @@ import kotlinx.serialization.Serializable
 @Serializable private data class ScheduledRoute(val accountId: String?)
 @Serializable private data class MailboxThreadRoute(val accountId: String, val threadId: String)
 @Serializable private data object MailboxesSearchRoute
+@Serializable private data class MailboxesGatekeeperRoute(val accountId: String?)
+@Serializable private data class MailboxesGatekeeperThreadRoute(val accountId: String, val threadId: String, val listed: String?)
 
 /**
  * Inbox and Mailboxes in the floating tab bar, and Compose beside it (iOS: MainTabView).
@@ -182,6 +190,8 @@ fun MainTabs(model: AppModel, state: AppState) {
         spaceSeen = state.activeSpace
         if (isAnother) {
             nav.emptyMailboxes()
+            // Who waits in the Space before is not this one's.
+            nav.popBackStack<GatekeeperRoute>(inclusive = true)
             spaceChanges++
         }
     }
@@ -215,7 +225,28 @@ fun MainTabs(model: AppModel, state: AppState) {
                         // At its top once another Space is shown, also when it was changed on Mailboxes.
                         list = key(spaceChanges) { rememberLazyListState() },
                         swipes = swipes,
+                        onGatekeeper = { nav.navigate(GatekeeperRoute(it)) },
                     )
+                }
+                composable<GatekeeperRoute> { back ->
+                    val listed = back.toRoute<GatekeeperRoute>().accountId
+                    GatekeeperScreen(
+                        model, state, listed, bottomInset,
+                        onOpen = { nav.navigate(GatekeeperThreadRoute(it.accountId, it.threadId, listed)) },
+                        onBack = { nav.popBackStack<GatekeeperRoute>(inclusive = true) },
+                    )
+                }
+                composable<GatekeeperThreadRoute> { back ->
+                    val route = back.toRoute<GatekeeperThreadRoute>()
+                    ThreadScreen(
+                        model, state, ThreadKey(route.accountId, route.threadId),
+                        // Answered: back to the others, or to the inbox after the last.
+                        onAnswer = { accept ->
+                            model.answerSender(ThreadKey(route.accountId, route.threadId), accept)
+                            if (model.state.value.waiting(route.listed).isEmpty()) nav.popBackStack<GatekeeperRoute>(inclusive = true)
+                            else nav.popBackStack<GatekeeperRoute>(inclusive = false)
+                        },
+                    ) { nav.popBackStack(route, inclusive = true) }
                 }
                 composable<InboxThreadRoute> { back ->
                     val route = back.toRoute<InboxThreadRoute>()
@@ -278,7 +309,28 @@ fun MainTabs(model: AppModel, state: AppState) {
                         editLabels = { edit, done -> LabelEditing(model, state, edit, done) },
                         emptyBin = { emptying, done -> EmptyBinDialogs(model, state, emptying, done) },
                         swipes = swipes,
+                        onGatekeeper = { nav.navigate(MailboxesGatekeeperRoute(it)) },
                     )
+                }
+                composable<MailboxesGatekeeperRoute> { back ->
+                    val listed = back.toRoute<MailboxesGatekeeperRoute>().accountId
+                    GatekeeperScreen(
+                        model, state, listed, bottomInset,
+                        onOpen = { nav.navigate(MailboxesGatekeeperThreadRoute(it.accountId, it.threadId, listed)) },
+                        onBack = { nav.popBackStack<MailboxesGatekeeperRoute>(inclusive = true) },
+                    )
+                }
+                composable<MailboxesGatekeeperThreadRoute> { back ->
+                    val route = back.toRoute<MailboxesGatekeeperThreadRoute>()
+                    ThreadScreen(
+                        model, state, ThreadKey(route.accountId, route.threadId),
+                        // Answered: back to the others, or to the inbox after the last.
+                        onAnswer = { accept ->
+                            model.answerSender(ThreadKey(route.accountId, route.threadId), accept)
+                            if (model.state.value.waiting(route.listed).isEmpty()) nav.popBackStack<MailboxesGatekeeperRoute>(inclusive = true)
+                            else nav.popBackStack<MailboxesGatekeeperRoute>(inclusive = false)
+                        },
+                    ) { nav.popBackStack(route, inclusive = true) }
                 }
                 composable<ScheduledRoute> { back ->
                     ScheduledScreen(
@@ -405,15 +457,15 @@ private fun NavHostController.emptyMailboxes() {
 private val ToastGap = 21.dp
 
 /** A thread, whose action bar takes the tab bar's place. */
-private fun NavDestination.isThread(): Boolean = hasRoute(InboxThreadRoute::class) || hasRoute(MailboxThreadRoute::class)
+private fun NavDestination.isThread(): Boolean = hasRoute(InboxThreadRoute::class) || hasRoute(MailboxThreadRoute::class) ||
+        hasRoute(GatekeeperThreadRoute::class) || hasRoute(MailboxesGatekeeperThreadRoute::class)
 
 /** Search, in either tab. */
 private fun NavDestination.isSearch(): Boolean = hasRoute(InboxSearchRoute::class) || hasRoute(MailboxesSearchRoute::class)
 
 /** A thread or Search: the tab bar slides away under them. */
 private fun NavDestination.coversTabBar(): Boolean =
-    hasRoute(InboxThreadRoute::class) || hasRoute(MailboxThreadRoute::class) ||
-        hasRoute(InboxSearchRoute::class) || hasRoute(MailboxesSearchRoute::class)
+    isThread() || isSearch()
 
 /** The account a listed row is in: its own in a merged list, else the listing's. */
 private fun ThreadRow.accountOf(key: ListingKey?): String = accountId ?: key?.accountId.orEmpty()

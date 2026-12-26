@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d nuovo mittente in attesa di risposta</item>
+        <item quantity="many">%d nuovi mittenti in attesa di risposta</item>
+        <item quantity="other">%d nuovi mittenti in attesa di risposta</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">Il primo messaggio di chi non conosci aspetta in Gatekeeper finché non lo accetti o lo blocchi. Non compare nella Posta in arrivo e non invia notifiche. Le altre app di posta continuano a mostrarlo.</string>
+    <string name="gatekeeper_each_device">Ogni dispositivo ha il suo Gatekeeper: accetta un mittente sul telefono e sul computer. Un mittente bloccato è bloccato su tutti.</string>
+    <string name="gatekeeper_intro">Queste persone ti scrivono per la prima volta. Se le accetti, la loro posta arriva nella Posta in arrivo.</string>
+    <string name="gatekeeper_empty_title">Nessuno in attesa</string>
+    <string name="gatekeeper_empty_line">La posta di chi non conosci aspetta qui la tua risposta.</string>
+    <string name="gatekeeper_ask">%1$s ti scrive per la prima volta. Accettare la sua posta?</string>
+    <string name="gatekeeper_accept">Accetta</string>
+    <string name="gatekeeper_block">Blocca</string>
+    <string name="gatekeeper_accepted">%1$s ora può scriverti</string>
+    <string name="gatekeeper_blocked">%1$s bloccato</string>
+    <string name="gatekeeper_offline">Sei offline. Per bloccare un mittente serve una connessione.</string>
+    <string name="gatekeeper_not_saved">Non è stato possibile modificare questa impostazione.</string>
+</resources>

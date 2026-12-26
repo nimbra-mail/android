@@ -30,6 +30,8 @@ internal suspend fun AppModel.loadInbox() {
     if (_state.value.preferences == null) loadPreferences()
     // An inbox with nothing kept and never listed: the first-sync card while it comes.
     checkFirstSyncShown()
+    // Who waits in Gatekeeper over it, as kept (AppModelGatekeeper).
+    work.launch { loadWaiting() }
     if (key.isEveryAccount) {
         showEvery(key.mailbox)
     } else {
@@ -110,6 +112,7 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
     if (_state.value.listsMessages(key.mailbox)) {
         refreshBehindMessages(key)
         refreshMessages(key)
+        if (key.mailbox.isInboxLike) loadWaiting()
         return
     }
     // What the device keeps first, whichever asks first (the launch's inbox, or the refresh
@@ -117,6 +120,7 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
     if (_state.value.listings[key] == null) loadCached(key)
     if (!beginRefreshing(key)) return
     val generation = rowsGeneration
+    val answers = gatekeeperGeneration
     try {
         val started = upkeep.now()
         val labelIds = countedLabels(key.accountId)
@@ -153,6 +157,7 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
         }
         if (key.mailbox.isInboxLike) firstSyncEnded(key.accountId, succeeded = true)
         askAttachmentFlags(key)
+        if (key.mailbox.isInboxLike) inboxRefreshed(key, answers)
     } finally {
         if (generation == rowsGeneration) updateListingIfPresent(key) { it.copy(isRefreshing = false) }
     }

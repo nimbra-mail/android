@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d νέος αποστολέας περιμένει απάντηση</item>
+        <item quantity="other">%d νέοι αποστολείς περιμένουν απάντηση</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">Το πρώτο μήνυμα από κάποιον που δεν γνωρίζετε περιμένει στο Gatekeeper μέχρι να αποδεχτείτε ή να αποκλείσετε τον αποστολέα. Δεν εμφανίζεται στα Εισερχόμενα και δεν δίνει γνωστοποίηση. Οι άλλες εφαρμογές αλληλογραφίας συνεχίζουν να το εμφανίζουν.</string>
+    <string name="gatekeeper_each_device">Κάθε συσκευή έχει το δικό της Gatekeeper: αποδεχτείτε έναν αποστολέα και στο τηλέφωνο και στον υπολογιστή. Όποιος αποκλειστεί, αποκλείεται σε όλες.</string>
+    <string name="gatekeeper_intro">Αυτά τα άτομα σας γράφουν για πρώτη φορά. Αν τα αποδεχτείτε, τα μηνύματά τους θα πηγαίνουν στα Εισερχόμενα.</string>
+    <string name="gatekeeper_empty_title">Κανείς δεν περιμένει</string>
+    <string name="gatekeeper_empty_line">Τα μηνύματα από άτομα που δεν γνωρίζετε περιμένουν εδώ την απάντησή σας.</string>
+    <string name="gatekeeper_ask">%1$s: σας γράφει για πρώτη φορά. Αποδοχή των μηνυμάτων;</string>
+    <string name="gatekeeper_accept">Αποδοχή</string>
+    <string name="gatekeeper_block">Αποκλεισμός</string>
+    <string name="gatekeeper_accepted">%1$s: μπορεί πλέον να σας γράφει</string>
+    <string name="gatekeeper_blocked">Αποκλείστηκε: %1$s</string>
+    <string name="gatekeeper_offline">Είστε εκτός σύνδεσης. Ο αποκλεισμός αποστολέα χρειάζεται σύνδεση.</string>
+    <string name="gatekeeper_not_saved">Δεν ήταν δυνατή η αλλαγή αυτής της ρύθμισης.</string>
+</resources>

@@ -383,6 +383,8 @@ data class Removal(
     val inverse: ThreadAction,
     /** Where it was listed, to show it there again at once. */
     val places: List<Place>,
+    /** It waited for an answer in Gatekeeper: back, it does again once looked up. */
+    val waited: Boolean = false,
 ) {
     data class Place(val listing: ListingKey, val index: Int, val row: ThreadRow)
 }
@@ -496,9 +498,10 @@ private suspend fun AppModel.removeUndoably(key: ThreadKey, action: ThreadAction
         val index = value.threads.indexOfFirst { it.isThread(key, listing) }
         if (index < 0) null else Removal.Place(listing, index, value.threads[index])
     }
+    val waited = _state.value.waitingRow(key) != null
     act(key, action, removes = true) ?: return null
     val inverse = functions.undoAction(action) ?: return null
-    val removal = Removal(key, inverse, places)
+    val removal = Removal(key, inverse, places, waited)
     show(Toast(what)) { undo(removal) }
     return removal
 }
@@ -518,5 +521,5 @@ suspend fun AppModel.undo(removal: Removal) {
             listings + (place.listing to listing.copy(threads = threads))
         })
     }
-    if (act(removal.key, removal.inverse) == null) remove(removal.key)
+    if (act(removal.key, removal.inverse) == null) remove(removal.key) else if (removal.waited) checkWaiting(removal.key.accountId)
 }

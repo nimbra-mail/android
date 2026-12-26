@@ -45,6 +45,8 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.PullToCheckBox
 import com.riangle.nimbra.design.RowPill
 import com.riangle.nimbra.design.gap
+import com.riangle.nimbra.features.gatekeeper.KeepsTopForWaitingLine
+import com.riangle.nimbra.features.gatekeeper.waitingLine
 import com.riangle.nimbra.features.inbox.ChromeRow
 import com.riangle.nimbra.features.inbox.ThreadSwipes
 import com.riangle.nimbra.features.inbox.threadSections
@@ -69,6 +71,7 @@ import com.riangle.nimbra.model.labelColor
 import com.riangle.nimbra.model.labelNames
 import com.riangle.nimbra.model.labels
 import com.riangle.nimbra.model.sharedFolder
+import com.riangle.nimbra.model.waitingPeople
 import com.riangle.nimbra.model.wakeTime
 import kotlinx.coroutines.delay
 
@@ -108,6 +111,8 @@ fun MailboxListScreen(
     bar: (@Composable () -> Unit)? = null,
     showsInboxZero: Boolean = true,
     list: LazyListState = rememberLazyListState(),
+    /** Gatekeeper's list, of the account listed or (null) of every one, from its line over an inbox. */
+    onGatekeeper: ((accountId: String?) -> Unit)? = null,
 ) {
     val colors = NimbraTheme.colors
     val listing = state.listings[key]
@@ -165,7 +170,9 @@ fun MailboxListScreen(
             }
         }
         PullToCheckBox(onCheck = onRefresh, modifier = Modifier.weight(1f), state = pull) {
+            KeepsTopForWaitingLine(list, onGatekeeper != null && !isSelecting && state.waitingPeople(key).isNotEmpty())
             LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(top = 8.dp, bottom = bottomInset)) {
+                if (key.mailbox == Mailbox.Inbox && !isSelecting && onGatekeeper != null) waitingLine(state, key, onGatekeeper, overSky = isZero)
                 when {
                     threads.isNotEmpty() -> {
                         if (emptyBin != null && binOf(key.mailbox) != null) {

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d новий відправник чекає на відповідь</item>
+        <item quantity="few">%d нові відправники чекають на відповідь</item>
+        <item quantity="many">%d нових відправників чекають на відповідь</item>
+        <item quantity="other">%d нового відправника чекають на відповідь</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">Перший лист від незнайомої людини чекає в Gatekeeper, доки ви не приймете або не заблокуєте відправника. Він не з’являється у «Вхідних» і не надсилає сповіщення. Інші поштові програми й далі його показують.</string>
+    <string name="gatekeeper_each_device">Кожен пристрій має власний Gatekeeper: прийміть відправника і на телефоні, і на комп’ютері. Заблокованого відправника заблоковано на всіх.</string>
+    <string name="gatekeeper_intro">Ці люди пишуть вам уперше. Прийміть їх, і їхні листи надходитимуть у «Вхідні».</string>
+    <string name="gatekeeper_empty_title">Ніхто не чекає</string>
+    <string name="gatekeeper_empty_line">Листи від незнайомих людей чекають тут на вашу відповідь.</string>
+    <string name="gatekeeper_ask">%1$s пише вам уперше. Приймати листи від цього відправника?</string>
+    <string name="gatekeeper_accept">Прийняти</string>
+    <string name="gatekeeper_block">Заблокувати</string>
+    <string name="gatekeeper_accepted">%1$s тепер може вам писати</string>
+    <string name="gatekeeper_blocked">%1$s заблоковано</string>
+    <string name="gatekeeper_offline">Немає з’єднання. Щоб заблокувати відправника, потрібне з’єднання.</string>
+    <string name="gatekeeper_not_saved">Не вдалося змінити це налаштування.</string>
+</resources>

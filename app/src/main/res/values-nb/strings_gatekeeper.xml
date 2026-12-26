@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d ny avsender venter på svar</item>
+        <item quantity="other">%d nye avsendere venter på svar</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">Den første e-posten fra noen du ikke kjenner, venter i Gatekeeper til du godtar eller blokkerer avsenderen. Den vises ikke i innboksen og varsler ikke. Andre e-postapper viser den fortsatt.</string>
+    <string name="gatekeeper_each_device">Hver enhet har sin egen Gatekeeper: godta en avsender både på telefonen og på datamaskinen. En avsender du blokkerer, er blokkert på alle.</string>
+    <string name="gatekeeper_intro">Disse personene skriver til deg for første gang. Godta dem, så går e-posten deres til innboksen.</string>
+    <string name="gatekeeper_empty_title">Ingen venter</string>
+    <string name="gatekeeper_empty_line">E-post fra folk du ikke kjenner, venter her på svaret ditt.</string>
+    <string name="gatekeeper_ask">%1$s skriver til deg for første gang. Vil du godta e-posten?</string>
+    <string name="gatekeeper_accept">Godta</string>
+    <string name="gatekeeper_block">Blokker</string>
+    <string name="gatekeeper_accepted">%1$s kan nå skrive til deg</string>
+    <string name="gatekeeper_blocked">Blokkerte %1$s</string>
+    <string name="gatekeeper_offline">Du er frakoblet. Å blokkere en avsender krever tilkobling.</string>
+    <string name="gatekeeper_not_saved">Innstillingen kunne ikke endres.</string>
+</resources>

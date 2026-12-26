@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="other">新しい送信者%d人が返答待ちです</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">知らない人からの最初のメールは、受け入れるかブロックするまでGatekeeperで待ちます。受信ボックスには表示されず、通知もされません。ほかのメールアプリには引き続き表示されます。</string>
+    <string name="gatekeeper_each_device">Gatekeeperはデバイスごとに別々です。送信者は電話とコンピュータのそれぞれで受け入れてください。ブロックした送信者は、すべてのデバイスでブロックされます。</string>
+    <string name="gatekeeper_intro">初めてメールを送ってきた人たちです。受け入れると、その人のメールが受信ボックスに届きます。</string>
+    <string name="gatekeeper_empty_title">待っている人はいません</string>
+    <string name="gatekeeper_empty_line">知らない人からのメールは、ここで返答を待ちます。</string>
+    <string name="gatekeeper_ask">%1$sから初めてのメールです。今後のメールを受け入れますか？</string>
+    <string name="gatekeeper_accept">受け入れる</string>
+    <string name="gatekeeper_block">ブロック</string>
+    <string name="gatekeeper_accepted">%1$sからのメールが受信ボックスに届くようになりました</string>
+    <string name="gatekeeper_blocked">%1$sをブロックしました</string>
+    <string name="gatekeeper_offline">オフラインです。送信者をブロックするには、接続が必要です。</string>
+    <string name="gatekeeper_not_saved">この設定を変更できませんでした。</string>
+</resources>

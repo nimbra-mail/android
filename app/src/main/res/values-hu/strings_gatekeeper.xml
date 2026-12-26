@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d új feladó vár válaszra</item>
+        <item quantity="other">%d új feladó vár válaszra</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">Az első levél valakitől, akit nem ismersz, a Gatekeeperben vár, amíg el nem fogadod vagy le nem tiltod a feladót. Nem jelenik meg a Bejövőben, és nem küld értesítést. A többi levelezőapp továbbra is mutatja.</string>
+    <string name="gatekeeper_each_device">Minden eszköznek saját Gatekeepere van: a feladót a telefonodon és a számítógépeden is fogadd el. A letiltott feladó mindegyiken le van tiltva.</string>
+    <string name="gatekeeper_intro">Ők először írnak neked. Ha elfogadod őket, a leveleik a Bejövőbe kerülnek.</string>
+    <string name="gatekeeper_empty_title">Senki sem vár</string>
+    <string name="gatekeeper_empty_line">Az ismeretlenek levelei itt várják a válaszodat.</string>
+    <string name="gatekeeper_ask">%1$s először ír neked. Elfogadod a leveleit?</string>
+    <string name="gatekeeper_accept">Elfogadás</string>
+    <string name="gatekeeper_block">Letiltás</string>
+    <string name="gatekeeper_accepted">%1$s mostantól írhat neked</string>
+    <string name="gatekeeper_blocked">Letiltva: %1$s</string>
+    <string name="gatekeeper_offline">Offline vagy. A feladó letiltásához kapcsolat kell.</string>
+    <string name="gatekeeper_not_saved">Ezt a beállítást nem sikerült módosítani.</string>
+</resources>

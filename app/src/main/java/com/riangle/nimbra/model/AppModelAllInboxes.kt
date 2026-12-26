@@ -59,13 +59,18 @@ internal suspend fun AppModel.showEvery(mailbox: Mailbox) {
  * that cannot be reached is left out; all of them failing is the error. Network.
  */
 internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
-    if (_state.value.listsMessages(mailbox)) return refreshEveryMessages(mailbox)
+    if (_state.value.listsMessages(mailbox)) {
+        refreshEveryMessages(mailbox)
+        if (mailbox.isInboxLike) loadWaiting()
+        return
+    }
     val key = ListingKey.every(mailbox)
     loadCachedEvery(mailbox)
     if (!beginRefreshing(key)) return
     // Started for the Space shown: another shown by the time it lands, it keeps nothing (rows,
     // unread, first syncs), nor touches that Space's list.
     val generation = spaceGeneration
+    val answers = gatekeeperGeneration
     try {
         val perAccount = everyPerAccount[mailbox] ?: ALL_INBOXES_PAGE
         val page = engine(null) {
@@ -106,6 +111,7 @@ internal suspend fun AppModel.refreshEvery(mailbox: Mailbox) {
             )
         }
         askAttachmentFlags(key)
+        if (mailbox.isInboxLike) inboxRefreshed(key, answers)
     } finally {
         // A refresh of another Space's list is not this one's to end.
         if (generation == spaceGeneration) updateListingIfPresent(key) { it.copy(isRefreshing = false) }

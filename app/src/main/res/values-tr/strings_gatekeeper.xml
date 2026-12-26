@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d yeni gönderen yanıt bekliyor</item>
+        <item quantity="other">%d yeni gönderen yanıt bekliyor</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">Tanımadığın birinden gelen ilk posta, sen göndereni kabul edene veya engelleyene kadar Gatekeeper’da bekler. Gelen kutusunda görünmez ve bildirim göndermez. Diğer posta uygulamaları onu göstermeye devam eder.</string>
+    <string name="gatekeeper_each_device">Her cihazın kendi Gatekeeper’ı var: göndereni hem telefonunda hem bilgisayarında kabul et. Engellediğin gönderen hepsinde engellenir.</string>
+    <string name="gatekeeper_intro">Bu kişiler sana ilk kez yazıyor. Kabul edersen postaları gelen kutuna gider.</string>
+    <string name="gatekeeper_empty_title">Bekleyen yok</string>
+    <string name="gatekeeper_empty_line">Tanımadığın kişilerden gelen postalar burada yanıtını bekler.</string>
+    <string name="gatekeeper_ask">%1$s sana ilk kez yazıyor. Postaları kabul edilsin mi?</string>
+    <string name="gatekeeper_accept">Kabul et</string>
+    <string name="gatekeeper_block">Engelle</string>
+    <string name="gatekeeper_accepted">%1$s artık sana yazabilir</string>
+    <string name="gatekeeper_blocked">Engellendi: %1$s</string>
+    <string name="gatekeeper_offline">Çevrimdışısın. Bir göndereni engellemek için bağlantı gerekir.</string>
+    <string name="gatekeeper_not_saved">Bu ayar değiştirilemedi.</string>
+</resources>

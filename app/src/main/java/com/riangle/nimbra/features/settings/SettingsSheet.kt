@@ -74,6 +74,8 @@ sealed interface SettingsPage {
     /** The senders and domains whose remote images always load. */
     @Serializable data object ImagesFrom : SettingsPage
     @Serializable data object Privacy : SettingsPage
+    /** Privacy & Security › Gatekeeper: its switch for each account. */
+    @Serializable data object Gatekeeper : SettingsPage
     @Serializable data object About : SettingsPage
     /** Settings › Spaces. */
     @Serializable data object Spaces : SettingsPage
@@ -82,7 +84,7 @@ sealed interface SettingsPage {
         /**
          * Debug builds open a page of Settings at launch, for screenshots: `--es present settings
          * --es settings account|personal|signed-out|signature|addresses|addresses-imap|address|new-address|always-bcc|mailbox-behaviors|security|security-none|security-key|import-key|import-certificate|keys|key|key-changed|notifications|
-         * appearance|profile-pictures|images-from|privacy|about|spaces`
+         * appearance|profile-pictures|images-from|privacy|gatekeeper|about|spaces`
          * (`signed-out`: the account with its own servers, its password refused).
          */
         fun atLaunch(name: String?, work: String, personal: String): List<SettingsPage> = when (name) {
@@ -110,6 +112,7 @@ sealed interface SettingsPage {
             "profile-pictures" -> listOf(Appearance, ProfilePictures)
             "images-from" -> listOf(Appearance, ImagesFrom)
             "privacy" -> listOf(Privacy)
+            "gatekeeper" -> listOf(Privacy, Gatekeeper)
             "about" -> listOf(About)
             "spaces" -> listOf(Spaces)
             else -> emptyList()
@@ -245,7 +248,8 @@ private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController
         composable<SettingsPage.Appearance> { AppearanceSettingsScreen(model, state, open, back) }
         composable<SettingsPage.ProfilePictures> { ProfilePicturesScreen(model, state, back) }
         composable<SettingsPage.ImagesFrom> { ImagesFromScreen(model, state, back) }
-        composable<SettingsPage.Privacy> { PrivacySettingsScreen(model, state, back) }
+        composable<SettingsPage.Privacy> { PrivacySettingsScreen(model, state, open, back) }
+        composable<SettingsPage.Gatekeeper> { GatekeeperSettingsScreen(model, state, back) }
         composable<SettingsPage.About> { AboutScreen(model, back) }
         composable<SettingsPage.Spaces> { SpacesSettingsScreen(model, state, back) }
     }
