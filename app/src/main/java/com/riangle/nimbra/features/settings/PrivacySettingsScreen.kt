@@ -37,6 +37,7 @@ import com.riangle.nimbra.design.GroupCard
 import com.riangle.nimbra.design.GroupFootnote
 import com.riangle.nimbra.design.Icon
 import com.riangle.nimbra.design.ListRow
+import com.riangle.nimbra.design.ListRowChevron
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraSwitch
 import com.riangle.nimbra.design.NimbraTextStyle
@@ -55,13 +56,13 @@ import com.riangle.nimbra.model.setUsageCounts
 import com.riangle.nimbra.model.showContactsSettings
 
 /**
- * 08 · Settings · Privacy & Security (iOS: PrivacySettingsView), as on the Mac: the mail kept on
+ * 08 · Settings · Privacy & Security (iOS: PrivacySettingsView), as on the Mac: Gatekeeper, the mail kept on
  * this phone and clearing it (a dialog asks first, and says what goes with it), Contacts with
  * its switch and, under it, what keeps it from working with the way to fix it, Anonymous usage
  * counts, then what Nimbra keeps and how.
  */
 @Composable
-fun PrivacySettingsScreen(model: AppModel, state: AppState, onBack: () -> Unit) {
+fun PrivacySettingsScreen(model: AppModel, state: AppState, open: (SettingsPage) -> Unit, onBack: () -> Unit) {
     val colors = NimbraTheme.colors
     val context = LocalContext.current
     var confirmsClear by rememberSaveable { mutableStateOf(false) }
@@ -73,6 +74,9 @@ fun PrivacySettingsScreen(model: AppModel, state: AppState, onBack: () -> Unit) 
     val contactsOn = state.contactsAreOn
 
     SettingsScreen(stringResource(R.string.privacy_and_security), SheetLeading.Back, onBack) {
+        GroupCard {
+            ListRow(stringResource(R.string.gatekeeper), icon = NimbraIcon.Shield, divider = false, onClick = { open(SettingsPage.Gatekeeper) }) { ListRowChevron() }
+        }
         SettingsHeader(stringResource(R.string.mail_on_this_phone_header))
         GroupCard {
             ListRow(
