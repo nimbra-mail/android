@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="one">%d eksisterende besked matcher</item>
+        <item quantity="other">%d eksisterende beskeder matcher</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="one">Anvend på %d eksisterende besked</item>
+        <item quantity="other">Anvend på %d eksisterende beskeder</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="one">Anvendt på %d besked.</item>
+        <item quantity="other">Anvendt på %d beskeder.</item>
+    </plurals>
+    <string name="filters_title">Filtre</string>
+    <string name="filters_what">Sortér ny mail, når den kommer.</string>
+    <string name="filters_none">Ingen filtre</string>
+    <string name="filters_how">Vælg Filtrer beskeder som denne i en beskeds ⋯-menu eller Nyt filter for at oprette et.</string>
+    <string name="filters_new">Nyt filter</string>
+    <string name="filters_edit">Rediger filter</string>
+    <string name="filters_delete">Slet</string>
+    <string name="filters_when">Når ny mail matcher</string>
+    <string name="filters_do">Gør dette</string>
+    <string name="filters_from">Fra</string>
+    <string name="filters_to">Til</string>
+    <string name="filters_subject">Emne</string>
+    <string name="filters_words">Indeholder ordene</string>
+    <string name="filters_without">Indeholder ikke</string>
+    <string name="filters_attachment">Har en vedhæftet fil</string>
+    <string name="filters_from_placeholder">Navn, adresse eller domæne</string>
+    <string name="filters_any">Alle</string>
+    <string name="filters_archive">Spring indbakken over</string>
+    <string name="filters_read">Markér som læst</string>
+    <string name="filters_star">Stjernemarkér</string>
+    <string name="filters_label">Tilføj etiketter</string>
+    <string name="filters_move">Flyt til mappe</string>
+    <string name="filters_place_none">Ingen</string>
+    <string name="filters_trash">Flyt til papirkurv</string>
+    <string name="filters_also">Anvend på eksisterende beskeder</string>
+    <string name="filters_create">Opret filter</string>
+    <string name="filters_save">Gem</string>
+    <string name="filters_gone">Den etiket eller mappe findes ikke længere. Rediger filteret for at vælge en anden.</string>
+    <string name="filters_needs_match">Tilføj noget, som mail skal have for at matche.</string>
+    <string name="filters_needs_action">Vælg, hvad filteret skal gøre.</string>
+    <string name="filters_too_many">En konto kan have højst 200 filtre.</string>
+    <string name="filters_cannot_use">Et filter kan ikke bruge denne søgning. Fjern det, som kun Gmails søgning kender, eller gør den kortere.</string>
+    <string name="filters_not_saved">Filteret kunne ikke gemmes. Prøv igen.</string>
+    <string name="filters_not_applied">Det kunne ikke anvendes på eksisterende beskeder. Tjek forbindelsen, og rediger filteret for at prøve igen.</string>
+    <string name="filters_does_archive">spring indbakken over</string>
+    <string name="filters_does_read">markér som læst</string>
+    <string name="filters_does_star">stjernemarkér</string>
+    <string name="filters_does_label">etiket %1$s</string>
+    <string name="filters_does_move">flyt til %1$s</string>
+    <string name="filters_does_trash">flyt til papirkurv</string>
+    <string name="filters_like_this">Filtrer beskeder som denne</string>
+    <string name="filters_tap">Tryk på et ord for kun at tage mail med det i emnet.</string>
+    <string name="filters_only">Kun mail med %1$s i emnet.</string>
+    <string name="filters_another">Tilføj en mere</string>
+    <string name="filters_or">eller</string>
+    <string name="filters_and">og</string>
+    <string name="filters_anyone">Alle hos %1$s</string>
+    <string name="filters_kept">Mail, der kommer, mens Nimbra er lukket, sorteres, næste gang du åbner den. Filtre gemmes på denne enhed.</string>
+    <string name="filters_newest">De nyeste. Din egen mail filtreres aldrig.</string>
+    <string name="filters_created">Filter oprettet</string>
+    <string name="filters_saved">Filter gemt</string>
+    <string name="filters_deleted">Filter slettet</string>
+    <string name="filters_zero">Ingen eksisterende beskeder matcher</string>
+    <string name="filters_many">500 eller flere eksisterende beskeder matcher</string>
+</resources>

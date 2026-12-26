@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="one">Përputhet %d mesazh ekzistues</item>
+        <item quantity="other">Përputhen %d mesazhe ekzistuese</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="one">Zbato te %d mesazh ekzistues</item>
+        <item quantity="other">Zbato te %d mesazhe ekzistuese</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="one">U zbatua te %d mesazh.</item>
+        <item quantity="other">U zbatua te %d mesazhe.</item>
+    </plurals>
+    <string name="filters_title">Filtrat</string>
+    <string name="filters_what">Rendit postën e re sapo mbërrin.</string>
+    <string name="filters_none">Asnjë filtër</string>
+    <string name="filters_how">Për të krijuar një, zgjidh Filtro mesazhe si ky në menynë ⋯ të një mesazhi, ose Filtër i ri.</string>
+    <string name="filters_new">Filtër i ri</string>
+    <string name="filters_edit">Ndrysho filtrin</string>
+    <string name="filters_delete">Fshi</string>
+    <string name="filters_when">Kur posta e re përputhet me</string>
+    <string name="filters_do">Bëj këtë</string>
+    <string name="filters_from">Nga</string>
+    <string name="filters_to">Për</string>
+    <string name="filters_subject">Subjekti</string>
+    <string name="filters_words">Ka fjalët</string>
+    <string name="filters_without">Nuk ka</string>
+    <string name="filters_attachment">Ka bashkëngjitje</string>
+    <string name="filters_from_placeholder">Emër, adresë ose domen</string>
+    <string name="filters_any">Çdo</string>
+    <string name="filters_archive">Kapërce kutinë hyrëse</string>
+    <string name="filters_read">Shëno si të lexuar</string>
+    <string name="filters_star">Shëno me yll</string>
+    <string name="filters_label">Vendos etiketa</string>
+    <string name="filters_move">Zhvendos në dosje</string>
+    <string name="filters_place_none">Asnjë</string>
+    <string name="filters_trash">Zhvendos te koshi</string>
+    <string name="filters_also">Zbato te mesazhet ekzistuese</string>
+    <string name="filters_create">Krijo filtër</string>
+    <string name="filters_save">Ruaj</string>
+    <string name="filters_gone">Ajo etiketë ose dosje nuk ekziston më. Ndrysho filtrin për të zgjedhur një tjetër.</string>
+    <string name="filters_needs_match">Shto diçka që posta duhet të ketë për t’u përputhur.</string>
+    <string name="filters_needs_action">Zgjidh çfarë të bëjë filtri.</string>
+    <string name="filters_too_many">Një llogari mund të ketë deri në 200 filtra.</string>
+    <string name="filters_cannot_use">Një filtër nuk mund ta përdorë këtë kërkim. Hiqni atë që e njeh vetëm kërkimi i Gmail, ose shkurtojeni.</string>
+    <string name="filters_not_saved">Filtri nuk mund të ruhej. Provoni përsëri.</string>
+    <string name="filters_not_applied">Nuk mund të zbatohej te mesazhet ekzistuese. Kontrolloni lidhjen, pastaj redaktoni filtrin për të provuar përsëri.</string>
+    <string name="filters_does_archive">kapërce kutinë hyrëse</string>
+    <string name="filters_does_read">shëno si të lexuar</string>
+    <string name="filters_does_star">shëno me yll</string>
+    <string name="filters_does_label">etiketa %1$s</string>
+    <string name="filters_does_move">zhvendos në %1$s</string>
+    <string name="filters_does_trash">zhvendos te koshi</string>
+    <string name="filters_like_this">Filtro mesazhe si ky</string>
+    <string name="filters_tap">Prek një fjalë që të përputhet vetëm posta që e ka në subjekt.</string>
+    <string name="filters_only">Vetëm posta me %1$s në subjekt.</string>
+    <string name="filters_another">Shto një tjetër</string>
+    <string name="filters_or">ose</string>
+    <string name="filters_and">dhe</string>
+    <string name="filters_anyone">Kushdo nga %1$s</string>
+    <string name="filters_kept">Posta që mbërrin ndërsa Nimbra është e mbyllur renditet herën tjetër që e hap. Filtrat ruhen në këtë pajisje.</string>
+    <string name="filters_newest">Më të rejat. Posta jote nuk filtrohet kurrë.</string>
+    <string name="filters_created">Filtri u krijua</string>
+    <string name="filters_saved">Filtri u ruajt</string>
+    <string name="filters_deleted">Filtri u fshi</string>
+    <string name="filters_zero">Asnjë mesazh ekzistues nuk përputhet</string>
+    <string name="filters_many">Përputhen 500 ose më shumë mesazhe ekzistuese</string>
+</resources>

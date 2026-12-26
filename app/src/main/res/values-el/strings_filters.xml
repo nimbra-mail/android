@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="one">Ταιριάζει %d υπάρχον μήνυμα</item>
+        <item quantity="other">Ταιριάζουν %d υπάρχοντα μηνύματα</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="one">Εφαρμογή σε %d υπάρχον μήνυμα</item>
+        <item quantity="other">Εφαρμογή σε %d υπάρχοντα μηνύματα</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="one">Εφαρμόστηκε σε %d μήνυμα.</item>
+        <item quantity="other">Εφαρμόστηκε σε %d μηνύματα.</item>
+    </plurals>
+    <string name="filters_title">Φίλτρα</string>
+    <string name="filters_what">Ταξινόμηση νέων μηνυμάτων κατά την άφιξή τους.</string>
+    <string name="filters_none">Κανένα φίλτρο</string>
+    <string name="filters_how">Για να δημιουργήσετε ένα, επιλέξτε Φιλτράρισμα παρόμοιων μηνυμάτων στο μενού ⋯ ενός μηνύματος ή Νέο φίλτρο.</string>
+    <string name="filters_new">Νέο φίλτρο</string>
+    <string name="filters_edit">Επεξεργασία φίλτρου</string>
+    <string name="filters_delete">Διαγραφή</string>
+    <string name="filters_when">Όταν νέο μήνυμα ταιριάζει με</string>
+    <string name="filters_do">Ενέργειες</string>
+    <string name="filters_from">Από</string>
+    <string name="filters_to">Προς</string>
+    <string name="filters_subject">Θέμα</string>
+    <string name="filters_words">Περιέχει τις λέξεις</string>
+    <string name="filters_without">Δεν περιέχει</string>
+    <string name="filters_attachment">Έχει συνημμένο</string>
+    <string name="filters_from_placeholder">Όνομα, διεύθυνση ή τομέας</string>
+    <string name="filters_any">Οποιοδήποτε</string>
+    <string name="filters_archive">Παράλειψη εισερχομένων</string>
+    <string name="filters_read">Σήμανση ως αναγνωσμένο</string>
+    <string name="filters_star">Προσθήκη αστεριού</string>
+    <string name="filters_label">Εφαρμογή ετικετών</string>
+    <string name="filters_move">Μετακίνηση σε φάκελο</string>
+    <string name="filters_place_none">Κανένας</string>
+    <string name="filters_trash">Μετακίνηση στον κάδο</string>
+    <string name="filters_also">Εφαρμογή σε υπάρχοντα μηνύματα</string>
+    <string name="filters_create">Δημιουργία φίλτρου</string>
+    <string name="filters_save">Αποθήκευση</string>
+    <string name="filters_gone">Αυτή η ετικέτα ή ο φάκελος δεν υπάρχει πια. Επεξεργαστείτε το φίλτρο για να επιλέξετε άλλο.</string>
+    <string name="filters_needs_match">Προσθέστε κάτι που πρέπει να έχει το μήνυμα για να ταιριάζει.</string>
+    <string name="filters_needs_action">Επιλέξτε τι θα κάνει το φίλτρο.</string>
+    <string name="filters_too_many">Ένας λογαριασμός έχει έως 200 φίλτρα.</string>
+    <string name="filters_cannot_use">Ένα φίλτρο δεν μπορεί να χρησιμοποιήσει αυτή την αναζήτηση. Αφαιρέστε ό,τι γνωρίζει μόνο η αναζήτηση του Gmail ή κάντε την πιο σύντομη.</string>
+    <string name="filters_not_saved">Δεν ήταν δυνατή η αποθήκευση του φίλτρου. Δοκιμάστε ξανά.</string>
+    <string name="filters_not_applied">Δεν ήταν δυνατό να εφαρμοστεί στα υπάρχοντα μηνύματα. Ελέγξτε τη σύνδεσή σας και επεξεργαστείτε το φίλτρο για να δοκιμάσετε ξανά.</string>
+    <string name="filters_does_archive">παράλειψη εισερχομένων</string>
+    <string name="filters_does_read">σήμανση ως αναγνωσμένο</string>
+    <string name="filters_does_star">προσθήκη αστεριού</string>
+    <string name="filters_does_label">ετικέτα %1$s</string>
+    <string name="filters_does_move">μετακίνηση σε %1$s</string>
+    <string name="filters_does_trash">μετακίνηση στον κάδο</string>
+    <string name="filters_like_this">Φιλτράρισμα παρόμοιων μηνυμάτων</string>
+    <string name="filters_tap">Πατήστε μια λέξη για να ταιριάζουν μόνο μηνύματα που την έχουν στο θέμα.</string>
+    <string name="filters_only">Μόνο μηνύματα με %1$s στο θέμα.</string>
+    <string name="filters_another">Προσθήκη ακόμη</string>
+    <string name="filters_or">ή</string>
+    <string name="filters_and">και</string>
+    <string name="filters_anyone">Όλοι στο %1$s</string>
+    <string name="filters_kept">Τα μηνύματα που φτάνουν όσο το Nimbra είναι κλειστό ταξινομούνται την επόμενη φορά που θα το ανοίξετε. Τα φίλτρα αποθηκεύονται σε αυτή τη συσκευή.</string>
+    <string name="filters_newest">Τα πιο πρόσφατα. Τα δικά σας μηνύματα δεν φιλτράρονται ποτέ.</string>
+    <string name="filters_created">Το φίλτρο δημιουργήθηκε</string>
+    <string name="filters_saved">Το φίλτρο αποθηκεύτηκε</string>
+    <string name="filters_deleted">Το φίλτρο διαγράφηκε</string>
+    <string name="filters_zero">Κανένα υπάρχον μήνυμα δεν ταιριάζει</string>
+    <string name="filters_many">Ταιριάζουν 500 ή περισσότερα υπάρχοντα μηνύματα</string>
+</resources>

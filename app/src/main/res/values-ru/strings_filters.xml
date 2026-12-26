@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="one">Подходит %d имеющееся письмо</item>
+        <item quantity="few">Подходят %d имеющихся письма</item>
+        <item quantity="many">Подходят %d имеющихся писем</item>
+        <item quantity="other">Подходит %d имеющегося письма</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="one">Применить к %d имеющемуся письму</item>
+        <item quantity="few">Применить к %d имеющимся письмам</item>
+        <item quantity="many">Применить к %d имеющимся письмам</item>
+        <item quantity="other">Применить к %d имеющегося письма</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="one">Применено к %d письму.</item>
+        <item quantity="few">Применено к %d письмам.</item>
+        <item quantity="many">Применено к %d письмам.</item>
+        <item quantity="other">Применено к %d письма.</item>
+    </plurals>
+    <string name="filters_title">Фильтры</string>
+    <string name="filters_what">Сортировать новую почту по мере поступления.</string>
+    <string name="filters_none">Нет фильтров</string>
+    <string name="filters_how">Чтобы создать фильтр, выберите «Фильтровать похожие письма» в меню ⋯ письма или «Новый фильтр».</string>
+    <string name="filters_new">Новый фильтр</string>
+    <string name="filters_edit">Изменить фильтр</string>
+    <string name="filters_delete">Удалить</string>
+    <string name="filters_when">Если новое письмо соответствует</string>
+    <string name="filters_do">Действия</string>
+    <string name="filters_from">От</string>
+    <string name="filters_to">Кому</string>
+    <string name="filters_subject">Тема</string>
+    <string name="filters_words">Содержит слова</string>
+    <string name="filters_without">Не содержит</string>
+    <string name="filters_attachment">Есть вложение</string>
+    <string name="filters_from_placeholder">Имя, адрес или домен</string>
+    <string name="filters_any">Любые</string>
+    <string name="filters_archive">Пропустить «Входящие»</string>
+    <string name="filters_read">Отметить как прочитанное</string>
+    <string name="filters_star">Пометить звёздочкой</string>
+    <string name="filters_label">Добавить ярлыки</string>
+    <string name="filters_move">Переместить в папку</string>
+    <string name="filters_place_none">Нет</string>
+    <string name="filters_trash">Переместить в корзину</string>
+    <string name="filters_also">Применить к имеющимся письмам</string>
+    <string name="filters_create">Создать фильтр</string>
+    <string name="filters_save">Сохранить</string>
+    <string name="filters_gone">Этого ярлыка или папки больше нет. Измените фильтр, чтобы выбрать другой.</string>
+    <string name="filters_needs_match">Добавьте то, что должно быть в письме.</string>
+    <string name="filters_needs_action">Выберите, что должен делать фильтр.</string>
+    <string name="filters_too_many">В аккаунте может быть не более 200 фильтров.</string>
+    <string name="filters_cannot_use">Фильтр не может использовать этот поиск. Уберите то, что понимает только поиск Gmail, или сократите его.</string>
+    <string name="filters_not_saved">Не удалось сохранить фильтр. Попробуйте ещё раз.</string>
+    <string name="filters_not_applied">Не удалось применить его к имеющимся письмам. Проверьте подключение и измените фильтр, чтобы попробовать ещё раз.</string>
+    <string name="filters_does_archive">пропустить «Входящие»</string>
+    <string name="filters_does_read">отметить как прочитанное</string>
+    <string name="filters_does_star">пометить звёздочкой</string>
+    <string name="filters_does_label">ярлык %1$s</string>
+    <string name="filters_does_move">переместить в %1$s</string>
+    <string name="filters_does_trash">переместить в корзину</string>
+    <string name="filters_like_this">Фильтровать похожие письма</string>
+    <string name="filters_tap">Нажмите на слово, чтобы подходили только письма с ним в теме.</string>
+    <string name="filters_only">Только письма, в теме которых есть %1$s.</string>
+    <string name="filters_another">Добавить ещё</string>
+    <string name="filters_or">или</string>
+    <string name="filters_and">и</string>
+    <string name="filters_anyone">Все с %1$s</string>
+    <string name="filters_kept">Почта, пришедшая, пока Nimbra закрыта, сортируется, когда вы откроете её снова. Фильтры хранятся на этом устройстве.</string>
+    <string name="filters_newest">Самые новые. Ваши собственные письма никогда не фильтруются.</string>
+    <string name="filters_created">Фильтр создан</string>
+    <string name="filters_saved">Фильтр сохранён</string>
+    <string name="filters_deleted">Фильтр удалён</string>
+    <string name="filters_zero">Нет подходящих писем</string>
+    <string name="filters_many">Подходит 500 или более имеющихся писем</string>
+</resources>

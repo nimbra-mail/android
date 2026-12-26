@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="one">%d meglévő üzenet egyezik</item>
+        <item quantity="other">%d meglévő üzenet egyezik</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="one">Alkalmazás %d meglévő üzenetre</item>
+        <item quantity="other">Alkalmazás %d meglévő üzenetre</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="one">Alkalmazva %d üzenetre.</item>
+        <item quantity="other">Alkalmazva %d üzenetre.</item>
+    </plurals>
+    <string name="filters_title">Szűrők</string>
+    <string name="filters_what">Új levelek rendezése érkezéskor.</string>
+    <string name="filters_none">Nincs szűrő</string>
+    <string name="filters_how">Létrehozáshoz válaszd az üzenet ⋯ menüjében a Hasonló üzenetek szűrése lehetőséget, vagy az Új szűrőt.</string>
+    <string name="filters_new">Új szűrő</string>
+    <string name="filters_edit">Szűrő szerkesztése</string>
+    <string name="filters_delete">Törlés</string>
+    <string name="filters_when">Ha az új levél megfelel ennek</string>
+    <string name="filters_do">Művelet</string>
+    <string name="filters_from">Feladó</string>
+    <string name="filters_to">Címzett</string>
+    <string name="filters_subject">Tárgy</string>
+    <string name="filters_words">Tartalmazza a szavakat</string>
+    <string name="filters_without">Nem tartalmazza</string>
+    <string name="filters_attachment">Van melléklete</string>
+    <string name="filters_from_placeholder">Név, cím vagy domain</string>
+    <string name="filters_any">Bármi</string>
+    <string name="filters_archive">Beérkezett mappa kihagyása</string>
+    <string name="filters_read">Megjelölés olvasottként</string>
+    <string name="filters_star">Csillagozás</string>
+    <string name="filters_label">Címkék hozzáadása</string>
+    <string name="filters_move">Áthelyezés mappába</string>
+    <string name="filters_place_none">Nincs</string>
+    <string name="filters_trash">Áthelyezés a kukába</string>
+    <string name="filters_also">Alkalmazás a meglévő üzenetekre</string>
+    <string name="filters_create">Szűrő létrehozása</string>
+    <string name="filters_save">Mentés</string>
+    <string name="filters_gone">Ez a címke vagy mappa már nem létezik. Szerkeszd a szűrőt, és válassz másikat.</string>
+    <string name="filters_needs_match">Adj meg valamit, aminek a levélben szerepelnie kell.</string>
+    <string name="filters_needs_action">Válaszd ki, mit tegyen a szűrő.</string>
+    <string name="filters_too_many">Egy fióknak legfeljebb 200 szűrője lehet.</string>
+    <string name="filters_cannot_use">Szűrő nem használhatja ezt a keresést. Vegye ki, amit csak a Gmail keresője ismer, vagy rövidítse le.</string>
+    <string name="filters_not_saved">A szűrőt nem sikerült menteni. Próbálja újra.</string>
+    <string name="filters_not_applied">Nem sikerült alkalmazni a meglévő üzenetekre. Ellenőrizze a kapcsolatot, majd az újrapróbáláshoz szerkessze a szűrőt.</string>
+    <string name="filters_does_archive">beérkezett mappa kihagyása</string>
+    <string name="filters_does_read">megjelölés olvasottként</string>
+    <string name="filters_does_star">csillagozás</string>
+    <string name="filters_does_label">címke: %1$s</string>
+    <string name="filters_does_move">áthelyezés ide: %1$s</string>
+    <string name="filters_does_trash">áthelyezés a kukába</string>
+    <string name="filters_like_this">Hasonló üzenetek szűrése</string>
+    <string name="filters_tap">Koppints egy szóra, hogy csak azok a levelek egyezzenek, amelyek tárgyában szerepel.</string>
+    <string name="filters_only">Csak azok a levelek, amelyek tárgyában szerepel: %1$s.</string>
+    <string name="filters_another">Még egy hozzáadása</string>
+    <string name="filters_or">vagy</string>
+    <string name="filters_and">és</string>
+    <string name="filters_anyone">Bárki innen: %1$s</string>
+    <string name="filters_kept">A Nimbra bezárt állapotában érkező leveleket a következő megnyitáskor rendezi. A szűrők ezen az eszközön tárolódnak.</string>
+    <string name="filters_newest">A legújabbak. A saját leveleidet soha nem szűri.</string>
+    <string name="filters_created">Szűrő létrehozva</string>
+    <string name="filters_saved">Szűrő mentve</string>
+    <string name="filters_deleted">Szűrő törölve</string>
+    <string name="filters_zero">Egy meglévő üzenet sem egyezik</string>
+    <string name="filters_many">Legalább 500 meglévő üzenet egyezik</string>
+</resources>

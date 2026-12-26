@@ -28,4 +28,19 @@
         <item quantity="many">Jeho %1$d prostorů nahradí ty vaše.</item>
         <item quantity="other">Jeho %1$d prostorů nahradí ty vaše.</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="one">K tvým filtrům přidá %1$d filtr.</item>
+        <item quantity="few">K tvým filtrům přidá %1$d filtry.</item>
+        <item quantity="other">K tvým filtrům přidá %1$d filtrů.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="one">%1$d z nich přesouvá poštu do koše.</item>
+        <item quantity="few">%1$d z nich přesouvají poštu do koše.</item>
+        <item quantity="other">%1$d z nich přesouvá poštu do koše.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="one">%1$d filtr se nepodařilo přidat.</item>
+        <item quantity="few">%1$d filtry se nepodařilo přidat.</item>
+        <item quantity="other">%1$d filtrů se nepodařilo přidat.</item>
+    </plurals>
 </resources>

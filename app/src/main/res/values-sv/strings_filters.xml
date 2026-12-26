@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="one">%d befintligt meddelande matchar</item>
+        <item quantity="other">%d befintliga meddelanden matchar</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="one">Tillämpa på %d befintligt meddelande</item>
+        <item quantity="other">Tillämpa på %d befintliga meddelanden</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="one">Tillämpat på %d meddelande.</item>
+        <item quantity="other">Tillämpat på %d meddelanden.</item>
+    </plurals>
+    <string name="filters_title">Filter</string>
+    <string name="filters_what">Sortera ny e-post när den kommer.</string>
+    <string name="filters_none">Inga filter</string>
+    <string name="filters_how">Välj Filtrera meddelanden som detta i ett meddelandes ⋯-meny, eller Nytt filter, för att skapa ett.</string>
+    <string name="filters_new">Nytt filter</string>
+    <string name="filters_edit">Redigera filter</string>
+    <string name="filters_delete">Radera</string>
+    <string name="filters_when">När ny e-post matchar</string>
+    <string name="filters_do">Gör detta</string>
+    <string name="filters_from">Från</string>
+    <string name="filters_to">Till</string>
+    <string name="filters_subject">Ämne</string>
+    <string name="filters_words">Innehåller orden</string>
+    <string name="filters_without">Innehåller inte</string>
+    <string name="filters_attachment">Har bilaga</string>
+    <string name="filters_from_placeholder">Namn, adress eller domän</string>
+    <string name="filters_any">Alla</string>
+    <string name="filters_archive">Hoppa över inkorgen</string>
+    <string name="filters_read">Markera som läst</string>
+    <string name="filters_star">Stjärnmarkera</string>
+    <string name="filters_label">Lägg till etiketter</string>
+    <string name="filters_move">Flytta till mapp</string>
+    <string name="filters_place_none">Ingen</string>
+    <string name="filters_trash">Flytta till papperskorgen</string>
+    <string name="filters_also">Tillämpa på befintliga meddelanden</string>
+    <string name="filters_create">Skapa filter</string>
+    <string name="filters_save">Spara</string>
+    <string name="filters_gone">Den etiketten eller mappen finns inte längre. Redigera filtret för att välja en annan.</string>
+    <string name="filters_needs_match">Lägg till något som e-posten måste ha för att matcha.</string>
+    <string name="filters_needs_action">Välj vad filtret ska göra.</string>
+    <string name="filters_too_many">Ett konto kan ha högst 200 filter.</string>
+    <string name="filters_cannot_use">Ett filter kan inte använda den här sökningen. Ta bort det som bara Gmails sökning förstår, eller gör den kortare.</string>
+    <string name="filters_not_saved">Filtret kunde inte sparas. Försök igen.</string>
+    <string name="filters_not_applied">Det kunde inte användas på befintliga meddelanden. Kontrollera anslutningen och redigera filtret för att försöka igen.</string>
+    <string name="filters_does_archive">hoppa över inkorgen</string>
+    <string name="filters_does_read">markera som läst</string>
+    <string name="filters_does_star">stjärnmarkera</string>
+    <string name="filters_does_label">etikett %1$s</string>
+    <string name="filters_does_move">flytta till %1$s</string>
+    <string name="filters_does_trash">flytta till papperskorgen</string>
+    <string name="filters_like_this">Filtrera meddelanden som detta</string>
+    <string name="filters_tap">Tryck på ett ord för att bara ta med e-post som har det i ämnet.</string>
+    <string name="filters_only">Bara e-post med %1$s i ämnet.</string>
+    <string name="filters_another">Lägg till en till</string>
+    <string name="filters_or">eller</string>
+    <string name="filters_and">och</string>
+    <string name="filters_anyone">Alla hos %1$s</string>
+    <string name="filters_kept">E-post som kommer medan Nimbra är stängt sorteras nästa gång du öppnar det. Filter sparas på den här enheten.</string>
+    <string name="filters_newest">De senaste. Din egen e-post filtreras aldrig.</string>
+    <string name="filters_created">Filtret har skapats</string>
+    <string name="filters_saved">Filtret har sparats</string>
+    <string name="filters_deleted">Filtret har raderats</string>
+    <string name="filters_zero">Inga befintliga meddelanden matchar</string>
+    <string name="filters_many">500 eller fler befintliga meddelanden matchar</string>
+</resources>

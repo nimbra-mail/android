@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="other">%d 件の既存のメッセージが一致</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="other">既存の %d 件のメッセージに適用</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="other">%d 件のメッセージに適用しました。</item>
+    </plurals>
+    <string name="filters_title">フィルタ</string>
+    <string name="filters_what">新着メールを受信時に振り分けます。</string>
+    <string name="filters_none">フィルタはありません</string>
+    <string name="filters_how">作成するには、メッセージの ⋯ メニューで「このようなメッセージをフィルタ」を選ぶか、「新しいフィルタ」を選びます。</string>
+    <string name="filters_new">新しいフィルタ</string>
+    <string name="filters_edit">フィルタを編集</string>
+    <string name="filters_delete">削除</string>
+    <string name="filters_when">新着メールが次に一致したとき</string>
+    <string name="filters_do">実行する処理</string>
+    <string name="filters_from">差出人</string>
+    <string name="filters_to">宛先</string>
+    <string name="filters_subject">件名</string>
+    <string name="filters_words">含む語句</string>
+    <string name="filters_without">含まない語句</string>
+    <string name="filters_attachment">添付ファイルあり</string>
+    <string name="filters_from_placeholder">名前、アドレス、ドメイン</string>
+    <string name="filters_any">すべて</string>
+    <string name="filters_archive">受信トレイをスキップ</string>
+    <string name="filters_read">既読にする</string>
+    <string name="filters_star">スターを付ける</string>
+    <string name="filters_label">ラベルを付ける</string>
+    <string name="filters_move">フォルダに移動</string>
+    <string name="filters_place_none">なし</string>
+    <string name="filters_trash">ゴミ箱に移動</string>
+    <string name="filters_also">既存のメッセージにも適用</string>
+    <string name="filters_create">フィルタを作成</string>
+    <string name="filters_save">保存</string>
+    <string name="filters_gone">そのラベルまたはフォルダはもうありません。フィルタを編集して別のものを選んでください。</string>
+    <string name="filters_needs_match">一致させる条件を入力してください。</string>
+    <string name="filters_needs_action">フィルタで行う処理を選んでください。</string>
+    <string name="filters_too_many">1 つのアカウントのフィルタは 200 件までです。</string>
+    <string name="filters_cannot_use">この検索はフィルタに使えません。Gmailの検索だけが使える語を外すか、短くしてください。</string>
+    <string name="filters_not_saved">フィルタを保存できませんでした。もう一度お試しください。</string>
+    <string name="filters_not_applied">既存のメッセージに適用できませんでした。接続を確認し、フィルタを編集してもう一度お試しください。</string>
+    <string name="filters_does_archive">受信トレイをスキップ</string>
+    <string name="filters_does_read">既読にする</string>
+    <string name="filters_does_star">スターを付ける</string>
+    <string name="filters_does_label">ラベル「%1$s」</string>
+    <string name="filters_does_move">%1$s に移動</string>
+    <string name="filters_does_trash">ゴミ箱に移動</string>
+    <string name="filters_like_this">このようなメッセージをフィルタ</string>
+    <string name="filters_tap">単語をタップすると、件名にその単語を含むメールだけが一致します。</string>
+    <string name="filters_only">件名に%1$sを含むメールのみ。</string>
+    <string name="filters_another">追加</string>
+    <string name="filters_or">または</string>
+    <string name="filters_and">かつ</string>
+    <string name="filters_anyone">%1$s の全員</string>
+    <string name="filters_kept">Nimbra を閉じている間に届いたメールは、次に開いたときに振り分けられます。フィルタはこのデバイスに保存されます。</string>
+    <string name="filters_newest">新しいものを表示しています。自分が送ったメールは振り分けられません。</string>
+    <string name="filters_created">フィルタを作成しました</string>
+    <string name="filters_saved">フィルタを保存しました</string>
+    <string name="filters_deleted">フィルタを削除しました</string>
+    <string name="filters_zero">一致する既存のメッセージはありません</string>
+    <string name="filters_many">500 件以上の既存のメッセージが一致</string>
+</resources>

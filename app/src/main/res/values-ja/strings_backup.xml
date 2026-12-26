@@ -25,4 +25,13 @@
     <plurals name="backup_replace_spaces">
         <item quantity="other">ファイルの%1$d個のスペースが、今のスペースに置き換わります。</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="other">今のフィルタに%1$d個のフィルタが追加されます。</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="other">そのうち%1$d個はメールをゴミ箱に移動します。</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="other">%1$d個のフィルタを追加できませんでした。</item>
+    </plurals>
 </resources>

@@ -89,6 +89,8 @@ import com.riangle.nimbra.features.thread.web.MailNavigation
 import com.riangle.nimbra.model.Answer
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.filterSource
+import com.riangle.nimbra.model.newFilterLike
 import com.riangle.nimbra.model.CalendarInvite
 import com.riangle.nimbra.model.DeleteOutcome
 import com.riangle.nimbra.model.HandedFile
@@ -524,6 +526,7 @@ private fun More(
     }
     item(R.string.move_to, NimbraIcon.Folder) { label(LabelRequest.Mode.Move) }
     if (state.sortsSender(key)) item(R.string.always_show_in, NimbraIcon.Inbox, run = sortSender)
+    if (state.filterSource(key) != null) item(R.string.filters_like_this, NimbraIcon.Sort) { model.newFilterLike(key) }
     val starred = state.thread(key)?.starred == true
     item(if (starred) R.string.remove_star else R.string.star, NimbraIcon.Star) { scope.launch { model.toggleStar(key) } }
     HorizontalDivider(color = colors.borderSubtle)

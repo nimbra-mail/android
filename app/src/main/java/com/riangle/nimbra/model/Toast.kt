@@ -148,6 +148,18 @@ data class Toast(
         /** Refused or offline (the alert says why). */
         data class BinNotEmptied(val spam: Boolean) : What
 
+        // Mail filters (AppModelFilters).
+
+        /** Saved; [applying]: it is being done to the mail already there. */
+        data class FilterSaved(val isNew: Boolean, val applying: Boolean = false) : What
+        /** Done to [count] messages already there. */
+        data class FilterDone(val count: Int) : What
+        /** Saved, but not done to the mail already there. */
+        data object FilterNotApplied : What
+        data object FilterDeleted : What
+        /** Undo could not put a deleted one back. */
+        data object FilterNotSaved : What
+
         // Many conversations at once (iOS: BulkWords.swift), worded by the screen.
 
         /** [action] on [count] going out ("Moving 600 to trash…"), or ([undoing]) their Undo. */

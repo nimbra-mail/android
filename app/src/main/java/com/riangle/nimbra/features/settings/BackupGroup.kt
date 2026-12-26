@@ -86,7 +86,7 @@ fun BackupGroup(model: AppModel, state: AppState) {
     LaunchedEffect(Unit) {
         if (!BuildConfig.DEBUG || !SettingsPage.showsBackupReview || pending != null) return@LaunchedEffect
         SettingsPage.showsBackupReview = false
-        val review = BackupReview(listOf("luan@riangle.com"), listOf("team@example.com"), listOf("luan@gjokaj.dev"))
+        val review = BackupReview(listOf("luan@riangle.com"), listOf("team@example.com"), listOf("luan@gjokaj.dev"), filters = 3u, trashFilters = 1u)
         pending = PendingBackupImport(model.settingsBackupFileName(), ByteArray(0), review)
     }
 

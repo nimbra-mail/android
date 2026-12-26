@@ -28,4 +28,19 @@
         <item quantity="many">Jego %1$d przestrzeni zastąpi Twoje.</item>
         <item quantity="other">Jego %1$d przestrzeni zastąpi Twoje.</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="one">Doda %1$d filtr do twoich.</item>
+        <item quantity="few">Doda %1$d filtry do twoich.</item>
+        <item quantity="other">Doda %1$d filtrów do twoich.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="one">%1$d z nich przenosi pocztę do kosza.</item>
+        <item quantity="few">%1$d z nich przenoszą pocztę do kosza.</item>
+        <item quantity="other">%1$d z nich przenosi pocztę do kosza.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="one">Nie udało się dodać %1$d filtra.</item>
+        <item quantity="few">Nie udało się dodać %1$d filtrów.</item>
+        <item quantity="other">Nie udało się dodać %1$d filtrów.</item>
+    </plurals>
 </resources>

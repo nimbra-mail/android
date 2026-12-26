@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="one">%d bestaand bericht komt overeen</item>
+        <item quantity="other">%d bestaande berichten komen overeen</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="one">Toepassen op %d bestaand bericht</item>
+        <item quantity="other">Toepassen op %d bestaande berichten</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="one">Toegepast op %d bericht.</item>
+        <item quantity="other">Toegepast op %d berichten.</item>
+    </plurals>
+    <string name="filters_title">Filters</string>
+    <string name="filters_what">Nieuwe mail sorteren zodra die binnenkomt.</string>
+    <string name="filters_none">Geen filters</string>
+    <string name="filters_how">Kies om er een te maken Berichten zoals dit filteren in het ⋯-menu van een bericht, of Nieuw filter.</string>
+    <string name="filters_new">Nieuw filter</string>
+    <string name="filters_edit">Filter bewerken</string>
+    <string name="filters_delete">Verwijderen</string>
+    <string name="filters_when">Als nieuwe mail overeenkomt met</string>
+    <string name="filters_do">Doe dit</string>
+    <string name="filters_from">Van</string>
+    <string name="filters_to">Aan</string>
+    <string name="filters_subject">Onderwerp</string>
+    <string name="filters_words">Bevat de woorden</string>
+    <string name="filters_without">Bevat niet</string>
+    <string name="filters_attachment">Heeft een bijlage</string>
+    <string name="filters_from_placeholder">Naam, adres of domein</string>
+    <string name="filters_any">Alle</string>
+    <string name="filters_archive">Inbox overslaan</string>
+    <string name="filters_read">Markeren als gelezen</string>
+    <string name="filters_star">Ster toevoegen</string>
+    <string name="filters_label">Labels toepassen</string>
+    <string name="filters_move">Verplaatsen naar map</string>
+    <string name="filters_place_none">Geen</string>
+    <string name="filters_trash">Naar prullenbak verplaatsen</string>
+    <string name="filters_also">Toepassen op bestaande berichten</string>
+    <string name="filters_create">Filter maken</string>
+    <string name="filters_save">Bewaren</string>
+    <string name="filters_gone">Dat label of die map bestaat niet meer. Bewerk het filter om een andere te kiezen.</string>
+    <string name="filters_needs_match">Voeg iets toe dat mail moet hebben om overeen te komen.</string>
+    <string name="filters_needs_action">Kies wat het filter moet doen.</string>
+    <string name="filters_too_many">Een account heeft maximaal 200 filters.</string>
+    <string name="filters_cannot_use">Een filter kan deze zoekopdracht niet gebruiken. Haal weg wat alleen de zoekfunctie van Gmail kent, of maak hem korter.</string>
+    <string name="filters_not_saved">Het filter kon niet worden bewaard. Probeer het opnieuw.</string>
+    <string name="filters_not_applied">Het kon niet worden toegepast op bestaande berichten. Controleer je verbinding en wijzig het filter om het opnieuw te proberen.</string>
+    <string name="filters_does_archive">inbox overslaan</string>
+    <string name="filters_does_read">markeren als gelezen</string>
+    <string name="filters_does_star">ster toevoegen</string>
+    <string name="filters_does_label">label %1$s</string>
+    <string name="filters_does_move">verplaatsen naar %1$s</string>
+    <string name="filters_does_trash">naar prullenbak verplaatsen</string>
+    <string name="filters_like_this">Berichten zoals dit filteren</string>
+    <string name="filters_tap">Tik op een woord om alleen mail te kiezen met dat woord in het onderwerp.</string>
+    <string name="filters_only">Alleen mail met %1$s in het onderwerp.</string>
+    <string name="filters_another">Nog een toevoegen</string>
+    <string name="filters_or">of</string>
+    <string name="filters_and">en</string>
+    <string name="filters_anyone">Iedereen bij %1$s</string>
+    <string name="filters_kept">Mail die binnenkomt terwijl Nimbra gesloten is, wordt gesorteerd de volgende keer dat je het opent. Filters worden op dit apparaat bewaard.</string>
+    <string name="filters_newest">De nieuwste. Je eigen mail wordt nooit gefilterd.</string>
+    <string name="filters_created">Filter gemaakt</string>
+    <string name="filters_saved">Filter bewaard</string>
+    <string name="filters_deleted">Filter verwijderd</string>
+    <string name="filters_zero">Geen bestaande berichten komen overeen</string>
+    <string name="filters_many">500 of meer bestaande berichten komen overeen</string>
+</resources>

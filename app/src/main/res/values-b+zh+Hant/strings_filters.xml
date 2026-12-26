@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="filters_match">
+        <item quantity="other">%d 封現有郵件符合</item>
+    </plurals>
+    <plurals name="filters_apply">
+        <item quantity="other">套用至 %d 封現有郵件</item>
+    </plurals>
+    <plurals name="filters_done">
+        <item quantity="other">已套用至 %d 封郵件。</item>
+    </plurals>
+    <string name="filters_title">篩選器</string>
+    <string name="filters_what">在新郵件送達時加以整理。</string>
+    <string name="filters_none">沒有篩選器</string>
+    <string name="filters_how">若要建立篩選器，請在郵件的 ⋯ 選單中選擇「篩選類似郵件」，或選擇「新增篩選器」。</string>
+    <string name="filters_new">新增篩選器</string>
+    <string name="filters_edit">編輯篩選器</string>
+    <string name="filters_delete">刪除</string>
+    <string name="filters_when">當新郵件符合以下條件時</string>
+    <string name="filters_do">執行動作</string>
+    <string name="filters_from">寄件者</string>
+    <string name="filters_to">收件者</string>
+    <string name="filters_subject">主旨</string>
+    <string name="filters_words">包含字詞</string>
+    <string name="filters_without">不包含</string>
+    <string name="filters_attachment">含附件</string>
+    <string name="filters_from_placeholder">名稱、地址或網域</string>
+    <string name="filters_any">任何</string>
+    <string name="filters_archive">略過收件匣</string>
+    <string name="filters_read">標示為已讀</string>
+    <string name="filters_star">加上星號</string>
+    <string name="filters_label">套用標籤</string>
+    <string name="filters_move">移至資料夾</string>
+    <string name="filters_place_none">無</string>
+    <string name="filters_trash">移至垃圾桶</string>
+    <string name="filters_also">套用至現有郵件</string>
+    <string name="filters_create">建立篩選器</string>
+    <string name="filters_save">儲存</string>
+    <string name="filters_gone">該標籤或資料夾已不存在。請編輯篩選器另選一個。</string>
+    <string name="filters_needs_match">請加入郵件必須符合的條件。</string>
+    <string name="filters_needs_action">請選擇篩選器要執行的動作。</string>
+    <string name="filters_too_many">每個帳號最多 200 個篩選器。</string>
+    <string name="filters_cannot_use">篩選器無法使用此搜尋。請移除只有 Gmail 搜尋才支援的內容，或將其縮短。</string>
+    <string name="filters_not_saved">無法儲存篩選器。請再試一次。</string>
+    <string name="filters_not_applied">無法套用到現有郵件。請檢查網路連線，然後編輯篩選器再試一次。</string>
+    <string name="filters_does_archive">略過收件匣</string>
+    <string name="filters_does_read">標示為已讀</string>
+    <string name="filters_does_star">加上星號</string>
+    <string name="filters_does_label">標籤 %1$s</string>
+    <string name="filters_does_move">移至 %1$s</string>
+    <string name="filters_does_trash">移至垃圾桶</string>
+    <string name="filters_like_this">篩選類似郵件</string>
+    <string name="filters_tap">點一下某個字詞，只比對主旨中含有該字詞的郵件。</string>
+    <string name="filters_only">僅限主旨中含有%1$s的郵件。</string>
+    <string name="filters_another">再加入一個</string>
+    <string name="filters_or">或</string>
+    <string name="filters_and">且</string>
+    <string name="filters_anyone">%1$s 的所有人</string>
+    <string name="filters_kept">Nimbra 關閉期間收到的郵件會在下次開啟時整理。篩選器儲存在這部裝置上。</string>
+    <string name="filters_newest">以上為最新的郵件。你自己寄出的郵件不會被篩選。</string>
+    <string name="filters_created">已建立篩選器</string>
+    <string name="filters_saved">已儲存篩選器</string>
+    <string name="filters_deleted">已刪除篩選器</string>
+    <string name="filters_zero">沒有符合的現有郵件</string>
+    <string name="filters_many">500 封或更多現有郵件符合</string>
+</resources>

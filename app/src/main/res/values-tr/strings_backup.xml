@@ -26,4 +26,13 @@
         <item quantity="one">İçindeki %1$d alan sizinkilerin yerini alır.</item>
         <item quantity="other">İçindeki %1$d alan sizinkilerin yerini alır.</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="other">Sizinkilere %1$d filtre ekler.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="other">Bunlardan %1$d tanesi postaları çöp kutusuna taşır.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="other">%1$d filtre eklenemedi.</item>
+    </plurals>
 </resources>

@@ -26,4 +26,13 @@
         <item quantity="one">Dess %1$d områden ersätter dina.</item>
         <item quantity="other">Dess %1$d områden ersätter dina.</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="other">Den lägger till %1$d filter utöver dina.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="other">%1$d av dem flyttar e-post till papperskorgen.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="other">%1$d filter kunde inte läggas till.</item>
+    </plurals>
 </resources>

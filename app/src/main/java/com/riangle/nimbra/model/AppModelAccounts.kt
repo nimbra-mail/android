@@ -58,6 +58,9 @@ internal suspend fun AppModel.reloadAccounts() {
             showsEveryAccount = state.showsEveryAccount && (!spacesOn || listed.size > 1),
             listings = state.listings.filterKeys { (it.isEveryAccount && it !in rescoped) || it.accountId in ids },
             signedOut = state.signedOut intersect known,
+            // An account that is gone takes its filters with it, and the one being written.
+            filters = state.filters.filterKeys { it in known },
+            filterForm = state.filterForm?.takeIf { it.accountId in ids },
         )
     }
     // Every-account loads still on their way were another Space's: they keep nothing.
@@ -114,6 +117,7 @@ internal suspend fun AppModel.removeAccountNow(id: String) {
     // Its drafts saved here are gone with it.
     savedDrafts.keys.removeAll { it.accountId == id }
     photosAsked -= id
+    filtersSwept -= id
     putAwayAccount(id)
     device.settings.setAttachesOwnKey(id, false)
     _state.update { state ->
