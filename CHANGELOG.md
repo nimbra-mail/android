@@ -5,6 +5,7 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 ## [Unreleased]
 
 ### New
+- **Templates.** Keep the messages you write often and use them again: Templates in the composer's bar takes the keyboard's place, and a tap adds one where you are writing, with its subject when yours is empty. Save as template… keeps what you wrote, pictures too. Mailboxes › Templates starts a new message from one, and is where you search, rename or delete them, with Undo. Every account uses the same ones, and a settings backup carries them.
 - **Gatekeeper.** Turn it on for an account in Settings › Privacy & Security › Gatekeeper, and the first mail from someone you don't know waits there instead of your inbox, without a notification. A line at the top of the inbox says how many people wait; accept or block each one from the list, or open their mail first. Undo brings them back.
 - **Scheduled.** Messages you Send later now have their own list in Mailboxes, right after Snoozed, while any are waiting: for one account, or for every account at once. Tap one to go on writing it, and it keeps its time; touch and hold it for Send now, Change time and Cancel schedule, which leaves it in Drafts.
 - **Search every account at once.** From All inboxes, Search looks in every account of the Space and lists what it finds together, newest first. The chips under the field narrow it to one account, and an account that can't be searched is named without hiding what the others found.
