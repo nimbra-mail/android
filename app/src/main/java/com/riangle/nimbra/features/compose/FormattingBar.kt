@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.design.Icon
@@ -35,7 +36,7 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.glass
 
 /**
- * Attach, the text styles, Link and Send later, in a glass capsule over the keyboard. A style
+ * Attach, Templates, the text styles, Link and Send later, in a glass capsule over the keyboard. A style
  * that is on at the caret takes the accent on the selected fill. (iOS: FormattingBar.)
  */
 @Composable
@@ -43,8 +44,10 @@ fun FormattingBar(
     editor: ComposeEditorModel,
     hasAttachments: Boolean,
     isSchedulingLater: Boolean,
+    showsTemplates: Boolean,
     attachPhotos: () -> Unit,
     attachFiles: () -> Unit,
+    templates: () -> Unit,
     link: () -> Unit,
     sendLater: () -> Unit,
     modifier: Modifier = Modifier,
@@ -52,10 +55,10 @@ fun FormattingBar(
     var attaching by remember { mutableStateOf(false) }
     Row(
         modifier.padding(bottom = 8.dp).glass(CircleShape).padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        horizontalArrangement = Arrangement.spacedBy(1.dp),
     ) {
         Box {
-            Tool(NimbraIcon.Clip, stringResource(R.string.attach), isOn = hasAttachments, selectable = false) { attaching = true }
+            Tool(NimbraIcon.Clip, stringResource(R.string.attach), isOn = hasAttachments, selectable = false, width = TOOL_WIDTH) { attaching = true }
             DropdownMenu(expanded = attaching, onDismissRequest = { attaching = false }) {
                 MenuItem(stringResource(R.string.photos), NimbraIcon.Image) {
                     attaching = false
@@ -67,22 +70,26 @@ fun FormattingBar(
                 }
             }
         }
-        Tool(NimbraIcon.Bold, stringResource(R.string.bold), editor.isBold) { editor.exec("bold") }
-        Tool(NimbraIcon.Italic, stringResource(R.string.italic), editor.isItalic) { editor.exec("italic") }
-        Tool(NimbraIcon.Underline, stringResource(R.string.underline), editor.isUnderlined) { editor.exec("underline") }
-        Tool(NimbraIcon.Bullets, stringResource(R.string.bulleted_list), editor.isBulleted) { editor.exec("insertUnorderedList") }
-        Tool(NimbraIcon.Link, stringResource(R.string.link), editor.link != null, onClick = link)
-        Tool(NimbraIcon.Clock, stringResource(R.string.send_later), isSchedulingLater, onClick = sendLater)
+        Tool(NimbraIcon.FileText, stringResource(R.string.template_title), showsTemplates, width = TOOL_WIDTH, onClick = templates)
+        Tool(NimbraIcon.Bold, stringResource(R.string.bold), editor.isBold, width = TOOL_WIDTH) { editor.exec("bold") }
+        Tool(NimbraIcon.Italic, stringResource(R.string.italic), editor.isItalic, width = TOOL_WIDTH) { editor.exec("italic") }
+        Tool(NimbraIcon.Underline, stringResource(R.string.underline), editor.isUnderlined, width = TOOL_WIDTH) { editor.exec("underline") }
+        Tool(NimbraIcon.Bullets, stringResource(R.string.bulleted_list), editor.isBulleted, width = TOOL_WIDTH) { editor.exec("insertUnorderedList") }
+        Tool(NimbraIcon.Link, stringResource(R.string.link), editor.link != null, width = TOOL_WIDTH, onClick = link)
+        Tool(NimbraIcon.Clock, stringResource(R.string.send_later), isSchedulingLater, width = TOOL_WIDTH, onClick = sendLater)
     }
 }
 
+/** The eight of them fit a narrow phone. */
+private val TOOL_WIDTH = 42.dp
+
 /** One of the bar's tools: its glyph, lit on the selected fill while [isOn] (the signature editor's bar too). */
 @Composable
-internal fun Tool(icon: NimbraIcon, label: String, isOn: Boolean, selectable: Boolean = true, onClick: () -> Unit) {
+internal fun Tool(icon: NimbraIcon, label: String, isOn: Boolean, selectable: Boolean = true, width: Dp = 46.dp, onClick: () -> Unit) {
     val colors = NimbraTheme.colors
     Box(
         Modifier
-            .size(width = 46.dp, height = 44.dp)
+            .size(width = width, height = 44.dp)
             .clip(CircleShape)
             .background(if (isOn) colors.surfaceSelected else Color.Transparent, CircleShape)
             .clickable(onClick = onClick)

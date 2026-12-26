@@ -25,6 +25,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
@@ -37,7 +38,8 @@ import androidx.compose.ui.unit.dp
 /**
  * The search field under a screen's top bar (iOS: the navigation bar's search drawer): the
  * search glyph, what is typed in Body over [placeholder], and a clear button while there is
- * text. Search on the keyboard closes it.
+ * text. Search on the keyboard closes it. With [closes], that button is also there while the
+ * field has the focus, which it takes away too (Templates).
  */
 @Composable
 fun SearchField(
@@ -47,9 +49,11 @@ fun SearchField(
     clearLabel: String,
     modifier: Modifier = Modifier,
     focusRequester: FocusRequester = FocusRequester(),
+    closes: Boolean = false,
 ) {
     val colors = NimbraTheme.colors
     val focus = LocalFocusManager.current
+    var isFocused by remember { mutableStateOf(false) }
     // What is typed, and the cursor at the end of what a tip or a person put there.
     var field by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
     if (field.text != value) field = TextFieldValue(value, TextRange(value.length))
@@ -78,14 +82,17 @@ fun SearchField(
                 cursorBrush = SolidColor(colors.accent),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
-                modifier = Modifier.fillMaxWidth().focusRequester(focusRequester).semantics { contentDescription = placeholder },
+                modifier = Modifier.fillMaxWidth().focusRequester(focusRequester).onFocusChanged { isFocused = it.isFocused }.semantics { contentDescription = placeholder },
             )
         }
-        if (value.isNotEmpty()) {
+        if (value.isNotEmpty() || closes && isFocused) {
             Box(
                 Modifier
                     .size(36.dp)
-                    .clickable(role = Role.Button) { onValueChange("") }
+                    .clickable(role = Role.Button) {
+                        onValueChange("")
+                        if (closes) focus.clearFocus()
+                    }
                     .semantics { contentDescription = clearLabel },
                 contentAlignment = Alignment.Center,
             ) {

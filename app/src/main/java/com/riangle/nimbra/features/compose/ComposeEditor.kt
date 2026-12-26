@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.util.Base64
 import android.view.ViewGroup
+import android.view.inputmethod.InputMethodManager
 import android.webkit.CookieManager
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
@@ -227,9 +228,22 @@ class ComposeEditorModel {
     /** Links the selection to [value] (an address becomes `mailto:`), or unlinks with "". */
     fun applyLink(value: String) = run("nimbra.link(${js(value)})")
 
+    /** Puts a template in, as cleaned by the page: in place of nothing, or at the cursor. */
+    fun insertTemplate(html: String) {
+        webView?.requestFocus()
+        run("nimbra.insertTemplate(${js(html)})")
+    }
+
     fun focus() {
         webView?.requestFocus()
         run("nimbra.focus()")
+    }
+
+    /** The focus and the keyboard, which a script alone does not bring. */
+    fun type() {
+        focus()
+        val view = webView ?: return
+        view.post { view.context.getSystemService(InputMethodManager::class.java).showSoftInput(view, 0) }
     }
 
     fun blur() = run("nimbra.blur()")

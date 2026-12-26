@@ -19,6 +19,7 @@ body { font: var(--size)/var(--leading) Geist, -apple-system, sans-serif; letter
 #editor:empty::before { content: attr(data-placeholder); color: var(--dim); pointer-events: none; }
 #editor a { color: var(--accent); }
 #editor blockquote { margin: 0 0 0 2px; padding-left: 12px; border-left: 2px solid var(--line); color: var(--dim); }
+#editor img { max-width: 100%; height: auto; border-radius: 4px; }
 #editor ul, #editor ol { padding-left: 24px; margin: 4px 0; }
 ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
 #sighandle { display: none; align-items: center; gap: 4px; margin-top: 22px; padding: 6px 8px 6px 0; border: 0; background: transparent; color: var(--faint); font: inherit; font-size: var(--small); line-height: var(--small-leading); -webkit-tap-highlight-color: transparent; }
@@ -66,6 +67,7 @@ body { font: var(--size)/var(--leading) Geist, -apple-system, sans-serif; letter
   const post = (message) => window.nimbraBridge.postMessage(JSON.stringify(message));
   // Only plain formatting survives, whatever is loaded or pasted: no styles, classes,
   // images, scripts, frames or forms. Links keep http, https and mailto targets only.
+  // What the app itself loads (a draft, a template) keeps the pictures inside it (`pictures`).
   const KEEP = new Set(['P', 'DIV', 'BR', 'B', 'STRONG', 'I', 'EM', 'U', 'S', 'A', 'UL', 'OL', 'LI',
     'BLOCKQUOTE', 'H1', 'H2', 'H3', 'PRE', 'CODE']);
   const DROP = new Set(['SCRIPT', 'STYLE', 'HEAD', 'TITLE', 'META', 'LINK', 'TEMPLATE', 'IFRAME',
@@ -75,7 +77,8 @@ body { font: var(--size)/var(--leading) Geist, -apple-system, sans-serif; letter
     const value = (href || '').trim();
     return /^(https?:|mailto:)/i.test(value) ? value : null;
   };
-  function clean(html) {
+  const PICTURE = /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+\/=]+$/;
+  function clean(html, pictures = false) {
     // An inert document: nothing in it runs or loads while it is parsed.
     const doc = document.implementation.createHTMLDocument('');
     doc.body.innerHTML = html;
@@ -84,6 +87,16 @@ body { font: var(--size)/var(--leading) Geist, -apple-system, sans-serif; letter
       for (const node of Array.from(from.childNodes)) {
         if (node.nodeType === 3) {
           into.appendChild(document.createTextNode(node.textContent));
+        } else if (pictures && node.nodeType === 1 && node.tagName === 'IMG') {
+          const src = (node.getAttribute('src') || '').trim();
+          if (PICTURE.test(src)) {
+            const el = document.createElement('img');
+            el.setAttribute('src', src);
+            for (const name of ['alt', 'width', 'height']) {
+              if (node.getAttribute(name)) el.setAttribute(name, node.getAttribute(name));
+            }
+            into.appendChild(el);
+          }
         } else if (node.nodeType === 1 && !DROP.has(node.tagName)) {
           const href = node.tagName === 'A' ? safeHref(node.getAttribute('href')) : null;
           if (KEEP.has(node.tagName) && (node.tagName !== 'A' || href)) {
@@ -150,7 +163,6 @@ body { font: var(--size)/var(--leading) Geist, -apple-system, sans-serif; letter
   function showSignature(html) {
     const doc = document.implementation.createHTMLDocument('');
     doc.body.innerHTML = html || '';
-    const PICTURE = /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+\/=]+$/;
     for (const node of Array.from(doc.body.querySelectorAll('*'))) {
       // The signature's own picture, as the app embeds it (`signatureHtmlShown`). An image
       // from the web is not loaded here.
@@ -188,7 +200,7 @@ body { font: var(--size)/var(--leading) Geist, -apple-system, sans-serif; letter
   window.nimbra = {
     load(html, quoted, focus) {
       saved = null;
-      editor.replaceChildren(clean(html));
+      editor.replaceChildren(clean(html, true));
       quote.textContent = quoted || '';
       quote.classList.remove('open');
       more.style.display = quoted ? 'inline-block' : 'none';
@@ -247,6 +259,40 @@ body { font: var(--size)/var(--leading) Geist, -apple-system, sans-serif; letter
       }
       changed();
       state();
+    },
+    // A template (the desktop's `insertTemplate`): all of a message with nothing written, else
+    // at the cursor, in place of what is selected. One step to undo. The signature and the
+    // quote are not the editor's, and stay.
+    insertTemplate(html) {
+      const empty = !editor.textContent.trim() && !editor.querySelector('img');
+      const at = saved && editor.contains(saved.startContainer) ? saved : null;
+      target = editor;
+      editor.focus();
+      const range = document.createRange();
+      range.selectNodeContents(editor);
+      if (!empty && at) {
+        range.setStart(at.startContainer, at.startOffset);
+        range.setEnd(at.endContainer, at.endOffset);
+      } else if (!empty) {
+        range.collapse(false);
+      }
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      let block = range.startContainer;
+      while (block !== editor && !/^(DIV|P|LI|BLOCKQUOTE|H[1-6])$/.test(block.nodeName)) block = block.parentNode;
+      const before = document.createRange();
+      before.setStart(block, 0);
+      before.setEnd(range.startContainer, range.startOffset);
+      // What goes in joins the cursor's line: after text on it, an empty line first.
+      const lead = !empty && before.toString().trim() ? '<div><br></div>' : '';
+      const box = document.createElement('div');
+      box.appendChild(clean(String(html), true));
+      document.execCommand('insertHTML', false, lead + box.innerHTML);
+      changed();
+      state();
+      const end = window.getSelection().focusNode;
+      if (end) (end.nodeType === 1 ? end : end.parentElement).scrollIntoView({ block: 'nearest' });
     },
     focus() { restore(); },
     blur() { target.blur(); },
