@@ -70,7 +70,6 @@ import com.riangle.nimbra.model.notNowNotifications
 import com.riangle.nimbra.model.openHeldSend
 import com.riangle.nimbra.model.ownAddresses
 import com.riangle.nimbra.model.ownAddressesByAccount
-import com.riangle.nimbra.model.palette
 import com.riangle.nimbra.model.retryUnreadable
 import com.riangle.nimbra.model.saveHeldDrafts
 import com.riangle.nimbra.model.scheduleSnoozeReturns
@@ -95,7 +94,7 @@ fun NimbraApp(model: AppModel) {
         if (!state.accountColors) {
             emptyMap()
         } else {
-            accountStripes(state.accounts, model.palette().map { it.hex })
+            accountStripes(state.accounts)
                 .mapNotNull { (id, hex) -> engineColor(hex)?.let { id to it } }
                 .toMap()
         }
