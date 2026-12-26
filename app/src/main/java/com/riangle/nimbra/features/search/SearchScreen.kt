@@ -42,6 +42,7 @@ import com.riangle.nimbra.R
 import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.design.GlassIconButton
 import com.riangle.nimbra.design.GroupCard
+import com.riangle.nimbra.design.LocalAccountStripes
 import com.riangle.nimbra.design.NavTitle
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
@@ -60,7 +61,10 @@ import com.riangle.nimbra.model.find
 import com.riangle.nimbra.model.findMore
 import com.riangle.nimbra.model.findPeople
 import com.riangle.nimbra.model.labelNames
+import com.riangle.nimbra.model.searchEveryAccount
+import com.riangle.nimbra.model.searchOnly
 import com.riangle.nimbra.model.searchQuery
+import com.riangle.nimbra.model.searchedAccounts
 import com.riangle.nimbra.model.showLocalMatches
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
@@ -84,9 +88,12 @@ import kotlinx.coroutines.launch
  * which the engine also understands for an account with its own servers). Trash and Spam are
  * left out unless their switch is on (`in:anywhere`), and each result names where it is when
  * that is not the inbox. Find related opens it with its search ([SearchState.request]).
+ *
+ * With more than one account in the Space, the chips under the field pick where it looks; it
+ * opens on all of them with [everyAccount] (from All inboxes), else on the account shown.
  */
 @Composable
-fun SearchScreen(model: AppModel, state: AppState, onOpen: (ThreadKey) -> Unit, onBack: () -> Unit) {
+fun SearchScreen(model: AppModel, state: AppState, everyAccount: Boolean, onOpen: (ThreadKey) -> Unit, onBack: () -> Unit) {
     val colors = NimbraTheme.colors
     var query by rememberSaveable { mutableStateOf(state.search.request?.query.orEmpty()) }
     // Trash and Spam are searched too (the Mac's switch of that name).
@@ -97,13 +104,19 @@ fun SearchScreen(model: AppModel, state: AppState, onOpen: (ThreadKey) -> Unit, 
     val list = rememberLazyListState()
 
     LaunchedEffect(Unit) { if (query.isEmpty()) focus.requestFocus() }
+    // Once as it opens, not when a thread opened from it closes: what was picked since stays.
+    var isOpened by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!isOpened && state.search.request == null) model.searchEveryAccount(everyAccount)
+        isOpened = true
+    }
     // Find related: its search, opened with it or taken in while open.
     LaunchedEffect(state.search.request) {
         val request = state.search.request ?: return@LaunchedEffect
         query = request.query
         model.takeSearchRequest()
     }
-    LaunchedEffect(query, anywhere) {
+    LaunchedEffect(query, anywhere, state.searchedAccounts) {
         // The device's matches and people at once; the server once typing pauses.
         model.showLocalMatches(query)
         model.findPeople(query)
@@ -129,6 +142,14 @@ fun SearchScreen(model: AppModel, state: AppState, onOpen: (ThreadKey) -> Unit, 
             focusRequester = focus,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 4.dp),
         )
+        if (state.spaceAccounts.size > 1) {
+            SearchScopes(
+                accounts = state.spaceAccounts,
+                searched = state.searchedAccount,
+                onPick = { account -> if (account == null) model.searchEveryAccount(true) else model.searchOnly(account) },
+                modifier = Modifier.padding(top = 8.dp, bottom = 8.dp),
+            )
+        }
         LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = 24.dp)) {
             item(key = "anywhere") { AnywhereSwitch(anywhere) { anywhere = it } }
             if (query.isBlank()) {
@@ -200,12 +221,25 @@ private fun LazyListScope.results(
             ThreadRowView(
                 row = row,
                 onClick = { onOpen(ThreadKey(account, row.id)) },
+                stripe = if (state.searchedAccounts.size > 1) LocalAccountStripes.current[account] else null,
                 labels = labels,
                 labelDot = labels.firstOrNull()?.let { engineColor(state.labelColor(it, account)) },
                 pill = when {
                     shared != null -> RowPill(shared.mailbox, NimbraTheme.colors.accent, NimbraIcon.Users)
                     else -> place?.let { RowPill(it.title(), NimbraTheme.colors.accent, it.icon) }
                 },
+            )
+        }
+    }
+    // An account that could not be asked is named; what the others found stays.
+    if (!search.isFinding) {
+        items(state.spaceAccounts.filter { it.id in search.failed }, key = { "failed-${it.id}" }) { account ->
+            Text(
+                stringResource(R.string.search_failed_in, account.email),
+                style = NimbraTextStyle.Footnote.style,
+                color = NimbraTheme.colors.textTertiary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 12.dp),
             )
         }
     }
@@ -231,7 +265,7 @@ private fun LazyListScope.results(
                 CircularProgressIndicator(Modifier.size(18.dp), color = NimbraTheme.colors.textTertiary, strokeWidth = 2.dp)
             }
         }
-        search.results.isEmpty() && search.people.isEmpty() -> item(key = "none") {
+        search.results.isEmpty() && search.people.isEmpty() && search.failed.isEmpty() -> item(key = "none") {
             Column(
                 Modifier.fillMaxWidth().padding(start = 40.dp, end = 40.dp, top = 60.dp).semantics(mergeDescendants = true) {},
                 horizontalAlignment = Alignment.CenterHorizontally,

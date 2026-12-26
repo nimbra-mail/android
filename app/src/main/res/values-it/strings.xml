@@ -9,9 +9,6 @@
     <string name="use_another_address">Usa un altro indirizzo</string>
     <string name="private_by_default">Privato per impostazione predefinita. Niente pubblicità, niente tracciamento.</string>
     <string name="inbox">Posta in arrivo</string>
-    <string name="split_primary">Principale</string>
-    <string name="split_updates">Aggiornamenti</string>
-    <string name="split_promotions">Promozioni</string>
     <string name="yesterday">Ieri</string>
     <string name="unread">Da leggere</string>
     <string name="unknown_sender">Mittente sconosciuto</string>

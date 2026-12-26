@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Hesapları sıraya koyar</string>
     <string name="done">Bitti</string>
     <string name="mailbox_every_account">POSTA KUTUSU · TÜM HESAPLAR</string>
-    <string name="split_inbox_of">BÖLÜNMÜŞ GELEN KUTUSU · %1$s</string>
     <string name="mailbox_of">POSTA KUTUSU · %1$s</string>
     <string name="labels_of">ETİKETLER · %1$s</string>
     <string name="folders_of">KLASÖRLER · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Yıldızlı</string>
     <string name="mailbox_important">Önemli</string>
     <string name="mailbox_snoozed">Ertelenenler</string>
+    <string name="mailbox_scheduled">Planlananlar</string>
     <string name="mailbox_reminders">Anımsatıcılar</string>
     <string name="mailbox_drafts">Taslaklar</string>
     <string name="mailbox_sent">Gönderilenler</string>
@@ -40,6 +40,7 @@
     <string name="group_later">DAHA SONRA</string>
     <string name="nothing_in">%1$s içinde hiçbir şey yok</string>
     <string name="empty_snoozed">Bir görüşmeyi daha sonraya kaldırmak için erteleyin.</string>
+    <string name="empty_scheduled">Daha sonra gönder ile gönderdiğiniz iletiler gidene kadar burada bekler.</string>
     <string name="empty_reminders">Kimse yanıt vermediğinde haberiniz olsun diye bir görüşmeyi erteleyin ve “Yanıt gelmezse hatırlat”ı seçin.</string>
     <string name="empty_mailbox">Görüşmeler burada görünecek.</string>
     <string name="row_mark_done">Bitti olarak işaretle</string>

@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Ταξινομεί τους λογαριασμούς</string>
     <string name="done">Ολοκλήρωση</string>
     <string name="mailbox_every_account">ΓΡΑΜΜΑΤΟΚΙΒΩΤΙΟ · ΟΛΟΙ ΟΙ ΛΟΓΑΡΙΑΣΜΟΙ</string>
-    <string name="split_inbox_of">ΔΙΑΧΩΡΙΣΜΕΝΑ ΕΙΣΕΡΧΟΜΕΝΑ · %1$s</string>
     <string name="mailbox_of">ΓΡΑΜΜΑΤΟΚΙΒΩΤΙΟ · %1$s</string>
     <string name="labels_of">ΕΤΙΚΕΤΕΣ · %1$s</string>
     <string name="folders_of">ΦΑΚΕΛΟΙ · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Με αστέρι</string>
     <string name="mailbox_important">Σημαντικά</string>
     <string name="mailbox_snoozed">Σε αναβολή</string>
+    <string name="mailbox_scheduled">Προγραμματισμένα</string>
     <string name="mailbox_reminders">Υπενθυμίσεις</string>
     <string name="mailbox_drafts">Πρόχειρα</string>
     <string name="mailbox_sent">Απεσταλμένα</string>
@@ -40,6 +40,7 @@
     <string name="group_later">ΑΡΓΟΤΕΡΑ</string>
     <string name="nothing_in">Τίποτα σε %1$s</string>
     <string name="empty_snoozed">Βάλτε μια συζήτηση σε αναβολή για να την αφήσετε για αργότερα.</string>
+    <string name="empty_scheduled">Τα μηνύματα με «Αποστολή αργότερα» περιμένουν εδώ μέχρι να σταλούν.</string>
     <string name="empty_reminders">Βάλτε μια συζήτηση σε αναβολή και επιλέξτε «Υπενθύμιση αν δεν απαντήσει κανείς» για να ενημερωθείτε όταν κανείς δεν απαντά.</string>
     <string name="empty_mailbox">Οι συζητήσεις θα εμφανίζονται εδώ.</string>
     <string name="row_mark_done">Ολοκλήρωση</string>

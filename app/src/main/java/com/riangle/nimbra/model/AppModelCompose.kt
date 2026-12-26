@@ -33,6 +33,7 @@ fun AppModel.present(composer: Composer) {
     val open = _state.value.composer
     // One composer at a time: what was open is kept as a draft.
     if (open != null && open.id != composer.id) close(open)
+    composer.isClosed = false
     _state.update { it.copy(composer = composer) }
 }
 
@@ -46,17 +47,19 @@ fun AppModel.close(composer: Composer) {
     if (_state.value.composer?.id == composer.id) _state.update { it.copy(composer = null) }
     draftSaves.remove(composer.id)?.cancel()
     if (composer.isSending) return
+    composer.isClosed = true
     closingComposers += composer
     work.launch {
         try {
-            if (composer.isDirty && composer.hasContent) saveDraft(composer)
+            if (composer.isDirty) saveDraft(composer)
             // A save still out finishes first, so Drafts lists what it saved.
             while (composer.isSaving) composeSleep(200)
+            // Not saved: it is kept until it can be, or comes back to be fixed (AppModelHeldDrafts).
+            keepUnsaved(composer)
+            tellNotScheduled(composer)
         } finally {
             closingComposers -= composer
         }
-        // It cannot be saved as it asks to be: what was written comes back rather than going.
-        if (composer.saveRefused != null && composer.isDirty && composer.hasContent) keepUnsaved(composer)
         showUnsaved()
         if (composer.draftId == null) return@launch
         refreshDrafts(composer.from)
@@ -75,13 +78,20 @@ fun AppModel.discard(composer: Composer) {
     if (_state.value.composer?.id == composer.id) _state.update { it.copy(composer = null) }
     draftSaves.remove(composer.id)?.cancel()
     composer.resave = false
+    unsavedComposers.removeAll { it.id == composer.id }
+    forgetHeld(composer)
+    // Until it is deleted it counts as being written: it does not go by itself meanwhile.
+    closingComposers += composer
     work.launch {
-        // A save that is out finishes first, so its draft is the one deleted.
-        while (composer.isSaving) composeSleep(200)
-        val draft = composer.draftId ?: return@launch
-        forgetDraft(draft)
-        val account = composer.from
-        engine(account) { it.deleteDraft(account, draft) }
+        try {
+            // A save that is out finishes first, so its draft is the one deleted.
+            while (composer.isSaving) composeSleep(200)
+            val draft = composer.draftId ?: return@launch
+            forgetDraft(draft)
+            deleteDraft(composer.from, draft, composer.isScheduled)
+        } finally {
+            closingComposers -= composer
+        }
     }
     showUnsaved()
 }
@@ -101,10 +111,14 @@ fun AppModel.composerChanged(composer: Composer) {
     composer.changed()
     composer.notice = null
     dropStaleBlock(composer)
+    // Its page's last words came after it closed: saved now, not after a pause.
+    if (composer.isClosed) return close(composer)
     val pause = if (composer.files.isEmpty() && composer.kept.isEmpty()) 2_500L else 10_000L
     draftSaves.remove(composer.id)?.cancel()
+    // A scheduled one must not go to someone taken out, whatever happens to Nimbra: at once.
+    val isUrgent = composer.scheduledAt != null && (composer.hasLostRecipient || composer.chips != composer.savedChips)
     draftSaves[composer.id] = work.launch {
-        composeSleep(pause)
+        if (!isUrgent) composeSleep(pause)
         // Once begun, a save finishes: the engine's call cannot be taken back halfway.
         withContext(NonCancellable) { saveDraft(composer) }
     }
@@ -117,6 +131,9 @@ fun AppModel.composerChanged(composer: Composer) {
  */
 suspend fun AppModel.saveDraft(composer: Composer, explicit: Boolean = false) {
     if (composer.isSending) return
+    // Before all else, also a save still out: what is on the schedule goes to someone taken out.
+    if (composer.hasLostRecipient) takeOffSchedule(composer)
+    if (composer.isSending) return
     if (composer.isSaving) {
         composer.resave = true
         return
@@ -125,8 +142,10 @@ suspend fun AppModel.saveDraft(composer: Composer, explicit: Boolean = false) {
     composer.isSaving = true
     composer.resave = false
     composer.saveRefused = null
+    composer.savedChips = composer.chips
     ensureProtection(composer)?.let { error ->
         handle(error, composer.from, report = false)
+        if (composer.isScheduled && (error is MailError.Protection || error == MailError.SecretStore)) takeOffSchedule(composer)
         draftNotSaved(error, composer)
         return
     }
@@ -135,13 +154,16 @@ suspend fun AppModel.saveDraft(composer: Composer, explicit: Boolean = false) {
     val draftId = composer.draftId
     val edits = composer.edits
     val saved = try {
-        host?.call { it.saveDraft(account, draftId, message) }
+        saveKeepingTime(composer, account, draftId, message)
     } catch (error: MailError) {
         handle(error, account, report = false)
         if (error is MailError.Protection || (error == MailError.SecretStore && message.protection != null)) {
             draftNotSaved(error, composer)
             return
         }
+        if (composer.scheduledAt != null) loadScheduled(account)
+        // Tried again as it changes, and said if it closes unsaved ([keepUnsaved]).
+        composer.saveRefused = error
         null
     }
     composer.isSaving = false
@@ -150,7 +172,10 @@ suspend fun AppModel.saveDraft(composer: Composer, explicit: Boolean = false) {
         if (composer.from != account) {
             // From changed while it was saving: that draft is in the other account's Drafts.
             // Delete it there; the next save is from the account picked.
-            work.launch { engine(account) { it.deleteDraft(account, saved.id) } }
+            val wasScheduled = composer.scheduledAt != null
+            work.launch { deleteDraft(account, saved.id, wasScheduled) }
+            composer.scheduledAt = null
+            composer.isOffSchedule = false
             composer.draftId = null
             composer.resave = true
         } else {
@@ -158,6 +183,11 @@ suspend fun AppModel.saveDraft(composer: Composer, explicit: Boolean = false) {
             composer.savedEdits = maxOf(composer.savedEdits, edits)
             composer.inDraftsAt = now()
             followDraft(saved, composer)
+            if (!composer.isDirty) forgetHeld(composer)
+            if (composer.scheduledAt != null) {
+                forgetScheduledDraft(account, saved.id)
+                loadScheduled(account)
+            }
         }
     }
     if (composer.resave && !composer.isSending) saveDraft(composer)
@@ -212,6 +242,7 @@ suspend fun AppModel.checkDraft(composer: Composer) {
     if (state == DraftState.SAVED || composer.isSaving || composer.draftId != draft || composer.from != account) return
     composer.draftId = null
     composer.listedAs = null
+    composer.scheduledAt = null
     forgetDraft(draft)
     // Not saved any more: closing or the next edit saves it as a new draft.
     composer.savedEdits = composer.edits - 1
@@ -226,7 +257,11 @@ suspend fun AppModel.checkDraft(composer: Composer) {
  * again) opens it by its draft id, as on the Mac.
  */
 fun AppModel.followDraft(saved: SavedDraft, composer: Composer) {
-    if (saved.threadId.isEmpty()) return
+    if (saved.threadId.isEmpty()) {
+        // Where it is now is not known, only that the row it was opened from has this draft.
+        composer.listedAs?.let { listed -> if (listed.accountId == composer.from && composer.scheduledAt != null) savedDrafts[listed] = saved.id }
+        return
+    }
     val thread = ThreadKey(composer.from, saved.threadId)
     composer.listedAs?.let { listed -> if (listed.accountId == composer.from) savedDrafts[listed] = saved.id }
     savedDrafts[thread] = saved.id
@@ -245,6 +280,9 @@ suspend fun AppModel.setFrom(accountId: String, alias: Alias? = null, composer: 
     val old = composer.from
     val oldAlias = composer.alias
     if (old == accountId && oldAlias == alias) return
+    // Another account's draft is another one: this one is not to go by itself any more.
+    val wasScheduled = old != accountId && composer.scheduledAt != null
+    if (wasScheduled && !composer.isSaving && (!unschedule(composer) || composer.from != old)) return
     val oldStart = startingSignature(old, oldAlias)
     composer.alias = alias
     composer.from = accountId
@@ -265,9 +303,10 @@ suspend fun AppModel.setFrom(accountId: String, alias: Alias? = null, composer: 
         composer.draftId = null
         composer.listedAs = null
         forgetDraft(draft)
-        work.launch { engine(old) { it.deleteDraft(old, draft) } }
+        work.launch { deleteDraft(old, draft, isScheduled = false) }
     }
     composerChanged(composer)
+    if (wasScheduled) composer.notice = Words.Resource(R.string.no_longer_scheduled)
     // What it asked stays; the new account's defaults come on top. Send and saving wait for them too.
     ensureProtection(composer)?.let { composer.notice = refusal(it, accountId) }
 }

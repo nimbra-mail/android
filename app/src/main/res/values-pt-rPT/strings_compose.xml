@@ -68,6 +68,7 @@
     <string name="quit_before_keeping">%1$s era para ser enviada mais tarde, e o Nimbra fechou antes de a guardar.</string>
     <string name="it_is_in_drafts">Está em Rascunhos.</string>
     <string name="it_is_kept_here">Está guardada neste telemóvel.</string>
+    <string name="draft_held_offline">Está sem ligação. O seu rascunho está guardado neste telemóvel e passa para Rascunhos quando a ligação voltar.</string>
     <string name="back_online_may_be_sent">Ligação restabelecida. %1$s pode já ter sido enviada: veja em Enviados.</string>
     <string name="back_online_not_sent">Ligação restabelecida. Não foi possível enviar %1$s.</string>
     <plurals name="back_online_sent">
@@ -88,6 +89,23 @@
         <item quantity="other">%d mensagens agendadas podem já ter sido enviadas: veja em Enviados antes de as enviar de novo. Estão em Rascunhos.</item>
     </plurals>
     <string name="scheduled_for">Agendada para %1$s.</string>
+    <string name="scheduled_draft_opened">Esta mensagem está agendada para %1$s. As alterações mantêm essa hora; Enviar envia-a já.</string>
+    <string name="rescheduled_for">Reagendada para %1$s.</string>
+    <string name="schedule_cancelled">Agendamento cancelado. Está em Rascunhos.</string>
+    <string name="no_longer_scheduled">Já não está agendada.</string>
+    <string name="being_sent_now">Está a ser enviada agora.</string>
+    <string name="scheduled_gone">%1$s já não está em Rascunhos: veja em Enviados se já partiu.</string>
+    <string name="not_sent_stays_scheduled">%1$s não foi enviada. Continua agendada e será tentada de novo à hora marcada.</string>
+    <string name="not_scheduled_as_it_is">Tal como está agora, não está agendada.</string>
+    <string name="schedule_not_cancelled">Não foi possível cancelar o agendamento.</string>
+    <string name="schedule_not_saved">Não foi possível guardar o agendamento.</string>
+    <string name="not_scheduled">%1$s não foi agendada. Está em Rascunhos.</string>
+    <string name="scheduled_to">Para: %1$s</string>
+    <string name="scheduled_to_nobody">Para: (sem destinatários)</string>
+    <string name="scheduled_to_unknown">Para: …</string>
+    <string name="send_now">Enviar agora</string>
+    <string name="change_time">Alterar hora</string>
+    <string name="cancel_schedule">Cancelar agendamento</string>
     <string name="draft_gone">Esse rascunho já não está no Gmail.</string>
     <string name="finish_writing_first">Termine ou feche o que está a escrever e toque novamente em Cancelar subscrição.</string>
     <string name="a_message">Uma mensagem</string>

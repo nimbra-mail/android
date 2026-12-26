@@ -9,9 +9,6 @@
     <string name="use_another_address">Másik cím használata</string>
     <string name="private_by_default">Alapból privát. Nincs reklám, nincs követés.</string>
     <string name="inbox">Bejövő</string>
-    <string name="split_primary">Elsődleges</string>
-    <string name="split_updates">Frissítések</string>
-    <string name="split_promotions">Promóciók</string>
     <string name="yesterday">Tegnap</string>
     <string name="unread">Olvasatlan</string>
     <string name="unknown_sender">Ismeretlen feladó</string>

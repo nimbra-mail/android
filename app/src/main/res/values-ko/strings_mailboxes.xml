@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">계정 순서를 정합니다</string>
     <string name="done">완료</string>
     <string name="mailbox_every_account">메일상자 · 모든 계정</string>
-    <string name="split_inbox_of">분할 받은 편지함 · %1$s</string>
     <string name="mailbox_of">메일상자 · %1$s</string>
     <string name="labels_of">라벨 · %1$s</string>
     <string name="folders_of">폴더 · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">별표 표시됨</string>
     <string name="mailbox_important">중요</string>
     <string name="mailbox_snoozed">다시 알림 설정됨</string>
+    <string name="mailbox_scheduled">예약됨</string>
     <string name="mailbox_reminders">리마인더</string>
     <string name="mailbox_drafts">임시 보관함</string>
     <string name="mailbox_sent">보낸 편지함</string>
@@ -40,6 +40,7 @@
     <string name="group_later">나중에</string>
     <string name="nothing_in">%1$s에 항목 없음</string>
     <string name="empty_snoozed">대화를 다시 알림으로 설정하면 나중까지 치워 둘 수 있습니다.</string>
+    <string name="empty_scheduled">나중에 보내기로 한 메시지는 발송될 때까지 여기에서 대기합니다.</string>
     <string name="empty_reminders">대화를 다시 알림으로 설정하고 ‘답장이 없으면 알림’을 선택하면 아무도 답장하지 않을 때 알려 줍니다.</string>
     <string name="empty_mailbox">스레드가 여기에 표시됩니다.</string>
     <string name="row_mark_done">완료로 표시</string>

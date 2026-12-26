@@ -68,6 +68,7 @@
     <string name="quit_before_keeping">%1$s urma să fie trimis mai târziu, iar Nimbra s-a închis înainte să-l păstreze.</string>
     <string name="it_is_in_drafts">Este în Ciorne.</string>
     <string name="it_is_kept_here">Este păstrat pe acest telefon.</string>
+    <string name="draft_held_offline">Sunteți offline. Ciorna este păstrată pe acest telefon și se salvează în Ciorne când reveniți online.</string>
     <string name="back_online_may_be_sent">Din nou online. %1$s poate fi deja trimis: verificați Trimise.</string>
     <string name="back_online_not_sent">Din nou online. %1$s nu a putut fi trimis.</string>
     <plurals name="back_online_sent">
@@ -89,6 +90,23 @@
         <item quantity="other">%d de mesaje programate poate au fost deja trimise: verificați Trimise înainte de a le trimite din nou. Sunt în Ciorne.</item>
     </plurals>
     <string name="scheduled_for">Programat pentru %1$s.</string>
+    <string name="scheduled_draft_opened">Acest mesaj este programat pentru %1$s. Modificările păstrează ora; Trimite îl trimite acum.</string>
+    <string name="rescheduled_for">Reprogramat pentru %1$s.</string>
+    <string name="schedule_cancelled">Programare anulată. Mesajul este în Ciorne.</string>
+    <string name="no_longer_scheduled">Nu mai este programat.</string>
+    <string name="being_sent_now">Se trimite chiar acum.</string>
+    <string name="scheduled_gone">%1$s nu mai este în Ciorne: verificați în Trimise dacă a plecat.</string>
+    <string name="not_sent_stays_scheduled">%1$s nu a fost trimis. Rămâne programat și se reîncearcă la ora stabilită.</string>
+    <string name="not_scheduled_as_it_is">Așa cum este acum, nu este programat.</string>
+    <string name="schedule_not_cancelled">Programarea nu a putut fi anulată.</string>
+    <string name="schedule_not_saved">Programarea nu a putut fi salvată.</string>
+    <string name="not_scheduled">%1$s nu a fost programat. Este în Ciorne.</string>
+    <string name="scheduled_to">Către: %1$s</string>
+    <string name="scheduled_to_nobody">Către: (niciun destinatar)</string>
+    <string name="scheduled_to_unknown">Către: …</string>
+    <string name="send_now">Trimite acum</string>
+    <string name="change_time">Schimbă ora</string>
+    <string name="cancel_schedule">Anulează programarea</string>
     <string name="draft_gone">Ciorna nu mai este în Gmail.</string>
     <string name="finish_writing_first">Terminați sau închideți ce scrieți, apoi atingeți din nou Dezabonare.</string>
     <string name="a_message">Un mesaj</string>

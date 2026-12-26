@@ -138,9 +138,8 @@ suspend fun AppModel.loadStorage() {
 
 /**
  * Clears what one account keeps on this phone, as Privacy's Clear does for every account: its
- * lists and threads, snoozes and reminders kept here, what waits for the connection, its
- * blocked senders and learnt addresses. Its mail on the server, its sign-in and its settings
- * stay; its mailboxes download again as they are opened. Whether it was cleared. Disk.
+ * lists and threads, its blocked senders and learnt addresses. Its mail on the server, its
+ * sign-in, its settings, its snoozes and what waits to be sent stay; its mailboxes download again as they are opened. Whether it was cleared. Disk.
  */
 suspend fun AppModel.clearAccountMail(id: String): Boolean {
     if (id in _state.value.settings.clearingAccounts) return false
@@ -154,7 +153,6 @@ suspend fun AppModel.clearAccountMail(id: String): Boolean {
             state.copy(
                 listings = state.listings.filterKeys { it.accountId != id },
                 opened = state.opened.filterKeys { it.accountId != id },
-                snoozes = state.snoozes - id,
                 blockedSenders = state.blockedSenders - id,
                 // A chosen picture stays; the provider's comes back as the engine has it.
                 accountPictures = if (id in pictures.chosen) pictures else pictures.copy(photos = pictures.photos - id),

@@ -64,6 +64,7 @@
     <string name="quit_before_keeping">%1$s原定稍後寄出，但 Nimbra 在保存它之前就結束了。</string>
     <string name="it_is_in_drafts">它在草稿中。</string>
     <string name="it_is_kept_here">它保存在這部手機上。</string>
+    <string name="draft_held_offline">你已離線。草稿保存在這部手機上，恢復連線後會存入草稿。</string>
     <string name="back_online_may_be_sent">已恢復連線。%1$s可能已經寄出：請檢查寄件備份。</string>
     <string name="back_online_not_sent">已恢復連線。%1$s無法寄出。</string>
     <plurals name="back_online_sent">
@@ -79,6 +80,23 @@
         <item quantity="other">%d 封排程郵件可能已經寄出：再次寄出前請先檢查寄件備份。它們在草稿中。</item>
     </plurals>
     <string name="scheduled_for">已排程於 %1$s。</string>
+    <string name="scheduled_draft_opened">此郵件已排程於 %1$s 寄出。你的編輯會保留該時間；按「寄出」會立即寄出。</string>
+    <string name="rescheduled_for">已重新排程至 %1$s。</string>
+    <string name="schedule_cancelled">已取消排程。它在草稿中。</string>
+    <string name="no_longer_scheduled">已不再排程。</string>
+    <string name="being_sent_now">正在寄出。</string>
+    <string name="scheduled_gone">%1$s已不在草稿中：請查看寄件備份，確認是否已寄出。</string>
+    <string name="not_sent_stays_scheduled">%1$s未寄出。它仍保持排程，並會在排定時間再次嘗試。</string>
+    <string name="not_scheduled_as_it_is">依目前的內容，它未排定傳送。</string>
+    <string name="schedule_not_cancelled">無法取消排程。</string>
+    <string name="schedule_not_saved">無法儲存排程。</string>
+    <string name="not_scheduled">%1$s未排程。它在草稿中。</string>
+    <string name="scheduled_to">收件人：%1$s</string>
+    <string name="scheduled_to_nobody">收件人：（無收件人）</string>
+    <string name="scheduled_to_unknown">收件人：…</string>
+    <string name="send_now">立即寄出</string>
+    <string name="change_time">更改時間</string>
+    <string name="cancel_schedule">取消排程</string>
     <string name="draft_gone">該草稿已不在 Gmail 中。</string>
     <string name="finish_writing_first">請完成或關閉正在撰寫的郵件，然後再點一下「取消訂閱」。</string>
     <string name="a_message">一封郵件</string>

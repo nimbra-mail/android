@@ -8,6 +8,7 @@
     <string name="searching_gmail">Keresés a Gmailben</string>
     <string name="searching">Keresés…</string>
     <string name="no_results">Nincs találat</string>
+    <string name="search_failed_in">Nem sikerült keresni itt: %1$s</string>
     <string name="nothing_matches">Nincs találat erre: „%1$s”.</string>
     <string name="search_person_hint">Minden levél, amelyet vele váltott</string>
     <string name="search_tip_from">Valakitől</string>

@@ -9,9 +9,6 @@
     <string name="use_another_address">Başka bir adres kullan</string>
     <string name="private_by_default">Varsayılan olarak gizli. Reklam yok, izleme yok.</string>
     <string name="inbox">Gelen Kutusu</string>
-    <string name="split_primary">Birincil</string>
-    <string name="split_updates">Güncellemeler</string>
-    <string name="split_promotions">Promosyonlar</string>
     <string name="yesterday">Dün</string>
     <string name="unread">Okunmadı</string>
     <string name="unknown_sender">Bilinmeyen gönderen</string>

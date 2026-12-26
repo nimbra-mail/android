@@ -53,6 +53,7 @@ import com.riangle.nimbra.features.mailboxes.EmptyBinDialogs
 import com.riangle.nimbra.features.mailboxes.MailboxListScreen
 import com.riangle.nimbra.features.mailboxes.MailboxesActions
 import com.riangle.nimbra.features.mailboxes.MailboxesScreen
+import com.riangle.nimbra.features.scheduled.ScheduledScreen
 import com.riangle.nimbra.features.search.SearchScreen
 import com.riangle.nimbra.features.selection.SelectionActionBar
 import com.riangle.nimbra.features.selection.SelectionActionBarHeight
@@ -105,6 +106,8 @@ import kotlinx.serialization.Serializable
 @Serializable private data object MailboxesTab
 @Serializable private data object MailboxesRoute
 @Serializable private data class MailboxRoute(val accountId: String, val mailbox: String)
+/** Scheduled, of an account or (null) of every one of the Space. */
+@Serializable private data class ScheduledRoute(val accountId: String?)
 @Serializable private data class MailboxThreadRoute(val accountId: String, val threadId: String)
 @Serializable private data object MailboxesSearchRoute
 
@@ -189,7 +192,7 @@ fun MainTabs(model: AppModel, state: AppState) {
                     ThreadScreen(model, state, ThreadKey(route.accountId, route.threadId)) { nav.popBackStack() }
                 }
                 composable<InboxSearchRoute> {
-                    SearchScreen(model, state, onOpen = { nav.navigate(InboxThreadRoute(it.accountId, it.threadId)) }, onBack = { nav.popBackStack() })
+                    SearchScreen(model, state, everyAccount = state.isInboxMerged, onOpen = { nav.navigate(InboxThreadRoute(it.accountId, it.threadId)) }, onBack = { nav.popBackStack() })
                 }
             }
             navigation<MailboxesTab>(startDestination = MailboxesRoute) {
@@ -209,6 +212,7 @@ fun MainTabs(model: AppModel, state: AppState) {
                                 model.selectAccount(id)
                             },
                             open = { key -> nav.navigate(MailboxRoute(key.accountId, key.mailbox.routeId)) },
+                            openScheduled = { nav.navigate(ScheduledRoute(it)) },
                             moveAccount = { from, to -> model.moveListedAccount(from, to) },
                             setAppearance = { model.setAppearance(it) },
                             addAccount = { model.addAccount(AddAccountStart.Providers) },
@@ -247,12 +251,22 @@ fun MainTabs(model: AppModel, state: AppState) {
                         swipes = swipes,
                     )
                 }
+                composable<ScheduledRoute> { back ->
+                    ScheduledScreen(
+                        model = model,
+                        state = state,
+                        accountId = back.toRoute<ScheduledRoute>().accountId,
+                        bottomInset = bottomInset,
+                        onSearch = { nav.navigate(MailboxesSearchRoute) },
+                        onBack = { nav.popBackStack() },
+                    )
+                }
                 composable<MailboxThreadRoute> { back ->
                     val route = back.toRoute<MailboxThreadRoute>()
                     ThreadScreen(model, state, ThreadKey(route.accountId, route.threadId)) { nav.popBackStack() }
                 }
                 composable<MailboxesSearchRoute> {
-                    SearchScreen(model, state, onOpen = { nav.navigate(MailboxThreadRoute(it.accountId, it.threadId)) }, onBack = { nav.popBackStack() })
+                    SearchScreen(model, state, everyAccount = state.showsEveryAccount, onOpen = { nav.navigate(MailboxThreadRoute(it.accountId, it.threadId)) }, onBack = { nav.popBackStack() })
                 }
             }
         }

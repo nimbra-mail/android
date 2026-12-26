@@ -9,9 +9,6 @@
     <string name="use_another_address">Gebruik een ander adres</string>
     <string name="private_by_default">Standaard privé. Geen advertenties, geen tracking.</string>
     <string name="inbox">Inbox</string>
-    <string name="split_primary">Primair</string>
-    <string name="split_updates">Updates</string>
-    <string name="split_promotions">Reclame</string>
     <string name="yesterday">Gisteren</string>
     <string name="unread">Ongelezen</string>
     <string name="unknown_sender">Onbekende afzender</string>

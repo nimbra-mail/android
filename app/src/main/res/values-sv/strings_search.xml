@@ -8,6 +8,7 @@
     <string name="searching_gmail">Söker i Gmail</string>
     <string name="searching">Söker</string>
     <string name="no_results">Inga resultat</string>
+    <string name="search_failed_in">Det gick inte att söka i %1$s.</string>
     <string name="nothing_matches">Inget matchar ”%1$s”.</string>
     <string name="search_person_hint">All e-post som ni har skickat till varandra</string>
     <string name="search_tip_from">Från någon</string>

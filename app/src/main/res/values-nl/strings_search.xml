@@ -8,6 +8,7 @@
     <string name="searching_gmail">Zoeken in Gmail</string>
     <string name="searching">Zoeken</string>
     <string name="no_results">Geen resultaten</string>
+    <string name="search_failed_in">Zoeken in %1$s is niet gelukt.</string>
     <string name="nothing_matches">Niets komt overeen met “%1$s”.</string>
     <string name="search_person_hint">Alle e-mail met deze persoon</string>
     <string name="search_tip_from">Van iemand</string>

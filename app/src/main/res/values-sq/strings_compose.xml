@@ -66,6 +66,7 @@
     <string name="quit_before_keeping">%1$s do të dërgohej më vonë, dhe Nimbra u mbyll para se ta ruante.</string>
     <string name="it_is_in_drafts">Është te Skicat.</string>
     <string name="it_is_kept_here">Mbahet në këtë telefon.</string>
+    <string name="draft_held_offline">Jeni jashtë linje. Skica juaj mbahet në këtë telefon dhe do të ruhet te Skicat kur të ktheheni.</string>
     <string name="back_online_may_be_sent">Jeni sërish në linjë. %1$s mund të jetë dërguar tashmë: kontrolloni Të dërguarat.</string>
     <string name="back_online_not_sent">Jeni sërish në linjë. %1$s nuk u dërgua dot.</string>
     <plurals name="back_online_sent">
@@ -84,6 +85,23 @@
         <item quantity="other">%d mesazhe të planifikuara mund të jenë dërguar tashmë: kontrolloni Të dërguarat para se t’i dërgoni sërish. Janë te Skicat.</item>
     </plurals>
     <string name="scheduled_for">U planifikua për %1$s.</string>
+    <string name="scheduled_draft_opened">Ky mesazh është planifikuar për %1$s. Ndryshimet tuaja e ruajnë atë kohë; Dërgo e dërgon tani.</string>
+    <string name="rescheduled_for">Riplanifikuar për %1$s.</string>
+    <string name="schedule_cancelled">Planifikimi u anulua. Mesazhi është te Skicat.</string>
+    <string name="no_longer_scheduled">Nuk është më i planifikuar.</string>
+    <string name="being_sent_now">Po dërgohet tani.</string>
+    <string name="scheduled_gone">%1$s nuk është më te Skicat: kontrolloni Të dërguarat për të parë nëse u nis.</string>
+    <string name="not_sent_stays_scheduled">%1$s nuk u dërgua. Mbetet i planifikuar dhe provohet sërish në kohën e vet.</string>
+    <string name="not_scheduled_as_it_is">Siç është tani, nuk është i planifikuar.</string>
+    <string name="schedule_not_cancelled">Planifikimi nuk u anulua dot.</string>
+    <string name="schedule_not_saved">Planifikimi nuk u ruajt dot.</string>
+    <string name="not_scheduled">%1$s nuk u planifikua. Është te Skicat.</string>
+    <string name="scheduled_to">Për: %1$s</string>
+    <string name="scheduled_to_nobody">Për: (pa marrës)</string>
+    <string name="scheduled_to_unknown">Për: …</string>
+    <string name="send_now">Dërgo tani</string>
+    <string name="change_time">Ndrysho kohën</string>
+    <string name="cancel_schedule">Anulo planifikimin</string>
     <string name="draft_gone">Ajo skicë nuk është më në Gmail.</string>
     <string name="finish_writing_first">Përfundoni ose mbyllni atë që po shkruani, pastaj prekni përsëri Çabonohu.</string>
     <string name="a_message">Një mesazh</string>

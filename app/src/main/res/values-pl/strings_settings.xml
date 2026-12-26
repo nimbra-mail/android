@@ -157,8 +157,8 @@
     <string name="clear">Wyczyść</string>
     <string name="clear_footnote">Twoja poczta zostaje na serwerze i w razie potrzeby zostanie pobrana ponownie.</string>
     <string name="clear_footnote_contacts">Twoja poczta zostaje na serwerze i w razie potrzeby zostanie pobrana ponownie. To, co Nimbra przechowuje z Kontaktów, też zostanie usunięte, a Kontakty zostaną wyłączone.</string>
-    <string name="clear_message">Nimbra usuwa ze swojej pamięci na tym telefonie kopię twojej poczty. Poczta zostaje na serwerze i w razie potrzeby zostanie pobrana ponownie. Odłożone wątki i przypomnienia, zablokowani nadawcy, podpowiedzi adresów, zdjęcia profilowe i wiadomości czekające na wysłanie z tego telefonu też zostaną usunięte.</string>
-    <string name="clear_message_contacts">Nimbra usuwa ze swojej pamięci na tym telefonie kopię twojej poczty. Poczta zostaje na serwerze i w razie potrzeby zostanie pobrana ponownie. Odłożone wątki i przypomnienia, zablokowani nadawcy, podpowiedzi adresów, zdjęcia profilowe i wiadomości czekające na wysłanie z tego telefonu też zostaną usunięte. To, co Nimbra przechowuje z Kontaktów, też zostanie usunięte, a Kontakty zostaną wyłączone.</string>
+    <string name="clear_message">Nimbra usuwa ze swojej pamięci na tym telefonie kopię twojej poczty. Poczta zostaje na serwerze i w razie potrzeby zostanie pobrana ponownie. Zablokowani nadawcy, podpowiedzi adresów i zdjęcia profilowe też zostaną usunięte.</string>
+    <string name="clear_message_contacts">Nimbra usuwa ze swojej pamięci na tym telefonie kopię twojej poczty. Poczta zostaje na serwerze i w razie potrzeby zostanie pobrana ponownie. Zablokowani nadawcy, podpowiedzi adresów i zdjęcia profilowe też zostaną usunięte. To, co Nimbra przechowuje z Kontaktów, też zostanie usunięte, a Kontakty zostaną wyłączone.</string>
     <string name="contacts_header">KONTAKTY</string>
     <string name="contacts">Kontakty</string>
     <string name="contacts_detail">Podpowiada adresy, znajduje osoby w wyszukiwaniu i pokazuje ich zdjęcia na podstawie kontaktów na tym telefonie. Nic nie jest nigdzie wysyłane.</string>

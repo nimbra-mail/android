@@ -9,7 +9,6 @@ import com.riangle.nimbra.core.OutgoingFile
 import com.riangle.nimbra.core.OutgoingMessage
 import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.engine.MailError
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 // Signing and encrypting what is written (OpenPGP and S/MIME), as the Mac does. The rule all of
@@ -217,20 +216,6 @@ internal fun answerProtection(messages: List<com.riangle.nimbra.core.MailMessage
 }
 
 // What could not be saved
-
-/** A composer closed with what it could not protect is brought back, or kept until nothing else is written. */
-internal fun AppModel.keepUnsaved(composer: Composer) {
-    val refused = composer.saveRefused ?: return
-    // Turning the account off keeps it itself (`putAwayComposers`).
-    if (composer.from in _state.value.switchingAccounts) return
-    val state = _state.value
-    if (state.composer == null && !state.showsSettings) {
-        _state.update { it.copy(composer = composer) }
-        return
-    }
-    if (unsavedComposers.none { it.id == composer.id }) unsavedComposers += composer
-    _state.update { it.copy(alert = refused) }
-}
 
 /** The next message that could not be saved is shown again, once nothing else is written. */
 internal fun AppModel.showUnsaved() {

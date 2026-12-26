@@ -72,7 +72,7 @@ class MailboxesTest {
     }
 
     @Test fun sectionsFollowTheEnginesOrder() = runTest {
-        val state = started(FakeEngine(listOf(gmail)), this).state.value
+        val state = started(FakeEngine(listOf(gmail)).apply { divide("g1") }, this).state.value
         assertEquals(listOf(Mailbox.Inbox) + InboxSplit.gmail.map { it.mailbox }, state.mailboxes("g1", MailboxSection.SPLIT).map { it.mailbox })
         assertEquals(listOf(Mailbox.Starred), state.mailboxes("g1", MailboxSection.MAILBOXES).map { it.mailbox })
         assertEquals(mapOf("L1" to "Travel"), state.labelNames("g1"))

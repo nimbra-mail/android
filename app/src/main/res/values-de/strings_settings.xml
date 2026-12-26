@@ -157,8 +157,8 @@
     <string name="clear">Löschen</string>
     <string name="clear_footnote">Deine E-Mails bleiben auf dem Server und werden bei Bedarf neu geladen.</string>
     <string name="clear_footnote_contacts">Deine E-Mails bleiben auf dem Server und werden bei Bedarf neu geladen. Was Nimbra aus deinen Kontakten speichert, wird ebenfalls gelöscht, und Kontakte wird ausgeschaltet.</string>
-    <string name="clear_message">Nimbra löscht seine Kopie deiner E-Mails von diesem Smartphone. Deine E-Mails bleiben auf dem Server und werden bei Bedarf neu geladen. Zurückgestellte E-Mails und Erinnerungen, blockierte Absender, Adressvorschläge, Profilbilder und Nachrichten, die auf diesem Smartphone auf das Senden warten, werden ebenfalls gelöscht.</string>
-    <string name="clear_message_contacts">Nimbra löscht seine Kopie deiner E-Mails von diesem Smartphone. Deine E-Mails bleiben auf dem Server und werden bei Bedarf neu geladen. Zurückgestellte E-Mails und Erinnerungen, blockierte Absender, Adressvorschläge, Profilbilder und Nachrichten, die auf diesem Smartphone auf das Senden warten, werden ebenfalls gelöscht. Was Nimbra aus deinen Kontakten gespeichert hat, wird auch gelöscht, und Kontakte wird ausgeschaltet.</string>
+    <string name="clear_message">Nimbra löscht seine Kopie deiner E-Mails von diesem Smartphone. Deine E-Mails bleiben auf dem Server und werden bei Bedarf neu geladen. Blockierte Absender, Adressvorschläge und Profilbilder werden ebenfalls gelöscht.</string>
+    <string name="clear_message_contacts">Nimbra löscht seine Kopie deiner E-Mails von diesem Smartphone. Deine E-Mails bleiben auf dem Server und werden bei Bedarf neu geladen. Blockierte Absender, Adressvorschläge und Profilbilder werden ebenfalls gelöscht. Was Nimbra aus deinen Kontakten gespeichert hat, wird auch gelöscht, und Kontakte wird ausgeschaltet.</string>
     <string name="contacts_header">KONTAKTE</string>
     <string name="contacts">Kontakte</string>
     <string name="contacts_detail">Schlägt Adressen vor, findet Personen in der Suche und zeigt ihre Fotos, aus den Kontakten auf diesem Smartphone. Nichts wird irgendwohin gesendet.</string>

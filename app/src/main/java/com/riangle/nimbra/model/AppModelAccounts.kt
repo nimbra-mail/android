@@ -116,12 +116,10 @@ internal suspend fun AppModel.removeAccountNow(id: String) {
     photosAsked -= id
     putAwayAccount(id)
     device.settings.setAttachesOwnKey(id, false)
-    device.settings.chosenCategories -= id
     _state.update { state ->
         state.copy(
             accountKeys = state.accountKeys - id,
             categories = state.categories - id,
-            chosenCategories = state.chosenCategories - id,
             keysRefused = state.keysRefused - id,
             accountPictures = state.accountPictures.copy(
                 photos = state.accountPictures.photos - id,
@@ -133,6 +131,7 @@ internal suspend fun AppModel.removeAccountNow(id: String) {
     // Its notification cursor and switch go too.
     upkeep.store.forget(id)
     forgetHeldSends(id)
+    forgetHeldDrafts(id)
     forgetFirstSync(id)
     reloadAccounts()
     if (_state.value.allAccounts.isEmpty()) {
@@ -159,8 +158,14 @@ internal fun AppModel.putAwayAccount(id: String) = _state.update { state ->
         totals = state.totals - id,
         snoozes = state.snoozes - id,
         scheduledSends = state.scheduledSends - id,
+        scheduledDrafts = state.scheduledDrafts.filterKeys { it.accountId != id },
         opened = state.opened.filterKeys { it.accountId != id },
-        search = state.search.copy(results = state.search.results.filter { it.accountId != id }),
+        search = state.search.copy(
+            results = state.search.results.filter { it.accountId != id },
+            nextPages = state.search.nextPages - id,
+            failed = state.search.failed - id,
+            account = state.search.account?.takeIf { it != id },
+        ),
         lastShown = state.lastShown?.takeIf { it.accountId != id },
         selection = state.selection?.takeIf { it.key.accountId != id && !it.key.isEveryAccount },
         firstSyncing = state.firstSyncing - id,

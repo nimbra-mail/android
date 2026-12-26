@@ -157,8 +157,8 @@
     <string name="clear">消去</string>
     <string name="clear_footnote">メールはサーバーに残り、必要に応じて再ダウンロードされます。</string>
     <string name="clear_footnote_contacts">メールはサーバーに残り、必要に応じて再ダウンロードされます。Nimbraが連絡先から保存したデータも削除され、連絡先はオフになります。</string>
-    <string name="clear_message">Nimbraは、このスマートフォンに保存したメールのコピーを削除します。メールはサーバーに残り、必要に応じて再度ダウンロードされます。スヌーズとリマインダー、ブロックした送信者、アドレスの候補、プロフィール画像、このスマートフォンから送信待ちのメッセージも削除されます。</string>
-    <string name="clear_message_contacts">Nimbraは、このスマートフォンに保存したメールのコピーを削除します。メールはサーバーに残り、必要に応じて再度ダウンロードされます。スヌーズとリマインダー、ブロックした送信者、アドレスの候補、プロフィール画像、このスマートフォンから送信待ちのメッセージも削除されます。Nimbraが連絡先から保存した情報も削除され、連絡先はオフになります。</string>
+    <string name="clear_message">Nimbraは、このスマートフォンに保存したメールのコピーを削除します。メールはサーバーに残り、必要に応じて再度ダウンロードされます。ブロックした送信者、アドレスの候補、プロフィール画像も削除されます。</string>
+    <string name="clear_message_contacts">Nimbraは、このスマートフォンに保存したメールのコピーを削除します。メールはサーバーに残り、必要に応じて再度ダウンロードされます。ブロックした送信者、アドレスの候補、プロフィール画像も削除されます。Nimbraが連絡先から保存した情報も削除され、連絡先はオフになります。</string>
     <string name="contacts_header">連絡先</string>
     <string name="contacts">連絡先</string>
     <string name="contacts_detail">このスマートフォンの連絡先から、アドレスの候補を表示し、検索で人を見つけ、写真を表示します。どこにも送信されません。</string>

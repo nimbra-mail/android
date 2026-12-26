@@ -56,6 +56,69 @@ class SearchTest {
         assertEquals("mira-3", model.state.value.row(ThreadKey("i1", "mira-3"))?.id)
     }
 
+    // Every account
+
+    private fun rows(vararg ids: Pair<String, Long>, next: String? = null) = ThreadPage(ids.map { (id, at) -> row(id, seconds = at) }, next)
+
+    private fun AppModel.found() = state.value.search.results.map { "${it.accountId}/${it.id}" }
+
+    @Test fun everyAccountIsSearchedAndMergedNewestFirstEachPagingByItself() = runTest {
+        val engine = AreaEngine(FakeEngine(listOf(gmail, imap)))
+        // The same id in two accounts is two conversations.
+        engine.foundIn["g1"] = mutableMapOf(null to rows("a" to 40, "b" to 10, next = "g-2"), "g-2" to rows("b" to 10, "c" to 5))
+        engine.foundIn["i1"] = mutableMapOf(null to rows("a" to 30, next = "i-2"), "i-2" to rows("d" to 20, next = "i-3"))
+        val model = AreaEngine.model(engine, this)
+        model.searchEveryAccount(true)
+        model.find("mira")
+        assertEquals(listOf("g1/a", "i1/a", "g1/b"), model.found())
+        val key = model.state.value.search.nextPage
+        model.findMore("mira")
+        assertEquals(listOf("g1/a", "i1/a", "i1/d", "g1/b", "g1/c"), model.found())
+        assertEquals(mapOf("i1" to "i-3"), model.state.value.search.nextPages)
+        assertFalse(key == model.state.value.search.nextPage)
+
+        // Narrowed to one, then every one again.
+        model.searchOnly("i1")
+        model.find("mira")
+        assertEquals(listOf("i1/a"), model.found())
+        model.searchOnly(null)
+        assertEquals(listOf("g1", "i1"), model.state.value.searchedAccounts)
+        model.endRelatedSearch()
+        model.searchEveryAccount(false)
+        assertEquals("g1", model.state.value.searchedAccount)
+    }
+
+    @Test fun oneAccountThatFailsHidesNothingOfTheOthers() = runTest {
+        val engine = AreaEngine(FakeEngine(listOf(gmail, imap)))
+        engine.base.cached[ListingKey("g1", Mailbox.Inbox)] = listOf(row("mira-kept", seconds = 50))
+        engine.foundIn["i1"] = mutableMapOf(null to rows("a" to 30, next = "i-2"))
+        engine.unsearchable += "g1"
+        val model = AreaEngine.model(engine, this)
+        model.searchEveryAccount(true)
+        model.find("mira")
+        assertEquals(listOf("g1/mira-kept", "i1/a"), model.found())
+        assertEquals(setOf("g1"), model.state.value.search.failed)
+        assertFalse(model.state.value.search.isFinding)
+        assertNull(model.state.value.alert)
+        // A page that fails can be asked for again.
+        engine.unsearchable += "i1"
+        model.findMore("mira")
+        assertEquals(mapOf("i1" to "i-2"), model.state.value.search.nextPages)
+        assertEquals(2, model.found().size)
+        engine.unsearchable.clear()
+        model.find("mira")
+        assertTrue(model.state.value.search.failed.isEmpty())
+    }
+
+    @Test fun aRelatedSearchLooksInItsOwnAccountWhileEveryOneIsSearched() = runTest {
+        val engine = AreaEngine(FakeEngine(listOf(gmail, imap)))
+        engine.base.cached[ListingKey("g1", Mailbox.Inbox)] = listOf(row("t1"))
+        val model = AreaEngine.model(engine, this)
+        model.searchEveryAccount(true)
+        model.findRelated(RelatedMail.entries.first(), ThreadKey("g1", "t1"), "mira@example.com")
+        assertEquals(listOf("g1"), model.state.value.searchedAccounts)
+    }
+
     @Test fun oneLetterIsNotAskedOfTheServer() = runTest {
         val engine = AreaEngine(FakeEngine(listOf(imap)))
         val model = AreaEngine.model(engine, this)
@@ -144,5 +207,19 @@ class SearchTest {
     @Test fun aTipEndsAtItsColonOrWithASpace() {
         assertEquals("from:", SearchTip.From.query)
         assertEquals("is:unread ", SearchTip.Unread.query)
+    }
+
+    @Test fun theChipsPickWhereItLooksFromAnyStart() {
+        val g1 = FakeEngine.gmail
+        val g2 = g1.copy(id = "g2")
+        val one = AppState(allAccounts = listOf(g1, g2), accountId = "g1")
+        fun AppState.with(every: Boolean, account: String?) = copy(search = search.copy(everyAccount = every, account = account))
+        // From one account's inbox: its chip; another's picked; All accounts.
+        assertEquals("g1", one.with(false, null).searchedAccount)
+        assertEquals("g2", one.with(false, "g2").searchedAccount)
+        assertEquals(listOf("g1", "g2"), one.with(true, null).searchedAccounts)
+        // All accounts is the chip selected only when they all are searched.
+        assertEquals(null, one.with(true, null).searchedAccount)
+        assertEquals("g2", one.with(true, "g2").searchedAccount)
     }
 }

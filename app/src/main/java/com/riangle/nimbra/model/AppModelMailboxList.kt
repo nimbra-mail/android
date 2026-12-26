@@ -58,6 +58,7 @@ fun AppModel.showEveryAccountsMailboxes() {
 
 internal suspend fun AppModel.loadMailboxesShown(accountId: String) {
     loadSnoozes(accountId)
+    loadScheduled(accountId)
     loadMailboxes(accountId)
     refreshLabels(accountId)
     refreshCounts(accountId)

@@ -41,6 +41,7 @@ import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.Preferences
 import com.riangle.nimbra.core.ProtectionProblem
 import com.riangle.nimbra.core.RoleFolder
+import com.riangle.nimbra.core.ScheduledSend
 import com.riangle.nimbra.core.SecurityCertificate
 import com.riangle.nimbra.core.SecurityScheme
 import com.riangle.nimbra.core.SendLaterTime
@@ -131,6 +132,8 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
         failing[name]?.let { throw it }
     }
 
+    override fun scheduledSends(accountId: String): List<ScheduledSend> = emptyList()
+
     override fun accounts(): List<Account> = accountList
 
     // An account's own settings, kept as the engine keeps them
@@ -205,15 +208,18 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
             MailboxEntry(Mailbox.Label("L1"), MailboxSection.LABELS, "Travel")
     }
 
-    // Inbox categories, kept as the engine keeps them: Gmail's own until one is chosen
+    // Inbox categories, kept as the engine keeps them: off until one is chosen
 
     val categories = mutableMapOf<String, InboxCategories>()
     val senderCategories = mutableMapOf<String, InboxCategory>()
 
-    private fun categoriesOf(accountId: String): InboxCategories {
-        val gmail = accountList.firstOrNull { it.id == accountId }?.kind == AccountKind.GMAIL
-        return categories[accountId] ?: InboxCategories(if (gmail) CategoryStyle.CATEGORIES else CategoryStyle.OFF, false, false, emptyList())
+    /** The account's inbox divided in People, Notifications and Newsletters, as if chosen before. */
+    fun divide(accountId: String) {
+        categories[accountId] = InboxCategories(CategoryStyle.CATEGORIES, false, false, emptyList())
     }
+
+    private fun categoriesOf(accountId: String): InboxCategories =
+        categories[accountId] ?: InboxCategories(CategoryStyle.OFF, false, false, emptyList())
 
     override fun inboxCategories(accountId: String): InboxCategories = categoriesOf(accountId)
 

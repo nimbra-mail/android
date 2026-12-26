@@ -316,7 +316,7 @@ private class PushEngine(val base: NotifyEngine) : MailEngine by base {
 }
 
 /** Secrets in memory, never the Keystore. */
-private class MemorySecrets : SecretStore {
+internal class MemorySecrets : SecretStore {
     private val items = mutableMapOf<String, ByteArray>()
     override fun get(service: String, account: String) = items["$service/$account"] ?: throw SecretException.NotFound()
     override fun set(service: String, account: String, secret: ByteArray) {

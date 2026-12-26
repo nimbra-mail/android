@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Seřadí účty</string>
     <string name="done">Hotovo</string>
     <string name="mailbox_every_account">SCHRÁNKA · VŠECHNY ÚČTY</string>
-    <string name="split_inbox_of">ROZDĚLENÁ POŠTA · %1$s</string>
     <string name="mailbox_of">SCHRÁNKA · %1$s</string>
     <string name="labels_of">ŠTÍTKY · %1$s</string>
     <string name="folders_of">SLOŽKY · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">S hvězdičkou</string>
     <string name="mailbox_important">Důležité</string>
     <string name="mailbox_snoozed">Odložené</string>
+    <string name="mailbox_scheduled">Naplánované</string>
     <string name="mailbox_reminders">Připomenutí</string>
     <string name="mailbox_drafts">Koncepty</string>
     <string name="mailbox_sent">Odeslané</string>
@@ -40,6 +40,7 @@
     <string name="group_later">POZDĚJI</string>
     <string name="nothing_in">Ve složce %1$s nic není</string>
     <string name="empty_snoozed">Odlož vlákno a odklidíš ho na později.</string>
+    <string name="empty_scheduled">Zprávy odeslané později tu čekají, než odejdou.</string>
     <string name="empty_reminders">Odlož vlákno a zvol „Připomenout, pokud nikdo neodpoví“, ať víš, když nikdo neodpoví.</string>
     <string name="empty_mailbox">Vlákna se zobrazí tady.</string>
     <string name="row_mark_done">Označit jako hotové</string>

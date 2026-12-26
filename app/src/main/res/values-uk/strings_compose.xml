@@ -70,6 +70,7 @@
     <string name="quit_before_keeping">Лист %1$s мав бути надісланий пізніше, але Nimbra закрилася, не встигнувши його зберегти.</string>
     <string name="it_is_in_drafts">Він у чернетках.</string>
     <string name="it_is_kept_here">Він зберігається на цьому телефоні.</string>
+    <string name="draft_held_offline">Ви не в мережі. Чернетка зберігається на цьому телефоні і потрапить до чернеток, щойно з’явиться зв’язок.</string>
     <string name="back_online_may_be_sent">Знову в мережі. Лист %1$s, можливо, уже надіслано: перевірте «Надіслані».</string>
     <string name="back_online_not_sent">Знову в мережі. Не вдалося надіслати лист %1$s.</string>
     <plurals name="back_online_sent">
@@ -94,6 +95,23 @@
         <item quantity="other">%d запланованого листа, можливо, уже надіслано: перевірте «Надіслані», перш ніж надсилати знову. Листи в «Чернетках».</item>
     </plurals>
     <string name="scheduled_for">Заплановано на %1$s.</string>
+    <string name="scheduled_draft_opened">Цей лист заплановано на %1$s. Після ваших змін час не зміниться; «Надіслати» надішле його зараз.</string>
+    <string name="rescheduled_for">Перенесено на %1$s.</string>
+    <string name="schedule_cancelled">Розклад скасовано. Лист у «Чернетках».</string>
+    <string name="no_longer_scheduled">Лист більше не заплановано.</string>
+    <string name="being_sent_now">Лист уже надсилається.</string>
+    <string name="scheduled_gone">%1$s уже немає в «Чернетках»: перевірте «Надіслані», чи лист пішов.</string>
+    <string name="not_sent_stays_scheduled">%1$s не надіслано. Він залишається запланованим, і спроба повториться в призначений час.</string>
+    <string name="not_scheduled_as_it_is">У нинішньому вигляді його не заплановано.</string>
+    <string name="schedule_not_cancelled">Не вдалося скасувати розклад.</string>
+    <string name="schedule_not_saved">Не вдалося зберегти розклад.</string>
+    <string name="not_scheduled">%1$s не заплановано. Лист у «Чернетках».</string>
+    <string name="scheduled_to">Кому: %1$s</string>
+    <string name="scheduled_to_nobody">Кому: (немає одержувачів)</string>
+    <string name="scheduled_to_unknown">Кому: …</string>
+    <string name="send_now">Надіслати зараз</string>
+    <string name="change_time">Змінити час</string>
+    <string name="cancel_schedule">Скасувати розклад</string>
     <string name="draft_gone">Цієї чернетки вже немає в Gmail.</string>
     <string name="finish_writing_first">Завершіть або закрийте лист, який пишете, а потім знову торкніться «Відписатися».</string>
     <string name="a_message">Лист</string>

@@ -157,8 +157,8 @@
     <string name="clear">Wis</string>
     <string name="clear_footnote">Je e-mail blijft op de server en wordt opnieuw gedownload wanneer nodig.</string>
     <string name="clear_footnote_contacts">Je e-mail blijft op de server en wordt opnieuw gedownload wanneer nodig. Wat Nimbra uit Contacten bewaart, wordt ook verwijderd, en Contacten wordt uitgeschakeld.</string>
-    <string name="clear_message">Nimbra verwijdert zijn kopie van je e-mail van deze telefoon. Je e-mail blijft op de server en wordt opnieuw gedownload wanneer nodig. Uitgestelde gesprekken en herinneringen, geblokkeerde afzenders, adressuggesties, profielfoto’s en berichten die op deze telefoon wachten om verstuurd te worden, worden ook verwijderd.</string>
-    <string name="clear_message_contacts">Nimbra verwijdert zijn kopie van je e-mail van deze telefoon. Je e-mail blijft op de server en wordt opnieuw gedownload wanneer nodig. Uitgestelde gesprekken en herinneringen, geblokkeerde afzenders, adressuggesties, profielfoto’s en berichten die op deze telefoon wachten om verstuurd te worden, worden ook verwijderd. Wat Nimbra uit Contacten bewaart, wordt ook verwijderd, en Contacten wordt uitgeschakeld.</string>
+    <string name="clear_message">Nimbra verwijdert zijn kopie van je e-mail van deze telefoon. Je e-mail blijft op de server en wordt opnieuw gedownload wanneer nodig. Geblokkeerde afzenders, adressuggesties en profielfoto’s worden ook verwijderd.</string>
+    <string name="clear_message_contacts">Nimbra verwijdert zijn kopie van je e-mail van deze telefoon. Je e-mail blijft op de server en wordt opnieuw gedownload wanneer nodig. Geblokkeerde afzenders, adressuggesties en profielfoto’s worden ook verwijderd. Wat Nimbra uit Contacten bewaart, wordt ook verwijderd, en Contacten wordt uitgeschakeld.</string>
     <string name="contacts_header">CONTACTEN</string>
     <string name="contacts">Contacten</string>
     <string name="contacts_detail">Stelt adressen voor, vindt personen bij het zoeken en toont hun foto’s, uit de contacten op deze telefoon. Er wordt niets verstuurd.</string>

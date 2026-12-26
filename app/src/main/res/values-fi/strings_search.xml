@@ -8,6 +8,7 @@
     <string name="searching_gmail">Haetaan Gmailista</string>
     <string name="searching">Haetaan</string>
     <string name="no_results">Ei tuloksia</string>
+    <string name="search_failed_in">Haku ei onnistunut: %1$s</string>
     <string name="nothing_matches">Mikään ei vastaa hakua ”%1$s”.</string>
     <string name="search_person_hint">Kaikki viestit, joita olet vaihtanut hänen kanssaan</string>
     <string name="search_tip_from">Lähettäjältä</string>

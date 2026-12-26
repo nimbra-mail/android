@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Упорядочивает аккаунты</string>
     <string name="done">Готово</string>
     <string name="mailbox_every_account">ЯЩИК · ВСЕ АККАУНТЫ</string>
-    <string name="split_inbox_of">РАЗДЕЛЁННЫЕ ВХОДЯЩИЕ · %1$s</string>
     <string name="mailbox_of">ЯЩИК · %1$s</string>
     <string name="labels_of">ЯРЛЫКИ · %1$s</string>
     <string name="folders_of">ПАПКИ · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Помеченные</string>
     <string name="mailbox_important">Важные</string>
     <string name="mailbox_snoozed">Отложенные</string>
+    <string name="mailbox_scheduled">Запланированные</string>
     <string name="mailbox_reminders">Напоминания</string>
     <string name="mailbox_drafts">Черновики</string>
     <string name="mailbox_sent">Отправленные</string>
@@ -40,6 +40,7 @@
     <string name="group_later">ПОЗЖЕ</string>
     <string name="nothing_in">Пусто: %1$s</string>
     <string name="empty_snoozed">Отложите цепочку, чтобы убрать её до более удобного времени.</string>
+    <string name="empty_scheduled">Письма, отправленные позже, ждут здесь своего часа.</string>
     <string name="empty_reminders">Отложите цепочку и выберите «Напомнить, если нет ответа», чтобы узнать, когда никто не ответит.</string>
     <string name="empty_mailbox">Здесь появятся цепочки.</string>
     <string name="row_mark_done">Отметить готовым</string>

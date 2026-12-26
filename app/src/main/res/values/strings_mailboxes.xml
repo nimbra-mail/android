@@ -8,7 +8,6 @@
     <string name="edit_accounts_hint">Puts the accounts in order</string>
     <string name="done">Done</string>
     <string name="mailbox_every_account">MAILBOX · EVERY ACCOUNT</string>
-    <string name="split_inbox_of">SPLIT INBOX · %1$s</string>
     <string name="mailbox_of">MAILBOX · %1$s</string>
     <string name="labels_of">LABELS · %1$s</string>
     <string name="folders_of">FOLDERS · %1$s</string>
@@ -28,6 +27,7 @@
     <string name="mailbox_starred">Starred</string>
     <string name="mailbox_important">Important</string>
     <string name="mailbox_snoozed">Snoozed</string>
+    <string name="mailbox_scheduled">Scheduled</string>
     <string name="mailbox_reminders">Reminders</string>
     <string name="mailbox_drafts">Drafts</string>
     <string name="mailbox_sent">Sent</string>
@@ -49,6 +49,7 @@
     <string name="group_later">LATER</string>
     <string name="nothing_in">Nothing in %1$s</string>
     <string name="empty_snoozed">Snooze a thread to put it away until later.</string>
+    <string name="empty_scheduled">Messages you Send later wait here until they go.</string>
     <string name="empty_reminders">Snooze a thread and pick “Remind me if no reply” to be told when nobody answers.</string>
     <string name="empty_mailbox">Threads will show up here.</string>
 
@@ -66,7 +67,7 @@
         <item quantity="one">%1$s and %2$d more</item>
         <item quantity="other">%1$s and %2$d more</item>
     </plurals>
-    <!-- The inbox categories, as the Mac names them (Gmail's own keep Gmail's names until the person chooses); %1$s: the account -->
+    <!-- The inbox categories, as the Mac names them; %1$s: the account -->
     <string name="category_people">People</string>
     <string name="category_notifications">Notifications</string>
     <string name="category_newsletters">Newsletters</string>

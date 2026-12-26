@@ -9,9 +9,6 @@
     <string name="use_another_address">使用其他地址</string>
     <string name="private_by_default">默认保护隐私。没有广告，没有跟踪。</string>
     <string name="inbox">收件箱</string>
-    <string name="split_primary">主要</string>
-    <string name="split_updates">动态</string>
-    <string name="split_promotions">推广</string>
     <string name="yesterday">昨天</string>
     <string name="unread">未读</string>
     <string name="unknown_sender">未知发件人</string>

@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Sætter kontiene i rækkefølge</string>
     <string name="done">Færdig</string>
     <string name="mailbox_every_account">POSTKASSE · ALLE KONTI</string>
-    <string name="split_inbox_of">OPDELT INDBAKKE · %1$s</string>
     <string name="mailbox_of">POSTKASSE · %1$s</string>
     <string name="labels_of">ETIKETTER · %1$s</string>
     <string name="folders_of">MAPPER · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Stjernemarkeret</string>
     <string name="mailbox_important">Vigtigt</string>
     <string name="mailbox_snoozed">Udsat</string>
+    <string name="mailbox_scheduled">Planlagt</string>
     <string name="mailbox_reminders">Påmindelser</string>
     <string name="mailbox_drafts">Kladder</string>
     <string name="mailbox_sent">Sendt</string>
@@ -40,6 +40,7 @@
     <string name="group_later">SENERE</string>
     <string name="nothing_in">Intet i %1$s</string>
     <string name="empty_snoozed">Udsæt en samtale for at lægge den væk til senere.</string>
+    <string name="empty_scheduled">Beskeder, du sender senere, venter her, indtil de sendes.</string>
     <string name="empty_reminders">Udsæt en samtale, og vælg “Påmind mig, hvis intet svar” for at få besked, når ingen svarer.</string>
     <string name="empty_mailbox">Tråde vises her.</string>
     <string name="row_mark_done">Marker som færdig</string>

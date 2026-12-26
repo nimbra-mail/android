@@ -8,6 +8,7 @@
     <string name="searching_gmail">Recherche dans Gmail</string>
     <string name="searching">Recherche</string>
     <string name="no_results">Aucun résultat</string>
+    <string name="search_failed_in">Impossible de rechercher dans %1$s.</string>
     <string name="nothing_matches">Rien ne correspond à « %1$s ».</string>
     <string name="search_person_hint">Tous les messages échangés avec cette personne</string>
     <string name="search_tip_from">D’une personne</string>

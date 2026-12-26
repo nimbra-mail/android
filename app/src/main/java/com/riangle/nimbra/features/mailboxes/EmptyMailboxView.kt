@@ -1,5 +1,6 @@
 package com.riangle.nimbra.features.mailboxes
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,7 +26,19 @@ import kotlinx.coroutines.launch
  * here (Snoozed, Reminders). Read as one element.
  */
 @Composable
-fun EmptyMailboxView(mailbox: Mailbox, name: String, modifier: Modifier = Modifier) {
+fun EmptyMailboxView(mailbox: Mailbox, name: String, modifier: Modifier = Modifier) = EmptyMailboxView(
+    name,
+    when (mailbox) {
+        Mailbox.Snoozed -> R.string.empty_snoozed
+        Mailbox.Reminders -> R.string.empty_reminders
+        else -> R.string.empty_mailbox
+    },
+    modifier,
+)
+
+/** An empty list by its [name], and what will show up here ([hint]). */
+@Composable
+fun EmptyMailboxView(name: String, @StringRes hint: Int, modifier: Modifier = Modifier) {
     val colors = NimbraTheme.colors
     Column(
         modifier.fillMaxWidth().padding(horizontal = 40.dp).semantics(mergeDescendants = true) {},
@@ -33,11 +46,6 @@ fun EmptyMailboxView(mailbox: Mailbox, name: String, modifier: Modifier = Modifi
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(stringResource(R.string.nothing_in, name), style = NimbraTextStyle.Headline.style, color = colors.textPrimary, textAlign = TextAlign.Center)
-        val hint = when (mailbox) {
-            Mailbox.Snoozed -> R.string.empty_snoozed
-            Mailbox.Reminders -> R.string.empty_reminders
-            else -> R.string.empty_mailbox
-        }
         Text(stringResource(hint), style = NimbraTextStyle.Subhead.style, color = colors.textTertiary, textAlign = TextAlign.Center)
     }
 }

@@ -42,12 +42,12 @@
 Nimbra for Android is early, and matches [Nimbra for iOS](https://github.com/nimbra-mail/ios) feature for feature, on the same mail engine as the Mac app.
 
 - **Your accounts.** Gmail and Google Workspace, Outlook.com and Microsoft 365 through their own sign-in pages, and any other address with its IMAP and SMTP servers, found for you or typed in, or JMAP (Fastmail and others). Several at once, in the order you choose, with All inboxes.
-- **Split inbox.** A Gmail account's Primary, Updates and Promotions as chips, each with its unread count, and threads under Today and Earlier.
+- **Split inbox.** Any account's inbox divided into People, Notifications and Newsletters, or Important and Other, as chips with their unread counts, or left whole, and threads under Today and Earlier.
 - **Threads that read well.** Earlier messages folded into one line each, the latest in full with its attachments, and HTML mail in a locked-down view with remote images only when you allow them.
 - **One tap for the usual.** Done, Snooze, Trash, Reply and Forward float at the bottom of every thread; swipe a row for Done, Snooze or Trash, or touch and hold it for the rest.
 - **Snooze and reminders.** Later today, tomorrow, this weekend or next week, or any date and time; **Only if nobody replies** makes it a reminder, and it comes back on time.
-- **Writing.** From any account or address, recipients as chips with suggestions, the signature under what you write, a formatting bar, attachments, Undo after Send, and Send later.
-- **Search, labels and blocking.** Search any account and the people you write with, labels as a tree you can edit and nest, and a sender's mail straight to Blocked.
+- **Writing.** From any account or address, recipients as chips with suggestions, the signature under what you write, a formatting bar, attachments, Undo after Send, and Send later, with a Scheduled list of what is waiting.
+- **Search, labels and blocking.** Search every account at once or just one, and the people you write with, labels as a tree you can edit and nest, and a sender's mail straight to Blocked.
 - **Notifications and staying current.** New mail as it lands while Nimbra is open, and every 15 minutes in the background, with Done and Mark as read on each notification (after you unlock).
 - **Inbox zero.** The aurora, a falling star now and then, and a line for the day.
 - **Your language.** Nimbra speaks 25 languages, the same as on the Mac, and follows your phone's language or the one you pick for it in Settings.

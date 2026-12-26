@@ -12,6 +12,7 @@ fun Words.text(): String = when (this) {
     is Words.Resource -> stringResource(id, *args.toTypedArray())
     is Words.Verbatim -> text
     is Words.Counted -> pluralStringResource(id, list.size, Words.joined(list, LocalConfiguration.current.locales[0]))
+    is Words.At -> stringResource(id, Words.time(atMs))
     is Words.Because -> stringResource(id, why.text())
     is Words.Listing -> stringResource(id, *(args + Words.joined(list, LocalConfiguration.current.locales[0])).toTypedArray())
 }

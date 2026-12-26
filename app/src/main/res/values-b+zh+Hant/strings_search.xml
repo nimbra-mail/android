@@ -8,6 +8,7 @@
     <string name="searching_gmail">正在搜尋 Gmail</string>
     <string name="searching">正在搜尋</string>
     <string name="no_results">沒有結果</string>
+    <string name="search_failed_in">無法搜尋 %1$s。</string>
     <string name="nothing_matches">沒有符合「%1$s」的項目。</string>
     <string name="search_person_hint">與此人往來的所有郵件</string>
     <string name="search_tip_from">來自某人</string>

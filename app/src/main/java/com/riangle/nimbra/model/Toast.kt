@@ -92,8 +92,31 @@ data class Toast(
          * not sent again by themselves and are in Drafts. One is [MaybeSent], by its subject.
          */
         data class ScheduledMaybeSent(val count: Int) : What
+        /** Send later whose draft is not there any more: sent from elsewhere, or deleted. Which is not known, so it is never said to be sent. */
+        data class ScheduledGone(val subject: String) : What
+        /** What became of several, not all the same, said in one toast: a second would take the first's place. */
+        data class ScheduledOutcomes(val parts: List<What>) : What
         /** Send later took it, for [atMs]. */
         data class Scheduled(val atMs: Long) : What
+        /** A scheduled message goes at [atMs] now. */
+        data class Rescheduled(val atMs: Long) : What
+        /** Taken off Send later: it is in Drafts. */
+        data object ScheduleCancelled : What
+        /** It had left Send later meanwhile. */
+        data object NoLongerScheduled : What
+        /** It is on its way: too late to change it. */
+        data object BeingSent : What
+        /** Send now could not send it: it stays scheduled. */
+        data class StaysScheduled(val subject: String) : What
+        /** Offline, a new time could not be saved. */
+        data object ScheduleNotSaved : What
+        /** Changed so that it cannot go by itself (no one to send it to, say): it is only in Drafts. */
+        data class NotScheduled(val subject: String) : What
+        /**
+         * A closed message that could not be saved to Drafts is kept until it can be: offline, or
+         * for [why]; [kept] on the phone, so quitting cannot lose it.
+         */
+        data class DraftHeld(val why: Words?, val kept: Boolean) : What
         /** A draft opened from Drafts is no longer there. */
         data object DraftGone : What
         /** Unsubscribe by mail while a message is being written. */

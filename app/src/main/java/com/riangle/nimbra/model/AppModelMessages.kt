@@ -259,7 +259,7 @@ internal suspend fun AppModel.rowsChanged() {
     left.clear()
     preparing?.cancel()
     readingAhead?.cancel()
-    _state.update { it.copy(listings = emptyMap(), selection = null, search = it.search.copy(results = emptyList(), nextPage = null)) }
+    _state.update { it.copy(listings = emptyMap(), selection = null, search = it.search.copy(results = emptyList(), nextPages = emptyMap())) }
     if (_state.value.phase != Phase.SignedIn) return
     loadInbox()
     val state = _state.value

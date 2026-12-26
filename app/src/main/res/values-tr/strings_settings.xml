@@ -157,8 +157,8 @@
     <string name="clear">Temizle</string>
     <string name="clear_footnote">Postalarınız sunucuda kalır ve gerektikçe yeniden indirilir.</string>
     <string name="clear_footnote_contacts">Postalarınız sunucuda kalır ve gerektikçe yeniden indirilir. Nimbra’nın Kişiler’den tuttukları da silinir ve Kişiler kapatılır.</string>
-    <string name="clear_message">Nimbra, postanızın bu telefondaki kopyasını siler. Postanız sunucuda kalır ve gerektiğinde yeniden indirilir. Ertelemeler ve anımsatıcılar, engellenen gönderenler, adres önerileri, profil resimleri ve bu telefondan gönderilmeyi bekleyen iletiler de silinir.</string>
-    <string name="clear_message_contacts">Nimbra, postanızın bu telefondaki kopyasını siler. Postanız sunucuda kalır ve gerektiğinde yeniden indirilir. Ertelemeler ve anımsatıcılar, engellenen gönderenler, adres önerileri, profil resimleri ve bu telefondan gönderilmeyi bekleyen iletiler de silinir. Nimbra’nın Kişiler’den sakladıkları da silinir ve Kişiler kapatılır.</string>
+    <string name="clear_message">Nimbra, postanızın bu telefondaki kopyasını siler. Postanız sunucuda kalır ve gerektiğinde yeniden indirilir. Engellenen gönderenler, adres önerileri ve profil resimleri de silinir.</string>
+    <string name="clear_message_contacts">Nimbra, postanızın bu telefondaki kopyasını siler. Postanız sunucuda kalır ve gerektiğinde yeniden indirilir. Engellenen gönderenler, adres önerileri ve profil resimleri de silinir. Nimbra’nın Kişiler’den sakladıkları da silinir ve Kişiler kapatılır.</string>
     <string name="contacts_header">KİŞİLER</string>
     <string name="contacts">Kişiler</string>
     <string name="contacts_detail">Bu telefondaki kişilerden adres önerir, aramada kişileri bulur ve fotoğraflarını gösterir. Hiçbir şey hiçbir yere gönderilmez.</string>

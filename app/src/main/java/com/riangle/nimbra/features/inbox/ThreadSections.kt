@@ -139,7 +139,7 @@ fun LazyListScope.threadSections(
  * of the same name for (Snooze…).
  */
 @Composable
-private fun rowActions(items: List<RowMenuItem>, swipes: List<SwipeAction>): List<CustomAccessibilityAction> {
+internal fun rowActions(items: List<RowMenuItem>, swipes: List<SwipeAction>): List<CustomAccessibilityAction> {
     val menu = items.map { item ->
         CustomAccessibilityAction(item.words()) {
             item.run()
@@ -156,7 +156,7 @@ private fun rowActions(items: List<RowMenuItem>, swipes: List<SwipeAction>): Lis
 }
 
 @Composable
-private fun SectionHeaderRow(@StringRes title: Int) {
+internal fun SectionHeaderRow(@StringRes title: Int) {
     SectionHeader(stringResource(title), Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 6.dp))
 }
 

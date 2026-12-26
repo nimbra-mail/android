@@ -8,6 +8,7 @@
     <string name="searching_gmail">Po kërkohet në Gmail</string>
     <string name="searching">Po kërkohet</string>
     <string name="no_results">Asnjë rezultat</string>
+    <string name="search_failed_in">Nuk u kërkua dot te %1$s.</string>
     <string name="nothing_matches">Asgjë nuk përputhet me “%1$s”.</string>
     <string name="search_person_hint">Gjithë posta e shkëmbyer me këtë person</string>
     <string name="search_tip_from">Nga dikush</string>

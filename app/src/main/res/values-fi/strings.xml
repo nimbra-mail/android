@@ -9,9 +9,6 @@
     <string name="use_another_address">Käytä toista osoitetta</string>
     <string name="private_by_default">Yksityinen oletuksena. Ei mainoksia, ei seurantaa.</string>
     <string name="inbox">Saapuneet</string>
-    <string name="split_primary">Ensisijainen</string>
-    <string name="split_updates">Päivitykset</string>
-    <string name="split_promotions">Tarjoukset</string>
     <string name="yesterday">Eilen</string>
     <string name="unread">Lukemattomat</string>
     <string name="unknown_sender">Tuntematon lähettäjä</string>

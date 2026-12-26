@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Järjestää tilit</string>
     <string name="done">Valmis</string>
     <string name="mailbox_every_account">POSTILAATIKKO · KAIKKI TILIT</string>
-    <string name="split_inbox_of">JAETUT SAAPUNEET · %1$s</string>
     <string name="mailbox_of">POSTILAATIKKO · %1$s</string>
     <string name="labels_of">TUNNISTEET · %1$s</string>
     <string name="folders_of">KANSIOT · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Tähdelliset</string>
     <string name="mailbox_important">Tärkeät</string>
     <string name="mailbox_snoozed">Torkutetut</string>
+    <string name="mailbox_scheduled">Ajastetut</string>
     <string name="mailbox_reminders">Muistutukset</string>
     <string name="mailbox_drafts">Luonnokset</string>
     <string name="mailbox_sent">Lähetetyt</string>
@@ -40,6 +40,7 @@
     <string name="group_later">MYÖHEMMIN</string>
     <string name="nothing_in">%1$s on tyhjä</string>
     <string name="empty_snoozed">Torkuta keskustelu siirtääksesi sen syrjään myöhemmäksi.</string>
+    <string name="empty_scheduled">Myöhemmin lähetettävät viestit odottavat täällä lähtöään.</string>
     <string name="empty_reminders">Torkuta keskustelu ja valitse ”Muistuta, jos ei vastausta”, niin saat tiedon, kun kukaan ei vastaa.</string>
     <string name="empty_mailbox">Ketjut näkyvät täällä.</string>
     <string name="row_mark_done">Merkitse valmiiksi</string>

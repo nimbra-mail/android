@@ -8,6 +8,7 @@
     <string name="searching_gmail">Αναζήτηση στο Gmail</string>
     <string name="searching">Αναζήτηση</string>
     <string name="no_results">Κανένα αποτέλεσμα</string>
+    <string name="search_failed_in">Δεν ήταν δυνατή η αναζήτηση στο %1$s.</string>
     <string name="nothing_matches">Τίποτα δεν ταιριάζει με «%1$s».</string>
     <string name="search_person_hint">Όλα τα μηνύματα που έχετε ανταλλάξει μαζί του</string>
     <string name="search_tip_from">Από κάποιον</string>

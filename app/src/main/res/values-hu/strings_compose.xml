@@ -66,6 +66,7 @@
     <string name="quit_before_keeping">Később kellett volna elküldeni, de a Nimbra kilépett, mielőtt megőrizte volna: %1$s.</string>
     <string name="it_is_in_drafts">A Piszkozatok között van.</string>
     <string name="it_is_kept_here">Ezen a telefonon van tárolva.</string>
+    <string name="draft_held_offline">Nincs kapcsolat. A piszkozat ezen a telefonon van tárolva, és a Piszkozatok közé mentjük, amint újra online lesz.</string>
     <string name="back_online_may_be_sent">Újra online. Lehet, hogy ez már elküldésre került: %1$s. Nézze meg az Elküldött mappát.</string>
     <string name="back_online_not_sent">Újra online. Nem sikerült elküldeni: %1$s.</string>
     <plurals name="back_online_sent">
@@ -84,6 +85,23 @@
         <item quantity="other">Lehet, hogy %d ütemezett üzenet már elment. Újraküldés előtt nézze meg az Elküldött mappát. A Piszkozatokban vannak.</item>
     </plurals>
     <string name="scheduled_for">Ütemezve: %1$s.</string>
+    <string name="scheduled_draft_opened">Ez az üzenet erre van ütemezve: %1$s. A módosítások megtartják ezt az időpontot; a Küldés most elküldi.</string>
+    <string name="rescheduled_for">Átütemezve: %1$s.</string>
+    <string name="schedule_cancelled">Ütemezés visszavonva. A Piszkozatokban van.</string>
+    <string name="no_longer_scheduled">Már nincs ütemezve.</string>
+    <string name="being_sent_now">Éppen most megy el.</string>
+    <string name="scheduled_gone">Már nincs a Piszkozatokban: %1$s. Az Elküldött mappában nézze meg, hogy elment-e.</string>
+    <string name="not_sent_stays_scheduled">Nincs elküldve: %1$s. Ütemezve marad, és a megadott időpontban újra megpróbáljuk.</string>
+    <string name="not_scheduled_as_it_is">Jelenlegi formájában nincs ütemezve.</string>
+    <string name="schedule_not_cancelled">Az ütemezést nem sikerült visszavonni.</string>
+    <string name="schedule_not_saved">Az ütemezést nem sikerült menteni.</string>
+    <string name="not_scheduled">Nincs ütemezve: %1$s. A Piszkozatokban van.</string>
+    <string name="scheduled_to">Címzett: %1$s</string>
+    <string name="scheduled_to_nobody">Címzett: (nincs címzett)</string>
+    <string name="scheduled_to_unknown">Címzett: …</string>
+    <string name="send_now">Küldés most</string>
+    <string name="change_time">Időpont módosítása</string>
+    <string name="cancel_schedule">Ütemezés visszavonása</string>
     <string name="draft_gone">Ez a piszkozat már nincs a Gmailben.</string>
     <string name="finish_writing_first">Fejezze be vagy zárja be, amit éppen ír, majd koppintson újra a Leiratkozásra.</string>
     <string name="a_message">Egy üzenet</string>

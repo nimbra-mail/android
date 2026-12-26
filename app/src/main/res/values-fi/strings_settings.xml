@@ -157,8 +157,8 @@
     <string name="clear">Tyhjennä</string>
     <string name="clear_footnote">Viestisi pysyvät palvelimella ja ladataan uudelleen tarpeen mukaan.</string>
     <string name="clear_footnote_contacts">Viestisi pysyvät palvelimella ja ladataan uudelleen tarpeen mukaan. Myös se, mitä Nimbra säilyttää Yhteystiedoista, poistetaan, ja Yhteystiedot laitetaan pois käytöstä.</string>
-    <string name="clear_message">Nimbra poistaa tästä puhelimesta oman kopionsa sähköposteistasi. Viestisi pysyvät palvelimella ja ladataan uudelleen tarvittaessa. Myös torkutukset ja muistutukset, estetyt lähettäjät, osoite-ehdotukset, profiilikuvat ja tästä puhelimesta lähtöä odottavat viestit poistetaan.</string>
-    <string name="clear_message_contacts">Nimbra poistaa tästä puhelimesta oman kopionsa sähköposteistasi. Viestisi pysyvät palvelimella ja ladataan uudelleen tarvittaessa. Myös torkutukset ja muistutukset, estetyt lähettäjät, osoite-ehdotukset, profiilikuvat ja tästä puhelimesta lähtöä odottavat viestit poistetaan. Myös se, mitä Nimbra säilyttää Yhteystiedoista, poistetaan, ja Yhteystiedot laitetaan pois käytöstä.</string>
+    <string name="clear_message">Nimbra poistaa tästä puhelimesta oman kopionsa sähköposteistasi. Viestisi pysyvät palvelimella ja ladataan uudelleen tarvittaessa. Myös estetyt lähettäjät, osoite-ehdotukset ja profiilikuvat poistetaan.</string>
+    <string name="clear_message_contacts">Nimbra poistaa tästä puhelimesta oman kopionsa sähköposteistasi. Viestisi pysyvät palvelimella ja ladataan uudelleen tarvittaessa. Myös estetyt lähettäjät, osoite-ehdotukset ja profiilikuvat poistetaan. Myös se, mitä Nimbra säilyttää Yhteystiedoista, poistetaan, ja Yhteystiedot laitetaan pois käytöstä.</string>
     <string name="contacts_header">YHTEYSTIEDOT</string>
     <string name="contacts">Yhteystiedot</string>
     <string name="contacts_detail">Ehdottaa osoitteita, löytää ihmisiä haussa ja näyttää heidän kuvansa tämän puhelimen yhteystiedoista. Mitään ei lähetetä minnekään.</string>

@@ -14,9 +14,6 @@
 
     <!-- 02 · Inbox -->
     <string name="inbox">Inbox</string>
-    <string name="split_primary">Primary</string>
-    <string name="split_updates">Updates</string>
-    <string name="split_promotions">Promotions</string>
     <string name="yesterday">Yesterday</string>
     <string name="unread">Unread</string>
     <string name="unknown_sender">Unknown sender</string>

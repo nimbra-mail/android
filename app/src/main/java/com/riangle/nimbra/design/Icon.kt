@@ -32,6 +32,7 @@ enum class NimbraIcon(@DrawableRes val drawable: Int) {
     Clip(R.drawable.ic_clip),
     Clipboard(R.drawable.ic_clipboard),
     Clock(R.drawable.ic_clock),
+    ClockArrowUp(R.drawable.ic_clock_arrow_up),
     Code(R.drawable.ic_code),
     Compose(R.drawable.ic_compose),
     Copy(R.drawable.ic_copy),

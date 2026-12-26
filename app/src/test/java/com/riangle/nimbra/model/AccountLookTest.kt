@@ -9,6 +9,7 @@ import com.riangle.nimbra.core.Label
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.design.engineColor
 import com.riangle.nimbra.design.tint
 import com.riangle.nimbra.engine.MailEngine
@@ -256,7 +257,11 @@ class AccountLookTest {
         model.loadStorage()
         assertEquals(mapOf("g1" to 48_300_000uL, "i1" to 1_200_000uL), model.state.value.settings.accountStorage)
 
+        val snoozes = mapOf("g1" to listOf(SnoozedThread("s1", "g1", 1, true, "Lunch", "Ana", "")))
+        model._state.value = model.state.value.copy(snoozes = snoozes, waitingMessages = mapOf("g1" to 2))
         assertTrue(model.clearAccountMail("g1"))
+        assertEquals("no server has these", snoozes, model.state.value.snoozes)
+        assertEquals(mapOf("g1" to 2), model.state.value.waitingMessages)
         assertTrue("clearAccountMail g1" in engine.base.calls)
         assertEquals(0uL, model.state.value.settings.accountStorage["g1"])
         // The other account keeps its own.

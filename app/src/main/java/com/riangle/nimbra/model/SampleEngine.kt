@@ -359,8 +359,8 @@ class SampleEngine(
 
     // Mailboxes
 
-    /** How each account's inbox is divided; Gmail's own categories until changed. */
-    private val categories = mutableMapOf<String, InboxCategories>()
+    /** How each account's inbox is divided: off until chosen, as the sample Gmail account has. */
+    private val categories = mutableMapOf(SampleData.work.id to InboxCategories(CategoryStyle.CATEGORIES, false, false, emptyList()))
     private val senderCategories = mutableMapOf<Pair<String, String>, InboxCategory>()
     private val messages = SampleMessages()
 
@@ -372,7 +372,7 @@ class SampleEngine(
 
     override fun inboxCategories(accountId: String): InboxCategories = synchronized(lock) {
         val gmail = account(accountId).kind == AccountKind.GMAIL
-        val kept = categories[accountId] ?: InboxCategories(if (gmail) CategoryStyle.CATEGORIES else CategoryStyle.OFF, false, false, emptyList())
+        val kept = categories[accountId] ?: InboxCategories(CategoryStyle.OFF, false, false, emptyList())
         val choices = when {
             gmail && !kept.sortOnGmail -> emptyList()
             kept.style == CategoryStyle.CATEGORIES -> listOf(InboxCategory.PEOPLE, InboxCategory.FORUMS, InboxCategory.NEWSLETTERS)
@@ -1054,7 +1054,11 @@ class SampleEngine(
     override fun scheduleSend(accountId: String, message: OutgoingMessage, draftId: String?, atMs: Long): ScheduledSend {
         val id = saveDraft(accountId, draftId, message).id
         val item = ScheduledSend(id, atMs, message.subject)
-        synchronized(lock) { scheduled.getOrPut(accountId) { mutableListOf() } += item }
+        synchronized(lock) {
+            val list = scheduled.getOrPut(accountId) { mutableListOf() }
+            list.removeAll { it.draftId == id }
+            list += item
+        }
         return item
     }
 

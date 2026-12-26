@@ -157,8 +157,8 @@
     <string name="clear">Effacer</string>
     <string name="clear_footnote">Vos messages restent sur le serveur et sont téléchargés à nouveau au besoin.</string>
     <string name="clear_footnote_contacts">Votre courrier reste sur le serveur et se télécharge de nouveau au besoin. Ce que Nimbra conserve de Contacts est aussi supprimé, et Contacts est désactivé.</string>
-    <string name="clear_message">Nimbra supprime sa copie de votre courrier de ce téléphone. Votre courrier reste sur le serveur et se télécharge de nouveau au besoin. Les reports et rappels, les expéditeurs bloqués, les suggestions d’adresses, les photos de profil et les messages en attente d’envoi depuis ce téléphone sont aussi supprimés.</string>
-    <string name="clear_message_contacts">Nimbra supprime sa copie de votre courrier de ce téléphone. Votre courrier reste sur le serveur et se télécharge de nouveau au besoin. Les reports et rappels, les expéditeurs bloqués, les suggestions d’adresses, les photos de profil et les messages en attente d’envoi depuis ce téléphone sont aussi supprimés. Ce que Nimbra conserve de Contacts est aussi supprimé, et Contacts est désactivé.</string>
+    <string name="clear_message">Nimbra supprime sa copie de votre courrier de ce téléphone. Votre courrier reste sur le serveur et se télécharge de nouveau au besoin. Les expéditeurs bloqués, les suggestions d’adresses et les photos de profil sont aussi supprimés.</string>
+    <string name="clear_message_contacts">Nimbra supprime sa copie de votre courrier de ce téléphone. Votre courrier reste sur le serveur et se télécharge de nouveau au besoin. Les expéditeurs bloqués, les suggestions d’adresses et les photos de profil sont aussi supprimés. Ce que Nimbra conserve de Contacts est aussi supprimé, et Contacts est désactivé.</string>
     <string name="contacts_header">CONTACTS</string>
     <string name="contacts">Contacts</string>
     <string name="contacts_detail">Suggère des adresses, trouve des personnes dans la recherche et affiche leurs photos, à partir des contacts de ce téléphone. Rien n’est envoyé nulle part.</string>

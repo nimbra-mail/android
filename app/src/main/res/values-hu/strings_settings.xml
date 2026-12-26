@@ -157,8 +157,8 @@
     <string name="clear">Törlés</string>
     <string name="clear_footnote">A levelei a szerveren maradnak, és szükség szerint újra letöltődnek.</string>
     <string name="clear_footnote_contacts">A levelei a szerveren maradnak, és szükség szerint újra letöltődnek. Amit a Nimbra a Névjegyekből tárol, az is törlődik, és a Névjegyek kikapcsol.</string>
-    <string name="clear_message">A Nimbra törli a levelei másolatát erről a telefonról. A levelei a szerveren maradnak, és szükség szerint újra letöltődnek. A halasztások és emlékeztetők, a letiltott feladók, a címjavaslatok, a profilképek és az erről a telefonról küldésre váró üzenetek is törlődnek.</string>
-    <string name="clear_message_contacts">A Nimbra törli a levelei másolatát erről a telefonról. A levelei a szerveren maradnak, és szükség szerint újra letöltődnek. A halasztások és emlékeztetők, a letiltott feladók, a címjavaslatok, a profilképek és az erről a telefonról küldésre váró üzenetek is törlődnek. Amit a Nimbra a Névjegyekből tárol, az is törlődik, és a Névjegyek kikapcsol.</string>
+    <string name="clear_message">A Nimbra törli a levelei másolatát erről a telefonról. A levelei a szerveren maradnak, és szükség szerint újra letöltődnek. A letiltott feladók, a címjavaslatok és a profilképek is törlődnek.</string>
+    <string name="clear_message_contacts">A Nimbra törli a levelei másolatát erről a telefonról. A levelei a szerveren maradnak, és szükség szerint újra letöltődnek. A letiltott feladók, a címjavaslatok és a profilképek is törlődnek. Amit a Nimbra a Névjegyekből tárol, az is törlődik, és a Névjegyek kikapcsol.</string>
     <string name="contacts_header">NÉVJEGYEK</string>
     <string name="contacts">Névjegyek</string>
     <string name="contacts_detail">Címeket javasol, személyeket keres és megjeleníti a fotóikat a telefon névjegyei alapján. Semmi sem kerül elküldésre.</string>

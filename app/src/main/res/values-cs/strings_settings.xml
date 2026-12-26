@@ -157,8 +157,8 @@
     <string name="clear">Vymazat</string>
     <string name="clear_footnote">Tvá pošta zůstane na serveru a podle potřeby se stáhne znovu.</string>
     <string name="clear_footnote_contacts">Tvá pošta zůstane na serveru a podle potřeby se stáhne znovu. Smaže se i to, co si Nimbra uložila z Kontaktů, a Kontakty se vypnou.</string>
-    <string name="clear_message">Nimbra smaže svou kopii tvé pošty z tohoto telefonu. Tvá pošta zůstane na serveru a podle potřeby se stáhne znovu. Smažou se i odložení a připomenutí, blokovaní odesílatelé, návrhy adres, profilové obrázky a zprávy čekající na odeslání z tohoto telefonu.</string>
-    <string name="clear_message_contacts">Nimbra smaže svou kopii tvé pošty z tohoto telefonu. Tvá pošta zůstane na serveru a podle potřeby se stáhne znovu. Smažou se i odložení a připomenutí, blokovaní odesílatelé, návrhy adres, profilové obrázky a zprávy čekající na odeslání z tohoto telefonu. Smaže se i to, co si Nimbra uložila z Kontaktů, a Kontakty se vypnou.</string>
+    <string name="clear_message">Nimbra smaže svou kopii tvé pošty z tohoto telefonu. Tvá pošta zůstane na serveru a podle potřeby se stáhne znovu. Smažou se i blokovaní odesílatelé, návrhy adres a profilové obrázky.</string>
+    <string name="clear_message_contacts">Nimbra smaže svou kopii tvé pošty z tohoto telefonu. Tvá pošta zůstane na serveru a podle potřeby se stáhne znovu. Smažou se i blokovaní odesílatelé, návrhy adres a profilové obrázky. Smaže se i to, co si Nimbra uložila z Kontaktů, a Kontakty se vypnou.</string>
     <string name="contacts_header">KONTAKTY</string>
     <string name="contacts">Kontakty</string>
     <string name="contacts_detail">Navrhuje adresy, najde lidi při hledání a zobrazí jejich fotky z kontaktů v tomto telefonu. Nic se nikam neodesílá.</string>

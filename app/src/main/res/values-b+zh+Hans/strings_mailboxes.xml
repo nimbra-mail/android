@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">排列账户顺序</string>
     <string name="done">完成</string>
     <string name="mailbox_every_account">邮箱 · 所有账户</string>
-    <string name="split_inbox_of">分类收件箱 · %1$s</string>
     <string name="mailbox_of">邮箱 · %1$s</string>
     <string name="labels_of">标签 · %1$s</string>
     <string name="folders_of">文件夹 · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">已加星标</string>
     <string name="mailbox_important">重要</string>
     <string name="mailbox_snoozed">已延后</string>
+    <string name="mailbox_scheduled">已安排</string>
     <string name="mailbox_reminders">提醒</string>
     <string name="mailbox_drafts">草稿</string>
     <string name="mailbox_sent">已发送</string>
@@ -40,6 +40,7 @@
     <string name="group_later">以后</string>
     <string name="nothing_in">%1$s中没有内容</string>
     <string name="empty_snoozed">延后对话，把它暂时放到一边。</string>
+    <string name="empty_scheduled">你选择“稍后发送”的邮件会在这里等待发送。</string>
     <string name="empty_reminders">延后对话并选择“无回复时提醒我”，即可在无人回复时收到提醒。</string>
     <string name="empty_mailbox">对话会显示在这里。</string>
     <string name="row_mark_done">标记为完成</string>

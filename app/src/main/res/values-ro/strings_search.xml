@@ -8,6 +8,7 @@
     <string name="searching_gmail">Se caută în Gmail</string>
     <string name="searching">Se caută</string>
     <string name="no_results">Niciun rezultat</string>
+    <string name="search_failed_in">Nu s-a putut căuta în %1$s.</string>
     <string name="nothing_matches">Nimic nu corespunde cu „%1$s”.</string>
     <string name="search_person_hint">Toate e-mailurile schimbate cu această persoană</string>
     <string name="search_tip_from">De la cineva</string>

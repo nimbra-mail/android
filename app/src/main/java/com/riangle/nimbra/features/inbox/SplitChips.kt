@@ -18,14 +18,12 @@ import com.riangle.nimbra.design.ChipLabel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.InboxSplit
 import com.riangle.nimbra.model.inboxSplits
-import com.riangle.nimbra.model.namesAsGmail
 import com.riangle.nimbra.model.shownSplit
 
 /** The inbox's chips: Inbox (all of it) first, then its categories with their unread counts. */
 @Composable
 fun SplitChips(state: AppState, onSplit: (InboxSplit?) -> Unit, modifier: Modifier = Modifier) {
     val chips = listOf<InboxSplit?>(null) + state.inboxSplits
-    val asGmail = state.namesAsGmail(state.accountId.takeUnless { state.isInboxMerged })
     LazyRow(
         contentPadding = PaddingValues(horizontal = 20.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -34,7 +32,7 @@ fun SplitChips(state: AppState, onSplit: (InboxSplit?) -> Unit, modifier: Modifi
         items(chips) { category ->
             val isSelected = category == state.shownSplit
             ChipLabel(
-                title = stringResource(category.title(asGmail)),
+                title = stringResource(category.title),
                 isSelected = isSelected,
                 count = state.unreadCount(category),
                 modifier = Modifier
@@ -45,13 +43,14 @@ fun SplitChips(state: AppState, onSplit: (InboxSplit?) -> Unit, modifier: Modifi
     }
 }
 
-/** The whole Inbox (null) or a category's name; [asGmail]: as Gmail names its own ([namesAsGmail]). */
-@StringRes
-fun InboxSplit?.title(asGmail: Boolean): Int = when (this) {
-    null -> R.string.inbox
-    InboxSplit.IMPORTANT -> R.string.mailbox_important
-    InboxSplit.PRIMARY -> if (asGmail) R.string.split_primary else R.string.category_people
-    InboxSplit.UPDATES -> if (asGmail) R.string.split_updates else R.string.category_notifications
-    InboxSplit.PROMOTIONS -> if (asGmail) R.string.split_promotions else R.string.category_newsletters
-    InboxSplit.OTHER -> R.string.category_other
-}
+/** The whole Inbox (null) or a category's name, as the Mac has it. */
+@get:StringRes
+val InboxSplit?.title: Int
+    get() = when (this) {
+        null -> R.string.inbox
+        InboxSplit.IMPORTANT -> R.string.mailbox_important
+        InboxSplit.PRIMARY -> R.string.category_people
+        InboxSplit.UPDATES -> R.string.category_notifications
+        InboxSplit.PROMOTIONS -> R.string.category_newsletters
+        InboxSplit.OTHER -> R.string.category_other
+    }

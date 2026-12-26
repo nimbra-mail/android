@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">アカウントを並べ替えます</string>
     <string name="done">完了</string>
     <string name="mailbox_every_account">メールボックス · すべてのアカウント</string>
-    <string name="split_inbox_of">分割受信ボックス · %1$s</string>
     <string name="mailbox_of">メールボックス · %1$s</string>
     <string name="labels_of">ラベル · %1$s</string>
     <string name="folders_of">フォルダ · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">スター付き</string>
     <string name="mailbox_important">重要</string>
     <string name="mailbox_snoozed">スヌーズ中</string>
+    <string name="mailbox_scheduled">送信予定</string>
     <string name="mailbox_reminders">リマインダー</string>
     <string name="mailbox_drafts">下書き</string>
     <string name="mailbox_sent">送信済み</string>
@@ -40,6 +40,7 @@
     <string name="group_later">それ以降</string>
     <string name="nothing_in">%1$sには何もありません</string>
     <string name="empty_snoozed">スレッドをスヌーズすると、後まで片付けておけます。</string>
+    <string name="empty_scheduled">「あとで送信」にしたメッセージは、送信されるまでここで待機します。</string>
     <string name="empty_reminders">スレッドをスヌーズして「返信がなければリマインド」を選ぶと、誰も返信しないときに知らせます。</string>
     <string name="empty_mailbox">スレッドはここに表示されます。</string>
     <string name="row_mark_done">完了にする</string>

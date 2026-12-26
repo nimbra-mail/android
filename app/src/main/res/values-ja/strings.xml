@@ -9,9 +9,6 @@
     <string name="use_another_address">別のアドレスを使う</string>
     <string name="private_by_default">最初からプライベート。広告もトラッキングもありません。</string>
     <string name="inbox">受信ボックス</string>
-    <string name="split_primary">メイン</string>
-    <string name="split_updates">新着</string>
-    <string name="split_promotions">プロモーション</string>
     <string name="yesterday">昨日</string>
     <string name="unread">未読</string>
     <string name="unknown_sender">不明な送信者</string>

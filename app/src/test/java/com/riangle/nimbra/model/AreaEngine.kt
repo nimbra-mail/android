@@ -26,6 +26,10 @@ class AreaEngine(val base: FakeEngine) : MailEngine by base {
     var people = listOf<FoundPerson>()
     /** The server's search pages, by the page asked for (null: the first). */
     val found = mutableMapOf<String?, ThreadPage>()
+    /** An account's own pages, in place of [found]. */
+    val foundIn = mutableMapOf<String, MutableMap<String?, ThreadPage>>()
+    /** Accounts whose server cannot be searched. */
+    val unsearchable = mutableSetOf<String>()
     /** Calls that throw once, by name. */
     private val failing = mutableMapOf<String, NimbraException>()
 
@@ -84,7 +88,8 @@ class AreaEngine(val base: FakeEngine) : MailEngine by base {
 
     override fun search(accountId: String, query: String, page: String?, limit: UInt): ThreadPage {
         record("search $query", "search")
-        return found[page] ?: ThreadPage(emptyList(), null)
+        if (accountId in unsearchable) throw NimbraException.Failed("No.")
+        return (foundIn[accountId] ?: found)[page] ?: ThreadPage(emptyList(), null)
     }
 
     override fun searchPeople(query: String, limit: UInt): List<FoundPerson> {

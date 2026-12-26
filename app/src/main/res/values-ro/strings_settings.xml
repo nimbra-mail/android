@@ -157,8 +157,8 @@
     <string name="clear">Șterge</string>
     <string name="clear_footnote">E-mailurile rămân pe server și se descarcă din nou la nevoie.</string>
     <string name="clear_footnote_contacts">E-mailurile rămân pe server și se descarcă din nou la nevoie. Ce păstrează Nimbra din Contacte se șterge și el, iar Contacte se dezactivează.</string>
-    <string name="clear_message">Nimbra șterge copia e-mailurilor dvs. de pe acest telefon. E-mailurile rămân pe server și se descarcă din nou la nevoie. Se șterg și amânările și mementourile, expeditorii blocați, sugestiile de adrese, pozele de profil și mesajele care așteaptă să fie trimise de pe acest telefon.</string>
-    <string name="clear_message_contacts">Nimbra șterge copia e-mailurilor dvs. de pe acest telefon. E-mailurile rămân pe server și se descarcă din nou la nevoie. Se șterg și amânările și mementourile, expeditorii blocați, sugestiile de adrese, pozele de profil și mesajele care așteaptă să fie trimise de pe acest telefon. Se șterge și ce păstrează Nimbra din Contacte, iar Contacte se dezactivează.</string>
+    <string name="clear_message">Nimbra șterge copia e-mailurilor dvs. de pe acest telefon. E-mailurile rămân pe server și se descarcă din nou la nevoie. Se șterg și expeditorii blocați, sugestiile de adrese și pozele de profil.</string>
+    <string name="clear_message_contacts">Nimbra șterge copia e-mailurilor dvs. de pe acest telefon. E-mailurile rămân pe server și se descarcă din nou la nevoie. Se șterg și expeditorii blocați, sugestiile de adrese și pozele de profil. Se șterge și ce păstrează Nimbra din Contacte, iar Contacte se dezactivează.</string>
     <string name="contacts_header">CONTACTE</string>
     <string name="contacts">Contacte</string>
     <string name="contacts_detail">Sugerează adrese, găsește persoane în căutare și le afișează pozele, din contactele de pe acest telefon. Nu se trimite nimic nicăieri.</string>

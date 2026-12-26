@@ -282,7 +282,7 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
         // Search over the whole screen, a found thread over it.
         AnimatedVisibility(searching, enter = fadeIn(), exit = fadeOut()) {
             Box(Modifier.fillMaxSize().background(colors.bgList)) {
-                SearchScreen(model, state, onOpen = { searchThread = it }, onBack = { searching = false })
+                SearchScreen(model, state, everyAccount = state.showsEveryAccount, onOpen = { searchThread = it }, onBack = { searching = false })
                 searchThread?.let { found ->
                     ThreadScreen(model, state, found) { searchThread = null }
                 }

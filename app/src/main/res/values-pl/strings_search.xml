@@ -8,6 +8,7 @@
     <string name="searching_gmail">Przeszukiwanie Gmaila</string>
     <string name="searching">Wyszukiwanie</string>
     <string name="no_results">Brak wyników</string>
+    <string name="search_failed_in">Nie udało się przeszukać: %1$s</string>
     <string name="nothing_matches">Nic nie pasuje do „%1$s”.</string>
     <string name="search_person_hint">Cała korespondencja z tą osobą</string>
     <string name="search_tip_from">Od kogoś</string>

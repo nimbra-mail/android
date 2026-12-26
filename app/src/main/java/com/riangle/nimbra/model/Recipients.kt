@@ -1,5 +1,7 @@
 package com.riangle.nimbra.model
 
+import com.riangle.nimbra.core.Person
+
 /**
  * Addresses as the To, Cc and Bcc fields take them, as the Mac does: a comma or a semicolon
  * ends one, "Name <address>" keeps the address, and each is a chip once. (iOS: Recipients.swift.)
@@ -53,9 +55,34 @@ object Recipients {
         return (chips + listOfNotNull(typed.takeIf { it.isNotEmpty() })).joinToString(", ")
     }
 
+    /** Everyone in the three fields, each address with its field. */
+    fun named(to: String, cc: String, bcc: String): Set<String> =
+        listOf("to" to to, "cc" to cc, "bcc" to bcc).flatMap { (name, field) -> people(field).map { "$name:${it.address.lowercase()}" } }.toSet()
+
     /** A saved field ("a@x.com, Ben <b@y.com>") as chips. */
     fun chips(field: String, isAddress: (String) -> Boolean): List<String> {
         val found = chipify(field, emptyList(), all = true, isAddress = isAddress)
         return if (found.rest.isEmpty()) found.chips else found.chips + found.rest
+    }
+
+    /** Who a saved field names, in order: "Ana <a@x.com>" is Ana, and a comma inside quotes ends no one. */
+    fun people(field: String): List<Person> {
+        val parts = mutableListOf(StringBuilder())
+        var quoted = false
+        var escaped = false
+        for (char in field) {
+            if ((char == ',' || char == ';') && !quoted) {
+                parts += StringBuilder()
+                continue
+            }
+            if (char == '"' && !escaped) quoted = !quoted
+            escaped = char == '\\' && !escaped
+            parts.last().append(char)
+        }
+        return parts.map { it.trim().toString() }.filter { it.isNotEmpty() }.map { part ->
+            val address = address(part)
+            val name = if (address == part) "" else part.substringBeforeLast('<').trim().removeSurrounding("\"").replace(Regex("""\\(.)"""), "$1")
+            Person(name, address)
+        }
     }
 }

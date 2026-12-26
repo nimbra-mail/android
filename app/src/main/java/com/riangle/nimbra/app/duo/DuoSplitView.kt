@@ -62,6 +62,7 @@ import com.riangle.nimbra.features.mailboxes.EmptyBinDialogs
 import com.riangle.nimbra.features.mailboxes.MailboxListScreen
 import com.riangle.nimbra.features.mailboxes.MailboxesActions
 import com.riangle.nimbra.features.mailboxes.MailboxesScreen
+import com.riangle.nimbra.features.scheduled.ScheduledScreen
 import com.riangle.nimbra.features.search.SearchScreen
 import com.riangle.nimbra.features.selection.SelectionActionBar
 import com.riangle.nimbra.features.selection.SelectionActionBarHeight
@@ -133,6 +134,8 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
     // On Mailboxes, the mailbox listed beside them (the account's Inbox until one is chosen;
     // All inboxes when it was picked last run), and a thread opened over it.
     var mailbox by remember { mutableStateOf<ListingKey?>(if (state.showsEveryAccount) ListingKey.allInboxes else null) }
+    // Scheduled listed there instead.
+    var scheduled by remember { mutableStateOf<ListChoice.Scheduled?>(null) }
     var pushed by remember { mutableStateOf<ThreadKey?>(null) }
     var searching by rememberSaveable { mutableStateOf(false) }
     var searchThread by remember { mutableStateOf<ThreadKey?>(null) }
@@ -145,6 +148,7 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
     LaunchedEffect(state.spaceLandings) {
         if (state.spaceLandings == 0) return@LaunchedEffect
         mailbox = if (state.showsEveryAccount) ListingKey.allInboxes else null
+        scheduled = null
         selection = null
         pushed = null
     }
@@ -171,6 +175,7 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
     BackHandler(searching) { if (searchThread != null) searchThread = null else searching = false }
     BackHandler(!searching && pushed != null) { pushed = null }
     BackHandler(!searching && pushed == null && mailbox != null && tab == AppTab.Mailboxes) { mailbox = null }
+    BackHandler(!searching && scheduled != null && tab == AppTab.Mailboxes) { scheduled = null }
     BackHandler(!searching && !showsList) { showsList = true }
 
     // 07 · Inbox zero: the Inbox is empty, and listed; one sky behind both sides.
@@ -187,8 +192,8 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
         if (!showsList) {
             // The thread alone: its text in a 560 dp column centred on the screen.
             CompositionLocalProvider(LocalThreadLayout provides ThreadLayout(maxWidth = ReadingWidth + 40.dp)) {
-                Detail(model, state, tab, selection, mailbox, pushed, swipes, sidebarButton, isInboxZero,
-                    onSelect = { selection = it }, onPush = { pushed = it }, onMailbox = { mailbox = it })
+                Detail(model, state, tab, selection, mailbox, scheduled, pushed, swipes, sidebarButton, isInboxZero,
+                    onSelect = { selection = it }, onPush = { pushed = it }, onMailbox = { mailbox = it }, onScheduledClosed = { scheduled = null })
             }
         } else {
             Row(Modifier.fillMaxSize()) {
@@ -197,6 +202,11 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
                         onSelect = { selection = it },
                         onMailbox = { key ->
                             mailbox = key
+                            scheduled = null
+                            pushed = null
+                        },
+                        onScheduled = {
+                            scheduled = ListChoice.Scheduled(it)
                             pushed = null
                         },
                         onSearch = { searching = true },
@@ -229,10 +239,10 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
                 // as wide as the hinge; none across Inbox zero's sky.
                 Box(Modifier.width(threadStart - listWidth).fillMaxHeight().background(if (isInboxZero) Color.Transparent else colors.borderSubtle))
                 Box(Modifier.weight(1f).fillMaxHeight()) {
-                    Detail(model, state, tab, selection, mailbox, pushed, swipes, sidebarButton, isInboxZero,
-                        onSelect = { selection = it }, onPush = { pushed = it }, onMailbox = { mailbox = it })
+                    Detail(model, state, tab, selection, mailbox, scheduled, pushed, swipes, sidebarButton, isInboxZero,
+                        onSelect = { selection = it }, onPush = { pushed = it }, onMailbox = { mailbox = it }, onScheduledClosed = { scheduled = null })
                     // Selecting in the list on this side (Mailboxes): its actions over the list's foot.
-                    val detailList = if (tab == AppTab.Mailboxes && pushed == null) mailbox ?: state.inboxKey else null
+                    val detailList = if (tab == AppTab.Mailboxes && pushed == null && scheduled == null) mailbox ?: state.inboxKey else null
                     SlidingBar(state.isSelecting(detailList), Modifier.align(Alignment.BottomCenter)) {
                         SelectionActionBar(state, swipes.selecting, Modifier.navigationBarsPadding().padding(start = 8.dp, end = 8.dp, bottom = 8.dp))
                     }
@@ -243,7 +253,7 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
         // Search over the whole screen, a found thread over it.
         AnimatedVisibility(searching, enter = fadeIn(), exit = fadeOut()) {
             Box(Modifier.fillMaxSize().background(colors.bgList)) {
-                SearchScreen(model, state, onOpen = { searchThread = it }, onBack = { searching = false })
+                SearchScreen(model, state, everyAccount = if (tab == AppTab.Inbox) state.isInboxMerged else state.showsEveryAccount, onOpen = { searchThread = it }, onBack = { searching = false })
                 searchThread?.let { found -> ThreadScreen(model, state, found) { searchThread = null } }
             }
         }
@@ -263,6 +273,7 @@ private fun ListSide(
     isNarrow: Boolean,
     onSelect: (ThreadKey) -> Unit,
     onMailbox: (ListingKey) -> Unit,
+    onScheduled: (accountId: String?) -> Unit,
     onSearch: () -> Unit,
 ) {
     when (tab) {
@@ -309,6 +320,7 @@ private fun ListSide(
                     model.selectAccount(id)
                 },
                 open = onMailbox,
+                openScheduled = onScheduled,
                 moveAccount = { from, to -> model.moveListedAccount(from, to) },
                 setAppearance = { model.setAppearance(it) },
                 addAccount = { model.addAccount(AddAccountStart.Providers) },
@@ -333,6 +345,7 @@ private fun Detail(
     tab: AppTab,
     selection: ThreadKey?,
     mailbox: ListingKey?,
+    scheduled: ListChoice.Scheduled?,
     pushed: ThreadKey?,
     swipes: ThreadSwipes,
     sidebarButton: @Composable () -> Unit,
@@ -340,6 +353,7 @@ private fun Detail(
     onSelect: (ThreadKey?) -> Unit,
     onPush: (ThreadKey?) -> Unit,
     onMailbox: (ListingKey?) -> Unit,
+    onScheduledClosed: () -> Unit,
 ) {
     val colors = NimbraTheme.colors
     // The list in front: an opened thread's neighbours are read ahead from it first.
@@ -348,6 +362,9 @@ private fun Detail(
     when {
         tab == AppTab.Mailboxes && pushed != null -> key(pushed) {
             ThreadScreen(model, state, pushed) { onPush(null) }
+        }
+        tab == AppTab.Mailboxes && scheduled != null -> key(scheduled) {
+            ScheduledScreen(model, state, scheduled.accountId, bottomInset = 24.dp, onSearch = null, onBack = onScheduledClosed)
         }
         tab == AppTab.Mailboxes && mailbox != null -> key(mailbox) {
             MailboxListScreen(

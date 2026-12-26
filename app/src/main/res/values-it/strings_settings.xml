@@ -157,8 +157,8 @@
     <string name="clear">Cancella</string>
     <string name="clear_footnote">La tua posta resta sul server e viene scaricata di nuovo quando serve.</string>
     <string name="clear_footnote_contacts">La tua posta resta sul server e viene scaricata di nuovo quando serve. Anche ciò che Nimbra conserva da Contatti viene eliminato, e Contatti viene disattivato.</string>
-    <string name="clear_message">Nimbra elimina la sua copia della tua posta da questo telefono. La tua posta resta sul server e viene scaricata di nuovo quando serve. Vengono eliminati anche posticipi e promemoria, mittenti bloccati, suggerimenti di indirizzi, immagini del profilo e messaggi in attesa di invio da questo telefono.</string>
-    <string name="clear_message_contacts">Nimbra elimina la sua copia della tua posta da questo telefono. La tua posta resta sul server e viene scaricata di nuovo quando serve. Vengono eliminati anche posticipi e promemoria, mittenti bloccati, suggerimenti di indirizzi, immagini del profilo e messaggi in attesa di invio da questo telefono. Viene eliminato anche ciò che Nimbra conserva da Contatti, e Contatti viene disattivato.</string>
+    <string name="clear_message">Nimbra elimina la sua copia della tua posta da questo telefono. La tua posta resta sul server e viene scaricata di nuovo quando serve. Vengono eliminati anche mittenti bloccati, suggerimenti di indirizzi e immagini del profilo.</string>
+    <string name="clear_message_contacts">Nimbra elimina la sua copia della tua posta da questo telefono. La tua posta resta sul server e viene scaricata di nuovo quando serve. Vengono eliminati anche mittenti bloccati, suggerimenti di indirizzi e immagini del profilo. Viene eliminato anche ciò che Nimbra conserva da Contatti, e Contatti viene disattivato.</string>
     <string name="contacts_header">CONTATTI</string>
     <string name="contacts">Contatti</string>
     <string name="contacts_detail">Suggerisce indirizzi, trova persone nella ricerca e mostra le loro foto, dai contatti su questo telefono. Non viene inviato nulla da nessuna parte.</string>

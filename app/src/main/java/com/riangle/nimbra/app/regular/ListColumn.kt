@@ -54,6 +54,7 @@ import com.riangle.nimbra.features.inbox.connectionOverline
 import com.riangle.nimbra.features.labels.LabelEditing
 import com.riangle.nimbra.features.mailboxes.EmptyBinDialogs
 import com.riangle.nimbra.features.mailboxes.MailboxListScreen
+import com.riangle.nimbra.features.scheduled.ScheduledScreen
 import com.riangle.nimbra.features.mailboxes.listSubtitle
 import com.riangle.nimbra.features.mailboxes.listTitle
 import com.riangle.nimbra.features.selection.CancelSelectionButton
@@ -70,6 +71,7 @@ import com.riangle.nimbra.model.MailDate
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.isSelecting
 import com.riangle.nimbra.model.listShown
+import com.riangle.nimbra.model.displayName
 import com.riangle.nimbra.model.loadMoreInbox
 import com.riangle.nimbra.model.loadMoreMailbox
 import com.riangle.nimbra.model.markAllRead
@@ -113,6 +115,7 @@ fun ListColumn(
     val shown = when (list) {
         ListChoice.Inbox -> state.inboxKey
         is ListChoice.Listing -> list.key
+        is ListChoice.Scheduled -> null
     }
     val selecting = state.isSelecting(shown)
     val bar = @Composable {
@@ -144,6 +147,15 @@ fun ListColumn(
                     bar = bar,
                     showsChips = isSidebarHidden,
                     showsInboxZero = false,
+                )
+                is ListChoice.Scheduled -> ScheduledScreen(
+                    model = model,
+                    state = state,
+                    accountId = list.accountId,
+                    bottomInset = bottomInset,
+                    onSearch = {},
+                    onBack = onLabelGone,
+                    bar = bar,
                 )
                 is ListChoice.Listing -> {
                     val key = list.key
@@ -218,10 +230,12 @@ private fun Bar(model: AppModel, state: AppState, list: ListChoice, isSidebarHid
     val title = when (list) {
         ListChoice.Inbox -> stringResource(R.string.inbox)
         is ListChoice.Listing -> listTitle(state, list.key)
+        is ListChoice.Scheduled -> stringResource(R.string.mailbox_scheduled)
     }
     val subtitle = when (list) {
         ListChoice.Inbox -> connection ?: MailDate.today()
         is ListChoice.Listing -> listSubtitle(state, list.key).orEmpty()
+        is ListChoice.Scheduled -> list.accountId?.let { state.account(it)?.displayName.orEmpty() } ?: stringResource(R.string.all_accounts)
     }
     Row(
         Modifier
@@ -244,7 +258,8 @@ private fun Bar(model: AppModel, state: AppState, list: ListChoice, isSidebarHid
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        More(model, state, list, selecting)
+        // Scheduled has nothing to select or to mark read.
+        if (list !is ListChoice.Scheduled) More(model, state, list, selecting)
         ComposeButton(stringResource(R.string.compose), { model.startCompose() }, size = FloatingChrome.itemSize)
     }
 }
@@ -258,6 +273,7 @@ private fun More(model: AppModel, state: AppState, list: ListChoice, selecting: 
     val key = when (list) {
         ListChoice.Inbox -> state.inboxKey
         is ListChoice.Listing -> list.key
+        is ListChoice.Scheduled -> null
     }
     val colors = NimbraTheme.colors
     var open by remember { mutableStateOf(false) }
