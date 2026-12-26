@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Under Gatekeeper, over the inbox: how many people wait. -->
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d new sender to answer</item>
+        <item quantity="other">%d new senders to answer</item>
+    </plurals>
+    <!-- The place new senders wait in, and its settings page. A name: kept as it is. -->
+    <string name="gatekeeper">Gatekeeper</string>
+    <!-- Settings, under the Gatekeeper switches. -->
+    <string name="gatekeeper_what">The first mail from someone you don\'t know waits in Gatekeeper until you accept or block them. It doesn\'t show in your inbox or notify. Other mail apps still show it.</string>
+    <!-- Settings, under the Gatekeeper switches. -->
+    <string name="gatekeeper_each_device">Each device has its own Gatekeeper: accept a sender on your phone and on your computer. A sender you block is blocked on all of them.</string>
+    <!-- At the top of the Gatekeeper list. -->
+    <string name="gatekeeper_intro">These people are writing to you for the first time. Accept them, and their mail goes to your inbox.</string>
+    <!-- The Gatekeeper list, empty. -->
+    <string name="gatekeeper_empty_title">Nobody is waiting</string>
+    <!-- The Gatekeeper list, empty. -->
+    <string name="gatekeeper_empty_line">Mail from people you don\'t know waits here for your answer.</string>
+    <!-- Above a waiting message. The sender’s name. -->
+    <string name="gatekeeper_ask">%1$s is writing to you for the first time. Accept their mail?</string>
+    <!-- Gatekeeper: lets this sender’s mail reach the inbox. -->
+    <string name="gatekeeper_accept">Accept</string>
+    <!-- Gatekeeper: this sender’s mail goes to Blocked. -->
+    <string name="gatekeeper_block">Block</string>
+    <!-- After Accept, with Undo. The sender’s name. -->
+    <string name="gatekeeper_accepted">%1$s can reach your inbox</string>
+    <!-- After Block, with Undo. The sender’s name. -->
+    <string name="gatekeeper_blocked">Blocked %1$s</string>
+    <!-- Block, without a connection. -->
+    <string name="gatekeeper_offline">You\'re offline. Blocking a sender needs a connection.</string>
+    <!-- The Gatekeeper switch or an answer could not be kept. -->
+    <string name="gatekeeper_not_saved">This setting could not be changed.</string>
+</resources>

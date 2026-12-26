@@ -226,6 +226,38 @@ object SampleData {
         work.id to mapOf("Product" to "#4a86e8", "Needs reply" to "#fb4c2f", "Finance" to "#16a766", "Travel" to "#ffad47"),
     )
 
+    /** The first mail of people the user does not know, which waits for an answer in Gatekeeper. */
+    fun waiting(today: LocalDate = LocalDate.now(), zone: ZoneId = ZoneId.systemDefault()): List<Item> {
+        fun at(days: Long, hour: Int, minute: Int) =
+            today.minusDays(days).atTime(LocalTime.of(hour, minute)).atZone(zone).toInstant().toEpochMilli()
+        fun first(account: Account, id: String, name: String, address: String, subject: String, timestampMs: Long, body: String) = item(
+            account, id, subject, if (account.kind == AccountKind.GMAIL) SplitCategory.PRIMARY else null, unread = true,
+            messages = listOf(message(Person(name, address), listOf(Person("Luan Gjokaj", account.email)), timestampMs, body, unread = true)),
+        )
+        return listOf(
+            first(
+                work, "waiting-talk", "Nora Weiss", "nora.weiss@example.com", "Question about your talk", at(0, 9, 32),
+                "Hi Luan,\n\nI was in the second row on Thursday and had one more question about how you handle offline mail." +
+                    "\n\nWould you have ten minutes next week?\n\nNora",
+            ),
+            first(
+                work, "waiting-booking", "Hotel Aurora", "desk@aurora.example.com", "Your booking in Lisbon", at(0, 8, 15),
+                "Hello,\n\nYour two rooms are booked from December 9 to 12. Breakfast is included." +
+                    "\n\nLet us know when you plan to arrive.",
+            ),
+            first(
+                personal, "waiting-quote", "Studio Delta", "team@delta.example.com", "Quote for the spring campaign", at(0, 7, 50),
+                "Hello,\n\nHere is the quote you asked for on our site. It covers the shoot and two rounds of edits." +
+                    "\n\nIt stays valid until the end of January.",
+            ),
+            first(
+                work, "waiting-leads", "BestPrice Leads", "sales@leads.example.com", "Grow your sales by 300%", at(1, 16, 20),
+                "Hi there,\n\nI noticed your website could be getting a lot more visitors." +
+                    "\n\nCan I send you our price list?",
+            ),
+        )
+    }
+
     /** Each account's blocked senders (12 · Blocked senders). */
     val blocked: Map<String, List<String>> = mapOf(
         work.id to listOf("hello@dealsdaily.co", "news@growthweekly.io"),

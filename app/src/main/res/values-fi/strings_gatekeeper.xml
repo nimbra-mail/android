@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d uusi lähettäjä odottaa vastausta</item>
+        <item quantity="other">%d uutta lähettäjää odottaa vastausta</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">Tuntemattoman ensimmäinen viesti odottaa Gatekeeperissa, kunnes hyväksyt tai estät lähettäjän. Se ei näy Saapuneissa eikä aiheuta ilmoitusta. Muut sähköpostisovellukset näyttävät sen edelleen.</string>
+    <string name="gatekeeper_each_device">Jokaisella laitteella on oma Gatekeeper: hyväksy lähettäjä sekä puhelimella että tietokoneella. Estetty lähettäjä on estetty kaikilla laitteilla.</string>
+    <string name="gatekeeper_intro">Nämä henkilöt kirjoittavat sinulle ensimmäistä kertaa. Kun hyväksyt heidät, heidän viestinsä tulevat Saapuneisiin.</string>
+    <string name="gatekeeper_empty_title">Kukaan ei odota</string>
+    <string name="gatekeeper_empty_line">Tuntemattomien lähettämät viestit odottavat täällä vastaustasi.</string>
+    <string name="gatekeeper_ask">%1$s kirjoittaa sinulle ensimmäistä kertaa. Hyväksytäänkö viestit?</string>
+    <string name="gatekeeper_accept">Hyväksy</string>
+    <string name="gatekeeper_block">Estä</string>
+    <string name="gatekeeper_accepted">%1$s voi nyt kirjoittaa sinulle</string>
+    <string name="gatekeeper_blocked">Estetty: %1$s</string>
+    <string name="gatekeeper_offline">Olet offline-tilassa. Lähettäjän estäminen vaatii yhteyden.</string>
+    <string name="gatekeeper_not_saved">Asetusta ei voitu muuttaa.</string>
+</resources>

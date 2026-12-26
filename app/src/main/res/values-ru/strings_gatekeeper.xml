@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d новый отправитель ждёт ответа</item>
+        <item quantity="few">%d новых отправителя ждут ответа</item>
+        <item quantity="many">%d новых отправителей ждут ответа</item>
+        <item quantity="other">%d нового отправителя ждут ответа</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">Первое письмо от незнакомого человека ждёт в Gatekeeper, пока вы не примете или не заблокируете отправителя. Оно не появляется во входящих и не вызывает уведомления. Другие почтовые приложения по-прежнему его показывают.</string>
+    <string name="gatekeeper_each_device">На каждом устройстве свой Gatekeeper: примите отправителя и на телефоне, и на компьютере. Заблокированный отправитель заблокирован на всех.</string>
+    <string name="gatekeeper_intro">Эти люди пишут вам впервые. Примите их, и их письма будут приходить во входящие.</string>
+    <string name="gatekeeper_empty_title">Никто не ждёт</string>
+    <string name="gatekeeper_empty_line">Письма от незнакомых людей ждут здесь вашего ответа.</string>
+    <string name="gatekeeper_ask">%1$s пишет вам впервые. Принимать письма от этого отправителя?</string>
+    <string name="gatekeeper_accept">Принять</string>
+    <string name="gatekeeper_block">Заблокировать</string>
+    <string name="gatekeeper_accepted">%1$s теперь может вам писать</string>
+    <string name="gatekeeper_blocked">%1$s заблокирован</string>
+    <string name="gatekeeper_offline">Нет подключения. Чтобы заблокировать отправителя, нужно подключение.</string>
+    <string name="gatekeeper_not_saved">Не удалось изменить эту настройку.</string>
+</resources>

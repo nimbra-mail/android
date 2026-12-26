@@ -47,6 +47,8 @@ internal suspend fun AppModel.act(
         null -> {
             putBack(before)
             if (removes) forgetLeft(key)
+            // It waits in Gatekeeper: it still does, as it was.
+            if (before.waitingRow(key) != null) loadWaiting()
         }
         ActionOutcome.DONE -> reached(key.accountId)
         // Offline: it waits on the device and is made once the server can be reached.
@@ -84,5 +86,6 @@ private fun removed(state: AppState, key: ThreadKey): AppState =
             else value.copy(threads = value.threads.filterNot { it.isThread(key, listing) })
         },
         search = state.search.copy(results = state.search.results.filterNot { it.isThread(key, null) }),
+        waitingMail = state.waitingMail.filterNot { it.waitingKey == key },
         opened = state.opened - key,
     )

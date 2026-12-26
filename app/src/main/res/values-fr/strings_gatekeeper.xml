@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d nouvel expéditeur attend votre réponse</item>
+        <item quantity="many">%d nouveaux expéditeurs attendent votre réponse</item>
+        <item quantity="other">%d nouveaux expéditeurs attendent votre réponse</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">Le premier message d’une personne que vous ne connaissez pas attend dans Gatekeeper que vous l’acceptiez ou le bloquiez. Il n’apparaît pas dans la boîte de réception et n’envoie pas de notification. Les autres apps de messagerie l’affichent toujours.</string>
+    <string name="gatekeeper_each_device">Chaque appareil a son propre Gatekeeper : acceptez un expéditeur sur votre téléphone et sur votre ordinateur. Un expéditeur bloqué l’est sur tous.</string>
+    <string name="gatekeeper_intro">Ces personnes vous écrivent pour la première fois. Acceptez-les, et leurs messages arriveront dans votre boîte de réception.</string>
+    <string name="gatekeeper_empty_title">Personne n’attend</string>
+    <string name="gatekeeper_empty_line">Les messages des personnes que vous ne connaissez pas attendent ici votre réponse.</string>
+    <string name="gatekeeper_ask">%1$s vous écrit pour la première fois. Accepter ses messages ?</string>
+    <string name="gatekeeper_accept">Accepter</string>
+    <string name="gatekeeper_block">Bloquer</string>
+    <string name="gatekeeper_accepted">%1$s peut vous écrire</string>
+    <string name="gatekeeper_blocked">%1$s bloqué</string>
+    <string name="gatekeeper_offline">Vous êtes hors ligne. Bloquer un expéditeur demande une connexion.</string>
+    <string name="gatekeeper_not_saved">Ce réglage n’a pas pu être modifié.</string>
+</resources>

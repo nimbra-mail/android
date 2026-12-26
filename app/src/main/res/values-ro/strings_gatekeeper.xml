@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d expeditor nou așteaptă răspuns</item>
+        <item quantity="few">%d expeditori noi așteaptă răspuns</item>
+        <item quantity="other">%d de expeditori noi așteaptă răspuns</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">Primul mesaj de la cineva pe care nu îl cunoști așteaptă în Gatekeeper până accepți sau blochezi expeditorul. Nu apare în Inbox și nu trimite notificări. Celelalte aplicații de e-mail îl afișează în continuare.</string>
+    <string name="gatekeeper_each_device">Fiecare dispozitiv are propriul Gatekeeper: acceptă un expeditor pe telefon și pe computer. Un expeditor blocat este blocat pe toate.</string>
+    <string name="gatekeeper_intro">Aceste persoane îți scriu pentru prima dată. Acceptă-le, iar mesajele lor ajung în Inbox.</string>
+    <string name="gatekeeper_empty_title">Nu așteaptă nimeni</string>
+    <string name="gatekeeper_empty_line">Mesajele de la persoane pe care nu le cunoști așteaptă aici răspunsul tău.</string>
+    <string name="gatekeeper_ask">%1$s îți scrie pentru prima dată. Accepți mesajele?</string>
+    <string name="gatekeeper_accept">Acceptă</string>
+    <string name="gatekeeper_block">Blochează</string>
+    <string name="gatekeeper_accepted">%1$s îți poate scrie acum</string>
+    <string name="gatekeeper_blocked">Blocat: %1$s</string>
+    <string name="gatekeeper_offline">Ești offline. Blocarea unui expeditor necesită o conexiune.</string>
+    <string name="gatekeeper_not_saved">Această setare nu a putut fi modificată.</string>
+</resources>

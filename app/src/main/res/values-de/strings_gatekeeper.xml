@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="gatekeeper_waiting">
+        <item quantity="one">%d neuer Absender wartet auf Antwort</item>
+        <item quantity="other">%d neue Absender warten auf Antwort</item>
+    </plurals>
+    <string name="gatekeeper">Gatekeeper</string>
+    <string name="gatekeeper_what">Die erste E-Mail von jemandem, den du nicht kennst, wartet in Gatekeeper, bis du die Person annimmst oder blockierst. Sie erscheint nicht im Posteingang und löst keine Mitteilung aus. Andere Mail-Apps zeigen sie weiterhin.</string>
+    <string name="gatekeeper_each_device">Jedes Gerät hat seinen eigenen Gatekeeper: Nimm einen Absender auf dem Telefon und auf dem Computer an. Ein blockierter Absender ist überall blockiert.</string>
+    <string name="gatekeeper_intro">Diese Personen schreiben dir zum ersten Mal. Nimm sie an, dann landen ihre E-Mails in deinem Posteingang.</string>
+    <string name="gatekeeper_empty_title">Niemand wartet</string>
+    <string name="gatekeeper_empty_line">E-Mails von Personen, die du nicht kennst, warten hier auf deine Antwort.</string>
+    <string name="gatekeeper_ask">%1$s schreibt dir zum ersten Mal. E-Mails annehmen?</string>
+    <string name="gatekeeper_accept">Annehmen</string>
+    <string name="gatekeeper_block">Blockieren</string>
+    <string name="gatekeeper_accepted">%1$s kann dir jetzt schreiben</string>
+    <string name="gatekeeper_blocked">%1$s blockiert</string>
+    <string name="gatekeeper_offline">Du bist offline. Zum Blockieren brauchst du eine Verbindung.</string>
+    <string name="gatekeeper_not_saved">Diese Einstellung konnte nicht geändert werden.</string>
+</resources>

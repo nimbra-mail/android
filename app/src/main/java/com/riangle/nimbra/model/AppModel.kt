@@ -178,6 +178,13 @@ data class AppState(
     val search: SearchState = SearchState(),
     /** Each account's blocked addresses, as last read (12 · Blocked senders). */
     val blockedSenders: Map<String, List<String>> = emptyMap(),
+    /**
+     * The mail that waits for an answer in Gatekeeper, newest first, each row with its account
+     * ([waiting]; AppModelGatekeeper).
+     */
+    val waitingMail: List<ThreadRow> = emptyList(),
+    /** Whether each account's Gatekeeper is on, once Settings asked. */
+    val gatekeeperOn: Map<String, Boolean> = emptyMap(),
     /** Whether Nimbra may notify, 16 · Ask, and the thread a tapped notification opens. */
     val notifications: NotificationsState = NotificationsState(),
     /** The message being written, while 04 · Compose is up (iOS: `composer`). */
@@ -300,11 +307,11 @@ data class AppState(
     /** A thread wherever it is shown: opened, else listed or found (iOS: `thread(_:)`). */
     fun thread(key: ThreadKey): ThreadRow? = opened[key]?.row ?: row(key)
 
-    /** The row of a thread in whatever listing has it, else among Search's results. */
+    /** The row of a thread in whatever listing has it, else among Search's results or what waits in Gatekeeper. */
     fun row(key: ThreadKey): ThreadRow? =
         listings.entries.firstNotNullOfOrNull { (listing, value) ->
             value.threads.firstOrNull { it.id == key.threadId && (it.accountId ?: listing.accountId) == key.accountId }
-        } ?: search.results.firstOrNull { it.id == key.threadId && it.accountId == key.accountId }
+        } ?: search.results.firstOrNull { it.id == key.threadId && it.accountId == key.accountId } ?: waitingRow(key)
 }
 
 /** The app's appearance (Settings › Appearance, and 06 · Mailboxes' sun button): the phone's, or always light or dark. Kept on this phone. */
@@ -440,6 +447,17 @@ class AppModel(
     internal var composeSleep: suspend (Long) -> Unit = { delay(it) }
     /** The time now, in ms since 1970; a test's own. */
     internal var now: () -> Long = { System.currentTimeMillis() }
+
+    // Gatekeeper (AppModelGatekeeper); read and written on the main thread.
+
+    /** The answers and Undos on their way, by sender: what the lists show meanwhile. */
+    internal val pendingAnswers = mutableMapOf<WaitingSender, PendingAnswer>()
+    /** The last answer or Undo about each sender: the next one waits for it. */
+    internal val answerTurns = mutableMapOf<WaitingSender, Job>()
+    /** Each account's last switch in Settings: the next one waits for it. */
+    internal val gatekeeperSwitches = mutableMapOf<String, Job>()
+    /** Bumped as an answer, an Undo or a switch starts and ends: who waits, read before, is read again. */
+    internal var gatekeeperGeneration = 0
 
     internal var host: EngineHost? = null
     /** The sign-in waiting for its page to come back. */

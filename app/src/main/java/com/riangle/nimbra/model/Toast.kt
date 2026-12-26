@@ -60,6 +60,11 @@ data class Toast(
         data class AccountTurnedOff(val email: String) : What
         /** A sender blocked, by their name or address. */
         data class Blocked(val name: String) : What
+        /** Gatekeeper: a new sender accepted, or blocked, by their name or address. */
+        data class SenderAccepted(val name: String) : What
+        data class SenderRefused(val name: String) : What
+        /** Gatekeeper: Block, offline: they wait again. */
+        data object BlockNeedsConnection : What
         /** A sender unblocked, by their name or address. */
         data class Unblocked(val name: String) : What
 
