@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Ota käyttöön tietokoneeltani</string>
+    <string name="setup_scan_a_code">Skannaa koodi</string>
+    <string name="setup_scan_title">Skannaa</string>
+    <string name="setup_point">Osoita tietokoneella näkyvää koodia</string>
+    <string name="setup_point_detail">Se kulkee suoraan Wi-Fi-verkossasi, salattuna.</string>
+    <string name="setup_connecting">Yhdistetään tietokoneeseen…</string>
+    <string name="setup_not_found">Tietokonetta ei löytynyt</string>
+    <string name="setup_not_found_detail">Yhdistä molemmat laitteet samaan Wi-Fi-verkkoon ja skannaa uudelleen.</string>
+    <string name="setup_interrupted">Asetukset eivät tulleet perille</string>
+    <string name="setup_interrupted_detail">Näytä tietokoneella uusi koodi ja skannaa uudelleen.</string>
+    <string name="setup_newer">Päivitä Nimbra tässä puhelimessa ja skannaa uudelleen.</string>
+    <string name="setup_scan_again">Skannaa uudelleen</string>
+    <string name="setup_use_a_file">Käytä tiedostoa</string>
+    <string name="setup_camera_refused">Nimbra ei voi käyttää kameraa</string>
+    <string name="setup_camera_refused_detail">Salli se Asetuksissa, jotta voit skannata koodin, tai käytä asetustiedostoa.</string>
+    <string name="setup_no_camera">Kamera ei ole käytettävissä</string>
+    <string name="setup_no_camera_detail">Yritä uudelleen tai käytä asetustiedostoa.</string>
+    <string name="setup_reconnect">Yhdistä tilisi uudelleen</string>
+    <string name="setup_reconnect_detail">Asetuksesi ovat täällä. Salasanat jäivät tietokoneellesi.</string>
+    <string name="setup_later">Myöhemmin</string>
+    <string name="setup_open_now">Avaa odottamatta</string>
+    <string name="setup_all_set">Kaikki on valmista</string>
+    <string name="setup_all_set_detail">Sähköpostisi on tulossa.</string>
+    <string name="setup_open_nimbra">Avaa Nimbra</string>
+    <string name="setup_no_account_detail">Asetuksesi ovat täällä. Aloita lisäämällä tili.</string>
+    <string name="setup_signed_in">Kirjautunut sisään</string>
+    <string name="setup_imported">Tuotu tietokoneeltasi.</string>
+    <string name="setup_review_summary">Asetuksesi vaihtuvat tietokoneesi asetuksiin.</string>
+    <string name="setup_review_summary_accounts">Asetuksesi vaihtuvat tietokoneesi asetuksiin, samoin tilien %1$s allekirjoitukset, osoitteet ja tunnisteiden värit.</string>
+</resources>

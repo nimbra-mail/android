@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Reprendre mon ordinateur</string>
+    <string name="setup_scan_a_code">Scanner un code</string>
+    <string name="setup_scan_title">Scanner</string>
+    <string name="setup_point">Visez le code sur l’ordinateur</string>
+    <string name="setup_point_detail">Tout passe par votre Wi-Fi, chiffré.</string>
+    <string name="setup_connecting">Connexion à l’ordinateur…</string>
+    <string name="setup_not_found">Ordinateur introuvable</string>
+    <string name="setup_not_found_detail">Mettez les deux appareils sur le même Wi-Fi, puis scannez à nouveau.</string>
+    <string name="setup_interrupted">Les réglages ne sont pas arrivés</string>
+    <string name="setup_interrupted_detail">Affichez un nouveau code sur l’ordinateur, puis scannez à nouveau.</string>
+    <string name="setup_newer">Mettez Nimbra à jour sur ce téléphone, puis scannez à nouveau.</string>
+    <string name="setup_scan_again">Scanner à nouveau</string>
+    <string name="setup_use_a_file">Utiliser un fichier</string>
+    <string name="setup_camera_refused">Nimbra ne peut pas utiliser l’appareil photo</string>
+    <string name="setup_camera_refused_detail">Autorisez-le dans Réglages pour scanner le code, ou utilisez un fichier de réglages.</string>
+    <string name="setup_no_camera">L’appareil photo n’est pas disponible</string>
+    <string name="setup_no_camera_detail">Réessayez, ou utilisez un fichier de réglages.</string>
+    <string name="setup_reconnect">Reconnectez vos comptes</string>
+    <string name="setup_reconnect_detail">Vos réglages sont là. Les mots de passe sont restés sur l’ordinateur.</string>
+    <string name="setup_later">Plus tard</string>
+    <string name="setup_open_now">Ouvrir sans attendre</string>
+    <string name="setup_all_set">Tout est prêt</string>
+    <string name="setup_all_set_detail">Vos messages arrivent.</string>
+    <string name="setup_open_nimbra">Ouvrir Nimbra</string>
+    <string name="setup_no_account_detail">Vos réglages sont là. Ajoutez un compte pour commencer.</string>
+    <string name="setup_signed_in">Connecté</string>
+    <string name="setup_imported">Importé depuis l’ordinateur.</string>
+    <string name="setup_review_summary">Vos préférences deviennent celles de l’ordinateur.</string>
+    <string name="setup_review_summary_accounts">Vos préférences deviennent celles de l’ordinateur, tout comme les signatures, les adresses et les couleurs de libellés de %1$s.</string>
+</resources>

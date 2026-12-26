@@ -11,6 +11,12 @@
     <!-- Contacts, only once turned on in Settings › Privacy & Security: read, never written. -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
 
+    <!-- Set up from my computer reads its QR code: asked for when that screen opens, never needed to install. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
     <queries>
         <!-- Whether the phone has contacts to give (Contacts is not available without). -->
         <provider android:authorities="com.android.contacts" />

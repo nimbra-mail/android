@@ -20,8 +20,8 @@ class SettingsBackup(val bytes: ByteArray, val name: String)
 
 /** A backup file picked to import, read and reviewed: waiting for the person to confirm. */
 class PendingBackupImport(
-    /** The file's name, as the sentences say it ("Nimbra Settings.json"). */
-    val name: String,
+    /** The file's name, as the sentences say it ("Nimbra Settings.json"); null when it came from a computer. */
+    val name: String?,
     val bytes: ByteArray,
     /** What importing it does: accounts here, added signed out, missing. */
     val review: BackupReview,
@@ -44,7 +44,7 @@ suspend fun AppModel.makeSettingsBackup(): SettingsBackup? = backingUp {
  * engine say what importing it would do, changing nothing. Null when it cannot be used: the
  * alert says why, in the engine's words for a file that is not a backup. Disk, on an engine thread.
  */
-suspend fun AppModel.reviewSettingsBackup(name: String, open: () -> InputStream): PendingBackupImport? = backingUp {
+suspend fun AppModel.reviewSettingsBackup(name: String?, open: () -> InputStream): PendingBackupImport? = backingUp {
     val read = engine(null, report = true) { engine ->
         val bytes = readBackupFile(open)
         bytes to engine.reviewSettingsBackup(bytes)
@@ -184,9 +184,11 @@ internal fun readBackupFile(open: () -> InputStream): ByteArray {
  * What Settings › Backup says after importing, as on the Mac: one sentence or two, each words
  * to show, the addresses in them [listed] as a sentence lists them ("a, b and c").
  */
-fun importedSentence(name: String, review: BackupReview, listed: (List<String>) -> String): List<Words> {
+fun importedSentence(name: String?, review: BackupReview, listed: (List<String>) -> String): List<Words> {
     val sentence = mutableListOf<Words>()
     sentence += when {
+        // A computer sends its accounts whole, so none is missing.
+        name == null -> Words.Resource(R.string.setup_imported)
         review.missing.isEmpty() -> Words.Resource(R.string.backup_imported, listOf(name))
         review.missing.size == 1 -> Words.Resource(R.string.backup_imported_add_one, listOf(name, listed(review.missing)))
         else -> Words.Resource(R.string.backup_imported_add_many, listOf(name, listed(review.missing)))

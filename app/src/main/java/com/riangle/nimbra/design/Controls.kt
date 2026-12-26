@@ -57,6 +57,25 @@ fun ProviderButton(
     }
 }
 
+/** The kit's Button (Kind=Secondary) without a logo: Later, beside or in place of a [PrimaryButton]. */
+@Composable
+fun SecondaryButton(title: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = NimbraTheme.colors
+    val shape = RoundedCornerShape(14.dp)
+    Box(
+        modifier
+            .fillMaxWidth()
+            .heightIn(min = 52.dp)
+            .clip(shape)
+            .background(colors.surfaceRaised)
+            .border(1.dp, colors.borderStrong, shape)
+            .clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(title, style = NimbraTextStyle.Headline.style, color = colors.textPrimary)
+    }
+}
+
 /**
  * The kit's Pill: a label's name after a small dot, or after a mailbox's glyph ([icon], where
  * a search result is, as the Mac's search shows it).

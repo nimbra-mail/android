@@ -79,6 +79,7 @@ adb shell am start -n com.riangle.nimbra/.MainActivity --ez signedIn true
 ## Privacy
 
 - **Your mail stays on your phone.** Nimbra talks straight to your mail provider, with no server of its own in between.
+- **Set up from your computer, without a server.** The camera reads a code on your computer, and your settings and accounts, never a password, come straight over your Wi-Fi, encrypted. What the camera sees is never kept or sent, and the permission is asked only on that screen.
 - **Secrets sealed by the Keystore.** Sign-ins and passwords are encrypted with AES-256-GCM under a key that lives in the Android Keystore and never leaves it, and kept in the app's own storage. Mail lives in the engine's encrypted store. Neither is ever in a backup or a device transfer, in logs or in the repo.
 - **Your own resolver.** Finding an address's servers asks the system's DNS (Private DNS included), never a DNS-over-HTTPS service of ours.
 - **Sign-in pages in your browser.** Google's and Microsoft's pages open in a Custom Tab, never in a web view the app could read. The answer comes back only to a sign-in the app started, and only once.
@@ -129,4 +130,4 @@ Questions or ideas? Talk to us on [Discord](https://nimbra.me/discord).
 
 Nimbra is free software, licensed under the GNU General Public License v3.0 or later ([LICENSE](LICENSE)), with an additional permission for app stores ([APP_STORE_EXCEPTION.md](APP_STORE_EXCEPTION.md)): anyone may ship Nimbra or a fork through the App Store, Google Play or the Microsoft Store, as long as its source stays available under the same license. Versions released before this change were MIT ([docs/license-history/MIT-LICENSE.txt](docs/license-history/MIT-LICENSE.txt)).
 
-Geist and Instrument Serif are under the [SIL Open Font License](licenses/).
+Geist and Instrument Serif are under the [SIL Open Font License](licenses/). [ZXing](https://github.com/zxing/zxing), which reads the setup code, is under the [Apache License 2.0](licenses/Apache-2.0-ZXing.txt).

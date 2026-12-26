@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Konfiguro nga kompjuteri im</string>
+    <string name="setup_scan_a_code">Skano një kod</string>
+    <string name="setup_scan_title">Skano</string>
+    <string name="setup_point">Drejtojeni nga kodi në kompjuterin tuaj</string>
+    <string name="setup_point_detail">Kalon drejtpërdrejt përmes Wi-Fi-t tuaj, i enkriptuar.</string>
+    <string name="setup_connecting">Po lidhet me kompjuterin tuaj…</string>
+    <string name="setup_not_found">Kompjuteri nuk u gjet</string>
+    <string name="setup_not_found_detail">Lidhni të dyja pajisjet në të njëjtin Wi-Fi, pastaj skanoni përsëri.</string>
+    <string name="setup_interrupted">Cilësimet nuk mbërritën</string>
+    <string name="setup_interrupted_detail">Shfaqni një kod të ri në kompjuterin tuaj, pastaj skanoni përsëri.</string>
+    <string name="setup_newer">Përditësoni Nimbra në këtë telefon, pastaj skanoni përsëri.</string>
+    <string name="setup_scan_again">Skano përsëri</string>
+    <string name="setup_use_a_file">Përdor një skedar</string>
+    <string name="setup_camera_refused">Nimbra nuk mund të përdorë kamerën</string>
+    <string name="setup_camera_refused_detail">Lejojeni te Cilësimet për të skanuar kodin, ose përdorni një skedar cilësimesh.</string>
+    <string name="setup_no_camera">Kamera nuk është e disponueshme</string>
+    <string name="setup_no_camera_detail">Provoni përsëri, ose përdorni një skedar cilësimesh.</string>
+    <string name="setup_reconnect">Rilidhni llogaritë tuaja</string>
+    <string name="setup_reconnect_detail">Cilësimet tuaja janë këtu. Fjalëkalimet mbetën në kompjuterin tuaj.</string>
+    <string name="setup_later">Më vonë</string>
+    <string name="setup_open_now">Hap pa pritur</string>
+    <string name="setup_all_set">Gjithçka është gati</string>
+    <string name="setup_all_set_detail">Posta juaj është rrugës.</string>
+    <string name="setup_open_nimbra">Hap Nimbra</string>
+    <string name="setup_no_account_detail">Cilësimet tuaja janë këtu. Shtoni një llogari për të filluar.</string>
+    <string name="setup_signed_in">I hyrë</string>
+    <string name="setup_imported">U importua nga kompjuteri juaj.</string>
+    <string name="setup_review_summary">Preferencat tuaja bëhen ato të kompjuterit tuaj.</string>
+    <string name="setup_review_summary_accounts">Preferencat tuaja bëhen ato të kompjuterit tuaj, po ashtu edhe nënshkrimet, adresat dhe ngjyrat e etiketave të %1$s.</string>
+</resources>

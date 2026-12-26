@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">自分のコンピュータから設定</string>
+    <string name="setup_scan_a_code">コードをスキャン</string>
+    <string name="setup_scan_title">スキャン</string>
+    <string name="setup_point">コンピュータのコードに向けてください</string>
+    <string name="setup_point_detail">暗号化され、Wi-Fi経由で直接送られます。</string>
+    <string name="setup_connecting">コンピュータに接続中…</string>
+    <string name="setup_not_found">コンピュータが見つかりません</string>
+    <string name="setup_not_found_detail">両方のデバイスを同じWi-Fiに接続して、もう一度スキャンしてください。</string>
+    <string name="setup_interrupted">設定を受け取れませんでした</string>
+    <string name="setup_interrupted_detail">コンピュータに新しいコードを表示して、もう一度スキャンしてください。</string>
+    <string name="setup_newer">この電話のNimbraをアップデートして、もう一度スキャンしてください。</string>
+    <string name="setup_scan_again">もう一度スキャン</string>
+    <string name="setup_use_a_file">ファイルを使う</string>
+    <string name="setup_camera_refused">Nimbraはカメラを使えません</string>
+    <string name="setup_camera_refused_detail">コードをスキャンするには「設定」で許可するか、設定ファイルを使ってください。</string>
+    <string name="setup_no_camera">カメラを利用できません</string>
+    <string name="setup_no_camera_detail">もう一度試すか、設定ファイルを使ってください。</string>
+    <string name="setup_reconnect">アカウントに再接続</string>
+    <string name="setup_reconnect_detail">設定を引き継ぎました。パスワードはコンピュータに残っています。</string>
+    <string name="setup_later">あとで</string>
+    <string name="setup_open_now">待たずに開く</string>
+    <string name="setup_all_set">準備ができました</string>
+    <string name="setup_all_set_detail">メールをまもなく受信します。</string>
+    <string name="setup_open_nimbra">Nimbraを開く</string>
+    <string name="setup_no_account_detail">設定を引き継ぎました。アカウントを追加して始めましょう。</string>
+    <string name="setup_signed_in">サインイン済み</string>
+    <string name="setup_imported">コンピュータから読み込みました。</string>
+    <string name="setup_review_summary">環境設定はコンピュータのものに置き換わります。</string>
+    <string name="setup_review_summary_accounts">環境設定と、%1$sの署名、アドレス、ラベルの色は、コンピュータのものに置き換わります。</string>
+</resources>

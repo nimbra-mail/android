@@ -96,6 +96,9 @@ android {
         applicationId = "com.riangle.nimbra"
         // Android 10: android.net.DnsResolver, which discovery's MX lookups go through.
         minSdk = 29
+        // From 37 on, Android closes the local network to the app until the person allows it
+        // (ACCESS_LOCAL_NETWORK, declared and asked for), which Set up from my computer needs. Up to
+        // 36 it comes with INTERNET and must not be asked for.
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
@@ -273,6 +276,8 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     // The engine's bindings: the AAR carries JNA's own native library for each ABI.
     implementation("${libs.jna.get()}@aar")
+    // Set up from my computer: decodes the QR code in the camera's frames (the camera itself is Android's camera2).
+    implementation(libs.zxing.core)
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
     // JNA for the JVM, so the bindings' types load in unit tests (no engine is called).

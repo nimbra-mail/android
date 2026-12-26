@@ -29,7 +29,9 @@ import com.riangle.nimbra.model.SettingsBackup
 import com.riangle.nimbra.model.importSettingsBackup
 import com.riangle.nimbra.model.importedSentence
 import com.riangle.nimbra.model.makeSettingsBackup
+import com.riangle.nimbra.model.openPhoneSetup
 import com.riangle.nimbra.model.reviewSettingsBackup
+import com.riangle.nimbra.model.saidBroughtIn
 import com.riangle.nimbra.model.settingsBackupFileName
 import java.io.FileNotFoundException
 import kotlinx.coroutines.Dispatchers
@@ -39,7 +41,8 @@ import kotlinx.coroutines.withContext
 /**
  * Settings › Backup, as the Mac's (iOS: BackupGroup): Export… writes the engine's backup file
  * where the person picks (the system's document picker), Import… reads one (the system's
- * picker), shows what it would do ([BackupReviewSheet]) and imports it once confirmed. The
+ * picker), shows what it would do ([BackupReviewSheet]) and imports it once confirmed. Scan a
+ * code brings them straight from a computer (PhoneSetupScreen). The
  * footnote says what the file holds until one is used, then how it went.
  */
 @Composable
@@ -53,7 +56,7 @@ fun BackupGroup(model: AppModel, state: AppState) {
     /** How the last export or import went, in place of the footnote. */
     var outcome by rememberSaveable { mutableStateOf<String?>(null) }
 
-    val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(JSON)) { uri ->
+    val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(BACKUP_TYPE)) { uri ->
         val backup = exported ?: return@rememberLauncherForActivityResult
         exported = null
         // Cancelled: nothing to say.
@@ -90,6 +93,13 @@ fun BackupGroup(model: AppModel, state: AppState) {
         pending = PendingBackupImport(model.settingsBackupFileName(), ByteArray(0), review)
     }
 
+    // Scan a code brought a computer's settings, with no account to sign in to.
+    LaunchedEffect(state.settings.broughtIn) {
+        val done = state.settings.broughtIn ?: return@LaunchedEffect
+        outcome = importedSentence(null, done, ::listed).joinToString(" ") { it.resolve(resources) }
+        model.saidBroughtIn()
+    }
+
     val busy = state.settings.isBackingUp
     SettingsHeader(stringResource(R.string.backup_header))
     GroupCard {
@@ -106,7 +116,8 @@ fun BackupGroup(model: AppModel, state: AppState) {
                 }
             },
         )
-        ListRow(stringResource(R.string.backup_import), icon = NimbraIcon.Folder, enabled = !busy, onClick = { importer.launch(arrayOf(JSON)) })
+        ListRow(stringResource(R.string.backup_import), icon = NimbraIcon.Folder, enabled = !busy, onClick = { importer.launch(arrayOf(BACKUP_TYPE)) })
+        ListRow(stringResource(R.string.setup_scan_a_code), icon = NimbraIcon.Scan, enabled = !busy, onClick = { model.openPhoneSetup() })
     }
     GroupFootnote(outcome ?: stringResource(R.string.backup_footnote))
 
@@ -121,7 +132,7 @@ fun BackupGroup(model: AppModel, state: AppState) {
 }
 
 /** A backup is JSON. */
-private const val JSON = "application/json"
+internal const val BACKUP_TYPE = "application/json"
 
 /** The name the person sees for a picked document, as its provider gives it; null without one. */
 internal fun ContentResolver.displayName(uri: Uri): String? = try {

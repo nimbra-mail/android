@@ -1,9 +1,12 @@
 package com.riangle.nimbra.model
 
 import android.content.Context
+import android.os.Build
+import android.provider.Settings
 import com.riangle.nimbra.engine.DeviceContacts
 import androidx.compose.ui.graphics.ImageBitmap
 import com.riangle.nimbra.core.AvatarSource
+import com.riangle.nimbra.core.BackupReview
 
 /**
  * What the model takes from the phone itself: what Settings keeps on it, its contacts, and
@@ -14,6 +17,8 @@ class Device(
     val settings: DeviceSettings = DeviceSettings(),
     val contacts: ContactSource = ContactSource.None,
     val images: Images = Images.None,
+    /** What the person calls this phone: the computer that sent it settings says it by this name. */
+    val name: String = "Android",
 ) {
     companion object {
         /** The phone's; the demo's contacts are its own cards ([SampleContactSource]). */
@@ -21,6 +26,7 @@ class Device(
             settings = DeviceSettings.live(context, demo),
             contacts = if (demo) SampleContactSource() else DeviceContacts.live(context),
             images = AvatarImage.Live,
+            name = Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME)?.ifBlank { null } ?: Build.MODEL,
         )
     }
 }
@@ -39,6 +45,8 @@ data class SettingsState(
     val clearingAccounts: Set<String> = emptySet(),
     /** A settings backup is being made, read or imported (Settings › Backup). */
     val isBackingUp: Boolean = false,
+    /** What the last import from a computer did, for Settings › Backup to say; null once said. */
+    val broughtIn: BackupReview? = null,
 )
 
 /** The accounts' pictures (iOS: `accountPhotos`, `chosenPictures`, `photosNotAllowed`, `isChangingPicture`). */

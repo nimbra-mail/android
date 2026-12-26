@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Instellen vanaf mijn computer</string>
+    <string name="setup_scan_a_code">Scan een code</string>
+    <string name="setup_scan_title">Scannen</string>
+    <string name="setup_point">Richt op de code op je computer</string>
+    <string name="setup_point_detail">Het gaat rechtstreeks via je wifi, versleuteld.</string>
+    <string name="setup_connecting">Verbinden met je computer…</string>
+    <string name="setup_not_found">Computer niet gevonden</string>
+    <string name="setup_not_found_detail">Zet beide apparaten op hetzelfde wifi-netwerk en scan opnieuw.</string>
+    <string name="setup_interrupted">De instellingen zijn niet aangekomen</string>
+    <string name="setup_interrupted_detail">Toon een nieuwe code op je computer en scan opnieuw.</string>
+    <string name="setup_newer">Werk Nimbra bij op deze telefoon en scan opnieuw.</string>
+    <string name="setup_scan_again">Opnieuw scannen</string>
+    <string name="setup_use_a_file">Gebruik een bestand</string>
+    <string name="setup_camera_refused">Nimbra kan de camera niet gebruiken</string>
+    <string name="setup_camera_refused_detail">Sta het toe in Instellingen om de code te scannen, of gebruik een instellingenbestand.</string>
+    <string name="setup_no_camera">De camera is niet beschikbaar</string>
+    <string name="setup_no_camera_detail">Probeer het opnieuw of gebruik een instellingenbestand.</string>
+    <string name="setup_reconnect">Verbind je accounts opnieuw</string>
+    <string name="setup_reconnect_detail">Je instellingen zijn er. De wachtwoorden zijn op je computer gebleven.</string>
+    <string name="setup_later">Later</string>
+    <string name="setup_open_now">Open zonder te wachten</string>
+    <string name="setup_all_set">Alles is klaar</string>
+    <string name="setup_all_set_detail">Je mail is onderweg.</string>
+    <string name="setup_open_nimbra">Open Nimbra</string>
+    <string name="setup_no_account_detail">Je instellingen zijn er. Voeg een account toe om te beginnen.</string>
+    <string name="setup_signed_in">Ingelogd</string>
+    <string name="setup_imported">Geïmporteerd vanaf je computer.</string>
+    <string name="setup_review_summary">Je voorkeuren worden die van je computer.</string>
+    <string name="setup_review_summary_accounts">Je voorkeuren worden die van je computer, net als de handtekeningen, adressen en labelkleuren van %1$s.</string>
+</resources>

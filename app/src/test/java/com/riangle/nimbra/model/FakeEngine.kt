@@ -37,6 +37,8 @@ import com.riangle.nimbra.core.OpenPgpKeyTrust
 import com.riangle.nimbra.core.OutgoingFile
 import com.riangle.nimbra.core.OutgoingMessage
 import com.riangle.nimbra.core.PaletteColor
+import com.riangle.nimbra.core.PhoneSetupException
+import com.riangle.nimbra.core.PhoneSetupInterface
 import com.riangle.nimbra.core.Person
 import com.riangle.nimbra.core.Preferences
 import com.riangle.nimbra.core.ProtectionProblem
@@ -797,8 +799,32 @@ class FakeFunctions : EngineFunctions {
 
     override fun settingsBackupFileName(): String = "Nimbra Settings.json"
 
+    override fun isPhoneSetupCode(text: String): Boolean = text.startsWith("nimbra-setup:")
+
+    /** Each scan's receiver, in order: what it answers is [phoneSetupAnswer]. */
+    val phoneSetups = mutableListOf<FakePhoneSetup>()
+    /** What the computer sends, or throws. */
+    var phoneSetupAnswer: (FakePhoneSetup) -> ByteArray = { throw PhoneSetupException.NotFound() }
+
+    override fun phoneSetup(): PhoneSetupInterface = FakePhoneSetup { phoneSetupAnswer(it) }.also { phoneSetups += it }
+
     companion object {
         const val SIGNATURE = "<div class=\"signature\">"
         const val QUOTE = "<div class=\"gmail_quote"
+    }
+}
+
+/** A computer's settings, or why they did not come: the code and the phone's name it was asked with, and whether it was stopped. */
+class FakePhoneSetup(private val answer: (FakePhoneSetup) -> ByteArray) : PhoneSetupInterface {
+    var asked: Pair<String, String>? = null
+    var isCancelled = false
+
+    override fun receive(code: String, deviceName: String): ByteArray {
+        asked = code to deviceName
+        return answer(this)
+    }
+
+    override fun cancel() {
+        isCancelled = true
     }
 }

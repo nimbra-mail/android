@@ -66,10 +66,11 @@ fun BackupReviewSheet(pending: PendingBackupImport, onDismiss: () -> Unit, onRep
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 // What it replaces, as the Mac's dialog says it, and its Spaces when it brings some.
-                val summary = if (review.accounts.isEmpty()) {
-                    stringResource(R.string.backup_review_summary, pending.name)
-                } else {
-                    stringResource(R.string.backup_review_summary_accounts, pending.name, listed(review.accounts))
+                val summary = when {
+                    pending.name == null && review.accounts.isEmpty() -> stringResource(R.string.setup_review_summary)
+                    pending.name == null -> stringResource(R.string.setup_review_summary_accounts, listed(review.accounts))
+                    review.accounts.isEmpty() -> stringResource(R.string.backup_review_summary, pending.name)
+                    else -> stringResource(R.string.backup_review_summary_accounts, pending.name, listed(review.accounts))
                 }
                 val spaces = if (review.spaces > 0u) pluralStringResource(R.plurals.backup_replace_spaces, review.spaces.toInt(), review.spaces.toInt()) else null
                 GroupFootnote(if (spaces == null) summary else "$summary $spaces")

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Configurar a partir do meu computador</string>
+    <string name="setup_scan_a_code">Ler um código</string>
+    <string name="setup_scan_title">Ler código</string>
+    <string name="setup_point">Aponte para o código no computador</string>
+    <string name="setup_point_detail">Vai diretamente pelo seu Wi-Fi, cifrado.</string>
+    <string name="setup_connecting">A ligar ao computador…</string>
+    <string name="setup_not_found">Computador não encontrado</string>
+    <string name="setup_not_found_detail">Ligue os dois dispositivos ao mesmo Wi-Fi e leia o código novamente.</string>
+    <string name="setup_interrupted">As definições não chegaram</string>
+    <string name="setup_interrupted_detail">Mostre um novo código no computador e leia-o novamente.</string>
+    <string name="setup_newer">Atualize o Nimbra neste telefone e leia o código novamente.</string>
+    <string name="setup_scan_again">Ler novamente</string>
+    <string name="setup_use_a_file">Usar um ficheiro</string>
+    <string name="setup_camera_refused">O Nimbra não pode usar a câmara</string>
+    <string name="setup_camera_refused_detail">Autorize-a nas Definições para ler o código, ou use um ficheiro de definições.</string>
+    <string name="setup_no_camera">A câmara não está disponível</string>
+    <string name="setup_no_camera_detail">Tente de novo ou use um ficheiro de definições.</string>
+    <string name="setup_reconnect">Volte a ligar as suas contas</string>
+    <string name="setup_reconnect_detail">As suas definições estão aqui. As palavras-passe ficaram no computador.</string>
+    <string name="setup_later">Mais tarde</string>
+    <string name="setup_open_now">Abrir sem esperar</string>
+    <string name="setup_all_set">Está tudo pronto</string>
+    <string name="setup_all_set_detail">O seu correio está a caminho.</string>
+    <string name="setup_open_nimbra">Abrir o Nimbra</string>
+    <string name="setup_no_account_detail">As suas definições estão aqui. Adicione uma conta para começar.</string>
+    <string name="setup_signed_in">Sessão iniciada</string>
+    <string name="setup_imported">Importado do computador.</string>
+    <string name="setup_review_summary">As suas preferências passam a ser as do computador.</string>
+    <string name="setup_review_summary_accounts">As suas preferências passam a ser as do computador, tal como as assinaturas, os endereços e as cores das etiquetas de %1$s.</string>
+</resources>

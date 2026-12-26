@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">從我的電腦設定</string>
+    <string name="setup_scan_a_code">掃描條碼</string>
+    <string name="setup_scan_title">掃描</string>
+    <string name="setup_point">對準電腦上的條碼</string>
+    <string name="setup_point_detail">透過你的 Wi-Fi 直接傳送，全程加密。</string>
+    <string name="setup_connecting">正在連接電腦…</string>
+    <string name="setup_not_found">找不到電腦</string>
+    <string name="setup_not_found_detail">請將兩部裝置連接到同一個 Wi-Fi，然後重新掃描。</string>
+    <string name="setup_interrupted">未能收到設定</string>
+    <string name="setup_interrupted_detail">請在電腦上顯示新的條碼，然後重新掃描。</string>
+    <string name="setup_newer">請更新這部手機上的 Nimbra，然後重新掃描。</string>
+    <string name="setup_scan_again">重新掃描</string>
+    <string name="setup_use_a_file">使用檔案</string>
+    <string name="setup_camera_refused">Nimbra 無法使用相機</string>
+    <string name="setup_camera_refused_detail">請在「設定」中允許使用相機以掃描行動條碼，或使用設定檔案。</string>
+    <string name="setup_no_camera">無法使用相機</string>
+    <string name="setup_no_camera_detail">請再試一次，或使用設定檔案。</string>
+    <string name="setup_reconnect">重新連接你的帳號</string>
+    <string name="setup_reconnect_detail">你的設定已就緒。密碼仍留在電腦上。</string>
+    <string name="setup_later">稍後</string>
+    <string name="setup_open_now">立即打開</string>
+    <string name="setup_all_set">一切就緒</string>
+    <string name="setup_all_set_detail">你的郵件即將送達。</string>
+    <string name="setup_open_nimbra">打開 Nimbra</string>
+    <string name="setup_no_account_detail">你的設定已就緒。加入帳號即可開始。</string>
+    <string name="setup_signed_in">已登入</string>
+    <string name="setup_imported">已從電腦輸入。</string>
+    <string name="setup_review_summary">你的偏好設定會變成電腦上的設定。</string>
+    <string name="setup_review_summary_accounts">你的偏好設定，以及 %1$s 的簽名、地址和標籤顏色，會變成電腦上的設定。</string>
+</resources>

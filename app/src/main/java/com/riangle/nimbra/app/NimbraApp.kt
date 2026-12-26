@@ -26,6 +26,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
@@ -50,24 +51,31 @@ import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.features.addaccount.AddAccountSheet
 import com.riangle.nimbra.features.compose.ComposeScreen
 import com.riangle.nimbra.features.notifications.NotificationAskSheet
+import com.riangle.nimbra.features.settings.BackupReviewSheet
 import com.riangle.nimbra.features.settings.SettingsSheet
+import com.riangle.nimbra.features.setup.PhoneSetupScreen
+import com.riangle.nimbra.features.setup.ReconnectScreen
 import com.riangle.nimbra.features.welcome.WelcomeScreen
 import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.HeldSend
 import com.riangle.nimbra.model.Phase
+import com.riangle.nimbra.model.PhoneSetupStep
 import com.riangle.nimbra.model.accountStripes
 import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.closeAddAccount
+import com.riangle.nimbra.model.closePhoneSetup
 import com.riangle.nimbra.model.dismissAlert
 import com.riangle.nimbra.model.followNetwork
+import com.riangle.nimbra.model.importPhoneSetup
 import com.riangle.nimbra.model.keepSystemContactsCurrent
 import com.riangle.nimbra.model.learnContacts
 import com.riangle.nimbra.model.leaveHeldSend
 import com.riangle.nimbra.model.loadAccountPhotos
 import com.riangle.nimbra.model.notNowNotifications
 import com.riangle.nimbra.model.openHeldSend
+import com.riangle.nimbra.model.openPhoneSetup
 import com.riangle.nimbra.model.ownAddresses
 import com.riangle.nimbra.model.ownAddressesByAccount
 import com.riangle.nimbra.model.retryUnreadable
@@ -108,7 +116,9 @@ fun NimbraApp(model: AppModel) {
         LocalAccountStripes provides stripes,
         LocalOwnAddresses provides remember(state.allAccounts) { state.ownAddressesByAccount },
     ) {
-        Box(Modifier.fillMaxSize().background(NimbraTheme.colors.bgList)) {
+        // Covered by Reconnect your accounts, it is not TalkBack's to read.
+        val covered = if (state.reconnecting != null) Modifier.clearAndSetSemantics {} else Modifier
+        Box(Modifier.fillMaxSize().then(covered).background(NimbraTheme.colors.bgList)) {
             when (state.phase) {
                 // The launch: the list's background alone, as iOS's.
                 Phase.Starting -> Unit
@@ -117,6 +127,7 @@ fun NimbraApp(model: AppModel) {
                     onSignIn = { model.signIn(it) },
                     onOtherAddress = { model.addAccount(AddAccountStart.OtherAddress) },
                     onGmail = { model.addAccount(AddAccountStart.Gmail) },
+                    onSetUp = { model.openPhoneSetup() },
                     window = window,
                 )
                 // The tabs, or the foldable's and the tablet's columns, by the window's width.
@@ -138,10 +149,18 @@ fun NimbraApp(model: AppModel) {
                 ComposeScreen(model, state, composer)
             }
         }
+        // Reconnect your accounts, over the tabs once a computer's settings are in (or over Welcome, with no account in them).
+        AnimatedContent(
+            targetState = state.reconnecting != null,
+            transitionSpec = { slideInVertically(tween(350)) { it } togetherWith slideOutVertically(tween(300)) { it } },
+            label = "reconnect",
+        ) { shown -> if (shown) ReconnectScreen(model, state) }
         if (state.showsSettings) SettingsSheet(model, state, centred = window.layout == AppLayout.Regular, width = window.width, height = window.height)
     }
     state.addingAccount?.let { start -> AddAccount(model, start, state.isSigningIn) }
-    if (state.notifications.isAsking) {
+    PhoneSetup(model, state.phoneSetup)
+    // 16 · Ask waits until the accounts are signed in to, or left for later.
+    if (state.notifications.isAsking && state.reconnecting == null && state.phoneSetup == null) {
         NotificationAskSheet(
             onTurnOn = { model.turnOnNotifications() },
             onNotNow = { model.notNowNotifications() },
@@ -154,6 +173,19 @@ fun NimbraApp(model: AppModel) {
     StayCurrent(model, state.phase, state.accountId, state.snoozes)
     KeepPictures(model, state)
     FollowNetwork(model, state)
+}
+
+/** Set up from my computer, over Welcome or Settings: the camera, or what the import would change, to confirm. */
+@Composable
+private fun PhoneSetup(model: AppModel, step: PhoneSetupStep?) {
+    val scope = rememberCoroutineScope()
+    when (step) {
+        null -> Unit
+        is PhoneSetupStep.Review -> BackupReviewSheet(step.pending, onDismiss = { model.closePhoneSetup() }) {
+            scope.launch { model.importPhoneSetup(step.pending) }
+        }
+        else -> PhoneSetupScreen(model, step)
+    }
 }
 
 /**

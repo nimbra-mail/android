@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Beállítás a számítógépemről</string>
+    <string name="setup_scan_a_code">Kód beolvasása</string>
+    <string name="setup_scan_title">Beolvasás</string>
+    <string name="setup_point">Irányítsa a kamerát a számítógépen látható kódra</string>
+    <string name="setup_point_detail">Közvetlenül az Ön Wi-Fi-hálózatán halad, titkosítva.</string>
+    <string name="setup_connecting">Csatlakozás a számítógéphez…</string>
+    <string name="setup_not_found">A számítógép nem található</string>
+    <string name="setup_not_found_detail">Csatlakoztassa mindkét eszközt ugyanahhoz a Wi-Fi-hálózathoz, majd olvassa be újra a kódot.</string>
+    <string name="setup_interrupted">A beállítások nem érkeztek meg</string>
+    <string name="setup_interrupted_detail">Jelenítsen meg új kódot a számítógépen, majd olvassa be újra.</string>
+    <string name="setup_newer">Frissítse a Nimbrát ezen a telefonon, majd olvassa be újra a kódot.</string>
+    <string name="setup_scan_again">Beolvasás újra</string>
+    <string name="setup_use_a_file">Fájl használata</string>
+    <string name="setup_camera_refused">A Nimbra nem használhatja a kamerát</string>
+    <string name="setup_camera_refused_detail">A kód beolvasásához engedélyezze a Beállításokban, vagy használjon beállításfájlt.</string>
+    <string name="setup_no_camera">A kamera nem érhető el</string>
+    <string name="setup_no_camera_detail">Próbálja újra, vagy használjon beállításfájlt.</string>
+    <string name="setup_reconnect">Csatlakoztassa újra a fiókjait</string>
+    <string name="setup_reconnect_detail">A beállításai megérkeztek. A jelszavak a számítógépén maradtak.</string>
+    <string name="setup_later">Később</string>
+    <string name="setup_open_now">Megnyitás várakozás nélkül</string>
+    <string name="setup_all_set">Minden készen áll</string>
+    <string name="setup_all_set_detail">A levelei úton vannak.</string>
+    <string name="setup_open_nimbra">A Nimbra megnyitása</string>
+    <string name="setup_no_account_detail">A beállításai megérkeztek. A kezdéshez adjon hozzá egy fiókot.</string>
+    <string name="setup_signed_in">Bejelentkezve</string>
+    <string name="setup_imported">Importálva a számítógépéről.</string>
+    <string name="setup_review_summary">A beállításai a számítógépén lévőkre cserélődnek.</string>
+    <string name="setup_review_summary_accounts">A beállításai a számítógépén lévőkre cserélődnek, ahogy a következők aláírásai, címei és címkeszínei is: %1$s.</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Nastavit z mého počítače</string>
+    <string name="setup_scan_a_code">Naskenovat kód</string>
+    <string name="setup_scan_title">Skenovat</string>
+    <string name="setup_point">Namiř na kód na počítači</string>
+    <string name="setup_point_detail">Jde to přímo přes tvou Wi-Fi, šifrovaně.</string>
+    <string name="setup_connecting">Připojování k počítači…</string>
+    <string name="setup_not_found">Počítač nenalezen</string>
+    <string name="setup_not_found_detail">Připoj obě zařízení ke stejné Wi-Fi a naskenuj kód znovu.</string>
+    <string name="setup_interrupted">Nastavení nedorazila</string>
+    <string name="setup_interrupted_detail">Zobraz na počítači nový kód a naskenuj ho.</string>
+    <string name="setup_newer">Aktualizuj Nimbru v tomto telefonu a naskenuj kód znovu.</string>
+    <string name="setup_scan_again">Skenovat znovu</string>
+    <string name="setup_use_a_file">Použít soubor</string>
+    <string name="setup_camera_refused">Nimbra nemůže použít fotoaparát</string>
+    <string name="setup_camera_refused_detail">Povol ho v Nastavení a naskenuj kód, nebo použij soubor s nastavením.</string>
+    <string name="setup_no_camera">Fotoaparát není k dispozici</string>
+    <string name="setup_no_camera_detail">Zkus to znovu, nebo použij soubor s nastavením.</string>
+    <string name="setup_reconnect">Připoj znovu své účty</string>
+    <string name="setup_reconnect_detail">Tvá nastavení jsou tady. Hesla zůstala v počítači.</string>
+    <string name="setup_later">Později</string>
+    <string name="setup_open_now">Otevřít bez čekání</string>
+    <string name="setup_all_set">Vše je připraveno</string>
+    <string name="setup_all_set_detail">Tvá pošta je na cestě.</string>
+    <string name="setup_open_nimbra">Otevřít Nimbru</string>
+    <string name="setup_no_account_detail">Tvá nastavení jsou tady. Začni přidáním účtu.</string>
+    <string name="setup_signed_in">Přihlášeno</string>
+    <string name="setup_imported">Importováno z počítače.</string>
+    <string name="setup_review_summary">Tvé předvolby se nahradí těmi z počítače.</string>
+    <string name="setup_review_summary_accounts">Tvé předvolby se nahradí těmi z počítače, stejně jako podpisy, adresy a barvy štítků účtů %1$s.</string>
+</resources>
