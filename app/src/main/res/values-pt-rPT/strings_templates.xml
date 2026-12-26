@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Modelos</string>
+    <string name="template_search">Pesquisar modelos</string>
+    <string name="template_none">Nenhum modelo guardado</string>
+    <string name="template_how">Para criar um modelo, escreva uma mensagem e escolha Guardar como modelo. Para o atualizar, guarde a nova versão com o mesmo nome.</string>
+    <string name="template_tap_to_add">Toque num para o adicionar à mensagem.</string>
+    <string name="template_tap_to_start">Toque num para começar uma mensagem com ele.</string>
+    <string name="template_each_device">Todas as contas os usam. Cada dispositivo tem os seus, e uma cópia de segurança das definições inclui-os.</string>
+    <string name="template_not_found">Nenhum modelo tem isto no nome ou no assunto.</string>
+    <string name="template_save_as">Guardar como modelo…</string>
+    <string name="template_save_title">Guardar como modelo</string>
+    <string name="template_save_detail">Guarda o assunto e a mensagem. Os destinatários, anexos, a sua assinatura e o texto citado não são incluídos.</string>
+    <string name="template_name">Nome do modelo</string>
+    <string name="template_untitled">Sem título</string>
+    <string name="template_replace">Substituir</string>
+    <string name="template_save">Guardar</string>
+    <string name="template_replaces">Já existe um modelo com este nome. Substituir?</string>
+    <string name="template_replace_how">Para substituir um modelo existente, introduza o nome dele.</string>
+    <string name="template_saved">Guardado como modelo “%1$s”</string>
+    <string name="template_empty">Escreva algo na mensagem para a guardar como modelo.</string>
+    <string name="template_too_large">Demasiado grande para um modelo. Retire uma imagem e tente novamente.</string>
+    <string name="template_full">Pode ter até %1$s modelos. Elimine um em Caixas de correio › Modelos.</string>
+    <string name="template_no_room">Não há mais espaço para modelos. Elimine um em Caixas de correio › Modelos.</string>
+    <string name="template_taken">Outro modelo já tem este nome.</string>
+    <string name="template_rename">Mudar o nome</string>
+    <string name="template_delete">Eliminar modelo</string>
+    <string name="template_deleted">“%1$s” eliminado</string>
+</resources>

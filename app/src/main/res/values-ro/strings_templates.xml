@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Șabloane</string>
+    <string name="template_search">Căutați șabloane</string>
+    <string name="template_none">Niciun șablon salvat</string>
+    <string name="template_how">Pentru a crea un șablon, scrieți un mesaj și alegeți Salvați ca șablon. Pentru a-l actualiza, salvați noua versiune cu același nume.</string>
+    <string name="template_tap_to_add">Atingeți unul pentru a-l adăuga în mesaj.</string>
+    <string name="template_tap_to_start">Atingeți unul pentru a începe un mesaj cu el.</string>
+    <string name="template_each_device">Le folosesc toate conturile. Fiecare dispozitiv le are pe ale lui, iar o copie de rezervă a setărilor le include.</string>
+    <string name="template_not_found">Niciun șablon nu conține acest text în nume sau subiect.</string>
+    <string name="template_save_as">Salvați ca șablon…</string>
+    <string name="template_save_title">Salvați ca șablon</string>
+    <string name="template_save_detail">Salvează subiectul și mesajul. Destinatarii, atașamentele, semnătura și textul citat nu sunt incluse.</string>
+    <string name="template_name">Numele șablonului</string>
+    <string name="template_untitled">Fără titlu</string>
+    <string name="template_replace">Înlocuiți</string>
+    <string name="template_save">Salvați</string>
+    <string name="template_replaces">Există deja un șablon cu acest nume. Îl înlocuiți?</string>
+    <string name="template_replace_how">Pentru a înlocui un șablon existent, introduceți numele lui.</string>
+    <string name="template_saved">Salvat ca șablonul „%1$s”</string>
+    <string name="template_empty">Scrieți ceva în mesaj ca să-l salvați ca șablon.</string>
+    <string name="template_too_large">Prea mare pentru un șablon. Scoateți o imagine și încercați din nou.</string>
+    <string name="template_full">Puteți avea cel mult %1$s șabloane. Ștergeți unul din Căsuțe poștale › Șabloane.</string>
+    <string name="template_no_room">Nu mai este loc pentru șabloane. Ștergeți unul din Căsuțe poștale › Șabloane.</string>
+    <string name="template_taken">Alt șablon are deja acest nume.</string>
+    <string name="template_rename">Redenumiți</string>
+    <string name="template_delete">Ștergeți șablonul</string>
+    <string name="template_deleted">„%1$s” a fost șters</string>
+</resources>

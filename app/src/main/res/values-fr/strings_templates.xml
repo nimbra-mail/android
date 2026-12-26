@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Modèles</string>
+    <string name="template_search">Rechercher des modèles</string>
+    <string name="template_none">Aucun modèle enregistré</string>
+    <string name="template_how">Pour créer un modèle, écrivez un message et choisissez Enregistrer comme modèle. Pour le mettre à jour, enregistrez la nouvelle version sous le même nom.</string>
+    <string name="template_tap_to_add">Touchez-en un pour l’ajouter à votre message.</string>
+    <string name="template_tap_to_start">Touchez-en un pour commencer un message avec.</string>
+    <string name="template_each_device">Tous les comptes les utilisent. Chaque appareil a les siens, et une sauvegarde des réglages les emporte.</string>
+    <string name="template_not_found">Aucun modèle ne contient cela dans son nom ou son objet.</string>
+    <string name="template_save_as">Enregistrer comme modèle…</string>
+    <string name="template_save_title">Enregistrer comme modèle</string>
+    <string name="template_save_detail">Enregistre l’objet et le message. Les destinataires, les pièces jointes, votre signature et le texte cité ne sont pas inclus.</string>
+    <string name="template_name">Nom du modèle</string>
+    <string name="template_untitled">Sans titre</string>
+    <string name="template_replace">Remplacer</string>
+    <string name="template_save">Enregistrer</string>
+    <string name="template_replaces">Un modèle porte déjà ce nom. Le remplacer ?</string>
+    <string name="template_replace_how">Pour remplacer un modèle existant, saisissez son nom.</string>
+    <string name="template_saved">Enregistré comme modèle « %1$s »</string>
+    <string name="template_empty">Écrivez quelque chose dans le message pour l’enregistrer comme modèle.</string>
+    <string name="template_too_large">Trop volumineux pour un modèle. Retirez une image et réessayez.</string>
+    <string name="template_full">Vous pouvez avoir jusqu’à %1$s modèles. Supprimez-en un dans Boîtes aux lettres › Modèles.</string>
+    <string name="template_no_room">Il n’y a plus de place pour vos modèles. Supprimez-en un dans Boîtes aux lettres › Modèles.</string>
+    <string name="template_taken">Un autre modèle porte déjà ce nom.</string>
+    <string name="template_rename">Renommer</string>
+    <string name="template_delete">Supprimer le modèle</string>
+    <string name="template_deleted">« %1$s » supprimé</string>
+</resources>

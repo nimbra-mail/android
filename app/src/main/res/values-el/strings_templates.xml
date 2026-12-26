@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Πρότυπα</string>
+    <string name="template_search">Αναζήτηση προτύπων</string>
+    <string name="template_none">Δεν υπάρχουν αποθηκευμένα πρότυπα</string>
+    <string name="template_how">Για να δημιουργήσετε πρότυπο, γράψτε ένα μήνυμα και επιλέξτε Αποθήκευση ως πρότυπο. Για να ενημερώσετε ένα, αποθηκεύστε τη νέα έκδοση με το ίδιο όνομα.</string>
+    <string name="template_tap_to_add">Πατήστε ένα για να προστεθεί στο μήνυμά σας.</string>
+    <string name="template_tap_to_start">Πατήστε ένα για να ξεκινήσετε μήνυμα με αυτό.</string>
+    <string name="template_each_device">Τα χρησιμοποιούν όλοι οι λογαριασμοί. Κάθε συσκευή έχει τα δικά της και το αντίγραφο ασφαλείας των ρυθμίσεων τα περιλαμβάνει.</string>
+    <string name="template_not_found">Κανένα πρότυπο δεν το έχει στο όνομα ή στο θέμα του.</string>
+    <string name="template_save_as">Αποθήκευση ως πρότυπο…</string>
+    <string name="template_save_title">Αποθήκευση ως πρότυπο</string>
+    <string name="template_save_detail">Αποθηκεύει το θέμα και το μήνυμα. Οι παραλήπτες, τα συνημμένα, η υπογραφή σας και το παρατιθέμενο κείμενο δεν περιλαμβάνονται.</string>
+    <string name="template_name">Όνομα προτύπου</string>
+    <string name="template_untitled">Χωρίς τίτλο</string>
+    <string name="template_replace">Αντικατάσταση</string>
+    <string name="template_save">Αποθήκευση</string>
+    <string name="template_replaces">Υπάρχει ήδη πρότυπο με αυτό το όνομα. Αντικατάσταση;</string>
+    <string name="template_replace_how">Για να αντικαταστήσετε ένα υπάρχον πρότυπο, πληκτρολογήστε το όνομά του.</string>
+    <string name="template_saved">Αποθηκεύτηκε ως πρότυπο «%1$s»</string>
+    <string name="template_empty">Γράψτε κάτι στο μήνυμα για να το αποθηκεύσετε ως πρότυπο.</string>
+    <string name="template_too_large">Πολύ μεγάλο για πρότυπο. Αφαιρέστε μια εικόνα και δοκιμάστε ξανά.</string>
+    <string name="template_full">Μπορείτε να έχετε έως %1$s πρότυπα. Διαγράψτε ένα στα Γραμματοκιβώτια › Πρότυπα.</string>
+    <string name="template_no_room">Δεν υπάρχει άλλος χώρος για πρότυπα. Διαγράψτε ένα στα Γραμματοκιβώτια › Πρότυπα.</string>
+    <string name="template_taken">Υπάρχει ήδη άλλο πρότυπο με αυτό το όνομα.</string>
+    <string name="template_rename">Μετονομασία</string>
+    <string name="template_delete">Διαγραφή προτύπου</string>
+    <string name="template_deleted">Το «%1$s» διαγράφηκε</string>
+</resources>

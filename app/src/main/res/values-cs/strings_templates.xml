@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Šablony</string>
+    <string name="template_search">Hledat šablony</string>
+    <string name="template_none">Žádné uložené šablony</string>
+    <string name="template_how">Šablonu vytvoříš tak, že napíšeš zprávu a zvolíš Uložit jako šablonu. Chceš-li ji změnit, ulož novou verzi pod stejným názvem.</string>
+    <string name="template_tap_to_add">Klepnutím ji přidáš do zprávy.</string>
+    <string name="template_tap_to_start">Klepnutím s ní začneš zprávu.</string>
+    <string name="template_each_device">Používají je všechny účty. Každé zařízení má své vlastní a záloha nastavení je přenese.</string>
+    <string name="template_not_found">Žádná šablona to nemá v názvu ani předmětu.</string>
+    <string name="template_save_as">Uložit jako šablonu…</string>
+    <string name="template_save_title">Uložit jako šablonu</string>
+    <string name="template_save_detail">Uloží předmět a text zprávy. Příjemci, přílohy, podpis a citovaný text se neukládají.</string>
+    <string name="template_name">Název šablony</string>
+    <string name="template_untitled">Bez názvu</string>
+    <string name="template_replace">Nahradit</string>
+    <string name="template_save">Uložit</string>
+    <string name="template_replaces">Šablona s tímto názvem už existuje. Nahradit ji?</string>
+    <string name="template_replace_how">Chceš-li nahradit existující šablonu, zadej její název.</string>
+    <string name="template_saved">Uloženo jako šablona „%1$s“</string>
+    <string name="template_empty">Napiš něco do zprávy, abys ji mohl uložit jako šablonu.</string>
+    <string name="template_too_large">Na šablonu je to moc velké. Odeber obrázek a zkus to znovu.</string>
+    <string name="template_full">Šablon může být nejvýš %1$s. Nějakou smaž v části Schránky › Šablony.</string>
+    <string name="template_no_room">Pro šablony už není místo. Smaž některou v části Schránky › Šablony.</string>
+    <string name="template_taken">Šablona s tímto názvem už existuje.</string>
+    <string name="template_rename">Přejmenovat</string>
+    <string name="template_delete">Smazat šablonu</string>
+    <string name="template_deleted">„%1$s“ smazána</string>
+</resources>

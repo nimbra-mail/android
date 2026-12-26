@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Şablonlar</string>
+    <string name="template_search">Şablonlarda ara</string>
+    <string name="template_none">Kayıtlı şablon yok</string>
+    <string name="template_how">Şablon oluşturmak için bir ileti yazın ve Şablon olarak kaydet’i seçin. Güncellemek için yeni sürümü aynı adla kaydedin.</string>
+    <string name="template_tap_to_add">İletinize eklemek için birine dokunun.</string>
+    <string name="template_tap_to_start">Onunla bir ileti başlatmak için birine dokunun.</string>
+    <string name="template_each_device">Tüm hesaplar bunları kullanır. Her cihazın kendi şablonları vardır ve ayar yedeği bunları içerir.</string>
+    <string name="template_not_found">Adında veya konusunda bu geçen şablon yok.</string>
+    <string name="template_save_as">Şablon olarak kaydet…</string>
+    <string name="template_save_title">Şablon olarak kaydet</string>
+    <string name="template_save_detail">Konuyu ve iletiyi kaydeder. Alıcılar, ekler, imzanız ve alıntılanan metin dahil edilmez.</string>
+    <string name="template_name">Şablon adı</string>
+    <string name="template_untitled">Adsız</string>
+    <string name="template_replace">Değiştir</string>
+    <string name="template_save">Kaydet</string>
+    <string name="template_replaces">Bu adda bir şablon zaten var. Değiştirilsin mi?</string>
+    <string name="template_replace_how">Var olan bir şablonu değiştirmek için adını girin.</string>
+    <string name="template_saved">“%1$s” şablonu olarak kaydedildi</string>
+    <string name="template_empty">Şablon olarak kaydetmek için iletiye bir şey yazın.</string>
+    <string name="template_too_large">Şablon için çok büyük. Bir resmi çıkarıp yeniden deneyin.</string>
+    <string name="template_full">En fazla %1$s şablonunuz olabilir. Posta Kutuları › Şablonlar bölümünden birini silin.</string>
+    <string name="template_no_room">Şablonlar için yer kalmadı. Posta Kutuları › Şablonlar bölümünden birini silin.</string>
+    <string name="template_taken">Bu ada sahip başka bir şablon var.</string>
+    <string name="template_rename">Yeniden adlandır</string>
+    <string name="template_delete">Şablonu sil</string>
+    <string name="template_deleted">“%1$s” silindi</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">範本</string>
+    <string name="template_search">搜尋範本</string>
+    <string name="template_none">沒有已儲存的範本</string>
+    <string name="template_how">要建立範本，請寫好郵件，然後選擇「儲存為範本」。要更新範本，請以相同名稱儲存新版本。</string>
+    <string name="template_tap_to_add">點一下範本，即可加入郵件。</string>
+    <string name="template_tap_to_start">點一下範本，即可用它開始寫郵件。</string>
+    <string name="template_each_device">所有帳號共用這些範本。每部裝置各有自己的範本，設定備份會包含它們。</string>
+    <string name="template_not_found">沒有名稱或主旨包含此內容的範本。</string>
+    <string name="template_save_as">儲存為範本…</string>
+    <string name="template_save_title">儲存為範本</string>
+    <string name="template_save_detail">儲存主旨和內文。不包含收件者、附件、簽名和引用的文字。</string>
+    <string name="template_name">範本名稱</string>
+    <string name="template_untitled">未命名</string>
+    <string name="template_replace">取代</string>
+    <string name="template_save">儲存</string>
+    <string name="template_replaces">已有同名範本。要取代嗎？</string>
+    <string name="template_replace_how">要取代現有範本，請輸入它的名稱。</string>
+    <string name="template_saved">已儲存為範本「%1$s」</string>
+    <string name="template_empty">請先在內文中寫點內容，再儲存為範本。</string>
+    <string name="template_too_large">內容太大，無法儲存為範本。請刪除一張圖片後再試一次。</string>
+    <string name="template_full">最多可有 %1$s 個範本。請在「信箱 › 範本」中刪除一個。</string>
+    <string name="template_no_room">範本已沒有可用空間。請在「信箱 › 範本」中刪除一個。</string>
+    <string name="template_taken">已有同名的範本。</string>
+    <string name="template_rename">重新命名</string>
+    <string name="template_delete">刪除範本</string>
+    <string name="template_deleted">已刪除「%1$s」</string>
+</resources>

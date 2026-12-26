@@ -7,7 +7,9 @@ import com.riangle.nimbra.core.KeyImportProblem
 import com.riangle.nimbra.core.NimbraException
 import com.riangle.nimbra.core.ProtectionProblem
 import com.riangle.nimbra.core.SecurityScheme
+import com.riangle.nimbra.core.TemplateException
 import com.riangle.nimbra.model.Words
+import com.riangle.nimbra.model.templateRefusal
 
 /**
  * What went wrong, in the states the app shows, as the iOS app's `MailError`: the engine's
@@ -135,6 +137,7 @@ sealed class MailError : Exception() {
         /** Maps what an engine call threw. Engine messages never carry a secret. */
         fun from(error: Throwable): MailError = when (error) {
             is MailError -> error
+            is TemplateException -> templateRefusal(error)
             is NimbraException.SignedOut -> SignedOut(error.accountId)
             is NimbraException.NeedsAppPassword -> NeedsAppPassword(error.accountId, error.provider)
             is NimbraException.Offline -> Offline

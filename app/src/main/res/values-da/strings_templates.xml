@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Skabeloner</string>
+    <string name="template_search">Søg i skabeloner</string>
+    <string name="template_none">Ingen gemte skabeloner</string>
+    <string name="template_how">Opret en skabelon ved at skrive en besked og vælge Gem som skabelon. Gem den nye version under samme navn for at opdatere en.</string>
+    <string name="template_tap_to_add">Tryk på en for at føje den til din besked.</string>
+    <string name="template_tap_to_start">Tryk på en for at starte en besked med den.</string>
+    <string name="template_each_device">Alle konti bruger dem. Hver enhed har sine egne, og en sikkerhedskopi af indstillingerne tager dem med.</string>
+    <string name="template_not_found">Ingen skabelon har dette i navn eller emne.</string>
+    <string name="template_save_as">Gem som skabelon…</string>
+    <string name="template_save_title">Gem som skabelon</string>
+    <string name="template_save_detail">Gemmer emnet og beskeden. Modtagere, vedhæftede filer, din signatur og citeret tekst kommer ikke med.</string>
+    <string name="template_name">Skabelonens navn</string>
+    <string name="template_untitled">Uden navn</string>
+    <string name="template_replace">Erstat</string>
+    <string name="template_save">Gem</string>
+    <string name="template_replaces">Der findes allerede en skabelon med dette navn. Vil du erstatte den?</string>
+    <string name="template_replace_how">Skriv navnet på en eksisterende skabelon for at erstatte den.</string>
+    <string name="template_saved">Gemt som skabelonen “%1$s”</string>
+    <string name="template_empty">Skriv noget i beskeden for at gemme den som skabelon.</string>
+    <string name="template_too_large">For stor til en skabelon. Fjern et billede, og prøv igen.</string>
+    <string name="template_full">Du kan højst have %1$s skabeloner. Slet en i Postkasser › Skabeloner.</string>
+    <string name="template_no_room">Der er ikke plads til flere skabeloner. Slet en i Postkasser › Skabeloner.</string>
+    <string name="template_taken">En anden skabelon har allerede dette navn.</string>
+    <string name="template_rename">Omdøb</string>
+    <string name="template_delete">Slet skabelon</string>
+    <string name="template_deleted">“%1$s” slettet</string>
+</resources>

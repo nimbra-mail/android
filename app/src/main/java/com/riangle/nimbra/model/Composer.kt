@@ -118,6 +118,10 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
     var written by mutableStateOf("")
     /** What was written, as text. */
     var text by mutableStateOf("")
+    /** A template it starts with, still to go in the editor's page (`ComposeEditorModel.insertTemplate`). */
+    var template: String? = null
+    /** Whether something is written, a picture too; neither the signature nor the quote is. */
+    val isWritten: Boolean get() = text.isNotBlank() || !TemplateText.isBlank(written)
     var signature by mutableStateOf<Signature?>(null)
     /** The signature as text, as the editor shows it (for the text part). */
     var signatureText by mutableStateOf("")
@@ -207,7 +211,7 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
 
     /** Anything typed or attached. */
     val hasContent: Boolean
-        get() = text.isNotBlank() ||
+        get() = text.isNotBlank() || written.contains("<img") ||
             // Always Bcc's own addresses are nothing written.
             (to + cc + bcc.filterNot { it.isIn(alwaysBcc) }).isNotEmpty() ||
             listOf(typingTo, typingCc, typingBcc).any { it.isNotBlank() } ||

@@ -19,6 +19,7 @@ import com.riangle.nimbra.core.BackupReview
 import com.riangle.nimbra.core.CatchUpResult
 import com.riangle.nimbra.core.CategoryStyle
 import com.riangle.nimbra.core.ChangeWatch
+import com.riangle.nimbra.core.DeletedTemplate
 import com.riangle.nimbra.core.Discovery
 import com.riangle.nimbra.core.DraftMessage
 import com.riangle.nimbra.core.DraftStart
@@ -37,6 +38,7 @@ import com.riangle.nimbra.core.LinkedMessage
 import com.riangle.nimbra.core.MailHeld
 import com.riangle.nimbra.core.MailMessage
 import com.riangle.nimbra.core.MailServers
+import com.riangle.nimbra.core.MailTemplate
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
@@ -119,6 +121,8 @@ class SampleEngine(
     private val spaceKeeper: SampleSpaces = SampleSpaces(),
     /** Who waits in Gatekeeper, on for every account: none when it has no mail at all (the demo's Inbox zero). */
     unanswered: List<SampleData.Item> = if (items.isEmpty()) emptyList() else SampleData.waiting(),
+    /** Its templates: the demo's five. */
+    private val templateKeeper: SampleTemplates = SampleTemplates(SampleTemplates.sample),
 ) : MailEngine by unsupportedEngine() {
     private val lock = Any()
     /** The accounts whose inbox was listed (all of them, but in the first-sync demo). */
@@ -1252,6 +1256,19 @@ class SampleEngine(
 
     /** The sample keeps nothing from a backup: it says what it would have done. */
     override fun importSettingsBackup(bytes: ByteArray): BackupReview = reviewSettingsBackup(bytes)
+
+    override fun templates(): List<MailTemplate> = synchronized(lock) { templateKeeper.all() }
+
+    override fun templateNamed(name: String): MailTemplate? = synchronized(lock) { templateKeeper.named(name) }
+
+    override fun saveTemplate(name: String, untitled: String, subject: String, html: String): MailTemplate =
+        synchronized(lock) { templateKeeper.save(name, untitled, subject, html) }
+
+    override fun renameTemplate(templateId: String, name: String) = synchronized(lock) { templateKeeper.rename(templateId, name) }
+
+    override fun deleteTemplate(templateId: String): DeletedTemplate? = synchronized(lock) { templateKeeper.delete(templateId) }
+
+    override fun restoreTemplate(deleted: DeletedTemplate) = synchronized(lock) { templateKeeper.restore(deleted) }
 
     override fun keptAccountPhoto(accountId: String): ByteArray? {
         account(accountId)

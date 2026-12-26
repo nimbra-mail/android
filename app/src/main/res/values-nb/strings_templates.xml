@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Maler</string>
+    <string name="template_search">Søk i maler</string>
+    <string name="template_none">Ingen lagrede maler</string>
+    <string name="template_how">Lag en mal ved å skrive en melding og velge Lagre som mal. Oppdater en mal ved å lagre den nye versjonen med samme navn.</string>
+    <string name="template_tap_to_add">Trykk på en for å legge den til i meldingen.</string>
+    <string name="template_tap_to_start">Trykk på en for å starte en melding med den.</string>
+    <string name="template_each_device">Alle kontoer bruker dem. Hver enhet har sine egne, og en sikkerhetskopi av innstillingene tar dem med.</string>
+    <string name="template_not_found">Ingen mal har dette i navnet eller emnet.</string>
+    <string name="template_save_as">Lagre som mal …</string>
+    <string name="template_save_title">Lagre som mal</string>
+    <string name="template_save_detail">Lagrer emnet og meldingen. Mottakere, vedlegg, signaturen din og sitert tekst blir ikke med.</string>
+    <string name="template_name">Navn på malen</string>
+    <string name="template_untitled">Uten navn</string>
+    <string name="template_replace">Erstatt</string>
+    <string name="template_save">Lagre</string>
+    <string name="template_replaces">Det finnes allerede en mal med dette navnet. Vil du erstatte den?</string>
+    <string name="template_replace_how">Skriv inn navnet på en eksisterende mal for å erstatte den.</string>
+    <string name="template_saved">Lagret som malen «%1$s»</string>
+    <string name="template_empty">Skriv noe i meldingen for å lagre den som mal.</string>
+    <string name="template_too_large">For stor for en mal. Fjern et bilde og prøv igjen.</string>
+    <string name="template_full">Du kan ha opptil %1$s maler. Slett en i Postbokser › Maler.</string>
+    <string name="template_no_room">Det er ikke plass til flere maler. Slett en i Postbokser › Maler.</string>
+    <string name="template_taken">En annen mal har allerede dette navnet.</string>
+    <string name="template_rename">Gi nytt navn</string>
+    <string name="template_delete">Slett mal</string>
+    <string name="template_deleted">«%1$s» slettet</string>
+</resources>

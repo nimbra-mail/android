@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">模板</string>
+    <string name="template_search">搜索模板</string>
+    <string name="template_none">没有已保存的模板</string>
+    <string name="template_how">要创建模板，请写好邮件，然后选择“存为模板”。要更新模板，请以相同名称保存新版本。</string>
+    <string name="template_tap_to_add">轻点一个模板，将其添加到邮件中。</string>
+    <string name="template_tap_to_start">轻点一个模板，用它开始写邮件。</string>
+    <string name="template_each_device">所有账户共用这些模板。每台设备各有自己的模板，设置备份会包含它们。</string>
+    <string name="template_not_found">没有名称或主题包含此内容的模板。</string>
+    <string name="template_save_as">存为模板…</string>
+    <string name="template_save_title">存为模板</string>
+    <string name="template_save_detail">保存主题和正文。不包括收件人、附件、签名和引用的文字。</string>
+    <string name="template_name">模板名称</string>
+    <string name="template_untitled">未命名</string>
+    <string name="template_replace">替换</string>
+    <string name="template_save">保存</string>
+    <string name="template_replaces">已有同名模板。要替换吗？</string>
+    <string name="template_replace_how">要替换现有模板，请输入它的名称。</string>
+    <string name="template_saved">已存为模板“%1$s”</string>
+    <string name="template_empty">请先在正文中写点内容，再存为模板。</string>
+    <string name="template_too_large">内容太大，无法存为模板。请删掉一张图片后重试。</string>
+    <string name="template_full">最多可有 %1$s 个模板。请在“邮箱 › 模板”中删除一个。</string>
+    <string name="template_no_room">模板已没有可用空间。请在“邮箱 › 模板”中删除一个。</string>
+    <string name="template_taken">已有同名的模板。</string>
+    <string name="template_rename">重命名</string>
+    <string name="template_delete">删除模板</string>
+    <string name="template_deleted">已删除“%1$s”</string>
+</resources>

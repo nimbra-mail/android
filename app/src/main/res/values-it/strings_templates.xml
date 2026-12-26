@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Modelli</string>
+    <string name="template_search">Cerca modelli</string>
+    <string name="template_none">Nessun modello salvato</string>
+    <string name="template_how">Per creare un modello, scrivi un messaggio e scegli Salva come modello. Per aggiornarlo, salva la nuova versione con lo stesso nome.</string>
+    <string name="template_tap_to_add">Toccane uno per aggiungerlo al messaggio.</string>
+    <string name="template_tap_to_start">Toccane uno per iniziare un messaggio.</string>
+    <string name="template_each_device">Li usano tutti gli account. Ogni dispositivo ha i suoi, e un backup delle impostazioni li include.</string>
+    <string name="template_not_found">Nessun modello contiene questo testo nel nome o nell’oggetto.</string>
+    <string name="template_save_as">Salva come modello…</string>
+    <string name="template_save_title">Salva come modello</string>
+    <string name="template_save_detail">Salva l’oggetto e il messaggio. Destinatari, allegati, la tua firma e il testo citato non sono inclusi.</string>
+    <string name="template_name">Nome del modello</string>
+    <string name="template_untitled">Senza titolo</string>
+    <string name="template_replace">Sostituisci</string>
+    <string name="template_save">Salva</string>
+    <string name="template_replaces">Esiste già un modello con questo nome. Sostituirlo?</string>
+    <string name="template_replace_how">Per sostituire un modello esistente, inserisci il suo nome.</string>
+    <string name="template_saved">Salvato come modello «%1$s»</string>
+    <string name="template_empty">Scrivi qualcosa nel messaggio per salvarlo come modello.</string>
+    <string name="template_too_large">Troppo grande per un modello. Togli un’immagine e riprova.</string>
+    <string name="template_full">Puoi avere al massimo %1$s modelli. Eliminane uno in Caselle › Modelli.</string>
+    <string name="template_no_room">Non c’è più spazio per i modelli. Eliminane uno in Caselle › Modelli.</string>
+    <string name="template_taken">Un altro modello ha già questo nome.</string>
+    <string name="template_rename">Rinomina</string>
+    <string name="template_delete">Elimina modello</string>
+    <string name="template_deleted">«%1$s» eliminato</string>
+</resources>

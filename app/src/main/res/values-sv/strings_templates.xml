@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Mallar</string>
+    <string name="template_search">Sök bland mallar</string>
+    <string name="template_none">Inga sparade mallar</string>
+    <string name="template_how">Skapa en mall genom att skriva ett meddelande och välja Spara som mall. Uppdatera en mall genom att spara den nya versionen med samma namn.</string>
+    <string name="template_tap_to_add">Tryck på en för att lägga till den i meddelandet.</string>
+    <string name="template_tap_to_start">Tryck på en för att börja ett meddelande med den.</string>
+    <string name="template_each_device">Alla konton använder dem. Varje enhet har sina egna, och en säkerhetskopia av inställningarna tar med dem.</string>
+    <string name="template_not_found">Ingen mall har det här i namnet eller ämnet.</string>
+    <string name="template_save_as">Spara som mall …</string>
+    <string name="template_save_title">Spara som mall</string>
+    <string name="template_save_detail">Sparar ämnet och meddelandet. Mottagare, bilagor, din signatur och citerad text tas inte med.</string>
+    <string name="template_name">Mallens namn</string>
+    <string name="template_untitled">Namnlös</string>
+    <string name="template_replace">Ersätt</string>
+    <string name="template_save">Spara</string>
+    <string name="template_replaces">Det finns redan en mall med det här namnet. Vill du ersätta den?</string>
+    <string name="template_replace_how">Ange namnet på en befintlig mall för att ersätta den.</string>
+    <string name="template_saved">Sparat som mallen ”%1$s”</string>
+    <string name="template_empty">Skriv något i meddelandet för att spara det som mall.</string>
+    <string name="template_too_large">För stort för en mall. Ta bort en bild och försök igen.</string>
+    <string name="template_full">Du kan ha högst %1$s mallar. Radera en i Brevlådor › Mallar.</string>
+    <string name="template_no_room">Det finns inte plats för fler mallar. Radera en i Brevlådor › Mallar.</string>
+    <string name="template_taken">En annan mall har redan det här namnet.</string>
+    <string name="template_rename">Byt namn</string>
+    <string name="template_delete">Radera mall</string>
+    <string name="template_deleted">”%1$s” raderad</string>
+</resources>

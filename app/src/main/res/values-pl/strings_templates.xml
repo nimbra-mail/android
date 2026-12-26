@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="template_title">Szablony</string>
+    <string name="template_search">Szukaj szablonów</string>
+    <string name="template_none">Brak zapisanych szablonów</string>
+    <string name="template_how">Aby utworzyć szablon, napisz wiadomość i wybierz Zapisz jako szablon. Aby go zaktualizować, zapisz nową wersję pod tą samą nazwą.</string>
+    <string name="template_tap_to_add">Stuknij szablon, aby dodać go do wiadomości.</string>
+    <string name="template_tap_to_start">Stuknij szablon, aby zacząć od niego wiadomość.</string>
+    <string name="template_each_device">Korzystają z nich wszystkie konta. Każde urządzenie ma własne, a kopia zapasowa ustawień je zawiera.</string>
+    <string name="template_not_found">Żaden szablon nie ma tego w nazwie ani temacie.</string>
+    <string name="template_save_as">Zapisz jako szablon…</string>
+    <string name="template_save_title">Zapisz jako szablon</string>
+    <string name="template_save_detail">Zapisuje temat i treść wiadomości. Odbiorcy, załączniki, podpis i cytowany tekst nie są zapisywane.</string>
+    <string name="template_name">Nazwa szablonu</string>
+    <string name="template_untitled">Bez nazwy</string>
+    <string name="template_replace">Zastąp</string>
+    <string name="template_save">Zapisz</string>
+    <string name="template_replaces">Szablon o tej nazwie już istnieje. Zastąpić go?</string>
+    <string name="template_replace_how">Aby zastąpić istniejący szablon, wpisz jego nazwę.</string>
+    <string name="template_saved">Zapisano jako szablon „%1$s”</string>
+    <string name="template_empty">Napisz coś w wiadomości, aby zapisać ją jako szablon.</string>
+    <string name="template_too_large">Za duże na szablon. Usuń obraz i spróbuj ponownie.</string>
+    <string name="template_full">Możesz mieć najwyżej %1$s szablonów. Usuń jeden w sekcji Skrzynki › Szablony.</string>
+    <string name="template_no_room">Brak miejsca na kolejne szablony. Usuń któryś w sekcji Skrzynki › Szablony.</string>
+    <string name="template_taken">Inny szablon ma już tę nazwę.</string>
+    <string name="template_rename">Zmień nazwę</string>
+    <string name="template_delete">Usuń szablon</string>
+    <string name="template_deleted">Usunięto „%1$s”</string>
+</resources>

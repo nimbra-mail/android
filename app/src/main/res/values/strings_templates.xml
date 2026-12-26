@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Templates: saved messages to start from. The composer's button, its panel and the page in Mailboxes. -->
+    <string name="template_title">Templates</string>
+    <!-- Templates: the search field. -->
+    <string name="template_search">Search templates</string>
+    <!-- Templates: none saved yet. -->
+    <string name="template_none">No saved templates</string>
+    <!-- Templates: none saved yet, how to make one. -->
+    <string name="template_how">To create a template, write a message and choose Save as template. To update one, save your new version under the same name.</string>
+    <!-- Under Templates, in the composer's panel. -->
+    <string name="template_tap_to_add">Tap one to add it to your message.</string>
+    <!-- Over the templates, in Mailboxes. -->
+    <string name="template_tap_to_start">Tap one to start a message with it.</string>
+    <!-- Under the templates, in Mailboxes. -->
+    <string name="template_each_device">Every account uses them. Each device has its own, and a settings backup carries them.</string>
+    <!-- Templates: the search finds none. -->
+    <string name="template_not_found">No template has this in its name or subject.</string>
+    <!-- Templates: saves the message being written as one. -->
+    <string name="template_save_as">Save as template…</string>
+    <!-- The title of the sheet that names a new template. -->
+    <string name="template_save_title">Save as template</string>
+    <!-- In the sheet that names a new template. -->
+    <string name="template_save_detail">Saves your subject and message. Recipients, attachments, your signature and quoted text aren’t included.</string>
+    <!-- A template's name: the field. -->
+    <string name="template_name">Template name</string>
+    <!-- The name a template gets when none is typed. -->
+    <string name="template_untitled">Untitled</string>
+    <!-- Saves the template in place of the one of that name. -->
+    <string name="template_replace">Replace</string>
+    <!-- Saves the template, or its new name. -->
+    <string name="template_save">Save</string>
+    <!-- Under the name typed, when a template has it. -->
+    <string name="template_replaces">A template with this name already exists. Replace it?</string>
+    <!-- Under the template name field. -->
+    <string name="template_replace_how">To replace an existing template, enter its name.</string>
+    <!-- After saving a template. Its name. -->
+    <string name="template_saved">Saved as template “%1$s”</string>
+    <!-- Save as template, with nothing written. -->
+    <string name="template_empty">Write something in the message to save it as a template.</string>
+    <!-- A template over 1 MB. -->
+    <string name="template_too_large">Too large for a template. Take out a picture and try again.</string>
+    <!-- As many templates as are kept. The number. -->
+    <string name="template_full">You can have %1$s templates. Delete one in Mailboxes › Templates.</string>
+    <!-- All the templates together are as large as they may be. -->
+    <string name="template_no_room">Your templates have no room left. Delete one in Mailboxes › Templates.</string>
+    <!-- Renaming a template to a name another has. -->
+    <string name="template_taken">Another template has this name.</string>
+    <!-- Renames a template. -->
+    <string name="template_rename">Rename</string>
+    <!-- Deletes a template. -->
+    <string name="template_delete">Delete template</string>
+    <!-- Where a deleted template was, with Undo. Its name. -->
+    <string name="template_deleted">“%1$s” deleted</string>
+</resources>
