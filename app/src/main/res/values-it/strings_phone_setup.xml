@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Configura dal mio computer</string>
+    <string name="setup_scan_a_code">Scansiona un codice</string>
+    <string name="setup_scan_title">Scansiona</string>
+    <string name="setup_point">Inquadra il codice sul computer</string>
+    <string name="setup_point_detail">Passa direttamente dal tuo Wi-Fi, crittografato.</string>
+    <string name="setup_connecting">Connessione al computer…</string>
+    <string name="setup_not_found">Computer non trovato</string>
+    <string name="setup_not_found_detail">Collega entrambi i dispositivi allo stesso Wi-Fi, poi scansiona di nuovo.</string>
+    <string name="setup_interrupted">Le impostazioni non sono arrivate</string>
+    <string name="setup_interrupted_detail">Mostra un nuovo codice sul computer, poi scansiona di nuovo.</string>
+    <string name="setup_newer">Aggiorna Nimbra su questo telefono, poi scansiona di nuovo.</string>
+    <string name="setup_scan_again">Scansiona di nuovo</string>
+    <string name="setup_use_a_file">Usa un file</string>
+    <string name="setup_camera_refused">Nimbra non può usare la fotocamera</string>
+    <string name="setup_camera_refused_detail">Consentila in Impostazioni per scansionare il codice, oppure usa un file di impostazioni.</string>
+    <string name="setup_no_camera">La fotocamera non è disponibile</string>
+    <string name="setup_no_camera_detail">Riprova, oppure usa un file di impostazioni.</string>
+    <string name="setup_reconnect">Ricollega i tuoi account</string>
+    <string name="setup_reconnect_detail">Le tue impostazioni sono qui. Le password sono rimaste sul computer.</string>
+    <string name="setup_later">Più tardi</string>
+    <string name="setup_open_now">Apri senza aspettare</string>
+    <string name="setup_all_set">Tutto pronto</string>
+    <string name="setup_all_set_detail">La tua posta sta arrivando.</string>
+    <string name="setup_open_nimbra">Apri Nimbra</string>
+    <string name="setup_no_account_detail">Le tue impostazioni sono qui. Aggiungi un account per iniziare.</string>
+    <string name="setup_signed_in">Accesso effettuato</string>
+    <string name="setup_imported">Importato dal computer.</string>
+    <string name="setup_review_summary">Le tue preferenze diventano quelle del computer.</string>
+    <string name="setup_review_summary_accounts">Le tue preferenze diventano quelle del computer, e così le firme, gli indirizzi e i colori delle etichette di %1$s.</string>
+</resources>

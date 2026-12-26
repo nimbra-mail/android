@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Ρύθμιση από τον υπολογιστή μου</string>
+    <string name="setup_scan_a_code">Σάρωση κωδικού</string>
+    <string name="setup_scan_title">Σάρωση</string>
+    <string name="setup_point">Στοχεύστε τον κωδικό στον υπολογιστή σας</string>
+    <string name="setup_point_detail">Μεταφέρονται απευθείας μέσω του Wi-Fi σας, κρυπτογραφημένα.</string>
+    <string name="setup_connecting">Σύνδεση με τον υπολογιστή σας…</string>
+    <string name="setup_not_found">Ο υπολογιστής δεν βρέθηκε</string>
+    <string name="setup_not_found_detail">Συνδέστε και τις δύο συσκευές στο ίδιο Wi-Fi και σαρώστε ξανά.</string>
+    <string name="setup_interrupted">Οι ρυθμίσεις δεν μεταφέρθηκαν</string>
+    <string name="setup_interrupted_detail">Εμφανίστε έναν νέο κωδικό στον υπολογιστή σας και σαρώστε ξανά.</string>
+    <string name="setup_newer">Ενημερώστε το Nimbra σε αυτό το τηλέφωνο και σαρώστε ξανά.</string>
+    <string name="setup_scan_again">Νέα σάρωση</string>
+    <string name="setup_use_a_file">Χρήση αρχείου</string>
+    <string name="setup_camera_refused">Το Nimbra δεν μπορεί να χρησιμοποιήσει την κάμερα</string>
+    <string name="setup_camera_refused_detail">Επιτρέψτε την στις Ρυθμίσεις για να σαρώσετε τον κωδικό ή χρησιμοποιήστε ένα αρχείο ρυθμίσεων.</string>
+    <string name="setup_no_camera">Η κάμερα δεν είναι διαθέσιμη</string>
+    <string name="setup_no_camera_detail">Δοκιμάστε ξανά ή χρησιμοποιήστε ένα αρχείο ρυθμίσεων.</string>
+    <string name="setup_reconnect">Επανασυνδέστε τους λογαριασμούς σας</string>
+    <string name="setup_reconnect_detail">Οι ρυθμίσεις σας είναι εδώ. Οι κωδικοί πρόσβασης έμειναν στον υπολογιστή σας.</string>
+    <string name="setup_later">Αργότερα</string>
+    <string name="setup_open_now">Άνοιγμα χωρίς αναμονή</string>
+    <string name="setup_all_set">Όλα είναι έτοιμα</string>
+    <string name="setup_all_set_detail">Η αλληλογραφία σας είναι καθ’ οδόν.</string>
+    <string name="setup_open_nimbra">Άνοιγμα του Nimbra</string>
+    <string name="setup_no_account_detail">Οι ρυθμίσεις σας είναι εδώ. Προσθέστε έναν λογαριασμό για να ξεκινήσετε.</string>
+    <string name="setup_signed_in">Συνδεδεμένος</string>
+    <string name="setup_imported">Έγινε εισαγωγή από τον υπολογιστή σας.</string>
+    <string name="setup_review_summary">Οι προτιμήσεις σας γίνονται αυτές του υπολογιστή σας.</string>
+    <string name="setup_review_summary_accounts">Οι προτιμήσεις σας γίνονται αυτές του υπολογιστή σας, όπως και οι υπογραφές, οι διευθύνσεις και τα χρώματα ετικετών για %1$s.</string>
+</resources>

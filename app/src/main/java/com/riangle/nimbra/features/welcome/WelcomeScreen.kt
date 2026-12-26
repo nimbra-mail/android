@@ -7,9 +7,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -18,6 +22,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -43,10 +49,13 @@ import com.riangle.nimbra.app.AppLayout
 import com.riangle.nimbra.app.WindowShape
 import com.riangle.nimbra.app.duo.DuoPosture
 import com.riangle.nimbra.R
+import com.riangle.nimbra.design.Icon
 import com.riangle.nimbra.design.MicrosoftLogo
+import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.ProviderButton
+import com.riangle.nimbra.design.RowDivider
 import com.riangle.nimbra.engine.OAuthProvider
 
 /**
@@ -62,6 +71,8 @@ fun WelcomeScreen(
     onOtherAddress: () -> Unit,
     /** The Gmail form, with an app password: Google's button while its sign-in is closed to new accounts. */
     onGmail: () -> Unit,
+    /** Set up from my computer: its settings and accounts, by scanning a code. */
+    onSetUp: () -> Unit,
     window: WindowShape? = null,
 ) {
     val colors = NimbraTheme.colors
@@ -94,7 +105,9 @@ fun WelcomeScreen(
                     ),
                 ),
         )
-        val buttons = @Composable { Buttons(isSigningIn, onSignIn, onOtherAddress, onGmail) }
+        val safe = WindowInsets.safeDrawing.asPaddingValues()
+        val safeHeight = height - safe.calculateTopPadding() - safe.calculateBottomPadding()
+        val buttons = @Composable { Buttons(isSigningIn, onSignIn, onOtherAddress, onGmail, onSetUp) }
         when {
             isTablet -> Column(
                 Modifier.fillMaxSize().safeDrawingPadding().offset(y = 18.dp),
@@ -119,13 +132,15 @@ fun WelcomeScreen(
                 Box(Modifier.widthIn(max = ActionsWidth).padding(top = 96.dp).padding(horizontal = 20.dp)) { buttons() }
             }
             else -> Column(
-                Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 24.dp),
+                // As tall as the screen, the words in the middle of what the buttons leave, or
+                // scrolled when the largest text takes more.
+                Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).heightIn(min = safeHeight).padding(horizontal = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.SpaceBetween,
             ) {
-                Spacer(Modifier.weight(1f))
+                Spacer(Modifier.height(16.dp))
                 Hero()
-                Spacer(Modifier.weight(1f))
-                Box(Modifier.widthIn(max = ActionsWidth).padding(bottom = 16.dp)) { buttons() }
+                Box(Modifier.widthIn(max = ActionsWidth).padding(top = 16.dp, bottom = 16.dp)) { buttons() }
             }
         }
     }
@@ -134,9 +149,9 @@ fun WelcomeScreen(
 /** The kit's 354 dp buttons' width. */
 private val ActionsWidth = 354.dp
 
-/** The sign-ins: Google, Microsoft, another address, and the promise under them. */
+/** The sign-ins: Google, Microsoft, another address, and the promise under them; then the quiet row for who has Nimbra on a computer. */
 @Composable
-private fun Buttons(isSigningIn: Boolean, onSignIn: (OAuthProvider) -> Unit, onOtherAddress: () -> Unit, onGmail: () -> Unit) {
+private fun Buttons(isSigningIn: Boolean, onSignIn: (OAuthProvider) -> Unit, onOtherAddress: () -> Unit, onGmail: () -> Unit, onSetUp: () -> Unit) {
     val colors = NimbraTheme.colors
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -162,6 +177,17 @@ private fun Buttons(isSigningIn: Boolean, onSignIn: (OAuthProvider) -> Unit, onO
         )
         // Centred like the lines above when a language takes two lines to say it (Russian).
         Text(stringResource(R.string.private_by_default), style = NimbraTextStyle.Footnote.style, color = colors.textTertiary, textAlign = TextAlign.Center)
+        Column {
+            RowDivider()
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(enabled = !isSigningIn, role = Role.Button, onClick = onSetUp).padding(vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(NimbraIcon.Smartphone, tint = colors.accent)
+                Text(stringResource(R.string.setup_from_computer), style = NimbraTextStyle.BodyMedium.style, color = colors.textPrimary)
+            }
+        }
     }
 }
 

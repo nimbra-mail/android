@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Bilgisayarımdan ayarla</string>
+    <string name="setup_scan_a_code">Kod tara</string>
+    <string name="setup_scan_title">Tara</string>
+    <string name="setup_point">Bilgisayarınızdaki koda doğrultun</string>
+    <string name="setup_point_detail">Doğrudan Wi-Fi ağınız üzerinden, şifreli olarak gider.</string>
+    <string name="setup_connecting">Bilgisayarınıza bağlanılıyor…</string>
+    <string name="setup_not_found">Bilgisayar bulunamadı</string>
+    <string name="setup_not_found_detail">İki aygıtı da aynı Wi-Fi ağına bağlayın, sonra yeniden tarayın.</string>
+    <string name="setup_interrupted">Ayarlar ulaşmadı</string>
+    <string name="setup_interrupted_detail">Bilgisayarınızda yeni bir kod gösterin, sonra yeniden tarayın.</string>
+    <string name="setup_newer">Bu telefonda Nimbra’yı güncelleyin, sonra yeniden tarayın.</string>
+    <string name="setup_scan_again">Yeniden tara</string>
+    <string name="setup_use_a_file">Dosya kullan</string>
+    <string name="setup_camera_refused">Nimbra kamerayı kullanamıyor</string>
+    <string name="setup_camera_refused_detail">Kodu taramak için Ayarlar’da izin verin ya da bir ayar dosyası kullanın.</string>
+    <string name="setup_no_camera">Kamera kullanılamıyor</string>
+    <string name="setup_no_camera_detail">Yeniden deneyin ya da bir ayar dosyası kullanın.</string>
+    <string name="setup_reconnect">Hesaplarınızı yeniden bağlayın</string>
+    <string name="setup_reconnect_detail">Ayarlarınız burada. Parolalar bilgisayarınızda kaldı.</string>
+    <string name="setup_later">Daha sonra</string>
+    <string name="setup_open_now">Beklemeden aç</string>
+    <string name="setup_all_set">Her şey hazır</string>
+    <string name="setup_all_set_detail">E-postalarınız yolda.</string>
+    <string name="setup_open_nimbra">Nimbra’yı aç</string>
+    <string name="setup_no_account_detail">Ayarlarınız burada. Başlamak için bir hesap ekleyin.</string>
+    <string name="setup_signed_in">Oturum açıldı</string>
+    <string name="setup_imported">Bilgisayarınızdan içe aktarıldı.</string>
+    <string name="setup_review_summary">Tercihleriniz bilgisayarınızdakilerle değiştirilir.</string>
+    <string name="setup_review_summary_accounts">Tercihleriniz ve %1$s için imzalar, adresler ve etiket renkleri bilgisayarınızdakilerle değiştirilir.</string>
+</resources>

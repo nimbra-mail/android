@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Налаштувати з мого комп’ютера</string>
+    <string name="setup_scan_a_code">Сканувати код</string>
+    <string name="setup_scan_title">Сканування</string>
+    <string name="setup_point">Наведіть камеру на код на комп’ютері</string>
+    <string name="setup_point_detail">Усе йде напряму через ваш Wi-Fi, зашифровано.</string>
+    <string name="setup_connecting">Підключення до комп’ютера…</string>
+    <string name="setup_not_found">Комп’ютер не знайдено</string>
+    <string name="setup_not_found_detail">Під’єднайте обидва пристрої до однієї мережі Wi-Fi і відскануйте код ще раз.</string>
+    <string name="setup_interrupted">Параметри не надійшли</string>
+    <string name="setup_interrupted_detail">Покажіть на комп’ютері новий код і відскануйте його.</string>
+    <string name="setup_newer">Оновіть Nimbra на цьому телефоні й відскануйте код ще раз.</string>
+    <string name="setup_scan_again">Сканувати ще раз</string>
+    <string name="setup_use_a_file">Використати файл</string>
+    <string name="setup_camera_refused">Nimbra не може використовувати камеру</string>
+    <string name="setup_camera_refused_detail">Дозвольте доступ у Параметрах, щоб сканувати код, або скористайтеся файлом параметрів.</string>
+    <string name="setup_no_camera">Камера недоступна</string>
+    <string name="setup_no_camera_detail">Спробуйте ще раз або скористайтеся файлом параметрів.</string>
+    <string name="setup_reconnect">Під’єднайте облікові записи знову</string>
+    <string name="setup_reconnect_detail">Ваші параметри вже тут. Паролі залишилися на комп’ютері.</string>
+    <string name="setup_later">Пізніше</string>
+    <string name="setup_open_now">Відкрити, не чекаючи</string>
+    <string name="setup_all_set">Усе готово</string>
+    <string name="setup_all_set_detail">Ваша пошта вже завантажується.</string>
+    <string name="setup_open_nimbra">Відкрити Nimbra</string>
+    <string name="setup_no_account_detail">Ваші параметри вже тут. Додайте обліковий запис, щоб почати.</string>
+    <string name="setup_signed_in">Вхід виконано</string>
+    <string name="setup_imported">Імпортовано з комп’ютера.</string>
+    <string name="setup_review_summary">Ваші параметри стануть такими, як на комп’ютері.</string>
+    <string name="setup_review_summary_accounts">Ваші параметри стануть такими, як на комп’ютері, а також підписи, адреси й кольори міток для %1$s.</string>
+</resources>

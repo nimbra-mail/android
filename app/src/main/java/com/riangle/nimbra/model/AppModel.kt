@@ -8,6 +8,7 @@ import com.riangle.nimbra.core.InboxCategories
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailboxSection
+import com.riangle.nimbra.core.PhoneSetupInterface
 import com.riangle.nimbra.core.Preferences
 import com.riangle.nimbra.core.ScheduledSend
 import com.riangle.nimbra.core.SnoozedThread
@@ -213,6 +214,10 @@ data class AppState(
     val settingsOpening: SettingsOpening = SettingsOpening.Home,
     /** Settings' own: the sources of senders' pictures, usage counts, Clear under way. */
     val settings: SettingsState = SettingsState(),
+    /** Set up from my computer, while its screen or its review is up (AppModelPhoneSetup). */
+    val phoneSetup: PhoneSetupStep? = null,
+    /** The accounts a computer's settings just brought, to sign in to; null once left. */
+    val reconnecting: Reconnecting? = null,
     /** The accounts' pictures, chosen or the provider's. */
     val accountPictures: AccountPictures = AccountPictures(),
     /** The phone's contacts as Settings shows them (Privacy & Security). */
@@ -387,6 +392,8 @@ class AppModel(
     internal var readingSleep: suspend (Long) -> Unit = { delay(it) }
     /** How long a toast's own wait sleeps; a test's own. */
     internal var toastSleep: suspend (Long) -> Unit = { delay(it) }
+    /** The settings on their way from a computer, to stop them when the person leaves (AppModelPhoneSetup). */
+    internal var phoneSetupReceiver: PhoneSetupInterface? = null
     // Many conversations at once (AppModelBulkActions); read and written on the main thread.
 
     /** Actions on many conversations, one after another: the last one started. */

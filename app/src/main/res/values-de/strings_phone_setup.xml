@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Von meinem Computer einrichten</string>
+    <string name="setup_scan_a_code">Code scannen</string>
+    <string name="setup_scan_title">Scannen</string>
+    <string name="setup_point">Richte die Kamera auf den Code auf deinem Computer</string>
+    <string name="setup_point_detail">Es geht direkt über dein WLAN, verschlüsselt.</string>
+    <string name="setup_connecting">Verbindung mit deinem Computer …</string>
+    <string name="setup_not_found">Computer nicht gefunden</string>
+    <string name="setup_not_found_detail">Verbinde beide Geräte mit demselben WLAN und scanne dann erneut.</string>
+    <string name="setup_interrupted">Die Einstellungen sind nicht angekommen</string>
+    <string name="setup_interrupted_detail">Zeige auf deinem Computer einen neuen Code an und scanne dann erneut.</string>
+    <string name="setup_newer">Aktualisiere Nimbra auf diesem Telefon und scanne dann erneut.</string>
+    <string name="setup_scan_again">Erneut scannen</string>
+    <string name="setup_use_a_file">Datei verwenden</string>
+    <string name="setup_camera_refused">Nimbra kann die Kamera nicht verwenden</string>
+    <string name="setup_camera_refused_detail">Erlaube sie in den Einstellungen, um den Code zu scannen, oder verwende eine Einstellungsdatei.</string>
+    <string name="setup_no_camera">Die Kamera ist nicht verfügbar</string>
+    <string name="setup_no_camera_detail">Versuche es erneut oder verwende eine Einstellungsdatei.</string>
+    <string name="setup_reconnect">Verbinde deine Konten wieder</string>
+    <string name="setup_reconnect_detail">Deine Einstellungen sind da. Die Passwörter sind auf deinem Computer geblieben.</string>
+    <string name="setup_later">Später</string>
+    <string name="setup_open_now">Öffnen, ohne zu warten</string>
+    <string name="setup_all_set">Alles bereit</string>
+    <string name="setup_all_set_detail">Deine E-Mails sind unterwegs.</string>
+    <string name="setup_open_nimbra">Nimbra öffnen</string>
+    <string name="setup_no_account_detail">Deine Einstellungen sind da. Füge ein Konto hinzu, um loszulegen.</string>
+    <string name="setup_signed_in">Angemeldet</string>
+    <string name="setup_imported">Von deinem Computer importiert.</string>
+    <string name="setup_review_summary">Deine Einstellungen werden zu denen auf deinem Computer.</string>
+    <string name="setup_review_summary_accounts">Deine Einstellungen werden zu denen auf deinem Computer, ebenso die Signaturen, Adressen und Labelfarben von %1$s.</string>
+</resources>

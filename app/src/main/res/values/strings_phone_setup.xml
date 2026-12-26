@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Set up from my computer (iOS: PhoneSetup): the camera reads the code Nimbra shows on the computer. -->
+    <!-- Welcome’s quiet row under the sign-ins, for someone who has Nimbra on a computer. -->
+    <string name="setup_from_computer">Set up from my computer</string>
+    <!-- Settings › Backup, after Import…. -->
+    <string name="setup_scan_a_code">Scan a code</string>
+    <!-- The camera screen: its title, and what it says over the picture. -->
+    <string name="setup_scan_title">Scan</string>
+    <string name="setup_point">Point at the code on your computer</string>
+    <string name="setup_point_detail">It goes straight over your Wi-Fi, encrypted.</string>
+    <string name="setup_connecting">Connecting to your computer…</string>
+    <!-- What went wrong, and what to do about it. -->
+    <string name="setup_not_found">Computer not found</string>
+    <string name="setup_not_found_detail">Put both devices on the same Wi-Fi, then scan again.</string>
+    <string name="setup_interrupted">The settings didn’t come through</string>
+    <string name="setup_interrupted_detail">Show a new code on your computer, then scan again.</string>
+    <string name="setup_newer">Update Nimbra on this phone, then scan again.</string>
+    <string name="setup_scan_again">Scan again</string>
+    <string name="setup_use_a_file">Use a file</string>
+    <!-- The camera was refused, or cannot be used. -->
+    <string name="setup_camera_refused">Nimbra can’t use the camera</string>
+    <string name="setup_camera_refused_detail">Allow it in Settings to scan the code, or use a settings file.</string>
+    <string name="setup_no_camera">The camera isn’t available</string>
+    <string name="setup_no_camera_detail">Try again, or use a settings file.</string>
+    <!-- Once the settings are in: the accounts to sign in to again. -->
+    <string name="setup_reconnect">Reconnect your accounts</string>
+    <string name="setup_reconnect_detail">Your settings are here. Passwords stayed on your computer.</string>
+    <string name="setup_later">Later</string>
+    <string name="setup_open_now">Open without waiting</string>
+    <string name="setup_all_set">You’re all set</string>
+    <string name="setup_all_set_detail">Your mail is on its way.</string>
+    <string name="setup_open_nimbra">Open Nimbra</string>
+    <string name="setup_no_account_detail">Your settings are here. Add an account to start.</string>
+    <!-- TalkBack: an account signed in to, in the list. -->
+    <string name="setup_signed_in">Signed in</string>
+    <!-- Settings › Backup, once they are in, and the review before. %1$s is a list of addresses. -->
+    <string name="setup_imported">Imported from your computer.</string>
+    <string name="setup_review_summary">Your preferences become the ones on your computer.</string>
+    <string name="setup_review_summary_accounts">Your preferences become the ones on your computer, and so do the signatures, addresses and label colors of %1$s.</string>
+</resources>

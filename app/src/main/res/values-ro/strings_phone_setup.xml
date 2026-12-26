@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Configurează de pe computerul meu</string>
+    <string name="setup_scan_a_code">Scanează un cod</string>
+    <string name="setup_scan_title">Scanează</string>
+    <string name="setup_point">Îndreptați camera spre codul de pe computer</string>
+    <string name="setup_point_detail">Trece direct prin rețeaua Wi-Fi, criptat.</string>
+    <string name="setup_connecting">Se conectează la computer…</string>
+    <string name="setup_not_found">Computerul nu a fost găsit</string>
+    <string name="setup_not_found_detail">Conectați ambele dispozitive la aceeași rețea Wi-Fi, apoi scanați din nou.</string>
+    <string name="setup_interrupted">Setările nu au ajuns</string>
+    <string name="setup_interrupted_detail">Afișați un cod nou pe computer, apoi scanați din nou.</string>
+    <string name="setup_newer">Actualizați Nimbra pe acest telefon, apoi scanați din nou.</string>
+    <string name="setup_scan_again">Scanează din nou</string>
+    <string name="setup_use_a_file">Folosește un fișier</string>
+    <string name="setup_camera_refused">Nimbra nu poate folosi camera</string>
+    <string name="setup_camera_refused_detail">Permiteți accesul în Configurări pentru a scana codul sau folosiți un fișier cu setări.</string>
+    <string name="setup_no_camera">Camera nu este disponibilă</string>
+    <string name="setup_no_camera_detail">Încercați din nou sau folosiți un fișier cu setări.</string>
+    <string name="setup_reconnect">Reconectați-vă conturile</string>
+    <string name="setup_reconnect_detail">Setările sunt aici. Parolele au rămas pe computer.</string>
+    <string name="setup_later">Mai târziu</string>
+    <string name="setup_open_now">Deschide fără să aștepți</string>
+    <string name="setup_all_set">Totul este gata</string>
+    <string name="setup_all_set_detail">Mesajele sunt pe drum.</string>
+    <string name="setup_open_nimbra">Deschide Nimbra</string>
+    <string name="setup_no_account_detail">Setările sunt aici. Adăugați un cont pentru a începe.</string>
+    <string name="setup_signed_in">Conectat</string>
+    <string name="setup_imported">Importat de pe computer.</string>
+    <string name="setup_review_summary">Preferințele devin cele de pe computer.</string>
+    <string name="setup_review_summary_accounts">Preferințele devin cele de pe computer, la fel și semnăturile, adresele și culorile etichetelor pentru %1$s.</string>
+</resources>

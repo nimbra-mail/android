@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Configurar pelo meu computador</string>
+    <string name="setup_scan_a_code">Escanear um código</string>
+    <string name="setup_scan_title">Escanear</string>
+    <string name="setup_point">Aponte para o código no computador</string>
+    <string name="setup_point_detail">Vai direto pelo seu Wi-Fi, criptografado.</string>
+    <string name="setup_connecting">Conectando ao computador…</string>
+    <string name="setup_not_found">Computador não encontrado</string>
+    <string name="setup_not_found_detail">Coloque os dois dispositivos no mesmo Wi-Fi e escaneie de novo.</string>
+    <string name="setup_interrupted">Os ajustes não chegaram</string>
+    <string name="setup_interrupted_detail">Mostre um novo código no computador e escaneie de novo.</string>
+    <string name="setup_newer">Atualize o Nimbra neste telefone e escaneie de novo.</string>
+    <string name="setup_scan_again">Escanear de novo</string>
+    <string name="setup_use_a_file">Usar um arquivo</string>
+    <string name="setup_camera_refused">O Nimbra não pode usar a câmera</string>
+    <string name="setup_camera_refused_detail">Permita nos Ajustes para escanear o código, ou use um arquivo de ajustes.</string>
+    <string name="setup_no_camera">A câmera não está disponível</string>
+    <string name="setup_no_camera_detail">Tente de novo ou use um arquivo de ajustes.</string>
+    <string name="setup_reconnect">Reconecte suas contas</string>
+    <string name="setup_reconnect_detail">Seus ajustes estão aqui. As senhas ficaram no computador.</string>
+    <string name="setup_later">Mais tarde</string>
+    <string name="setup_open_now">Abrir sem esperar</string>
+    <string name="setup_all_set">Tudo pronto</string>
+    <string name="setup_all_set_detail">Seus e-mails estão a caminho.</string>
+    <string name="setup_open_nimbra">Abrir o Nimbra</string>
+    <string name="setup_no_account_detail">Seus ajustes estão aqui. Adicione uma conta para começar.</string>
+    <string name="setup_signed_in">Conectada</string>
+    <string name="setup_imported">Importado do computador.</string>
+    <string name="setup_review_summary">Suas preferências passam a ser as do computador.</string>
+    <string name="setup_review_summary_accounts">Suas preferências passam a ser as do computador, assim como as assinaturas, os endereços e as cores de marcadores de %1$s.</string>
+</resources>

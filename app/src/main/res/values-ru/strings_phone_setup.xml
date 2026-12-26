@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Настроить с моего компьютера</string>
+    <string name="setup_scan_a_code">Сканировать код</string>
+    <string name="setup_scan_title">Сканирование</string>
+    <string name="setup_point">Наведите камеру на код на компьютере</string>
+    <string name="setup_point_detail">Всё идёт напрямую по вашему Wi-Fi, в зашифрованном виде.</string>
+    <string name="setup_connecting">Подключение к компьютеру…</string>
+    <string name="setup_not_found">Компьютер не найден</string>
+    <string name="setup_not_found_detail">Подключите оба устройства к одной сети Wi-Fi и отсканируйте код ещё раз.</string>
+    <string name="setup_interrupted">Настройки не дошли</string>
+    <string name="setup_interrupted_detail">Покажите на компьютере новый код и отсканируйте его.</string>
+    <string name="setup_newer">Обновите Nimbra на этом телефоне и отсканируйте код ещё раз.</string>
+    <string name="setup_scan_again">Сканировать ещё раз</string>
+    <string name="setup_use_a_file">Использовать файл</string>
+    <string name="setup_camera_refused">Nimbra не может использовать камеру</string>
+    <string name="setup_camera_refused_detail">Разрешите доступ в Настройках, чтобы отсканировать код, или используйте файл настроек.</string>
+    <string name="setup_no_camera">Камера недоступна</string>
+    <string name="setup_no_camera_detail">Попробуйте снова или используйте файл настроек.</string>
+    <string name="setup_reconnect">Подключите аккаунты снова</string>
+    <string name="setup_reconnect_detail">Ваши настройки уже здесь. Пароли остались на компьютере.</string>
+    <string name="setup_later">Позже</string>
+    <string name="setup_open_now">Открыть, не дожидаясь</string>
+    <string name="setup_all_set">Всё готово</string>
+    <string name="setup_all_set_detail">Ваша почта уже загружается.</string>
+    <string name="setup_open_nimbra">Открыть Nimbra</string>
+    <string name="setup_no_account_detail">Ваши настройки уже здесь. Добавьте аккаунт, чтобы начать.</string>
+    <string name="setup_signed_in">Вход выполнен</string>
+    <string name="setup_imported">Импортировано с компьютера.</string>
+    <string name="setup_review_summary">Ваши настройки станут такими, как на компьютере.</string>
+    <string name="setup_review_summary_accounts">Ваши настройки станут такими, как на компьютере, как и подписи, адреса и цвета ярлыков для %1$s.</string>
+</resources>

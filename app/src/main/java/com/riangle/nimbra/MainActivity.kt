@@ -40,6 +40,8 @@ import com.riangle.nimbra.engine.SharedEngine
 import com.riangle.nimbra.features.mailboxes.EmptyBinDemo
 import com.riangle.nimbra.features.notifications.notificationsDemo
 import com.riangle.nimbra.features.settings.SettingsPage
+import com.riangle.nimbra.features.setup.phoneSetupDemo
+import com.riangle.nimbra.features.setup.phoneSetupDemoCode
 import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.Appearance
@@ -118,6 +120,7 @@ class MainActivity : ComponentActivity() {
             NotificationResponder.opened(intent)?.let { model.openNotification(it.id, it.subject) }
             if (demo) model.notificationsDemo(intent.getStringExtra(PRESENT))
             composeAtLaunch()
+            phoneSetupAtLaunch()
         }
         setContent {
             val appearance by model.state.map { it.appearance }.collectAsStateWithLifecycle(model.state.value.appearance)
@@ -290,6 +293,13 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** Debug builds open Set up from my computer straight away, for screenshots ([phoneSetupDemo]), or hand it a code ([phoneSetupDemoCode]). */
+    private fun phoneSetupAtLaunch() {
+        if (!BuildConfig.DEBUG) return
+        if (demo) intent.getStringExtra(PHONE_SETUP)?.let { model.phoneSetupDemo(it) }
+        intent.getStringExtra(SETUP_CODE)?.let { model.phoneSetupDemoCode(it) }
+    }
+
     private fun factory(demo: Boolean): ViewModelProvider.Factory {
         val context = applicationContext
         // `--es present inbox-zero`: the sample with nothing in the inbox (07 · Inbox zero).
@@ -407,6 +417,12 @@ class MainActivity : ComponentActivity() {
 
         /** `--ez backupReview true`: Settings › Backup shows a sample backup's review. */
         const val BACKUP_REVIEW = "backupReview"
+
+        /** `--es phoneSetup scan|connecting|not-found|interrupted|newer|review|reconnect|reconnect-one|all-set|no-account` (debug builds). */
+        const val PHONE_SETUP = "phoneSetup"
+
+        /** `--es setupCode …`: the code the camera screen reads, on an emulator (debug builds). */
+        const val SETUP_CODE = "setupCode"
 
         /** `--ez sampleSpaces true`: the sample mail in three Spaces, Work shown (debug builds). */
         const val SAMPLE_SPACES = "sampleSpaces"

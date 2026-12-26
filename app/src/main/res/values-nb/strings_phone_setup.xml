@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Konfigurer fra datamaskinen min</string>
+    <string name="setup_scan_a_code">Skann en kode</string>
+    <string name="setup_scan_title">Skann</string>
+    <string name="setup_point">Pek mot koden på datamaskinen</string>
+    <string name="setup_point_detail">Det går rett over Wi-Fi-nettet ditt, kryptert.</string>
+    <string name="setup_connecting">Kobler til datamaskinen …</string>
+    <string name="setup_not_found">Fant ikke datamaskinen</string>
+    <string name="setup_not_found_detail">Koble begge enhetene til samme Wi-Fi, og skann på nytt.</string>
+    <string name="setup_interrupted">Innstillingene kom ikke frem</string>
+    <string name="setup_interrupted_detail">Vis en ny kode på datamaskinen, og skann på nytt.</string>
+    <string name="setup_newer">Oppdater Nimbra på denne telefonen, og skann på nytt.</string>
+    <string name="setup_scan_again">Skann på nytt</string>
+    <string name="setup_use_a_file">Bruk en fil</string>
+    <string name="setup_camera_refused">Nimbra kan ikke bruke kameraet</string>
+    <string name="setup_camera_refused_detail">Gi tilgang i Innstillinger for å skanne koden, eller bruk en innstillingsfil.</string>
+    <string name="setup_no_camera">Kameraet er ikke tilgjengelig</string>
+    <string name="setup_no_camera_detail">Prøv igjen, eller bruk en innstillingsfil.</string>
+    <string name="setup_reconnect">Koble til kontoene dine igjen</string>
+    <string name="setup_reconnect_detail">Innstillingene dine er her. Passordene ble igjen på datamaskinen.</string>
+    <string name="setup_later">Senere</string>
+    <string name="setup_open_now">Åpne uten å vente</string>
+    <string name="setup_all_set">Alt er klart</string>
+    <string name="setup_all_set_detail">E-posten din er på vei.</string>
+    <string name="setup_open_nimbra">Åpne Nimbra</string>
+    <string name="setup_no_account_detail">Innstillingene dine er her. Legg til en konto for å komme i gang.</string>
+    <string name="setup_signed_in">Logget på</string>
+    <string name="setup_imported">Importert fra datamaskinen.</string>
+    <string name="setup_review_summary">Innstillingene dine blir de på datamaskinen.</string>
+    <string name="setup_review_summary_accounts">Innstillingene dine blir de på datamaskinen, og det samme gjør signaturene, adressene og etikettfargene til %1$s.</string>
+</resources>

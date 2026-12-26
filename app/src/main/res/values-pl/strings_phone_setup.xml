@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_from_computer">Skonfiguruj z mojego komputera</string>
+    <string name="setup_scan_a_code">Zeskanuj kod</string>
+    <string name="setup_scan_title">Skanuj</string>
+    <string name="setup_point">Skieruj aparat na kod na komputerze</string>
+    <string name="setup_point_detail">Wszystko idzie bezpośrednio przez Wi-Fi, zaszyfrowane.</string>
+    <string name="setup_connecting">Łączenie z komputerem…</string>
+    <string name="setup_not_found">Nie znaleziono komputera</string>
+    <string name="setup_not_found_detail">Połącz oba urządzenia z tą samą siecią Wi-Fi i zeskanuj ponownie.</string>
+    <string name="setup_interrupted">Ustawienia nie dotarły</string>
+    <string name="setup_interrupted_detail">Wyświetl nowy kod na komputerze i zeskanuj ponownie.</string>
+    <string name="setup_newer">Zaktualizuj Nimbrę na tym telefonie i zeskanuj ponownie.</string>
+    <string name="setup_scan_again">Zeskanuj ponownie</string>
+    <string name="setup_use_a_file">Użyj pliku</string>
+    <string name="setup_camera_refused">Nimbra nie może użyć aparatu</string>
+    <string name="setup_camera_refused_detail">Zezwól na to w Ustawieniach, aby zeskanować kod, albo użyj pliku ustawień.</string>
+    <string name="setup_no_camera">Aparat jest niedostępny</string>
+    <string name="setup_no_camera_detail">Spróbuj ponownie albo użyj pliku ustawień.</string>
+    <string name="setup_reconnect">Połącz ponownie swoje konta</string>
+    <string name="setup_reconnect_detail">Twoje ustawienia już tu są. Hasła zostały na komputerze.</string>
+    <string name="setup_later">Później</string>
+    <string name="setup_open_now">Otwórz bez czekania</string>
+    <string name="setup_all_set">Wszystko gotowe</string>
+    <string name="setup_all_set_detail">Twoja poczta jest już w drodze.</string>
+    <string name="setup_open_nimbra">Otwórz Nimbrę</string>
+    <string name="setup_no_account_detail">Twoje ustawienia już tu są. Dodaj konto, aby zacząć.</string>
+    <string name="setup_signed_in">Zalogowano</string>
+    <string name="setup_imported">Zaimportowano z komputera.</string>
+    <string name="setup_review_summary">Twoje preferencje zostaną zastąpione tymi z komputera.</string>
+    <string name="setup_review_summary_accounts">Twoje preferencje zostaną zastąpione tymi z komputera, podobnie jak podpisy, adresy i kolory etykiet kont %1$s.</string>
+</resources>

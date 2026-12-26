@@ -83,7 +83,7 @@ fun neighbours(keys: List<ThreadKey>, key: ThreadKey): Pair<ThreadKey?, ThreadKe
  */
 fun AppState.mailIsInFront(isSearching: Boolean): Boolean =
     phase == Phase.SignedIn && composer == null && !isSearching && !showsSettings && addingAccount == null &&
-        !notifications.isAsking && alert == null
+        !notifications.isAsking && alert == null && phoneSetup == null && reconnecting == null
 
 /** Every unread thread a list column shows marked read (the list bar's More, Mark all as read). */
 fun AppModel.markAllRead(choice: ListChoice) {
