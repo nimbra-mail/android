@@ -39,6 +39,12 @@
         <item quantity="one">%1$s, %2$d ulæst, lydløs</item>
         <item quantity="other">%1$s, %2$d ulæste, lydløs</item>
     </plurals>
+    <string name="spaces_button">Områder, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Områder, %1$s, %2$d ulæst i andre</item>
+        <item quantity="other">Områder, %1$s, %2$d ulæste i andre</item>
+    </plurals>
+    <string name="show_tabs">Vis faner</string>
     <string name="spaces_reorder">Omarranger</string>
     <string name="spaces_color_none">Ingen farve</string>
     <string name="spaces_color_red">Rød</string>
@@ -74,11 +80,11 @@
     <string name="settings_spaces_point_inbox">Sin egen indbakke</string>
     <string name="settings_spaces_point_inbox_detail">Postkasser, Alle indbakker, søgning og menuen Fra viser kun områdets konti.</string>
     <string name="settings_spaces_point_switch">Skift på et øjeblik</string>
-    <string name="settings_spaces_point_switch_detail">Nederst i Postkasser, eller stryg til siden.</string>
+    <string name="settings_spaces_point_switch_detail">Nederst på skærmen, eller ved at stryge til siden i Postkasser.</string>
     <string name="settings_spaces_point_mute">Stille, når det er lydløst</string>
     <string name="settings_spaces_point_mute_detail">Et lydløst område sender ingen notifikationer og viser intet kendetegn, kun en grå prik.</string>
     <string name="settings_spaces_new_note">Vælg dets konti, når du opretter det. Resten bliver, hvor de er.</string>
-    <string name="settings_spaces_intro">Hvert område har sin egen indbakke, søgning og Fra-menu. Skift nederst i Postkasser; tryk og hold på et område for at se dets menu.</string>
+    <string name="settings_spaces_intro">Hvert område har sin egen indbakke, søgning og Fra-menu. Skift nederst på skærmen; tryk og hold på et område for at se dets menu.</string>
     <string name="settings_spaces_reorder_intro">Træk et område for at ændre dets plads i områdevælgeren.</string>
     <string name="settings_spaces_no_accounts">Ingen konti</string>
     <plurals name="settings_spaces_count">

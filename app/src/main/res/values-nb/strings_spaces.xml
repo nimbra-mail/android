@@ -39,6 +39,12 @@
         <item quantity="one">%1$s, %2$d ulest, dempet</item>
         <item quantity="other">%1$s, %2$d uleste, dempet</item>
     </plurals>
+    <string name="spaces_button">Områder, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Områder, %1$s, %2$d ulest i andre</item>
+        <item quantity="other">Områder, %1$s, %2$d uleste i andre</item>
+    </plurals>
+    <string name="show_tabs">Vis faner</string>
     <string name="spaces_reorder">Endre rekkefølge</string>
     <string name="spaces_color_none">Ingen farge</string>
     <string name="spaces_color_red">Rød</string>
@@ -74,11 +80,11 @@
     <string name="settings_spaces_point_inbox">Sin egen innboks</string>
     <string name="settings_spaces_point_inbox_detail">Postbokser, Alle innbokser, søk og Fra-menyen viser bare områdets kontoer.</string>
     <string name="settings_spaces_point_switch">Bytt på et øyeblikk</string>
-    <string name="settings_spaces_point_switch_detail">Nederst i Postbokser, eller ved å sveipe til siden.</string>
+    <string name="settings_spaces_point_switch_detail">Nederst på skjermen, eller ved å sveipe til siden i Postbokser.</string>
     <string name="settings_spaces_point_mute">Stille når det er dempet</string>
     <string name="settings_spaces_point_mute_detail">Et dempet område sender ingen varsler og viser ikke noe merke, bare en grå prikk.</string>
     <string name="settings_spaces_new_note">Velg kontoene når du oppretter det. Resten blir som de er.</string>
-    <string name="settings_spaces_intro">Hvert område har sin egen innboks, søk og Fra-meny. Bytt nederst i Postbokser; trykk og hold på et område for å se menyen.</string>
+    <string name="settings_spaces_intro">Hvert område har sin egen innboks, søk og Fra-meny. Bytt nederst på skjermen; trykk og hold på et område for å se menyen.</string>
     <string name="settings_spaces_reorder_intro">Dra et område for å endre plassen det har i områdeveksleren.</string>
     <string name="settings_spaces_no_accounts">Ingen kontoer</string>
     <plurals name="settings_spaces_count">

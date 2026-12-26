@@ -1,5 +1,7 @@
 package com.riangle.nimbra.features.spaces
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -7,12 +9,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -36,6 +41,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
@@ -57,7 +63,10 @@ import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.SectionHeader
+import com.riangle.nimbra.design.SpaceGlyph
+import com.riangle.nimbra.design.SpaceWash
 import com.riangle.nimbra.design.spaceColor
+import com.riangle.nimbra.design.spaceInk
 import com.riangle.nimbra.features.mailboxes.AccountLines
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
@@ -73,7 +82,7 @@ import com.riangle.nimbra.model.updateSpace
 import kotlinx.coroutines.launch
 
 /**
- * New Space and Edit Space (18 · Spaces · New Space): the name (one line, cut at the engine's
+ * New Space and Edit Space (18 · Spaces · New Space): how it will look in the bar, the name (one line, cut at the engine's
  * longest, Create or Save off while it is blank; a new one starts blank), its icon (the
  * letter to start), its colour (a new one starts on the first colour no Space wears), and the
  * accounts to move here, each with its Space's name: every account for a new Space, those in
@@ -139,6 +148,7 @@ fun SpaceSheet(model: AppModel, state: AppState, spaceId: String?, switches: Boo
                     Modifier.verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
+                    SpacePreview(icon, name, color, Modifier.padding(top = 12.dp, bottom = 12.dp).align(Alignment.CenterHorizontally))
                     GroupCard {
                         FieldRow(
                             label = stringResource(R.string.spaces_name_placeholder),
@@ -187,6 +197,38 @@ fun SpaceSheet(model: AppModel, state: AppState, spaceId: String?, switches: Boo
             }
             BottomSheetDefaults.DragHandle(Modifier.align(Alignment.TopCenter).offset(y = (-16).dp), color = colors.textFaint)
         }
+    }
+}
+
+/**
+ * The Space as the bar shows it, while its name, icon and colour are picked: "Name" until it has
+ * one. Nothing for TalkBack, which reads the choices themselves.
+ */
+@Composable
+private fun SpacePreview(icon: String?, name: String, color: String?, modifier: Modifier = Modifier) {
+    val colors = NimbraTheme.colors
+    val tint by animateColorAsState(spaceColor(color), label = "preview")
+    val inset = SpacesBarMeasures.inset * 2
+    Row(
+        modifier
+            .clearAndSetSemantics { }
+            .widthIn(max = SpacesBarMeasures.named.dp)
+            .height((SpacesBarMeasures.height - inset).dp)
+            .background(tint.copy(alpha = SpaceWash), CircleShape)
+            .padding(start = SpacesBarMeasures.itemStart.dp, end = SpacesBarMeasures.itemEnd.dp),
+        horizontalArrangement = Arrangement.spacedBy(SpacesBarMeasures.glyphGap.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.widthIn(min = SpacesBarMeasures.glyph.dp), contentAlignment = Alignment.Center) {
+            SpaceGlyph(icon, name, spaceInk(tint, colors.surfaceRaised, colors.isDark), SpacesBarMeasures.glyph.dp)
+        }
+        Text(
+            name.ifBlank { stringResource(R.string.spaces_name_placeholder) },
+            style = NimbraTextStyle.SubheadMedium.style,
+            color = if (name.isBlank()) colors.textTertiary else colors.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

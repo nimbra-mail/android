@@ -41,6 +41,13 @@
         <item quantity="few">%1$s, necitite: %2$d, fără sunet</item>
         <item quantity="other">%1$s, necitite: %2$d, fără sunet</item>
     </plurals>
+    <string name="spaces_button">Spații, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Spații, %1$s, necitite în celelalte: %2$d</item>
+        <item quantity="few">Spații, %1$s, necitite în celelalte: %2$d</item>
+        <item quantity="other">Spații, %1$s, necitite în celelalte: %2$d</item>
+    </plurals>
+    <string name="show_tabs">Afișează filele</string>
     <string name="spaces_reorder">Reordonează</string>
     <string name="spaces_color_none">Fără culoare</string>
     <string name="spaces_color_red">Roșu</string>
@@ -76,11 +83,11 @@
     <string name="settings_spaces_point_inbox">Propria căsuță de intrare</string>
     <string name="settings_spaces_point_inbox_detail">Căsuțe poștale, Toate inboxurile, căutarea și meniul De la arată doar conturile spațiului.</string>
     <string name="settings_spaces_point_switch">Comutare într-o clipă</string>
-    <string name="settings_spaces_point_switch_detail">Din partea de jos a Căsuțelor poștale sau glisând lateral.</string>
+    <string name="settings_spaces_point_switch_detail">În partea de jos a ecranului sau glisând lateral în Căsuțe poștale.</string>
     <string name="settings_spaces_point_mute">Liniște fără sunet</string>
     <string name="settings_spaces_point_mute_detail">Un spațiu fără sunet nu trimite notificări și nu arată insignă, doar un punct gri.</string>
     <string name="settings_spaces_new_note">Alegeți-i conturile când îl creați. Celelalte rămân cum sunt.</string>
-    <string name="settings_spaces_intro">Fiecare spațiu are propria căsuță de intrare, căutare și meniu De la. Comutați din partea de jos a Căsuțelor poștale; atingeți lung un spațiu pentru meniul său.</string>
+    <string name="settings_spaces_intro">Fiecare spațiu are propria căsuță de intrare, căutare și meniu De la. Comutați din partea de jos a ecranului; atingeți lung un spațiu pentru meniul său.</string>
     <string name="settings_spaces_reorder_intro">Trageți un spațiu pentru a-i schimba locul în comutator.</string>
     <string name="settings_spaces_no_accounts">Niciun cont</string>
     <plurals name="settings_spaces_count">

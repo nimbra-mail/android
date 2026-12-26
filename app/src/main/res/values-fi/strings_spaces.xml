@@ -39,6 +39,12 @@
         <item quantity="one">%1$s, %2$d lukematon, mykistetty</item>
         <item quantity="other">%1$s, %2$d lukematonta, mykistetty</item>
     </plurals>
+    <string name="spaces_button">Tilat, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Tilat, %1$s, %2$d lukematon muissa</item>
+        <item quantity="other">Tilat, %1$s, %2$d lukematonta muissa</item>
+    </plurals>
+    <string name="show_tabs">Näytä välilehdet</string>
     <string name="spaces_reorder">Järjestä uudelleen</string>
     <string name="spaces_color_none">Ei väriä</string>
     <string name="spaces_color_red">Punainen</string>
@@ -74,11 +80,11 @@
     <string name="settings_spaces_point_inbox">Oma saapuneet-kansio</string>
     <string name="settings_spaces_point_inbox_detail">Postilaatikot, Kaikki saapuneet, haku ja Lähettäjä-valikko näyttävät vain tilan tilit.</string>
     <string name="settings_spaces_point_switch">Vaihda hetkessä</string>
-    <string name="settings_spaces_point_switch_detail">Postilaatikoiden alareunasta tai pyyhkäisemällä sivulle.</string>
+    <string name="settings_spaces_point_switch_detail">Näytön alareunasta tai pyyhkäisemällä sivulle Postilaatikoissa.</string>
     <string name="settings_spaces_point_mute">Hiljaa mykistettynä</string>
     <string name="settings_spaces_point_mute_detail">Mykistetty tila ei lähetä ilmoituksia eikä näytä merkkiä, vain harmaan pisteen.</string>
     <string name="settings_spaces_new_note">Valitse sen tilit, kun luot sen. Muut pysyvät ennallaan.</string>
-    <string name="settings_spaces_intro">Jokaisella tilalla on oma saapuneet-kansio, haku ja Lähettäjä-valikko. Vaihda Postilaatikoiden alareunasta; avaa tilan valikko painamalla sitä pitkään.</string>
+    <string name="settings_spaces_intro">Jokaisella tilalla on oma saapuneet-kansio, haku ja Lähettäjä-valikko. Vaihda näytön alareunasta; avaa tilan valikko painamalla sitä pitkään.</string>
     <string name="settings_spaces_reorder_intro">Vedä tilaa muuttaaksesi sen paikkaa vaihtimessa.</string>
     <string name="settings_spaces_no_accounts">Ei tilejä</string>
     <plurals name="settings_spaces_count">

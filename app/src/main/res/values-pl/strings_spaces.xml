@@ -43,6 +43,14 @@
         <item quantity="many">%1$s, nieprzeczytane: %2$d, wyciszona</item>
         <item quantity="other">%1$s, nieprzeczytane: %2$d, wyciszona</item>
     </plurals>
+    <string name="spaces_button">Przestrzenie, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Przestrzenie, %1$s, nieprzeczytane w innych: %2$d</item>
+        <item quantity="few">Przestrzenie, %1$s, nieprzeczytane w innych: %2$d</item>
+        <item quantity="many">Przestrzenie, %1$s, nieprzeczytane w innych: %2$d</item>
+        <item quantity="other">Przestrzenie, %1$s, nieprzeczytane w innych: %2$d</item>
+    </plurals>
+    <string name="show_tabs">Pokaż karty</string>
     <string name="spaces_reorder">Zmień kolejność</string>
     <string name="spaces_color_none">Bez koloru</string>
     <string name="spaces_color_red">Czerwony</string>
@@ -78,11 +86,11 @@
     <string name="settings_spaces_point_inbox">Własna skrzynka odbiorcza</string>
     <string name="settings_spaces_point_inbox_detail">Skrzynki, Wszystkie odebrane, wyszukiwanie i menu Od pokazują tylko konta przestrzeni.</string>
     <string name="settings_spaces_point_switch">Przełączanie w mgnieniu oka</string>
-    <string name="settings_spaces_point_switch_detail">Na dole Skrzynek albo przesunięciem w bok.</string>
+    <string name="settings_spaces_point_switch_detail">Na dole ekranu albo przesunięciem w bok w Skrzynkach.</string>
     <string name="settings_spaces_point_mute">Cisza po wyciszeniu</string>
     <string name="settings_spaces_point_mute_detail">Wyciszona przestrzeń nie wysyła powiadomień i nie pokazuje plakietki, tylko szarą kropkę.</string>
     <string name="settings_spaces_new_note">Wybierz jej konta przy tworzeniu. Pozostałe zostaną tam, gdzie są.</string>
-    <string name="settings_spaces_intro">Każda przestrzeń ma własną skrzynkę odbiorczą, wyszukiwanie i menu Od. Przełączaj na dole Skrzynek; przytrzymaj przestrzeń, aby otworzyć jej menu.</string>
+    <string name="settings_spaces_intro">Każda przestrzeń ma własną skrzynkę odbiorczą, wyszukiwanie i menu Od. Przełączaj na dole ekranu; przytrzymaj przestrzeń, aby otworzyć jej menu.</string>
     <string name="settings_spaces_reorder_intro">Przeciągnij przestrzeń, aby zmienić jej miejsce w przełączniku.</string>
     <string name="settings_spaces_no_accounts">Brak kont</string>
     <plurals name="settings_spaces_count">

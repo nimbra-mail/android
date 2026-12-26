@@ -39,6 +39,12 @@
         <item quantity="one">%1$s, %2$d ongelezen, gedempt</item>
         <item quantity="other">%1$s, %2$d ongelezen, gedempt</item>
     </plurals>
+    <string name="spaces_button">Ruimtes, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Ruimtes, %1$s, %2$d ongelezen in andere</item>
+        <item quantity="other">Ruimtes, %1$s, %2$d ongelezen in andere</item>
+    </plurals>
+    <string name="show_tabs">Toon tabbladen</string>
     <string name="spaces_reorder">Herschik</string>
     <string name="spaces_color_none">Geen kleur</string>
     <string name="spaces_color_red">Rood</string>
@@ -74,11 +80,11 @@
     <string name="settings_spaces_point_inbox">Een eigen inbox</string>
     <string name="settings_spaces_point_inbox_detail">Mailboxen, Alle inboxen, zoeken en het Van-menu tonen alleen de accounts van de ruimte.</string>
     <string name="settings_spaces_point_switch">Wissel in een oogwenk</string>
-    <string name="settings_spaces_point_switch_detail">Onderaan Mailboxen, of door opzij te vegen.</string>
+    <string name="settings_spaces_point_switch_detail">Onder aan het scherm, of door opzij te vegen in Mailboxen.</string>
     <string name="settings_spaces_point_mute">Stil wanneer gedempt</string>
     <string name="settings_spaces_point_mute_detail">Een gedempte ruimte stuurt geen meldingen en toont geen badge, alleen een grijze stip.</string>
     <string name="settings_spaces_new_note">Kies de accounts wanneer je de ruimte maakt. De rest blijft zoals het is.</string>
-    <string name="settings_spaces_intro">Elke ruimte heeft een eigen inbox, zoekfunctie en Van-menu. Wissel onderaan Mailboxen; houd een ruimte ingedrukt voor het menu.</string>
+    <string name="settings_spaces_intro">Elke ruimte heeft een eigen inbox, zoekfunctie en Van-menu. Wissel onder aan het scherm; houd een ruimte ingedrukt voor het menu.</string>
     <string name="settings_spaces_reorder_intro">Sleep een ruimte om de plek in de ruimtewisselaar te wijzigen.</string>
     <string name="settings_spaces_no_accounts">Geen accounts</string>
     <plurals name="settings_spaces_count">

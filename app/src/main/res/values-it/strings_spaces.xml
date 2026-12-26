@@ -41,6 +41,13 @@
         <item quantity="many">%1$s, %2$d da leggere, silenziato</item>
         <item quantity="other">%1$s, %2$d da leggere, silenziato</item>
     </plurals>
+    <string name="spaces_button">Spazi, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Spazi, %1$s, %2$d da leggere negli altri</item>
+        <item quantity="many">Spazi, %1$s, %2$d da leggere negli altri</item>
+        <item quantity="other">Spazi, %1$s, %2$d da leggere negli altri</item>
+    </plurals>
+    <string name="show_tabs">Mostra schede</string>
     <string name="spaces_reorder">Riordina</string>
     <string name="spaces_color_none">Nessun colore</string>
     <string name="spaces_color_red">Rosso</string>
@@ -76,11 +83,11 @@
     <string name="settings_spaces_point_inbox">La sua posta in arrivo</string>
     <string name="settings_spaces_point_inbox_detail">Caselle, Tutta la posta in arrivo, la ricerca e il menu Da mostrano solo gli account dello spazio.</string>
     <string name="settings_spaces_point_switch">Cambia in un attimo</string>
-    <string name="settings_spaces_point_switch_detail">Dal fondo di Caselle o scorrendo di lato.</string>
+    <string name="settings_spaces_point_switch_detail">In fondo allo schermo, o scorrendo di lato in Caselle.</string>
     <string name="settings_spaces_point_mute">Tranquillo se silenziato</string>
     <string name="settings_spaces_point_mute_detail">Uno spazio silenziato non invia notifiche e non mostra badge, solo un pallino grigio.</string>
     <string name="settings_spaces_new_note">Scegli i suoi account quando lo crei. Gli altri restano come sono.</string>
-    <string name="settings_spaces_intro">Ogni spazio ha la sua posta in arrivo, la sua ricerca e il suo menu Da. Cambia dal fondo di Caselle; tieni premuto uno spazio per il suo menu.</string>
+    <string name="settings_spaces_intro">Ogni spazio ha la sua posta in arrivo, la sua ricerca e il suo menu Da. Cambia dal fondo dello schermo; tieni premuto uno spazio per il suo menu.</string>
     <string name="settings_spaces_reorder_intro">Trascina uno spazio per cambiarne la posizione nel selettore.</string>
     <string name="settings_spaces_no_accounts">Nessun account</string>
     <plurals name="settings_spaces_count">

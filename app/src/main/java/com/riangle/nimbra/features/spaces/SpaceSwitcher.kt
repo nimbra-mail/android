@@ -59,8 +59,8 @@ sealed interface SpaceEditing {
 
 /**
  * The Space switcher with what it opens (iOS: SpaceSwitcher): the band, a Space's menu on a
- * long press, the New and Edit sheet, and the delete confirm. At the bottom of Mailboxes,
- * above the tab bar, and at the bottom of the tablet's sidebar.
+ * long press, the New and Edit sheet, and the delete confirm. At the bottom of a foldable's
+ * Mailboxes, above the tab bar, and of the tablet's sidebar; the phone has [SpacesBar].
  */
 @Composable
 fun SpaceSwitcherHost(model: AppModel, state: AppState, modifier: Modifier = Modifier) {

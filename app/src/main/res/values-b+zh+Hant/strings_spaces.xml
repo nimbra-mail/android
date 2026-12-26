@@ -37,6 +37,11 @@
     <plurals name="spaces_item_unread_muted">
         <item quantity="other">%1$s，%2$d 封未讀，已靜音</item>
     </plurals>
+    <string name="spaces_button">空間，%1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="other">空間，%1$s，其他空間有 %2$d 封未讀</item>
+    </plurals>
+    <string name="show_tabs">顯示標籤頁</string>
     <string name="spaces_reorder">重新排序</string>
     <string name="spaces_color_none">無顏色</string>
     <string name="spaces_color_red">紅色</string>
@@ -72,11 +77,11 @@
     <string name="settings_spaces_point_inbox">獨立的收件匣</string>
     <string name="settings_spaces_point_inbox_detail">信箱、所有收件匣、搜尋和寄件者選單只會顯示該空間的帳號。</string>
     <string name="settings_spaces_point_switch">快速切換</string>
-    <string name="settings_spaces_point_switch_detail">在信箱底部，或左右滑動。</string>
+    <string name="settings_spaces_point_switch_detail">在螢幕底部，或在信箱中左右滑動。</string>
     <string name="settings_spaces_point_mute">靜音時保持安靜</string>
     <string name="settings_spaces_point_mute_detail">已靜音的空間不會傳送通知，也不會顯示標記，只會顯示一個灰點。</string>
     <string name="settings_spaces_new_note">建立時選擇它的帳號。其餘帳號維持不變。</string>
-    <string name="settings_spaces_intro">每個空間都有自己的收件匣、搜尋和寄件者選單。在信箱底部切換；長按空間可開啟其選單。</string>
+    <string name="settings_spaces_intro">每個空間都有自己的收件匣、搜尋和寄件者選單。在螢幕底部切換；長按空間可開啟其選單。</string>
     <string name="settings_spaces_reorder_intro">拖移空間以變更它在切換器中的位置。</string>
     <string name="settings_spaces_no_accounts">沒有帳號</string>
     <plurals name="settings_spaces_count">

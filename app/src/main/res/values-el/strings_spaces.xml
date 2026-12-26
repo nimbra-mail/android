@@ -39,6 +39,12 @@
         <item quantity="one">%1$s, %2$d μη αναγνωσμένο, σε σίγαση</item>
         <item quantity="other">%1$s, %2$d μη αναγνωσμένα, σε σίγαση</item>
     </plurals>
+    <string name="spaces_button">Χώροι, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Χώροι, %1$s, %2$d μη αναγνωσμένο σε άλλους</item>
+        <item quantity="other">Χώροι, %1$s, %2$d μη αναγνωσμένα σε άλλους</item>
+    </plurals>
+    <string name="show_tabs">Εμφάνιση καρτελών</string>
     <string name="spaces_reorder">Αναδιάταξη</string>
     <string name="spaces_color_none">Χωρίς χρώμα</string>
     <string name="spaces_color_red">Κόκκινο</string>
@@ -74,11 +80,11 @@
     <string name="settings_spaces_point_inbox">Δικά του εισερχόμενα</string>
     <string name="settings_spaces_point_inbox_detail">Τα Γραμματοκιβώτια, τα «Όλα τα εισερχόμενα», η αναζήτηση και το μενού «Από» δείχνουν μόνο τους λογαριασμούς του χώρου.</string>
     <string name="settings_spaces_point_switch">Αλλαγή σε μια στιγμή</string>
-    <string name="settings_spaces_point_switch_detail">Από το κάτω μέρος των Γραμματοκιβωτίων ή με σάρωση στο πλάι.</string>
+    <string name="settings_spaces_point_switch_detail">Στο κάτω μέρος της οθόνης ή με σάρωση στο πλάι στα Γραμματοκιβώτια.</string>
     <string name="settings_spaces_point_mute">Ησυχία σε σίγαση</string>
     <string name="settings_spaces_point_mute_detail">Ένας χώρος σε σίγαση δεν στέλνει ειδοποιήσεις και δεν δείχνει σήμα, μόνο μια γκρι κουκκίδα.</string>
     <string name="settings_spaces_new_note">Επιλέξτε τους λογαριασμούς του όταν τον δημιουργείτε. Οι υπόλοιποι μένουν όπως είναι.</string>
-    <string name="settings_spaces_intro">Κάθε χώρος έχει τα δικά του εισερχόμενα, αναζήτηση και μενού «Από». Αλλάξτε από το κάτω μέρος των Γραμματοκιβωτίων· πατήστε παρατεταμένα έναν χώρο για το μενού του.</string>
+    <string name="settings_spaces_intro">Κάθε χώρος έχει τα δικά του εισερχόμενα, αναζήτηση και μενού «Από». Αλλάξτε από το κάτω μέρος της οθόνης· πατήστε παρατεταμένα έναν χώρο για το μενού του.</string>
     <string name="settings_spaces_reorder_intro">Σύρετε έναν χώρο για να αλλάξετε τη θέση του στον επιλογέα.</string>
     <string name="settings_spaces_no_accounts">Κανένας λογαριασμός</string>
     <plurals name="settings_spaces_count">

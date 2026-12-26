@@ -253,17 +253,22 @@ fun SpaceItem(
             }
         }
         if (dot && !isActive) {
-            Box(
-                Modifier
-                    .align(Alignment.TopEnd)
-                    .offset(x = 1.dp, y = (-1).dp)
-                    .size(8.dp)
-                    .background(ring, CircleShape)
-                    .padding(1.dp)
-                    .background(if (dotMuted) colors.textTertiary else colors.accent, CircleShape),
-            )
+            SpaceUnreadDot(dotMuted, Modifier.align(Alignment.TopEnd).offset(x = 1.dp, y = (-1).dp), ring)
         }
     }
+}
+
+/** The dot of a Space with unread mail: the accent, grey when [muted], cut out of what is under it by its [ring]. */
+@Composable
+fun SpaceUnreadDot(muted: Boolean, modifier: Modifier = Modifier, ring: Color = NimbraTheme.colors.surfaceRaised, size: Dp = 6.dp, stroke: Dp = 1.dp) {
+    val colors = NimbraTheme.colors
+    Box(
+        modifier
+            .size(size + stroke * 2)
+            .background(ring, CircleShape)
+            .padding(stroke)
+            .background(if (muted) colors.textTertiary else colors.accent, CircleShape),
+    )
 }
 
 /** Home: the switcher's one item before there are Spaces, standing for every account (a house on the accent's wash). */

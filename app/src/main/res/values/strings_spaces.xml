@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Spaces: groups of accounts (Work, Personal…), switched at the bottom of Mailboxes (desktop: spaces.ftl) -->
+    <!-- Spaces: groups of accounts (Work, Personal…), switched at the bottom of the screen (desktop: spaces.ftl) -->
 
-    <!-- The switcher at the bottom of Mailboxes -->
+    <!-- The switcher: in the phone's bottom bar, under Mailboxes on a foldable, under the sidebar on a tablet -->
     <string name="spaces_new">New Space</string>
     <!-- Before there are Spaces: the switcher's one item, standing for every account, then what screen readers say. -->
     <string name="spaces_home">Home</string>
@@ -57,6 +57,13 @@
         <item quantity="one">%1$s, %2$d unread, muted</item>
         <item quantity="other">%1$s, %2$d unread, muted</item>
     </plurals>
+    <!-- The bar's round Space button, and the tabs folded into one icon (TalkBack). "others": the Spaces not shown. -->
+    <string name="spaces_button">Spaces, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Spaces, %1$s, %2$d unread in others</item>
+        <item quantity="other">Spaces, %1$s, %2$d unread in others</item>
+    </plurals>
+    <string name="show_tabs">Show tabs</string>
     <!-- The handle a row is dragged by. -->
     <string name="spaces_reorder">Reorder</string>
     <string name="spaces_color_none">No color</string>
@@ -100,13 +107,13 @@
     <string name="settings_spaces_point_inbox">Its own inbox</string>
     <string name="settings_spaces_point_inbox_detail">Mailboxes, All inboxes, search and the From menu show only the Space’s accounts.</string>
     <string name="settings_spaces_point_switch">Switch in a moment</string>
-    <string name="settings_spaces_point_switch_detail">At the bottom of Mailboxes, or swipe sideways.</string>
+    <string name="settings_spaces_point_switch_detail">At the bottom of the screen, or swipe sideways on Mailboxes.</string>
     <string name="settings_spaces_point_mute">Quiet when muted</string>
     <string name="settings_spaces_point_mute_detail">A muted Space sends no notifications and shows no badge, only a grey dot.</string>
     <!-- Under New Space. -->
     <string name="settings_spaces_new_note">Pick its accounts when you make it. The rest stay as they are.</string>
     <!-- With Spaces: under the page's title. -->
-    <string name="settings_spaces_intro">Each Space has its own inbox, search and From menu. Switch at the bottom of Mailboxes; touch and hold a Space for its menu.</string>
+    <string name="settings_spaces_intro">Each Space has its own inbox, search and From menu. Switch at the bottom of the screen; touch and hold a Space for its menu.</string>
     <!-- While reordering. -->
     <string name="settings_spaces_reorder_intro">Drag a Space to change its place in the switcher.</string>
     <string name="settings_spaces_no_accounts">No accounts</string>

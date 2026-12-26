@@ -41,6 +41,13 @@
         <item quantity="many">%1$s, %2$d sin leer, silenciado</item>
         <item quantity="other">%1$s, %2$d sin leer, silenciado</item>
     </plurals>
+    <string name="spaces_button">Espacios, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Espacios, %1$s, %2$d sin leer en otros</item>
+        <item quantity="many">Espacios, %1$s, %2$d sin leer en otros</item>
+        <item quantity="other">Espacios, %1$s, %2$d sin leer en otros</item>
+    </plurals>
+    <string name="show_tabs">Mostrar pestañas</string>
     <string name="spaces_reorder">Reordenar</string>
     <string name="spaces_color_none">Sin color</string>
     <string name="spaces_color_red">Rojo</string>
@@ -76,11 +83,11 @@
     <string name="settings_spaces_point_inbox">Su propia bandeja de entrada</string>
     <string name="settings_spaces_point_inbox_detail">Buzones, Todas las bandejas, la búsqueda y el menú De muestran solo las cuentas del espacio.</string>
     <string name="settings_spaces_point_switch">Cambia al instante</string>
-    <string name="settings_spaces_point_switch_detail">Desde la parte inferior de Buzones o deslizando hacia un lado.</string>
+    <string name="settings_spaces_point_switch_detail">En la parte inferior de la pantalla, o deslizando hacia un lado en Buzones.</string>
     <string name="settings_spaces_point_mute">En calma al silenciarlo</string>
     <string name="settings_spaces_point_mute_detail">Un espacio silenciado no envía notificaciones ni muestra globo, solo un punto gris.</string>
     <string name="settings_spaces_new_note">Elige sus cuentas al crearlo. Las demás se quedan como están.</string>
-    <string name="settings_spaces_intro">Cada espacio tiene su propia bandeja de entrada, búsqueda y menú De. Cambia desde la parte inferior de Buzones; mantén pulsado un espacio para ver su menú.</string>
+    <string name="settings_spaces_intro">Cada espacio tiene su propia bandeja de entrada, búsqueda y menú De. Cambia desde la parte inferior de la pantalla; mantén pulsado un espacio para ver su menú.</string>
     <string name="settings_spaces_reorder_intro">Arrastra un espacio para cambiar su lugar en el selector.</string>
     <string name="settings_spaces_no_accounts">Sin cuentas</string>
     <plurals name="settings_spaces_count">

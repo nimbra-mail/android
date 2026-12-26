@@ -43,6 +43,14 @@
         <item quantity="many">%1$s, непрочитаних: %2$d, без звуку</item>
         <item quantity="other">%1$s, непрочитаних: %2$d, без звуку</item>
     </plurals>
+    <string name="spaces_button">Простори, %1$s</string>
+    <plurals name="spaces_button_unread">
+        <item quantity="one">Простори, %1$s, непрочитаних в інших: %2$d</item>
+        <item quantity="few">Простори, %1$s, непрочитаних в інших: %2$d</item>
+        <item quantity="many">Простори, %1$s, непрочитаних в інших: %2$d</item>
+        <item quantity="other">Простори, %1$s, непрочитаних в інших: %2$d</item>
+    </plurals>
+    <string name="show_tabs">Показати вкладки</string>
     <string name="spaces_reorder">Змінити порядок</string>
     <string name="spaces_color_none">Без кольору</string>
     <string name="spaces_color_red">Червоний</string>
@@ -78,11 +86,11 @@
     <string name="settings_spaces_point_inbox">Власні вхідні</string>
     <string name="settings_spaces_point_inbox_detail">«Поштові скриньки», «Усі вхідні», пошук і меню «Від» показують лише облікові записи простору.</string>
     <string name="settings_spaces_point_switch">Миттєве перемикання</string>
-    <string name="settings_spaces_point_switch_detail">Внизу «Поштових скриньок» або жестом убік.</string>
+    <string name="settings_spaces_point_switch_detail">Унизу екрана або жестом убік у «Поштових скриньках».</string>
     <string name="settings_spaces_point_mute">Тихо, коли без звуку</string>
     <string name="settings_spaces_point_mute_detail">Простір без звуку не надсилає сповіщень і не показує значка, лише сіру крапку.</string>
     <string name="settings_spaces_new_note">Виберіть його облікові записи під час створення. Решта залишаться як є.</string>
-    <string name="settings_spaces_intro">Кожен простір має власні вхідні, пошук і меню «Від». Перемикайтеся внизу «Поштових скриньок»; натисніть і утримуйте простір, щоб відкрити його меню.</string>
+    <string name="settings_spaces_intro">Кожен простір має власні вхідні, пошук і меню «Від». Перемикайтеся внизу екрана; натисніть і утримуйте простір, щоб відкрити його меню.</string>
     <string name="settings_spaces_reorder_intro">Перетягніть простір, щоб змінити його місце в перемикачі.</string>
     <string name="settings_spaces_no_accounts">Немає облікових записів</string>
     <plurals name="settings_spaces_count">
