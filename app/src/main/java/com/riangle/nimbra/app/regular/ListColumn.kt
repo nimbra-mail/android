@@ -64,6 +64,7 @@ import com.riangle.nimbra.features.selection.SelectAllButton
 import com.riangle.nimbra.features.selection.SelectionActionBar
 import com.riangle.nimbra.features.selection.SelectionActionBarHeight
 import com.riangle.nimbra.features.selection.selectionTitle
+import com.riangle.nimbra.features.templates.TemplatesScreen
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.InboxFilter
@@ -110,6 +111,7 @@ fun ListColumn(
     onLabelGone: () -> Unit,
     onGatekeeper: (accountId: String?) -> Unit,
     onGatekeeperClosed: () -> Unit,
+    onTemplatesClosed: () -> Unit,
     swipes: ThreadSwipes,
     modifier: Modifier = Modifier,
 ) {
@@ -118,7 +120,7 @@ fun ListColumn(
     val shown = when (list) {
         ListChoice.Inbox -> state.inboxKey
         is ListChoice.Listing -> list.key
-        is ListChoice.Gatekeeper, is ListChoice.Scheduled -> null
+        is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates -> null
     }
     val selecting = state.isSelecting(shown)
     val bar = @Composable {
@@ -154,6 +156,7 @@ fun ListColumn(
                 )
                 // Its own bar, with Back.
                 is ListChoice.Gatekeeper -> GatekeeperScreen(model, state, list.accountId, bottomInset, onOpen = onSelect, onBack = onGatekeeperClosed, selection = selection)
+                ListChoice.Templates -> TemplatesScreen(model, state, bottomInset, onBack = onTemplatesClosed)
                 is ListChoice.Scheduled -> ScheduledScreen(
                     model = model,
                     state = state,
@@ -239,11 +242,12 @@ private fun Bar(model: AppModel, state: AppState, list: ListChoice, isSidebarHid
         is ListChoice.Listing -> listTitle(state, list.key)
         is ListChoice.Gatekeeper -> stringResource(R.string.gatekeeper)
         is ListChoice.Scheduled -> stringResource(R.string.mailbox_scheduled)
+        ListChoice.Templates -> stringResource(R.string.template_title)
     }
     val subtitle = when (list) {
         ListChoice.Inbox -> connection ?: MailDate.today()
         is ListChoice.Listing -> listSubtitle(state, list.key).orEmpty()
-        is ListChoice.Gatekeeper -> ""
+        is ListChoice.Gatekeeper, ListChoice.Templates -> ""
         is ListChoice.Scheduled -> list.accountId?.let { state.account(it)?.displayName.orEmpty() } ?: stringResource(R.string.all_accounts)
     }
     Row(
@@ -282,7 +286,7 @@ private fun More(model: AppModel, state: AppState, list: ListChoice, selecting: 
     val key = when (list) {
         ListChoice.Inbox -> state.inboxKey
         is ListChoice.Listing -> list.key
-        is ListChoice.Gatekeeper, is ListChoice.Scheduled -> null
+        is ListChoice.Gatekeeper, is ListChoice.Scheduled, ListChoice.Templates -> null
     }
     val colors = NimbraTheme.colors
     var open by remember { mutableStateOf(false) }

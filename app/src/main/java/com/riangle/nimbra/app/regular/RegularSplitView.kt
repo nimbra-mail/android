@@ -150,6 +150,8 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
         choose(if (closed.accountId == null) ListChoice.Listing(ListingKey.allInboxes) else ListChoice.Inbox)
     }
 
+    fun closeTemplates() = choose(if (state.showsEveryAccount) ListChoice.Listing(ListingKey.allInboxes) else ListChoice.Inbox)
+
     // The first thread is shown at once, and another when the list changes under it: the next
     // one after a thread that left it (Done, snoozed, trashed), as the Mac moves on.
     val listed = state.threadKeys(list)
@@ -187,6 +189,7 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
     BackHandler(searching) { if (searchThread != null) searchThread = null else searching = false }
     BackHandler(isThreadFullScreen && !searching) { setFullScreen(false) }
     BackHandler(list is ListChoice.Gatekeeper && !searching && !isThreadFullScreen && !floatsSidebar) { closeGatekeeper() }
+    BackHandler(list == ListChoice.Templates && !searching && !floatsSidebar) { closeTemplates() }
     BackHandler(floatsSidebar) { floatsSidebar = false }
 
     // The sidebar beside the list, not floating.
@@ -216,6 +219,7 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
             onLabelGone = { choose(ListChoice.Inbox) },
             onGatekeeper = { choose(ListChoice.Gatekeeper(it)) },
             onGatekeeperClosed = ::closeGatekeeper,
+            onTemplatesClosed = ::closeTemplates,
             swipes = swipes,
             modifier = modifier,
         )

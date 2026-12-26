@@ -67,6 +67,7 @@ import com.riangle.nimbra.features.selection.SelectionActionBarHeight
 import com.riangle.nimbra.features.spaces.SpacesBar
 import com.riangle.nimbra.features.spaces.foldsSpaces
 import com.riangle.nimbra.features.spaces.rememberSpacesBarState
+import com.riangle.nimbra.features.templates.TemplatesScreen
 import com.riangle.nimbra.features.thread.ThreadScreen
 import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
@@ -122,6 +123,8 @@ import kotlinx.serialization.Serializable
 @Serializable private data class MailboxRoute(val accountId: String, val mailbox: String)
 /** Scheduled, of an account or (null) of every one of the Space. */
 @Serializable private data class ScheduledRoute(val accountId: String?)
+/** The templates, from Mailboxes. */
+@Serializable private data object TemplatesRoute
 @Serializable private data class MailboxThreadRoute(val accountId: String, val threadId: String)
 @Serializable private data object MailboxesSearchRoute
 @Serializable private data class MailboxesGatekeeperRoute(val accountId: String?)
@@ -274,6 +277,7 @@ fun MainTabs(model: AppModel, state: AppState) {
                             },
                             open = { key -> nav.navigate(MailboxRoute(key.accountId, key.mailbox.routeId)) },
                             openScheduled = { nav.navigate(ScheduledRoute(it)) },
+                            openTemplates = { nav.navigate(TemplatesRoute) },
                             moveAccount = { from, to -> model.moveListedAccount(from, to) },
                             setAppearance = { model.setAppearance(it) },
                             addAccount = { model.addAccount(AddAccountStart.Providers) },
@@ -341,6 +345,9 @@ fun MainTabs(model: AppModel, state: AppState) {
                         onSearch = { nav.navigate(MailboxesSearchRoute) },
                         onBack = { nav.popBackStack() },
                     )
+                }
+                composable<TemplatesRoute> {
+                    TemplatesScreen(model, state, bottomInset) { nav.popBackStack<TemplatesRoute>(inclusive = true) }
                 }
                 composable<MailboxThreadRoute> { back ->
                     val route = back.toRoute<MailboxThreadRoute>()
