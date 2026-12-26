@@ -87,7 +87,7 @@
     <string name="being_sent_now">正在寄出。</string>
     <string name="scheduled_gone">%1$s已不在草稿中：請查看寄件備份，確認是否已寄出。</string>
     <string name="not_sent_stays_scheduled">%1$s未寄出。它仍保持排程，並會在排定時間再次嘗試。</string>
-    <string name="not_scheduled_as_it_is">依目前的內容，它未排定傳送。</string>
+    <string name="not_scheduled_as_it_is">依目前的內容，它未排程。</string>
     <string name="schedule_not_cancelled">無法取消排程。</string>
     <string name="schedule_not_saved">無法儲存排程。</string>
     <string name="not_scheduled">%1$s未排程。它在草稿中。</string>

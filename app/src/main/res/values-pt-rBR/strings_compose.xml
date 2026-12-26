@@ -96,7 +96,7 @@
     <string name="being_sent_now">Ela está sendo enviada agora.</string>
     <string name="scheduled_gone">%1$s não está mais em Rascunhos: veja em Enviados se ela saiu.</string>
     <string name="not_sent_stays_scheduled">%1$s não foi enviada. Ela continua programada e será tentada de novo no horário.</string>
-    <string name="not_scheduled_as_it_is">Do jeito que está agora, ela não está agendada.</string>
+    <string name="not_scheduled_as_it_is">Do jeito que está agora, ela não está programada.</string>
     <string name="schedule_not_cancelled">Não foi possível cancelar a programação.</string>
     <string name="schedule_not_saved">Não foi possível salvar a programação.</string>
     <string name="not_scheduled">%1$s não foi programada. Está em Rascunhos.</string>

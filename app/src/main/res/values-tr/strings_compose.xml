@@ -92,7 +92,7 @@
     <string name="being_sent_now">Şu anda gönderiliyor.</string>
     <string name="scheduled_gone">%1$s artık Taslaklarda değil: gidip gitmediğini görmek için Gönderilenler’e bakın.</string>
     <string name="not_sent_stays_scheduled">%1$s gönderilmedi. Planlı kalır ve zamanı gelince yeniden denenir.</string>
-    <string name="not_scheduled_as_it_is">Şu anki haliyle zamanlanmış değil.</string>
+    <string name="not_scheduled_as_it_is">Şu anki haliyle planlı değil.</string>
     <string name="schedule_not_cancelled">Plan iptal edilemedi.</string>
     <string name="schedule_not_saved">Plan kaydedilemedi.</string>
     <string name="not_scheduled">%1$s planlanmadı. Taslaklarda duruyor.</string>
