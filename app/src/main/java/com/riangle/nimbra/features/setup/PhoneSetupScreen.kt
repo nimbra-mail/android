@@ -18,6 +18,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -47,6 +48,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -205,16 +207,21 @@ private fun Scan(isOn: Boolean, isConnecting: Boolean, onCode: (String) -> Unit,
         // White on the picture, whatever the theme, with the light kept off the words.
         NimbraTheme(dark = true) {
             Canvas(Modifier.fillMaxSize()) {
-                drawRect(Color.Black.copy(alpha = 0.55f), size = Size(size.width, SHADE.toPx()))
+                val dark = Color.Black.copy(alpha = 0.7f)
+                val top = SHADE.toPx()
+                drawRect(Brush.verticalGradient(0f to dark, 0.5f to dark, 1f to Color.Transparent, endY = top), size = Size(size.width, top))
                 // The hint grows with the font size, up from the bottom.
-                val hint = SHADE.toPx() * fontScale.coerceAtLeast(1f)
-                drawRect(Color.Black.copy(alpha = 0.55f), Offset(0f, size.height - hint), Size(size.width, hint))
+                val hint = SHADE.toPx() * 1.4f * fontScale.coerceAtLeast(1f)
+                val from = size.height - hint
+                drawRect(
+                    Brush.verticalGradient(0f to Color.Transparent, 0.45f to dark, 1f to dark, startY = from, endY = size.height),
+                    Offset(0f, from), Size(size.width, hint),
+                )
             }
             Column(Modifier.fillMaxSize().safeDrawingPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
                 SheetNavBar(stringResource(R.string.setup_scan_title), SheetLeading.Close, onClose)
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                     Frame(Modifier.size(FRAME))
-                    if (isConnecting) CircularProgressIndicator(color = Color.White)
                 }
                 AnimatedContent(
                     isConnecting,
@@ -227,10 +234,13 @@ private fun Scan(isOn: Boolean, isConnecting: Boolean, onCode: (String) -> Unit,
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        Text(
-                            stringResource(if (connecting) R.string.setup_connecting else R.string.setup_point),
-                            style = NimbraTextStyle.BodyMedium.style, color = Color.White, textAlign = TextAlign.Center,
-                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                            if (connecting) CircularProgressIndicator(Modifier.size(18.dp), color = Color.White, strokeWidth = 2.dp)
+                            Text(
+                                stringResource(if (connecting) R.string.setup_connecting else R.string.setup_point),
+                                style = NimbraTextStyle.BodyMedium.style, color = Color.White, textAlign = TextAlign.Center,
+                            )
+                        }
                         Text(
                             stringResource(R.string.setup_point_detail),
                             style = NimbraTextStyle.Subhead.style, color = Color.White.copy(alpha = 0.85f), textAlign = TextAlign.Center,
