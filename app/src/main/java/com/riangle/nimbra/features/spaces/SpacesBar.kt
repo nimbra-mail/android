@@ -248,11 +248,11 @@ fun SpacesBar(
 }
 
 /** [dp] of the geometry's in whole pixels, never less than none. */
-private fun Density.px(dp: Float): Int = (dp * density).roundToInt().coerceAtLeast(0)
+internal fun Density.px(dp: Float): Int = (dp * density).roundToInt().coerceAtLeast(0)
 
 /** Each Space's width with its name, cut at what the row has for one. */
 @Composable
-private fun namedWidths(spaces: List<Space>, geometry: SpacesBarGeometry): List<Float> {
+internal fun namedWidths(spaces: List<Space>, geometry: SpacesBarGeometry): List<Float> {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     val names = spaces.map { it.name }
@@ -477,7 +477,7 @@ private fun SpacesPill(
 }
 
 /** The Spaces' colours by how much each is highlighted: one, or two on the way between them. */
-private fun blended(tints: List<Color>, weight: (Int) -> Float): Color {
+internal fun blended(tints: List<Color>, weight: (Int) -> Float): Color {
     var red = 0f
     var green = 0f
     var blue = 0f
@@ -490,28 +490,33 @@ private fun blended(tints: List<Color>, weight: (Int) -> Float): Color {
 }
 
 /** The open row fades out at an end with more Spaces behind it. */
-private fun Modifier.fadesAtEnds(bar: SpacesBarState, row: SpacesRow, isRtl: Boolean): Modifier {
-    fun fades() = bar.progress > 0.7f && row.maxScroll > 0f
-    return this
-        // A layer of its own only while there is something to fade.
-        .graphicsLayer { compositingStrategy = if (fades()) CompositingStrategy.Offscreen else CompositingStrategy.Auto }
-        .drawWithContent {
-            drawContent()
-            if (!fades()) return@drawWithContent
-            val before = if (bar.scroll > 3f) Color.Transparent else Color.Black
-            val after = if (bar.scroll < row.maxScroll - 3f) Color.Transparent else Color.Black
-            val fade = (26.dp.toPx() / size.width).coerceAtMost(0.5f)
-            drawRect(
-                Brush.horizontalGradient(
-                    0f to if (isRtl) after else before,
-                    fade to Color.Black,
-                    1f - fade to Color.Black,
-                    1f to if (isRtl) before else after,
-                ),
-                blendMode = BlendMode.DstIn,
-            )
-        }
-}
+private fun Modifier.fadesAtEnds(bar: SpacesBarState, row: SpacesRow, isRtl: Boolean): Modifier = fadesAtEnds(
+    fades = { bar.progress > 0.7f && row.maxScroll > 0f },
+    before = { bar.scroll > 3f },
+    after = { bar.scroll < row.maxScroll - 3f },
+    isRtl = isRtl,
+)
+
+/** Fades out at the start with more [before] it and at the end with more [after] it, while it [fades] at all. */
+internal fun Modifier.fadesAtEnds(fades: () -> Boolean, before: () -> Boolean, after: () -> Boolean, isRtl: Boolean): Modifier = this
+    // A layer of its own only while there is something to fade.
+    .graphicsLayer { compositingStrategy = if (fades()) CompositingStrategy.Offscreen else CompositingStrategy.Auto }
+    .drawWithContent {
+        drawContent()
+        if (!fades()) return@drawWithContent
+        val start = if (before()) Color.Transparent else Color.Black
+        val end = if (after()) Color.Transparent else Color.Black
+        val fade = (26.dp.toPx() / size.width).coerceAtMost(0.5f)
+        drawRect(
+            Brush.horizontalGradient(
+                0f to if (isRtl) end else start,
+                fade to Color.Black,
+                1f - fade to Color.Black,
+                1f to if (isRtl) start else end,
+            ),
+            blendMode = BlendMode.DstIn,
+        )
+    }
 
 /**
  * A Space in the bar. While closed, the shown one is the button ("Spaces, Work") and the others
@@ -562,7 +567,7 @@ private fun SpaceInBar(
 
 /** A Space's glyph, its name beside it when highlighted in the open row, and its unread dot when not. */
 @Composable
-private fun SpaceFace(space: Space, dot: SpaceDot?, weight: () -> Float, progress: () -> Float, geometry: SpacesBarGeometry) {
+internal fun SpaceFace(space: Space, dot: SpaceDot?, weight: () -> Float, progress: () -> Float, geometry: SpacesBarGeometry) {
     val colors = NimbraTheme.colors
     val ink = spaceInk(spaceColor(space.color), colors.surfaceRaised, colors.isDark)
     Layout(
@@ -608,7 +613,7 @@ private fun SpaceFace(space: Space, dot: SpaceDot?, weight: () -> Float, progres
 
 /** "Work, 3 unread", as the switcher reads it. */
 @Composable
-private fun spaceInRowName(space: Space, dot: SpaceDot?): String = when {
+internal fun spaceInRowName(space: Space, dot: SpaceDot?): String = when {
     dot == null -> space.name
     dot.muted -> pluralStringResource(R.plurals.spaces_item_unread_muted, dot.unread, space.name, dot.unread)
     else -> pluralStringResource(R.plurals.spaces_item_unread, dot.unread, space.name, dot.unread)

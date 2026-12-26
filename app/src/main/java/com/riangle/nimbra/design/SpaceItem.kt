@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Space
+import com.riangle.nimbra.features.spaces.SpacesBarMeasures
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
@@ -206,54 +207,37 @@ fun SpaceChip(space: Space, modifier: Modifier = Modifier, side: Dp = 32.dp, gly
     SpaceChip(space.icon, space.name, space.color, modifier, side, glyph, radius)
 
 /**
- * A Space in the switcher (the kit's iOS/Space Item): the shown one ([isActive]) is its glyph
- * and name on its colour's wash; the others their glyph alone, in text/secondary, with a dot
- * at the top right when they have unread mail (violet, grey when [dotMuted]). Only the look:
- * the switcher makes it a tab.
+ * A Space as the switcher shows it (the kit's iOS/Space Bar Item), standing still, for the
+ * glimpse of it in Settings: the shown one ([isActive]) is its glyph and name on its colour's
+ * wash; the others their glyph alone, in text/secondary, with a dot when they have unread mail.
  */
 @Composable
-fun SpaceItem(
-    icon: String?,
-    name: String,
-    color: String?,
-    isActive: Boolean,
-    modifier: Modifier = Modifier,
-    dot: Boolean = false,
-    dotMuted: Boolean = false,
-    /** What the dot's ring is cut from: the band's colour. */
-    ring: Color = NimbraTheme.colors.surfaceRaised,
-) {
+fun SpaceItem(icon: String?, name: String, color: String?, isActive: Boolean, modifier: Modifier = Modifier, dot: Boolean = false) {
     val colors = NimbraTheme.colors
     val tint = spaceColor(color)
-    val shape = RoundedCornerShape(9.dp)
-    Box(modifier) {
-        if (isActive) {
-            Row(
-                Modifier
-                    .height(28.dp)
-                    .background(tint.copy(alpha = SpaceWash), shape)
-                    .padding(start = 6.dp, end = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(Modifier.size(16.dp), contentAlignment = Alignment.Center) {
-                    SpaceGlyph(icon, name, spaceInk(tint, colors.surfaceRaised, colors.isDark))
-                }
-                Text(
-                    name,
-                    style = NimbraTextStyle.SubheadMedium.style,
-                    color = colors.textPrimary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        } else {
-            Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
-                SpaceGlyph(icon, name, colors.textSecondary)
-            }
+    val height = (SpacesBarMeasures.height - SpacesBarMeasures.inset * 2).dp
+    if (isActive) {
+        Row(
+            modifier
+                .height(height)
+                .background(tint.copy(alpha = SpaceWash), CircleShape)
+                .padding(start = SpacesBarMeasures.itemStart.dp, end = SpacesBarMeasures.itemEnd.dp),
+            horizontalArrangement = Arrangement.spacedBy(SpacesBarMeasures.glyphGap.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            SpaceGlyph(icon, name, spaceInk(tint, colors.surfaceRaised, colors.isDark), SpacesBarMeasures.glyph.dp)
+            Text(
+                name,
+                style = NimbraTextStyle.SubheadMedium.style,
+                color = colors.textPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
-        if (dot && !isActive) {
-            SpaceUnreadDot(dotMuted, Modifier.align(Alignment.TopEnd).offset(x = 1.dp, y = (-1).dp), ring)
+    } else {
+        Box(modifier.size(SpacesBarMeasures.item.dp, height), contentAlignment = Alignment.Center) {
+            SpaceGlyph(icon, name, colors.textSecondary, SpacesBarMeasures.glyph.dp)
+            if (dot) SpaceUnreadDot(muted = false, Modifier.offset(x = 11.dp, y = (-11).dp), ring = colors.bgList, size = 7.dp, stroke = 1.5.dp)
         }
     }
 }
@@ -277,11 +261,11 @@ fun HomeItem(modifier: Modifier = Modifier) {
     val colors = NimbraTheme.colors
     Box(
         modifier
-            .size(28.dp)
-            .background(colors.accent.copy(alpha = SpaceWash), RoundedCornerShape(9.dp)),
+            .size(SpacesBarMeasures.item.dp, (SpacesBarMeasures.height - SpacesBarMeasures.inset * 2).dp)
+            .background(colors.accent.copy(alpha = SpaceWash), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(NimbraIcon.House, size = 16.dp, tint = spaceInk(colors.accent, colors.surfaceRaised, colors.isDark))
+        Icon(NimbraIcon.House, size = SpacesBarMeasures.glyph.dp, tint = spaceInk(colors.accent, colors.surfaceRaised, colors.isDark))
     }
 }
 

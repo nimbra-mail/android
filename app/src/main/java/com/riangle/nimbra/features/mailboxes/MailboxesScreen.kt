@@ -224,11 +224,11 @@ fun MailboxesScreen(
 }
 
 /**
- * A sideways swipe over Mailboxes changes Space ([switchBy]: 1 the next, -1 the previous), as
+ * A sideways swipe over Mailboxes, or the tablet's sidebar, changes Space ([switchBy]: 1 the next, -1 the previous), as
  * the Mac's two-finger swipe does. Vertical scrolling is left to the list. Not there at all
  * without Spaces (null).
  */
-private fun Modifier.spaceSwipes(switchBy: ((Int) -> Unit)?): Modifier {
+internal fun Modifier.spaceSwipes(switchBy: ((Int) -> Unit)?): Modifier {
     if (switchBy == null) return this
     return pointerInput(switchBy) {
         val far = 80.dp.toPx()
