@@ -19,21 +19,20 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Inbox categories per account: nothing changes until chosen, and nothing moves on Gmail unless asked. */
+/** Inbox categories per account: off until chosen, on Gmail too, and nothing moves on Gmail unless asked. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class CategoriesTest {
     private val choices = listOf(InboxCategory.PEOPLE, InboxCategory.FORUMS, InboxCategory.NEWSLETTERS)
 
     private fun FakeEngine.wrote() = calls.filter { it.startsWith("set") || it.startsWith("choose") }
 
-    @Test fun anUpdateChangesNothing() = runTest {
+    @Test fun everyInboxIsWholeUntilAStyleIsChosen() = runTest {
         val engine = FakeEngine(listOf(gmail, imap))
         val model = FakeEngine.model(engine, this)
         model.start()
         advanceUntilIdle()
         val state = model.state.value
-        assertEquals(listOf(InboxSplit.PRIMARY, InboxSplit.UPDATES, InboxSplit.PROMOTIONS), state.splits("g1"))
-        assertTrue(state.namesAsGmail("g1"))
+        assertTrue(state.splits("g1").isEmpty())
         assertTrue(state.splits("i1").isEmpty())
         assertTrue("nothing is chosen for anyone", engine.wrote().isEmpty())
         assertFalse(state.categories.getValue("g1").sortOnGmail)
@@ -46,8 +45,6 @@ class CategoriesTest {
         model.start()
         model.setCategoryStyle("i1", CategoryStyle.CATEGORIES)
         assertEquals(InboxSplit.gmail, model.state.value.splits("i1"))
-        assertFalse(model.state.value.namesAsGmail("i1"))
-        assertEquals(setOf("i1"), model.device.settings.chosenCategories)
         model.setCategoryStyle("i1", CategoryStyle.IMPORTANT_OTHER)
         assertEquals(listOf(Mailbox.Priority, Mailbox.Other), model.state.value.splits("i1").map { it.mailbox })
         model.setCategoryStyle("i1", CategoryStyle.OFF)
@@ -56,6 +53,7 @@ class CategoriesTest {
 
     @Test fun aCategoryNoLongerThereFallsBackToTheInbox() = runTest {
         val engine = FakeEngine(listOf(gmail))
+        engine.divide("g1")
         val model = FakeEngine.model(engine, this)
         model.start()
         model.selectSplit(InboxSplit.PROMOTIONS)
@@ -76,7 +74,6 @@ class CategoriesTest {
         model.setCategoryStyle("i1", CategoryStyle.CATEGORIES)
         assertNotNull(model.state.value.alert)
         assertTrue(model.state.value.splits("i1").isEmpty())
-        assertTrue(model.device.settings.chosenCategories.isEmpty())
     }
 
     @Test fun choosingAStyleNeverSortsOnGmail() = runTest {
@@ -137,6 +134,7 @@ class CategoriesTest {
 
     @Test fun aCategoryCountsItsOwnLabels() = runTest {
         val engine = FakeEngine(listOf(gmail))
+        engine.divide("g1")
         engine.counts["g1"] = listOf(LabelCount("INBOX", 9u, 20u), LabelCount("CATEGORY_PROMOTIONS", 4u, 8u), LabelCount("CATEGORY_UPDATES", 2u, 3u))
         val model = FakeEngine.model(engine, this)
         model.start()
@@ -151,7 +149,6 @@ class CategoriesTest {
         model.start()
         model.setCategoryStyle("i1", CategoryStyle.CATEGORIES)
         model.removeAccountNow("i1")
-        assertTrue(model.device.settings.chosenCategories.isEmpty())
         assertNull(model.state.value.categories["i1"])
     }
 }

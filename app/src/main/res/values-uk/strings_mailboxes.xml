@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Упорядковує облікові записи</string>
     <string name="done">Готово</string>
     <string name="mailbox_every_account">СКРИНЬКА · УСІ ОБЛІКОВІ ЗАПИСИ</string>
-    <string name="split_inbox_of">РОЗДІЛЕНІ ВХІДНІ · %1$s</string>
     <string name="mailbox_of">СКРИНЬКА · %1$s</string>
     <string name="labels_of">МІТКИ · %1$s</string>
     <string name="folders_of">ПАПКИ · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Із зірочкою</string>
     <string name="mailbox_important">Важливі</string>
     <string name="mailbox_snoozed">Відкладені</string>
+    <string name="mailbox_scheduled">Заплановані</string>
     <string name="mailbox_reminders">Нагадування</string>
     <string name="mailbox_drafts">Чернетки</string>
     <string name="mailbox_sent">Надіслані</string>
@@ -40,6 +40,7 @@
     <string name="group_later">ПІЗНІШЕ</string>
     <string name="nothing_in">У «%1$s» порожньо</string>
     <string name="empty_snoozed">Відкладіть розмову, щоб прибрати її до слушного часу.</string>
+    <string name="empty_scheduled">Листи, надіслані пізніше, чекають тут, доки не підуть.</string>
     <string name="empty_reminders">Відкладіть розмову й виберіть «Нагадати, якщо немає відповіді», щоб дізнатися, коли ніхто не відповів.</string>
     <string name="empty_mailbox">Тут з’являтимуться ланцюжки.</string>
     <string name="row_mark_done">Позначити як готове</string>

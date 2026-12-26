@@ -31,6 +31,12 @@ class EngineHost(
     private val sleep: suspend (Duration) -> Unit = { delay(it) },
 ) {
     /**
+     * The accounts whose due Send later messages went out, or were tried, in this process: what an
+     * earlier one was cut short in the middle of is settled. Under the model's `sendLaterLock`.
+     */
+    internal val sendLaterChecked = mutableSetOf<String>()
+
+    /**
      * Runs one or more engine calls on an engine thread. When the mail service asks to slow
      * down (`Busy`: nothing was changed), waits and tries again ([busyWaits]), as the Mac and
      * iOS apps do, and throws [MailError.Busy] only after the last wait.

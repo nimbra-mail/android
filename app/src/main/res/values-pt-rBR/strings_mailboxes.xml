@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Coloca as contas em ordem</string>
     <string name="done">Concluir</string>
     <string name="mailbox_every_account">CAIXA DE CORREIO · TODAS AS CONTAS</string>
-    <string name="split_inbox_of">CAIXA DE ENTRADA DIVIDIDA · %1$s</string>
     <string name="mailbox_of">CAIXA DE CORREIO · %1$s</string>
     <string name="labels_of">MARCADORES · %1$s</string>
     <string name="folders_of">PASTAS · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Com estrela</string>
     <string name="mailbox_important">Importantes</string>
     <string name="mailbox_snoozed">Adiados</string>
+    <string name="mailbox_scheduled">Programados</string>
     <string name="mailbox_reminders">Lembretes</string>
     <string name="mailbox_drafts">Rascunhos</string>
     <string name="mailbox_sent">Enviados</string>
@@ -40,6 +40,7 @@
     <string name="group_later">MAIS TARDE</string>
     <string name="nothing_in">Nada em %1$s</string>
     <string name="empty_snoozed">Adie uma conversa para deixá-la de lado até mais tarde.</string>
+    <string name="empty_scheduled">As mensagens que você manda com Enviar mais tarde esperam aqui até sair.</string>
     <string name="empty_reminders">Adie uma conversa e escolha “Lembrar se não houver resposta” para ser avisado quando ninguém responder.</string>
     <string name="empty_mailbox">As conversas vão aparecer aqui.</string>
     <string name="row_mark_done">Concluir</string>

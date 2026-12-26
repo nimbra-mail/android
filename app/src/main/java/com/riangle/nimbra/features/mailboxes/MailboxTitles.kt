@@ -14,11 +14,11 @@ import com.riangle.nimbra.model.SharedFolder
 // How a mailbox reads in Mailboxes and at the top of its list (iOS: Mailbox+Display.swift):
 // its name and kit icon, as the Mac's sidebar names and draws them.
 
-/** The mailbox's name: its own, or for a label, [labelName]; an inbox category's as Gmail names it with [asGmail] ([namesAsGmail]). */
+/** The mailbox's name: its own, or for a label, [labelName]. */
 @Composable
-fun Mailbox.title(labelName: String? = null, asGmail: Boolean = true): String = when (this) {
+fun Mailbox.title(labelName: String? = null): String = when (this) {
     Mailbox.Inbox -> stringResource(R.string.inbox)
-    is Mailbox.Split, Mailbox.Priority, Mailbox.Other -> stringResource(InboxSplit.of(this).title(asGmail))
+    is Mailbox.Split, Mailbox.Priority, Mailbox.Other -> stringResource(InboxSplit.of(this).title)
     Mailbox.Starred -> stringResource(R.string.mailbox_starred)
     Mailbox.Important -> stringResource(R.string.mailbox_important)
     Mailbox.Snoozed -> stringResource(R.string.mailbox_snoozed)

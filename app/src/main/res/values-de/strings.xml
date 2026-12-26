@@ -9,9 +9,6 @@
     <string name="use_another_address">Andere Adresse verwenden</string>
     <string name="private_by_default">Von Haus aus privat. Keine Werbung, kein Tracking.</string>
     <string name="inbox">Posteingang</string>
-    <string name="split_primary">Allgemein</string>
-    <string name="split_updates">Benachrichtigungen</string>
-    <string name="split_promotions">Werbung</string>
     <string name="yesterday">Gestern</string>
     <string name="unread">Ungelesen</string>
     <string name="unknown_sender">Unbekannter Absender</string>

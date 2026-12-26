@@ -8,9 +8,9 @@ import kotlinx.coroutines.launch
 
 /**
  * Clears what every account keeps on this phone, as the Mac's Privacy does: the lists and
- * threads, the snoozes and reminders kept here, what waits for the connection, the blocked
- * senders, the learnt addresses and senders' pictures. The server's mail, the sign-ins and the
- * settings stay. What the app shows of them goes too, and the inbox downloads again.
+ * threads, the blocked senders, the learnt addresses and senders' pictures. The server's mail,
+ * the sign-ins and the settings stay, and so does what no server has: snoozes and reminders,
+ * messages waiting to be sent or for their time, and changes waiting for the connection. What the app shows of them goes too, and the inbox downloads again.
  */
 fun AppModel.clearKeptMail() {
     work.launch { clearKeptMailNow() }
@@ -36,10 +36,7 @@ internal suspend fun AppModel.clearKeptMailNow() {
             state.copy(
                 listings = emptyMap(),
                 opened = emptyMap(),
-                snoozes = emptyMap(),
                 blockedSenders = emptyMap(),
-                waitingMessages = emptyMap(),
-                queuedChanges = emptyMap(),
                 unreadable = emptySet(),
                 unreadableReasons = emptyMap(),
                 search = state.search.copy(people = emptyList()),

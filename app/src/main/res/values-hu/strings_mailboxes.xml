@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Sorba rendezi a fiókokat</string>
     <string name="done">Kész</string>
     <string name="mailbox_every_account">POSTAFIÓK · MINDEN FIÓK</string>
-    <string name="split_inbox_of">FELOSZTOTT BEJÖVŐ · %1$s</string>
     <string name="mailbox_of">POSTAFIÓK · %1$s</string>
     <string name="labels_of">CÍMKÉK · %1$s</string>
     <string name="folders_of">MAPPÁK · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Csillagozott</string>
     <string name="mailbox_important">Fontos</string>
     <string name="mailbox_snoozed">Elhalasztott</string>
+    <string name="mailbox_scheduled">Ütemezett</string>
     <string name="mailbox_reminders">Emlékeztetők</string>
     <string name="mailbox_drafts">Piszkozatok</string>
     <string name="mailbox_sent">Elküldött</string>
@@ -40,6 +40,7 @@
     <string name="group_later">KÉSŐBB</string>
     <string name="nothing_in">Nincs semmi itt: %1$s</string>
     <string name="empty_snoozed">Halasszon el egy szálat, hogy későbbre félretegye.</string>
+    <string name="empty_scheduled">A Küldés később funkcióval küldött üzenetek itt várnak, amíg el nem mennek.</string>
     <string name="empty_reminders">Halasszon el egy szálat, és válassza az „Emlékeztessen, ha nincs válasz” lehetőséget, hogy szóljunk, ha senki sem válaszol.</string>
     <string name="empty_mailbox">A szálak itt jelennek meg.</string>
     <string name="row_mark_done">Késznek jelölés</string>

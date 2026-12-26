@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Ordonează conturile</string>
     <string name="done">Finalizat</string>
     <string name="mailbox_every_account">CĂSUȚĂ POȘTALĂ · TOATE CONTURILE</string>
-    <string name="split_inbox_of">INBOX ÎMPĂRȚIT · %1$s</string>
     <string name="mailbox_of">CĂSUȚĂ POȘTALĂ · %1$s</string>
     <string name="labels_of">ETICHETE · %1$s</string>
     <string name="folders_of">DOSARE · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Cu stea</string>
     <string name="mailbox_important">Importante</string>
     <string name="mailbox_snoozed">Amânate</string>
+    <string name="mailbox_scheduled">Programate</string>
     <string name="mailbox_reminders">Mementouri</string>
     <string name="mailbox_drafts">Ciorne</string>
     <string name="mailbox_sent">Trimise</string>
@@ -40,6 +40,7 @@
     <string name="group_later">MAI TÂRZIU</string>
     <string name="nothing_in">Nimic în %1$s</string>
     <string name="empty_snoozed">Amânați o conversație pentru a o lăsa deoparte pentru mai târziu.</string>
+    <string name="empty_scheduled">Mesajele pe care le trimiteți mai târziu așteaptă aici până pleacă.</string>
     <string name="empty_reminders">Amânați o conversație și alegeți „Amintește-mi dacă nu răspunde nimeni” pentru a afla când nu răspunde nimeni.</string>
     <string name="empty_mailbox">Conversațiile vor apărea aici.</string>
     <string name="row_mark_done">Marchează ca finalizat</string>

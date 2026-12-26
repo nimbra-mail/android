@@ -23,9 +23,6 @@ suspend fun AppModel.loadCategories(accountId: String) {
  */
 suspend fun AppModel.setCategoryStyle(accountId: String, style: CategoryStyle) {
     engine(accountId, report = true) { it.setCategoryStyle(accountId, style) } ?: return
-    val chosen = device.settings.chosenCategories + accountId
-    device.settings.chosenCategories = chosen
-    _state.update { it.copy(chosenCategories = chosen) }
     loadCategories(accountId)
     loadMailboxes(accountId)
     sortedAgain(accountId)

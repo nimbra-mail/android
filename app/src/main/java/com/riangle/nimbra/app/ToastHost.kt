@@ -12,6 +12,7 @@ import com.riangle.nimbra.core.SentCopy
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.ToastView
+import com.riangle.nimbra.design.text
 import com.riangle.nimbra.features.mailboxes.title
 import com.riangle.nimbra.features.selection.bulkRunning
 import com.riangle.nimbra.features.selection.bulkSummary
@@ -19,10 +20,7 @@ import com.riangle.nimbra.features.selection.deletedManyForever
 import com.riangle.nimbra.features.selection.icon
 import com.riangle.nimbra.model.SnoozeTimeText
 import com.riangle.nimbra.model.Toast
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
+import com.riangle.nimbra.model.Words
 
 /**
  * The toast the model shows, in words and with its glyph, and Undo when it offers one; Cancel
@@ -56,8 +54,7 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, o
         is Toast.What.WaitingForConnection -> NimbraIcon.WifiOff to stringResource(
             if (what.kept) R.string.offline_sent_when_back else R.string.offline_keep_open,
         )
-        is Toast.What.MaybeSent -> NimbraIcon.Alert to
-            stringResource(R.string.may_already_be_sent, quoted(what.subject)) + " " + whereNow(what.inDrafts)
+        is Toast.What.MaybeSent -> NimbraIcon.Alert to maybeSent(what)
         is Toast.What.NotSent -> NimbraIcon.Alert to
             stringResource(R.string.was_not_sent, quoted(what.subject)) + " " + whereNow(what.inDrafts)
         is Toast.What.SignedOutNotSent -> NimbraIcon.Alert to stringResource(R.string.not_sent_signed_out, quoted(what.subject))
@@ -65,11 +62,23 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, o
             withCopyNote(stringResource(R.string.sent_which_was_waiting, quoted(what.subject)), what.copy)
         is Toast.What.LeftBehind -> NimbraIcon.Alert to leftBehind(what.moved)
         is Toast.What.BackOnline -> NimbraIcon.Send to backOnline(what.done)
-        is Toast.What.ScheduledSent -> NimbraIcon.Send to
-            withCopyNote(pluralStringResource(R.plurals.scheduled_sent, what.count, what.count), what.copy)
-        is Toast.What.ScheduledMaybeSent -> NimbraIcon.Alert to
-            pluralStringResource(R.plurals.scheduled_maybe_sent, what.count, what.count)
-        is Toast.What.Scheduled -> NimbraIcon.Clock to stringResource(R.string.scheduled_for, scheduledTime(what.atMs))
+        is Toast.What.ScheduledSent -> NimbraIcon.Send to scheduledOutcome(what)
+        is Toast.What.ScheduledMaybeSent, is Toast.What.ScheduledGone -> NimbraIcon.Alert to scheduledOutcome(what)
+        is Toast.What.ScheduledOutcomes -> NimbraIcon.Alert to what.parts.map { scheduledOutcome(it) }.joinToString(" ")
+        is Toast.What.Scheduled -> NimbraIcon.Clock to stringResource(R.string.scheduled_for, Words.time(what.atMs))
+        is Toast.What.Rescheduled -> NimbraIcon.Clock to stringResource(R.string.rescheduled_for, Words.time(what.atMs))
+        Toast.What.ScheduleCancelled -> NimbraIcon.Clock to stringResource(R.string.schedule_cancelled)
+        Toast.What.NoLongerScheduled -> NimbraIcon.Alert to stringResource(R.string.no_longer_scheduled)
+        Toast.What.BeingSent -> NimbraIcon.Send to stringResource(R.string.being_sent_now)
+        is Toast.What.StaysScheduled -> NimbraIcon.Alert to stringResource(R.string.not_sent_stays_scheduled, quoted(what.subject))
+        Toast.What.ScheduleNotSaved -> NimbraIcon.WifiOff to stringResource(R.string.schedule_not_saved)
+        is Toast.What.NotScheduled -> NimbraIcon.Alert to stringResource(R.string.not_scheduled, quoted(what.subject))
+        is Toast.What.DraftHeld -> if (what.why == null) {
+            NimbraIcon.WifiOff to stringResource(R.string.draft_held_offline)
+        } else {
+            NimbraIcon.Alert to stringResource(R.string.draft_not_saved_because, what.why.text()) +
+                if (what.kept) " " + whereNow(inDrafts = false) else ""
+        }
         Toast.What.DraftGone -> NimbraIcon.Alert to stringResource(R.string.draft_gone)
         Toast.What.FinishWriting -> NimbraIcon.Alert to stringResource(R.string.finish_writing_first)
         is Toast.What.KeysAdded -> NimbraIcon.Key to pluralStringResource(R.plurals.keys_added, what.count, what.count)
@@ -108,6 +117,20 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, o
 /** Trash or Spam, as Empty Trash's and Empty Spam's toasts name it. */
 @Composable
 private fun binName(spam: Boolean): String = stringResource(if (spam) R.string.mailbox_spam else R.string.mailbox_trash)
+
+/** What became of due messages, of one kind. */
+@Composable
+private fun scheduledOutcome(what: Toast.What): String = when (what) {
+    is Toast.What.ScheduledSent -> withCopyNote(pluralStringResource(R.plurals.scheduled_sent, what.count, what.count), what.copy)
+    is Toast.What.ScheduledMaybeSent -> pluralStringResource(R.plurals.scheduled_maybe_sent, what.count, what.count)
+    is Toast.What.ScheduledGone -> stringResource(R.string.scheduled_gone, quoted(what.subject))
+    is Toast.What.MaybeSent -> maybeSent(what)
+    else -> ""
+}
+
+@Composable
+private fun maybeSent(what: Toast.What.MaybeSent): String =
+    stringResource(R.string.may_already_be_sent, quoted(what.subject)) + " " + whereNow(what.inDrafts)
 
 /** A subject in quotes, shortened as the Mac shortens it; "A message" without one. */
 @Composable
@@ -167,7 +190,3 @@ private fun withCopyNote(said: String, copy: SentCopy?): String = when (copy) {
     SentCopy.UNCONFIRMED -> said + " " + stringResource(R.string.sent_copy_unconfirmed)
     SentCopy.PROVIDER_MANAGED, SentCopy.CONFIRMED, null -> said
 }
-
-/** When Send later sends it: "Nov 30, 2026, 8:00 AM". */
-private fun scheduledTime(atMs: Long): String =
-    DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).format(Instant.ofEpochMilli(atMs).atZone(ZoneId.systemDefault()))

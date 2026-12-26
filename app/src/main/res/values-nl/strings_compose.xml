@@ -66,6 +66,7 @@
     <string name="quit_before_keeping">%1$s zou later worden verstuurd, en Nimbra stopte voordat het werd bewaard.</string>
     <string name="it_is_in_drafts">Het staat in Concepten.</string>
     <string name="it_is_kept_here">Het wordt bewaard op deze telefoon.</string>
+    <string name="draft_held_offline">Je bent offline. Je concept wordt bewaard op deze telefoon en in Concepten opgeslagen zodra je weer online bent.</string>
     <string name="back_online_may_be_sent">Weer online. %1$s is misschien al verstuurd: kijk in Verstuurd.</string>
     <string name="back_online_not_sent">Weer online. %1$s kon niet worden verstuurd.</string>
     <plurals name="back_online_sent">
@@ -84,6 +85,23 @@
         <item quantity="other">%d geplande berichten zijn misschien al verstuurd: kijk in Verstuurd voordat je ze opnieuw verstuurt. Ze staan in Concepten.</item>
     </plurals>
     <string name="scheduled_for">Gepland voor %1$s.</string>
+    <string name="scheduled_draft_opened">Dit bericht is gepland voor %1$s. Je wijzigingen houden dat tijdstip; Verstuur verstuurt het nu.</string>
+    <string name="rescheduled_for">Opnieuw gepland voor %1$s.</string>
+    <string name="schedule_cancelled">Planning geannuleerd. Het staat in Concepten.</string>
+    <string name="no_longer_scheduled">Het is niet meer gepland.</string>
+    <string name="being_sent_now">Het wordt nu verstuurd.</string>
+    <string name="scheduled_gone">%1$s staat niet meer in Concepten: kijk in Verstuurd of het weg is.</string>
+    <string name="not_sent_stays_scheduled">%1$s is niet verstuurd. Het blijft gepland en wordt op het geplande tijdstip opnieuw geprobeerd.</string>
+    <string name="not_scheduled_as_it_is">Zoals het nu is, is het niet gepland.</string>
+    <string name="schedule_not_cancelled">De planning kon niet worden geannuleerd.</string>
+    <string name="schedule_not_saved">De planning kon niet worden bewaard.</string>
+    <string name="not_scheduled">%1$s is niet gepland. Het staat in Concepten.</string>
+    <string name="scheduled_to">Aan: %1$s</string>
+    <string name="scheduled_to_nobody">Aan: (geen ontvangers)</string>
+    <string name="scheduled_to_unknown">Aan: …</string>
+    <string name="send_now">Verstuur nu</string>
+    <string name="change_time">Wijzig tijdstip</string>
+    <string name="cancel_schedule">Annuleer planning</string>
     <string name="draft_gone">Dat concept staat niet meer in Gmail.</string>
     <string name="finish_writing_first">Maak af of sluit wat je schrijft, en tik dan opnieuw op Meld af.</string>
     <string name="a_message">Een bericht</string>

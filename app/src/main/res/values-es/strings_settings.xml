@@ -157,8 +157,8 @@
     <string name="clear">Borrar</string>
     <string name="clear_footnote">Tu correo se queda en el servidor y se vuelve a descargar cuando haga falta.</string>
     <string name="clear_footnote_contacts">Tu correo se queda en el servidor y se vuelve a descargar cuando haga falta. Lo que Nimbra guarda de Contactos también se elimina, y Contactos se desactiva.</string>
-    <string name="clear_message">Nimbra elimina su copia de tu correo de este teléfono. Tu correo se queda en el servidor y se vuelve a descargar cuando hace falta. También se eliminan los mensajes pospuestos y los recordatorios, los remitentes bloqueados, las sugerencias de direcciones, las fotos de perfil y los mensajes pendientes de envío desde este teléfono.</string>
-    <string name="clear_message_contacts">Nimbra elimina su copia de tu correo de este teléfono. Tu correo se queda en el servidor y se vuelve a descargar cuando hace falta. También se eliminan los mensajes pospuestos y los recordatorios, los remitentes bloqueados, las sugerencias de direcciones, las fotos de perfil y los mensajes pendientes de envío desde este teléfono. Lo que Nimbra guarda de Contactos también se elimina, y Contactos se desactiva.</string>
+    <string name="clear_message">Nimbra elimina su copia de tu correo de este teléfono. Tu correo se queda en el servidor y se vuelve a descargar cuando hace falta. También se eliminan los remitentes bloqueados, las sugerencias de direcciones y las fotos de perfil.</string>
+    <string name="clear_message_contacts">Nimbra elimina su copia de tu correo de este teléfono. Tu correo se queda en el servidor y se vuelve a descargar cuando hace falta. También se eliminan los remitentes bloqueados, las sugerencias de direcciones y las fotos de perfil. Lo que Nimbra guarda de Contactos también se elimina, y Contactos se desactiva.</string>
     <string name="contacts_header">CONTACTOS</string>
     <string name="contacts">Contactos</string>
     <string name="contacts_detail">Sugiere direcciones, encuentra personas en la búsqueda y muestra sus fotos, a partir de los contactos de este teléfono. No se envía nada a ningún sitio.</string>

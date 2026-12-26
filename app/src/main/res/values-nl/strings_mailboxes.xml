@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Zet de accounts op volgorde</string>
     <string name="done">Klaar</string>
     <string name="mailbox_every_account">POSTBUS · ELK ACCOUNT</string>
-    <string name="split_inbox_of">GESPLITSTE INBOX · %1$s</string>
     <string name="mailbox_of">POSTBUS · %1$s</string>
     <string name="labels_of">LABELS · %1$s</string>
     <string name="folders_of">MAPPEN · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Met ster</string>
     <string name="mailbox_important">Belangrijk</string>
     <string name="mailbox_snoozed">Uitgesteld</string>
+    <string name="mailbox_scheduled">Gepland</string>
     <string name="mailbox_reminders">Herinneringen</string>
     <string name="mailbox_drafts">Concepten</string>
     <string name="mailbox_sent">Verstuurd</string>
@@ -40,6 +40,7 @@
     <string name="group_later">LATER</string>
     <string name="nothing_in">Niets in %1$s</string>
     <string name="empty_snoozed">Stel een gesprek uit om het tot later weg te leggen.</string>
+    <string name="empty_scheduled">Berichten die je later verstuurt, wachten hier tot ze weg zijn.</string>
     <string name="empty_reminders">Stel een gesprek uit en kies “Herinner me bij geen antwoord” om te horen wanneer niemand antwoordt.</string>
     <string name="empty_mailbox">Gesprekken verschijnen hier.</string>
     <string name="row_mark_done">Markeer als klaar</string>

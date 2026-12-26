@@ -9,9 +9,6 @@
     <string name="use_another_address">Använd en annan adress</string>
     <string name="private_by_default">Privat som standard. Ingen reklam, ingen spårning.</string>
     <string name="inbox">Inkorg</string>
-    <string name="split_primary">Primärt</string>
-    <string name="split_updates">Uppdateringar</string>
-    <string name="split_promotions">Kampanjer</string>
     <string name="yesterday">I går</string>
     <string name="unread">Olästa</string>
     <string name="unknown_sender">Okänd avsändare</string>

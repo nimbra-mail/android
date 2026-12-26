@@ -53,18 +53,44 @@ class SentCopiesTest {
             ScheduledReport("d3", "Lunch", ScheduledOutcome.Sent(SentCopy.PROVIDER_MANAGED)),
         )
         model.catchUpOutbox()
-        assertEquals(Toast.What.ScheduledMaybeSent(2), model.state.value.toast?.what)
+        assertEquals(
+            Toast.What.ScheduledOutcomes(listOf(Toast.What.ScheduledMaybeSent(2), Toast.What.ScheduledSent(1))),
+            model.state.value.toast?.what,
+        )
     }
 
-    @Test fun sentAndGoneAreSaidAsBefore() = runTest {
+    @Test fun oneThatWentIsSaid() = runTest {
+        val (model, engine) = started(listOf(gmail))
+        engine.dueReports += ScheduledReport("d1", "Plan", ScheduledOutcome.Sent(SentCopy.PROVIDER_MANAGED))
+        model.catchUpOutbox()
+        assertEquals(Toast.What.ScheduledSent(1), model.state.value.toast?.what)
+        assertTrue("sendDue g1" in engine.base.calls)
+    }
+
+    @Test fun oneWhoseDraftIsGoneIsNeverSaidToBeSent() = runTest {
+        val (model, engine) = started(listOf(gmail))
+        engine.dueReports += ScheduledReport("d1", "Plan", ScheduledOutcome.Gone)
+        model.catchUpOutbox()
+        assertEquals(Toast.What.ScheduledGone("Plan"), model.state.value.toast?.what)
+        assertEquals(Toast.TELLING_MS, model.state.value.toast?.durationMs)
+    }
+
+    /** One toast: a second would take the first one's place. */
+    @Test fun aMixIsSaidTogetherAndCountsOnlyWhatWasSent() = runTest {
         val (model, engine) = started(listOf(gmail))
         engine.dueReports += listOf(
-            ScheduledReport("d1", "Plan", ScheduledOutcome.Sent(SentCopy.PROVIDER_MANAGED)),
-            ScheduledReport("d2", "Notes", ScheduledOutcome.Gone),
+            ScheduledReport("a", "Lunch", ScheduledOutcome.Sent(SentCopy.PROVIDER_MANAGED)),
+            ScheduledReport("b", "Plan", ScheduledOutcome.Gone),
+            ScheduledReport("c", "Invoice", ScheduledOutcome.Unknown),
+            ScheduledReport("d", "Dinner", ScheduledOutcome.Sent(SentCopy.PROVIDER_MANAGED)),
         )
         model.catchUpOutbox()
-        assertEquals(Toast.What.ScheduledSent(2), model.state.value.toast?.what)
-        assertTrue("sendDue g1" in engine.base.calls)
+        assertEquals(
+            Toast.What.ScheduledOutcomes(
+                listOf(Toast.What.ScheduledGone("Plan"), Toast.What.MaybeSent("Invoice", inDrafts = true), Toast.What.ScheduledSent(2)),
+            ),
+            model.state.value.toast?.what,
+        )
     }
 
     // The note about the copy in Sent

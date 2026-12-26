@@ -68,6 +68,7 @@
     <string name="quit_before_keeping">%1$s doveva essere inviato più tardi, e Nimbra si è chiuso prima di salvarlo.</string>
     <string name="it_is_in_drafts">È in Bozze.</string>
     <string name="it_is_kept_here">È salvato su questo telefono.</string>
+    <string name="draft_held_offline">Sei offline. La bozza è conservata su questo telefono e verrà salvata in Bozze quando torni online.</string>
     <string name="back_online_may_be_sent">Di nuovo online. %1$s potrebbe essere già stato inviato: controlla Inviati.</string>
     <string name="back_online_not_sent">Di nuovo online. Impossibile inviare %1$s.</string>
     <plurals name="back_online_sent">
@@ -88,6 +89,23 @@
         <item quantity="other">%d messaggi programmati potrebbero essere già partiti: controlla Inviati prima di inviarli di nuovo. Sono in Bozze.</item>
     </plurals>
     <string name="scheduled_for">Programmato per %1$s.</string>
+    <string name="scheduled_draft_opened">Questo messaggio è programmato per %1$s. Le tue modifiche mantengono quell’orario; Invia lo manda subito.</string>
+    <string name="rescheduled_for">Riprogrammato per %1$s.</string>
+    <string name="schedule_cancelled">Programmazione annullata. Il messaggio è in Bozze.</string>
+    <string name="no_longer_scheduled">Non è più programmato.</string>
+    <string name="being_sent_now">È in invio proprio ora.</string>
+    <string name="scheduled_gone">%1$s non è più in Bozze: controlla Inviati per vedere se è partito.</string>
+    <string name="not_sent_stays_scheduled">%1$s non è stato inviato. Resta programmato e verrà ritentato all’orario previsto.</string>
+    <string name="not_scheduled_as_it_is">Così com’è ora, non è programmato.</string>
+    <string name="schedule_not_cancelled">Impossibile annullare la programmazione.</string>
+    <string name="schedule_not_saved">Impossibile salvare la programmazione.</string>
+    <string name="not_scheduled">%1$s non è stato programmato. È in Bozze.</string>
+    <string name="scheduled_to">A: %1$s</string>
+    <string name="scheduled_to_nobody">A: (nessun destinatario)</string>
+    <string name="scheduled_to_unknown">A: …</string>
+    <string name="send_now">Invia ora</string>
+    <string name="change_time">Cambia orario</string>
+    <string name="cancel_schedule">Annulla programmazione</string>
     <string name="draft_gone">Quella bozza non è più in Gmail.</string>
     <string name="finish_writing_first">Finisci o chiudi ciò che stai scrivendo, poi tocca di nuovo Annulla iscrizione.</string>
     <string name="a_message">Un messaggio</string>

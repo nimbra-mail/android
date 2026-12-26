@@ -64,6 +64,7 @@
     <string name="quit_before_keeping">%1$sは後で送信する予定でしたが、保存する前にNimbraが終了しました。</string>
     <string name="it_is_in_drafts">下書きにあります。</string>
     <string name="it_is_kept_here">このスマートフォンに保存されています。</string>
+    <string name="draft_held_offline">オフラインです。下書きはこのスマートフォンに保存され、オンラインに戻ると「下書き」に保存されます。</string>
     <string name="back_online_may_be_sent">オンラインに戻りました。%1$sはすでに送信された可能性があります。送信済みを確認してください。</string>
     <string name="back_online_not_sent">オンラインに戻りました。%1$sを送信できませんでした。</string>
     <plurals name="back_online_sent">
@@ -79,6 +80,23 @@
         <item quantity="other">送信予定のメッセージ%d件がすでに送信された可能性があります。もう一度送信する前に送信済みを確認してください。下書きにあります。</item>
     </plurals>
     <string name="scheduled_for">%1$sに予約しました。</string>
+    <string name="scheduled_draft_opened">このメッセージは%1$sに送信予定です。編集しても時刻は変わりません。「送信」を押すと今すぐ送信します。</string>
+    <string name="rescheduled_for">%1$sに予約を変更しました。</string>
+    <string name="schedule_cancelled">送信予約をキャンセルしました。下書きにあります。</string>
+    <string name="no_longer_scheduled">もう送信予約されていません。</string>
+    <string name="being_sent_now">現在送信中です。</string>
+    <string name="scheduled_gone">%1$sは下書きにもうありません。送信されたかどうか送信済みを確認してください。</string>
+    <string name="not_sent_stays_scheduled">%1$sは送信されませんでした。予約はそのまま残り、予定の時刻にもう一度送信を試みます。</string>
+    <string name="not_scheduled_as_it_is">今の内容のままでは予約されていません。</string>
+    <string name="schedule_not_cancelled">送信予約をキャンセルできませんでした。</string>
+    <string name="schedule_not_saved">送信予約を保存できませんでした。</string>
+    <string name="not_scheduled">%1$sは予約されませんでした。下書きにあります。</string>
+    <string name="scheduled_to">宛先：%1$s</string>
+    <string name="scheduled_to_nobody">宛先：（受信者なし）</string>
+    <string name="scheduled_to_unknown">宛先：…</string>
+    <string name="send_now">今すぐ送信</string>
+    <string name="change_time">時刻を変更</string>
+    <string name="cancel_schedule">送信予約をキャンセル</string>
     <string name="draft_gone">その下書きはGmailにもうありません。</string>
     <string name="finish_writing_first">作成中のメッセージを完了するか閉じてから、もう一度「登録解除」をタップしてください。</string>
     <string name="a_message">メッセージ</string>

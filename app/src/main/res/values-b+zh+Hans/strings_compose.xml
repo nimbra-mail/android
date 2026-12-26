@@ -64,6 +64,7 @@
     <string name="quit_before_keeping">%1$s原定稍后发送，但 Nimbra 在保存它之前退出了。</string>
     <string name="it_is_in_drafts">它在草稿中。</string>
     <string name="it_is_kept_here">它保存在这台手机上。</string>
+    <string name="draft_held_offline">你已离线。草稿保存在这台手机上，恢复联网后会存入草稿。</string>
     <string name="back_online_may_be_sent">已恢复联网。%1$s可能已经发送：请查看“已发送”。</string>
     <string name="back_online_not_sent">已恢复联网。%1$s无法发送。</string>
     <plurals name="back_online_sent">
@@ -79,6 +80,23 @@
         <item quantity="other">%d 封定时邮件可能已经发送：再次发送前请查看“已发送”。它们在草稿中。</item>
     </plurals>
     <string name="scheduled_for">已定时于 %1$s。</string>
+    <string name="scheduled_draft_opened">此邮件已安排在 %1$s 发送。你的编辑会保留该时间；点按“发送”会立即发送。</string>
+    <string name="rescheduled_for">已改为在 %1$s 发送。</string>
+    <string name="schedule_cancelled">已取消定时。它在草稿中。</string>
+    <string name="no_longer_scheduled">已不再定时。</string>
+    <string name="being_sent_now">正在发送。</string>
+    <string name="scheduled_gone">%1$s已不在草稿中：请查看“已发送”确认是否已发出。</string>
+    <string name="not_sent_stays_scheduled">%1$s未发送。它仍保持定时状态，并会在设定时间再次尝试。</string>
+    <string name="not_scheduled_as_it_is">按现在的内容，它未被安排发送。</string>
+    <string name="schedule_not_cancelled">无法取消定时设置。</string>
+    <string name="schedule_not_saved">无法存储定时设置。</string>
+    <string name="not_scheduled">未安排%1$s。它在草稿中。</string>
+    <string name="scheduled_to">收件人：%1$s</string>
+    <string name="scheduled_to_nobody">收件人：（无）</string>
+    <string name="scheduled_to_unknown">收件人：…</string>
+    <string name="send_now">立即发送</string>
+    <string name="change_time">更改时间</string>
+    <string name="cancel_schedule">取消定时</string>
     <string name="draft_gone">该草稿已不在 Gmail 中。</string>
     <string name="finish_writing_first">请完成或关闭正在撰写的邮件，然后再次轻点“退订”。</string>
     <string name="a_message">一封邮件</string>

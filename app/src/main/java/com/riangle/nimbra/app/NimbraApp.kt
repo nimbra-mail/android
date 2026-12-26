@@ -71,6 +71,7 @@ import com.riangle.nimbra.model.openHeldSend
 import com.riangle.nimbra.model.ownAddresses
 import com.riangle.nimbra.model.ownAddressesByAccount
 import com.riangle.nimbra.model.retryUnreadable
+import com.riangle.nimbra.model.saveHeldDrafts
 import com.riangle.nimbra.model.scheduleSnoozeReturns
 import com.riangle.nimbra.model.signIn
 import com.riangle.nimbra.model.stayCurrent
@@ -167,7 +168,9 @@ private fun FollowNetwork(model: AppModel, state: AppState) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { model.followNetwork() }
     }
     LaunchedEffect(state.isOffline) {
-        if (!state.isOffline) model.retryUnreadable()
+        if (state.isOffline) return@LaunchedEffect
+        model.saveHeldDrafts()
+        model.retryUnreadable()
     }
     LaunchedEffect(state.hasNetwork) {
         if (state.hasNetwork) model.retryUnreadable()

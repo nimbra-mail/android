@@ -64,6 +64,7 @@
     <string name="quit_before_keeping">%1$s은(는) 나중에 보낼 예정이었지만 Nimbra가 보관하기 전에 종료되었습니다.</string>
     <string name="it_is_in_drafts">임시 보관함에 있습니다.</string>
     <string name="it_is_kept_here">이 휴대전화에 보관되어 있습니다.</string>
+    <string name="draft_held_offline">오프라인 상태입니다. 초안은 이 휴대전화에 보관되며, 다시 연결되면 임시 보관함에 저장됩니다.</string>
     <string name="back_online_may_be_sent">다시 온라인 상태입니다. %1$s이(가) 이미 전송되었을 수 있습니다. 보낸 편지함을 확인하십시오.</string>
     <string name="back_online_not_sent">다시 온라인 상태입니다. %1$s을(를) 보내지 못했습니다.</string>
     <plurals name="back_online_sent">
@@ -79,6 +80,23 @@
         <item quantity="other">예약된 메시지 %d개가 이미 전송되었을 수 있습니다. 다시 보내기 전에 보낸 편지함을 확인하십시오. 임시 보관함에 있습니다.</item>
     </plurals>
     <string name="scheduled_for">%1$s에 예약되었습니다.</string>
+    <string name="scheduled_draft_opened">이 메시지는 %1$s에 보내도록 예약되어 있습니다. 편집해도 예약 시간은 유지되며, 보내기를 누르면 지금 보냅니다.</string>
+    <string name="rescheduled_for">%1$s(으)로 예약을 변경했습니다.</string>
+    <string name="schedule_cancelled">예약을 취소했습니다. 임시 보관함에 있습니다.</string>
+    <string name="no_longer_scheduled">더 이상 예약되어 있지 않습니다.</string>
+    <string name="being_sent_now">지금 보내는 중입니다.</string>
+    <string name="scheduled_gone">%1$s 메시지가 더 이상 임시 보관함에 없습니다. 전송되었는지 보낸 편지함을 확인하십시오.</string>
+    <string name="not_sent_stays_scheduled">%1$s 메시지를 보내지 못했습니다. 예약은 유지되며 예약된 시간에 다시 시도합니다.</string>
+    <string name="not_scheduled_as_it_is">지금 상태로는 예약되어 있지 않습니다.</string>
+    <string name="schedule_not_cancelled">예약을 취소할 수 없습니다.</string>
+    <string name="schedule_not_saved">예약을 저장할 수 없습니다.</string>
+    <string name="not_scheduled">%1$s 메시지를 예약하지 못했습니다. 임시 보관함에 있습니다.</string>
+    <string name="scheduled_to">받는 사람: %1$s</string>
+    <string name="scheduled_to_nobody">받는 사람: (수신자 없음)</string>
+    <string name="scheduled_to_unknown">받는 사람: …</string>
+    <string name="send_now">지금 보내기</string>
+    <string name="change_time">시간 변경</string>
+    <string name="cancel_schedule">예약 취소</string>
     <string name="draft_gone">해당 임시 저장 메일이 더 이상 Gmail에 없습니다.</string>
     <string name="finish_writing_first">작성 중인 메시지를 완료하거나 닫은 다음 구독 취소를 다시 탭하십시오.</string>
     <string name="a_message">메시지</string>

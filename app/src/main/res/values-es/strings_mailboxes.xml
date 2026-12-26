@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Ordena las cuentas</string>
     <string name="done">Hecho</string>
     <string name="mailbox_every_account">BUZÓN · TODAS LAS CUENTAS</string>
-    <string name="split_inbox_of">BANDEJA DIVIDIDA · %1$s</string>
     <string name="mailbox_of">BUZÓN · %1$s</string>
     <string name="labels_of">ETIQUETAS · %1$s</string>
     <string name="folders_of">CARPETAS · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Destacados</string>
     <string name="mailbox_important">Importantes</string>
     <string name="mailbox_snoozed">Pospuestos</string>
+    <string name="mailbox_scheduled">Programados</string>
     <string name="mailbox_reminders">Recordatorios</string>
     <string name="mailbox_drafts">Borradores</string>
     <string name="mailbox_sent">Enviados</string>
@@ -40,6 +40,7 @@
     <string name="group_later">MÁS ADELANTE</string>
     <string name="nothing_in">Nada en %1$s</string>
     <string name="empty_snoozed">Pospón una conversación para apartarla hasta más tarde.</string>
+    <string name="empty_scheduled">Los mensajes que envíes más tarde esperan aquí hasta que salgan.</string>
     <string name="empty_reminders">Pospón una conversación y elige «Recordarme si no hay respuesta» para que te avisemos cuando nadie conteste.</string>
     <string name="empty_mailbox">Las conversaciones aparecerán aquí.</string>
     <string name="row_mark_done">Marcar como hecho</string>

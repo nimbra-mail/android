@@ -1,13 +1,12 @@
 package com.riangle.nimbra.model
 
-import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.SplitCategory
 
 /**
- * A category an inbox is divided in, in the order they are shown: Gmail's own three (People,
- * Notifications and Newsletters once the person chose Categories), or Important and Other,
+ * A category an inbox is divided in, in the order they are shown: People, Notifications and
+ * Newsletters (Gmail's own three), or Important and Other,
  * as the account's style has it (`CategoryStyle`). [labelIds] are the labels whose unread
  * counts together are the category's, and [saved] names it where the place is kept.
  */
@@ -22,7 +21,7 @@ enum class InboxSplit(val mailbox: Mailbox, val saved: String, val labelIds: Lis
     ;
 
     companion object {
-        /** Gmail's own categories: what a Gmail account shows until another style is chosen. */
+        /** People, Notifications and Newsletters: Gmail's own categories, and any account's in that style. */
         val gmail = listOf(PRIMARY, UPDATES, PROMOTIONS)
 
         /** The category [mailbox] lists; null for any other mailbox. Social's mail is in Updates. */
@@ -55,17 +54,3 @@ val AppState.inboxSplits: List<InboxSplit>
 
 /** The category shown, while the inbox shown still has it; null: the whole inbox. */
 val AppState.shownSplit: InboxSplit? get() = split?.takeIf { it in inboxSplits }
-
-/**
- * Whether an account's categories read as Gmail names them (Primary, Updates, Promotions), as
- * they always have here: a Gmail account nobody chose a style for on this phone. Once chosen,
- * they are People, Notifications and Newsletters, as on the Mac. Every account's together
- * ([accountId] null) read as Gmail's only while each of them does.
- */
-fun AppState.namesAsGmail(accountId: String?): Boolean {
-    val ids = if (accountId.isNullOrEmpty()) spaceAccounts.map { it.id }.filter(::hasSplitInbox) else listOf(accountId)
-    return ids.isNotEmpty() && ids.all { it !in chosenCategories && account(it)?.kind == AccountKind.GMAIL }
-}
-
-/** [namesAsGmail] for what [listing] lists. */
-fun AppState.namesAsGmail(listing: ListingKey): Boolean = namesAsGmail(listing.accountId.takeUnless { listing.isEveryAccount })

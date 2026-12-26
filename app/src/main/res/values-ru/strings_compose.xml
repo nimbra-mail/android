@@ -70,6 +70,7 @@
     <string name="quit_before_keeping">Письмо %1$s должно было уйти позже, но Nimbra закрылась, не успев его сохранить.</string>
     <string name="it_is_in_drafts">Оно в черновиках.</string>
     <string name="it_is_kept_here">Оно хранится на этом телефоне.</string>
+    <string name="draft_held_offline">Вы не в сети. Черновик хранится на этом телефоне и будет сохранён в черновиках, когда связь появится.</string>
     <string name="back_online_may_be_sent">Снова в сети. Письмо %1$s, возможно, уже отправлено: проверьте «Отправленные».</string>
     <string name="back_online_not_sent">Снова в сети. Не удалось отправить письмо %1$s.</string>
     <plurals name="back_online_sent">
@@ -94,6 +95,23 @@
         <item quantity="other">%d запланированного письма, возможно, уже отправлены: проверьте «Отправленные», прежде чем отправлять их снова. Они в черновиках.</item>
     </plurals>
     <string name="scheduled_for">Запланировано на %1$s.</string>
+    <string name="scheduled_draft_opened">Это письмо запланировано: %1$s. Правки сохраняют это время; «Отправить» отправит его сейчас.</string>
+    <string name="rescheduled_for">Перенесено: %1$s.</string>
+    <string name="schedule_cancelled">Отправка отменена. Письмо в черновиках.</string>
+    <string name="no_longer_scheduled">Письмо больше не запланировано.</string>
+    <string name="being_sent_now">Письмо отправляется прямо сейчас.</string>
+    <string name="scheduled_gone">Письма %1$s больше нет в черновиках: проверьте «Отправленные», ушло ли оно.</string>
+    <string name="not_sent_stays_scheduled">Письмо %1$s не отправлено. Оно остаётся запланированным, и отправка повторится в назначенное время.</string>
+    <string name="not_scheduled_as_it_is">В нынешнем виде оно не запланировано.</string>
+    <string name="schedule_not_cancelled">Не удалось отменить расписание.</string>
+    <string name="schedule_not_saved">Не удалось сохранить расписание.</string>
+    <string name="not_scheduled">Письмо %1$s не запланировано. Оно в черновиках.</string>
+    <string name="scheduled_to">Кому: %1$s</string>
+    <string name="scheduled_to_nobody">Кому: (нет получателей)</string>
+    <string name="scheduled_to_unknown">Кому: …</string>
+    <string name="send_now">Отправить сейчас</string>
+    <string name="change_time">Изменить время</string>
+    <string name="cancel_schedule">Отменить отправку</string>
     <string name="draft_gone">Этого черновика больше нет в Gmail.</string>
     <string name="finish_writing_first">Завершите или закройте письмо, которое пишете, затем снова нажмите «Отписаться».</string>
     <string name="a_message">Письмо</string>

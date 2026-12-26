@@ -157,8 +157,8 @@
     <string name="clear">Limpar</string>
     <string name="clear_footnote">Seus e-mails continuam no servidor e são baixados de novo quando necessário.</string>
     <string name="clear_footnote_contacts">Seus e-mails continuam no servidor e são baixados de novo quando necessário. O que o Nimbra guarda dos Contatos também é excluído, e os Contatos são desativados.</string>
-    <string name="clear_message">O Nimbra apaga a cópia dos seus e-mails deste celular. Seus e-mails continuam no servidor e são baixados de novo quando necessário. Adiamentos e lembretes, remetentes bloqueados, sugestões de endereços, fotos de perfil e mensagens esperando envio deste celular também são apagados.</string>
-    <string name="clear_message_contacts">O Nimbra apaga a cópia dos seus e-mails deste celular. Seus e-mails continuam no servidor e são baixados de novo quando necessário. Adiamentos e lembretes, remetentes bloqueados, sugestões de endereços, fotos de perfil e mensagens esperando envio deste celular também são apagados. O que o Nimbra guarda dos Contatos também é apagado, e os Contatos são desativados.</string>
+    <string name="clear_message">O Nimbra apaga a cópia dos seus e-mails deste celular. Seus e-mails continuam no servidor e são baixados de novo quando necessário. Remetentes bloqueados, sugestões de endereços e fotos de perfil também são apagados.</string>
+    <string name="clear_message_contacts">O Nimbra apaga a cópia dos seus e-mails deste celular. Seus e-mails continuam no servidor e são baixados de novo quando necessário. Remetentes bloqueados, sugestões de endereços e fotos de perfil também são apagados. O que o Nimbra guarda dos Contatos também é apagado, e os Contatos são desativados.</string>
     <string name="contacts_header">CONTATOS</string>
     <string name="contacts">Contatos</string>
     <string name="contacts_detail">Sugere endereços, encontra pessoas na busca e mostra as fotos delas, a partir dos contatos deste celular. Nada é enviado a lugar nenhum.</string>

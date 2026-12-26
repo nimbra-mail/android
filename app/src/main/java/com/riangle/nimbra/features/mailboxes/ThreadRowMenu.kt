@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.design.Icon
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
@@ -65,6 +66,8 @@ data class RowMenuItem(
     val group: Int,
     val destructive: Boolean = false,
     val arg: String? = null,
+    /** At its end, in the menus drawn with icons (Scheduled's). */
+    val icon: NimbraIcon? = null,
     val run: () -> Unit,
 ) {
     /** Its words, as the menu and TalkBack say them. */
@@ -158,6 +161,7 @@ fun ThreadRowMenu(expanded: Boolean, onDismiss: () -> Unit, items: List<RowMenuI
                         modifier = Modifier.padding(vertical = 8.dp),
                     )
                 },
+                trailingIcon = item.icon?.let { icon -> { Icon(icon, size = 20.dp, tint = colors.textPrimary) } },
                 onClick = {
                     onDismiss()
                     item.run()

@@ -66,6 +66,7 @@
     <string name="quit_before_keeping">%1$s skulle sendes senere, og Nimbra ble avsluttet før den ble lagret.</string>
     <string name="it_is_in_drafts">Den ligger i Utkast.</string>
     <string name="it_is_kept_here">Den er lagret på denne telefonen.</string>
+    <string name="draft_held_offline">Du er frakoblet. Utkastet er lagret på denne telefonen og legges i Utkast når du er tilbake.</string>
     <string name="back_online_may_be_sent">Tilkoblet igjen. %1$s kan allerede være sendt: sjekk Sendt.</string>
     <string name="back_online_not_sent">Tilkoblet igjen. %1$s kunne ikke sendes.</string>
     <plurals name="back_online_sent">
@@ -84,6 +85,23 @@
         <item quantity="other">%d planlagte meldinger kan allerede være sendt: sjekk Sendt før du sender dem igjen. De ligger i Utkast.</item>
     </plurals>
     <string name="scheduled_for">Planlagt til %1$s.</string>
+    <string name="scheduled_draft_opened">Denne meldingen er planlagt %1$s. Endringene dine beholder det tidspunktet; Send sender den nå.</string>
+    <string name="rescheduled_for">Flyttet til %1$s.</string>
+    <string name="schedule_cancelled">Planlagt sending avbrutt. Den ligger i Utkast.</string>
+    <string name="no_longer_scheduled">Den er ikke lenger planlagt.</string>
+    <string name="being_sent_now">Den sendes nå.</string>
+    <string name="scheduled_gone">%1$s er ikke lenger i Utkast: sjekk Sendt for å se om den ble sendt.</string>
+    <string name="not_sent_stays_scheduled">%1$s ble ikke sendt. Den forblir planlagt og prøves igjen til sin tid.</string>
+    <string name="not_scheduled_as_it_is">Den er ikke planlagt slik den er nå.</string>
+    <string name="schedule_not_cancelled">Planen kunne ikke avbrytes.</string>
+    <string name="schedule_not_saved">Planen kunne ikke lagres.</string>
+    <string name="not_scheduled">%1$s ble ikke planlagt. Den ligger i Utkast.</string>
+    <string name="scheduled_to">Til: %1$s</string>
+    <string name="scheduled_to_nobody">Til: (ingen mottakere)</string>
+    <string name="scheduled_to_unknown">Til: …</string>
+    <string name="send_now">Send nå</string>
+    <string name="change_time">Endre tid</string>
+    <string name="cancel_schedule">Avbryt planlegging</string>
     <string name="draft_gone">Det utkastet finnes ikke lenger i Gmail.</string>
     <string name="finish_writing_first">Fullfør eller lukk det du skriver, og trykk så på Avslutt abonnement igjen.</string>
     <string name="a_message">En melding</string>

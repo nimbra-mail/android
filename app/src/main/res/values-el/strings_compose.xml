@@ -66,6 +66,7 @@
     <string name="quit_before_keeping">Το %1$s επρόκειτο να σταλεί αργότερα και το Nimbra έκλεισε πριν το φυλάξει.</string>
     <string name="it_is_in_drafts">Βρίσκεται στα Πρόχειρα.</string>
     <string name="it_is_kept_here">Φυλάσσεται σε αυτό το τηλέφωνο.</string>
+    <string name="draft_held_offline">Είστε εκτός σύνδεσης. Το πρόχειρό σας φυλάσσεται σε αυτό το τηλέφωνο και θα αποθηκευτεί στα Πρόχειρα όταν επανέλθει η σύνδεση.</string>
     <string name="back_online_may_be_sent">Η σύνδεση επανήλθε. Το %1$s μπορεί να έχει ήδη σταλεί: ελέγξτε τα Απεσταλμένα.</string>
     <string name="back_online_not_sent">Η σύνδεση επανήλθε. Το %1$s δεν ήταν δυνατό να σταλεί.</string>
     <plurals name="back_online_sent">
@@ -84,6 +85,23 @@
         <item quantity="other">%d προγραμματισμένα μηνύματα ίσως έχουν ήδη σταλεί: ελέγξτε τα Απεσταλμένα πριν τα στείλετε ξανά. Βρίσκονται στα Πρόχειρα.</item>
     </plurals>
     <string name="scheduled_for">Προγραμματίστηκε για %1$s.</string>
+    <string name="scheduled_draft_opened">Αυτό το μήνυμα είναι προγραμματισμένο για %1$s. Οι αλλαγές σας κρατούν αυτή την ώρα· η «Αποστολή» το στέλνει τώρα.</string>
+    <string name="rescheduled_for">Επαναπρογραμματίστηκε για %1$s.</string>
+    <string name="schedule_cancelled">Ο προγραμματισμός ακυρώθηκε. Βρίσκεται στα Πρόχειρα.</string>
+    <string name="no_longer_scheduled">Δεν είναι πια προγραμματισμένο.</string>
+    <string name="being_sent_now">Στέλνεται τώρα.</string>
+    <string name="scheduled_gone">Το %1$s δεν βρίσκεται πια στα Πρόχειρα: ελέγξτε τα Απεσταλμένα για να δείτε αν στάλθηκε.</string>
+    <string name="not_sent_stays_scheduled">Το %1$s δεν στάλθηκε. Παραμένει προγραμματισμένο και θα δοκιμαστεί ξανά την ώρα του.</string>
+    <string name="not_scheduled_as_it_is">Όπως είναι τώρα, δεν είναι προγραμματισμένο.</string>
+    <string name="schedule_not_cancelled">Δεν ήταν δυνατή η ακύρωση του προγραμματισμού.</string>
+    <string name="schedule_not_saved">Δεν ήταν δυνατή η αποθήκευση του προγραμματισμού.</string>
+    <string name="not_scheduled">Το %1$s δεν προγραμματίστηκε. Βρίσκεται στα Πρόχειρα.</string>
+    <string name="scheduled_to">Προς: %1$s</string>
+    <string name="scheduled_to_nobody">Προς: (χωρίς παραλήπτες)</string>
+    <string name="scheduled_to_unknown">Προς: …</string>
+    <string name="send_now">Αποστολή τώρα</string>
+    <string name="change_time">Αλλαγή ώρας</string>
+    <string name="cancel_schedule">Ακύρωση προγραμματισμού</string>
     <string name="draft_gone">Αυτό το πρόχειρο δεν υπάρχει πια στο Gmail.</string>
     <string name="finish_writing_first">Ολοκληρώστε ή κλείστε αυτό που γράφετε και πατήστε ξανά «Κατάργηση εγγραφής».</string>
     <string name="a_message">Ένα μήνυμα</string>

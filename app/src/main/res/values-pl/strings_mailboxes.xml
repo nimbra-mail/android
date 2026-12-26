@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Ustala kolejność kont</string>
     <string name="done">Gotowe</string>
     <string name="mailbox_every_account">SKRZYNKA · WSZYSTKIE KONTA</string>
-    <string name="split_inbox_of">PODZIELONA SKRZYNKA · %1$s</string>
     <string name="mailbox_of">SKRZYNKA · %1$s</string>
     <string name="labels_of">ETYKIETY · %1$s</string>
     <string name="folders_of">FOLDERY · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Oznaczone gwiazdką</string>
     <string name="mailbox_important">Ważne</string>
     <string name="mailbox_snoozed">Odłożone</string>
+    <string name="mailbox_scheduled">Zaplanowane</string>
     <string name="mailbox_reminders">Przypomnienia</string>
     <string name="mailbox_drafts">Wersje robocze</string>
     <string name="mailbox_sent">Wysłane</string>
@@ -40,6 +40,7 @@
     <string name="group_later">PÓŹNIEJ</string>
     <string name="nothing_in">%1$s: pusto</string>
     <string name="empty_snoozed">Odłóż wątek, aby schować go na później.</string>
+    <string name="empty_scheduled">Wiadomości wysyłane później czekają tu, aż wyjdą.</string>
     <string name="empty_reminders">Odłóż wątek i wybierz „Przypomnij, jeśli brak odpowiedzi”, aby dowiedzieć się, gdy nikt nie odpowie.</string>
     <string name="empty_mailbox">Tu pojawią się wątki.</string>
     <string name="row_mark_done">Oznacz jako gotowe</string>

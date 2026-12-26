@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Bringt die Konten in eine Reihenfolge</string>
     <string name="done">Erledigt</string>
     <string name="mailbox_every_account">POSTFACH · ALLE KONTEN</string>
-    <string name="split_inbox_of">GETEILTER POSTEINGANG · %1$s</string>
     <string name="mailbox_of">POSTFACH · %1$s</string>
     <string name="labels_of">LABELS · %1$s</string>
     <string name="folders_of">ORDNER · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Markiert</string>
     <string name="mailbox_important">Wichtig</string>
     <string name="mailbox_snoozed">Zurückgestellt</string>
+    <string name="mailbox_scheduled">Geplant</string>
     <string name="mailbox_reminders">Erinnerungen</string>
     <string name="mailbox_drafts">Entwürfe</string>
     <string name="mailbox_sent">Gesendet</string>
@@ -40,6 +40,7 @@
     <string name="group_later">SPÄTER</string>
     <string name="nothing_in">Nichts in %1$s</string>
     <string name="empty_snoozed">Stelle eine Konversation zurück, um sie bis später wegzulegen.</string>
+    <string name="empty_scheduled">Nachrichten, die du später sendest, warten hier, bis sie rausgehen.</string>
     <string name="empty_reminders">Stelle eine Konversation zurück und wähle „Erinnern, wenn keine Antwort kommt“, um zu erfahren, wenn niemand antwortet.</string>
     <string name="empty_mailbox">Konversationen erscheinen hier.</string>
     <string name="row_mark_done">Als erledigt markieren</string>

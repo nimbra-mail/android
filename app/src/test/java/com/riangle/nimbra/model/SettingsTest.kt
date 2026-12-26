@@ -2,6 +2,8 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.MarkReadChoice
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.ScheduledSend
+import com.riangle.nimbra.core.SnoozedThread
 import com.riangle.nimbra.core.TextSize
 import com.riangle.nimbra.design.NimbraColors
 import com.riangle.nimbra.design.ThemeColors
@@ -246,23 +248,30 @@ class SettingsTest {
 
     // Privacy
 
-    @Test fun clearingKeptMailEmptiesWhatTheAppShowsAndWhatWaits() = runTest {
+    @Test fun clearingKeptMailEmptiesWhatTheAppShowsAndKeepsWhatWaits() = runTest {
         val engine = SettingsEngine(FakeEngine(listOf(FakeEngine.imap)))
         engine.base.cached[ListingKey("i1", com.riangle.nimbra.core.Mailbox.Inbox)] = listOf(FakeEngine.row("a"))
         val app = settingsModel(engine, this)
         app.start()
+        val snoozes = listOf(SnoozedThread("s1", "i1", 1, true, "Lunch", "Ana", ""))
+        val scheduled = listOf(ScheduledSend("d1", 2, "Offer"))
         app._state.value = app.state.value.copy(
             blockedSenders = mapOf("i1" to listOf("spam@example.com")),
             waitingMessages = mapOf("i1" to 2),
             queuedChanges = mapOf("i1" to 3),
+            snoozes = mapOf("i1" to snoozes),
+            scheduledSends = mapOf("i1" to scheduled),
         )
         app.contactsLearnt += "i1"
         app.clearKeptMailNow()
         assertTrue("clearKeptMail" in engine.base.calls)
         val state = app.state.value
         assertTrue(state.blockedSenders.isEmpty())
-        assertTrue(state.waitingMessages.isEmpty())
-        assertTrue(state.queuedChanges.isEmpty())
+        // What no server has stays in the engine, and here.
+        assertEquals(mapOf("i1" to 2), state.waitingMessages)
+        assertEquals(mapOf("i1" to 3), state.queuedChanges)
+        assertEquals(mapOf("i1" to snoozes), state.snoozes)
+        assertEquals(mapOf("i1" to scheduled), state.scheduledSends)
         assertTrue(app.contactsLearnt.isEmpty())
         assertFalse(state.settings.isClearingKeptMail)
         // The inbox was listed again from the server.

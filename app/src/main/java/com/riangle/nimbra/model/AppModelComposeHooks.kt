@@ -1,5 +1,6 @@
 package com.riangle.nimbra.model
 
+import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Alias
 import com.riangle.nimbra.core.DraftMessage
 import com.riangle.nimbra.core.Mailbox
@@ -95,9 +96,10 @@ fun AppModel.openDraft(thread: ThreadKey) {
     val host = host ?: return
     work.launch {
         val byId = savedDrafts[thread]
-        val draft = try {
+        val (draft, isScheduled) = try {
             host.call { engine ->
-                if (byId != null) engine.draft(thread.accountId, byId) else engine.draftForThread(thread.accountId, thread.threadId)
+                val draft = if (byId != null) engine.draft(thread.accountId, byId) else engine.draftForThread(thread.accountId, thread.threadId)
+                draft to engine.scheduledSends(thread.accountId).any { it.draftId == draft.id }
             }
         } catch (error: MailError) {
             if (!isDraftGone(error)) {
@@ -122,16 +124,21 @@ fun AppModel.openDraft(thread: ThreadKey) {
             return@launch
         }
         reached(thread.accountId)
-        openDraft(draft, thread)
+        // One that is to go by itself is opened as from Scheduled, so it cannot go meanwhile.
+        if (isScheduled) openScheduledDraft(thread.accountId, draft.id, thread) else openDraft(draft, thread)
     }
 }
 
-/** Opens a draft just read to go on writing it; [thread]: its row in Drafts. */
-internal suspend fun AppModel.openDraft(draft: DraftMessage, thread: ThreadKey): Composer {
+/** Opens a draft just read to go on writing it; [thread]: its row in Drafts; [scheduledAt]: when it goes by itself. */
+internal suspend fun AppModel.openDraft(draft: DraftMessage, thread: ThreadKey, scheduledAt: Long? = null): Composer {
     val composer = Composer.draft(draft, thread.accountId, functions)
     composer.alias = _state.value.account(thread.accountId)?.alias(draft.from?.address)
     composer.isKeptDraft = true
+    composer.scheduledAt = scheduledAt
+    if (scheduledAt != null) composer.notice = Words.At(R.string.scheduled_draft_opened, scheduledAt)
     composer.recognizeAlwaysBcc(_state.value.alwaysBcc(thread.accountId))
+    if (scheduledAt != null) composer.listedRecipients = composer.recipients
+    composer.savedChips = composer.chips
     composer.listedAs = thread
     composer.inDraftsAt = now()
     composer.signature?.let { signature ->
@@ -219,17 +226,20 @@ fun AppModel.startUnsubscribe(to: String, subject: String, body: String, account
 
 /**
  * Catches every account up: what an earlier run left (`unsent`), Send later that is due
- * (`sendDueWithReport`), then what waited for the connection (`catchUp`). Safe to call often:
+ * (`sendDueWithReport`), then what waited for the connection (`catchUp`). Messages closed
+ * unsaved are saved first ([saveHeldDrafts]). Safe to call often:
  * from the front (`stayOnTime`) and from a background refresh (`runBackgroundRefresh`,
  * [inBackground]).
  */
 suspend fun AppModel.catchUpOutbox(inBackground: Boolean = false) {
     // Signed in, or a background refresh's model, which lists the accounts without starting.
     if (_state.value.accounts.isEmpty()) return
+    if (!inBackground) restoreHeldDrafts()
     for (account in _state.value.accounts.map { it.id }) {
+        saveHeldDrafts(account, inBackground)
         pickUpUnsent(account)
         // Never while one of them is being taken off to be opened (openHeldSend).
-        val reports = sendLaterLock.withLock { engine(account) { it.sendDueWithReport(account) } } ?: emptyList()
+        val reports = sendLaterLock.withLock { sendDue(account) } ?: emptyList()
         scheduledReported(reports)
         loadPendingWork(account)
         loadScheduled(account)
@@ -247,21 +257,27 @@ suspend fun AppModel.catchUpOutbox(inBackground: Boolean = false) {
 }
 
 /**
- * What became of the send-later messages that left the list. One whose server never answered
- * may have gone: it is never sent again by itself and stays in Drafts, so the toast asks to
- * check Sent first, once (it is off the list after). The rest, sent or found gone, are said
- * as before, with a note when a copy is not in Sent yet.
+ * What became of the send-later messages that left the list, in one toast, what asks for a look
+ * first. One whose draft is gone is never said to be sent. One whose server never answered may
+ * have gone: it is never sent again by itself and stays in Drafts, so the toast asks to check
+ * Sent first, once (it is off the list after). Those sent have a note when a copy is not in
+ * Sent yet.
  */
-private fun AppModel.scheduledReported(reports: List<ScheduledReport>) {
+internal fun AppModel.scheduledReported(reports: List<ScheduledReport>) {
+    val gone = reports.filter { it.outcome is ScheduledOutcome.Gone }
     val unknown = reports.filter { it.outcome is ScheduledOutcome.Unknown }
+    val sent = reports.mapNotNull { it.outcome as? ScheduledOutcome.Sent }
+    val copy = mostWorthTelling(sent.map { it.sentCopy })
+    val parts = buildList {
+        gone.forEach { add(Toast.What.ScheduledGone(it.subject)) }
+        if (unknown.size == 1) add(Toast.What.MaybeSent(unknown[0].subject, inDrafts = true))
+        if (unknown.size > 1) add(Toast.What.ScheduledMaybeSent(unknown.size))
+        if (sent.isNotEmpty()) add(Toast.What.ScheduledSent(sent.size, copy))
+    }
     when {
-        unknown.size == 1 ->
-            show(Toast(Toast.What.MaybeSent(unknown[0].subject, inDrafts = true), durationMs = Toast.TELLING_MS))
-        unknown.size > 1 -> show(Toast(Toast.What.ScheduledMaybeSent(unknown.size), durationMs = Toast.TELLING_MS))
-        reports.isNotEmpty() -> {
-            val copy = mostWorthTelling(reports.map { (it.outcome as? ScheduledOutcome.Sent)?.sentCopy })
-            show(sentToast(Toast.What.ScheduledSent(reports.size, copy), copy))
-        }
+        parts.isEmpty() -> Unit
+        gone.isEmpty() && unknown.isEmpty() -> show(sentToast(parts[0], copy))
+        else -> show(Toast(parts.singleOrNull() ?: Toast.What.ScheduledOutcomes(parts), durationMs = Toast.TELLING_MS))
     }
 }
 

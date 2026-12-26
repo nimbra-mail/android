@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Range les comptes dans l’ordre</string>
     <string name="done">Terminé</string>
     <string name="mailbox_every_account">BOÎTE AUX LETTRES · TOUS LES COMPTES</string>
-    <string name="split_inbox_of">BOÎTE DE RÉCEPTION RÉPARTIE · %1$s</string>
     <string name="mailbox_of">BOÎTE AUX LETTRES · %1$s</string>
     <string name="labels_of">LIBELLÉS · %1$s</string>
     <string name="folders_of">DOSSIERS · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Suivis</string>
     <string name="mailbox_important">Important</string>
     <string name="mailbox_snoozed">Reportés</string>
+    <string name="mailbox_scheduled">Programmés</string>
     <string name="mailbox_reminders">Rappels</string>
     <string name="mailbox_drafts">Brouillons</string>
     <string name="mailbox_sent">Envoyés</string>
@@ -40,6 +40,7 @@
     <string name="group_later">PLUS TARD</string>
     <string name="nothing_in">Rien dans %1$s</string>
     <string name="empty_snoozed">Reportez une conversation pour la mettre de côté jusqu’à plus tard.</string>
+    <string name="empty_scheduled">Les messages envoyés plus tard attendent ici leur départ.</string>
     <string name="empty_reminders">Reportez une conversation et choisissez « Me rappeler sans réponse » pour être prévenu quand personne ne répond.</string>
     <string name="empty_mailbox">Les conversations apparaîtront ici.</string>
     <string name="row_mark_done">Marquer comme terminé</string>

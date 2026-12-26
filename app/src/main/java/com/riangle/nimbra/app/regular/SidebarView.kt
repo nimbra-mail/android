@@ -66,7 +66,8 @@ import com.riangle.nimbra.model.id
 import com.riangle.nimbra.model.inboxMailbox
 import com.riangle.nimbra.model.labels
 import com.riangle.nimbra.model.mailboxes
-import com.riangle.nimbra.model.namesAsGmail
+import com.riangle.nimbra.model.scheduled
+import com.riangle.nimbra.model.scheduledPlace
 import com.riangle.nimbra.model.selectAccount
 import com.riangle.nimbra.model.selectSplit
 import com.riangle.nimbra.model.setShowsEveryAccount
@@ -198,7 +199,8 @@ private fun LazyListScope.accounts(model: AppModel, state: AppState, list: ListC
 private fun LazyListScope.everyAccount(state: AppState, list: ListChoice, onList: (ListChoice) -> Unit) {
     val space = state.shownSpace
     header("every") { if (space != null) stringResource(R.string.mailbox_of, space.name.uppercase()) else stringResource(R.string.mailbox_every_account) }
-    items(state.everyAccountMailboxes, key = { "every-${it}" }) { mailbox ->
+    val mailboxes = state.everyAccountMailboxes
+    withScheduled(state, null, mailboxes, list, onList, key = { "every-$it" }) { mailbox ->
         val choice = ListChoice.Listing(ListingKey.every(mailbox))
         SidebarRow(mailbox.icon, mailbox.title(), { onList(choice) }, count = state.everyCount(mailbox), isSelected = list == choice)
     }
@@ -221,7 +223,7 @@ private fun LazyListScope.sections(
         val mailbox = inboxMailbox(category)
         SidebarRow(
             mailbox.icon,
-            mailbox.title(asGmail = state.namesAsGmail(account.id)),
+            mailbox.title(),
             onClick = {
                 onList(ListChoice.Inbox)
                 model.selectSplit(category)
@@ -231,7 +233,7 @@ private fun LazyListScope.sections(
         )
     }
     if (state.hasSplitInbox(account.id)) {
-        header("split") { stringResource(if (state.namesAsGmail(account.id)) R.string.split_inbox_of else R.string.inbox_categories_of, name) }
+        header("split") { stringResource(R.string.inbox_categories_of, name) }
         inbox(null)
         for (category in state.splits(account.id)) inbox(category)
         header("mailbox") { stringResource(R.string.mailbox_of, name) }
@@ -239,7 +241,8 @@ private fun LazyListScope.sections(
         header("mailbox") { stringResource(R.string.mailbox_of, name) }
         inbox(null)
     }
-    items(state.mailboxes(account.id, MailboxSection.MAILBOXES).map { it.mailbox }, key = { "mailbox-$it" }) { mailbox ->
+    val mailboxes = state.mailboxes(account.id, MailboxSection.MAILBOXES).map { it.mailbox }
+    withScheduled(state, account.id, mailboxes, list, onList, key = { "mailbox-$it" }) { mailbox ->
         val choice = ListChoice.Listing(ListingKey(account.id, mailbox))
         SidebarRow(mailbox.icon, mailbox.title(), { onList(choice) }, count = state.count(mailbox, account.id), isSelected = list == choice)
     }
@@ -273,6 +276,31 @@ private fun LazyListScope.sections(
             ) { Icon(NimbraIcon.Tag, Modifier.padding(start = (22 * node.depth).dp), tint = labelTint(node)) }
         }
     }
+}
+
+/** The mailboxes' rows with Scheduled in its place, while something waits ([scheduledPlace]). */
+private fun LazyListScope.withScheduled(
+    state: AppState,
+    accountId: String?,
+    mailboxes: List<Mailbox>,
+    list: ListChoice,
+    onList: (ListChoice) -> Unit,
+    key: (Mailbox) -> String,
+    row: @Composable (Mailbox) -> Unit,
+) {
+    val place = state.scheduledPlace(accountId, mailboxes) ?: return items(mailboxes, key = key) { row(it) }
+    items(mailboxes.take(place), key = key) { row(it) }
+    item(key = "scheduled-$accountId") {
+        val choice = ListChoice.Scheduled(accountId)
+        SidebarRow(
+            NimbraIcon.ClockArrowUp,
+            stringResource(R.string.mailbox_scheduled),
+            { onList(choice) },
+            count = state.scheduled(accountId).size,
+            isSelected = list == choice,
+        )
+    }
+    items(mailboxes.drop(place), key = key) { row(it) }
 }
 
 /** The account's own labels as a tree, each with its menu when held. */

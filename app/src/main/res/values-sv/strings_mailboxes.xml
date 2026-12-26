@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Sorterar kontona</string>
     <string name="done">Klart</string>
     <string name="mailbox_every_account">BREVLÅDA · ALLA KONTON</string>
-    <string name="split_inbox_of">DELAD INKORG · %1$s</string>
     <string name="mailbox_of">BREVLÅDA · %1$s</string>
     <string name="labels_of">ETIKETTER · %1$s</string>
     <string name="folders_of">MAPPAR · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Stjärnmärkt</string>
     <string name="mailbox_important">Viktigt</string>
     <string name="mailbox_snoozed">Snoozat</string>
+    <string name="mailbox_scheduled">Schemalagt</string>
     <string name="mailbox_reminders">Påminnelser</string>
     <string name="mailbox_drafts">Utkast</string>
     <string name="mailbox_sent">Skickat</string>
@@ -40,6 +40,7 @@
     <string name="group_later">SENARE</string>
     <string name="nothing_in">Inget i %1$s</string>
     <string name="empty_snoozed">Snooza en konversation för att lägga undan den till senare.</string>
+    <string name="empty_scheduled">Meddelanden du skickar senare väntar här tills de går iväg.</string>
     <string name="empty_reminders">Snooza en konversation och välj ”Påminn mig om inget svar” för att få veta när ingen svarar.</string>
     <string name="empty_mailbox">Trådar visas här.</string>
     <string name="row_mark_done">Markera som klar</string>

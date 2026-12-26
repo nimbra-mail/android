@@ -28,7 +28,7 @@ class PlaceTest {
     )
 
     @Test fun theInboxOpensWhereItWasLeft() = runTest {
-        val engine = FakeEngine(listOf(gmail, gmail2))
+        val engine = FakeEngine(listOf(gmail, gmail2)).apply { divide("g2") }
         val settings = DeviceSettings()
         val first = model(engine, settings, this).also { it.start() }
         assertEquals("g1", first.state.value.accountId)

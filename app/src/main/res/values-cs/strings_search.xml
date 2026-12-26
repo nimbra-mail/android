@@ -8,6 +8,7 @@
     <string name="searching_gmail">Prohledávání Gmailu</string>
     <string name="searching">Hledání</string>
     <string name="no_results">Žádné výsledky</string>
+    <string name="search_failed_in">Nepodařilo se prohledat: %1$s</string>
     <string name="nothing_matches">Výrazu „%1$s“ nic neodpovídá.</string>
     <string name="search_person_hint">Veškerá pošta s touto osobou</string>
     <string name="search_tip_from">Od určité osoby</string>

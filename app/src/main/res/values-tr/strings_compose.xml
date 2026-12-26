@@ -66,6 +66,7 @@
     <string name="quit_before_keeping">%1$s daha sonra gönderilecekti ve Nimbra onu saklayamadan kapandı.</string>
     <string name="it_is_in_drafts">Taslaklar’da.</string>
     <string name="it_is_kept_here">Bu telefonda saklanıyor.</string>
+    <string name="draft_held_offline">Çevrimdışısınız. Taslağınız bu telefonda saklanıyor ve yeniden bağlandığınızda Taslaklar’a kaydedilir.</string>
     <string name="back_online_may_be_sent">Yeniden çevrimiçi. %1$s zaten gönderilmiş olabilir: Gönderilenler’e bakın.</string>
     <string name="back_online_not_sent">Yeniden çevrimiçi. %1$s gönderilemedi.</string>
     <plurals name="back_online_sent">
@@ -84,6 +85,23 @@
         <item quantity="other">Planlanan %d ileti gönderilmiş olabilir: yeniden göndermeden önce Gönderilenler’e bakın. Taslaklarda duruyorlar.</item>
     </plurals>
     <string name="scheduled_for">%1$s için zamanlandı.</string>
+    <string name="scheduled_draft_opened">Bu ileti şu zamana planlandı: %1$s. Düzenlemeleriniz bu zamanı korur; Gönder şimdi gönderir.</string>
+    <string name="rescheduled_for">Yeniden planlandı: %1$s.</string>
+    <string name="schedule_cancelled">Plan iptal edildi. İleti Taslaklarda.</string>
+    <string name="no_longer_scheduled">Artık planlı değil.</string>
+    <string name="being_sent_now">Şu anda gönderiliyor.</string>
+    <string name="scheduled_gone">%1$s artık Taslaklarda değil: gidip gitmediğini görmek için Gönderilenler’e bakın.</string>
+    <string name="not_sent_stays_scheduled">%1$s gönderilmedi. Planlı kalır ve zamanı gelince yeniden denenir.</string>
+    <string name="not_scheduled_as_it_is">Şu anki haliyle planlı değil.</string>
+    <string name="schedule_not_cancelled">Plan iptal edilemedi.</string>
+    <string name="schedule_not_saved">Plan kaydedilemedi.</string>
+    <string name="not_scheduled">%1$s planlanmadı. Taslaklarda duruyor.</string>
+    <string name="scheduled_to">Kime: %1$s</string>
+    <string name="scheduled_to_nobody">Kime: (alıcı yok)</string>
+    <string name="scheduled_to_unknown">Kime: …</string>
+    <string name="send_now">Şimdi gönder</string>
+    <string name="change_time">Zamanı değiştir</string>
+    <string name="cancel_schedule">Planı iptal et</string>
     <string name="draft_gone">Bu taslak artık Gmail’de değil.</string>
     <string name="finish_writing_first">Yazdığınızı bitirin veya kapatın, sonra Abonelikten çık’a yeniden dokunun.</string>
     <string name="a_message">Bir ileti</string>

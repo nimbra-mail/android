@@ -66,6 +66,7 @@
     <string name="quit_before_keeping">%1$s skulle skickas senare, och Nimbra avslutades innan det sparades.</string>
     <string name="it_is_in_drafts">Det ligger i Utkast.</string>
     <string name="it_is_kept_here">Det sparas på den här telefonen.</string>
+    <string name="draft_held_offline">Du är offline. Ditt utkast finns kvar på den här telefonen och sparas i Utkast när du är tillbaka.</string>
     <string name="back_online_may_be_sent">Online igen. %1$s kan redan ha skickats: titta i Skickat.</string>
     <string name="back_online_not_sent">Online igen. %1$s kunde inte skickas.</string>
     <plurals name="back_online_sent">
@@ -84,6 +85,23 @@
         <item quantity="other">%d schemalagda meddelanden kan redan ha skickats: titta i Skickat innan du skickar dem igen. De ligger i Utkast.</item>
     </plurals>
     <string name="scheduled_for">Schemalagt till %1$s.</string>
+    <string name="scheduled_draft_opened">Meddelandet är schemalagt till %1$s. Dina ändringar behåller den tiden; Skicka skickar det nu.</string>
+    <string name="rescheduled_for">Omplanerat till %1$s.</string>
+    <string name="schedule_cancelled">Schemat har avbrutits. Meddelandet ligger i Utkast.</string>
+    <string name="no_longer_scheduled">Det är inte längre schemalagt.</string>
+    <string name="being_sent_now">Det skickas just nu.</string>
+    <string name="scheduled_gone">%1$s finns inte längre i Utkast: titta i Skickat om det har gått iväg.</string>
+    <string name="not_sent_stays_scheduled">%1$s skickades inte. Det är fortfarande schemalagt och försöks igen vid sin tid.</string>
+    <string name="not_scheduled_as_it_is">Det är inte schemalagt som det är nu.</string>
+    <string name="schedule_not_cancelled">Schemat kunde inte avbrytas.</string>
+    <string name="schedule_not_saved">Schemat kunde inte sparas.</string>
+    <string name="not_scheduled">%1$s schemalades inte. Det ligger i Utkast.</string>
+    <string name="scheduled_to">Till: %1$s</string>
+    <string name="scheduled_to_nobody">Till: (inga mottagare)</string>
+    <string name="scheduled_to_unknown">Till: …</string>
+    <string name="send_now">Skicka nu</string>
+    <string name="change_time">Ändra tid</string>
+    <string name="cancel_schedule">Avbryt schema</string>
     <string name="draft_gone">Utkastet finns inte längre i Gmail.</string>
     <string name="finish_writing_first">Avsluta eller stäng det du skriver och tryck sedan på Avsluta prenumeration igen.</string>
     <string name="a_message">Ett meddelande</string>

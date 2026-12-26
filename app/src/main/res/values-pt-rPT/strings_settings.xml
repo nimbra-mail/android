@@ -157,8 +157,8 @@
     <string name="clear">Limpar</string>
     <string name="clear_footnote">O e-mail fica no servidor e volta a ser descarregado quando for preciso.</string>
     <string name="clear_footnote_contacts">O e-mail fica no servidor e volta a ser descarregado quando for preciso. O que o Nimbra guarda dos Contactos também é eliminado, e os Contactos são desativados.</string>
-    <string name="clear_message">O Nimbra elimina deste telemóvel a cópia que tem do seu e-mail. O seu e-mail fica no servidor e volta a ser transferido quando for preciso. Os adiamentos e lembretes, os remetentes bloqueados, as sugestões de endereços, as imagens de perfil e as mensagens à espera de envio a partir deste telemóvel também são eliminados.</string>
-    <string name="clear_message_contacts">O Nimbra elimina deste telemóvel a cópia que tem do seu e-mail. O seu e-mail fica no servidor e volta a ser transferido quando for preciso. Os adiamentos e lembretes, os remetentes bloqueados, as sugestões de endereços, as imagens de perfil e as mensagens à espera de envio a partir deste telemóvel também são eliminados. O que o Nimbra guarda dos Contactos também é eliminado, e os Contactos são desativados.</string>
+    <string name="clear_message">O Nimbra elimina deste telemóvel a cópia que tem do seu e-mail. O seu e-mail fica no servidor e volta a ser transferido quando for preciso. Os remetentes bloqueados, as sugestões de endereços e as imagens de perfil também são eliminados.</string>
+    <string name="clear_message_contacts">O Nimbra elimina deste telemóvel a cópia que tem do seu e-mail. O seu e-mail fica no servidor e volta a ser transferido quando for preciso. Os remetentes bloqueados, as sugestões de endereços e as imagens de perfil também são eliminados. O que o Nimbra guarda dos Contactos também é eliminado, e os Contactos são desativados.</string>
     <string name="contacts_header">CONTACTOS</string>
     <string name="contacts">Contactos</string>
     <string name="contacts_detail">Sugere endereços, encontra pessoas na pesquisa e mostra as fotos delas, a partir dos contactos deste telemóvel. Nada é enviado para lado nenhum.</string>

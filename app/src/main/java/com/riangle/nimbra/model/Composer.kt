@@ -111,7 +111,7 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
     /** Why it was not sent as it asks, until the person decides. */
     var block by mutableStateOf<ProtectionBlock?>(null)
         internal set
-    /** Its last save was refused, or not tried, because it cannot be protected as it asks: what it says is only here. */
+    /** Why its last save failed, or was not tried; null once saved. What it says is only here until then. */
     internal var saveRefused: MailError? = null
     var subject by mutableStateOf("")
     /** What was written, as the editor's HTML (a `<div>` per line, as on the Mac). */
@@ -149,6 +149,27 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
     /** The Drafts thread it was opened from, and then the one its last save put it in. */
     var listedAs: ThreadKey? = null
     /**
+     * When its draft is to go by itself (Send later): opened from Scheduled or Drafts, it keeps
+     * that time as it is saved ([saveKeepingTime]). Null when it has none.
+     */
+    var scheduledAt: Long? = null
+    /** Nimbra itself took it off the schedule ([scheduledAt] is then only asked for): as it is, it could not go. */
+    internal var isOffSchedule = false
+    /** On the engine's Send later list, as far as is known here. */
+    internal val isScheduled: Boolean get() = scheduledAt != null && !isOffSchedule
+    /** Who the version on the schedule goes to ([recipients]); empty when none is. */
+    internal var listedRecipients = emptySet<String>()
+    /** Its chips as last saved: another change of them on a scheduled one is saved at once. */
+    internal var savedChips = emptyList<List<String>>()
+    internal val chips: List<List<String>> get() = listOf(to, cc, bcc)
+    /** Who it goes to now, each with its field: one moved to Bcc is out of To. */
+    internal val recipients: Set<String>
+        get() = Recipients.named(Recipients.field(to, typingTo), Recipients.field(cc, typingCc), Recipients.field(bcc, typingBcc))
+    /** Someone the version on the schedule still goes to was taken out. */
+    internal val hasLostRecipient: Boolean get() = isScheduled && !recipients.containsAll(listedRecipients)
+    /** It had gone at its time when a save looked ([sentAtItsTime]): Send waiting for that save sends nothing. */
+    internal var wentAtItsTime = false
+    /**
      * The user chose to keep it as a draft: opened from Drafts, or saved with Save draft.
      * Closing it then saves it without asking again, as on the Mac.
      */
@@ -165,6 +186,12 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
     /** A draft save is out; [resave] asks for another once it is back. */
     var isSaving = false
     var resave = false
+    /** Closed, by the person or by another message opening: what cannot be saved is kept, or comes back. */
+    internal var isClosed = false
+    /** It came back once because it could not be saved: closed again, it is kept instead ([keepUnsaved]). */
+    internal var hasComeBack = false
+    /** Names it among the messages kept on disk until they are saved ([HeldDraftStore]). */
+    internal var heldAs: String? = null
 
     /** Edits since it opened, and the last that was saved. */
     var edits by mutableIntStateOf(0)

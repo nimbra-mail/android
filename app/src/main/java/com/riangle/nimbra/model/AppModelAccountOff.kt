@@ -48,8 +48,9 @@ private suspend fun <T> AppModel.switching(id: String, work: suspend () -> T): T
  */
 private suspend fun AppModel.putAwayComposers(id: String): Boolean {
     // Not saved the last time it was turned off: tried again.
-    val again = unsavedComposers.filter { it.from == id }
+    val again = (unsavedComposers + heldDrafts).filter { it.from == id }
     unsavedComposers.removeAll(again)
+    heldDrafts.removeAll(again)
     again.forEach { close(it) }
 
     // Those tried again too: their saves may have failed already.
@@ -80,6 +81,7 @@ private suspend fun AppModel.putAwayComposers(id: String): Boolean {
         if (!open.isDirty || !open.hasContent) {
             // Nothing waits between this look and its closing, so nothing typed falls between.
             draftSaves.remove(open.id)?.cancel()
+            open.isClosed = true
             _state.update { it.copy(composer = null) }
             return true
         }
@@ -95,7 +97,7 @@ private suspend fun AppModel.putAwayComposers(id: String): Boolean {
 
 /** [refused]: it cannot be protected as it asks, which says more than a failure. */
 private fun AppModel.sayNotSaved(refused: MailError? = null) =
-    _state.update { it.copy(alert = refused ?: if (it.isOffline) MailError.Offline else MailError.Worded(R.string.error_failed)) }
+    _state.update { it.copy(alert = refused?.takeIf { it is MailError.Protection || it == MailError.SecretStore } ?: if (it.isOffline) MailError.Offline else MailError.Worded(R.string.error_failed)) }
 
 private suspend fun AppModel.turnOff(id: String): Boolean {
     val account = _state.value.accounts.firstOrNull { it.id == id } ?: return false
@@ -161,6 +163,8 @@ private suspend fun AppModel.turnOn(id: String) {
     // Every account's lists still on their way lack its mail.
     spaceGeneration++
     reloadAccounts()
+    // What is kept of its unsaved messages is held again (`catchUpOutbox`).
+    areHeldDraftsRestored = false
     showInbox()
     refreshListedAliases()
     catchUpOutbox()

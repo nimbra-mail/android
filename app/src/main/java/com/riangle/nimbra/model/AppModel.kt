@@ -104,8 +104,6 @@ data class AppState(
     val split: InboxSplit? = null,
     /** How each account's inbox is divided and which of it notifies, once asked (AppModelCategories). */
     val categories: Map<String, InboxCategories> = emptyMap(),
-    /** The accounts whose inbox categories were chosen on this phone ([namesAsGmail]). */
-    val chosenCategories: Set<String> = emptySet(),
     val listings: Map<ListingKey, Listing> = emptyMap(),
     /** Each account's mailboxes in order, as the engine lists them. */
     val mailboxes: Map<String, List<MailboxEntry>> = emptyMap(),
@@ -194,6 +192,10 @@ data class AppState(
     val queuedChanges: Map<String, Int> = emptyMap(),
     /** Each account's Send later messages, soonest first. */
     val scheduledSends: Map<String, List<ScheduledSend>> = emptyMap(),
+    /** What Scheduled's rows show of each message's draft, once read (AppModelScheduled). */
+    val scheduledDrafts: Map<ScheduledKey, ScheduledDraft> = emptyMap(),
+    /** The scheduled messages being sent right now: nothing else can be done with them. */
+    val sendingScheduled: Set<ScheduledKey> = emptySet(),
     /** Send later that was due and cannot be protected as it asks, to say once each (AppModelHeldSends). */
     val heldSends: List<HeldSend> = emptyList(),
     /** The colors picked in Settings › Appearance › Colors, on the side [appearance] picks. */
@@ -325,6 +327,8 @@ class AppModel(
     internal val upkeep: Upkeep = Upkeep(),
     /** What Settings keeps on the phone, its contacts and its image decoders. */
     internal val device: Device = Device(),
+    /** Where closed messages that could not be saved are kept; null keeps none (the demo, most tests). */
+    internal val heldDraftStore: HeldDraftStore? = null,
 ) : ViewModel() {
     internal val _state = MutableStateFlow(
         AppState(
@@ -334,7 +338,6 @@ class AppModel(
             inboxType = device.settings.inboxType,
             zeroLook = device.settings.zeroLook,
             accountColors = device.settings.accountColors,
-            chosenCategories = device.settings.chosenCategories,
             settings = SettingsState(usageCounts = device.settings.usageCounts),
         ),
     )
@@ -406,10 +409,16 @@ class AppModel(
     /** Composers that closed and are still saving what was written ([close]). */
     internal val closingComposers = mutableSetOf<Composer>()
     /**
-     * Closed composers whose save failed while their account was being turned off: kept so nothing
-     * written is lost, and shown again once Settings closes ([settingsClosed]).
+     * Closed composers whose save failed and that are to come back, one at a time: once nothing
+     * else is written, or once Settings closes ([settingsClosed]).
      */
     internal val unsavedComposers = mutableListOf<Composer>()
+    /** Scheduled messages whose drafts are being read for their rows ([readScheduled]). */
+    internal val readingScheduled = mutableSetOf<ScheduledKey>()
+    /** Closed composers kept until they can be saved (AppModelHeldDrafts); on disk too. */
+    internal val heldDrafts = mutableListOf<Composer>()
+    /** What earlier runs kept of them was read. */
+    internal var areHeldDraftsRestored = false
     /**
      * Drafts saved here, by the Drafts threads they were listed under: Gmail moves a draft that
      * is not a reply to a new thread at every save, so its rows open it by its draft id.
@@ -502,6 +511,7 @@ class AppModel(
             // The inbox opens where it was left (AppModelPlace).
             val place = restoreAccount()
             reloadAccounts()
+            restoreHeldDrafts()
             restoreSplit(place)
             // How the lists read (conversations, or one row per message) before the first is listed.
             loadPreferences()

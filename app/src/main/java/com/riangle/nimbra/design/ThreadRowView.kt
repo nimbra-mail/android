@@ -110,6 +110,8 @@ data class RowPill(val name: String, val dot: Color, val icon: NimbraIcon? = nul
  * [stripe], in a list of several accounts with Account colors on, is the row's account's
  * colour: a bar down the row's left edge, its whole height, so one account's rows read as
  * one bar (iOS: ThreadRow's accountStripe).
+ *
+ * [title] takes the names' place (Scheduled's "To: Ana"), the faces staying theirs.
  */
 @Composable
 fun ThreadRowView(
@@ -129,6 +131,7 @@ fun ThreadRowView(
     check: Boolean? = null,
     onShiftClick: (() -> Unit)? = null,
     stripe: Color? = null,
+    title: String? = null,
 ) {
     val colors = NimbraTheme.colors
     val unreadText = stringResource(R.string.unread)
@@ -142,8 +145,8 @@ fun ThreadRowView(
     val unnamedDraft = inDrafts && !row.namesSomeone(words)
     val own = LocalOwnAddresses.current[accountId].orEmpty()
     val people = remember(row, ownCopies, own) { RowPeople.of(row, recipients = ownCopies, own = own) }
-    val sender = people?.names(words.me) ?: row.shownSender(inDrafts, words)
-    val more = people?.more ?: 0
+    val sender = title ?: people?.names(words.me) ?: row.shownSender(inDrafts, words)
+    val more = if (title == null) people?.more ?: 0 else 0
     val senderSaid = if (more > 0) pluralStringResource(R.plurals.row_more_people, more, sender, more) else sender
     val highlight = RoundedCornerShape(16.dp)
     // Picked while selecting, else the thread shown beside the list.
@@ -191,7 +194,7 @@ fun ThreadRowView(
                 // Centred on the avatar beside it.
                 SelectionCheck(check == true, Modifier.padding(top = (AvatarSize - SelectionCheckSize) / 2))
             }
-            RowFaces(row, sender, people, ownCopies)
+            RowFaces(row, if (title == null) sender else "", people, ownCopies)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     // The sender, the count and the pill take what the time leaves.

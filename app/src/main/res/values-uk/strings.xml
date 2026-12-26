@@ -9,9 +9,6 @@
     <string name="use_another_address">Використати іншу адресу</string>
     <string name="private_by_default">Приватно за замовчуванням. Без реклами, без стеження.</string>
     <string name="inbox">Вхідні</string>
-    <string name="split_primary">Основні</string>
-    <string name="split_updates">Оновлення</string>
-    <string name="split_promotions">Промоакції</string>
     <string name="yesterday">Учора</string>
     <string name="unread">Непрочитані</string>
     <string name="unknown_sender">Невідомий відправник</string>

@@ -67,14 +67,6 @@ class DeviceSettings(
         get() = flag(preferences, ACCOUNT_COLORS, false)
         set(value) = put(preferences, ACCOUNT_COLORS, value)
 
-    /**
-     * The accounts whose inbox categories were chosen here (Settings › an account › Inbox
-     * categories): until then a Gmail account's keep Gmail's names.
-     */
-    var chosenCategories: Set<String>
-        get() = string(CHOSEN_CATEGORIES)?.split('\n')?.filter { it.isNotEmpty() }?.toSet().orEmpty()
-        set(value) = put(preferences, CHOSEN_CATEGORIES, value.takeIf { it.isNotEmpty() }?.joinToString("\n"))
-
     /** Settings › Privacy & Security › Contacts: off until turned on. */
     var contactsOn: Boolean
         get() = flag(preferences, CONTACTS, false)
@@ -170,7 +162,6 @@ class DeviceSettings(
         private const val PLACE_ACCOUNT = "place.account"
         private const val PLACE_SPLIT = "place.split"
         private const val PLACE_ALL_INBOXES = "place.allInboxes"
-        private const val CHOSEN_CATEGORIES = "categories.chosen"
         /** Followed by the account id. */
         private const val LOADED_ONCE = "loadedOnce."
         private const val ATTACHES_KEY = "attachesOwnKey."
@@ -195,7 +186,7 @@ class DeviceSettings(
  * choices, and the addresses of accounts the backup already names.
  *
  * Left out on purpose, as they are not settings but what the app remembers: where the inbox
- * was left (`place.*`, and each Space's, `spacePlace.*`) and which inboxes were listed once (`loadedOnce.*`), and whose categories were chosen here (`categories.chosen`), which only mean
+ * was left (`place.*`, and each Space's, `spacePlace.*`) and which inboxes were listed once (`loadedOnce.*`), which only mean
  * something for this phone's accounts and run; the notifications' cursors, the scheduled
  * returns and whether Ask or Android's prompt was shown; the label folds; the day of the last
  * open counted; and what Snooze remembers from its last use (Only if nobody replies and the

@@ -186,8 +186,8 @@
     <string name="clear">Clear</string>
     <string name="clear_footnote">Your mail stays on the server and downloads again as needed.</string>
     <string name="clear_footnote_contacts">Your mail stays on the server and downloads again as needed. What Nimbra keeps from Contacts is deleted too, and Contacts is turned off.</string>
-    <string name="clear_message">Nimbra deletes its copy of your mail from this phone. Your mail stays on the server and downloads again as needed. Snoozes and reminders, blocked senders, address suggestions, profile pictures and messages waiting to send from this phone are deleted too.</string>
-    <string name="clear_message_contacts">Nimbra deletes its copy of your mail from this phone. Your mail stays on the server and downloads again as needed. Snoozes and reminders, blocked senders, address suggestions, profile pictures and messages waiting to send from this phone are deleted too. What Nimbra keeps from Contacts is deleted too, and Contacts is turned off.</string>
+    <string name="clear_message">Nimbra deletes its copy of your mail from this phone. Your mail stays on the server and downloads again as needed. Blocked senders, address suggestions and profile pictures are deleted too.</string>
+    <string name="clear_message_contacts">Nimbra deletes its copy of your mail from this phone. Your mail stays on the server and downloads again as needed. Blocked senders, address suggestions and profile pictures are deleted too. What Nimbra keeps from Contacts is deleted too, and Contacts is turned off.</string>
     <string name="contacts_header">CONTACTS</string>
     <string name="contacts">Contacts</string>
     <string name="contacts_detail">Suggests addresses, finds people in search and shows their photos, from the contacts on this phone. Nothing is sent anywhere.</string>

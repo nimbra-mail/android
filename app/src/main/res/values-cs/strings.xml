@@ -9,9 +9,6 @@
     <string name="use_another_address">Použít jinou adresu</string>
     <string name="private_by_default">Soukromé už od začátku. Žádné reklamy, žádné sledování.</string>
     <string name="inbox">Doručená pošta</string>
-    <string name="split_primary">Primární</string>
-    <string name="split_updates">Aktualizace</string>
-    <string name="split_promotions">Promo akce</string>
     <string name="yesterday">Včera</string>
     <string name="unread">Nepřečtené</string>
     <string name="unknown_sender">Neznámý odesílatel</string>

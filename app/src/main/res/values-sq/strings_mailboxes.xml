@@ -7,7 +7,6 @@
     <string name="edit_accounts_hint">Rendit llogaritë</string>
     <string name="done">Kryer</string>
     <string name="mailbox_every_account">KUTIA POSTARE · ÇDO LLOGARI</string>
-    <string name="split_inbox_of">KUTIA HYRËSE E NDARË · %1$s</string>
     <string name="mailbox_of">KUTIA POSTARE · %1$s</string>
     <string name="labels_of">ETIKETAT · %1$s</string>
     <string name="folders_of">DOSJET · %1$s</string>
@@ -21,6 +20,7 @@
     <string name="mailbox_starred">Të preferuarat</string>
     <string name="mailbox_important">Të rëndësishme</string>
     <string name="mailbox_snoozed">Të shtyrat</string>
+    <string name="mailbox_scheduled">Të planifikuara</string>
     <string name="mailbox_reminders">Kujtesat</string>
     <string name="mailbox_drafts">Skicat</string>
     <string name="mailbox_sent">Të dërguarat</string>
@@ -40,6 +40,7 @@
     <string name="group_later">MË VONË</string>
     <string name="nothing_in">Asgjë te %1$s</string>
     <string name="empty_snoozed">Shtyni një bisedë për ta lënë mënjanë për më vonë.</string>
+    <string name="empty_scheduled">Mesazhet që i dërgoni më vonë presin këtu deri sa të nisen.</string>
     <string name="empty_reminders">Shtyni një bisedë dhe zgjidhni “Më kujto nëse nuk ka përgjigje” që të njoftoheni kur askush nuk përgjigjet.</string>
     <string name="empty_mailbox">Bisedat do të shfaqen këtu.</string>
     <string name="row_mark_done">Shëno si të kryer</string>

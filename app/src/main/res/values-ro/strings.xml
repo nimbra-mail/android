@@ -9,9 +9,6 @@
     <string name="use_another_address">Folosiți altă adresă</string>
     <string name="private_by_default">Privat în mod implicit. Fără reclame, fără urmărire.</string>
     <string name="inbox">Inbox</string>
-    <string name="split_primary">Principale</string>
-    <string name="split_updates">Noutăți</string>
-    <string name="split_promotions">Promoții</string>
     <string name="yesterday">Ieri</string>
     <string name="unread">Necitit</string>
     <string name="unknown_sender">Expeditor necunoscut</string>

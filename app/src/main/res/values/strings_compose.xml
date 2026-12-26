@@ -81,6 +81,7 @@
     <string name="quit_before_keeping">%1$s was to be sent later, and Nimbra quit before keeping it.</string>
     <string name="it_is_in_drafts">It is in Drafts.</string>
     <string name="it_is_kept_here">It is kept on this phone.</string>
+    <string name="draft_held_offline">You’re offline. Your draft is kept on this phone and saved to Drafts when you’re back.</string>
     <string name="back_online_may_be_sent">Back online. %1$s may already be sent: check Sent.</string>
     <string name="back_online_not_sent">Back online. %1$s could not be sent.</string>
     <plurals name="back_online_sent">
@@ -101,6 +102,24 @@
         <item quantity="other">%d scheduled messages may already be sent: check Sent before sending them again. They are in Drafts.</item>
     </plurals>
     <string name="scheduled_for">Scheduled for %1$s.</string>
+    <!-- Scheduled: a message waiting for its time, in its list and in Compose. %1$s: a time, a subject in quotes, or who it is to -->
+    <string name="scheduled_draft_opened">This message is scheduled for %1$s. Your edits keep that time; Send sends it now.</string>
+    <string name="rescheduled_for">Rescheduled for %1$s.</string>
+    <string name="schedule_cancelled">Schedule cancelled. It is in Drafts.</string>
+    <string name="no_longer_scheduled">It is no longer scheduled.</string>
+    <string name="being_sent_now">It is being sent now.</string>
+    <string name="scheduled_gone">%1$s is no longer in Drafts: check Sent to see if it went out.</string>
+    <string name="not_sent_stays_scheduled">%1$s was not sent. It stays scheduled, and is tried again at its time.</string>
+    <string name="not_scheduled_as_it_is">It is not scheduled as it is now.</string>
+    <string name="schedule_not_cancelled">The schedule could not be cancelled.</string>
+    <string name="schedule_not_saved">The schedule could not be saved.</string>
+    <string name="not_scheduled">%1$s was not scheduled. It is in Drafts.</string>
+    <string name="scheduled_to">To: %1$s</string>
+    <string name="scheduled_to_nobody">To: (no recipients)</string>
+    <string name="scheduled_to_unknown">To: …</string>
+    <string name="send_now">Send now</string>
+    <string name="change_time">Change time</string>
+    <string name="cancel_schedule">Cancel schedule</string>
     <string name="draft_gone">That draft is no longer in Gmail.</string>
     <string name="finish_writing_first">Finish or close what you are writing, then tap Unsubscribe again.</string>
     <string name="a_message">A message</string>

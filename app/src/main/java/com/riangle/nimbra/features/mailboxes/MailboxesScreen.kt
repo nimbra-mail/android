@@ -90,7 +90,8 @@ import com.riangle.nimbra.model.id
 import com.riangle.nimbra.model.labelNames
 import com.riangle.nimbra.model.labels
 import com.riangle.nimbra.model.mailboxes
-import com.riangle.nimbra.model.namesAsGmail
+import com.riangle.nimbra.model.scheduled
+import com.riangle.nimbra.model.scheduledPlace
 import com.riangle.nimbra.model.sharedMailboxes
 import com.riangle.nimbra.model.shownSpace
 
@@ -105,6 +106,8 @@ class MailboxesActions(
     /** An account selected: its mailboxes listed here, and its inbox in the Inbox. */
     val selectAccount: (String) -> Unit,
     val open: (ListingKey) -> Unit,
+    /** Scheduled: an account's, or every one's of the Space (null). */
+    val openScheduled: (accountId: String?) -> Unit,
     val moveAccount: (from: Int, to: Int) -> Unit,
     val setAppearance: (Appearance) -> Unit,
     val addAccount: (() -> Unit)? = null,
@@ -304,7 +307,8 @@ private fun EveryAccountSection(state: AppState, actions: MailboxesActions) {
         val header = if (space != null) stringResource(R.string.mailbox_of, space.name.uppercase()) else stringResource(R.string.mailbox_every_account)
         SectionHeader(header, Modifier.padding(start = 4.dp, top = 10.dp))
         GroupCard {
-            state.everyAccountMailboxes.forEachIndexed { index, mailbox ->
+            val mailboxes = state.everyAccountMailboxes
+            WithScheduled(state, null, mailboxes, actions) { index, mailbox ->
                 MailboxRow(
                     icon = mailbox.icon,
                     title = mailbox.title(),
@@ -317,15 +321,15 @@ private fun EveryAccountSection(state: AppState, actions: MailboxesActions) {
     }
 }
 
-/** The selected account's Split Inbox, mailboxes, and labels (folders on IMAP and Microsoft). */
+/** The selected account's inbox categories, mailboxes, and labels (folders on IMAP and Microsoft). */
 @Composable
 private fun AccountSections(state: AppState, account: Account, actions: MailboxesActions, folds: MutableState<String>, edit: (LabelEdit) -> Unit) {
     val name = account.displayName.uppercase()
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val split = state.mailboxes(account.id, MailboxSection.SPLIT)
         if (split.isNotEmpty()) {
-            SectionHeader(stringResource(if (state.namesAsGmail(account.id)) R.string.split_inbox_of else R.string.inbox_categories_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
-            MailboxCard(state, account, split.map { it.mailbox }, actions)
+            SectionHeader(stringResource(R.string.inbox_categories_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
+            MailboxCard(state, account, split.map { it.mailbox }, actions, hasScheduled = false)
         }
         SectionHeader(stringResource(R.string.mailbox_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
         MailboxCard(state, account, state.mailboxes(account.id, MailboxSection.MAILBOXES).map { it.mailbox }, actions)
@@ -463,18 +467,37 @@ internal fun LabelMenu(label: MailLabel, account: Account, pick: (LabelEdit) -> 
 }
 
 @Composable
-private fun MailboxCard(state: AppState, account: Account, mailboxes: List<Mailbox>, actions: MailboxesActions) {
+private fun MailboxCard(state: AppState, account: Account, mailboxes: List<Mailbox>, actions: MailboxesActions, hasScheduled: Boolean = true) {
     val names = state.labelNames(account.id)
     GroupCard {
-        mailboxes.forEachIndexed { index, mailbox ->
+        val row = @Composable { index: Int, mailbox: Mailbox ->
             MailboxRow(
                 icon = mailbox.icon,
-                title = mailbox.title((mailbox as? Mailbox.Label)?.let { names[it.id] }, state.namesAsGmail(account.id)),
+                title = mailbox.title((mailbox as? Mailbox.Label)?.let { names[it.id] }),
                 onClick = { actions.open(ListingKey(account.id, mailbox)) },
                 count = state.count(mailbox, account.id),
                 divider = index > 0,
             )
         }
+        if (hasScheduled) WithScheduled(state, account.id, mailboxes, actions, row) else mailboxes.forEachIndexed { index, mailbox -> row(index, mailbox) }
+    }
+}
+
+/** The mailboxes' rows with Scheduled in its place, while something waits ([scheduledPlace]). */
+@Composable
+private fun WithScheduled(state: AppState, accountId: String?, mailboxes: List<Mailbox>, actions: MailboxesActions, row: @Composable (Int, Mailbox) -> Unit) {
+    val place = state.scheduledPlace(accountId, mailboxes)
+    for (index in 0..mailboxes.size) {
+        if (index == place) {
+            MailboxRow(
+                icon = NimbraIcon.ClockArrowUp,
+                title = stringResource(R.string.mailbox_scheduled),
+                onClick = { actions.openScheduled(accountId) },
+                count = state.scheduled(accountId).size,
+                divider = index > 0,
+            )
+        }
+        mailboxes.getOrNull(index)?.let { row(index, it) }
     }
 }
 

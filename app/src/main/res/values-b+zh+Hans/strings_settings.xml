@@ -157,8 +157,8 @@
     <string name="clear">清除</string>
     <string name="clear_footnote">你的邮件仍保留在服务器上，需要时会重新下载。</string>
     <string name="clear_footnote_contacts">你的邮件仍保留在服务器上，需要时会重新下载。Nimbra 从通讯录中保存的内容也会被删除，并且会关闭通讯录。</string>
-    <string name="clear_message">Nimbra 会从这台手机上删除你邮件的副本。你的邮件保留在服务器上，需要时会重新下载。延后和提醒、已阻止的发件人、地址建议、头像以及这台手机上等待发送的邮件也会被删除。</string>
-    <string name="clear_message_contacts">Nimbra 会从这台手机上删除你邮件的副本。你的邮件保留在服务器上，需要时会重新下载。延后和提醒、已阻止的发件人、地址建议、头像以及这台手机上等待发送的邮件也会被删除。Nimbra 从通讯录保存的内容也会被删除，并且通讯录会被关闭。</string>
+    <string name="clear_message">Nimbra 会从这台手机上删除你邮件的副本。你的邮件保留在服务器上，需要时会重新下载。已阻止的发件人、地址建议和头像也会被删除。</string>
+    <string name="clear_message_contacts">Nimbra 会从这台手机上删除你邮件的副本。你的邮件保留在服务器上，需要时会重新下载。已阻止的发件人、地址建议和头像也会被删除。Nimbra 从通讯录保存的内容也会被删除，并且通讯录会被关闭。</string>
     <string name="contacts_header">通讯录</string>
     <string name="contacts">通讯录</string>
     <string name="contacts_detail">根据这台手机上的通讯录建议地址、在搜索中查找联系人并显示其照片。不会发送到任何地方。</string>

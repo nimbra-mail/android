@@ -3,6 +3,7 @@ package com.riangle.nimbra.model
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.CategoryStyle
 import com.riangle.nimbra.core.DraftMessage
 import com.riangle.nimbra.core.FolderRole
 import com.riangle.nimbra.core.KeyImportProblem
@@ -455,10 +456,11 @@ class AccountSettingsTest {
         assertEquals(Words.Resource(R.string.shared_mailbox_too_many, listOf("10")), state.sharedMailboxRefusal("one@example.com", "m1") { true })
     }
 
-    // Split Inbox
+    // Inbox categories
 
     @Test fun updatesCountsForumsAndSocialToo() = runTest {
         val (model, _) = started(gmail)
+        model.setCategoryStyle("g1", CategoryStyle.CATEGORIES)
         assertEquals(InboxSplit.gmail, model.state.value.splits("g1"))
         val asked = model.countedLabels("g1")
         assertTrue(asked.containsAll(listOf("CATEGORY_PERSONAL", "CATEGORY_UPDATES", "CATEGORY_FORUMS", "CATEGORY_SOCIAL", "CATEGORY_PROMOTIONS")))

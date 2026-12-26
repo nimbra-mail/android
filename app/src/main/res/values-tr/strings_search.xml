@@ -8,6 +8,7 @@
     <string name="searching_gmail">Gmail’de aranıyor</string>
     <string name="searching">Aranıyor</string>
     <string name="no_results">Sonuç yok</string>
+    <string name="search_failed_in">%1$s içinde arama yapılamadı.</string>
     <string name="nothing_matches">“%1$s” ile eşleşen bir şey yok.</string>
     <string name="search_person_hint">Bu kişiyle yazışılan tüm postalar</string>
     <string name="search_tip_from">Birinden gelen</string>
