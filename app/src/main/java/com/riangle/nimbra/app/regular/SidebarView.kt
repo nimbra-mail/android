@@ -47,6 +47,7 @@ import com.riangle.nimbra.design.labelTint
 import com.riangle.nimbra.design.tint
 import com.riangle.nimbra.features.mailboxes.LabelMenu
 import com.riangle.nimbra.features.mailboxes.icon
+import com.riangle.nimbra.features.mailboxes.spaceSwipes
 import com.riangle.nimbra.features.mailboxes.title
 import com.riangle.nimbra.features.spaces.SpaceSwitcherHost
 import com.riangle.nimbra.model.AppModel
@@ -77,7 +78,7 @@ import com.riangle.nimbra.model.showMailboxes
 import com.riangle.nimbra.model.shownSpace
 import com.riangle.nimbra.model.shownSplit
 import com.riangle.nimbra.model.splits
-import com.riangle.nimbra.model.splits
+import com.riangle.nimbra.model.switchSpaceBy
 
 /**
  * The kit's iPad/Sidebar (iOS: SidebarView): Mailboxes with the button that hides it
@@ -99,6 +100,7 @@ fun SidebarView(
 ) {
     val colors = NimbraTheme.colors
     LaunchedEffect(state.accountId) { state.accountId?.let { model.showMailboxes(it) } }
+    val switchSpaceBy: (Int) -> Unit = remember(model) { { step -> model.switchSpaceBy(step) } }
     LaunchedEffect(state.showsEveryAccount) { if (state.showsEveryAccount) model.showEveryAccountsMailboxes() }
 
     Column(modifier.fillMaxHeight().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -115,7 +117,7 @@ fun SidebarView(
         // The list runs down to Settings' line, and scrolls its last row clear of it.
         // What is selected takes the shown account's colour, as on the Mac.
         CompositionLocalProvider(LocalAccountTint provides if (state.showsEveryAccount) null else state.account?.tint) {
-            LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            LazyColumn(Modifier.weight(1f).spaceSwipes(switchSpaceBy.takeIf { state.spaces.size > 1 }), contentPadding = PaddingValues(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 accounts(model, state, list, onList)
                 if (state.showsEveryAccount) {
                     everyAccount(state, list, onList)

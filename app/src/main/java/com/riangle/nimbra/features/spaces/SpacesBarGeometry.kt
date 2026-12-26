@@ -192,9 +192,15 @@ class SpacesBarGeometry(val width: Float) {
     /** Whether [x] is at the row's far end or past it, on "+": where a slide from the button starts. */
     fun isAtEnd(x: Float): Boolean = x - spaces(1f).start > view - EdgeZone
 
-    private companion object {
-        const val EdgeZone = 34f
-        const val EdgeRate = 26f
+    companion object {
+        private const val EdgeZone = 34f
+        private const val EdgeRate = 26f
+
+        /** Where the open row starts, after the folded tabs. */
+        val rowStart = SpacesBarMeasures.height + SpacesBarMeasures.gap
+
+        /** For an open row [width] wide with no tabs beside it (the sidebar's): a point in it is [rowStart] further along. */
+        fun ofRow(width: Float) = SpacesBarGeometry(width + rowStart)
     }
 }
 

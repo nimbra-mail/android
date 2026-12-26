@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -74,6 +75,7 @@ import com.riangle.nimbra.design.glass
 import com.riangle.nimbra.features.spaces.SpaceEditing
 import com.riangle.nimbra.features.spaces.SpaceEditingHost
 import com.riangle.nimbra.features.spaces.SpaceSwitcherHeight
+import com.riangle.nimbra.features.spaces.SpacesBarMeasures
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.accountsIn
@@ -182,16 +184,18 @@ private fun NoSpaces(onNew: () -> Unit) {
                 Modifier
                     .fillMaxWidth()
                     .height(SpaceSwitcherHeight)
-                    .glass(RoundedCornerShape(22.dp))
-                    .padding(horizontal = 8.dp)
+                    .glass(CircleShape)
+                    .padding(horizontal = SpacesBarMeasures.inset.dp)
                     .semantics(mergeDescendants = true) {},
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(SpacesBarMeasures.itemGap.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 SpaceItem("briefcase", stringResource(R.string.spaces_sample_work), "#4a86e8", isActive = true)
                 SpaceItem("house", stringResource(R.string.spaces_home), null, isActive = false, dot = true)
                 Spacer(Modifier.weight(1f))
-                Icon(NimbraIcon.Plus, size = 18.dp, tint = colors.textSecondary)
+                Box(Modifier.width(SpacesBarMeasures.item.dp), contentAlignment = Alignment.Center) {
+                    Icon(NimbraIcon.Plus, size = SpacesBarMeasures.glyph.dp, tint = colors.textSecondary)
+                }
             }
         }
     }
