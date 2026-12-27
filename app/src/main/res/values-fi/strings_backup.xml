@@ -22,6 +22,14 @@
     <string name="backup_missing_one_footnote">%1$s ei ole tässä puhelimessa: lisää se ja tuo sitten uudelleen palauttaaksesi sen allekirjoitukset.</string>
     <string name="backup_missing_many_footnote">%1$s eivät ole tässä puhelimessa: lisää ne ja tuo sitten uudelleen palauttaaksesi niiden allekirjoitukset.</string>
     <string name="backup_replace">Korvaa</string>
+    <plurals name="backup_replace_templates">
+        <item quantity="one">Se lisää %1$d mallipohjan omiesi rinnalle.</item>
+        <item quantity="other">Se lisää %1$d mallipohjaa omiesi rinnalle.</item>
+    </plurals>
+    <plurals name="backup_templates_skipped">
+        <item quantity="one">%1$d mallipohjaa ei voitu lisätä.</item>
+        <item quantity="other">%1$d mallipohjaa ei voitu lisätä.</item>
+    </plurals>
     <plurals name="backup_replace_spaces">
         <item quantity="one">Sen %1$d tilaa korvaavat omasi.</item>
         <item quantity="other">Sen %1$d tilaa korvaavat omasi.</item>

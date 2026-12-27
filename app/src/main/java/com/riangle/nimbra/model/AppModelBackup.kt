@@ -181,8 +181,13 @@ internal fun readBackupFile(open: () -> InputStream): ByteArray {
     return bytes
 }
 
+/** What an import does to the templates here, before it is done: they stay, and the file's others are added. */
+fun addedTemplatesSentence(review: BackupReview): List<Words> = buildList {
+    if (review.templates > 0u) add(Words.Number(R.plurals.backup_replace_templates, review.templates.toInt()))
+}
+
 /**
- * What Settings › Backup says after importing, as on the Mac: one sentence or two, each words
+ * What Settings › Backup says after importing, as on the Mac: up to three sentences, each words
  * to show, the addresses in them [listed] as a sentence lists them ("a, b and c").
  */
 fun importedSentence(name: String, review: BackupReview, listed: (List<String>) -> String): List<Words> {
@@ -193,5 +198,6 @@ fun importedSentence(name: String, review: BackupReview, listed: (List<String>) 
         else -> Words.Resource(R.string.backup_imported_add_many, listOf(name, listed(review.missing)))
     }
     if (review.added.isNotEmpty()) sentence += Words.Resource(R.string.backup_sign_in_to, listOf(listed(review.added)))
+    if (review.templatesLeftOut > 0u) sentence += Words.Number(R.plurals.backup_templates_skipped, review.templatesLeftOut.toInt())
     return sentence
 }

@@ -22,6 +22,14 @@
     <string name="backup_missing_one_footnote">%1$s er ikke på denne telefon: tilføj den, og importér igen for at få dens signaturer tilbage.</string>
     <string name="backup_missing_many_footnote">%1$s er ikke på denne telefon: tilføj dem, og importér igen for at få deres signaturer tilbage.</string>
     <string name="backup_replace">Erstat</string>
+    <plurals name="backup_replace_templates">
+        <item quantity="one">Den føjer %1$d skabelon til dine.</item>
+        <item quantity="other">Den føjer %1$d skabeloner til dine.</item>
+    </plurals>
+    <plurals name="backup_templates_skipped">
+        <item quantity="one">%1$d skabelon kunne ikke tilføjes.</item>
+        <item quantity="other">%1$d skabeloner kunne ikke tilføjes.</item>
+    </plurals>
     <plurals name="backup_replace_spaces">
         <item quantity="one">Dens %1$d områder erstatter dine.</item>
         <item quantity="other">Dens %1$d områder erstatter dine.</item>

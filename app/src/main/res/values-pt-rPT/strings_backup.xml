@@ -22,6 +22,16 @@
     <string name="backup_missing_one_footnote">%1$s não está neste telemóvel: adicione-o e volte a importar para recuperar as respetivas assinaturas.</string>
     <string name="backup_missing_many_footnote">%1$s não estão neste telemóvel: adicione-os e volte a importar para recuperar as respetivas assinaturas.</string>
     <string name="backup_replace">Substituir</string>
+    <plurals name="backup_replace_templates">
+        <item quantity="one">Adiciona %1$d modelo aos seus.</item>
+        <item quantity="many">Adiciona %1$d modelos aos seus.</item>
+        <item quantity="other">Adiciona %1$d modelos aos seus.</item>
+    </plurals>
+    <plurals name="backup_templates_skipped">
+        <item quantity="one">Não foi possível adicionar %1$d modelo.</item>
+        <item quantity="many">Não foi possível adicionar %1$d modelos.</item>
+        <item quantity="other">Não foi possível adicionar %1$d modelos.</item>
+    </plurals>
     <plurals name="backup_replace_spaces">
         <item quantity="one">Os %1$d espaços do ficheiro substituem os seus.</item>
         <item quantity="many">Os %1$d espaços do ficheiro substituem os seus.</item>

@@ -22,6 +22,16 @@
     <string name="backup_missing_one_footnote">%1$s no está en este teléfono: añádela y vuelve a importar para recuperar sus firmas.</string>
     <string name="backup_missing_many_footnote">%1$s no están en este teléfono: añádelas y vuelve a importar para recuperar sus firmas.</string>
     <string name="backup_replace">Reemplazar</string>
+    <plurals name="backup_replace_templates">
+        <item quantity="one">Añade %1$d plantilla a las tuyas.</item>
+        <item quantity="many">Añade %1$d plantillas a las tuyas.</item>
+        <item quantity="other">Añade %1$d plantillas a las tuyas.</item>
+    </plurals>
+    <plurals name="backup_templates_skipped">
+        <item quantity="one">No se ha podido añadir %1$d plantilla.</item>
+        <item quantity="many">No se han podido añadir %1$d plantillas.</item>
+        <item quantity="other">No se han podido añadir %1$d plantillas.</item>
+    </plurals>
     <plurals name="backup_replace_spaces">
         <item quantity="one">Sus %1$d espacios sustituyen a los tuyos.</item>
         <item quantity="many">Sus %1$d espacios sustituyen a los tuyos.</item>

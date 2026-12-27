@@ -619,7 +619,13 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
             onSave = {
                 model.forgetDeletedTemplate()
                 said = null
-                if (composer.isWritten) isSavingTemplate = true else said = ComposeSaid.NothingWritten
+                if (composer.isWritten) {
+                    isSavingTemplate = true
+                } else {
+                    // The search covers the composer: closed, so what is said shows.
+                    panel.shorten()
+                    said = ComposeSaid.NothingWritten
+                }
             },
             onRename = { renaming = it },
         )

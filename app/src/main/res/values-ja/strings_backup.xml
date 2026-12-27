@@ -22,6 +22,12 @@
     <string name="backup_missing_one_footnote">%1$sはこのスマートフォンにありません。署名を復元するには、追加してからもう一度読み込んでください。</string>
     <string name="backup_missing_many_footnote">%1$sはこのスマートフォンにありません。署名を復元するには、追加してからもう一度読み込んでください。</string>
     <string name="backup_replace">置き換える</string>
+    <plurals name="backup_replace_templates">
+        <item quantity="other">今のテンプレートに%1$d個のテンプレートが追加されます。</item>
+    </plurals>
+    <plurals name="backup_templates_skipped">
+        <item quantity="other">%1$d個のテンプレートを追加できませんでした。</item>
+    </plurals>
     <plurals name="backup_replace_spaces">
         <item quantity="other">ファイルの%1$d個のスペースが、今のスペースに置き換わります。</item>
     </plurals>

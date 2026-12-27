@@ -22,6 +22,16 @@
     <string name="backup_missing_one_footnote">%1$s n’est pas sur ce téléphone : ajoutez cette adresse, puis importez de nouveau pour récupérer ses signatures.</string>
     <string name="backup_missing_many_footnote">%1$s ne sont pas sur ce téléphone : ajoutez-les, puis importez de nouveau pour récupérer leurs signatures.</string>
     <string name="backup_replace">Remplacer</string>
+    <plurals name="backup_replace_templates">
+        <item quantity="one">Il ajoute %1$d modèle aux vôtres.</item>
+        <item quantity="many">Il ajoute %1$d modèles aux vôtres.</item>
+        <item quantity="other">Il ajoute %1$d modèles aux vôtres.</item>
+    </plurals>
+    <plurals name="backup_templates_skipped">
+        <item quantity="one">%1$d modèle n’a pas pu être ajouté.</item>
+        <item quantity="many">%1$d modèles n’ont pas pu être ajoutés.</item>
+        <item quantity="other">%1$d modèles n’ont pas pu être ajoutés.</item>
+    </plurals>
     <plurals name="backup_replace_spaces">
         <item quantity="one">Ses %1$d espaces remplacent les vôtres.</item>
         <item quantity="many">Ses %1$d espaces remplacent les vôtres.</item>

@@ -22,6 +22,16 @@
     <string name="backup_missing_one_footnote">%1$s nu este pe acest telefon: adăugați-o, apoi importați din nou pentru a recupera semnăturile sale.</string>
     <string name="backup_missing_many_footnote">%1$s nu sunt pe acest telefon: adăugați-le, apoi importați din nou pentru a recupera semnăturile lor.</string>
     <string name="backup_replace">Înlocuiește</string>
+    <plurals name="backup_replace_templates">
+        <item quantity="one">Adaugă %1$d șablon la ale dvs.</item>
+        <item quantity="few">Adaugă %1$d șabloane la ale dvs.</item>
+        <item quantity="other">Adaugă %1$d de șabloane la ale dvs.</item>
+    </plurals>
+    <plurals name="backup_templates_skipped">
+        <item quantity="one">%1$d șablon nu a putut fi adăugat.</item>
+        <item quantity="few">%1$d șabloane nu au putut fi adăugate.</item>
+        <item quantity="other">%1$d de șabloane nu au putut fi adăugate.</item>
+    </plurals>
     <plurals name="backup_replace_spaces">
         <item quantity="one">Cele %1$d spații ale sale le înlocuiesc pe ale dvs.</item>
         <item quantity="few">Cele %1$d spații ale sale le înlocuiesc pe ale dvs.</item>

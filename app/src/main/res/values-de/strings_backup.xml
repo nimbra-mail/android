@@ -22,6 +22,14 @@
     <string name="backup_missing_one_footnote">%1$s ist nicht auf diesem Smartphone: Füge die Adresse hinzu und importiere dann erneut, um ihre Signaturen zurückzuholen.</string>
     <string name="backup_missing_many_footnote">%1$s sind nicht auf diesem Smartphone: Füge sie hinzu und importiere dann erneut, um ihre Signaturen zurückzuholen.</string>
     <string name="backup_replace">Ersetzen</string>
+    <plurals name="backup_replace_templates">
+        <item quantity="one">%1$d Vorlage kommt zu deinen hinzu.</item>
+        <item quantity="other">%1$d Vorlagen kommen zu deinen hinzu.</item>
+    </plurals>
+    <plurals name="backup_templates_skipped">
+        <item quantity="one">%1$d Vorlage konnte nicht hinzugefügt werden.</item>
+        <item quantity="other">%1$d Vorlagen konnten nicht hinzugefügt werden.</item>
+    </plurals>
     <plurals name="backup_replace_spaces">
         <item quantity="one">Seine %1$d Bereiche ersetzen deine.</item>
         <item quantity="other">Seine %1$d Bereiche ersetzen deine.</item>

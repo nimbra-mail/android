@@ -28,6 +28,9 @@ sealed interface Words {
     /** A plural whose argument is a list, joined as in [Listing], and its count how many it has. */
     data class Counted(@param:PluralsRes val id: Int, val list: List<String>) : Words
 
+    /** A plural whose argument is how many. */
+    data class Number(@param:PluralsRes val id: Int, val count: Int) : Words
+
     /** A string resource whose argument is other words ("The draft isn't saved: …"). */
     data class Because(@param:StringRes val id: Int, val why: Words) : Words
 
@@ -39,6 +42,7 @@ sealed interface Words {
         is Resource -> resources.getString(id, *args.toTypedArray())
         is Verbatim -> text
         is Counted -> resources.getQuantityString(id, list.size, joined(list, resources.configuration.locales[0]))
+        is Number -> resources.getQuantityString(id, count, count)
         is At -> resources.getString(id, time(atMs))
         is Because -> resources.getString(id, why.resolve(resources))
         is Listing -> resources.getString(id, *(args + joined(list, resources.configuration.locales[0])).toTypedArray())

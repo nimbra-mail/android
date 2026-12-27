@@ -22,6 +22,14 @@
     <string name="backup_missing_one_footnote">%1$s staat niet op deze telefoon: voeg het toe en importeer opnieuw om de handtekeningen ervan terug te halen.</string>
     <string name="backup_missing_many_footnote">%1$s staan niet op deze telefoon: voeg ze toe en importeer opnieuw om hun handtekeningen terug te halen.</string>
     <string name="backup_replace">Vervang</string>
+    <plurals name="backup_replace_templates">
+        <item quantity="one">Het voegt %1$d sjabloon toe aan de jouwe.</item>
+        <item quantity="other">Het voegt %1$d sjablonen toe aan de jouwe.</item>
+    </plurals>
+    <plurals name="backup_templates_skipped">
+        <item quantity="one">%1$d sjabloon kon niet worden toegevoegd.</item>
+        <item quantity="other">%1$d sjablonen konden niet worden toegevoegd.</item>
+    </plurals>
     <plurals name="backup_replace_spaces">
         <item quantity="one">De %1$d ruimtes erin vervangen de jouwe.</item>
         <item quantity="other">De %1$d ruimtes erin vervangen de jouwe.</item>

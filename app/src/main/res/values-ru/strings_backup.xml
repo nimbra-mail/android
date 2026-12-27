@@ -22,6 +22,18 @@
     <string name="backup_missing_one_footnote">%1$s нет на этом телефоне: добавьте его, затем импортируйте снова, чтобы вернуть его подписи.</string>
     <string name="backup_missing_many_footnote">%1$s нет на этом телефоне: добавьте их, затем импортируйте снова, чтобы вернуть их подписи.</string>
     <string name="backup_replace">Заменить</string>
+    <plurals name="backup_replace_templates">
+        <item quantity="one">К вашим добавится %1$d шаблон.</item>
+        <item quantity="few">К вашим добавятся %1$d шаблона.</item>
+        <item quantity="many">К вашим добавятся %1$d шаблонов.</item>
+        <item quantity="other">К вашим добавятся %1$d шаблонов.</item>
+    </plurals>
+    <plurals name="backup_templates_skipped">
+        <item quantity="one">Не удалось добавить %1$d шаблон.</item>
+        <item quantity="few">Не удалось добавить %1$d шаблона.</item>
+        <item quantity="many">Не удалось добавить %1$d шаблонов.</item>
+        <item quantity="other">Не удалось добавить %1$d шаблонов.</item>
+    </plurals>
     <plurals name="backup_replace_spaces">
         <item quantity="one">Его %1$d пространство заменит ваши.</item>
         <item quantity="few">Его %1$d пространства заменят ваши.</item>

@@ -67,7 +67,11 @@ import kotlinx.coroutines.launch
 fun SaveTemplateSheet(model: AppModel, composer: Composer, onSaved: (String) -> Unit, onDone: () -> Unit) {
     val untitled = stringResource(R.string.template_untitled)
     val start = remember { composer.subject.trim().ifEmpty { TemplateText.firstLine(composer.written) }.take(TemplateText.NAME_LENGTH) }
-    var exists by remember { mutableStateOf(false) }
+    var name by remember { mutableStateOf(start) }
+    // The name another template is known to have. Any other name typed since is not to replace one.
+    var taken by remember { mutableStateOf<String?>(null) }
+    val exists = taken == name
+    LaunchedEffect(name) { taken = name.takeIf { model.templateNamed(it.ifBlank { untitled }) != null } }
     var refused by remember { mutableStateOf<Words?>(null) }
     NameSheet(
         title = stringResource(R.string.template_save_title),
@@ -79,18 +83,18 @@ fun SaveTemplateSheet(model: AppModel, composer: Composer, onSaved: (String) -> 
             else -> Note.Hint
         },
         button = stringResource(if (exists) R.string.template_replace else R.string.template_save),
-        onName = { name ->
+        onName = {
+            name = it
             refused = null
-            exists = model.templateNamed(name.ifBlank { untitled }) != null
         },
-        onSave = { name, close ->
-            model.saveTemplate(composer, name, untitled, replacing = exists) { saving ->
+        onSave = { typed, close ->
+            model.saveTemplate(composer, typed, untitled, replacing = taken == typed) { saving ->
                 when (saving) {
                     is TemplateSaving.Saved -> {
                         onSaved(saving.name)
                         close()
                     }
-                    TemplateSaving.NameExists -> exists = true
+                    TemplateSaving.NameExists -> taken = typed
                     is TemplateSaving.Refused -> refused = saving.why
                 }
             }
@@ -123,7 +127,7 @@ private sealed interface Note {
     data class Refused(val why: Words) : Note
 }
 
-/** The sheet: [start] in the field, all of it selected; [onName] as it is typed. */
+/** The sheet: [start] in the field, all of it selected; [onName] as another is typed. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun NameSheet(
@@ -132,7 +136,7 @@ private fun NameSheet(
     start: String,
     note: Note?,
     button: String,
-    onName: suspend (String) -> Unit,
+    onName: (String) -> Unit,
     onSave: (String, close: () -> Unit) -> Unit,
     onDone: () -> Unit,
 ) {
@@ -144,7 +148,6 @@ private fun NameSheet(
     val close: () -> Unit = { scope.launch { sheet.hide() }.invokeOnCompletion { onDone() } }
     val save = { onSave(field.text, close) }
     LaunchedEffect(Unit) { focus.requestFocus() }
-    LaunchedEffect(field.text) { onName(field.text) }
 
     ModalBottomSheet(
         onDismissRequest = onDone,
@@ -160,7 +163,15 @@ private fun NameSheet(
                 if (detail != null) {
                     Text(detail, style = NimbraTextStyle.Subhead.style, color = colors.textSecondary, modifier = Modifier.padding(bottom = 14.dp))
                 }
-                NameField(field, { field = it }, focus, save)
+                NameField(
+                    field,
+                    {
+                        if (it.text != field.text) onName(it.text)
+                        field = it
+                    },
+                    focus,
+                    save,
+                )
                 Text(
                     when (note) {
                         Note.Hint -> stringResource(R.string.template_replace_how)

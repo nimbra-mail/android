@@ -23,6 +23,16 @@
     <string name="backup_missing_one_footnote">%1$s is not on this phone: add it, then import again to bring back its signatures.</string>
     <string name="backup_missing_many_footnote">%1$s are not on this phone: add them, then import again to bring back their signatures.</string>
     <string name="backup_replace">Replace</string>
+    <!-- Follows the review's summary, when the file has templates this phone does not: they are added, and the ones here stay. -->
+    <plurals name="backup_replace_templates">
+        <item quantity="one">It adds %1$d template to yours.</item>
+        <item quantity="other">It adds %1$d templates to yours.</item>
+    </plurals>
+    <!-- Follows the sentences after importing: templates that were not valid, or too many or too large to keep. -->
+    <plurals name="backup_templates_skipped">
+        <item quantity="one">%1$d template could not be added.</item>
+        <item quantity="other">%1$d templates could not be added.</item>
+    </plurals>
     <!-- After the review's summary, when the file brings Spaces. %1$d is how many (always 2 or more). -->
     <plurals name="backup_replace_spaces">
         <item quantity="one">Its %1$d Spaces replace yours.</item>

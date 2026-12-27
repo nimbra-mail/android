@@ -57,7 +57,8 @@ fun FormattingBar(
         modifier.padding(bottom = 8.dp).glass(CircleShape).padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(1.dp),
     ) {
-        Box {
+        // Each its width, or an equal share of a window too narrow for them all.
+        Box(Modifier.weight(1f, fill = false)) {
             Tool(NimbraIcon.Clip, stringResource(R.string.attach), isOn = hasAttachments, selectable = false, width = TOOL_WIDTH) { attaching = true }
             DropdownMenu(expanded = attaching, onDismissRequest = { attaching = false }) {
                 MenuItem(stringResource(R.string.photos), NimbraIcon.Image) {
@@ -70,25 +71,33 @@ fun FormattingBar(
                 }
             }
         }
-        Tool(NimbraIcon.FileText, stringResource(R.string.template_title), showsTemplates, width = TOOL_WIDTH, onClick = templates)
-        Tool(NimbraIcon.Bold, stringResource(R.string.bold), editor.isBold, width = TOOL_WIDTH) { editor.exec("bold") }
-        Tool(NimbraIcon.Italic, stringResource(R.string.italic), editor.isItalic, width = TOOL_WIDTH) { editor.exec("italic") }
-        Tool(NimbraIcon.Underline, stringResource(R.string.underline), editor.isUnderlined, width = TOOL_WIDTH) { editor.exec("underline") }
-        Tool(NimbraIcon.Bullets, stringResource(R.string.bulleted_list), editor.isBulleted, width = TOOL_WIDTH) { editor.exec("insertUnorderedList") }
-        Tool(NimbraIcon.Link, stringResource(R.string.link), editor.link != null, width = TOOL_WIDTH, onClick = link)
-        Tool(NimbraIcon.Clock, stringResource(R.string.send_later), isSchedulingLater, width = TOOL_WIDTH, onClick = sendLater)
+        Tool(NimbraIcon.FileText, stringResource(R.string.template_title), showsTemplates, Modifier.weight(1f, fill = false), width = TOOL_WIDTH, onClick = templates)
+        Tool(NimbraIcon.Bold, stringResource(R.string.bold), editor.isBold, Modifier.weight(1f, fill = false), width = TOOL_WIDTH) { editor.exec("bold") }
+        Tool(NimbraIcon.Italic, stringResource(R.string.italic), editor.isItalic, Modifier.weight(1f, fill = false), width = TOOL_WIDTH) { editor.exec("italic") }
+        Tool(NimbraIcon.Underline, stringResource(R.string.underline), editor.isUnderlined, Modifier.weight(1f, fill = false), width = TOOL_WIDTH) { editor.exec("underline") }
+        Tool(NimbraIcon.Bullets, stringResource(R.string.bulleted_list), editor.isBulleted, Modifier.weight(1f, fill = false), width = TOOL_WIDTH) { editor.exec("insertUnorderedList") }
+        Tool(NimbraIcon.Link, stringResource(R.string.link), editor.link != null, Modifier.weight(1f, fill = false), width = TOOL_WIDTH, onClick = link)
+        Tool(NimbraIcon.Clock, stringResource(R.string.send_later), isSchedulingLater, Modifier.weight(1f, fill = false), width = TOOL_WIDTH, onClick = sendLater)
     }
 }
 
-/** The eight of them fit a narrow phone. */
+/** The eight of them fit a phone 360 dp wide; they are narrower on less. */
 private val TOOL_WIDTH = 42.dp
 
 /** One of the bar's tools: its glyph, lit on the selected fill while [isOn] (the signature editor's bar too). */
 @Composable
-internal fun Tool(icon: NimbraIcon, label: String, isOn: Boolean, selectable: Boolean = true, width: Dp = 46.dp, onClick: () -> Unit) {
+internal fun Tool(
+    icon: NimbraIcon,
+    label: String,
+    isOn: Boolean,
+    modifier: Modifier = Modifier,
+    selectable: Boolean = true,
+    width: Dp = 46.dp,
+    onClick: () -> Unit,
+) {
     val colors = NimbraTheme.colors
     Box(
-        Modifier
+        modifier
             .size(width = width, height = 44.dp)
             .clip(CircleShape)
             .background(if (isOn) colors.surfaceSelected else Color.Transparent, CircleShape)

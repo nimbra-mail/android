@@ -79,6 +79,25 @@ class TemplatesTest {
         assertEquals(listOf("Meeting notes"), model.names)
     }
 
+    @Test fun theReviewSaysTheTemplatesABackupAdds() {
+        val review = BackupReview(listOf(gmail.email), emptyList(), emptyList())
+        assertEquals(emptyList<Words>(), addedTemplatesSentence(review))
+        assertEquals(emptyList<Words>(), addedTemplatesSentence(review.copy(templatesLeftOut = 2u)))
+        assertEquals(listOf(Words.Number(R.plurals.backup_replace_templates, 3)), addedTemplatesSentence(review.copy(templates = 3u)))
+    }
+
+    @Test fun theSentenceAfterImportingSaysTheTemplatesLeftOut() {
+        val name = "Nimbra Settings.json"
+        val review = BackupReview(listOf(gmail.email), listOf("b@x.com"), emptyList(), templates = 3u)
+        val listed: (List<String>) -> String = { it.joinToString(" and ") }
+        val imported = listOf(Words.Resource(R.string.backup_imported, listOf(name)), Words.Resource(R.string.backup_sign_in_to, listOf("b@x.com")))
+        assertEquals(imported, importedSentence(name, review, listed))
+        assertEquals(
+            imported + Words.Number(R.plurals.backup_templates_skipped, 2),
+            importedSentence(name, review.copy(templatesLeftOut = 2u), listed),
+        )
+    }
+
     @Test fun aReadOvertakenByAChangeKeepsNothing() = runTest {
         val engine = engine()
         val model = started(engine, this)
