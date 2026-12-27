@@ -13,6 +13,8 @@ class GatekeeperEngine(val base: FakeEngine) : MailEngine by base {
     val calls = mutableListOf<String>()
     var waiting = listOf<ThreadRow>()
     val on = mutableMapOf<String, Boolean>()
+    /** The accounts whose inbox was filtered, in order. */
+    val swept = mutableListOf<String>()
     /** Someone else a look through the inboxes finds. */
     var found = listOf<ThreadRow>()
     private val failing = mutableMapOf<String, NimbraException>()
@@ -67,6 +69,11 @@ class GatekeeperEngine(val base: FakeEngine) : MailEngine by base {
     override fun blockWaitingSender(accountId: String, address: String) {
         called("blockWaitingSender", accountId, address)
         answer(accountId, address)
+    }
+
+    override fun sweepFilters(accountId: String): UInt {
+        swept += accountId
+        return 0u
     }
 
     override fun undoSenderAnswer(accountId: String, address: String) {

@@ -194,7 +194,12 @@ private suspend fun AppModel.give(answer: Answered, settle: () -> Unit) {
         loadBlocked(account)
     }
     offerUndo(answer)
-    recount(answer.sender.accountId, relists = answer.accept)
+    recount(account, relists = answer.accept)
+    if (answer.accept) {
+        // The account's filters left their mail alone while it waited. Network.
+        filtersSwept -= account
+        sweepFilters()
+    }
 }
 
 private fun AppModel.offerUndo(answer: Answered) {

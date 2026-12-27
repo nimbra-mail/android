@@ -94,6 +94,28 @@ class GatekeeperTest {
         assertEquals(listOf("n1"), model.waits)
     }
 
+    @Test fun mailLetInIsFiltered() = runTest {
+        val engine = engine(from("nora", "n1"), from("hotel", "h1"))
+        val model = started(engine, this)
+        engine.swept.clear()
+        model.answerSender(ThreadKey("i1", "n1"), accept = false)
+        assertTrue(engine.swept.isEmpty())
+        model.answerSender(ThreadKey("i1", "h1"), accept = true)
+        assertEquals(listOf("i1"), engine.swept)
+    }
+
+    @Test fun aRefusedBlockOrDeleteFromTheMenuLeavesItWaiting() = runTest {
+        val engine = engine(from("nora", "n1"))
+        val model = started(engine, this)
+        val key = ThreadKey("i1", "n1")
+        engine.base.fail("blockSender", NimbraException.Failed("No."))
+        model.blockSender(key)
+        assertEquals(listOf("n1"), model.waits)
+        engine.base.fail("delete", NimbraException.Failed("No."))
+        assertEquals(DeleteOutcome.Failed, model.deleteForever(key))
+        assertEquals(listOf("n1"), model.waits)
+    }
+
     @Test fun aRefusedBlockBringsThemBackAndSaysWhy() = runTest {
         val engine = engine(from("nora", "n1"), from("hotel", "h1", seconds = 1_700_000_000))
         val model = started(engine, this)

@@ -71,6 +71,8 @@ suspend fun AppModel.blockSender(key: ThreadKey) {
     if (engine(key.accountId, report = true) { it.blockSender(key.accountId, person.address, key.threadId, from) } == null) {
         putBack(before)
         forgetLeft(key)
+        // Its row in Gatekeeper too.
+        loadWaiting()
         return
     }
     reached(key.accountId)
