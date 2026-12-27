@@ -103,6 +103,12 @@ class LargeScreensTest {
         assertNull(nextSelection(emptyList(), emptyList(), null))
     }
 
+    @Test fun aNotifiedThreadStaysAsItsListReplacesGatekeeper() {
+        // The Inbox has shown nothing yet, and may not list it (another account's, a link's).
+        assertEquals(key("y"), nextSelection(emptyList(), listOf(key("a"), key("y")), key("y")))
+        assertEquals(key("y"), nextSelection(emptyList(), listOf(key("a")), key("y")))
+    }
+
     @Test fun neighboursAreTheThreadsAboveAndBelow() {
         val keys = listOf(key("a"), key("b"), key("c"))
         assertEquals(null to key("b"), neighbours(keys, key("a")))

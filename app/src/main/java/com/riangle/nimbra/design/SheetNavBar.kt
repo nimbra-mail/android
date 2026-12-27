@@ -26,10 +26,11 @@ enum class SheetLeading(val icon: NimbraIcon) {
 
 /**
  * The kit's Nav Bar for a sheet: a glass button on the leading side (back or close), the
- * title centered in Headline, and room on the trailing side so it stays centered.
+ * title centered in Headline ([subtitle] under it, the account say), and room on the trailing
+ * side so it stays centered.
  */
 @Composable
-fun SheetNavBar(title: String, leading: SheetLeading, onLeading: () -> Unit, modifier: Modifier = Modifier) {
+fun SheetNavBar(title: String, leading: SheetLeading, onLeading: () -> Unit, modifier: Modifier = Modifier, subtitle: String? = null) {
     Row(
         modifier = modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -37,7 +38,7 @@ fun SheetNavBar(title: String, leading: SheetLeading, onLeading: () -> Unit, mod
     ) {
         val label = stringResource(if (leading == SheetLeading.Back) R.string.back else R.string.close)
         GlassIconButton(leading.icon, label, onLeading)
-        Text(
+        if (subtitle != null) NavTitle(title, Modifier.weight(1f), subtitle) else Text(
             title,
             style = NimbraTextStyle.Headline.style,
             color = NimbraTheme.colors.textPrimary,

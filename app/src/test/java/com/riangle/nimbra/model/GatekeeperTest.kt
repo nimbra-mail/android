@@ -94,6 +94,28 @@ class GatekeeperTest {
         assertEquals(listOf("n1"), model.waits)
     }
 
+    @Test fun mailLetInIsFiltered() = runTest {
+        val engine = engine(from("nora", "n1"), from("hotel", "h1"))
+        val model = started(engine, this)
+        engine.swept.clear()
+        model.answerSender(ThreadKey("i1", "n1"), accept = false)
+        assertTrue(engine.swept.isEmpty())
+        model.answerSender(ThreadKey("i1", "h1"), accept = true)
+        assertEquals(listOf("i1"), engine.swept)
+    }
+
+    @Test fun aRefusedBlockOrDeleteFromTheMenuLeavesItWaiting() = runTest {
+        val engine = engine(from("nora", "n1"))
+        val model = started(engine, this)
+        val key = ThreadKey("i1", "n1")
+        engine.base.fail("blockSender", NimbraException.Failed("No."))
+        model.blockSender(key)
+        assertEquals(listOf("n1"), model.waits)
+        engine.base.fail("delete", NimbraException.Failed("No."))
+        assertEquals(DeleteOutcome.Failed, model.deleteForever(key))
+        assertEquals(listOf("n1"), model.waits)
+    }
+
     @Test fun aRefusedBlockBringsThemBackAndSaysWhy() = runTest {
         val engine = engine(from("nora", "n1"), from("hotel", "h1", seconds = 1_700_000_000))
         val model = started(engine, this)
@@ -193,6 +215,44 @@ class GatekeeperTest {
         assertTrue(engine.calls.isEmpty())
     }
 
+    @Test fun movingAWaitingMailToALabelTakesItOutOfTheInbox() = runTest {
+        val engine = engine(from("nora", "n1"), from("hotel", "h1"))
+        val model = started(engine, this)
+        val key = ThreadKey("i1", "n1")
+        assertEquals(Mailbox.Inbox, model.state.value.source(key))
+        model.move(key, MailLabel("L1", "Travel", 0))
+        assertEquals(listOf("moveToLabel n1 L1 inbox"), engine.calls)
+        assertEquals(listOf("h1"), model.waits)
+        assertEquals(Toast.What.MovedToLabel("Travel"), model.state.value.toast?.what)
+        // Read again, it does not come back.
+        model.loadWaiting()
+        assertEquals(listOf("h1"), model.waits)
+    }
+
+    @Test fun aRefusedMoveLeavesItWaitingAsItWas() = runTest {
+        val engine = engine(from("nora", "n1"))
+        val model = started(engine, this)
+        val key = ThreadKey("i1", "n1")
+        engine.fail("moveToLabel", NimbraException.Failed("No."))
+        model.move(key, MailLabel("L1", "Travel", 0))
+        assertEquals(listOf("n1"), model.waits)
+        assertFalse("L1" in model.state.value.waitingRow(key)!!.labels)
+        assertNull(model.state.value.toast)
+    }
+
+    @Test fun aSnoozedMailLeavesAndARefusedSnoozeBringsItBack() = runTest {
+        val engine = engine(from("nora", "n1"))
+        val model = started(engine, this)
+        val key = ThreadKey("i1", "n1")
+        engine.base.fail("snooze", NimbraException.Failed("No."))
+        assertNull(model.snooze(key, 1_900_000_000_000))
+        assertEquals(listOf("n1"), model.waits)
+        assertNull(model.state.value.toast)
+
+        model.snooze(key, 1_900_000_000_000)
+        assertTrue(model.waits.isEmpty())
+    }
+
     @Test fun aSwitchTurnsAnAccountOnAndOff() = runTest {
         val engine = engine()
         val model = started(engine, this)
@@ -224,6 +284,16 @@ class GatekeeperTest {
         val choice = ListChoice.Gatekeeper("i1")
         assertEquals(listOf("n1", "h1").map { ThreadKey("i1", it) }, model.state.value.threadKeys(choice))
         assertFalse(model.state.value.isInboxZero(choice))
+    }
+
+    @Test fun theSampleMovesAWaitingMailToALabel() {
+        val engine = SampleEngine()
+        val work = SampleData.work.id
+        val travel = SampleData.labelId("Travel")
+        engine.moveToLabel(work, "waiting-talk", travel, Mailbox.Inbox)
+        assertTrue(engine.screenerWaiting(null).none { it.id == "waiting-talk" })
+        assertTrue(engine.cachedThreads(work, Mailbox.Inbox).none { it.id == "waiting-talk" })
+        assertTrue(engine.cachedThreads(work, Mailbox.Label(travel)).any { it.id == "waiting-talk" })
     }
 
     @Test fun theSampleHoldsFourPeople() {

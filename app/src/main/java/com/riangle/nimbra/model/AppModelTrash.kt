@@ -43,11 +43,13 @@ suspend fun AppModel.deleteForever(key: ThreadKey): DeleteOutcome {
         }
     } catch (error: MailError) {
         putBack(before)
+        loadWaiting()
         handle(error, key.accountId, report = true)
         return DeleteOutcome.Failed
     }
     if (outcome == DeleteOutcome.NeedsFullAccess) {
         putBack(before)
+        loadWaiting()
         return outcome
     }
     reached(key.accountId)

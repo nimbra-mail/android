@@ -13,6 +13,8 @@ class GatekeeperEngine(val base: FakeEngine) : MailEngine by base {
     val calls = mutableListOf<String>()
     var waiting = listOf<ThreadRow>()
     val on = mutableMapOf<String, Boolean>()
+    /** The accounts whose inbox was filtered, in order. */
+    val swept = mutableListOf<String>()
     /** Someone else a look through the inboxes finds. */
     var found = listOf<ThreadRow>()
     private val failing = mutableMapOf<String, NimbraException>()
@@ -69,6 +71,11 @@ class GatekeeperEngine(val base: FakeEngine) : MailEngine by base {
         answer(accountId, address)
     }
 
+    override fun sweepFilters(accountId: String): UInt {
+        swept += accountId
+        return 0u
+    }
+
     override fun undoSenderAnswer(accountId: String, address: String) {
         called("undoSenderAnswer", accountId, address)
         val theirs = answered.remove("$accountId $address").orEmpty()
@@ -76,6 +83,12 @@ class GatekeeperEngine(val base: FakeEngine) : MailEngine by base {
         val ids = theirs.map { it.id }.toSet()
         val inbox = ListingKey(accountId, Mailbox.Inbox)
         base.cached[inbox] = base.cached[inbox].orEmpty().filter { it.id !in ids }
+    }
+
+    /** Out of the inbox, and of who waits, from an inbox only. */
+    override fun moveToLabel(accountId: String, threadId: String, labelId: String, from: Mailbox) {
+        called("moveToLabel", threadId, labelId, from.routeId)
+        if (from.isInboxLike) waiting = waiting.filterNot { it.accountId == accountId && it.id == threadId }
     }
 
     private fun letIn(accountId: String, rows: List<ThreadRow>) {

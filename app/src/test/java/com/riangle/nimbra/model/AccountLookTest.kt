@@ -364,6 +364,20 @@ class AccountLookTest {
             listOf(Words.Resource(R.string.backup_imported_add_many, listOf(name, "d@x.com and e@x.com"))),
             importedSentence(name, BackupReview(emptyList(), emptyList(), listOf("d@x.com", "e@x.com")), listed),
         )
+        assertEquals(
+            listOf(Words.Resource(R.string.backup_imported, listOf(name)), Words.Number(R.plurals.backup_filters_skipped, 2)),
+            importedSentence(name, BackupReview(listOf("a@x.com"), emptyList(), emptyList(), filtersLeftOut = 2u), listed),
+        )
+    }
+
+    @Test fun theReviewSaysTheFiltersAnImportAdds() {
+        val review = BackupReview(listOf("a@x.com"), emptyList(), emptyList())
+        assertEquals(emptyList<Words>(), addedFiltersSentence(review))
+        assertEquals(listOf(Words.Number(R.plurals.backup_replace_filters, 3)), addedFiltersSentence(review.copy(filters = 3u)))
+        assertEquals(
+            listOf(Words.Number(R.plurals.backup_replace_filters, 3), Words.Number(R.plurals.backup_replace_filters_trash, 1)),
+            addedFiltersSentence(review.copy(filters = 3u, trashFilters = 1u)),
+        )
     }
 
     // Errors

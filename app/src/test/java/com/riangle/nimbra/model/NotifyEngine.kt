@@ -159,6 +159,8 @@ class FakeNotifier : Notifier {
     /** Delivered notifications of mail filed outside the inbox. */
     val elsewhere = mutableSetOf<String>()
     var badge: Int? = null
+    /** Called as one shows: a test looking at what was done before it. */
+    var onPost: (() -> Unit)? = null
 
     override suspend fun permission() = status
 
@@ -176,6 +178,7 @@ class FakeNotifier : Notifier {
             pending[notification.id] = notification
             return
         }
+        onPost?.invoke()
         shown += notification
         delivered += notification.id
         if (notification.isReturn) returns += notification.id

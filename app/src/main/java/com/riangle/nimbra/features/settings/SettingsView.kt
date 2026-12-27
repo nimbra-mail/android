@@ -50,6 +50,7 @@ import com.riangle.nimbra.model.SwipeChoice
 import com.riangle.nimbra.model.Swipes
 import com.riangle.nimbra.model.UndoSendDelay
 import com.riangle.nimbra.model.displayName
+import com.riangle.nimbra.model.filterCount
 import com.riangle.nimbra.model.standardPreferences
 
 /** Where Settings' first page goes, and what it changes. */
@@ -112,6 +113,10 @@ fun SettingsView(state: AppState, actions: SettingsActions, backup: @Composable 
             )
             ListRow(stringResource(R.string.notifications), icon = NimbraIcon.Bell, onClick = { actions.open(SettingsPage.Notifications) }) {
                 ListRowValue(stringResource(if (preferences.notifications) R.string.setting_on else R.string.setting_off))
+                ListRowChevron()
+            }
+            ListRow(stringResource(R.string.filters_title), icon = NimbraIcon.Sort, onClick = { actions.open(SettingsPage.Filters) }) {
+                if (state.filterCount > 0) ListRowValue("%,d".format(state.filterCount))
                 ListRowChevron()
             }
             val blocked = state.accounts.sumOf { state.blockedSenders[it.id]?.size ?: 0 }

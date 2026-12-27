@@ -121,6 +121,8 @@ private suspend fun AppModel.turnOff(id: String): Boolean {
     // What is still loading of it, alone or among every account's, keeps nothing.
     spaceGeneration++
     putAwayAccount(id)
+    // Turned on again, what came meanwhile is filtered.
+    filtersSwept -= id
     // Its next look starts afresh, so turning it on brings no backlog of notifications.
     upkeep.store.setCursor(null, id)
     forgetHeldSends(id)

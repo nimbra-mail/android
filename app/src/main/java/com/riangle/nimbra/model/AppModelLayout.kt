@@ -62,10 +62,11 @@ fun AppState.isInboxZero(choice: ListChoice): Boolean = when (choice) {
  * The thread a column beside the list shows once the list has changed from [before] to
  * [after]: the one it showed while it is still listed; when it has left (Done, snoozed,
  * trashed), the next one after it that is still listed, else the one before it, as the Mac
- * moves on; else the list's first (another list, or nothing shown yet).
+ * moves on; else the list's first (another list, or nothing shown yet). A thread opened before
+ * the list had shown any (a notification's, as Gatekeeper gave way to the Inbox) stays.
  */
 fun nextSelection(before: List<ThreadKey>, after: List<ThreadKey>, selected: ThreadKey?): ThreadKey? {
-    if (selected != null && selected in after) return selected
+    if (selected != null && (before.isEmpty() || selected in after)) return selected
     val index = before.indexOf(selected)
     if (selected == null || index < 0) return after.firstOrNull()
     val listed = after.toSet()

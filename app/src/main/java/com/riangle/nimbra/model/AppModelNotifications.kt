@@ -179,13 +179,16 @@ internal suspend fun AppModel.checkForNewMail(canAsk: Boolean) {
             val state = _state.value
             // Silent when the account is muted or its Space is (the engine's `notify` says so too).
             val notes = MailNotification.newMail(result, account, muted = !notifiesNow(account), sound = preferences.notificationSound)
-            if (notes.isEmpty()) continue
-            when {
+            if (notes.isNotEmpty()) when {
                 state.notifications.permission == NotificationPermission.Allowed -> for (note in withPictures(withholding(notes))) upkeep.notifier.post(note)
                 state.notifications.permission == NotificationPermission.NotAsked && canAsk && !store.asked ->
                     updateNotifications { it.copy(isAsking = true) }
                 else -> Unit
             }
+            // Its filters ran in that check, after the inbox was listed: what they took out or marked is listed
+            // again. After the notifications, which must not wait for it, and only in front, where a list shows.
+            val inFront = !inBackground && _state.value.phase == Phase.SignedIn
+            if (inFront && !result.expired && result.changedThreads.isNotEmpty() && engine(account) { it.filters(account) }?.isNotEmpty() == true) relistFiltered(account)
         }
     } finally {
         store.checking.set(false)
