@@ -64,14 +64,14 @@ object FilterSearch {
 
     /**
      * What was typed in Has the words: words are one phrase, their quotes out; search words
-     * (`newer_than:7d`, `-from:ana`) stay as typed, a name after one of them in quotes.
+     * (`newer_than:7d`, `-from:ana`) stay as typed, a name or a subject after its key in quotes.
      */
     private fun asWords(typed: String): String {
         val text = collapsed(typed)
         val tokens = tokens(text)
         if (tokens.none { it.isSyntax }) return plain(text)
         val first = tokens.first()
-        val isName = first.key != null && !first.isQuoted && tokens.size > 1 && tokens.drop(1).none { it.isSyntax || it.isQuoted }
+        val isName = first.key in named && !first.isQuoted && tokens.size > 1 && tokens.drop(1).none { it.isSyntax || it.isQuoted }
         if (!isName) return text
         val sign = if (first.not) "-" else ""
         return "$sign${first.key}:\"${plain(text.removePrefix("-").substringAfter(':'))}\""
@@ -236,6 +236,9 @@ object FilterSearch {
     private val spaces = Regex("\\s+")
     private val or = Regex("\\s+OR(?=\\s)")
     private val attachments = setOf("attachment", "attachments")
+
+    /** The search words whose value can be several words: people and subjects. */
+    private val named = setOf("from", "to", "cc", "bcc", "subject")
     private val dates = setOf("before", "after", "since")
     private val year = Regex("\\d{4}")
     private val months = listOf(

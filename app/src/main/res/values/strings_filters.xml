@@ -20,7 +20,6 @@
     <!-- Under Filters. -->
     <string name="filters_what">Sort new mail as it arrives.</string>
     <!-- Filters: none made yet. -->
-    <string name="filters_none">No filters</string>
     <!-- Filters: none made yet, how to make one. -->
     <string name="filters_how">To make one, choose Filter messages like this in a message\'s ⋯ menu, or New filter.</string>
     <!-- Makes a mail filter, and the title of its page. -->

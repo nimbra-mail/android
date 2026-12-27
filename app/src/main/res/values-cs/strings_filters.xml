@@ -20,7 +20,6 @@
     </plurals>
     <string name="filters_title">Filtry</string>
     <string name="filters_what">Třídit novou poštu hned po doručení.</string>
-    <string name="filters_none">Žádné filtry</string>
     <string name="filters_how">Filtr vytvoříte volbou Filtrovat podobné zprávy v nabídce ⋯ u zprávy nebo volbou Nový filtr.</string>
     <string name="filters_new">Nový filtr</string>
     <string name="filters_edit">Upravit filtr</string>

@@ -12,6 +12,9 @@ import java.util.concurrent.atomic.AtomicLong
 /** The mail a new filter is made from ("Filter messages like this"): who wrote it, and its subject's words to tap. */
 class FilterSource(val address: String, subject: String) {
     val domain: String = address.substringAfterLast('@')
+
+    /** Everyone there, as a value of From: the engine looks inside addresses, and `mail.com` alone is in `gmail.com` too. */
+    val everyone: String = "@$domain"
     val words = SubjectWords(subject)
 }
 
@@ -217,12 +220,15 @@ class FilterForm(
     fun isSuggested(line: FilterFormLine): Boolean = source != null && lines.firstOrNull { it.field == line.field } === line
 
     /** From takes in everyone of the sender's domain. */
-    fun takesDomain(line: FilterFormLine): Boolean = source != null && line.all.any { it.equals(source.domain, ignoreCase = true) }
+    fun takesDomain(line: FilterFormLine): Boolean = source != null && line.all.any { it.equals(source.everyone, ignoreCase = true) }
 
-    /** Anyone at the domain, or the sender alone again. */
+    /** Anyone at the domain in the sender's place, or the sender alone again; the line's other values stay. */
     fun toggleDomain(line: FilterFormLine) {
         val source = source ?: return
-        line.values = listOf(if (takesDomain(line)) source.address else source.domain)
+        val (old, new) = if (takesDomain(line)) source.everyone to source.address else source.address to source.everyone
+        val all = line.all
+        val at = all.indexOfFirst { it.equals(old, ignoreCase = true) }
+        line.values = (if (at < 0) all + new else all.mapIndexed { index, value -> if (index == at) new else value }).distinctBy { it.lowercase() }
         line.typed = ""
         change()
     }

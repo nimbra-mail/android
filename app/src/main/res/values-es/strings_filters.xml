@@ -17,7 +17,6 @@
     </plurals>
     <string name="filters_title">Filtros</string>
     <string name="filters_what">Ordena el correo nuevo cuando llega.</string>
-    <string name="filters_none">No hay filtros</string>
     <string name="filters_how">Para crear uno, elige Filtrar mensajes como este en el menú ⋯ de un mensaje, o Nuevo filtro.</string>
     <string name="filters_new">Nuevo filtro</string>
     <string name="filters_edit">Editar filtro</string>

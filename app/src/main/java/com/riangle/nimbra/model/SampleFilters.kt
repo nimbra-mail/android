@@ -81,7 +81,9 @@ internal class SampleFilters(accounts: Collection<String>) {
             val message = one.thread.messages.first()
             val from = "${message.from.name} ${message.from.address}"
             val to = (message.to + message.cc).joinToString(" ") { "${it.name} ${it.address}" }
-            fun has(text: String, value: String) = Regex("(?<![\\p{L}\\p{N}])" + Regex.escape(value), RegexOption.IGNORE_CASE).containsMatchIn(text)
+            // Where a word starts; `@linear.app` comes after a name.
+            fun has(text: String, value: String) =
+                Regex((if (value.startsWith("@")) "" else "(?<![\\p{L}\\p{N}])") + Regex.escape(value), RegexOption.IGNORE_CASE).containsMatchIn(text)
             fun anywhere(value: String) = has("$from $to ${one.row.subject} ${message.text}", value)
             return FilterSearch.read(query).all { line ->
                 when (line.field) {

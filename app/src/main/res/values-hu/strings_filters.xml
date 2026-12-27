@@ -14,7 +14,6 @@
     </plurals>
     <string name="filters_title">Szűrők</string>
     <string name="filters_what">Új levelek rendezése érkezéskor.</string>
-    <string name="filters_none">Nincs szűrő</string>
     <string name="filters_how">Létrehozáshoz válaszd az üzenet ⋯ menüjében a Hasonló üzenetek szűrése lehetőséget, vagy az Új szűrőt.</string>
     <string name="filters_new">Új szűrő</string>
     <string name="filters_edit">Szűrő szerkesztése</string>

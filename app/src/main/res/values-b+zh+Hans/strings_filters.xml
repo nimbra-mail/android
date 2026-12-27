@@ -11,7 +11,6 @@
     </plurals>
     <string name="filters_title">过滤器</string>
     <string name="filters_what">在新邮件到达时进行整理。</string>
-    <string name="filters_none">没有过滤器</string>
     <string name="filters_how">要创建过滤器，请在邮件的 ⋯ 菜单中选择“过滤类似邮件”，或选择“新建过滤器”。</string>
     <string name="filters_new">新建过滤器</string>
     <string name="filters_edit">编辑过滤器</string>

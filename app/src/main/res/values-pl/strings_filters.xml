@@ -20,7 +20,6 @@
     </plurals>
     <string name="filters_title">Filtry</string>
     <string name="filters_what">Porządkuj nową pocztę, gdy przychodzi.</string>
-    <string name="filters_none">Brak filtrów</string>
     <string name="filters_how">Aby utworzyć filtr, wybierz Filtruj podobne wiadomości w menu ⋯ wiadomości lub Nowy filtr.</string>
     <string name="filters_new">Nowy filtr</string>
     <string name="filters_edit">Edytuj filtr</string>

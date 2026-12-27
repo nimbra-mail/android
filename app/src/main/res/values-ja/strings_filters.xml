@@ -11,7 +11,6 @@
     </plurals>
     <string name="filters_title">フィルタ</string>
     <string name="filters_what">新着メールを受信時に振り分けます。</string>
-    <string name="filters_none">フィルタはありません</string>
     <string name="filters_how">作成するには、メッセージの ⋯ メニューで「このようなメッセージをフィルタ」を選ぶか、「新しいフィルタ」を選びます。</string>
     <string name="filters_new">新しいフィルタ</string>
     <string name="filters_edit">フィルタを編集</string>

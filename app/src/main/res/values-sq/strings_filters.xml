@@ -14,7 +14,6 @@
     </plurals>
     <string name="filters_title">Filtrat</string>
     <string name="filters_what">Rendit postën e re sapo mbërrin.</string>
-    <string name="filters_none">Asnjë filtër</string>
     <string name="filters_how">Për të krijuar një, zgjidh Filtro mesazhe si ky në menynë ⋯ të një mesazhi, ose Filtër i ri.</string>
     <string name="filters_new">Filtër i ri</string>
     <string name="filters_edit">Ndrysho filtrin</string>

@@ -14,7 +14,6 @@
     </plurals>
     <string name="filters_title">Filter</string>
     <string name="filters_what">Neue E-Mails beim Eingang sortieren.</string>
-    <string name="filters_none">Keine Filter</string>
     <string name="filters_how">Wähle zum Erstellen „Ähnliche Nachrichten filtern“ im ⋯-Menü einer Nachricht oder „Neuer Filter“.</string>
     <string name="filters_new">Neuer Filter</string>
     <string name="filters_edit">Filter bearbeiten</string>

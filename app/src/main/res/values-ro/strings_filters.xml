@@ -17,7 +17,6 @@
     </plurals>
     <string name="filters_title">Filtre</string>
     <string name="filters_what">Sortează e-mailurile noi pe măsură ce sosesc.</string>
-    <string name="filters_none">Niciun filtru</string>
     <string name="filters_how">Pentru a crea unul, alege Filtrează mesaje similare din meniul ⋯ al unui mesaj sau Filtru nou.</string>
     <string name="filters_new">Filtru nou</string>
     <string name="filters_edit">Editează filtrul</string>

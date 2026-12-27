@@ -11,7 +11,6 @@
     </plurals>
     <string name="filters_title">篩選器</string>
     <string name="filters_what">在新郵件送達時加以整理。</string>
-    <string name="filters_none">沒有篩選器</string>
     <string name="filters_how">若要建立篩選器，請在郵件的 ⋯ 選單中選擇「篩選類似郵件」，或選擇「新增篩選器」。</string>
     <string name="filters_new">新增篩選器</string>
     <string name="filters_edit">編輯篩選器</string>

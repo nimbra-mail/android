@@ -14,7 +14,6 @@
     </plurals>
     <string name="filters_title">Suodattimet</string>
     <string name="filters_what">Lajittele uudet viestit saapuessaan.</string>
-    <string name="filters_none">Ei suodattimia</string>
     <string name="filters_how">Luo suodatin valitsemalla viestin ⋯-valikosta Suodata tällaiset viestit tai Uusi suodatin.</string>
     <string name="filters_new">Uusi suodatin</string>
     <string name="filters_edit">Muokkaa suodatinta</string>

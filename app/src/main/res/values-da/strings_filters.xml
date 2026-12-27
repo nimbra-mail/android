@@ -14,7 +14,6 @@
     </plurals>
     <string name="filters_title">Filtre</string>
     <string name="filters_what">Sortér ny mail, når den kommer.</string>
-    <string name="filters_none">Ingen filtre</string>
     <string name="filters_how">Vælg Filtrer beskeder som denne i en beskeds ⋯-menu eller Nyt filter for at oprette et.</string>
     <string name="filters_new">Nyt filter</string>
     <string name="filters_edit">Rediger filter</string>

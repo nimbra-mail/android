@@ -14,7 +14,6 @@
     </plurals>
     <string name="filters_title">Filter</string>
     <string name="filters_what">Sortera ny e-post när den kommer.</string>
-    <string name="filters_none">Inga filter</string>
     <string name="filters_how">Välj Filtrera meddelanden som detta i ett meddelandes ⋯-meny, eller Nytt filter, för att skapa ett.</string>
     <string name="filters_new">Nytt filter</string>
     <string name="filters_edit">Redigera filter</string>

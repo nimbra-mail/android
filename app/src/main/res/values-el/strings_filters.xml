@@ -14,7 +14,6 @@
     </plurals>
     <string name="filters_title">Φίλτρα</string>
     <string name="filters_what">Ταξινόμηση νέων μηνυμάτων κατά την άφιξή τους.</string>
-    <string name="filters_none">Κανένα φίλτρο</string>
     <string name="filters_how">Για να δημιουργήσετε ένα, επιλέξτε Φιλτράρισμα παρόμοιων μηνυμάτων στο μενού ⋯ ενός μηνύματος ή Νέο φίλτρο.</string>
     <string name="filters_new">Νέο φίλτρο</string>
     <string name="filters_edit">Επεξεργασία φίλτρου</string>

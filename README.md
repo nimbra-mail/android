@@ -48,6 +48,7 @@ Nimbra for Android is early, and matches [Nimbra for iOS](https://github.com/nim
 - **Snooze and reminders.** Later today, tomorrow, this weekend or next week, or any date and time; **Only if nobody replies** makes it a reminder, and it comes back on time.
 - **Writing.** From any account or address, recipients as chips with suggestions, the signature under what you write, a formatting bar, attachments, Undo after Send, and Send later, with a Scheduled list of what is waiting.
 - **Search, labels and blocking.** Search every account at once or just one, and the people you write with, labels as a tree you can edit and nest, and a sender's mail straight to Blocked.
+- **Filters.** New mail sorted as it arrives, by sender, recipient, words or attachment: out of the inbox, read, starred, labeled, moved or in Trash, and on the mail you already have too if you want.
 - **Notifications and staying current.** New mail as it lands while Nimbra is open, and every 15 minutes in the background, with Done and Mark as read on each notification (after you unlock).
 - **Inbox zero.** The aurora, a falling star now and then, and a line for the day.
 - **Your language.** Nimbra speaks 25 languages, the same as on the Mac, and follows your phone's language or the one you pick for it in Settings.

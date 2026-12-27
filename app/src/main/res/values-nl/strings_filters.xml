@@ -14,7 +14,6 @@
     </plurals>
     <string name="filters_title">Filters</string>
     <string name="filters_what">Nieuwe mail sorteren zodra die binnenkomt.</string>
-    <string name="filters_none">Geen filters</string>
     <string name="filters_how">Kies om er een te maken Berichten zoals dit filteren in het ⋯-menu van een bericht, of Nieuw filter.</string>
     <string name="filters_new">Nieuw filter</string>
     <string name="filters_edit">Filter bewerken</string>

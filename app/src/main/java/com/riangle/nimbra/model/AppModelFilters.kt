@@ -198,14 +198,20 @@ fun AppModel.saveFilter(form: FilterForm) {
 private suspend fun AppModel.applyFilter(filter: MailFilter, accountId: String, isNew: Boolean) {
     val working = Toast(Toast.What.FilterSaved(isNew, applying = true), durationMs = null)
     show(working)
-    val done = engine(accountId) { it.applyFilter(accountId, filter) }?.toInt() ?: 0
+    val done = engine(accountId) { it.applyFilter(accountId, filter) }?.toInt()
     if (_state.value.account(accountId) == null) {
         if (_state.value.toast?.id == working.id) dismissToast()
         return
     }
-    // None is a failure too: it was asked for mail that is there.
-    if (done > 0) relistFiltered(accountId)
-    show(Toast(if (done > 0) Toast.What.FilterDone(done) else Toast.What.FilterNotApplied, durationMs = Toast.TELLING_MS))
+    if (done != null && done > 0) relistFiltered(accountId)
+    show(
+        when (done) {
+            null -> Toast(Toast.What.FilterNotApplied, durationMs = Toast.TELLING_MS)
+            // Nothing there matched: only saved.
+            0 -> Toast(Toast.What.FilterSaved(isNew))
+            else -> Toast(Toast.What.FilterDone(done), durationMs = Toast.TELLING_MS)
+        },
+    )
 }
 
 // The mail it catches

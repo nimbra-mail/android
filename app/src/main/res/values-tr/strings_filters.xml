@@ -14,7 +14,6 @@
     </plurals>
     <string name="filters_title">Filtreler</string>
     <string name="filters_what">Yeni postaları geldikçe sırala.</string>
-    <string name="filters_none">Filtre yok</string>
     <string name="filters_how">Oluşturmak için bir iletinin ⋯ menüsünden Bunun gibi iletileri filtrele\'yi ya da Yeni filtre\'yi seçin.</string>
     <string name="filters_new">Yeni filtre</string>
     <string name="filters_edit">Filtreyi düzenle</string>

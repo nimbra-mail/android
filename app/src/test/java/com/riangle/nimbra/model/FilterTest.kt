@@ -1,5 +1,6 @@
 package com.riangle.nimbra.model
 
+import com.riangle.nimbra.background.NotificationPermission
 import com.riangle.nimbra.core.BackupReview
 import com.riangle.nimbra.core.FilterProblem
 import com.riangle.nimbra.core.Mailbox
@@ -112,10 +113,12 @@ class FilterTest {
 
         val (from, subject) = form.lines
         form.toggleDomain(from)
-        assertEquals(listOf("parcelo.example.com"), from.values)
+        assertEquals(listOf("@parcelo.example.com"), from.values)
+        assertEquals("from:@parcelo.example.com", form.query)
         assertTrue(form.takesDomain(from))
         form.toggleDomain(from)
         assertEquals(listOf("track@parcelo.example.com"), from.values)
+        assertFalse(form.takesDomain(from))
 
         form.type(subject, "delivered")
         form.keep(subject)
@@ -127,6 +130,29 @@ class FilterTest {
         form.tap(1, subject)
         form.tap(2, subject)
         assertEquals(listOf("delivered"), subject.values)
+    }
+
+    @Test fun anyoneAtTheDomainTakesOnlyTheSendersPlace() {
+        val form = FilterForm("g1", hasLabels = true, source = FilterSource("ana@mail.com", "Hello"))
+        val from = form.lines[0]
+        form.type(from, "bo@example.com, ")
+        form.type(from, "cy@example.com")
+        form.toggleDomain(from)
+        // What was being typed is kept too.
+        assertEquals(listOf("@mail.com", "bo@example.com", "cy@example.com"), from.values)
+        assertEquals("", from.typed)
+        form.toggleDomain(from)
+        assertEquals(listOf("ana@mail.com", "bo@example.com", "cy@example.com"), from.values)
+        // The sender was taken away: the domain is added.
+        form.remove("ana@mail.com", from)
+        form.toggleDomain(from)
+        assertEquals(listOf("bo@example.com", "cy@example.com", "@mail.com"), from.values)
+        // Typed by hand, in any case, it is the same; the domain alone is not.
+        form.remove("@mail.com", from)
+        form.type(from, "mail.com")
+        assertFalse(form.takesDomain(from))
+        form.type(from, "@Mail.com")
+        assertTrue(form.takesDomain(from))
     }
 
     @Test fun aFilterOpenedAndSavedKeepsItsSearchAsItWas() = runTest {
@@ -341,14 +367,21 @@ class FilterTest {
         val engine = engine()
         engine.matching["from:ana@example.com"] = 3u
         val model = started(engine, this)
-        for (offline in listOf(true, false)) {
+        for (error in listOf(NimbraException.Offline(), NimbraException.Failed("The filter could not be applied."))) {
             val form = model.write()
             form.alsoExisting = true
-            if (offline) engine.fail("apply")
+            engine.fail("apply", error)
             model.saveFilter(form)
             assertEquals(Toast.What.FilterNotApplied, model.told)
         }
         assertEquals(2, engine.lists["g1"]!!.size)
+        // Nothing matched any more once it was applied: no failure, only saved.
+        val none = model.write()
+        none.alsoExisting = true
+        engine.calls.clear()
+        model.saveFilter(none)
+        assertTrue(engine.calls.any { it.startsWith("apply") })
+        assertEquals(Toast.What.FilterSaved(isNew = true), model.told)
         // Nothing there matches: only saved.
         val form = model.write("bo")
         form.alsoExisting = true
@@ -437,6 +470,17 @@ class FilterTest {
         assertEquals(3, engine.calls.size)
     }
 
+    @Test fun anAccountTurnedOnAgainIsFilteredAgain() = runTest {
+        val engine = engine()
+        val model = started(engine, this)
+        model.sweepFilters()
+        assertTrue(model.turnOffAccountNow("g1"))
+        model.turnOnAccountNow("g1")
+        engine.calls.clear()
+        model.sweepFilters()
+        assertEquals(listOf("sweep g1"), engine.calls)
+    }
+
     @Test fun mailFilteredAsItCameIsListedAgain() = runTest {
         val engine = engine()
         engine.sync = engine.sync.copy(changedThreads = listOf("t1"))
@@ -449,6 +493,26 @@ class FilterTest {
         engine.lists["g1"] = listOf(filter("a", id = "f1"))
         model.checkForNewMail(canAsk = false)
         assertEquals(1, engine.base.calls.count { it == refreshed })
+        // Away, no list shows: it is listed on coming back.
+        model.inBackground = true
+        model.checkForNewMail(canAsk = false)
+        assertEquals(1, engine.base.calls.count { it == refreshed })
+    }
+
+    @Test fun newMailNotifiesBeforeWhatWasFilteredIsListedAgain() = runTest {
+        val engine = FilterEngine(FakeEngine(listOf(gmail)))
+        engine.lists["g1"] = listOf(filter("a", id = "f1"))
+        engine.sync = NotifyEngine.news(listOf("t1"))
+        val notifier = FakeNotifier().apply { status = NotificationPermission.Allowed }
+        val model = notifyingModel(engine, this, notifier)
+        model.start()
+        model.loadNotificationSettings()
+        engine.base.calls.clear()
+        val refreshed = "refreshMailbox g1 ${Mailbox.Inbox.routeId}"
+        notifier.onPost = { assertFalse(refreshed in engine.base.calls) }
+        model.checkForNewMail(canAsk = false)
+        assertEquals(listOf("acct:g1:t1"), notifier.shown.map { it.id })
+        assertTrue(refreshed in engine.base.calls)
     }
 
     @Test fun anImportedBackupsFiltersShow() = runTest {
@@ -468,6 +532,7 @@ class FilterTest {
         assertEquals(2, engine.filters(work).size)
         assertEquals(1, engine.filters(SampleData.personal.id).size)
         assertEquals(1u, engine.countFilterMatches(work, "from:linear.app"))
+        assertEquals(1u, engine.countFilterMatches(work, "from:@linear.app"))
         assertEquals(1u, engine.countFilterMatches(work, "subject:payout OR subject:nothing"))
         // The user's own message there is not one of them.
         assertEquals(6u, engine.countFilterMatches(work, "subject:\"website copy\""))

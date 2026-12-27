@@ -20,7 +20,6 @@
     </plurals>
     <string name="filters_title">Фильтры</string>
     <string name="filters_what">Сортировать новую почту по мере поступления.</string>
-    <string name="filters_none">Нет фильтров</string>
     <string name="filters_how">Чтобы создать фильтр, выберите «Фильтровать похожие письма» в меню ⋯ письма или «Новый фильтр».</string>
     <string name="filters_new">Новый фильтр</string>
     <string name="filters_edit">Изменить фильтр</string>

@@ -24,6 +24,7 @@ class FilterSearchTest {
 
     @Test fun whatASearchSaysIsReadAndWrittenBackTheSame() {
         same("from:ana@example.com", line(From, "ana@example.com"))
+        same("from:@example.com OR from:ana@example.org", line(From, "@example.com", "ana@example.org"))
         same("to:team@example.com subject:invoice", line(To, "team@example.com"), line(Subject, "invoice"))
         same("subject:invoice OR subject:receipt subject:december", line(Subject, "invoice", "receipt"), line(Subject, "december"))
         same("from:\"Mira Kovač\" OR from:example.org", line(From, "Mira Kovač", "example.org"))
@@ -86,7 +87,12 @@ class FilterSearchTest {
         assertEquals(listOf("5 inch", "b"), FilterSearch.values(Subject, "5\" inch, b"))
         assertEquals(listOf("ORder"), FilterSearch.values(Subject, "ORder"))
         assertEquals(listOf("newer_than:7d", "-from:ana"), FilterSearch.values(Words, "newer_than:7d, -from:ana"))
-        assertEquals(listOf("from:\"Mira Lee\""), FilterSearch.values(Words, "from:Mira Lee"))
+        assertEquals(listOf("@example.com"), FilterSearch.values(From, "@example.com"))
+        // Several words are one value only where a name or a subject goes.
+        for (key in listOf("from", "to", "cc", "bcc", "subject")) assertEquals(listOf("$key:\"Mira Lee\""), FilterSearch.values(Words, "$key:Mira Lee"))
+        assertEquals(listOf("is:unread invoice"), FilterSearch.values(Words, "is:unread invoice"))
+        same("is:unread invoice", line(Words, "is:unread"), line(Words, "invoice"))
+        assertEquals("is:unread invoice", FilterSearch.write(listOf(line(Words, "is:unread invoice"))))
         assertTrue(FilterSearch.values(Words, " , \"\" ").isEmpty())
     }
 
