@@ -26,4 +26,15 @@
         <item quantity="one">Dens %1$d områder erstatter dine.</item>
         <item quantity="other">Dens %1$d områder erstatter dine.</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="one">Den legger til %1$d filter i tillegg til dine.</item>
+        <item quantity="other">Den legger til %1$d filtre i tillegg til dine.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="other">%1$d av dem flytter e-post til papirkurven.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="one">%1$d filter kunne ikke legges til.</item>
+        <item quantity="other">%1$d filtre kunne ikke legges til.</item>
+    </plurals>
 </resources>

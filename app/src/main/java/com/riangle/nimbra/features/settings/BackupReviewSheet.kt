@@ -26,7 +26,9 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.PrimaryButton
 import com.riangle.nimbra.design.SheetLeading
 import com.riangle.nimbra.design.SheetNavBar
+import com.riangle.nimbra.design.text
 import com.riangle.nimbra.model.PendingBackupImport
+import com.riangle.nimbra.model.addedFiltersSentence
 import java.util.Locale
 import kotlinx.coroutines.launch
 
@@ -72,7 +74,8 @@ fun BackupReviewSheet(pending: PendingBackupImport, onDismiss: () -> Unit, onRep
                     stringResource(R.string.backup_review_summary_accounts, pending.name, listed(review.accounts))
                 }
                 val spaces = if (review.spaces > 0u) pluralStringResource(R.plurals.backup_replace_spaces, review.spaces.toInt(), review.spaces.toInt()) else null
-                GroupFootnote(if (spaces == null) summary else "$summary $spaces")
+                val filters = addedFiltersSentence(review).map { it.text() }
+                GroupFootnote((listOfNotNull(summary, spaces) + filters).joinToString(" "))
                 Addresses(stringResource(R.string.backup_accounts_here_header), review.accounts, NimbraIcon.User)
                 if (review.added.isNotEmpty()) {
                     Addresses(stringResource(R.string.backup_added_header), review.added, NimbraIcon.Plus)

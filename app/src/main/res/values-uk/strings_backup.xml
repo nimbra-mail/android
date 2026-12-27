@@ -28,4 +28,19 @@
         <item quantity="many">Його %1$d просторів замінять ваші.</item>
         <item quantity="other">Його %1$d просторів замінять ваші.</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="one">До ваших додасться %1$d фільтр.</item>
+        <item quantity="few">До ваших додадуться %1$d фільтри.</item>
+        <item quantity="other">До ваших додасться %1$d фільтрів.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="one">%1$d з них переміщує пошту в кошик.</item>
+        <item quantity="few">%1$d з них переміщують пошту в кошик.</item>
+        <item quantity="other">%1$d з них переміщують пошту в кошик.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="one">Не вдалося додати %1$d фільтр.</item>
+        <item quantity="few">Не вдалося додати %1$d фільтри.</item>
+        <item quantity="other">Не вдалося додати %1$d фільтрів.</item>
+    </plurals>
 </resources>

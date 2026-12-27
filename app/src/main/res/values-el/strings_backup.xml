@@ -26,4 +26,16 @@
         <item quantity="one">Οι %1$d χώροι του αντικαθιστούν τους δικούς σας.</item>
         <item quantity="other">Οι %1$d χώροι του αντικαθιστούν τους δικούς σας.</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="one">Προσθέτει %1$d φίλτρο στα δικά σας.</item>
+        <item quantity="other">Προσθέτει %1$d φίλτρα στα δικά σας.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="one">%1$d από αυτά μετακινεί μηνύματα στον κάδο.</item>
+        <item quantity="other">%1$d από αυτά μετακινούν μηνύματα στον κάδο.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="one">%1$d φίλτρο δεν ήταν δυνατό να προστεθεί.</item>
+        <item quantity="other">%1$d φίλτρα δεν ήταν δυνατό να προστεθούν.</item>
+    </plurals>
 </resources>

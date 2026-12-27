@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -41,7 +43,7 @@ import androidx.compose.ui.unit.dp
  *
  * While an action on many conversations goes out, a [ProgressRing] takes the glyph's place
  * ([progress], 0 to 1), and [cancel] (Cancel) stands before Undo, quieter than it (Figma:
- * Action queue · Toast).
+ * Action queue · Toast). [isWorking]: a turning ring there, while something whose end is not known goes on.
  */
 @Composable
 fun ToastView(
@@ -55,6 +57,7 @@ fun ToastView(
     cancel: String? = null,
     onCancel: () -> Unit = {},
     progress: Float? = null,
+    isWorking: Boolean = false,
 ) {
     Box(
         modifier
@@ -62,7 +65,7 @@ fun ToastView(
             .glass(CircleShape)
             .semantics { liveRegion = LiveRegionMode.Polite },
     ) {
-        ToastRow(icon, text, iconTint, action, onAction, cancel, onCancel, progress)
+        ToastRow(icon, text, iconTint, action, onAction, cancel, onCancel, progress, isWorking)
         // As wide as the toast, never widening it.
         if (countdown != null) {
             Box(Modifier.matchParentSize(), contentAlignment = Alignment.BottomStart) { CountdownBar(countdown) }
@@ -80,6 +83,7 @@ private fun ToastRow(
     cancel: String?,
     onCancel: () -> Unit,
     progress: Float?,
+    isWorking: Boolean,
 ) {
     val colors = NimbraTheme.colors
     Row(
@@ -92,6 +96,8 @@ private fun ToastRow(
         if (progress != null) {
             // An action on many conversations, going out: how much has.
             ProgressRing(progress, size = 18.dp)
+        } else if (isWorking) {
+            CircularProgressIndicator(Modifier.size(18.dp), color = colors.accent, strokeWidth = 2.dp)
         } else {
             Icon(icon, size = 18.dp, tint = iconTint)
         }

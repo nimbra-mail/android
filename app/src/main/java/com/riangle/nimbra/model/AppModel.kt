@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.KnownOpenPgpKey
 import com.riangle.nimbra.core.InboxCategories
+import com.riangle.nimbra.core.MailFilter
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxEntry
 import com.riangle.nimbra.core.MailboxSection
@@ -29,6 +30,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
 
 /** Where the app is: opening the engine, connecting a first account, or reading mail. */
 enum class Phase { Starting, Welcome, SignedIn }
@@ -185,6 +187,10 @@ data class AppState(
     val waitingMail: List<ThreadRow> = emptyList(),
     /** Whether each account's Gatekeeper is on, once Settings asked. */
     val gatekeeperOn: Map<String, Boolean> = emptyMap(),
+    /** Each account's mail filters, in order, as last read (AppModelFilters). */
+    val filters: Map<String, List<MailFilter>> = emptyMap(),
+    /** The filter being made or changed, while its page is up. */
+    val filterForm: FilterForm? = null,
     /** Whether Nimbra may notify, 16 · Ask, and the thread a tapped notification opens. */
     val notifications: NotificationsState = NotificationsState(),
     /** The message being written, while 04 · Compose is up (iOS: `composer`). */
@@ -458,6 +464,17 @@ class AppModel(
     internal val gatekeeperSwitches = mutableMapOf<String, Job>()
     /** Bumped as an answer, an Undo or a switch starts and ends: who waits, read before, is read again. */
     internal var gatekeeperGeneration = 0
+
+    // Mail filters (AppModelFilters); read and written on the main thread.
+
+    /** Reads and changes of the filters, one at a time: a list read is never older than a change. */
+    internal val filterTurn = Mutex()
+    /** The wait before the form's search is counted, then the count. */
+    internal var filterCounting: Job? = null
+    /** How long that wait sleeps; a test's own. */
+    internal var filterSleep: suspend (Long) -> Unit = { delay(it) }
+    /** The accounts whose mail that came while the app was closed was filtered this run. */
+    internal val filtersSwept = mutableSetOf<String>()
 
     internal var host: EngineHost? = null
     /** The sign-in waiting for its page to come back. */

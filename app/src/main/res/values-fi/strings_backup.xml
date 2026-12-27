@@ -26,4 +26,14 @@
         <item quantity="one">Sen %1$d tilaa korvaavat omasi.</item>
         <item quantity="other">Sen %1$d tilaa korvaavat omasi.</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="one">Se lisää %1$d suodattimen omiesi rinnalle.</item>
+        <item quantity="other">Se lisää %1$d suodatinta omiesi rinnalle.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="other">%1$d niistä siirtää viestejä roskakoriin.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="other">%1$d suodatinta ei voitu lisätä.</item>
+    </plurals>
 </resources>

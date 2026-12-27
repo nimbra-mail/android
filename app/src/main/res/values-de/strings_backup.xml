@@ -26,4 +26,16 @@
         <item quantity="one">Seine %1$d Bereiche ersetzen deine.</item>
         <item quantity="other">Seine %1$d Bereiche ersetzen deine.</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="one">%1$d Filter kommt zu deinen hinzu.</item>
+        <item quantity="other">%1$d Filter kommen zu deinen hinzu.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="one">%1$d davon verschiebt E-Mails in den Papierkorb.</item>
+        <item quantity="other">%1$d davon verschieben E-Mails in den Papierkorb.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="one">%1$d Filter konnte nicht hinzugefügt werden.</item>
+        <item quantity="other">%1$d Filter konnten nicht hinzugefügt werden.</item>
+    </plurals>
 </resources>

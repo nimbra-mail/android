@@ -28,4 +28,19 @@
         <item quantity="one">Its %1$d Spaces replace yours.</item>
         <item quantity="other">Its %1$d Spaces replace yours.</item>
     </plurals>
+    <!-- Follows what an import replaces: the filters it adds to those already here. -->
+    <plurals name="backup_replace_filters">
+        <item quantity="one">It adds %1$d filter to yours.</item>
+        <item quantity="other">It adds %1$d filters to yours.</item>
+    </plurals>
+    <!-- Follows that sentence: how many of the filters added move mail to Trash. -->
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="one">%1$d of them moves mail to Trash.</item>
+        <item quantity="other">%1$d of them move mail to Trash.</item>
+    </plurals>
+    <!-- Follows the sentences after importing: filters that were not valid, or too many. -->
+    <plurals name="backup_filters_skipped">
+        <item quantity="one">%1$d filter could not be added.</item>
+        <item quantity="other">%1$d filters could not be added.</item>
+    </plurals>
 </resources>

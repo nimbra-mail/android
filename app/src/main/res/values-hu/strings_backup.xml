@@ -26,4 +26,13 @@
         <item quantity="one">A benne lévő %1$d tér felváltja a sajátjait.</item>
         <item quantity="other">A benne lévő %1$d tér felváltja a sajátjait.</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="other">%1$d szűrőt ad a sajátjaihoz.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="other">Közülük %1$d a kukába helyez át leveleket.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="other">%1$d szűrőt nem sikerült hozzáadni.</item>
+    </plurals>
 </resources>

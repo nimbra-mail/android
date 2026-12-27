@@ -26,4 +26,16 @@
         <item quantity="one">%1$d hapësirat e tij zëvendësojnë tuajat.</item>
         <item quantity="other">%1$d hapësirat e tij zëvendësojnë tuajat.</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="one">Shton %1$d filtër te tuajat.</item>
+        <item quantity="other">Shton %1$d filtra te tuajat.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="one">%1$d prej tyre zhvendos postë te koshi.</item>
+        <item quantity="other">%1$d prej tyre zhvendosin postë te koshi.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="one">%1$d filtër nuk mund të shtohej.</item>
+        <item quantity="other">%1$d filtra nuk mund të shtoheshin.</item>
+    </plurals>
 </resources>

@@ -25,4 +25,13 @@
     <plurals name="backup_replace_spaces">
         <item quantity="other">파일의 스페이스 %1$d개가 지금의 스페이스를 대체합니다.</item>
     </plurals>
+    <plurals name="backup_replace_filters">
+        <item quantity="other">지금의 필터에 필터 %1$d개를 추가합니다.</item>
+    </plurals>
+    <plurals name="backup_replace_filters_trash">
+        <item quantity="other">그중 %1$d개는 메일을 휴지통으로 이동합니다.</item>
+    </plurals>
+    <plurals name="backup_filters_skipped">
+        <item quantity="other">필터 %1$d개를 추가할 수 없습니다.</item>
+    </plurals>
 </resources>
