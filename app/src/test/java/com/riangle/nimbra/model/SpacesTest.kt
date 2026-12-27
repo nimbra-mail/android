@@ -150,18 +150,27 @@ class SpacesTest {
 
     // Changing
 
-    @Test fun aNewSpaceWithNoneMakesTwoAndMovesTheCheckedAccounts() = runTest {
+    @Test fun theFirstSpaceLeavesTheOtherAccountsInPersonal() = runTest {
         val engine = SpacesEngine(FakeEngine(listOf(gmail, gmail2, imap)))
         val model = model(engine, this).also { it.start() }
         model.createSpace("Personal", "Work", "briefcase", "#4a86e8", moving = listOf("g2"), switches = true)
         val state = model.state.value
         assertEquals(listOf("Personal", "Work"), state.spaces.map { it.name })
         assertEquals(state.spaces[1].id, state.activeSpace)
-        assertEquals("briefcase", state.spaces[1].icon)
+        assertEquals(listOf("house", "briefcase"), state.spaces.map { it.icon })
         assertEquals(listOf("g2"), model.ids())
         assertEquals("g2", state.accountId)
         // The rest stay in the first Space.
         assertEquals(listOf("g1", "i1"), state.accountsIn(state.spaces[0].id).map { it.id })
+    }
+
+    @Test fun theFirstSpaceWithEveryAccountStandsAlone() = runTest {
+        val model = model(SpacesEngine(FakeEngine(listOf(gmail, gmail2, imap))), this).also { it.start() }
+        model.createSpace("Personal", "Work", "briefcase", null, moving = listOf("g1", "g2", "i1"), switches = true)
+        val state = model.state.value
+        assertEquals(listOf("Work"), state.spaces.map { it.name })
+        assertEquals(state.spaces[0].id, state.activeSpace)
+        assertEquals(listOf("g1", "g2", "i1"), model.ids())
     }
 
     @Test fun aNewSpaceFromSettingsDoesNotSwitch() = runTest {
@@ -178,7 +187,7 @@ class SpacesTest {
         assertEquals("#fb4c2f", model.state.value.freeSpaceColor(palette))
     }
 
-    @Test fun deletingDownToOneListsEveryAccount() = runTest {
+    @Test fun deletingOneOfTwoKeepsTheOtherWithEveryAccount() = runTest {
         val base = FakeEngine(listOf(gmail, gmail2, imap))
         val keeper = SampleSpaces(
             list = listOf(
@@ -191,6 +200,11 @@ class SpacesTest {
         val model = model(SpacesEngine(base, keeper), this).also { it.start() }
         assertEquals(listOf("i1"), model.ids())
         model.removeSpace("work")
+        assertEquals(listOf("personal"), model.state.value.spaces.map { it.id })
+        assertEquals("personal", model.state.value.activeSpace)
+        assertEquals(listOf("g1", "g2", "i1"), model.ids())
+        // The last one deleted: no Spaces.
+        model.removeSpace("personal")
         assertTrue(model.state.value.spaces.isEmpty())
         assertEquals(listOf("g1", "g2", "i1"), model.ids())
     }

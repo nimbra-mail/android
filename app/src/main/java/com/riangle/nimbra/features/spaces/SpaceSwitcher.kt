@@ -123,9 +123,9 @@ fun SpaceEditingHost(model: AppModel, state: AppState, editing: SpaceEditing?, s
             if (space == null) {
                 LaunchedEffect(Unit) { onDone() }
             } else {
-                // Its accounts go to the first Space left.
+                // Its accounts go to the first Space left, or Home (every account) after the last.
                 val first = state.spaces.firstOrNull { it.id != space.id }
-                SpaceDeleteDialog(space.name, first?.name.orEmpty(), onConfirm = {
+                SpaceDeleteDialog(space.name, first?.name ?: stringResource(R.string.spaces_home), onConfirm = {
                     model.removeSpace(space.id)
                     onDone()
                 }, onDismiss = onDone)

@@ -92,7 +92,7 @@ data class AppState(
     val allAccounts: List<Account> = emptyList(),
     /** The account the Inbox shows: always one of [spaceAccounts], null in an empty Space. */
     val accountId: String? = null,
-    /** The Spaces, in the switcher's order; none with fewer than two (AppModelSpaces). */
+    /** The Spaces, in the switcher's order; one alone holds every account (AppModelSpaces). */
     val spaces: List<Space> = emptyList(),
     /** The id of the Space shown; empty without Spaces. */
     val activeSpace: String = "",

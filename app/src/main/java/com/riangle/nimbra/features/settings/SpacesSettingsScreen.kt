@@ -96,7 +96,7 @@ fun SpacesSettingsScreen(model: AppModel, state: AppState, onBack: () -> Unit) {
     val colors = NimbraTheme.colors
     var editing by remember { mutableStateOf<SpaceEditing?>(null) }
     var reorders by rememberSaveable { mutableStateOf(false) }
-    if (state.spaces.size < 2 && reorders) reorders = false
+    if (state.spaces.isEmpty() && reorders) reorders = false
 
     Column(Modifier.fillMaxSize()) {
         // The nav bar, with Edit (or Done) on the trailing side while there are Spaces.
@@ -115,7 +115,7 @@ fun SpacesSettingsScreen(model: AppModel, state: AppState, onBack: () -> Unit) {
                 textAlign = TextAlign.Center,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
-            if (state.spaces.size > 1) {
+            if (state.spaces.isNotEmpty()) {
                 Box(
                     Modifier
                         .height(FloatingChrome.itemSize)

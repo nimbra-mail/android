@@ -9,7 +9,7 @@ import com.riangle.nimbra.core.Space
  * `space_accounts`…), in memory, for [SampleEngine]: the demo's `--ez sampleSpaces true` and
  * the tests. Not thread-safe: [SampleEngine] calls it under its lock.
  *
- * With fewer than two there are none, and every account is in the one implicit Space. An
+ * One alone holds every account; with none, every account is in the one implicit Space. An
  * account with no Space, or one that is gone, is in the first.
  */
 class SampleSpaces(
@@ -22,19 +22,19 @@ class SampleSpaces(
     /** The accounts known so far ([adopt]): one not seen before was just added. Null until the first look. */
     private var seen: Set<String>? = null
 
-    /** The Spaces in order; none with fewer than two. */
-    fun spaces(): List<Space> = if (list.size < 2) emptyList() else list
+    /** The Spaces in order. */
+    fun spaces(): List<Space> = list
 
     /** The Space shown: the first when none was picked; "" without Spaces. */
     fun active(): String = when {
-        list.size < 2 -> ""
+        list.isEmpty() -> ""
         list.any { it.id == active } -> active
         else -> list.first().id
     }
 
     /** The Space [account] is in; "" without Spaces. */
     fun spaceOf(account: String): String {
-        if (list.size < 2) return ""
+        if (list.isEmpty()) return ""
         return accountSpaces[account]?.takeIf { id -> list.any { it.id == id } } ?: list.first().id
     }
 
@@ -43,7 +43,7 @@ class SampleSpaces(
 
     /** The accounts listed in the Space shown, in their order: every one without Spaces. */
     fun listed(accounts: List<Account>): List<Account> {
-        if (list.size < 2) return accounts
+        if (list.isEmpty()) return accounts
         val shown = active()
         return accounts.filter { spaceOf(it.id) == shown }
     }
@@ -55,10 +55,10 @@ class SampleSpaces(
     }
 
     /** Whether new mail of [account] stays silent for its Space. */
-    fun muted(account: String): Boolean = list.size >= 2 && list.any { it.id == spaceOf(account) && it.muted }
+    fun muted(account: String): Boolean = list.any { it.id == spaceOf(account) && it.muted }
 
     /** Whether the badge leaves out the mail of [account] for its Space. */
-    fun offBadge(account: String): Boolean = list.size >= 2 && list.any { it.id == spaceOf(account) && it.hiddenFromBadge }
+    fun offBadge(account: String): Boolean = list.any { it.id == spaceOf(account) && it.hiddenFromBadge }
 
     /**
      * Each account's Space and the Space shown as they resolve now, written down (core's
@@ -76,7 +76,7 @@ class SampleSpaces(
      */
     fun adopt(accounts: List<String>) {
         val before = seen
-        if (before != null && list.size >= 2) {
+        if (before != null && list.isNotEmpty()) {
             val shown = active()
             for (account in accounts) if (account !in before && account !in accountSpaces) accountSpaces[account] = shown
         }
@@ -95,6 +95,26 @@ class SampleSpaces(
         return id
     }
 
+    /**
+     * [add] with the [moving] accounts in it. Made with no Spaces, the one before it stays, with
+     * a house for icon, only when an account that is on was left out.
+     */
+    fun make(firstName: String, name: String, icon: String?, color: String?, moving: List<String>, palette: Set<String>, accounts: List<Account>): String {
+        val isFirst = list.isEmpty()
+        val ids = accounts.map { it.id }
+        val id = add(firstName, name, icon, color, palette, ids)
+        for (account in moving) setAccountSpace(account, id, accounts)
+        if (isFirst) {
+            val rest = list.first()
+            if (accounts.any { !it.off && spaceOf(it.id) == rest.id }) {
+                list = list.map { if (it.id == rest.id) it.copy(icon = "house") else it }
+            } else {
+                remove(rest.id, ids)
+            }
+        }
+        return id
+    }
+
     fun update(id: String, name: String, icon: String?, color: String?, palette: Set<String>) {
         val space = find(id)
         val kept = name(name).ifEmpty { space.name }
@@ -104,11 +124,10 @@ class SampleSpaces(
     fun remove(id: String, accounts: List<String>) {
         find(id)
         pin(accounts)
-        val first = list.first { it.id != id }.id
         val wasShown = active() == id
         list = list.filter { it.id != id }
-        if (list.size < 2) {
-            list = emptyList()
+        val first = list.firstOrNull()?.id
+        if (first == null) {
             accountSpaces.clear()
             active = ""
             return
@@ -147,7 +166,7 @@ class SampleSpaces(
     }
 
     private fun find(id: String): Space =
-        list.takeIf { it.size >= 2 }?.firstOrNull { it.id == id } ?: throw NimbraException.Invalid("There is no such Space.")
+        list.firstOrNull { it.id == id } ?: throw NimbraException.Invalid("There is no such Space.")
 
     private fun newId(): String {
         while (true) {

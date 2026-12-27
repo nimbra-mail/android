@@ -29,8 +29,8 @@ class SpacesEngine(val inner: MailEngine, var keeper: SampleSpaces = SampleSpace
 
     override fun spaceDefaultAccount(): String? = keeper.defaultAccount(inner.accounts().filter { !it.off })
 
-    override fun addSpace(firstName: String, name: String, icon: String?, color: String?): String =
-        keeper.add(firstName, name, icon, color, palette, inner.accounts().map { it.id })
+    override fun makeSpace(firstName: String, name: String, icon: String?, color: String?, accountIds: List<String>): String =
+        keeper.make(firstName, name, icon, color, accountIds, palette, inner.accounts())
 
     override fun updateSpace(spaceId: String, name: String, icon: String?, color: String?) =
         keeper.update(spaceId, name, icon, color, palette)

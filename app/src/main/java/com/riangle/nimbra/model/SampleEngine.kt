@@ -197,9 +197,9 @@ class SampleEngine(
 
     override fun spaceDefaultAccount(): String? = synchronized(lock) { spaceKeeper.defaultAccount(accounts.filter { !it.off }) }
 
-    override fun addSpace(firstName: String, name: String, icon: String?, color: String?): String {
+    override fun makeSpace(firstName: String, name: String, icon: String?, color: String?, accountIds: List<String>): String {
         val hexes = palette().map { it.hex }.toSet()
-        return synchronized(lock) { spaceKeeper.add(firstName, name, icon, color, hexes, accounts.map { it.id }) }
+        return synchronized(lock) { spaceKeeper.make(firstName, name, icon, color, accountIds, hexes, accounts) }
     }
 
     override fun updateSpace(spaceId: String, name: String, icon: String?, color: String?) {
