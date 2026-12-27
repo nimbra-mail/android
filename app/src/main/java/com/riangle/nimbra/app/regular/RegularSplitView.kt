@@ -163,9 +163,10 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
     LaunchedEffect(list) {
         (list as? ListChoice.Listing)?.let { if (state.isInboxZero(it)) model.refreshMailbox(it.key) }
     }
-    // A tapped notification's thread fills the screen.
+    // A tapped notification's thread fills the screen, over the Inbox when Gatekeeper was listed.
     LaunchedEffect(state.notifications.notifiedThread) {
         val notified = state.notifications.notifiedThread ?: return@LaunchedEffect
+        closeGatekeeper()
         selection = notified
         setFullScreen(true)
         model.notifiedThreadShown()

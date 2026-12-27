@@ -78,6 +78,12 @@ class GatekeeperEngine(val base: FakeEngine) : MailEngine by base {
         base.cached[inbox] = base.cached[inbox].orEmpty().filter { it.id !in ids }
     }
 
+    /** Out of the inbox, and of who waits, from an inbox only. */
+    override fun moveToLabel(accountId: String, threadId: String, labelId: String, from: Mailbox) {
+        called("moveToLabel", threadId, labelId, from.routeId)
+        if (from.isInboxLike) waiting = waiting.filterNot { it.accountId == accountId && it.id == threadId }
+    }
+
     private fun letIn(accountId: String, rows: List<ThreadRow>) {
         val inbox = ListingKey(accountId, Mailbox.Inbox)
         base.cached[inbox] = (rows + base.cached[inbox].orEmpty()).sortedByDescending { it.timestampMs }

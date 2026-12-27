@@ -39,6 +39,8 @@ suspend fun AppModel.snooze(key: ThreadKey, untilMs: Long, onlyIfNoReply: Boolea
     engine(key.accountId, report = true) { it.snooze(key.accountId, key.threadId, untilMs, onlyIfNoReply) } ?: run {
         _state.update { it.copy(listings = before) }
         forgetLeft(key)
+        // It waits in Gatekeeper: it still does, as it was.
+        if (state.waitingRow(key) != null) loadWaiting()
         return null
     }
     loadSnoozes(key.accountId)

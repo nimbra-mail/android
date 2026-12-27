@@ -699,6 +699,8 @@ class SampleEngine(
         synchronized(lock) {
             if (isMessageRow(threadId)) messages.relabel(messages.one(threadId, samples(accountId)), listOf(labelId), listOf("INBOX"), Mailbox.Label(labelId))
             else labelling.move(accountId, threadId, labelId, fromInbox = from.isInboxLike)
+            // Moved out of the inbox, it waits in Gatekeeper no more.
+            if (from.isInboxLike) letIn(held.filter { it.account.id == accountId && it.row.id == threadId })
         }
 
     override fun blockSender(accountId: String, address: String, threadId: String?, from: Mailbox) {
