@@ -31,7 +31,7 @@
         <item quantity="other">%1$d skabeloner kunne ikke tilføjes.</item>
     </plurals>
     <plurals name="backup_replace_spaces">
-        <item quantity="one">Dens %1$d områder erstatter dine.</item>
+        <item quantity="one">Dens %1$d område erstatter dine.</item>
         <item quantity="other">Dens %1$d områder erstatter dine.</item>
     </plurals>
     <plurals name="backup_replace_filters">

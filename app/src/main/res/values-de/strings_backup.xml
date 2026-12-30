@@ -31,7 +31,7 @@
         <item quantity="other">%1$d Vorlagen konnten nicht hinzugefügt werden.</item>
     </plurals>
     <plurals name="backup_replace_spaces">
-        <item quantity="one">Seine %1$d Bereiche ersetzen deine.</item>
+        <item quantity="one">Sein %1$d Bereich ersetzt deine.</item>
         <item quantity="other">Seine %1$d Bereiche ersetzen deine.</item>
     </plurals>
     <plurals name="backup_replace_filters">

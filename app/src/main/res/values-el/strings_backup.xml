@@ -31,7 +31,7 @@
         <item quantity="other">%1$d πρότυπα δεν ήταν δυνατό να προστεθούν.</item>
     </plurals>
     <plurals name="backup_replace_spaces">
-        <item quantity="one">Οι %1$d χώροι του αντικαθιστούν τους δικούς σας.</item>
+        <item quantity="one">Ο %1$d χώρος του αντικαθιστά τους δικούς σας.</item>
         <item quantity="other">Οι %1$d χώροι του αντικαθιστούν τους δικούς σας.</item>
     </plurals>
     <plurals name="backup_replace_filters">

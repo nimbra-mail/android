@@ -31,7 +31,7 @@
         <item quantity="other">%1$d mallar kunde inte läggas till.</item>
     </plurals>
     <plurals name="backup_replace_spaces">
-        <item quantity="one">Dess %1$d områden ersätter dina.</item>
+        <item quantity="one">Dess %1$d område ersätter dina.</item>
         <item quantity="other">Dess %1$d områden ersätter dina.</item>
     </plurals>
     <plurals name="backup_replace_filters">

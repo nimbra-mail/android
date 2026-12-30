@@ -31,7 +31,7 @@
         <item quantity="other">%1$d sjablonen konden niet worden toegevoegd.</item>
     </plurals>
     <plurals name="backup_replace_spaces">
-        <item quantity="one">De %1$d ruimtes erin vervangen de jouwe.</item>
+        <item quantity="one">De %1$d ruimte erin vervangt de jouwe.</item>
         <item quantity="other">De %1$d ruimtes erin vervangen de jouwe.</item>
     </plurals>
     <plurals name="backup_replace_filters">

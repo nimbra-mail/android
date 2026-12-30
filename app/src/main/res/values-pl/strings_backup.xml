@@ -35,7 +35,7 @@
         <item quantity="other">Nie udało się dodać %1$d szablonów.</item>
     </plurals>
     <plurals name="backup_replace_spaces">
-        <item quantity="one">Jego %1$d przestrzenie zastąpią Twoje.</item>
+        <item quantity="one">Jego %1$d przestrzeń zastąpi Twoje.</item>
         <item quantity="few">Jego %1$d przestrzenie zastąpią Twoje.</item>
         <item quantity="many">Jego %1$d przestrzeni zastąpi Twoje.</item>
         <item quantity="other">Jego %1$d przestrzeni zastąpi Twoje.</item>

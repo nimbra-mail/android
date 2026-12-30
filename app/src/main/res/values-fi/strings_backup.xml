@@ -31,7 +31,7 @@
         <item quantity="other">%1$d mallipohjaa ei voitu lisätä.</item>
     </plurals>
     <plurals name="backup_replace_spaces">
-        <item quantity="one">Sen %1$d tilaa korvaavat omasi.</item>
+        <item quantity="one">Sen %1$d tila korvaa omasi.</item>
         <item quantity="other">Sen %1$d tilaa korvaavat omasi.</item>
     </plurals>
     <plurals name="backup_replace_filters">

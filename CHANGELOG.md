@@ -67,12 +67,16 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 - **Anonymous usage counts**, as on the Mac and iOS: each time Nimbra opens, a release build sends one count to PostHog (EU) with the app version, `os: android` and the Android version, and whether it is the first open today. No ID that lasts, no address, nothing about your accounts or mail; never from debug builds. The README's Telemetry section shows the whole event.
 
 ### Fixed
-- **A Space can stand alone.** Deleting Personal no longer takes your only other Space with it: the one left holds every account. Put every account in your first Space and no empty Personal comes with it.
 - **An edited scheduled message still goes, as you last wrote it.** On IMAP and JMAP accounts, changing a Send later message could keep it from ever being sent. It now keeps its time as it saves, and on every account it doesn't go while you are writing it.
 - **A scheduled message never goes to someone you took out.** Removing a recipient from a scheduled message you have open takes it off the schedule at once, and it goes back on, at its time, as soon as it is saved without them. With no one left to send it to, or when its time has passed, it stays in Drafts and Compose says so.
 - **A message that is gone is not called sent.** When a scheduled message's draft is no longer in Drafts at its time, Nimbra now says so and asks you to check Sent, instead of saying it was sent.
 - **A message you close while offline is no longer lost.** It is kept encrypted on your phone, and saved to Drafts, as you wrote it and encrypted if it asks to be, once you are back online. Undo opens it again.
 - **Delete forever deletes only what is in Trash.** Deleting a trashed conversation for good also erased its messages outside Trash, such as a reply that came since or your own message in Sent. They now stay (core 0.1.129).
+- **A Space can stand alone.** Deleting Personal no longer takes your only other Space with it: the one left holds every account. Put every account in your first Space and no empty Personal comes with it. Thanks, [corentinclichy](https://github.com/corentinclichy).
+- **Large Gmail conversations open.** One over 10 MB failed each time, as if the connection had (core 0.1.137).
+- **Pictures inside an email show when their sender labels them wrongly**, such as a company's logo (core 0.1.140).
+- **Your own replies stay in Sent.** On accounts with their own server, moving a conversation to a folder, or back to the inbox, also put a copy of each reply you had sent there (core 0.1.139). Thanks, [corentinclichy](https://github.com/corentinclichy) and [kurrat](https://github.com/kurrat).
+- **An account with a lot of new mail catches up.** After hours away, a check that ran out of time started over at the next one, and could go on that way (core 0.1.138).
 - **A draft you open again keeps its files.** From its second save on, a file attached before could be lost, and the message sent without it (core 0.1.130).
 - **A scheduled message you send or schedule again goes once.** Opened from Drafts and sent before its time, it now leaves the schedule first.
 - **Opening spam no longer tells its sender.** With Load remote images on, as it is unless you turn it off, an email opened in Spam loaded its images, which can tell a spammer that your address is read, when, and from which IP address. In Spam and in Trash, where deleted spam goes, images now always wait for Load images, wherever you open the email from. Thanks, [kurrat](https://github.com/kurrat).

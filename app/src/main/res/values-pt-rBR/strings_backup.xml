@@ -33,7 +33,7 @@
         <item quantity="other">Não foi possível adicionar %1$d modelos.</item>
     </plurals>
     <plurals name="backup_replace_spaces">
-        <item quantity="one">Os %1$d espaços dele substituem os seus.</item>
+        <item quantity="one">O %1$d espaço dele substitui os seus.</item>
         <item quantity="many">Os %1$d espaços dele substituem os seus.</item>
         <item quantity="other">Os %1$d espaços dele substituem os seus.</item>
     </plurals>

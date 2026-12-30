@@ -33,7 +33,7 @@
         <item quantity="other">%1$d de șabloane nu au putut fi adăugate.</item>
     </plurals>
     <plurals name="backup_replace_spaces">
-        <item quantity="one">Cele %1$d spații ale sale le înlocuiesc pe ale dvs.</item>
+        <item quantity="one">Cel %1$d spațiu al său le înlocuiește pe ale dvs.</item>
         <item quantity="few">Cele %1$d spații ale sale le înlocuiesc pe ale dvs.</item>
         <item quantity="other">Cele %1$d de spații ale sale le înlocuiesc pe ale dvs.</item>
     </plurals>
