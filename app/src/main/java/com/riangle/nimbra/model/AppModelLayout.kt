@@ -113,7 +113,7 @@ internal fun AppModel.hasLeft(key: ThreadKey, choice: ListChoice): Boolean {
 /**
  * [nextSelection] for [choice], where a thread stays while a group shows it. One that was
  * [older] than the list (`isOlder`) stays until it is taken out here: a mail check forgets what
- * a closed group found.
+ * a closed group found. What opens by itself is never one of a group: it would be marked read.
  */
 fun AppModel.selectionBeside(choice: ListChoice, before: List<ThreadKey>, selected: ThreadKey?, older: Boolean): ThreadKey? {
     val state = _state.value
@@ -121,7 +121,7 @@ fun AppModel.selectionBeside(choice: ListChoice, before: List<ThreadKey>, select
     if (selected != null && !left && (older || state.isShown(selected, choice))) return selected
     // Of those around it, a group's too, the ones still shown.
     val around = if (selected in before) before.filter { state.isShown(it, choice) } else emptyList()
-    val after = around.ifEmpty { state.threadKeys(choice) }
+    val after = around.ifEmpty { state.copy(openGroup = null).threadKeys(choice) }
     // Nothing else was listed.
     if (left && before.isEmpty()) return after.firstOrNull()
     return nextSelection(before, after, selected)

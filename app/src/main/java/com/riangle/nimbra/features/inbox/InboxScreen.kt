@@ -183,7 +183,7 @@ fun InboxScreen(
                         )
                         if (listing?.nextPage != null) {
                             item(key = "more") {
-                                ListEnd(key, listing, entries.size, state.groupsBySender, list, onLoadMore, Modifier.padding(bottom = 24.dp))
+                                ListEnd(key, listing, entries.size, state.groupsBySender, state.isOffline, list, onLoadMore, Modifier.padding(bottom = 24.dp))
                             }
                         }
                     }

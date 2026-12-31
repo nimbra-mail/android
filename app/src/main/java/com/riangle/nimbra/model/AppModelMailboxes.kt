@@ -42,7 +42,9 @@ internal suspend fun AppModel.loadInbox() {
 /** Shows a split inbox category, or (null) the whole inbox. */
 fun AppModel.selectSplit(category: InboxSplit?) {
     if (category == _state.value.split) return
+    val before = _state.value.inboxKey
     _state.update { it.copy(split = category) }
+    closeGroupOfInboxLeft(before)
     showInbox()
 }
 
@@ -146,7 +148,7 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
             val listing = state.listings[key] ?: Listing()
             val fresh = listing.copy(
                 threads = rows,
-                nextPage = if (!listing.isFresh || listing.nextPage == null) fetched.page.nextPage else listing.nextPage,
+                nextPage = if (listing.isFresh && listing.endsAlike(rows)) listing.nextPage else fetched.page.nextPage,
                 isFresh = true,
                 isRefreshing = false,
             )
@@ -162,6 +164,15 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
     } finally {
         if (generation == rowsGeneration) updateListingIfPresent(key) { it.copy(isRefreshing = false) }
     }
+}
+
+/**
+ * Whether [rows], the list brought up to date, still end where this one does: none went, and
+ * none came after the last. Listed afresh, a mailbox keeps its first page alone.
+ */
+private fun Listing.endsAlike(rows: List<ThreadRow>): Boolean {
+    val had = threads.map { it.id }.toSet()
+    return rows.map { it.id }.toSet().containsAll(had) && rows.takeLast(1).all { it.id in had }
 }
 
 /** The server's counts; what was kept when they cannot be fetched. */

@@ -11,6 +11,9 @@ import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.model.GroupAsk
 
+/** Whether the question says how many of them are starred. */
+internal val GroupAsk.saysStarred: Boolean get() = starred > 0
+
 @Composable
 internal fun GroupAskDialog(ask: GroupAsk, confirm: () -> Unit, dismiss: () -> Unit) {
     val colors = NimbraTheme.colors
@@ -21,7 +24,7 @@ internal fun GroupAskDialog(ask: GroupAsk, confirm: () -> Unit, dismiss: () -> U
         GroupAsk.Kind.DeleteForever -> pluralStringResource(R.plurals.group_delete_title, count, count)
     }
     val lines = listOfNotNull(
-        if (ask.kind != GroupAsk.Kind.DeleteForever && ask.starred > 0) {
+        if (ask.saysStarred) {
             pluralStringResource(R.plurals.group_starred, ask.starred, ask.starred)
         } else null,
         if (ask.more) stringResource(R.string.group_older_stay) else null,

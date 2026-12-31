@@ -65,7 +65,8 @@ fun AppState.members(sender: String, key: ListingKey, previous: List<ThreadRow> 
     val shown = shownThreads(key)
     senderGroups(key, shown).firstOrNull { it.sender == sender }?.let { return it.threads }
     fun at(row: ThreadRow) = ThreadKey(row.accountId ?: key.accountId, row.id)
-    val current = (shown + foundMail(key)).asReversed().associateBy(::at)
+    val older = foundMail(key).let { if (key == inboxKey) inboxFilter.apply(it) else it }
+    val current = (shown + older).asReversed().associateBy(::at)
     return previous.mapNotNull { current[at(it)] }
 }
 
@@ -92,11 +93,19 @@ fun AppState.hasOlderMail(ref: SenderGroupRef): Boolean {
     return ref !in wholeGroups && accountsToAsk(ref.key).isNotEmpty()
 }
 
+/** Whether the open group goes back to the list once it is empty: nothing more is coming by itself, nor back. */
+fun AppState.leavesWhenEmpty(ref: SenderGroupRef): Boolean {
+    val search = groupSearches[ref]
+    // Offline, or every account resting.
+    val stalled = search != null && !search.isLoading && search.next == null
+    return deletingForever == 0 && (!hasOlderMail(ref) || stalled)
+}
+
 fun AppModel.openSenderGroup(ref: SenderGroupRef) = _state.update { it.copy(openGroup = ref, openGroupRows = emptyList()) }
 
-/** What the open group of [ref] lists now. */
+/** What the open group of [ref] lists now; emptied by a deletion, it keeps its rows until that is answered. */
 fun AppModel.keepGroupRows(ref: SenderGroupRef, rows: List<ThreadRow>) = _state.update {
-    if (it.openGroup != ref) it else it.copy(openGroupRows = rows)
+    if (it.openGroup != ref || (rows.isEmpty() && it.deletingForever > 0)) it else it.copy(openGroupRows = rows)
 }
 
 /** Back in the list: a search still under way no longer counts. */
@@ -112,17 +121,34 @@ fun AppModel.closeSenderGroup(key: ListingKey) {
     updateSearch(ref) { it.copy(token = ++groupTokens, isLoading = false) }
 }
 
+/** The Inbox lists another inbox than [before] now: a group left open in that one closes. */
+internal fun AppModel.closeGroupOfInboxLeft(before: ListingKey?) {
+    if (before != null && before != _state.value.inboxKey) closeSenderGroup(before)
+}
+
 private fun AppModel.updateSearch(ref: SenderGroupRef, change: (SenderGroupSearch) -> SenderGroupSearch) = _state.update { state ->
     val search = state.groupSearches[ref] ?: return@update state
     state.copy(groupSearches = state.groupSearches + (ref to change(search)))
 }
 
-/** A mail check of [key]: what closed groups found goes, except what a question names. */
+/** A mail check of [key]: what closed groups found goes, except what a question or a sign-in is for. */
 internal fun AppModel.forgetFoundMail(key: ListingKey) = _state.update { state ->
-    val used = listOf(state.openGroup, state.groupAsk?.ref, state.groupNeedsAccess?.ref, state.groupMove?.ref)
+    val used = listOf(state.openGroup, state.groupAsk?.ref, state.groupNeedsAccess?.ref, state.groupMove?.ref, groupSigningIn)
     fun kept(ref: SenderGroupRef) = ref.key != key || ref in used
     if (state.groupSearches.keys.all(::kept) && state.wholeGroups.all(::kept)) return@update state
     state.copy(groupSearches = state.groupSearches.filterKeys(::kept), wholeGroups = state.wholeGroups.filter(::kept).toSet())
+}
+
+/** Accounts [joined] every account's lists: a group there may have older mail of theirs too. */
+internal fun AppState.askingToo(joined: Set<String>): AppState {
+    if (joined.isEmpty()) return this
+    return copy(
+        groupSearches = groupSearches.mapValues { (ref, search) ->
+            val asked = if (ref.key.isEveryAccount) accountsWith(ref.key.mailbox).filter { it in joined } else emptyList()
+            if (asked.isEmpty()) search else search.copy(ask = search.ask + asked.map { SenderPage(it) }, step = search.step + 1)
+        },
+        wholeGroups = wholeGroups.filterNot { it.key.isEveryAccount }.toSet(),
+    )
 }
 
 /** Scrolled to the end again: resting and offline accounts are asked anew. */
@@ -130,6 +156,14 @@ fun AppModel.wakeOlderMail(ref: SenderGroupRef) {
     val search = _state.value.groupSearches[ref] ?: return
     if (!search.isOffline && search.resting.isEmpty()) return
     updateSearch(ref) { it.copy(isOffline = false, resting = emptySet(), step = it.step + 1) }
+}
+
+/** While the group is open: once back online, what stopped offline is asked for again. */
+suspend fun AppModel.followOlderMail(ref: SenderGroupRef) {
+    state.collect { state ->
+        if (state.isOffline || state.groupSearches[ref]?.isOffline != true) return@collect
+        updateSearch(ref) { it.copy(isOffline = false, step = it.step + 1) }
+    }
 }
 
 /** Asks for one more page of the sender's conversations. Network. */

@@ -53,9 +53,16 @@ suspend fun AppModel.confirmGroup(ask: GroupAsk) {
     when (ask.kind) {
         GroupAsk.Kind.Done -> runBulk(BulkAction.Apply(ThreadAction.DONE), ids)
         GroupAsk.Kind.Trash -> runBulk(BulkAction.Apply(ThreadAction.TRASH), ids)
-        GroupAsk.Kind.DeleteForever ->
-            if (deleteForever(ids) == DeleteOutcome.NeedsFullAccess) _state.update { it.copy(groupNeedsAccess = ask) }
+        GroupAsk.Kind.DeleteForever -> {
+            val generation = spaceGeneration
+            if (deleteForever(ids) == DeleteOutcome.NeedsFullAccess) askForAccess(ask, generation)
+        }
     }
+}
+
+/** Asks for full access, unless another Space, or other accounts in it, are shown than at [generation]. */
+private fun AppModel.askForAccess(ask: GroupAsk, generation: Int) {
+    if (generation == spaceGeneration) _state.update { it.copy(groupNeedsAccess = ask) }
 }
 
 /** Labels and folders are an account's own, and Trash and Spam are left by other ways. */
@@ -73,7 +80,9 @@ fun AppModel.allowGroupDelete(ask: GroupAsk) {
     val state = _state.value
     // The account asked is the first one's: a Gmail account's goes first.
     val ids = state.stillIn(ask.ref, ask.ids).sortedBy { state.account(it.accountId)?.kind != AccountKind.GMAIL }
-    grantFullAccessThenDelete(ids) { _state.update { it.copy(groupNeedsAccess = ask) } }
+    val generation = spaceGeneration
+    groupSigningIn = ask.ref
+    grantFullAccessThenDelete(ids) { askForAccess(ask, generation) }?.invokeOnCompletion { groupSigningIn = null }
 }
 
 /** Only the unread ones, so that Undo leaves the read ones read. */

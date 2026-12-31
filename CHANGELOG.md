@@ -69,6 +69,8 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 
 ### Fixed
 - **A suggested address is always the one shown.** A sender can put someone else's address where their name goes, and typing that address in To, Cc or Bcc then suggested the sender under it, so a message could go to the wrong person. Such a name is no longer shown or searched, also for people Nimbra already knows (core 0.1.146). Thanks, [kurrat](https://github.com/kurrat).
+- **No gap in a mailbox after a lot of change.** When a mail check lists a mailbox from the start again, scrolling on now continues right after its newest emails. It went on from where you had scrolled to before, and left out what lay between.
+- **The end of a list goes on once you're back online.** When the connection was lost while older mail loaded, the list kept saying "You're offline" until you scrolled again. It now loads on by itself.
 - **An edited scheduled message still goes, as you last wrote it.** On IMAP and JMAP accounts, changing a Send later message could keep it from ever being sent. It now keeps its time as it saves, and on every account it doesn't go while you are writing it.
 - **A scheduled message never goes to someone you took out.** Removing a recipient from a scheduled message you have open takes it off the schedule at once, and it goes back on, at its time, as soon as it is saved without them. With no one left to send it to, or when its time has passed, it stays in Drafts and Compose says so.
 - **A message that is gone is not called sent.** When a scheduled message's draft is no longer in Drafts at its time, Nimbra now says so and asks you to check Sent, instead of saying it was sent.

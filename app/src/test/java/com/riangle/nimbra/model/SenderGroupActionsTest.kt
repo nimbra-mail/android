@@ -3,6 +3,7 @@ package com.riangle.nimbra.model
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.ThreadPage
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.engine.OAuthConfig
 import com.riangle.nimbra.model.FakeEngine.Companion.gmail
 import com.riangle.nimbra.model.FakeEngine.Companion.imap
 import com.riangle.nimbra.model.FakeEngine.Companion.model
@@ -11,6 +12,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -305,6 +307,111 @@ class SenderGroupActionsTest {
         assertEquals(listOf("s2", "a", "s1"), listed(model, trash))
         // The one refused call, and no other.
         assertEquals(listOf("delete s2"), calls(engine, "delete"))
+    }
+
+    /** The app comes back in front, and checks for mail, before the sign-in has ended. */
+    @Test
+    fun aMailCheckDuringTheSignInKeepsTheOlderOnesToDelete() = runTest {
+        val engine = FakeEngine(listOf(gmail))
+        engine.cached[trash] = rows
+        engine.pages[trash] = ThreadPage(rows, "2")
+        engine.senderPages["g1 first"] = page("o1")
+        engine.prefs = engine.prefs.copy(groupBySender = true)
+        val google = OAuthConfig.make("123-abc.apps.googleusercontent.com", "", "com.googleusercontent.apps.123-abc")
+        val model = Fixture.app(engine, this, google).also { it.start() }
+        model.show(trash)
+        model.openSenderGroup(trashed)
+        model.loadOlderMail(trashed)
+        val all = members(model, trashed)
+        model.closeSenderGroup(trash)
+        engine.failingOnce["delete"] = NimbraException.NeedsFullAccess()
+        model.askGroup(GroupAsk.Kind.DeleteForever, trashed, all)
+        model.confirmGroup(model.state.value.groupAsk!!)
+        engine.calls.clear()
+        model.allowGroupDelete(model.state.value.groupNeedsAccess!!)
+        model.signInPageOpened()
+        model.refresh(trash)
+        model.finishSignIn("com.googleusercontent.apps.123-abc:/oauth2redirect?code=ok")
+        assertEquals(listOf("delete s2", "delete s1", "delete o1"), calls(engine, "delete"))
+        // Then the search is forgotten as any other.
+        model.refresh(trash)
+        assertNull(model.state.value.groupSearches[trashed])
+    }
+
+    /** The open group's screen: keeps what it lists, and goes back to the list as it does. */
+    private fun TestScope.showOpenGroup(model: AppModel, ref: SenderGroupRef) {
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            var hasListed = false
+            model.state.collect { state ->
+                if (state.openGroup != ref) return@collect
+                val listed = state.members(shop, ref.key, state.openGroupRows)
+                model.keepGroupRows(ref, listed)
+                if (listed.isNotEmpty()) hasListed = true
+                if (hasListed && listed.isEmpty() && state.leavesWhenEmpty(ref)) model.closeSenderGroup(ref.key)
+            }
+        }
+    }
+
+    /** The shop's group open in Trash, "o1" of it known only from its own search. */
+    private suspend fun TestScope.openInTrash(): Pair<AppModel, FakeEngine> {
+        val engine = FakeEngine(listOf(gmail))
+        engine.cached[trash] = rows
+        engine.pages[trash] = ThreadPage(rows, "2")
+        engine.senderPages["g1 first"] = page("o1")
+        engine.prefs = engine.prefs.copy(groupBySender = true)
+        val google = OAuthConfig.make("123-abc.apps.googleusercontent.com", "", "com.googleusercontent.apps.123-abc")
+        val model = Fixture.app(engine, this, google).also { it.start() }
+        model.show(trash)
+        model.openSenderGroup(trashed)
+        model.loadOlderMail(trashed)
+        showOpenGroup(model, trashed)
+        assertEquals(listOf("s2", "s1", "o1"), ids(members(model, trashed)))
+        return model to engine
+    }
+
+    /** All of it selected and refused; mail is checked before the question about access is answered. */
+    @Test
+    fun anOpenGroupRefusedFullAccessKeepsTheOlderOnesToDelete() = runTest {
+        val (model, engine) = openInTrash()
+        val all = members(model, trashed).keys(trash)
+        engine.failingOnce["delete"] = NimbraException.NeedsFullAccess()
+        assertEquals(DeleteOutcome.NeedsFullAccess, model.deleteForever(all))
+        model.refresh(trash)
+        engine.calls.clear()
+        model.grantFullAccessThenDelete(all) {}
+        model.signInPageOpened()
+        model.finishSignIn("com.googleusercontent.apps.123-abc:/oauth2redirect?code=ok")
+        assertEquals(listOf("delete s2", "delete s1", "delete o1"), calls(engine, "delete"))
+        // Deleted now: the group is left.
+        assertNull(model.state.value.openGroup)
+    }
+
+    @Test
+    fun anOpenGroupStaysUntilDeleteForeverIsAnswered() = runTest {
+        val (model, engine) = openInTrash()
+        val all = members(model, trashed).keys(trash)
+        var meanwhile: SenderGroupRef? = null
+        engine.onFail = { meanwhile = model.state.value.openGroup }
+        engine.failingOnce["delete"] = NimbraException.NeedsFullAccess()
+        model.deleteForever(all)
+        assertEquals(trashed, meanwhile)
+        assertEquals(trashed, model.state.value.openGroup)
+        assertEquals(listOf("s2", "s1", "o1"), ids(members(model, trashed)))
+    }
+
+    /** One left is no group in the list: only the open one still has it. */
+    @Test
+    fun theLastOfAnOpenGroupComesBackToItWhenRefused() = runTest {
+        val (model, engine) = openInTrash()
+        val (first, second, last) = members(model, trashed).keys(trash)
+        model.deleteForever(listOf(first, second))
+        assertEquals(listOf("o1"), ids(model.state.value.openGroupRows))
+        engine.failingOnce["delete"] = NimbraException.NeedsFullAccess()
+        assertEquals(DeleteOutcome.NeedsFullAccess, model.deleteForever(last))
+        assertEquals(trashed, model.state.value.openGroup)
+        assertEquals(listOf("o1"), ids(model.state.value.openGroupRows))
+        model.deleteForever(last)
+        assertNull(model.state.value.openGroup)
     }
 
     @Test

@@ -61,7 +61,7 @@ internal suspend fun AppModel.reloadAccounts() {
             // An account that is gone takes its filters with it, and the one being written.
             filters = state.filters.filterKeys { it in known },
             filterForm = state.filterForm?.takeIf { it.accountId in ids },
-        )
+        ).askingToo(if (spacesOn) emptySet() else ids - state.accounts.map { it.id }.toSet())
     }
     // Every-account loads still on their way were another Space's: they keep nothing.
     if (changedScope) spaceGeneration++
@@ -78,6 +78,7 @@ fun AppModel.selectAccount(accountId: String) {
     val state = _state.value
     if (accountId == state.accountId || state.accounts.none { it.id == accountId }) return
     _state.update { it.copy(accountId = accountId, split = null) }
+    closeGroupOfInboxLeft(state.inboxKey)
     showInbox()
 }
 
@@ -277,6 +278,7 @@ fun AppModel.showInboxOf(accountId: String?) {
             it.copy(inboxMergesAccounts = false, accountId = accountId, split = if (accountId == it.accountId) it.split else null)
         }
     }
+    closeGroupOfInboxLeft(state.inboxKey)
     showInbox()
 }
 

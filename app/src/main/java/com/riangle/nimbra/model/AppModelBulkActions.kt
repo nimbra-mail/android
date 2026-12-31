@@ -11,6 +11,7 @@ import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.engine.OAuthProvider
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -241,7 +242,9 @@ private suspend fun AppModel.settle(action: BulkAction, went: List<BulkItem>) {
  * once, one call each (there is no batch for it); a refused one comes back. Gmail needing its
  * full mail access first stops it, with those not deleted put back. No Undo. Network.
  */
-suspend fun AppModel.deleteForever(keys: List<ThreadKey>): DeleteOutcome {
+suspend fun AppModel.deleteForever(keys: List<ThreadKey>): DeleteOutcome = countingDeletion { deleteNow(keys) }
+
+private suspend fun AppModel.deleteNow(keys: List<ThreadKey>): DeleteOutcome {
     val host = host ?: return DeleteOutcome.Failed
     val items = bulkItems(keys)
     if (items.isEmpty()) return DeleteOutcome.Failed
@@ -289,10 +292,10 @@ suspend fun AppModel.deleteForever(keys: List<ThreadKey>): DeleteOutcome {
  * good needs, then deletes the threads once the sign-in is through; [needsAccessAgain] when
  * Gmail still needs it after.
  */
-fun AppModel.grantFullAccessThenDelete(keys: List<ThreadKey>, needsAccessAgain: () -> Unit) {
-    val accountId = keys.firstOrNull()?.accountId ?: return
+fun AppModel.grantFullAccessThenDelete(keys: List<ThreadKey>, needsAccessAgain: () -> Unit): Job? {
+    val accountId = keys.firstOrNull()?.accountId ?: return null
     signIn(OAuthProvider.Google, again = accountId, fullAccess = true)
-    work.launch {
+    return work.launch {
         if (!signedInAgain()) return@launch
         if (deleteForever(keys) == DeleteOutcome.NeedsFullAccess) needsAccessAgain()
     }

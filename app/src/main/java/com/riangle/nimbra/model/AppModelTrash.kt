@@ -25,7 +25,19 @@ enum class DeleteOutcome {
  * Deletes a thread for good, from the server too: it leaves every list at once and comes back
  * when the server refuses. Already gone counts as deleted. Network.
  */
-suspend fun AppModel.deleteForever(key: ThreadKey): DeleteOutcome {
+suspend fun AppModel.deleteForever(key: ThreadKey): DeleteOutcome = countingDeletion { deleteNow(key) }
+
+/** Runs [delete] as one of `deletingForever`: an open group it empties stays until it is answered. */
+internal suspend fun AppModel.countingDeletion(delete: suspend () -> DeleteOutcome): DeleteOutcome {
+    _state.update { it.copy(deletingForever = it.deletingForever + 1) }
+    try {
+        return delete()
+    } finally {
+        _state.update { it.copy(deletingForever = it.deletingForever - 1) }
+    }
+}
+
+private suspend fun AppModel.deleteNow(key: ThreadKey): DeleteOutcome {
     val host = host ?: return DeleteOutcome.Failed
     val before = _state.value
     remove(key)

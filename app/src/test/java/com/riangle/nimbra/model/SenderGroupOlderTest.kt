@@ -319,4 +319,23 @@ class SenderGroupOlderTest {
         }
         assertFalse(next == key("a"))
     }
+
+    /** What opens beside the list is marked read: only a tap opens one of a group. */
+    @Test
+    fun noneOfAGroupOpensByItself() = runTest {
+        val (model, base) = opened()
+        // The one beside has gone, and only the open group is left.
+        assertNull(beside(model, "a") { model.markDoneFromThread(key("a")) })
+        // Nothing beside a list of groups alone, and one is opened.
+        assertNull(model.selectionBeside(ListChoice.Inbox, emptyList(), null, older = false))
+        assertTrue(base.calls.none { it.endsWith("MARK_READ") })
+    }
+
+    @Test
+    fun withoutGroupsTheFirstOpensByItself() = runTest {
+        val (model, _) = opened()
+        model.closeSenderGroup(inbox)
+        model._state.update { it.copy(preferences = it.preferences?.copy(groupBySender = false)) }
+        assertEquals(key("s2"), model.selectionBeside(ListChoice.Inbox, emptyList(), null, older = false))
+    }
 }

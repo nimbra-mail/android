@@ -251,6 +251,8 @@ data class AppState(
     val openGroup: SenderGroupRef? = null,
     /** The rows the open group last listed: one left stays among them, for the screen and selecting. */
     val openGroupRows: List<ThreadRow> = emptyList(),
+    /** Delete forever calls on their way: what they took off the lists may still come back. */
+    val deletingForever: Int = 0,
     /** What open groups found beyond their lists, and those whose sender has nothing older. */
     val groupSearches: Map<SenderGroupRef, SenderGroupSearch> = emptyMap(),
     val wholeGroups: Set<SenderGroupRef> = emptySet(),
@@ -534,6 +536,8 @@ class AppModel(
     internal var rowsGeneration = 0
     /** The searches for a sender's older mail started so far (AppModelSenderGroups). Main thread. */
     internal var groupTokens = 0L
+    /** The group whose Delete forever waits for a sign-in: a mail check keeps what it found. Main thread. */
+    internal var groupSigningIn: SenderGroupRef? = null
     /** How long the pause after a rate limit sleeps; a test's own. */
     internal var groupSleep: suspend (Long) -> Unit = { delay(it) }
     /** Where each account's next page starts in an every-account list of messages (AppModelMessages). Main thread. */

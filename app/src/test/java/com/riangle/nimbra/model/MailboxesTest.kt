@@ -124,6 +124,59 @@ class MailboxesTest {
         assertTrue(model.state.value.inboxListing!!.isFresh)
     }
 
+    /** "a" to "d" of Sent in two pages, [end]: the second is the last. Then checked with [kept] on the phone and [next] after it. */
+    private suspend fun TestScope.checkedAgain(kept: List<String>, next: String?, end: Boolean): Listing {
+        val engine = FakeEngine(listOf(imap))
+        val sent = ListingKey("i1", Mailbox.Sent)
+        engine.cached[sent] = listOf(row("a"), row("b"))
+        engine.pages[sent] = ThreadPage(emptyList(), "p2")
+        engine.more[sent] = ThreadPage(listOf(row("c"), row("d")), if (end) null else "p3")
+        val model = started(engine, this)
+        model.showListing(sent)
+        model.loadMoreMailbox(sent)
+        engine.cached[sent] = kept.map { row(it) }
+        engine.pages[sent] = ThreadPage(emptyList(), next)
+        model.refresh(sent)
+        return model.state.value.listings.getValue(sent).also { listing -> assertEquals(kept, listing.threads.map { it.id }) }
+    }
+
+    @Test fun theEndStaysKnownWhileEveryRowDoes() = runTest {
+        // Blocked mail is not listed, so the engine finds a page after fewer rows than the server has.
+        assertNull(checkedAgain(listOf("new", "a", "b", "c", "d"), next = "p2", end = true).nextPage)
+        assertEquals("p3", checkedAgain(listOf("new", "a", "b", "c", "d"), next = "p2", end = false).nextPage)
+    }
+
+    @Test fun aListThatLostItsOlderRowsHasMore() = runTest {
+        assertEquals("p2", checkedAgain(listOf("new", "a"), next = "p2", end = true).nextPage)
+    }
+
+    @Test fun olderMailThatCameInMayHaveMoreAfterIt() = runTest {
+        assertEquals("p2", checkedAgain(listOf("a", "b", "c", "d", "older"), next = "p2", end = true).nextPage)
+    }
+
+    @Test fun aListThatLostItsOlderRowsGoesOnRightAfterTheFirstPage() = runTest {
+        assertEquals("p2", checkedAgain(listOf("new", "a"), next = "p2", end = false).nextPage)
+    }
+
+    @Test fun theEndOfAllInboxesStaysKnownAtAMailCheck() = runTest {
+        val engine = FakeEngine(listOf(gmail, imap))
+        engine.allInboxRows = (1..40).map { row("g$it", account = "g1", seconds = 1_800_000_000L - it) } + row("i", account = "i1")
+        val inbox = ListingKey("g1", Mailbox.Inbox)
+        engine.cached[inbox] = engine.allInboxRows.filter { it.accountId == "g1" }.take(30)
+        engine.pages[inbox] = ThreadPage(emptyList(), "p2")
+        val model = started(engine, this)
+        model.showListing(ListingKey.allInboxes)
+        assertNotNull(model.state.value.listings[ListingKey.allInboxes]?.nextPage)
+        model.loadMoreListing(ListingKey.allInboxes)
+        assertNull(model.state.value.listings[ListingKey.allInboxes]?.nextPage)
+        // One account's check, then every account's.
+        model.refresh(inbox)
+        assertNull(model.state.value.listings[ListingKey.allInboxes]?.nextPage)
+        model.refreshAll()
+        assertNull(model.state.value.listings[ListingKey.allInboxes]?.nextPage)
+        assertEquals(41, model.state.value.listings[ListingKey.allInboxes]?.threads?.size)
+    }
+
     // All inboxes
 
     @Test fun allInboxesMergesEveryAccountNewestFirst() = runTest {
