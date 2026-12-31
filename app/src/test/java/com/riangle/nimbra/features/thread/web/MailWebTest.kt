@@ -34,6 +34,12 @@ class MailWebTest {
         assertTrue(MailDocument.DEFAULTS.contains(":where(td,th) :where(img){max-width:calc(100vw - 40px)}"))
     }
 
+    @Test fun aListItemsTextStaysBesideItsBullet() {
+        // Google Docs puts `white-space:pre` on each item, around a paragraph on lines of its own.
+        val item = "<ul><li style=\"white-space:pre\">\n<p style=\"margin:0\">Sample item</p>\n</li></ul>"
+        assertTrue(MailDocument.html(item, images = false).contains("li:has(>p){white-space:normal!important}"))
+    }
+
     @Test fun linkTagsAreMadeInert() {
         val mail = "<LINK rel=\"preconnect\" href=\"https://t.example\"><link/><Link\thref=x><linked>ok</linked><p>link</p>"
         val inert = MailDocument.withoutLinks(mail)

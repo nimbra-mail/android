@@ -68,6 +68,7 @@ What changes in the Android app. The format follows [Keep a Changelog](https://k
 - **Anonymous usage counts**, as on the Mac and iOS: each time Nimbra opens, a release build sends one count to PostHog (EU) with the app version, `os: android` and the Android version, and whether it is the first open today. No ID that lasts, no address, nothing about your accounts or mail; never from debug builds. The README's Telemetry section shows the whole event.
 
 ### Fixed
+- In an email written in Google Docs, a list item's text stays beside its bullet instead of dropping to the line below.
 - **A suggested address is always the one shown.** A sender can put someone else's address where their name goes, and typing that address in To, Cc or Bcc then suggested the sender under it, so a message could go to the wrong person. Such a name is no longer shown or searched, also for people Nimbra already knows (core 0.1.146). Thanks, [kurrat](https://github.com/kurrat).
 - **An edited scheduled message still goes, as you last wrote it.** On IMAP and JMAP accounts, changing a Send later message could keep it from ever being sent. It now keeps its time as it saves, and on every account it doesn't go while you are writing it.
 - **A scheduled message never goes to someone you took out.** Removing a recipient from a scheduled message you have open takes it off the schedule at once, and it goes back on, at its time, as soon as it is saved without them. With no one left to send it to, or when its time has passed, it stays in Drafts and Compose says so.

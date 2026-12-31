@@ -31,6 +31,9 @@ object MailDocument {
         // Code wraps, as Spark and Mail do: a diff's long lines would otherwise make the page
         // several screens wide, and fitting it would shrink the whole mail until unreadable.
         "pre{white-space:pre-wrap!important;overflow-wrap:anywhere!important}" +
+        // Google Docs puts `white-space:pre` on each list item, around a paragraph on lines of
+        // its own: those line breaks would be drawn, leaving the bullet above its text.
+        "li:has(>p){white-space:normal!important}" +
         ":where(img){max-width:100%;height:auto}" +
         // In a table, an image capped at 100% counts as no width when the cell is sized, so a
         // small one (GitHub's 20 px avatar beside its text) is squeezed to a sliver. There it
