@@ -1,5 +1,6 @@
 package com.riangle.nimbra.model
 
+import com.riangle.nimbra.core.StarredSenderEntry
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.AccountPhoto
@@ -826,6 +827,25 @@ class SampleEngine(
     override fun setPreferences(preferences: Preferences) = synchronized(lock) { this.preferences = preferences }
 
     override fun markReadAfterMs(): UInt? = 0u
+
+    private val starred = mutableListOf<StarredSenderEntry>()
+
+    override fun starredSenders(): List<StarredSenderEntry> = synchronized(lock) { starred.toList() }
+
+    override fun starSender(address: String): Boolean = synchronized(lock) {
+        if (starred.any { it.address.equals(address, ignoreCase = true) }) return false
+        starred.add(StarredSenderEntry(address.lowercase(), System.currentTimeMillis()))
+    }
+
+    override fun unstarSender(address: String): StarredSenderEntry? = synchronized(lock) {
+        val entry = starred.firstOrNull { it.address.equals(address, ignoreCase = true) } ?: return null
+        starred.remove(entry)
+        entry
+    }
+
+    override fun restoreStarredSender(sender: StarredSenderEntry) {
+        synchronized(lock) { starred.add(sender) }
+    }
 
     // Actions
 

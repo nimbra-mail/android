@@ -73,10 +73,12 @@ suspend fun AppModel.blockSender(key: ThreadKey) {
         forgetLeft(key)
         // Its row in Gatekeeper too.
         loadWaiting()
+        loadStarredSenders()
         return
     }
     reached(key.accountId)
     loadBlocked(key.accountId)
+    loadStarredSenders()
     withdrawNotifications(setOf(key))
     relistMessagesAfter(key)
     val name = person.name.ifEmpty { person.address }
@@ -112,6 +114,7 @@ suspend fun AppModel.unblock(address: String, accountId: String, threadId: Strin
         }
         return
     }
+    loadStarredSenders()
     if (threadId != null) {
         reached(accountId)
         // Back in the inbox: no longer kept out of it.

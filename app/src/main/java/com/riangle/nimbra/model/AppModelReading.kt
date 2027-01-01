@@ -497,6 +497,8 @@ suspend fun AppModel.moveToInbox(key: ThreadKey): Removal? {
         ActionOutcome.QUEUED -> _state.update { it.copy(isOffline = true) }
     }
     if (outcome == ActionOutcome.DONE) loadCachedCounts(key.accountId)
+    // Out of Blocked: the engine lists the sender as starred again.
+    loadStarredSenders()
     val inverse = functions.undoAction(action) ?: return null
     val removal = Removal(key, inverse, places, found = found)
     show(Toast(if (from == Mailbox.Trash) Toast.What.Restored else Toast.What.MovedToInbox)) { undo(removal) }

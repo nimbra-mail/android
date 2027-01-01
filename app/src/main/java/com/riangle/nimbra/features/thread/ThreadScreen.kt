@@ -1,5 +1,8 @@
 package com.riangle.nimbra.features.thread
 
+import com.riangle.nimbra.model.toggleStarSenderOf
+import com.riangle.nimbra.model.starrableSenders
+import com.riangle.nimbra.model.isStarredSender
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Context
@@ -513,10 +516,10 @@ private fun More(
     val colors = NimbraTheme.colors
     val scope = rememberCoroutineScope()
     @Composable
-    fun item(title: Int, icon: NimbraIcon, destructive: Boolean = false, run: () -> Unit) {
+    fun item(title: Int, icon: NimbraIcon, destructive: Boolean = false, arg: String? = null, run: () -> Unit) {
         val tint = if (destructive) colors.accentRose else colors.textPrimary
         DropdownMenuItem(
-            text = { Text(stringResource(title), style = NimbraTextStyle.Body.style, color = tint) },
+            text = { Text(if (arg == null) stringResource(title) else stringResource(title, arg), style = NimbraTextStyle.Body.style, color = tint) },
             leadingIcon = { Icon(icon, size = 18.dp, tint = tint) },
             onClick = {
                 close()
@@ -540,6 +543,14 @@ private fun More(
     item(R.string.move_to, NimbraIcon.Folder) { label(LabelRequest.Mode.Move) }
     if (state.sortsSender(key)) item(R.string.always_show_in, NimbraIcon.Inbox, run = sortSender)
     if (state.filterSource(key) != null) item(R.string.filters_like_this, NimbraIcon.Sort) { model.newFilterLike(key) }
+    for (person in state.starrableSenders(key, model.functions)) {
+        val listed = state.isStarredSender(person.address)
+        item(
+            if (listed) R.string.stop_starring_address else R.string.star_address,
+            if (listed) NimbraIcon.StarMinus else NimbraIcon.Star,
+            arg = RelatedMail.shown(person.address),
+        ) { model.toggleStarSenderOf(key, person.address) }
+    }
     val starred = state.thread(key)?.starred == true
     item(if (starred) R.string.remove_star else R.string.star, NimbraIcon.Star) { scope.launch { model.toggleStar(key) } }
     HorizontalDivider(color = colors.borderSubtle)

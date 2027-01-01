@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">Destacar a %1$s</string>
+    <string name="stop_starring_address">Dejar de destacar a %1$s</string>
+    <string name="starred_sender_added">%1$s se añadió a los remitentes destacados</string>
+    <string name="starred_sender_removed">%1$s se quitó de los remitentes destacados</string>
+    <string name="starred_senders_full">Puedes tener como máximo 500 remitentes destacados</string>
+    <string name="star_header">ESTRELLA</string>
+    <string name="starred_sender_list">Lista de remitentes destacados</string>
+    <string name="starred_senders">Remitentes destacados</string>
+    <string name="starred_senders_note">El correo nuevo de estas personas recibe una estrella.</string>
+    <string name="auto_star_senders">Destacar automáticamente a remitentes elegidos</string>
+    <string name="collapse_starred">Contraer los correos destacados</string>
+    <string name="collapse_starred_note">Solo se ven los más recientes, con «Mostrar todo» para el resto. Si está desactivado, la sección los muestra todos.</string>
+    <string name="starred_senders_empty">Todavía nadie</string>
+    <string name="starred_show_all">Mostrar todo</string>
+    <string name="starred_senders_empty_note">Para añadir a alguien, mantén pulsado uno de sus correos y elige «Destacar a …» con su dirección.</string>
+</resources>

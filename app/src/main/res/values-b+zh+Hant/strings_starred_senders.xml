@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">為%1$s加星號</string>
+    <string name="stop_starring_address">停止為%1$s加星號</string>
+    <string name="starred_sender_added">已將 %1$s 加入星號寄件人</string>
+    <string name="starred_sender_removed">已將 %1$s 從星號寄件人移除</string>
+    <string name="starred_senders_full">星號寄件人最多 500 位</string>
+    <string name="star_header">星號</string>
+    <string name="starred_sender_list">星號寄件人清單</string>
+    <string name="starred_senders">星號寄件人</string>
+    <string name="starred_senders_note">這些人寄來的新郵件會加上星號。</string>
+    <string name="auto_star_senders">自動為所選寄件人加星號</string>
+    <string name="collapse_starred">收合星號郵件</string>
+    <string name="collapse_starred_note">僅顯示最新的郵件，其餘可透過「全部顯示」查看。關閉後，該區段會列出所有郵件。</string>
+    <string name="starred_senders_empty">尚無寄件人</string>
+    <string name="starred_show_all">顯示全部</string>
+    <string name="starred_senders_empty_note">要加入某人，請按住其中一封郵件，然後選擇帶有其地址的「為…加星號」。</string>
+</resources>

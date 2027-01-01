@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">%1$s met ster markeren</string>
+    <string name="stop_starring_address">%1$s niet meer met ster markeren</string>
+    <string name="starred_sender_added">%1$s toegevoegd aan afzenders met ster</string>
+    <string name="starred_sender_removed">%1$s verwijderd uit afzenders met ster</string>
+    <string name="starred_senders_full">Je kunt maximaal 500 afzenders met ster hebben</string>
+    <string name="star_header">STER</string>
+    <string name="starred_sender_list">Lijst van afzenders met ster</string>
+    <string name="starred_senders">Afzenders met ster</string>
+    <string name="starred_senders_note">Nieuwe e-mail van deze mensen krijgt een ster.</string>
+    <string name="auto_star_senders">Gekozen afzenders automatisch van ster voorzien</string>
+    <string name="collapse_starred">E-mails met ster samenvouwen</string>
+    <string name="collapse_starred_note">Alleen de nieuwste worden getoond, met ‘Alles tonen’ voor de rest. Als dit uit staat, toont de sectie ze allemaal.</string>
+    <string name="starred_senders_empty">Nog niemand</string>
+    <string name="starred_show_all">Toon alles</string>
+    <string name="starred_senders_empty_note">Wil je iemand toevoegen, houd dan een e-mail van die persoon ingedrukt en kies ‘… met ster markeren’ met het adres.</string>
+</resources>

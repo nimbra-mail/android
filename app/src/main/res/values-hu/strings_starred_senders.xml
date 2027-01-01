@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">%1$s csillagozása</string>
+    <string name="stop_starring_address">%1$s csillagozásának leállítása</string>
+    <string name="starred_sender_added">%1$s hozzáadva a csillagozott feladókhoz</string>
+    <string name="starred_sender_removed">%1$s eltávolítva a csillagozott feladók közül</string>
+    <string name="starred_senders_full">Legfeljebb 500 csillagozott feladója lehet</string>
+    <string name="star_header">CSILLAG</string>
+    <string name="starred_sender_list">Csillagozott feladók listája</string>
+    <string name="starred_senders">Csillagozott feladók</string>
+    <string name="starred_senders_note">Az ő új leveleik csillagot kapnak.</string>
+    <string name="auto_star_senders">Kiválasztott feladók automatikus csillagozása</string>
+    <string name="collapse_starred">Csillagozott levelek összecsukása</string>
+    <string name="collapse_starred_note">Csak a legújabbak látszanak, a többit a „Összes megjelenítése” mutatja meg. Kikapcsolva a szakasz mindegyiket felsorolja.</string>
+    <string name="starred_senders_empty">Még senki</string>
+    <string name="starred_show_all">Összes megjelenítése</string>
+    <string name="starred_senders_empty_note">Ha hozzá szeretne adni valakit, tartsa az ujját az egyik levelén, és válassza a címével a „… csillagozása” lehetőséget.</string>
+</resources>

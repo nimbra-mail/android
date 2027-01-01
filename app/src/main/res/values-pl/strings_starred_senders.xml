@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">Oznacz gwiazdką: %1$s</string>
+    <string name="stop_starring_address">Przestań oznaczać gwiazdką: %1$s</string>
+    <string name="starred_sender_added">Dodano do nadawców z gwiazdką: %1$s</string>
+    <string name="starred_sender_removed">Usunięto z nadawców z gwiazdką: %1$s</string>
+    <string name="starred_senders_full">Możesz mieć najwyżej 500 nadawców z gwiazdką</string>
+    <string name="star_header">GWIAZDKA</string>
+    <string name="starred_sender_list">Lista nadawców z gwiazdką</string>
+    <string name="starred_senders">Nadawcy z gwiazdką</string>
+    <string name="starred_senders_note">Nowa poczta od tych osób dostaje gwiazdkę.</string>
+    <string name="auto_star_senders">Automatyczna gwiazdka dla wybranych nadawców</string>
+    <string name="collapse_starred">Zwijaj wiadomości z gwiazdką</string>
+    <string name="collapse_starred_note">Widać tylko najnowsze, a resztę pokazuje „Pokaż wszystkie”. Po wyłączeniu sekcja zawiera wszystkie.</string>
+    <string name="starred_senders_empty">Jeszcze nikogo</string>
+    <string name="starred_show_all">Pokaż wszystkie</string>
+    <string name="starred_senders_empty_note">Aby kogoś dodać, przytrzymaj jeden z jego e-maili i wybierz „Oznacz gwiazdką: …” z jego adresem.</string>
+</resources>

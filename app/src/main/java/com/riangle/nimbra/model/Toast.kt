@@ -58,6 +58,9 @@ data class Toast(
         data class LabelDeleted(val folder: Boolean) : What
         /** An account turned off, by its address. */
         data class AccountTurnedOff(val email: String) : What
+        data class SenderStarred(val address: String) : What
+        data class SenderUnstarred(val address: String) : What
+        data object StarredSendersFull : What
         /** A sender blocked, by their name or address. */
         data class Blocked(val name: String) : What
         /** Gatekeeper: a new sender accepted, or blocked, by their name or address. */

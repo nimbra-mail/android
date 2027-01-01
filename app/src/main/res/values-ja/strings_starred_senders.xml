@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">%1$sにスターを付ける</string>
+    <string name="stop_starring_address">%1$sのスター指定を解除</string>
+    <string name="starred_sender_added">%1$s をスター付き差出人に追加しました</string>
+    <string name="starred_sender_removed">%1$s をスター付き差出人から削除しました</string>
+    <string name="starred_senders_full">スター付き差出人は 500 件までです</string>
+    <string name="star_header">スター</string>
+    <string name="starred_sender_list">スター付き差出人の一覧</string>
+    <string name="starred_senders">スター付き差出人</string>
+    <string name="starred_senders_note">この人たちからの新着メールにはスターが付きます。</string>
+    <string name="auto_star_senders">選択した差出人に自動でスターを付ける</string>
+    <string name="collapse_starred">スター付きメールを折りたたむ</string>
+    <string name="collapse_starred_note">新しいものだけを表示し、残りは「すべて表示」で表示します。オフにすると、セクションにすべて表示されます。</string>
+    <string name="starred_senders_empty">まだ誰もいません</string>
+    <string name="starred_show_all">すべて表示</string>
+    <string name="starred_senders_empty_note">追加するには、その人のメールを長押しして、アドレス付きの「…にスターを付ける」を選びます。</string>
+</resources>

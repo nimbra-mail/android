@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">Aggiungi %1$s a Speciali</string>
+    <string name="stop_starring_address">Rimuovi %1$s da Speciali</string>
+    <string name="starred_sender_added">%1$s aggiunto ai mittenti Speciali</string>
+    <string name="starred_sender_removed">%1$s rimosso dai mittenti Speciali</string>
+    <string name="starred_senders_full">Puoi avere al massimo 500 mittenti Speciali</string>
+    <string name="star_header">STELLA</string>
+    <string name="starred_sender_list">Elenco dei mittenti speciali</string>
+    <string name="starred_senders">Mittenti Speciali</string>
+    <string name="starred_senders_note">La nuova posta di queste persone viene aggiunta a Speciali.</string>
+    <string name="auto_star_senders">Aggiungi stella automatica ai mittenti scelti</string>
+    <string name="collapse_starred">Comprimi le email Speciali</string>
+    <string name="collapse_starred_note">Si vedono solo le più recenti, con “Mostra tutto” per le altre. Se disattivato, la sezione le elenca tutte.</string>
+    <string name="starred_senders_empty">Ancora nessuno</string>
+    <string name="starred_show_all">Mostra tutto</string>
+    <string name="starred_senders_empty_note">Per aggiungere qualcuno, tieni premuta una sua email e scegli “Aggiungi … a Speciali” con il suo indirizzo.</string>
+</resources>

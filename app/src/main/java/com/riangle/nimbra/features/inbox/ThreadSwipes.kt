@@ -1,5 +1,6 @@
 package com.riangle.nimbra.features.inbox
 
+import com.riangle.nimbra.model.toggleStarSenderOf
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
@@ -215,6 +216,8 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
                 markRead = { scope.launch { model.markRead(it) } },
                 markUnread = { scope.launch { model.markUnread(it) } },
                 toggleStar = { scope.launch { model.toggleStar(it) } },
+                toggleStarSender = { key, person -> model.toggleStarSenderOf(key, person.address) },
+                functions = model.functions,
                 markDone = { scope.launch { model.markDone(it) } },
                 moveToInbox = { scope.launch { model.moveToInbox(it) } },
                 label = { labelling = it },

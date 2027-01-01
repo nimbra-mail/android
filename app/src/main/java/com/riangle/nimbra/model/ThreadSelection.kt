@@ -19,6 +19,8 @@ data class ThreadSelection(
     val anchor: ThreadKey? = null,
     /** Picking inside an open group: whose. */
     val sender: String? = null,
+    /** Picked in the Inbox with its sections: Select all takes only what they list. */
+    val sectioned: Boolean = false,
 )
 
 /**

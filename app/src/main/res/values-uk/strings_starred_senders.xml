@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">Позначати зірочкою: %1$s</string>
+    <string name="stop_starring_address">Не позначати зірочкою: %1$s</string>
+    <string name="starred_sender_added">%1$s додано до відправників із зірочкою</string>
+    <string name="starred_sender_removed">%1$s вилучено з відправників із зірочкою</string>
+    <string name="starred_senders_full">Відправників із зірочкою може бути щонайбільше 500</string>
+    <string name="star_header">ЗІРОЧКА</string>
+    <string name="starred_sender_list">Список відправників із зірочкою</string>
+    <string name="starred_senders">Відправники із зірочкою</string>
+    <string name="starred_senders_note">Нові листи від вибраних вами людей отримують зірочку.</string>
+    <string name="auto_star_senders">Автоматична зірочка для вибраних відправників</string>
+    <string name="collapse_starred">Згортати листи із зірочкою</string>
+    <string name="collapse_starred_note">Видно лише найновіші, решту відкриває Показати всі. Коли вимкнено, у секції всі листи.</string>
+    <string name="starred_senders_empty">Поки нікого</string>
+    <string name="starred_show_all">Показати всі</string>
+    <string name="starred_senders_empty_note">Щоб додати людину, торкніться одного з її листів, утримуйте та виберіть «Позначати зірочкою: …» з її адресою.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">Lisää tähti: %1$s</string>
+    <string name="stop_starring_address">Lopeta tähdittäminen: %1$s</string>
+    <string name="starred_sender_added">%1$s lisättiin tähdellisiin lähettäjiin</string>
+    <string name="starred_sender_removed">%1$s poistettiin tähdellisistä lähettäjistä</string>
+    <string name="starred_senders_full">Tähdellisiä lähettäjiä voi olla enintään 500</string>
+    <string name="star_header">TÄHTI</string>
+    <string name="starred_sender_list">Tähdellisten lähettäjien luettelo</string>
+    <string name="starred_senders">Tähdelliset lähettäjät</string>
+    <string name="starred_senders_note">Näiden ihmisten uudet viestit saavat tähden.</string>
+    <string name="auto_star_senders">Tähditä valitut lähettäjät automaattisesti</string>
+    <string name="collapse_starred">Tiivistä tähdelliset viestit</string>
+    <string name="collapse_starred_note">Vain uusimmat näkyvät, ja Näytä kaikki tuo loput. Kun asetus on pois päältä, osiossa näkyvät kaikki.</string>
+    <string name="starred_senders_empty">Ei vielä ketään</string>
+    <string name="starred_show_all">Näytä kaikki</string>
+    <string name="starred_senders_empty_note">Lisää joku painamalla pitkään hänen sähköpostiaan ja valitsemalla ”Lisää tähti: …”, jossa on hänen osoitteensa.</string>
+</resources>

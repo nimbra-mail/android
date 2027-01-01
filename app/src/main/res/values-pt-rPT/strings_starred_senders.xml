@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">Marcar %1$s com estrela</string>
+    <string name="stop_starring_address">Deixar de marcar %1$s com estrela</string>
+    <string name="starred_sender_added">%1$s foi adicionado aos remetentes com estrela</string>
+    <string name="starred_sender_removed">%1$s foi removido dos remetentes com estrela</string>
+    <string name="starred_senders_full">Pode ter no máximo 500 remetentes com estrela</string>
+    <string name="star_header">ESTRELA</string>
+    <string name="starred_sender_list">Lista de remetentes com estrela</string>
+    <string name="starred_senders">Remetentes com estrela</string>
+    <string name="starred_senders_note">O novo correio destas pessoas recebe uma estrela.</string>
+    <string name="auto_star_senders">Marcar remetentes escolhidos com estrela automaticamente</string>
+    <string name="collapse_starred">Recolher e-mails com estrela</string>
+    <string name="collapse_starred_note">Só os mais recentes são mostrados, com “Mostrar tudo” para os restantes. Desativado, a secção lista todos.</string>
+    <string name="starred_senders_empty">Ainda ninguém</string>
+    <string name="starred_show_all">Mostrar tudo</string>
+    <string name="starred_senders_empty_note">Para adicionar alguém, mantenha premido um e-mail dessa pessoa e escolha “Marcar … com estrela” com o endereço dela.</string>
+</resources>

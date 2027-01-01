@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">Αστέρι: %1$s</string>
+    <string name="stop_starring_address">Διακοπή αστεριού: %1$s</string>
+    <string name="starred_sender_added">Προστέθηκε στους αποστολείς με αστέρι: %1$s</string>
+    <string name="starred_sender_removed">Αφαιρέθηκε από τους αποστολείς με αστέρι: %1$s</string>
+    <string name="starred_senders_full">Μπορείτε να έχετε το πολύ 500 αποστολείς με αστέρι</string>
+    <string name="star_header">ΑΣΤΕΡΙ</string>
+    <string name="starred_sender_list">Λίστα αποστολέων με αστέρι</string>
+    <string name="starred_senders">Αποστολείς με αστέρι</string>
+    <string name="starred_senders_note">Τα νέα μηνύματα από αυτά τα άτομα παίρνουν αστέρι.</string>
+    <string name="auto_star_senders">Αυτόματο αστέρι σε επιλεγμένους αποστολείς</string>
+    <string name="collapse_starred">Σύμπτυξη μηνυμάτων με αστέρι</string>
+    <string name="collapse_starred_note">Εμφανίζονται μόνο τα νεότερα, με «Εμφάνιση όλων» για τα υπόλοιπα. Όταν είναι ανενεργό, η ενότητα τα εμφανίζει όλα.</string>
+    <string name="starred_senders_empty">Κανένας ακόμη</string>
+    <string name="starred_show_all">Εμφάνιση όλων</string>
+    <string name="starred_senders_empty_note">Για να προσθέσετε κάποιον, αγγίξτε παρατεταμένα ένα email του και επιλέξτε «Αστέρι: …» με τη διεύθυνσή του.</string>
+</resources>

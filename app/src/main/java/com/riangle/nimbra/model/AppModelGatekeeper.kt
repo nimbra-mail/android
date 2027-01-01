@@ -193,6 +193,7 @@ private suspend fun AppModel.give(answer: Answered, settle: () -> Unit) {
         reached(account)
         loadBlocked(account)
     }
+    loadStarredSenders()
     offerUndo(answer)
     recount(account, relists = answer.accept)
     if (answer.accept) {
@@ -221,6 +222,7 @@ private fun AppModel.undo(answer: Answered) = inTurn(answer.sender, PendingAnswe
     }
     loadWaiting()
     if (!answer.accept) loadBlocked(account)
+    loadStarredSenders()
     recount(account, relists = true)
 }
 

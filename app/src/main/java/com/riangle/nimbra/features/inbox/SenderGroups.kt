@@ -1,5 +1,7 @@
 package com.riangle.nimbra.features.inbox
 
+import com.riangle.nimbra.model.functions
+import com.riangle.nimbra.model.toggleStarSenderOf
 import androidx.compose.runtime.Composable
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.features.labels.LabelsSheet
@@ -67,6 +69,8 @@ fun senderGroupRows(
                     markRead = { model.work.launch { model.markGroupRead(ref, group.threads) } },
                     move = { model.moveGroup(ref, group.threads) },
                     ask = { kind -> model.askGroup(kind, ref, group.threads) },
+                    toggleStarSender = { key -> model.toggleStarSenderOf(key, ref.sender) },
+                    functions = model.functions,
                 ),
             )
         }

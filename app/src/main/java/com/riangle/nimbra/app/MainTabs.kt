@@ -1,5 +1,7 @@
 package com.riangle.nimbra.app
 
+import com.riangle.nimbra.model.showedRequestedList
+import com.riangle.nimbra.model.showsMailboxList
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.spring
@@ -198,6 +200,21 @@ fun MainTabs(model: AppModel, state: AppState) {
             nav.popBackStack<GatekeeperRoute>(inclusive = true)
             spaceChanges++
         }
+    }
+    // The Mailboxes tab's list, a thread over it or not; its first page lists none.
+    LaunchedEffect(destination) {
+        when {
+            destination?.hasRoute(MailboxRoute::class) == true -> model.showsMailboxList(shownList)
+            destination?.hasRoute(MailboxesRoute::class) == true -> model.showsMailboxList(null)
+        }
+    }
+    // Show all under the Starred section: that mailbox on the Mailboxes tab, over its first page.
+    LaunchedEffect(state.requestedList) {
+        val key = state.requestedList ?: return@LaunchedEffect
+        if (tab != AppTab.Mailboxes) select(nav, AppTab.Mailboxes, tab, reselections)
+        nav.popBackStack(MailboxesRoute, inclusive = false)
+        nav.navigate(MailboxRoute(key.accountId, key.mailbox.routeId))
+        model.showedRequestedList()
     }
     // A tapped notification's thread opens in the Inbox, as a tap on its row does.
     LaunchedEffect(state.notifications.notifiedThread) {

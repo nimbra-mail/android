@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">Stjernemerk %1$s</string>
+    <string name="stop_starring_address">Slutt å stjernemerke %1$s</string>
+    <string name="starred_sender_added">%1$s er lagt til i stjernemerkede avsendere</string>
+    <string name="starred_sender_removed">%1$s er fjernet fra stjernemerkede avsendere</string>
+    <string name="starred_senders_full">Du kan ha høyst 500 stjernemerkede avsendere</string>
+    <string name="star_header">STJERNE</string>
+    <string name="starred_sender_list">Liste over avsendere med stjerne</string>
+    <string name="starred_senders">Stjernemerkede avsendere</string>
+    <string name="starred_senders_note">Ny e-post fra disse personene får en stjerne.</string>
+    <string name="auto_star_senders">Stjernemerk valgte avsendere automatisk</string>
+    <string name="collapse_starred">Slå sammen stjernemerkede e-poster</string>
+    <string name="collapse_starred_note">Bare de nyeste vises, med «Vis alle» for resten. Når dette er av, viser seksjonen alle.</string>
+    <string name="starred_senders_empty">Ingen ennå</string>
+    <string name="starred_show_all">Vis alle</string>
+    <string name="starred_senders_empty_note">Vil du legge til noen, hold inne en av e-postene deres og velg «Stjernemerk …» med adressen.</string>
+</resources>

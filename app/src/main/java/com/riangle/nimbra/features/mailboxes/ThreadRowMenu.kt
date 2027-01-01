@@ -1,5 +1,9 @@
 package com.riangle.nimbra.features.mailboxes
 
+import com.riangle.nimbra.engine.EngineFunctions
+import com.riangle.nimbra.model.starrableSenders
+import com.riangle.nimbra.model.isStarredSender
+import com.riangle.nimbra.core.Person
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -42,6 +46,10 @@ class ThreadRowActions(
     val markRead: (ThreadKey) -> Unit,
     val markUnread: (ThreadKey) -> Unit,
     val toggleStar: (ThreadKey) -> Unit,
+    /** Star sender, or stop: with the conversation it was chosen on. */
+    val toggleStarSender: (ThreadKey, Person) -> Unit = { _, _ -> },
+    /** The engine's checks: which senders can be starred. */
+    val functions: EngineFunctions = EngineFunctions.Live,
     val markDone: (ThreadKey) -> Unit,
     val moveToInbox: (ThreadKey) -> Unit,
     val label: (LabelRequest) -> Unit,
@@ -99,6 +107,13 @@ fun rowMenuItems(
         add(RowMenuItem(R.string.mark_as_unread, 0) { actions.markUnread(key) })
     }
     add(RowMenuItem(if (row.starred) R.string.remove_star else R.string.star, 0) { actions.toggleStar(key) })
+    if (mailbox != Mailbox.Drafts) {
+        // Named by address: a sender is starred by it, and a conversation may have several.
+        for (person in state.starrableSenders(key, actions.functions, row)) {
+            val text = if (state.isStarredSender(person.address)) R.string.stop_starring_address else R.string.star_address
+            add(RowMenuItem(text, 0, arg = RelatedMail.shown(person.address)) { actions.toggleStarSender(key, person) })
+        }
+    }
     if (mailbox.isInboxLike) {
         add(RowMenuItem(R.string.row_mark_done, 0) { actions.markDone(key) })
     } else if (mailbox.restoringAction != null) {

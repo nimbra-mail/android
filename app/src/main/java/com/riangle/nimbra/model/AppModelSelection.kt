@@ -22,7 +22,15 @@ fun AppState.isSelecting(key: ListingKey?): Boolean = key != null && selection?.
 fun AppState.selectableThreads(key: ListingKey): List<Pair<ThreadKey, ThreadRow>> {
     val sender = selection?.takeIf { it.key == key }?.sender
     val shown = if (sender != null) members(sender, key, openGroupRows)
-    else entries(key).filterIsInstance<ListEntry.Conversation>().map { it.thread }
+    else {
+        val entries = entries(key)
+        val rows = entries.filterIsInstance<ListEntry.Conversation>().map { it.thread }
+        // In the Inbox with a Starred section, only what it lists.
+        if (selection?.takeIf { it.key == key }?.sectioned == true && key == inboxKey) {
+            val listed = listedInInbox(entries.map { it.thread }).toSet()
+            rows.filter { it in listed }
+        } else rows
+    }
     return shown.map { ThreadKey(it.accountId ?: key.accountId, it.id) to it }
 }
 
@@ -53,8 +61,14 @@ val AppState.bulkOptions: BulkOptions?
     }
 
 /** Starts selecting in [key], or in its open group of [sender], with [thread] picked (a row's Select). */
-fun AppModel.beginSelecting(key: ListingKey, thread: ThreadKey? = null, sender: String? = null) {
-    _state.update { it.copy(selection = ThreadSelection(key, setOfNotNull(thread), thread, sender)) }
+fun AppModel.beginSelecting(key: ListingKey, thread: ThreadKey? = null, sender: String? = null, sectioned: Boolean = false) {
+    _state.update { it.copy(selection = ThreadSelection(key, setOfNotNull(thread), thread, sender, sectioned)) }
+}
+
+/** The list bar's Select, beside the thread (tablet, foldable). */
+fun AppModel.beginSelectingIn(choice: ListChoice) {
+    // The Inbox has a Starred section: only what it lists is taken.
+    beginSelecting(_state.value.listingKey(choice) ?: return, sectioned = choice == ListChoice.Inbox)
 }
 
 /** Cancel, Escape, or an action taken: nothing is picked any more. */

@@ -1,5 +1,6 @@
 package com.riangle.nimbra.features.inbox
 
+import com.riangle.nimbra.design.rowGround
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -84,7 +85,7 @@ internal fun SenderGroupRow(
                     drawRect(stripe, size = Size(AccountStripeWidth.toPx(), size.height))
                 },
             )
-            .background(colors.bgList)
+            .background(rowGround())
             .padding(horizontal = inset)
             .then(
                 if (onClick == null) Modifier

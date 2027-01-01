@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">Adaugă stea: %1$s</string>
+    <string name="stop_starring_address">Nu mai adăuga stea: %1$s</string>
+    <string name="starred_sender_added">%1$s a fost adăugat la expeditorii cu stea</string>
+    <string name="starred_sender_removed">%1$s a fost eliminat dintre expeditorii cu stea</string>
+    <string name="starred_senders_full">Poți avea cel mult 500 de expeditori cu stea</string>
+    <string name="star_header">STEA</string>
+    <string name="starred_sender_list">Lista expeditorilor cu stea</string>
+    <string name="starred_senders">Expeditori cu stea</string>
+    <string name="starred_senders_note">E-mailurile noi de la aceste persoane primesc o stea.</string>
+    <string name="auto_star_senders">Stea automată pentru expeditorii aleși</string>
+    <string name="collapse_starred">Restrânge e-mailurile cu stea</string>
+    <string name="collapse_starred_note">Se văd doar cele mai noi, iar „Afișează tot” arată restul. Când e dezactivată, secțiunea le listează pe toate.</string>
+    <string name="starred_senders_empty">Încă nimeni</string>
+    <string name="starred_show_all">Arată tot</string>
+    <string name="starred_senders_empty_note">Pentru a adăuga pe cineva, atingeți lung unul dintre e-mailurile sale și alegeți „Adaugă stea: …” cu adresa sa.</string>
+</resources>

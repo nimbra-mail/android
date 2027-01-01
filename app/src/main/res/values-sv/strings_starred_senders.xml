@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">Stjärnmärk %1$s</string>
+    <string name="stop_starring_address">Sluta stjärnmärka %1$s</string>
+    <string name="starred_sender_added">%1$s har lagts till bland stjärnmärkta avsändare</string>
+    <string name="starred_sender_removed">%1$s har tagits bort från stjärnmärkta avsändare</string>
+    <string name="starred_senders_full">Du kan ha högst 500 stjärnmärkta avsändare</string>
+    <string name="star_header">STJÄRNA</string>
+    <string name="starred_sender_list">Lista över stjärnmärkta avsändare</string>
+    <string name="starred_senders">Stjärnmärkta avsändare</string>
+    <string name="starred_senders_note">Ny e-post från de här personerna får en stjärna.</string>
+    <string name="auto_star_senders">Stjärnmärk valda avsändare automatiskt</string>
+    <string name="collapse_starred">Fäll ihop stjärnmärkta mejl</string>
+    <string name="collapse_starred_note">Bara de senaste visas, med ”Visa alla” för resten. När det är av listar avsnittet alla.</string>
+    <string name="starred_senders_empty">Ingen ännu</string>
+    <string name="starred_show_all">Visa alla</string>
+    <string name="starred_senders_empty_note">Lägg till någon genom att hålla ned ett av personens mejl och välja ”Stjärnmärk …” med adressen.</string>
+</resources>

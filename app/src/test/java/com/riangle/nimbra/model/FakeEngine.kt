@@ -52,6 +52,7 @@ import com.riangle.nimbra.core.SignaturePicturePlacement
 import com.riangle.nimbra.core.SignaturePictureSize
 import com.riangle.nimbra.core.SnoozeTime
 import com.riangle.nimbra.core.SnoozedThread
+import com.riangle.nimbra.core.StarredSenderEntry
 import com.riangle.nimbra.core.ThreadAction
 import com.riangle.nimbra.core.ThreadOutcome
 import com.riangle.nimbra.core.ThreadPage
@@ -289,7 +290,7 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
 
     override fun senderGroups(accountId: String?, mailbox: Mailbox, options: GroupOptions, rows: List<ThreadRow>): List<SenderGroup> {
         called("senderGroups", accountId ?: "all", mailbox.routeId, rows.size)
-        return rows.filterNot { options.unreadOnly && !it.unread }
+        return rows.filterNot { (options.unreadOnly && !it.unread) || (options.starredApart && it.starred) }
             .groupBy { it.senderAddress.orEmpty() }
             .filter { it.key.isNotEmpty() && it.value.size > 1 }
             .map { (sender, threads) -> SenderGroup(sender, threads.sortedByDescending { it.timestampMs }) }
@@ -566,6 +567,34 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
 
     override fun markReadAfterMs(): UInt? = markReadAfter
 
+    /** The people whose new mail gets a star, one list for the device. */
+    val starred = mutableListOf<StarredSenderEntry>()
+
+    override fun starredSenders(): List<StarredSenderEntry> {
+        called("starredSenders")
+        return starred.toList()
+    }
+
+    override fun starSender(address: String): Boolean {
+        called("starSender", address)
+        if (!FakeFunctions().isEmailAddress(address)) throw NimbraException.Invalid("That is not an email address.")
+        if (starred.any { it.address.equals(address, ignoreCase = true) }) return false
+        starred += StarredSenderEntry(address.lowercase(), 1_800_000_000_000)
+        return true
+    }
+
+    override fun unstarSender(address: String): StarredSenderEntry? {
+        called("unstarSender", address)
+        val entry = starred.firstOrNull { it.address.equals(address, ignoreCase = true) } ?: return null
+        starred -= entry
+        return entry
+    }
+
+    override fun restoreStarredSender(sender: StarredSenderEntry) {
+        called("restoreStarredSender", sender.address)
+        starred += sender
+    }
+
     override fun apply(accountId: String, threadId: String, action: ThreadAction): ActionOutcome {
         called("apply", threadId, action)
         return outcome
@@ -713,7 +742,10 @@ class FakeFunctions : EngineFunctions {
 
     var sendLaterTimes = listOf<SendLaterTime>()
 
-    override fun isEmailAddress(text: String): Boolean = Fixture.isAddress(text)
+    /** As the engine checks it (core `mail::is_address`): plain ASCII, 254 bytes at most. */
+    override fun isEmailAddress(text: String): Boolean = text.trim().let {
+        it.length <= 254 && Regex("[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?!\\.)[A-Za-z0-9.-]*\\.[A-Za-z0-9.-]*(?<!\\.)").matches(it)
+    }
 
     override fun messageHtml(written: String, signature: String?, quoted: String?): String =
         "<div dir=\"ltr\">$written</div>" + signature.orEmpty().let { if (it.isEmpty()) "" else "$SIGNATURE$it</div>" } +

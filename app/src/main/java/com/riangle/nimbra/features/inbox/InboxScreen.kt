@@ -1,5 +1,11 @@
 package com.riangle.nimbra.features.inbox
 
+import com.riangle.nimbra.model.ThreadKey
+import com.riangle.nimbra.model.ListingKey
+import com.riangle.nimbra.model.showsOpenThread
+import com.riangle.nimbra.model.showAllStarred
+import com.riangle.nimbra.model.inboxLayout
+import com.riangle.nimbra.model.beginSelecting
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -47,7 +53,6 @@ import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.InboxFilter
 import com.riangle.nimbra.model.InboxSplit
 import com.riangle.nimbra.model.InboxType
-import com.riangle.nimbra.model.ThreadGroup
 import com.riangle.nimbra.model.isSelecting
 import com.riangle.nimbra.model.labelColor
 import com.riangle.nimbra.model.labelNames
@@ -107,6 +112,13 @@ fun InboxScreen(
     val entries = if (key == null) shown.map(ListEntry::Conversation) else state.entries(key, shown)
     val groupRows = key?.let { senderGroupRows(state, it, entries, swipes) }
     val selecting = swipes?.selecting
+    // In the Inbox, a selection takes only what the sections list.
+    fun select(key: ListingKey, thread: ThreadKey?) {
+        swipes?.model?.beginSelecting(key, thread, sectioned = true)
+    }
+    // Beside the thread (tablet, foldable): the Starred section keeps the open one.
+    val open = LocalThreadSelection.current?.selected
+    LaunchedEffect(open) { swipes?.model?.showsOpenThread(open) }
     if (selecting != null) SelectsThreads(state, key, selecting)
     val isSelecting = state.isSelecting(key)
     // Inbox zero fills the screen behind the bar and the chips; its words come down with the pull.
@@ -133,7 +145,7 @@ fun InboxScreen(
                         modifier = Modifier.padding(top = 6.dp),
                         titleLeads = titleLeads,
                         onMarkAllRead = onMarkAllRead,
-                        onSelect = if (selecting != null && key != null && shown.isNotEmpty()) ({ selecting.begin(key, null) }) else null,
+                        onSelect = if (selecting != null && key != null && shown.isNotEmpty()) ({ select(key, null) }) else null,
                     )
                 }
             }
@@ -160,10 +172,12 @@ fun InboxScreen(
                                 )
                             }
                         }
-                        val layout = ThreadGroup.inbox(entries.map { it.thread }, starredFirst = state.inboxType == InboxType.StarredFirst)
+                        val layout = state.inboxLayout(entries.map { it.thread })
                         threadSections(
                             groups = layout.groups,
                             starred = layout.starred,
+                            starredMarked = layout.isStarredMarked,
+                            onShowAll = if (layout.hasMoreStarred && !isSelecting) swipes?.model?.let { model -> model::showAllStarred } else null,
                             onOpen = onOpen,
                             labels = { row -> state.labelNames(row, key?.accountId.orEmpty()) },
                             labelColors = state::labelColor,
@@ -171,7 +185,7 @@ fun InboxScreen(
                             // The Mac's row menu on a long press (iOS: ThreadRowMenu).
                             menu = swipes?.let { swipes ->
                                 { row, thread ->
-                                    val select = key?.let { key -> { swipes.selecting.begin(key, thread) } }
+                                    val select = key?.let { key -> { select(key, thread) } }
                                     rowMenuItems(state, row, thread, Mailbox.Inbox, swipes.menu, select)
                                 }
                             },

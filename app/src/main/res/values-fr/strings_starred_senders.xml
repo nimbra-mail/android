@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">Suivre %1$s</string>
+    <string name="stop_starring_address">Ne plus suivre %1$s</string>
+    <string name="starred_sender_added">%1$s ajouté aux expéditeurs suivis</string>
+    <string name="starred_sender_removed">%1$s retiré des expéditeurs suivis</string>
+    <string name="starred_senders_full">Vous pouvez avoir au plus 500 expéditeurs suivis</string>
+    <string name="star_header">ÉTOILE</string>
+    <string name="starred_sender_list">Liste des expéditeurs suivis</string>
+    <string name="starred_senders">Expéditeurs suivis</string>
+    <string name="starred_senders_note">Les nouveaux messages de ces personnes sont suivis.</string>
+    <string name="auto_star_senders">Suivre automatiquement les expéditeurs choisis</string>
+    <string name="collapse_starred">Réduire les messages suivis</string>
+    <string name="collapse_starred_note">Seuls les plus récents s’affichent, avec « Tout afficher » pour les autres. Désactivé, la section les affiche tous.</string>
+    <string name="starred_senders_empty">Personne pour l’instant</string>
+    <string name="starred_show_all">Tout afficher</string>
+    <string name="starred_senders_empty_note">Pour ajouter quelqu’un, maintenez le doigt sur l’un de ses e-mails et choisissez « Suivre … » avec son adresse.</string>
+</resources>

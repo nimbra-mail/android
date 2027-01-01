@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">Yıldızla: %1$s</string>
+    <string name="stop_starring_address">Yıldızlamayı bırak: %1$s</string>
+    <string name="starred_sender_added">%1$s yıldızlı gönderenlere eklendi</string>
+    <string name="starred_sender_removed">%1$s yıldızlı gönderenlerden kaldırıldı</string>
+    <string name="starred_senders_full">En fazla 500 yıldızlı göndereniniz olabilir</string>
+    <string name="star_header">YILDIZ</string>
+    <string name="starred_sender_list">Yıldızlı gönderen listesi</string>
+    <string name="starred_senders">Yıldızlı gönderenler</string>
+    <string name="starred_senders_note">Bu kişilerden gelen yeni e-postalar yıldız alır.</string>
+    <string name="auto_star_senders">Seçili gönderenlere otomatik yıldız ekle</string>
+    <string name="collapse_starred">Yıldızlı e-postaları daralt</string>
+    <string name="collapse_starred_note">Yalnızca en yeniler görünür, kalanı için “Tümünü göster” vardır. Kapalıyken bölüm hepsini listeler.</string>
+    <string name="starred_senders_empty">Henüz kimse yok</string>
+    <string name="starred_show_all">Tümünü göster</string>
+    <string name="starred_senders_empty_note">Birini eklemek için e-postalarından birine dokunup basılı tutun ve adresinin yer aldığı “Yıldızla: …” seçeneğini seçin.</string>
+</resources>

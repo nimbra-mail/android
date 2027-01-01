@@ -65,6 +65,7 @@ import com.riangle.nimbra.features.selection.SelectionActionBar
 import com.riangle.nimbra.features.selection.SelectionActionBarHeight
 import com.riangle.nimbra.features.selection.selectionTitle
 import com.riangle.nimbra.features.templates.TemplatesScreen
+import com.riangle.nimbra.model.beginSelectingIn
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.InboxFilter
@@ -298,7 +299,7 @@ private fun More(model: AppModel, state: AppState, list: ListChoice, selecting: 
                     text = { Text(stringResource(R.string.select), style = NimbraTextStyle.Body.style) },
                     onClick = {
                         open = false
-                        selecting.begin(key, null)
+                        model.beginSelectingIn(list)
                     },
                 )
             }

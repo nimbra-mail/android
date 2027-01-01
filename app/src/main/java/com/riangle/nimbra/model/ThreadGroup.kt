@@ -86,6 +86,14 @@ data class ThreadGroup(val title: Title, val threads: List<ThreadRow>) {
 /**
  * How the Inbox lists its threads ([ThreadGroup.inbox]). [starred]: with Starred first, the
  * starred threads under STARRED, in the list's order; [groups] are then the rest, under
- * EVERYTHING ELSE. Null: no sections, the groups are all.
+ * EVERYTHING ELSE. Null: no sections, the groups are all. With Starred senders on, it has the
+ * newest only ([inboxLayout]).
  */
-data class InboxLayout(val starred: List<ThreadRow>?, val groups: List<ThreadGroup>)
+data class InboxLayout(
+    val starred: List<ThreadRow>?,
+    val groups: List<ThreadGroup>,
+    /** The section has its own ground: Starred senders is on. */
+    val isStarredMarked: Boolean = false,
+    /** More are starred than the section lists: Show all opens them. */
+    val hasMoreStarred: Boolean = false,
+)

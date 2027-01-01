@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">Označit hvězdičkou: %1$s</string>
+    <string name="stop_starring_address">Přestat dávat hvězdičku: %1$s</string>
+    <string name="starred_sender_added">Přidáno mezi odesílatele s hvězdičkou: %1$s</string>
+    <string name="starred_sender_removed">Odebráno z odesílatelů s hvězdičkou: %1$s</string>
+    <string name="starred_senders_full">Odesílatelů s hvězdičkou může být nejvýše 500</string>
+    <string name="star_header">HVĚZDIČKA</string>
+    <string name="starred_sender_list">Seznam odesílatelů s hvězdičkou</string>
+    <string name="starred_senders">Odesílatelé s hvězdičkou</string>
+    <string name="starred_senders_note">Nová pošta od těchto lidí dostane hvězdičku.</string>
+    <string name="auto_star_senders">Vybraným odesílatelům automaticky hvězdičku</string>
+    <string name="collapse_starred">Sbalit zprávy s hvězdičkou</string>
+    <string name="collapse_starred_note">Zobrazí se jen nejnovější, zbytek ukáže „Zobrazit vše“. Když je vypnuto, sekce obsahuje všechny.</string>
+    <string name="starred_senders_empty">Zatím nikdo</string>
+    <string name="starred_show_all">Zobrazit vše</string>
+    <string name="starred_senders_empty_note">Chceš-li někoho přidat, podrž některý z jeho e-mailů a zvol „Označit hvězdičkou: …“ s jeho adresou.</string>
+</resources>

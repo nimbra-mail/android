@@ -2,6 +2,7 @@ package com.riangle.nimbra.model
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.riangle.nimbra.core.StarredSenderEntry
 import com.riangle.nimbra.core.Account
 import com.riangle.nimbra.core.KnownOpenPgpKey
 import com.riangle.nimbra.core.InboxCategories
@@ -154,6 +155,14 @@ data class AppState(
     val toast: Toast? = null,
     /** Threads picked in a list to act on together, while selecting (AppModelSelection). */
     val selection: ThreadSelection? = null,
+    /** Whose new mail gets a star, as the engine keeps the list (one for the device). */
+    val starredSenders: List<StarredSenderEntry> = emptyList(),
+    /** The thread open beside the list, which the Starred section keeps listed. */
+    val openInList: ThreadKey? = null,
+    /** A list asked for (Show all), for the layout to show. */
+    val requestedList: ListingKey? = null,
+    /** The Starred list Show all opened from under the Unread filter, which it keeps. */
+    val unreadStarred: ListingKey? = null,
     /** The last engine call could not reach a server. Cleared by the next that does. */
     val isOffline: Boolean = false,
     /** Whether the device has a network, as Android says (`followNetwork`); true until it says otherwise. */

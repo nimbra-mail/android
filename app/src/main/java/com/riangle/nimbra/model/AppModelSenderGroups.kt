@@ -16,7 +16,7 @@ val AppState.groupsBySender: Boolean get() = preferences?.groupBySender == true
 internal fun AppState.groupOptions(key: ListingKey): GroupOptions {
     val isInbox = key == inboxKey
     return GroupOptions(
-        unreadOnly = isInbox && inboxFilter == InboxFilter.Unread,
+        unreadOnly = (if (isInbox) inboxFilter else listFilter(key)) == InboxFilter.Unread,
         // Only the Inbox lists the starred first.
         starredApart = isInbox && inboxType == InboxType.StarredFirst,
     )
@@ -25,7 +25,7 @@ internal fun AppState.groupOptions(key: ListingKey): GroupOptions {
 /** The conversations the list [key] shows, before grouping. */
 fun AppState.shownThreads(key: ListingKey): List<ThreadRow> {
     val threads = listings[key]?.threads.orEmpty()
-    return if (key == inboxKey) inboxFilter.apply(threads) else threads
+    return (if (key == inboxKey) inboxFilter else listFilter(key)).apply(threads)
 }
 
 /** What open groups found beyond what [key] lists. */

@@ -13,6 +13,7 @@ import kotlinx.coroutines.launch
 internal suspend fun AppModel.loadPreferences(): Preferences? {
     val read = engine(null) { it.preferences() } ?: return null
     keepPreferences(read)
+    loadStarredSenders()
     return read
 }
 

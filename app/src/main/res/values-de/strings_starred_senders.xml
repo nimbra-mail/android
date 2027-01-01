@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">%1$s mit Stern markieren</string>
+    <string name="stop_starring_address">%1$s nicht mehr markieren</string>
+    <string name="starred_sender_added">%1$s zu markierten Absendern hinzugefügt</string>
+    <string name="starred_sender_removed">%1$s aus markierten Absendern entfernt</string>
+    <string name="starred_senders_full">Du kannst höchstens 500 markierte Absender haben</string>
+    <string name="star_header">STERN</string>
+    <string name="starred_sender_list">Liste der markierten Absender</string>
+    <string name="starred_senders">Markierte Absender</string>
+    <string name="starred_senders_note">Neue E-Mails dieser Personen erhalten einen Stern.</string>
+    <string name="auto_star_senders">Ausgewählte Absender automatisch mit Stern markieren</string>
+    <string name="collapse_starred">Markierte E-Mails einklappen</string>
+    <string name="collapse_starred_note">Nur die neuesten werden angezeigt, den Rest zeigt „Alle zeigen“. Wenn deaktiviert, führt der Abschnitt alle auf.</string>
+    <string name="starred_senders_empty">Noch niemand</string>
+    <string name="starred_show_all">Alle anzeigen</string>
+    <string name="starred_senders_empty_note">Um jemanden hinzuzufügen, halte eine seiner E-Mails gedrückt und wähle „… mit Stern markieren“ mit der Adresse.</string>
+</resources>

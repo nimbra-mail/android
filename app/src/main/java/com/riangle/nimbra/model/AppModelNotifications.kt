@@ -185,15 +185,20 @@ internal suspend fun AppModel.checkForNewMail(canAsk: Boolean) {
                     updateNotifications { it.copy(isAsking = true) }
                 else -> Unit
             }
-            // Its filters ran in that check, after the inbox was listed: what they took out or marked is listed
-            // again. After the notifications, which must not wait for it, and only in front, where a list shows.
+            // Its filters and Starred senders ran in that check, after the inbox was listed: what they took out
+            // or marked is listed again. After the notifications, which must not wait for it, and only in front, where a list shows.
             val inFront = !inBackground && _state.value.phase == Phase.SignedIn
-            if (inFront && !result.expired && result.changedThreads.isNotEmpty() && engine(account) { it.filters(account) }?.isNotEmpty() == true) relistFiltered(account)
+            if (inFront && !result.expired && result.changedThreads.isNotEmpty() && starsOrFiltersMail(account)) relistFiltered(account)
         }
     } finally {
         store.checking.set(false)
     }
 }
+
+/** Whether a check may have changed listed mail: the account has a filter, or new mail gets a star. */
+private suspend fun AppModel.starsOrFiltersMail(accountId: String): Boolean =
+    _state.value.run { starredSendersOn && starredSenders.isNotEmpty() } ||
+        engine(accountId) { it.filters(accountId) }?.isNotEmpty() == true
 
 /**
  * [notes] with those of encrypted conversations saying only that ([MailNotification.withheld]):

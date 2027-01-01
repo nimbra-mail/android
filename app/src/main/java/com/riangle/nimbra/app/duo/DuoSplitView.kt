@@ -1,5 +1,7 @@
 package com.riangle.nimbra.app.duo
 
+import com.riangle.nimbra.model.showedRequestedList
+import com.riangle.nimbra.model.showsMailboxList
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -162,6 +164,18 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
         selection = null
         pushed = null
         gatekeeper = null
+    }
+    LaunchedEffect(mailbox) { model.showsMailboxList(mailbox) }
+    // Show all under the Starred section: that mailbox beside Mailboxes.
+    LaunchedEffect(state.requestedList) {
+        val key = state.requestedList ?: return@LaunchedEffect
+        tab = AppTab.Mailboxes
+        mailbox = key
+        scheduled = null
+        templates = false
+        pushed = null
+        selection = null
+        model.showedRequestedList()
     }
     // A tapped notification's thread opens beside the Inbox.
     LaunchedEffect(state.notifications.notifiedThread) {

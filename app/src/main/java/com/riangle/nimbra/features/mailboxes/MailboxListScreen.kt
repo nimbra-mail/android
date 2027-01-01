@@ -60,6 +60,10 @@ import com.riangle.nimbra.model.groupsBySender
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.LabelEdit
 import com.riangle.nimbra.model.ListingKey
+import com.riangle.nimbra.model.InboxFilter
+import com.riangle.nimbra.model.listFilter
+import com.riangle.nimbra.model.showAllInStarred
+import com.riangle.nimbra.features.inbox.ShowAllButton
 import com.riangle.nimbra.model.MailDate
 import com.riangle.nimbra.model.MailLabel
 import com.riangle.nimbra.model.ThreadGroup
@@ -119,7 +123,9 @@ fun MailboxListScreen(
 ) {
     val colors = NimbraTheme.colors
     val listing = state.listings[key]
-    val threads = listing?.threads.orEmpty()
+    // Opened by Show all under the Unread filter: the unread only.
+    val filter = state.listFilter(key)
+    val threads = filter.apply(listing?.threads.orEmpty())
     // An open group takes the list's place.
     val group = state.openGroup?.takeIf { it.key == key }
     if (group != null && swipes != null) return SenderGroupScreen(state, group, bottomInset, onOpen, swipes)
@@ -181,6 +187,9 @@ fun MailboxListScreen(
             KeepsTopForWaitingLine(list, onGatekeeper != null && !isSelecting && state.waitingPeople(key).isNotEmpty())
             LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(top = 8.dp, bottom = bottomInset)) {
                 if (key.mailbox == Mailbox.Inbox && !isSelecting && onGatekeeper != null) waitingLine(state, key, onGatekeeper, overSky = isZero)
+                if (filter == InboxFilter.Unread && !isSelecting) {
+                    swipes?.model?.let { model -> item(key = "show-all") { ShowAllButton(model::showAllInStarred) } }
+                }
                 when {
                     threads.isNotEmpty() -> {
                         if (emptyBin != null && binOf(key.mailbox) != null) {
@@ -214,6 +223,10 @@ fun MailboxListScreen(
                                 ListEnd(key, listing, entries.size, state.groupsBySender, list, onLoadMore, Modifier.padding(vertical = 16.dp))
                             }
                         }
+                    }
+                    // The loaded pages have no unread: the next ones may.
+                    filter == InboxFilter.Unread && listing?.nextPage != null -> item(key = "more") {
+                        ListEnd(key, listing, 0, state.groupsBySender, list, onLoadMore, Modifier.padding(vertical = 16.dp))
                     }
                     // Inbox zero is behind the list (above).
                     isZero -> Unit

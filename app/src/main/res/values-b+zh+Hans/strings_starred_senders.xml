@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_address">为%1$s加星标</string>
+    <string name="stop_starring_address">停止为%1$s加星标</string>
+    <string name="starred_sender_added">已将 %1$s 添加到星标发件人</string>
+    <string name="starred_sender_removed">已将 %1$s 从星标发件人中移除</string>
+    <string name="starred_senders_full">星标发件人最多 500 个</string>
+    <string name="star_header">星标</string>
+    <string name="starred_sender_list">星标发件人列表</string>
+    <string name="starred_senders">星标发件人</string>
+    <string name="starred_senders_note">这些人发来的新邮件会加上星标。</string>
+    <string name="auto_star_senders">自动为所选发件人加星标</string>
+    <string name="collapse_starred">折叠星标邮件</string>
+    <string name="collapse_starred_note">仅显示最新的邮件，其余可通过“全部显示”查看。关闭后，该分区会列出所有邮件。</string>
+    <string name="starred_senders_empty">暂无发件人</string>
+    <string name="starred_show_all">显示全部</string>
+    <string name="starred_senders_empty_note">要添加某人，请按住其中一封邮件，然后选择带其地址的“为…加星标”。</string>
+</resources>

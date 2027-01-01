@@ -1,5 +1,9 @@
 package com.riangle.nimbra.features.settings
 
+import androidx.compose.foundation.layout.navigationBarsPadding
+import com.riangle.nimbra.model.undoToast
+import com.riangle.nimbra.model.Toast
+import com.riangle.nimbra.app.ToastHost
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -83,6 +87,7 @@ sealed interface SettingsPage {
     @Serializable data object ProfilePictures : SettingsPage
     /** The senders and domains whose remote images always load. */
     @Serializable data object ImagesFrom : SettingsPage
+    @Serializable data object StarredSenders : SettingsPage
     @Serializable data object Privacy : SettingsPage
     /** Privacy & Security › Gatekeeper: its switch for each account. */
     @Serializable data object Gatekeeper : SettingsPage
@@ -122,6 +127,7 @@ sealed interface SettingsPage {
             "appearance" -> listOf(Appearance)
             "profile-pictures" -> listOf(Appearance, ProfilePictures)
             "images-from" -> listOf(Appearance, ImagesFrom)
+            "starred-senders" -> listOf(Appearance, StarredSenders)
             "privacy" -> listOf(Privacy)
             "gatekeeper" -> listOf(Privacy, Gatekeeper)
             "about" -> listOf(About)
@@ -158,6 +164,7 @@ fun SettingsSheet(model: AppModel, state: AppState, centred: Boolean = false, wi
                 // Back on the first page closes it; NavHost's own goes back a page before.
                 BackHandler { model.closeSettings() }
                 SettingsNav(model, state, nav) { model.closeSettings() }
+                SettingsToast(model, state, Modifier.align(Alignment.BottomCenter))
             }
         }
         return
@@ -176,9 +183,17 @@ fun SettingsSheet(model: AppModel, state: AppState, centred: Boolean = false, wi
     ) {
         Box(Modifier.fillMaxSize().statusBarsPadding()) {
             SettingsNav(model, state, nav, close)
+            SettingsToast(model, state, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
             BottomSheetDefaults.DragHandle(Modifier.align(Alignment.TopCenter).offset(y = (-16).dp), color = NimbraTheme.colors.textFaint)
         }
     }
+}
+
+/** A starred sender taken off here, with its Undo: the layouts' toast is under the sheet. */
+@Composable
+private fun SettingsToast(model: AppModel, state: AppState, modifier: Modifier) {
+    val toast = state.toast?.takeIf { it.what is Toast.What.SenderUnstarred } ?: return
+    ToastHost(toast = toast, onUndo = { model.undoToast() }, modifier = modifier.padding(16.dp))
 }
 
 @Composable
@@ -269,6 +284,7 @@ private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController
         composable<SettingsPage.Appearance> { AppearanceSettingsScreen(model, state, open, back) }
         composable<SettingsPage.ProfilePictures> { ProfilePicturesScreen(model, state, back) }
         composable<SettingsPage.ImagesFrom> { ImagesFromScreen(model, state, back) }
+        composable<SettingsPage.StarredSenders> { StarredSendersScreen(model, state, back) }
         composable<SettingsPage.Privacy> { PrivacySettingsScreen(model, state, open, back) }
         composable<SettingsPage.Gatekeeper> { GatekeeperSettingsScreen(model, state, back) }
         composable<SettingsPage.About> { AboutScreen(model, back) }
