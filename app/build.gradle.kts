@@ -261,6 +261,10 @@ dependencies {
     implementation(libs.androidx.work.runtime)
     // Push: FCM's data messages wake the app to check (no analytics, auto-init off).
     implementation(libs.firebase.messaging)
+    constraints {
+        // Play services bring Fragment 1.1.0, too old for the permission prompts' result API.
+        implementation(libs.androidx.fragment)
+    }
     // A foldable's hinge (book and tabletop postures) for the two-column layout.
     implementation(libs.androidx.window)
     implementation(platform(libs.compose.bom))
