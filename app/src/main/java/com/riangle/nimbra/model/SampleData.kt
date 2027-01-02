@@ -171,8 +171,17 @@ object SampleData {
                 messages = listOf(message(linear, listOf(me), at(7, 2), "NIM-214 Command palette fuzzy matching, and two more for this cycle.")),
             ),
             item(
-                personal, "moodboard", "Nimbra moodboard", null,
-                messages = listOf(message(elena, listOf(me), daysAgo(3), "Pulled a few more references for the aurora, see the board.")),
+                personal, "moodboard", "Nimbra moodboard", null, attachments = true,
+                messages = listOf(
+                    message(
+                        elena, listOf(me), daysAgo(3), "Pulled a few more references for the aurora, see the board.",
+                        files = listOf(
+                            SampleFile("Aurora-references.pdf", "application/pdf", 1_800_000u),
+                            // Named by a machine: Search calls it as its mail.
+                            SampleFile("image001.png", "image/png", 240_000u),
+                        ),
+                    ),
+                ),
             ),
         )
     }

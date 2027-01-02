@@ -204,11 +204,6 @@ class SearchTest {
         assertTrue(engine.searchPeople(" ", 3u).isEmpty())
     }
 
-    @Test fun aTipEndsAtItsColonOrWithASpace() {
-        assertEquals("from:", SearchTip.From.query)
-        assertEquals("is:unread ", SearchTip.Unread.query)
-    }
-
     @Test fun theChipsPickWhereItLooksFromAnyStart() {
         val g1 = FakeEngine.gmail
         val g2 = g1.copy(id = "g2")

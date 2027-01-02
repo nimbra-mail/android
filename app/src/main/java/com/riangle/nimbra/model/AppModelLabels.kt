@@ -155,7 +155,7 @@ fun AppModel.deleteLabelConfirmed(label: MailLabel, accountId: String) {
 /**
  * The mailbox a thread is shown from, as the engine wants it for a move: an inbox when one
  * shows it or it waits in Gatekeeper, else the first list of its account that does, else
- * All Mail.
+ * Trash or Spam when Search found it there, else All Mail.
  */
 fun AppState.source(key: ThreadKey): Mailbox {
     // On the server, what waits is in the inbox: only the lists leave it out.
@@ -163,7 +163,8 @@ fun AppState.source(key: ThreadKey): Mailbox {
     val holding = listingsOf(key)
     // A shared mailbox's Inbox is an inbox to the engine, which acts within that mailbox.
     if (holding.any { actsAs(it).isInboxLike }) return Mailbox.Inbox
-    return holding.firstOrNull { it.accountId == key.accountId }?.let(::actsAs) ?: Mailbox.AllMail
+    return holding.firstOrNull { it.accountId == key.accountId }?.let(::actsAs)
+        ?: search.results.firstOrNull { it.isThread(key, null) && it.isInBin }?.place ?: Mailbox.AllMail
 }
 
 /** Takes a thread out of the account's inboxes, All inboxes, their groups and Gatekeeper (a move). */

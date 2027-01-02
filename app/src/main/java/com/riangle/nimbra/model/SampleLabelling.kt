@@ -117,22 +117,37 @@ internal class SampleLabelling(
         /**
          * Every word ([words]) in the sender, subject or text; a `with:` word, the address among
          * who the mail is from, to or copied to (the user, [me], is on all of it); `from:` the
-         * sender; `subject:` a word of the subject.
+         * sender's address or name; `subject:` a word of the subject; `is:unread`,
+         * `has:attachment` and `newer_than:7d` as Search's chips ask.
          */
         fun matches(thread: MailThread, row: ThreadRow, words: List<String>, me: String): Boolean {
             if (words.isEmpty()) return false
             val people = words.mapNotNull { value(it, "with") }
             val senders = words.mapNotNull { value(it, "from") }
             val subjects = words.mapNotNull { value(it, "subject") }.map { it.lowercase() }
-            val others = words.filter { word -> listOf("with", "from", "subject").all { value(word, it) == null } }.map { it.lowercase() }
+            val flags = words.mapNotNull { flag(it, row) }
+            val others = words.filter { word -> listOf("with", "from", "subject").all { value(word, it) == null } && flag(word, row) == null }
+                .map { it.trim('"').lowercase() }
             val exchanged = (thread.messages.flatMap { listOf(it.from) + it.to + it.cc }.map { it.address.lowercase() } + me.lowercase()).toSet()
-            val from = thread.messages.map { it.from.address.lowercase() }.toSet()
+            val from = thread.messages.map { "${it.from.name} ${it.from.address}".lowercase() }
             val text = (listOf(row.subject, row.snippet, row.sender, row.senderAddress.orEmpty()) +
                 thread.messages.flatMap { listOf(it.from.name, it.from.address, it.text) })
                 .joinToString(" ").lowercase()
             val subject = row.subject.lowercase()
-            return people.all { it in exchanged } && senders.all { it in from } &&
+            return people.all { it in exchanged } && senders.all { sender -> from.any { sender in it } } && flags.all { it } &&
                 subjects.all { it in subject } && others.all { it in text }
+        }
+
+        /** The words of a search; one with a quote goes on to the next quote (`from:"Ana Lima"`). */
+        fun words(query: String): List<String> = Regex("(?:[^\\s\"]|\"[^\"]*\"?)+").findAll(query).map { it.value }.toList()
+
+        /** What a word about the row itself says of it; null for any other word. */
+        private fun flag(word: String, row: ThreadRow): Boolean? = when {
+            word.equals("is:unread", ignoreCase = true) -> row.unread
+            word.equals("has:attachment", ignoreCase = true) -> row.hasAttachments == true
+            word.startsWith("newer_than:", ignoreCase = true) ->
+                word.substringAfter(':').removeSuffix("d").toLongOrNull()?.let { row.timestampMs > System.currentTimeMillis() - it * 86_400_000L }
+            else -> null
         }
 
         /**

@@ -38,6 +38,7 @@ val AppModel.functions: EngineFunctions get() = host?.functions ?: EngineFunctio
  */
 suspend fun AppModel.open(key: ThreadKey) {
     keptUnread.remove(key)
+    noteRead(key)
     loadReadingOptions()
     coroutineScope {
         launch {
@@ -479,16 +480,28 @@ suspend fun AppModel.moveToInbox(key: ThreadKey): Removal? {
     // Back in the inbox: no longer kept out of it, only out of where it now left.
     forgetLeft(key)
     _state.update { now ->
-        now.copy(listings = places.fold(now.listings) { listings, place ->
-            val listing = listings[place.listing] ?: return@fold listings
-            listings + (place.listing to listing.copy(threads = listing.threads.filterNot { it.isThread(key, place.listing) }))
-        })
+        now.copy(
+            listings = places.fold(now.listings) { listings, place ->
+                val listing = listings[place.listing] ?: return@fold listings
+                listings + (place.listing to listing.copy(threads = listing.threads.filterNot { it.isThread(key, place.listing) }))
+            },
+            // A result found in Trash or Spam stays in Search, and says where it is now.
+            search = now.search.copy(results = now.search.results.map { row ->
+                if (row.isThread(key, null)) row.copy(labels = (row.labels - "TRASH" - "SPAM" + "INBOX").distinct()) else row
+            }),
+        )
     }
     noteLeft(key, places.map { it.listing } + leaveFound(setOf(key), ::isLeft)[key].orEmpty())
     val outcome = engine(key.accountId, report = true) { it.moveToInbox(key.accountId, key.threadId, from) }
     when (outcome) {
         null -> {
-            _state.update { it.givingBack(key, found).copy(listings = before) }
+            _state.update { now ->
+                val result = state.search.results.firstOrNull { it.isThread(key, null) }
+                now.givingBack(key, found).copy(
+                    listings = before,
+                    search = now.search.copy(results = now.search.results.map { if (result != null && it.isThread(key, null)) result else it }),
+                )
+            }
             forgetLeft(key)
             return null
         }

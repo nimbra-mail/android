@@ -45,6 +45,20 @@ class SpacesTest {
 
     private fun AppModel.ids() = state.value.spaceAccounts.map { it.id }
 
+    @Test fun aSearchEndsWithItsSpace() = runTest {
+        val model = model(threeSpaces(), this).also { it.start() }
+        model.searchOpened(everyAccount = true)
+        model.find("lunch plans")
+        model.hiddenSearch = "what was looked for"
+        val run = model.searchRun
+        model.switchSpace("personal")
+        // What a server still answers to it is left out, and nothing says it is under way.
+        assertTrue(model.searchRun > run)
+        assertNull(model.hiddenSearch)
+        assertFalse(model.state.value.search.isFinding)
+        assertNull(model.state.value.search.answered)
+    }
+
     // Scoping
 
     @Test fun withoutSpacesEveryAccountIsListed() = runTest {

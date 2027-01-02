@@ -557,6 +557,20 @@ class FakeEngine(var accountList: List<Account> = emptyList()) : MailEngine by u
         return threads[threadId] ?: MailThread(threadId, listOf(message("m-$threadId")))
     }
 
+    /** The rows `threadSummaries` brings, by thread id; null for any other. */
+    val remote = mutableMapOf<String, ThreadRow>()
+
+    override fun threadSummaries(accountId: String, threadIds: List<String>): List<ThreadRow?> {
+        called("summaries", accountId, threadIds)
+        return threadIds.map { remote[it] }
+    }
+
+    override fun clearKeptMail() = called("clearKeptMail")
+
+    override fun clearAccountMail(accountId: String) = called("clearAccountMail", accountId)
+
+    override fun clearAvatarCache() = Unit
+
     override fun preferences(): Preferences = prefs
 
     override fun setPreferences(preferences: Preferences) {

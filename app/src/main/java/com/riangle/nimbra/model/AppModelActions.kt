@@ -77,6 +77,7 @@ fun AppModel.update(key: ThreadKey, change: (ThreadRow) -> ThreadRow) = changeRo
 fun AppModel.remove(key: ThreadKey) {
     val found = leaveFound(setOf(key)) { it.isEveryAccount || it.accountId == key.accountId }[key].orEmpty()
     noteLeft(key, _state.value.listingsOf(key) + found)
+    readRows -= key
     _state.update { state -> removed(state, key) }
 }
 
@@ -87,6 +88,7 @@ private fun removed(state: AppState, key: ThreadKey): AppState =
             else value.copy(threads = value.threads.filterNot { it.isThread(key, listing) })
         },
         search = state.search.copy(results = state.search.results.filterNot { it.isThread(key, null) }),
+        searchHub = state.searchHub.without(setOf(key)),
         waitingMail = state.waitingMail.filterNot { it.waitingKey == key },
         opened = state.opened - key,
     )

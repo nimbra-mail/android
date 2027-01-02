@@ -1,42 +1,28 @@
 package com.riangle.nimbra.features.search
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.riangle.nimbra.R
-import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.FoundPerson
 import com.riangle.nimbra.design.PersonRow
 import com.riangle.nimbra.design.matching
+import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.vouched
 
 /**
- * The People a search offers for what is typed (at most three, as on the Mac), the typed part
- * of the name in Medium (iOS: SearchPeople). Picking one searches all the mail exchanged with
- * them.
+ * One of the People a shelf lists (iOS: SearchPeople), with their picture when their mail earned
+ * one, the typed part of the name in Medium. Picking one searches all the mail exchanged with
+ * them, or only from them for the From filter ([hint], for TalkBack).
  */
 @Composable
-fun SearchPeople(people: List<FoundPerson>, typed: String, vouched: (String) -> Authenticity, pick: (FoundPerson) -> Unit) {
-    val hint = stringResource(R.string.search_person_hint)
-    // The PEOPLE overline above names the group.
-    Column {
-        people.forEachIndexed { index, found ->
-            PersonRow(
-                name = found.name,
-                address = found.address,
-                title = matching(found.name.ifEmpty { found.address }, typed),
-                divider = index > 0,
-                authenticity = vouched(found.address),
-                modifier = Modifier
-                    .clickable { pick(found) }
-                    .semantics { onClick(label = hint) { pick(found); true } }
-                    .padding(horizontal = 20.dp),
-            )
-        }
-    }
+internal fun SearchPerson(state: AppState, found: FoundPerson, typed: String, hint: String, pick: () -> Unit) {
+    PersonRow(
+        name = found.name,
+        address = found.address,
+        title = matching(found.name.ifEmpty { found.address }, typed),
+        authenticity = state.vouched(found.address),
+        modifier = Modifier.clickable(onClickLabel = hint, onClick = pick).padding(horizontal = 20.dp),
+    )
 }

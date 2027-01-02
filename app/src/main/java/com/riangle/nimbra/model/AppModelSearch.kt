@@ -1,6 +1,5 @@
 package com.riangle.nimbra.model
 
-import com.riangle.nimbra.R
 import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.FoundPerson
 import com.riangle.nimbra.core.ThreadPage
@@ -18,7 +17,8 @@ import kotlinx.coroutines.launch
 // Search (iOS: AppModel+Search.swift), as the Mac's finder: the account shown (or a Find
 // related search's thread's), what the device has listed at once, then the server's results
 // (Gmail's search words, or text for an account with its own servers) merged in, a page more
-// as the list is scrolled; Trash and Spam too when their switch is on. The screen calls these
+// as the list is scrolled; narrowed by the chips under the field (SearchFilters), in Trash and
+// Spam too when asked. The screen calls these
 // from its own coroutine, so a newer query cancels the one before.
 //
 // Every account of the Space can be searched at once instead ([searchEveryAccount]), or the one
@@ -46,13 +46,34 @@ data class SearchState(
     val everyAccount: Boolean = false,
     /** The one account looked in: a Find related search's when not the one shown, or the one picked of every account's; null otherwise. */
     val account: String? = null,
+    /** The search every account has answered (or failed): only then can nothing be found. */
+    val answered: SearchAsk? = null,
+    /** How many times the same search was asked for again (Try again, Undo): Search asks at each. */
+    val again: Int = 0,
+    /** Search is up: it opened in the accounts it looks in ([searchOpened]). */
+    val isOpen: Boolean = false,
 ) {
     /** What the next page is known by: null when no account has more, another once a page came. */
     val nextPage: String? get() = nextPages.values.joinToString("\n").ifEmpty { null }
+
+    /** Without an account's mail: it was removed, turned off or cleared. */
+    internal fun without(accountId: String): SearchState = copy(
+        results = results.filter { it.accountId != accountId },
+        nextPages = nextPages - accountId,
+        failed = failed - accountId,
+    )
 }
 
+/** What a search asks: its words, its filters, and where. */
+data class SearchAsk(val typed: String, val filters: SearchFilters, val accounts: List<String>)
+
 /** A search asked for from elsewhere: its words, and an id of its own, so the same search asked for twice runs twice. */
-data class SearchRequest(val query: String, val id: Long = requestIds.incrementAndGet())
+data class SearchRequest(
+    val query: String,
+    /** Whether it may be kept in the recent searches. */
+    val isKept: Boolean = true,
+    val id: Long = requestIds.incrementAndGet(),
+)
 
 private val requestIds = AtomicLong()
 
@@ -67,12 +88,28 @@ val AppState.searchedAccounts: List<String>
 /** The account Search looks in, when only one. */
 val AppState.searchedAccount: String? get() = searchedAccounts.singleOrNull()
 
+/**
+ * Search opens: nothing of the last one stays, and it looks in every account of the Space with
+ * [everyAccount], else in the one shown (a Find related search's own, when it opens with one).
+ */
+fun AppModel.searchOpened(everyAccount: Boolean) = _state.update { state ->
+    val related = state.search.takeIf { it.request != null }
+    state.copy(
+        search = related?.let { SearchState(request = it.request, account = it.account, everyAccount = it.everyAccount, isOpen = true) }
+            ?: SearchState(everyAccount = everyAccount, isOpen = true),
+    )
+}
+
+/** Asks the same search once more: Try again, back online, or what Undo brought back. */
+fun AppModel.searchAgain() = _state.update { it.copy(search = it.search.copy(answered = null, again = it.search.again + 1)) }
+
 /** Searches every account of the Space shown from now on (from All inboxes), or with [on] false the one shown again. */
 fun AppModel.searchEveryAccount(on: Boolean = _state.value.showsEveryAccount) =
     _state.update { it.copy(search = it.search.copy(everyAccount = on, account = null)) }
 
-/** Narrows a search of every account to the one picked; null for every one again. */
-fun AppModel.searchOnly(accountId: String?) = _state.update { it.copy(search = it.search.copy(account = accountId)) }
+/** Search's account chip: one account, or every one of the Space (null), wherever it was opened from. */
+fun AppModel.searchOnly(accountId: String?) =
+    _state.update { it.copy(search = it.search.copy(account = accountId, everyAccount = it.search.everyAccount || accountId == null)) }
 
 /**
  * Opens Search on [related] mail of a thread (Find related, as on the Mac), in the thread's
@@ -83,8 +120,16 @@ fun AppModel.findRelated(related: RelatedMail, key: ThreadKey, person: String? =
     val state = _state.value
     val row = state.thread(key) ?: return
     val query = related.query(person ?: state.relatedPerson(key), row.subject) ?: return
+    // Searched for, never kept in the recent searches: a subject its encryption hid, and anything
+    // of mail that waits in Gatekeeper.
+    val isHidden = (related == RelatedMail.Subject && state.opened[key]?.hidesSubject == true) || state.waitingRow(key) != null
     _state.update {
-        it.copy(search = it.search.copy(account = key.accountId.takeIf { account -> it.search.everyAccount || account != it.accountId }, request = SearchRequest(query)))
+        it.copy(
+            search = it.search.copy(
+                account = key.accountId.takeIf { account -> it.search.everyAccount || account != it.accountId },
+                request = SearchRequest(query, isKept = !isHidden),
+            ),
+        )
     }
 }
 
@@ -108,25 +153,27 @@ fun AppModel.endRelatedSearch() = _state.update { it.copy(search = it.search.cop
 private const val SEARCH_PAGE = 30u
 
 /**
- * The threads listed on the device whose sender, subject or snippet has every word typed,
- * newest first. Words with a colon (`from:`, `is:unread`) are the server's.
+ * The threads listed on the device whose sender, subject or snippet has every word typed and
+ * that pass the filters, newest first. Words with a colon (`from:`, `is:unread`) are the
+ * server's.
  */
-fun AppState.localMatches(query: String, accountId: String, limit: Int = 8): List<ThreadRow> {
-    val words = query.split(Regex("\\s+")).filter { it.isNotEmpty() && ':' !in it }.map(::folded)
-    if (words.isEmpty()) return emptyList()
+fun AppState.localMatches(
+    query: String,
+    accountId: String,
+    filters: SearchFilters = SearchFilters(),
+    now: Long = System.currentTimeMillis(),
+    limit: Int = 8,
+): List<ThreadRow> {
+    val words = query.split(Regex("\\s+")).filter { it.isNotEmpty() && ':' !in it }.joinToString(" ")
+    if (words.isEmpty() && filters.isEmpty) return emptyList()
+    val anywhere = filters.anywhere || SearchAnywhere.isIn(query)
     val seen = mutableSetOf<String>()
     return listings.entries
-        .filter { (key, _) -> key.accountId == accountId || key.isEveryAccount }
+        .filter { (key, _) -> (key.accountId == accountId || key.isEveryAccount) && (anywhere || !isBin(key)) }
         .flatMap { (key, listing) -> listing.threads.map { it.copy(accountId = it.accountId ?: key.accountId) } }
         // Only rows of the kind the server's results are: conversations, or messages.
         .filter { it.accountId == accountId && isMessageRow(it.id) == searchesMessages && seen.add(it.id) }
-        .filter { row ->
-            val text = folded(
-                (listOf(row.sender, row.senderAddress.orEmpty(), row.subject, row.snippet) +
-                    (row.senders + row.recipients).flatMap { listOf(it.name, it.address) }).joinToString(" "),
-            )
-            words.all { it in text }
-        }
+        .filter { row -> filters.allows(row, now) && (anywhere || !row.isInBin) && row.matches(words) }
         .sortedByDescending { it.timestampMs }
         .take(limit)
 }
@@ -162,46 +209,46 @@ private suspend fun AppModel.askSearchFiles(account: String, query: String, rows
     }
 }
 
-/** The device's matches in every account searched, newest first. */
-private fun AppState.localMatches(query: String): List<ThreadRow> =
-    newestFirst(searchedAccounts.flatMap { localMatches(query, it) })
+/** The device's matches in every account searched, newest first: up to [limit] from each. */
+fun AppState.localMatches(query: String, filters: SearchFilters, now: Long, limit: Int = 8): List<ThreadRow> =
+    newestFirst(searchedAccounts.flatMap { localMatches(query, it, filters, now, limit) })
 
 private fun newestFirst(rows: List<ThreadRow>): List<ThreadRow> = rows.sortedByDescending { it.timestampMs }
 
 /** Shows the device's matches for what is typed, at once. */
-fun AppModel.showLocalMatches(query: String) {
+fun AppModel.showLocalMatches(query: String, filters: SearchFilters = SearchFilters()) {
     if (_state.value.searchedAccounts.isEmpty()) return
-    _state.update { it.copy(search = it.search.copy(results = it.localMatches(query))) }
+    _state.update { it.copy(search = it.search.copy(results = it.localMatches(query, filters, now()))) }
 }
 
 /**
  * Searches the accounts looked in ([searchedAccounts]): the device's matches at once, then each
- * server's first page as it comes, in Trash and Spam too when [anywhere]. Network.
+ * server's first page as it comes, narrowed by [filters]. An account that fails leaves the
+ * others' results, and is in [SearchState.failed]. Network.
  */
-suspend fun AppModel.find(typed: String, anywhere: Boolean = false) {
+suspend fun AppModel.find(typed: String, filters: SearchFilters = SearchFilters()) {
     val trimmed = typed.trim()
-    val query = SearchAnywhere.query(trimmed, anywhere)
+    searchRun++
     val accounts = _state.value.searchedAccounts
-    if (accounts.isEmpty() || trimmed.isEmpty()) {
-        _state.update { it.copy(search = it.search.copy(results = emptyList(), nextPages = emptyMap(), failed = emptySet(), isFinding = false)) }
+    if (accounts.isEmpty() || (trimmed.isEmpty() && filters.isEmpty)) {
+        _state.update { it.copy(search = it.search.copy(results = emptyList(), nextPages = emptyMap(), failed = emptySet(), isFinding = false, answered = null)) }
         return
     }
-    _state.update { it.copy(search = it.search.copy(results = it.localMatches(trimmed), nextPages = emptyMap(), failed = emptySet())) }
-    // One letter is too little to ask the server about.
-    if (trimmed.length < 2) return
-    findPages(accounts.associateWith { null }, query)
+    _state.update { it.copy(search = it.search.copy(results = it.localMatches(trimmed, filters, now()), nextPages = emptyMap(), failed = emptySet(), isFinding = false, answered = null)) }
+    if (!SearchWords.asksServer(trimmed, filters)) return
+    findPages(accounts.associateWith { null }, filters.query(trimmed), SearchAsk(typed, filters, accounts))
 }
 
 /** Each account's next page of results. Network. */
-suspend fun AppModel.findMore(typed: String, anywhere: Boolean = false) {
-    val query = SearchAnywhere.query(typed.trim(), anywhere)
+suspend fun AppModel.findMore(typed: String, filters: SearchFilters = SearchFilters()) {
     val search = _state.value.search
     if (search.nextPages.isEmpty() || search.isFinding) return
-    findPages(search.nextPages, query)
+    findPages(search.nextPages, filters.query(typed.trim()))
 }
 
 /** Asks each account for the page given (null: its first), side by side, and merges each in as it comes. */
-private suspend fun AppModel.findPages(pages: Map<String, String?>, query: String) {
+private suspend fun AppModel.findPages(pages: Map<String, String?>, query: String, ask: SearchAsk? = null) {
+    val run = searchRun
     _state.update { it.copy(search = it.search.copy(isFinding = true)) }
     val found = try {
         coroutineScope {
@@ -209,6 +256,8 @@ private suspend fun AppModel.findPages(pages: Map<String, String?>, query: Strin
                 async {
                     val page = searched(account, query, from)
                     ensureActive()
+                    // Another search took this one's place.
+                    if (run != searchRun) return@async account to emptyList()
                     if (page != null) reached(account)
                     _state.update { it.copy(search = it.search.with(page, account, from, isOn = it.accounts.any { on -> on.id == account })) }
                     account to page?.threads.orEmpty()
@@ -216,8 +265,10 @@ private suspend fun AppModel.findPages(pages: Map<String, String?>, query: Strin
             }.awaitAll()
         }
     } finally {
-        _state.update { it.copy(search = it.search.copy(isFinding = false)) }
+        if (run == searchRun) _state.update { it.copy(search = it.search.copy(isFinding = false)) }
     }
+    if (run != searchRun) return
+    if (ask != null) _state.update { it.copy(search = it.search.copy(answered = ask)) }
     coroutineScope { for ((account, rows) in found) launch { askSearchFiles(account, query, rows) } }
 }
 
@@ -246,26 +297,6 @@ private fun SearchState.with(page: ThreadPage?, account: String, from: String?, 
     )
 }
 
-/** Search closed: nothing of it stays. */
-fun AppModel.clearSearch() = _state.update { it.copy(search = SearchState()) }
-
-/**
- * A search tip shown while the search field is empty: what to type, and what it finds. The
- * Mac finder's tips, in its order; the engine understands each of them for every account
- * (Gmail's own search, or IMAP search criteria).
- */
-enum class SearchTip(val words: String, val meaning: Int) {
-    From("from:", R.string.search_tip_from),
-    Cc("cc:", R.string.search_tip_cc),
-    Bcc("bcc:", R.string.search_tip_bcc),
-    Attachment("has:attachment", R.string.search_tip_attachment),
-    Unread("is:unread", R.string.search_tip_unread),
-    Week("newer_than:7d", R.string.search_tip_week);
-
-    /** What the field holds once the tip is picked: a word that takes a value ends at its colon, anything else gets a space to type on. */
-    val query: String get() = words + if (words.endsWith(":")) "" else " "
-}
-
 /** Text as compared: lowercase, without accents (as iOS's `localizedStandardContains`). */
-private fun folded(text: String): String =
+internal fun folded(text: String): String =
     Normalizer.normalize(text, Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").lowercase()

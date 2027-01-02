@@ -293,8 +293,10 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
         // Search over the whole screen, a found thread over it.
         AnimatedVisibility(searching, enter = fadeIn(), exit = fadeOut()) {
             Box(Modifier.fillMaxSize().background(colors.bgList)) {
-                SearchScreen(model, state, everyAccount = if (tab == AppTab.Inbox) state.isInboxMerged else state.showsEveryAccount, onOpen = { searchThread = it }, onBack = { searching = false })
+                SearchScreen(model, state, everyAccount = if (tab == AppTab.Inbox) state.isInboxMerged else state.showsEveryAccount, swipes = swipes, onOpen = { searchThread = it }, onBack = { searching = false }, isCovered = searchThread != null)
                 searchThread?.let { found -> ThreadScreen(model, state, found) { searchThread = null } }
+                // Undo, over the list it was done in or the thread's actions.
+                Toasts(model, state, Modifier.align(Alignment.BottomCenter), above = if (searchThread != null) TabBarMeasures.height + TabBarMeasures.bottomGap + 12.dp else 12.dp)
             }
         }
     }

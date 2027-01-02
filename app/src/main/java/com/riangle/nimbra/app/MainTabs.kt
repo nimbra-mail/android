@@ -259,7 +259,7 @@ fun MainTabs(model: AppModel, state: AppState) {
                     ThreadScreen(model, state, ThreadKey(route.accountId, route.threadId)) { nav.popBackStack() }
                 }
                 composable<InboxSearchRoute> {
-                    SearchScreen(model, state, everyAccount = state.isInboxMerged, onOpen = { nav.navigate(InboxThreadRoute(it.accountId, it.threadId)) }, onBack = { nav.popBackStack() })
+                    SearchScreen(model, state, everyAccount = state.isInboxMerged, swipes = swipes, onOpen = { nav.navigate(InboxThreadRoute(it.accountId, it.threadId)) }, onBack = { nav.popBackStack() })
                 }
             }
             navigation<MailboxesTab>(startDestination = MailboxesRoute) {
@@ -357,7 +357,7 @@ fun MainTabs(model: AppModel, state: AppState) {
                     ThreadScreen(model, state, ThreadKey(route.accountId, route.threadId)) { nav.popBackStack() }
                 }
                 composable<MailboxesSearchRoute> {
-                    SearchScreen(model, state, everyAccount = state.showsEveryAccount, onOpen = { nav.navigate(MailboxThreadRoute(it.accountId, it.threadId)) }, onBack = { nav.popBackStack() })
+                    SearchScreen(model, state, everyAccount = state.showsEveryAccount, swipes = swipes, onOpen = { nav.navigate(MailboxThreadRoute(it.accountId, it.threadId)) }, onBack = { nav.popBackStack() })
                 }
             }
         }

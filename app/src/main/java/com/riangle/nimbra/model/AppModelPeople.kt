@@ -26,6 +26,29 @@ suspend fun AppModel.findPeople(query: String) {
 }
 
 /**
+ * The people Search shows before anyone was written to: those the mail listed here is from
+ * most, in [accounts]. The engine says which are people it knows, so no shop or robot is among
+ * them. Disk.
+ */
+internal suspend fun AppModel.familiarPeople(accounts: List<String>, limit: Int = 8): List<FoundPerson> {
+    val state = _state.value
+    val often = state.listings.entries.filter { !state.isBin(it.key) }
+        .flatMap { (key, listing) -> listing.threads.map { ThreadKey(it.accountId ?: key.accountId, it.id) to it.senderAddress?.lowercase().orEmpty() } }
+        .filter { (key, address) -> key.accountId in accounts && address.isNotEmpty() && !state.isOwnAddress(address) }
+        .distinctBy { it.first }
+        .groupingBy { it.second }.eachCount().entries
+        .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
+        // A few more than are shown, as some are left out.
+        .take(limit * 3).map { it.key }
+    if (often.isEmpty()) return emptyList()
+    return engine(null) { engine ->
+        often.asSequence()
+            .mapNotNull { address -> engine.searchPeople(address, 3u).firstOrNull { it.address.equals(address, ignoreCase = true) } }
+            .take(limit).toList()
+    }.orEmpty()
+}
+
+/**
  * What Search runs for a person picked from People: their mail, from, to or copied to them,
  * the same on every account. Null for an address that cannot be searched for. Memory.
  */

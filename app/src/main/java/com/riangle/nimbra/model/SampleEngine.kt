@@ -725,8 +725,9 @@ class SampleEngine(
      * Done are searched too, Trash and Spam only with `in:anywhere`.
      */
     override fun search(accountId: String, query: String, page: String?, limit: UInt): ThreadPage {
+        if (offline) throw NimbraException.Offline()
         val me = account(accountId).email
-        val all = query.split(Regex("\\s+")).filter { it.isNotEmpty() }
+        val all = SampleLabelling.words(query)
         // `in:anywhere` (core 0.1.65): Trash and Spam too.
         val anywhere = all.any { it.lowercase() == SearchAnywhere.WORD }
         val words = all.filter { it.lowercase() != SearchAnywhere.WORD }
@@ -819,7 +820,11 @@ class SampleEngine(
 
     /** A small PDF that says what it stands for, for any attachment; a calendar invitation for an .ics. */
     override fun downloadAttachment(accountId: String, messageId: String, attachmentId: String): ByteArray =
-        if (attachmentId.lowercase().endsWith(".ics")) SampleFiles.ics("Offsite dinner", System.currentTimeMillis()) else SampleFiles.pdf(attachmentId)
+        when {
+            attachmentId.lowercase().endsWith(".ics") -> SampleFiles.ics("Offsite dinner", System.currentTimeMillis())
+            attachmentId.lowercase().endsWith(".png") -> SampleFiles.picture()
+            else -> SampleFiles.pdf(attachmentId)
+        }
 
     override fun preferences(): Preferences = synchronized(lock) { preferences }
 

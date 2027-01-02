@@ -178,6 +178,10 @@ data class AppState(
     val addingAccount: AddAccountStart? = null,
     /** Search's results and People for what is typed (iOS: `searchResults`, `people`). */
     val search: SearchState = SearchState(),
+    /** What Search shows before anything is typed (AppModelSearchHub); read through [shownHub]. */
+    val searchHub: SearchHub = SearchHub(),
+    /** The last searches, newest first; shown through [shownRecentSearches]. */
+    val recentSearches: List<RecentSearch> = emptyList(),
     /** Each account's blocked addresses, as last read (12 · Blocked senders). */
     val blockedSenders: Map<String, List<String>> = emptyMap(),
     /**
@@ -360,6 +364,8 @@ class AppModel(
     internal val device: Device = Device(),
     /** Where closed messages that could not be saved are kept; null keeps none (the demo, most tests). */
     internal val heldDraftStore: HeldDraftStore? = null,
+    /** Where the recent searches and the mail read last are kept; null keeps them for the run only (the demo, most tests). */
+    internal val searchLists: SearchLists? = null,
 ) : ViewModel() {
     internal val _state = MutableStateFlow(
         AppState(
@@ -485,6 +491,25 @@ class AppModel(
 
     /** How many times the templates were read or changed: an earlier read keeps nothing it brings. Main thread. */
     internal var templateReads = 0
+
+    // Search (AppModelSearch, AppModelSearchHub, AppModelRecentSearches); read and written on the main thread.
+
+    /** Bumped with each search: one started before no longer says whether it is under way. */
+    internal var searchRun = 0
+    /** Where Search was in a search that is not kept, while its screen is away. In memory only. */
+    internal var hiddenSearch: String? = null
+    /** Bumped as the mail kept here goes: what was read for the hub before keeps nothing it brings. */
+    internal var hubEpoch = 0
+    /** What the hub is asking the servers, waited for before mail is erased. */
+    internal val hubCalls = mutableSetOf<Job>()
+    /** The accounts whose Sent and Done were brought up to date for the hub this run. */
+    internal val sentAsked = mutableSetOf<String>()
+    /** The rows of read mail no list has, as the server gave them. */
+    internal val readRows = mutableMapOf<ThreadKey, ThreadRow>()
+    /** The mail read last; null until read from the disk. Only while [searchTurn] is held. */
+    internal var readMail: List<ReadMail>? = null
+    /** Reads and changes of the two kept lists, one at a time, in the order asked. */
+    internal val searchTurn = Mutex()
 
     // Mail filters (AppModelFilters); read and written on the main thread.
 

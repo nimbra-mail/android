@@ -879,7 +879,7 @@ private fun shared(context: Context, file: HandedFile): Uri = when (file) {
 }
 
 /** Opens a downloaded attachment in the app the phone has for it. */
-private fun openFile(context: Context, file: HandedFile, mime: String) {
+internal fun openFile(context: Context, file: HandedFile, mime: String) {
     val uri = shared(context, file)
     val intent = Intent(Intent.ACTION_VIEW)
         .setDataAndType(uri, safeMime(mime))

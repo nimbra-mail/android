@@ -24,6 +24,8 @@ class AreaEngine(val base: FakeEngine) : MailEngine by base {
     val labelLists = mutableMapOf<String, MutableList<Label>>()
     val blocked = mutableMapOf<String, MutableList<String>>()
     var people = listOf<FoundPerson>()
+    /** Only those whose address is asked for, as the engine finds an address. */
+    var peopleByAddress = false
     /** The server's search pages, by the page asked for (null: the first). */
     val found = mutableMapOf<String?, ThreadPage>()
     /** An account's own pages, in place of [found]. */
@@ -96,7 +98,7 @@ class AreaEngine(val base: FakeEngine) : MailEngine by base {
 
     override fun searchPeople(query: String, limit: UInt): List<FoundPerson> {
         base.calls += "searchPeople $query $limit"
-        return people.take(limit.toInt())
+        return (if (peopleByAddress) people.filter { it.address == query } else people).take(limit.toInt())
     }
 
     companion object {
@@ -105,9 +107,10 @@ class AreaEngine(val base: FakeEngine) : MailEngine by base {
 
         /** A model over [engine], its work run at once on the test's scheduler, with [functions]. */
         @OptIn(ExperimentalCoroutinesApi::class)
-        fun model(engine: MailEngine, scope: TestScope) = AppModel(
+        fun model(engine: MailEngine, scope: TestScope, searchLists: SearchLists? = null) = AppModel(
             open = { EngineHost(engine, OAuthConfig.make("", "", "x"), Dispatchers.Unconfined, functions = functions) },
             scope = TestScope(UnconfinedTestDispatcher(scope.testScheduler)),
+            searchLists = searchLists,
         ).also { it.start() }
     }
 }

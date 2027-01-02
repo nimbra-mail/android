@@ -178,6 +178,9 @@ internal fun AppModel.landInSpace(on: String? = null) {
         else -> Triple(ids.firstOrNull(), false, null)
     }
     val (account, every, split) = landing
+    // Nor does what a server still answers to a search made in the one before.
+    searchRun++
+    hiddenSearch = null
     _state.update {
         it.copy(
             accountId = account,
@@ -189,6 +192,9 @@ internal fun AppModel.landInSpace(on: String? = null) {
             groupAsk = null,
             groupNeedsAccess = null,
             groupMove = null,
+            // Another Space's mail never shows in this one's Search.
+            search = it.search.copy(results = emptyList(), nextPages = emptyMap(), failed = emptySet(), people = emptyList(), account = null, answered = null, isFinding = false),
+            searchHub = SearchHub(),
             spaceLandings = it.spaceLandings + 1,
         )
     }

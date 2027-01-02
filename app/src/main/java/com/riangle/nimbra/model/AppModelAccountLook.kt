@@ -163,18 +163,25 @@ suspend fun AppModel.clearAccountMail(id: String): Boolean {
     if (id in _state.value.settings.clearingAccounts) return false
     _state.update { it.copy(settings = it.settings.copy(clearingAccounts = it.settings.clearingAccounts + id)) }
     try {
+        stopSearchHub()
         engine(id, report = true) { it.clearAccountMail(id) } ?: return false
+        // Whoever was looked for may be in that mail.
+        forgetRecentSearches()
+        forgetReadMail(id)
         // Its inbox is no longer known to be empty until it is listed again.
         device.settings.setLoadedOnce(id, false)
         _state.update { state ->
             val pictures = state.accountPictures
             state.copy(
-                listings = state.listings.filterKeys { it.accountId != id },
+                listings = state.listings.filterKeys { it.accountId != id }.mapValues { (key, listing) ->
+                    if (key.isEveryAccount) listing.copy(threads = listing.threads.filter { it.accountId != id }) else listing
+                },
                 opened = state.opened.filterKeys { it.accountId != id },
+                search = state.search.without(id),
                 blockedSenders = state.blockedSenders - id,
                 // A chosen picture stays; the provider's comes back as the engine has it.
                 accountPictures = if (id in pictures.chosen) pictures else pictures.copy(photos = pictures.photos - id),
-            )
+            ).withoutSenderGroups()
         }
         loadStorage()
         val state = _state.value

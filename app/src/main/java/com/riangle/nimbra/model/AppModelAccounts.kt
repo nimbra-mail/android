@@ -112,12 +112,15 @@ fun AppModel.removeAccount(id: String) {
 
 internal suspend fun AppModel.removeAccountNow(id: String) {
     stopPushBeforeRemoving(id)
+    stopSearchHub()
     engine(id, report = true) { it.removeAccount(id) } ?: return
     forgetPush(id)
     // Its drafts saved here are gone with it.
     savedDrafts.keys.removeAll { it.accountId == id }
     photosAsked -= id
     filtersSwept -= id
+    forgetRecentSearches()
+    forgetReadMail(id)
     putAwayAccount(id)
     device.settings.setAttachesOwnKey(id, false)
     _state.update { state ->
@@ -164,12 +167,8 @@ internal fun AppModel.putAwayAccount(id: String) = _state.update { state ->
         scheduledSends = state.scheduledSends - id,
         scheduledDrafts = state.scheduledDrafts.filterKeys { it.accountId != id },
         opened = state.opened.filterKeys { it.accountId != id },
-        search = state.search.copy(
-            results = state.search.results.filter { it.accountId != id },
-            nextPages = state.search.nextPages - id,
-            failed = state.search.failed - id,
-            account = state.search.account?.takeIf { it != id },
-        ),
+        search = state.search.without(id).let { search -> search.copy(account = search.account?.takeIf { it != id }) },
+        searchHub = if (id in state.searchHub.accounts) SearchHub() else state.searchHub,
         lastShown = state.lastShown?.takeIf { it.accountId != id },
         selection = state.selection?.takeIf { it.key.accountId != id && !it.key.isEveryAccount },
         firstSyncing = state.firstSyncing - id,

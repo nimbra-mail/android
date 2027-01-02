@@ -16,12 +16,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 
 /**
- * The kit's Chip (iOS: ChipLabel): a capsule with its title (and a glyph, or a count),
- * selected in the accent's tint. The split inbox's categories and Search's Trash and Spam
- * switch. [modifier] goes inside the capsule, so a click's ripple keeps to its shape.
+ * The kit's Chip (iOS: ChipLabel): a capsule with its title (and a glyph, a count, or a mark after it),
+ * selected in the accent's tint. The split inbox's categories and Search's
+ * filters. [modifier] goes inside the capsule, so a click's ripple keeps to its shape.
  */
 @Composable
-fun ChipLabel(title: String, isSelected: Boolean, modifier: Modifier = Modifier, icon: NimbraIcon? = null, count: Int = 0) {
+fun ChipLabel(title: String, isSelected: Boolean, modifier: Modifier = Modifier, icon: NimbraIcon? = null, count: Int = 0, trailing: NimbraIcon? = null) {
     val colors = NimbraTheme.colors
     val fill by animateColorAsState(if (isSelected) colors.surfaceSelected else colors.surfaceHover, label = "chip fill")
     val edge by animateColorAsState(if (isSelected) colors.accent.copy(alpha = 0.45f) else colors.borderSubtle, label = "chip edge")
@@ -38,7 +38,8 @@ fun ChipLabel(title: String, isSelected: Boolean, modifier: Modifier = Modifier,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) Icon(icon, size = 14.dp, tint = accent)
-        Text(title, style = NimbraTextStyle.SubheadMedium.style, color = text)
+        Text(title, style = NimbraTextStyle.SubheadMedium.style, color = text, maxLines = 1)
         if (count > 0) Text("$count", style = NimbraTextStyle.Caption.style, color = accent)
+        if (trailing != null) Icon(trailing, size = 14.dp, tint = accent)
     }
 }

@@ -53,8 +53,8 @@ object FilterSearch {
     fun endsValue(typed: String): Boolean = typed.count { it == '"' } % 2 == 0 && split(typed).size > 1
 
     /** Bare when it can be, in quotes when it has spaces or would read as something else. */
-    private fun quoted(value: String): String {
-        val bare = value.none { it.isWhitespace() || it == '"' } && !value.startsWith("-") && value != "OR" && value != "AND" &&
+    internal fun quoted(value: String): String {
+        val bare = value.none { it.isWhitespace() || it in "\"(){}" } && !value.startsWith("-") && value != "OR" && value != "AND" &&
             !(value.contains(':') && value.substringBefore(':').lowercase() in keys)
         return if (bare) value else "\"${value.replace("\"", "")}\""
     }

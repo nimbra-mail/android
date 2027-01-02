@@ -113,7 +113,7 @@ class DesktopParityTest {
         val engine = AreaEngine(FakeEngine(listOf(gmail)))
         val model = AreaEngine.model(engine, this)
         model.start()
-        model.find("launch", anywhere = true)
+        model.find("launch", SearchFilters(anywhere = true))
         assertTrue("search launch in:anywhere" in engine.base.calls)
         model.find("launch")
         assertTrue("search launch" in engine.base.calls)

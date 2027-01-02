@@ -50,7 +50,7 @@ internal fun CaughtMailScreen(state: AppState, form: FilterForm, onBack: () -> U
                 ThreadRowView(row, onClick = null, accountId = form.accountId, labels = labels, labelDot = labels.firstOrNull()?.let { engineColor(state.labelColor(it, form.accountId)) })
             }
             val note = when {
-                caught?.failed == true -> R.string.search_failed_in
+                caught?.failed == true -> R.string.search_not_searched
                 caught?.hasMore == true -> R.string.filters_newest
                 else -> null
             }

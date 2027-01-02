@@ -46,7 +46,11 @@ fun AppModel.undoToast() {
     val id = _state.value.toast?.undo ?: return
     val undo = toastUndos.remove(id) ?: return
     dismissToast()
-    work.launch { undo() }
+    work.launch {
+        undo()
+        // What Undo brought back is found again.
+        if (_state.value.search.answered != null) searchAgain()
+    }
 }
 
 /** Cancel, from the toast: what it stops runs, and the toast stays up without it. */

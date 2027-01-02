@@ -20,6 +20,7 @@ internal suspend fun AppModel.clearKeptMailNow() {
     if (_state.value.settings.isClearingKeptMail) return
     _state.update { it.copy(settings = it.settings.copy(isClearingKeptMail = true)) }
     try {
+        stopSearchHub()
         engine(null) { engine ->
             engine.clearKeptMail()
             engine.clearAvatarCache()
@@ -39,10 +40,12 @@ internal suspend fun AppModel.clearKeptMailNow() {
                 blockedSenders = emptyMap(),
                 unreadable = emptySet(),
                 unreadableReasons = emptyMap(),
-                search = state.search.copy(people = emptyList()),
+                search = SearchState(everyAccount = state.search.everyAccount, account = state.search.account),
                 accountPictures = state.accountPictures.copy(photos = emptyMap()),
-            )
+            ).withoutSenderGroups()
         }
+        forgetRecentSearches()
+        forgetReadMail()
         // What came from the contacts goes too, and the switch goes off, as on the Mac.
         systemContacts.reset()
         // A chosen picture is kept; the others come back as the engine has them.

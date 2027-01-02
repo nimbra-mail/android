@@ -419,9 +419,11 @@ private fun AppModel.updateMany(ids: Set<ThreadKey>, change: (ThreadKey, ThreadR
 /** `remove` for many threads: out of every list, the open ones and the search's. */
 private fun AppModel.removeEverywhere(ids: Set<ThreadKey>) {
     takeOut(ids) { true }
+    readRows -= ids
     _state.update { state ->
         state.copy(
             opened = state.opened - ids,
+            searchHub = state.searchHub.without(ids),
             search = state.search.copy(results = state.search.results.filterNot { ThreadKey(it.accountId.orEmpty(), it.id) in ids }),
         )
     }

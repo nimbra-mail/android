@@ -50,6 +50,7 @@ import com.riangle.nimbra.app.ToastHost
 import com.riangle.nimbra.app.WindowShape
 import com.riangle.nimbra.app.keyboard.LocalMailKeys
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.TabBarMeasures
 import com.riangle.nimbra.design.glass
 import com.riangle.nimbra.features.inbox.threadSwipes
 import com.riangle.nimbra.features.inboxzero.InboxZeroView
@@ -300,9 +301,24 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
             sidebar(Modifier.statusBarsPadding().navigationBarsPadding().padding(8.dp))
         }
 
+        // Search over the whole screen, a found thread over it.
+        AnimatedVisibility(searching, enter = fadeIn(), exit = fadeOut()) {
+            Box(Modifier.fillMaxSize().background(colors.bgList)) {
+                SearchScreen(model, state, everyAccount = state.showsEveryAccount, swipes = swipes, onOpen = { searchThread = it }, onBack = { searching = false }, isCovered = searchThread != null)
+                searchThread?.let { found ->
+                    ThreadScreen(model, state, found) { searchThread = null }
+                }
+            }
+        }
+
         // Notices (sending, undo) at the foot of the screen, and the first sync's card there.
-        // Over the selection's actions at the list's foot while selecting.
-        val noticeBottom = if (state.selection != null) 12.dp + SelectionActionBarHeight + 8.dp else 12.dp
+        // Over the selection's actions at the list's foot while selecting, and over those of a
+        // thread opened from Search.
+        val noticeBottom = when {
+            searching -> if (searchThread != null) 12.dp + TabBarMeasures.height + TabBarMeasures.bottomGap else 12.dp
+            state.selection != null -> 12.dp + SelectionActionBarHeight + 8.dp
+            else -> 12.dp
+        }
         FirstSyncHost(state, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = noticeBottom).widthIn(max = 480.dp))
         AnimatedContent(
             targetState = state.toast,
@@ -312,16 +328,6 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
             label = "toast",
         ) { toast ->
             if (toast != null) ToastHost(toast = toast, onUndo = { model.undoToast() }, onCancel = { model.cancelToast() })
-        }
-
-        // Search over the whole screen, a found thread over it.
-        AnimatedVisibility(searching, enter = fadeIn(), exit = fadeOut()) {
-            Box(Modifier.fillMaxSize().background(colors.bgList)) {
-                SearchScreen(model, state, everyAccount = state.showsEveryAccount, onOpen = { searchThread = it }, onBack = { searching = false })
-                searchThread?.let { found ->
-                    ThreadScreen(model, state, found) { searchThread = null }
-                }
-            }
         }
     }
     LabelEditing(model, state, labelEdit) { labelEdit = null }

@@ -4,6 +4,7 @@ import android.content.Context
 import com.riangle.nimbra.engine.SharedEngine
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.HeldDraftStore
+import com.riangle.nimbra.model.SearchLists
 import com.riangle.nimbra.model.Upkeep
 import java.lang.ref.WeakReference
 import kotlinx.coroutines.CoroutineScope
@@ -33,6 +34,7 @@ object BackgroundModel {
             upkeep = Upkeep.live(app),
             // A message closed unsaved must hold back its older, scheduled draft (sendDue).
             heldDraftStore = HeldDraftStore.live(app),
+            searchLists = SearchLists.live(app),
         )
     }
 }

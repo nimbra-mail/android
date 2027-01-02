@@ -47,6 +47,7 @@ import com.riangle.nimbra.model.AttachmentFiles
 import com.riangle.nimbra.model.ComposeDemo
 import com.riangle.nimbra.model.Device
 import com.riangle.nimbra.model.HeldDraftStore
+import com.riangle.nimbra.model.SearchLists
 import com.riangle.nimbra.model.ImapSetup
 import com.riangle.nimbra.model.Phase
 import com.riangle.nimbra.model.SampleContactSource
@@ -356,6 +357,7 @@ class MainActivity : ComponentActivity() {
                         Device.live(context)
                     },
                     heldDraftStore = if (demo) null else HeldDraftStore.live(context),
+                    searchLists = if (demo) null else SearchLists.live(context),
                 )
             }
         }
