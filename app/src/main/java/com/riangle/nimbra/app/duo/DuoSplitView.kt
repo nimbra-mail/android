@@ -100,7 +100,7 @@ import com.riangle.nimbra.model.selectSplit
 import com.riangle.nimbra.model.setAccountSpace
 import com.riangle.nimbra.model.setAppearance
 import com.riangle.nimbra.model.setInboxFilter
-import com.riangle.nimbra.model.setInboxMergesAccounts
+import com.riangle.nimbra.model.showInboxBesideThreads
 import com.riangle.nimbra.model.setShowsEveryAccount
 import com.riangle.nimbra.model.showEveryAccountsMailboxes
 import com.riangle.nimbra.model.showInboxOf
@@ -152,7 +152,7 @@ fun DuoSplitView(model: AppModel, state: AppState, window: WindowShape) {
     val keys = LocalMailKeys.current
 
     // The Inbox is every account's, as on the phone; its menu picks one.
-    LaunchedEffect(Unit) { model.setInboxMergesAccounts(true) }
+    LaunchedEffect(Unit) { model.showInboxBesideThreads() }
     // A Space opened: nothing of the last one's stays beside the list.
     LaunchedEffect(state.spaceLandings) {
         if (state.spaceLandings == 0) return@LaunchedEffect

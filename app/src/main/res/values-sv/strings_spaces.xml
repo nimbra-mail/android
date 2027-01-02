@@ -45,7 +45,6 @@
         <item quantity="other">Områden, %1$s, %2$d olästa i andra</item>
     </plurals>
     <string name="show_tabs">Visa flikar</string>
-    <string name="spaces_reorder">Ändra ordning</string>
     <string name="spaces_color_none">Ingen färg</string>
     <string name="spaces_color_red">Röd</string>
     <string name="spaces_color_orange">Orange</string>
@@ -75,28 +74,20 @@
     <string name="spaces_delete_title">Radera ”%1$s”?</string>
     <string name="spaces_delete_detail">Dess konton flyttas till %1$s. Ingen e-post raderas.</string>
     <string name="spaces_delete_confirm">Radera område</string>
-    <string name="settings_tab_spaces">Områden</string>
-    <string name="settings_spaces_lede">Håll isär jobb och privatliv: ett område samlar dina konton, och Brevlådor visar ett i taget.</string>
-    <string name="settings_spaces_point_inbox">En egen inkorg</string>
-    <string name="settings_spaces_point_inbox_detail">Brevlådor, Alla inkorgar, sökning och menyn Från visar bara områdets konton.</string>
-    <string name="settings_spaces_point_switch">Byt på ett ögonblick</string>
-    <string name="settings_spaces_point_switch_detail">Längst ned på skärmen, eller genom att svepa åt sidan i Brevlådor.</string>
-    <string name="settings_spaces_point_mute">Tyst när det är tystat</string>
-    <string name="settings_spaces_point_mute_detail">Ett tystat område skickar inga notiser och visar inget märke, bara en grå prick.</string>
-    <string name="settings_spaces_new_note">Välj dess konton när du skapar det. Resten stannar där de är.</string>
-    <string name="settings_spaces_intro">Varje område har en egen inkorg, sökning och Från-meny. Byt längst ned på skärmen; tryck länge på ett område för att se dess meny.</string>
-    <string name="settings_spaces_reorder_intro">Dra ett område för att ändra dess plats i områdesväljaren.</string>
     <string name="settings_spaces_no_accounts">Inga konton</string>
     <plurals name="settings_spaces_count">
         <item quantity="one">%1$d konto</item>
         <item quantity="other">%1$d konton</item>
     </plurals>
     <string name="settings_spaces_muted">Tystat</string>
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
     <string name="settings_account_space_header">OMRÅDE</string>
     <string name="settings_account_space">Område</string>
     <string name="settings_account_space_detail">Kontots e-post visas bara medan det här området är öppet.</string>
     <string name="spaces_menu_badge_hide">Dölj från märket</string>
     <string name="spaces_menu_badge_show">Visa i märket</string>
     <string name="settings_spaces_off_badge">Inte i märket</string>
+    <string name="spaces_button_side">Områdesknapp</string>
+    <string name="spaces_button_left">Vänster</string>
+    <string name="spaces_button_right">Höger</string>
+    <string name="moved_to_space">Flyttad till ”%s”.</string>
 </resources>

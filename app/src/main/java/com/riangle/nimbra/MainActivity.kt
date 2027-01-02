@@ -322,7 +322,10 @@ class MainActivity : ComponentActivity() {
                                     workAccount = SampleData.work.id,
                                     personalAccount = SampleData.personal.id,
                                     sideAccount = SampleData.press.id,
-                                )
+                                ).also {
+                                    // `--ez workShared true`: Work has two accounts to choose from.
+                                    if (intent.getBooleanExtra(WORK_SHARED, false)) it.setAccountSpace(SampleData.personal.id, it.active(), accounts)
+                                }
                             } else {
                                 SampleSpaces()
                             }
@@ -413,5 +416,8 @@ class MainActivity : ComponentActivity() {
 
         /** `--ez sampleSpaces true`: the sample mail in three Spaces, Work shown (debug builds). */
         const val SAMPLE_SPACES = "sampleSpaces"
+
+        /** `--ez workShared true`, with the Spaces: Work has the personal account too (debug builds). */
+        const val WORK_SHARED = "workShared"
     }
 }

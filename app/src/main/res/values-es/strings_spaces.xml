@@ -48,7 +48,6 @@
         <item quantity="other">Espacios, %1$s, %2$d sin leer en otros</item>
     </plurals>
     <string name="show_tabs">Mostrar pestañas</string>
-    <string name="spaces_reorder">Reordenar</string>
     <string name="spaces_color_none">Sin color</string>
     <string name="spaces_color_red">Rojo</string>
     <string name="spaces_color_orange">Naranja</string>
@@ -78,17 +77,6 @@
     <string name="spaces_delete_title">¿Eliminar «%1$s»?</string>
     <string name="spaces_delete_detail">Sus cuentas pasan a %1$s. No se elimina ningún correo.</string>
     <string name="spaces_delete_confirm">Eliminar espacio</string>
-    <string name="settings_tab_spaces">Espacios</string>
-    <string name="settings_spaces_lede">Separa el trabajo y la vida personal: un espacio agrupa tus cuentas y Buzones muestra uno cada vez.</string>
-    <string name="settings_spaces_point_inbox">Su propia bandeja de entrada</string>
-    <string name="settings_spaces_point_inbox_detail">Buzones, Todas las bandejas, la búsqueda y el menú De muestran solo las cuentas del espacio.</string>
-    <string name="settings_spaces_point_switch">Cambia al instante</string>
-    <string name="settings_spaces_point_switch_detail">En la parte inferior de la pantalla, o deslizando hacia un lado en Buzones.</string>
-    <string name="settings_spaces_point_mute">En calma al silenciarlo</string>
-    <string name="settings_spaces_point_mute_detail">Un espacio silenciado no envía notificaciones ni muestra globo, solo un punto gris.</string>
-    <string name="settings_spaces_new_note">Elige sus cuentas al crearlo. Las demás se quedan como están.</string>
-    <string name="settings_spaces_intro">Cada espacio tiene su propia bandeja de entrada, búsqueda y menú De. Cambia desde la parte inferior de la pantalla; mantén pulsado un espacio para ver su menú.</string>
-    <string name="settings_spaces_reorder_intro">Arrastra un espacio para cambiar su lugar en el selector.</string>
     <string name="settings_spaces_no_accounts">Sin cuentas</string>
     <plurals name="settings_spaces_count">
         <item quantity="one">%1$d cuenta</item>
@@ -96,11 +84,14 @@
         <item quantity="other">%1$d cuentas</item>
     </plurals>
     <string name="settings_spaces_muted">Silenciado</string>
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
     <string name="settings_account_space_header">ESPACIO</string>
     <string name="settings_account_space">Espacio</string>
     <string name="settings_account_space_detail">Su correo solo se muestra mientras este espacio está abierto.</string>
     <string name="spaces_menu_badge_hide">Ocultar del globo</string>
     <string name="spaces_menu_badge_show">Mostrar en el globo</string>
     <string name="settings_spaces_off_badge">Fuera del globo</string>
+    <string name="spaces_button_side">Botón de espacios</string>
+    <string name="spaces_button_left">Izquierda</string>
+    <string name="spaces_button_right">Derecha</string>
+    <string name="moved_to_space">Movida a «%s».</string>
 </resources>

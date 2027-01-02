@@ -48,7 +48,6 @@
         <item quantity="other">Espaces, %1$s, %2$d non lus dans les autres</item>
     </plurals>
     <string name="show_tabs">Afficher les onglets</string>
-    <string name="spaces_reorder">Réorganiser</string>
     <string name="spaces_color_none">Aucune couleur</string>
     <string name="spaces_color_red">Rouge</string>
     <string name="spaces_color_orange">Orange</string>
@@ -78,17 +77,6 @@
     <string name="spaces_delete_title">Supprimer « %1$s » ?</string>
     <string name="spaces_delete_detail">Ses comptes vont dans %1$s. Aucun message n’est supprimé.</string>
     <string name="spaces_delete_confirm">Supprimer l’espace</string>
-    <string name="settings_tab_spaces">Espaces</string>
-    <string name="settings_spaces_lede">Séparez travail et vie privée : un espace regroupe vos comptes, et Boîtes aux lettres en affiche un à la fois.</string>
-    <string name="settings_spaces_point_inbox">Sa propre boîte de réception</string>
-    <string name="settings_spaces_point_inbox_detail">Boîtes aux lettres, Toutes les boîtes de réception, la recherche et le menu De n’affichent que les comptes de l’espace.</string>
-    <string name="settings_spaces_point_switch">Changez en un instant</string>
-    <string name="settings_spaces_point_switch_detail">En bas de l’écran, ou en balayant de côté dans Boîtes aux lettres.</string>
-    <string name="settings_spaces_point_mute">Calme en sourdine</string>
-    <string name="settings_spaces_point_mute_detail">Un espace en sourdine n’envoie aucune notification et n’affiche aucune pastille, seulement un point gris.</string>
-    <string name="settings_spaces_new_note">Choisissez ses comptes en le créant. Les autres restent où ils sont.</string>
-    <string name="settings_spaces_intro">Chaque espace a sa propre boîte de réception, sa recherche et son menu De. Changez depuis le bas de l’écran ; maintenez un espace appuyé pour ouvrir son menu.</string>
-    <string name="settings_spaces_reorder_intro">Faites glisser un espace pour changer sa place dans le sélecteur.</string>
     <string name="settings_spaces_no_accounts">Aucun compte</string>
     <plurals name="settings_spaces_count">
         <item quantity="one">%1$d compte</item>
@@ -96,11 +84,14 @@
         <item quantity="other">%1$d comptes</item>
     </plurals>
     <string name="settings_spaces_muted">En sourdine</string>
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
     <string name="settings_account_space_header">ESPACE</string>
     <string name="settings_account_space">Espace</string>
     <string name="settings_account_space_detail">Ses messages ne s’affichent que lorsque cet espace est ouvert.</string>
     <string name="spaces_menu_badge_hide">Masquer de la pastille</string>
     <string name="spaces_menu_badge_show">Afficher dans la pastille</string>
     <string name="settings_spaces_off_badge">Hors de la pastille</string>
+    <string name="spaces_button_side">Bouton des espaces</string>
+    <string name="spaces_button_left">Gauche</string>
+    <string name="spaces_button_right">Droite</string>
+    <string name="moved_to_space">Déplacé vers « %s ».</string>
 </resources>

@@ -64,8 +64,6 @@
         <item quantity="other">Spaces, %1$s, %2$d unread in others</item>
     </plurals>
     <string name="show_tabs">Show tabs</string>
-    <!-- The handle a row is dragged by. -->
-    <string name="spaces_reorder">Reorder</string>
     <string name="spaces_color_none">No color</string>
     <string name="spaces_color_red">Red</string>
     <string name="spaces_color_orange">Orange</string>
@@ -100,32 +98,15 @@
     <string name="spaces_delete_detail">Its accounts move to %1$s. No mail is deleted.</string>
     <string name="spaces_delete_confirm">Delete Space</string>
 
-    <!-- Settings › Spaces -->
-    <string name="settings_tab_spaces">Spaces</string>
-    <!-- Before there are Spaces: what they are, under the page's title. -->
-    <string name="settings_spaces_lede">Keep work and life apart: a Space groups your accounts, and Mailboxes shows one at a time.</string>
-    <string name="settings_spaces_point_inbox">Its own inbox</string>
-    <string name="settings_spaces_point_inbox_detail">Mailboxes, All inboxes, search and the From menu show only the Space’s accounts.</string>
-    <string name="settings_spaces_point_switch">Switch in a moment</string>
-    <string name="settings_spaces_point_switch_detail">At the bottom of the screen, or swipe sideways on Mailboxes.</string>
-    <string name="settings_spaces_point_mute">Quiet when muted</string>
-    <string name="settings_spaces_point_mute_detail">A muted Space sends no notifications and shows no badge, only a grey dot.</string>
-    <!-- Under New Space. -->
-    <string name="settings_spaces_new_note">Pick its accounts when you make it. The rest stay as they are.</string>
-    <!-- With Spaces: under the page's title. -->
-    <string name="settings_spaces_intro">Each Space has its own inbox, search and From menu. Switch at the bottom of the screen; touch and hold a Space for its menu.</string>
-    <!-- While reordering. -->
-    <string name="settings_spaces_reorder_intro">Drag a Space to change its place in the switcher.</string>
+    <!-- Settings › Accounts and Spaces -->
     <string name="settings_spaces_no_accounts">No accounts</string>
     <plurals name="settings_spaces_count">
         <item quantity="one">%1$d account</item>
         <item quantity="other">%1$d accounts</item>
     </plurals>
     <string name="settings_spaces_muted">Muted</string>
-    <!-- "2 accounts · Muted" -->
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
 
-    <!-- An account's page in Settings › Accounts -->
+    <!-- An account's page in Settings › Accounts and Spaces -->
     <string name="settings_account_space_header">SPACE</string>
     <string name="settings_account_space">Space</string>
     <string name="settings_account_space_detail">Its mail shows only while this Space is open.</string>
@@ -133,4 +114,8 @@
     <string name="spaces_menu_badge_hide">Hide from badge</string>
     <string name="spaces_menu_badge_show">Show on badge</string>
     <string name="settings_spaces_off_badge">Not on badge</string>
+    <string name="spaces_button_side">Spaces button</string>
+    <string name="spaces_button_left">Left</string>
+    <string name="spaces_button_right">Right</string>
+    <string name="moved_to_space">Moved to “%s”.</string>
 </resources>

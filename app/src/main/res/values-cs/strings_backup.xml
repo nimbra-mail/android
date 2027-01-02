@@ -11,7 +11,7 @@
     <string name="backup_imported">Importováno z „%1$s“.</string>
     <string name="backup_imported_add_one">Importováno z „%1$s“. Přidej %2$s a pak importuj znovu, aby se vrátily jeho podpisy.</string>
     <string name="backup_imported_add_many">Importováno z „%1$s“. Přidej %2$s a pak importuj znovu, aby se vrátily jejich podpisy.</string>
-    <string name="backup_sign_in_to">Přihlas se k %1$s v Nastavení › Účty.</string>
+    <string name="backup_sign_in_to">Přihlas se k %1$s v Nastavení › Účty a prostory.</string>
     <string name="backup_review_title">Nahradit tvá nastavení?</string>
     <string name="backup_review_summary">Tvé předvolby budou ty ze souboru „%1$s“.</string>
     <string name="backup_review_summary_accounts">Tvé předvolby budou ty ze souboru „%1$s“ a stejně tak podpisy, adresy a barvy štítků účtů %2$s.</string>

@@ -2,6 +2,7 @@ package com.riangle.nimbra.design
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
@@ -55,6 +57,7 @@ fun LabelTreeRow(
     count: Int = 0,
     isFolded: Boolean = false,
     divider: Boolean = true,
+    isSelected: Boolean = false,
 ) {
     val colors = NimbraTheme.colors
     val turn by animateFloatAsState(if (isFolded) -90f else 0f, label = "fold")
@@ -65,8 +68,10 @@ fun LabelTreeRow(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 50.dp)
+                .background(if (isSelected) colors.surfaceSelected else Color.Transparent)
                 .combinedClickable(onClick = onClick, onLongClick = onLongClick)
                 .semantics(mergeDescendants = true) {
+                    if (isSelected) selected = true
                     if (node.hasInside) {
                         stateDescription = state
                         customActions = listOf(CustomAccessibilityAction(foldLabel) { fold(); true })

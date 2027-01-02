@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ModalBottomSheet
@@ -32,8 +33,7 @@ import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.PrimaryButton
-import com.riangle.nimbra.design.SheetLeading
-import com.riangle.nimbra.design.SheetNavBar
+import com.riangle.nimbra.design.SheetTitle
 import com.riangle.nimbra.model.CalendarInvite
 import kotlinx.coroutines.launch
 
@@ -57,9 +57,10 @@ fun AddToCalendarSheet(invite: CalendarInvite, add: () -> Unit, onDismiss: () ->
         containerColor = colors.surfaceRaised,
         contentColor = colors.textPrimary,
         scrimColor = colors.scrim,
+        dragHandle = { BottomSheetDefaults.DragHandle(color = colors.textFaint) },
     ) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding()) {
-            SheetNavBar(stringResource(R.string.add_to_calendar), SheetLeading.Close, { close {} })
+            SheetTitle(stringResource(R.string.add_to_calendar))
             Column(
                 Modifier
                     .weight(1f, fill = false)

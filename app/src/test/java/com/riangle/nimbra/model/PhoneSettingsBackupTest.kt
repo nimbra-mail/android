@@ -60,6 +60,7 @@ class PhoneSettingsBackupTest {
         setInboxType(InboxType.StarredFirst)
         setZeroLook(ZeroLook.Classic)
         setAccountColors(true)
+        setSpaceButtonSide(SpaceButtonSide.Left)
         setUsageCounts(false)
         setSystemContactsOn(true)
         setNotificationButton(NotificationButton.Done, false)
@@ -86,7 +87,7 @@ class PhoneSettingsBackupTest {
         assertEquals(Json.parseToJsonElement("""{"swipes":{"right":"trash"}}"""), app["macos"])
         assertEquals(
             Json.parseToJsonElement(
-                """{"appearance":"Dark","themeColors":"nord","inboxType":"starred-first","inboxZero":"classic","accountColors":true,
+                """{"appearance":"Dark","themeColors":"nord","inboxType":"starred-first","inboxZero":"classic","accountColors":true,"spaceButtonSide":"left",
                 "swipes":{"right":"star","left":"read","leftFull":"none"},"contacts":true,"usageCounts":false,
                 "notificationButtons":["read","trash"],"notificationSound":"chord"}""",
             ),
@@ -111,6 +112,7 @@ class PhoneSettingsBackupTest {
         assertEquals(InboxType.StarredFirst, state.inboxType)
         assertEquals(ZeroLook.Classic, state.zeroLook)
         assertTrue(state.accountColors)
+        assertEquals(SpaceButtonSide.Left, state.spaceButtonSide)
         assertFalse(state.settings.usageCounts)
         assertFalse(to.settings.usageCounts)
         assertEquals(listOf(NotificationButton.MarkRead, NotificationButton.Trash), state.notifications.buttons)
@@ -136,7 +138,7 @@ class PhoneSettingsBackupTest {
         val before = to.model.phoneSettings()
         to.model.import(
             backupWith(
-                """{"appearance":"Purple","themeColors":7,"inboxType":null,"inboxZero":["classic"],"accountColors":"false",
+                """{"appearance":"Purple","themeColors":7,"inboxType":null,"inboxZero":["classic"],"accountColors":"false","spaceButtonSide":"top",
                 "swipes":{"right":"fling","left":true},"contacts":0,"usageCounts":"yes",
                 "notificationButtons":["done","explode"],"notificationSound":"siren","notifies":{"ana@example.org":"on","nobody@example.com":true}}""",
             ),
@@ -186,12 +188,12 @@ class PhoneSettingsBackupTest {
     @Test fun encodingRoundTrips() {
         val settings = PhoneSettings(
             Appearance.Light, ThemeColors.Meridian, Swipes(SwipeChoice.Trash, SwipeChoice.Done, SwipeChoice.Snooze), InboxType.StarredFirst,
-            ZeroLook.Classic, accountColors = true, contacts = true, usageCounts = false,
+            ZeroLook.Classic, accountColors = true, spaceButtonSide = SpaceButtonSide.Left, contacts = true, usageCounts = false,
             notificationButtons = listOf(NotificationButton.Trash),
         )
         val defaults = PhoneSettings(
             Appearance.System, ThemeColors.Nimbra, Swipes.standard, InboxType.Standard, ZeroLook.SunAndMoon,
-            accountColors = false, contacts = false, usageCounts = true,
+            accountColors = false, spaceButtonSide = SpaceButtonSide.Right, contacts = false, usageCounts = true,
             notificationButtons = NotificationButton.standard,
         )
         assertEquals(settings, defaults.updated(settings.encoded()))

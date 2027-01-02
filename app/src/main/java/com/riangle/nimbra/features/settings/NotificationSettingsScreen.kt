@@ -16,18 +16,20 @@ import com.riangle.nimbra.design.SheetLeading
 import com.riangle.nimbra.design.ToggleRow
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
+import com.riangle.nimbra.model.CheckInterval
 import com.riangle.nimbra.model.FoldersChoice
 import com.riangle.nimbra.model.displayName
 import com.riangle.nimbra.model.loadNotificationSettings
 import com.riangle.nimbra.model.notifies
-import com.riangle.nimbra.model.setNotifies
 import com.riangle.nimbra.model.setNotificationButton
 import com.riangle.nimbra.model.setNotificationSound
+import com.riangle.nimbra.model.setNotifies
 import com.riangle.nimbra.model.setPreference
 import com.riangle.nimbra.model.standardPreferences
+import kotlin.time.Duration.Companion.seconds
 
 /**
- * 08 · Settings · Notifications (iOS: NotificationSettingsView): whether new mail notifies,
+ * 08 · Settings · Notifications (iOS: NotificationSettingsView): how often mail is checked, whether new mail notifies,
  * about which folders (the Mac's Notify about), with a sound and which one, the badge, which accounts notify, and the buttons a notification shows (the
  * Mac's Notification buttons). What is notified is Notifications' own work; this page keeps
  * the switches (the engine's preferences, each account's, and the buttons, kept on the device).
@@ -37,6 +39,17 @@ fun NotificationSettingsScreen(model: AppModel, state: AppState, onBack: () -> U
     val preferences = state.preferences ?: standardPreferences
     LaunchedEffect(Unit) { model.loadNotificationSettings() }
     SettingsScreen(stringResource(R.string.notifications), SheetLeading.Back, onBack) {
+        GroupCard {
+            MenuRow(
+                stringResource(R.string.check_for_mail),
+                selection = CheckInterval.of(preferences.checkEverySeconds),
+                options = CheckInterval.entries.map { it to stringResource(it.label) },
+                onSelect = { choice -> model.setPreference { it.copy(checkEverySeconds = choice.seconds) } },
+                icon = NimbraIcon.Reload,
+                divider = false,
+            )
+        }
+        GroupFootnote(stringResource(R.string.check_for_mail_footnote))
         GroupCard {
             ToggleRow(
                 stringResource(R.string.notify_new_mail), preferences.notifications,

@@ -42,11 +42,11 @@ import com.riangle.nimbra.model.showTemplates
 import com.riangle.nimbra.model.startCompose
 
 /**
- * Mailboxes › Templates (iOS: TemplatesView): every template, to start a message with one, search,
+ * Templates, among the mailboxes (iOS: TemplatesView): every template, to start a message with one, search,
  * rename and delete them. The message closed, this page is back under it.
  */
 @Composable
-fun TemplatesScreen(model: AppModel, state: AppState, bottomInset: Dp, onBack: () -> Unit) {
+fun TemplatesScreen(model: AppModel, state: AppState, bottomInset: Dp, onBack: () -> Unit, phoneLeading: (@Composable () -> Unit)? = null) {
     val colors = NimbraTheme.colors
     val templates = state.templates
     var query by rememberSaveable { mutableStateOf("") }
@@ -57,7 +57,7 @@ fun TemplatesScreen(model: AppModel, state: AppState, bottomInset: Dp, onBack: (
     Column(Modifier.fillMaxSize().background(colors.bgList).statusBarsPadding()) {
         ChromeRow(
             modifier = Modifier.padding(top = 6.dp, bottom = 12.dp),
-            leading = { GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
+            leading = { phoneLeading?.invoke() ?: GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
             title = { NavTitle(stringResource(R.string.template_title)) },
         )
         if (!templates.saved.isNullOrEmpty()) {

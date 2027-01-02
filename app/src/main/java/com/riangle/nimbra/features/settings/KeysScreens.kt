@@ -59,7 +59,7 @@ import com.riangle.nimbra.model.removeBookKey
 import com.riangle.nimbra.model.verifyKey
 import kotlinx.coroutines.launch
 
-/** Settings › Keys (21 · Keys): people's OpenPGP keys, where each came from and whether it was verified, and importing one. */
+/** Settings › Privacy & Security › Keys (21 · Keys): people's OpenPGP keys, where each came from and whether it was verified, and importing one. */
 @Composable
 fun KeysScreen(model: AppModel, state: AppState, open: (SettingsPage) -> Unit, onBack: () -> Unit) {
     LaunchedEffect(Unit) { model.loadKeyBook() }

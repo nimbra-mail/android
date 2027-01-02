@@ -45,7 +45,6 @@
         <item quantity="other">Alanlar, %1$s, diğerlerinde %2$d okunmamış</item>
     </plurals>
     <string name="show_tabs">Sekmeleri göster</string>
-    <string name="spaces_reorder">Yeniden sırala</string>
     <string name="spaces_color_none">Renk yok</string>
     <string name="spaces_color_red">Kırmızı</string>
     <string name="spaces_color_orange">Turuncu</string>
@@ -75,28 +74,20 @@
     <string name="spaces_delete_title">“%1$s” silinsin mi?</string>
     <string name="spaces_delete_detail">Hesapları şuraya taşınır: %1$s. Hiçbir posta silinmez.</string>
     <string name="spaces_delete_confirm">Alanı sil</string>
-    <string name="settings_tab_spaces">Alanlar</string>
-    <string name="settings_spaces_lede">İşi ve özel hayatı ayrı tutun: Bir alan hesaplarınızı gruplar ve Posta Kutuları bir seferde birini gösterir.</string>
-    <string name="settings_spaces_point_inbox">Kendi gelen kutusu</string>
-    <string name="settings_spaces_point_inbox_detail">Posta Kutuları, Tüm gelen kutuları, arama ve Kimden menüsü yalnızca alanın hesaplarını gösterir.</string>
-    <string name="settings_spaces_point_switch">Anında geçiş</string>
-    <string name="settings_spaces_point_switch_detail">Ekranın altından ya da Posta Kutularında yana kaydırarak.</string>
-    <string name="settings_spaces_point_mute">Sessizdeyken sakin</string>
-    <string name="settings_spaces_point_mute_detail">Sessizdeki bir alan bildirim göndermez ve sayı göstermez, yalnızca gri bir nokta gösterir.</string>
-    <string name="settings_spaces_new_note">Hesaplarını oluştururken seçin. Diğerleri olduğu gibi kalır.</string>
-    <string name="settings_spaces_intro">Her alanın kendi gelen kutusu, araması ve Kimden menüsü vardır. Ekranın altından geçiş yapın; menüsü için bir alana basılı tutun.</string>
-    <string name="settings_spaces_reorder_intro">Değiştiricideki yerini değiştirmek için bir alanı sürükleyin.</string>
     <string name="settings_spaces_no_accounts">Hesap yok</string>
     <plurals name="settings_spaces_count">
         <item quantity="one">%1$d hesap</item>
         <item quantity="other">%1$d hesap</item>
     </plurals>
     <string name="settings_spaces_muted">Sessizde</string>
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
     <string name="settings_account_space_header">ALAN</string>
     <string name="settings_account_space">Alan</string>
     <string name="settings_account_space_detail">Postaları yalnızca bu alan açıkken görünür.</string>
     <string name="spaces_menu_badge_hide">Sayıdan gizle</string>
     <string name="spaces_menu_badge_show">Sayıda göster</string>
     <string name="settings_spaces_off_badge">Sayıda değil</string>
+    <string name="spaces_button_side">Alanlar düğmesi</string>
+    <string name="spaces_button_left">Sol</string>
+    <string name="spaces_button_right">Sağ</string>
+    <string name="moved_to_space">“%s” konumuna taşındı.</string>
 </resources>

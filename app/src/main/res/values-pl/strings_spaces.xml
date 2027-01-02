@@ -51,7 +51,6 @@
         <item quantity="other">Przestrzenie, %1$s, nieprzeczytane w innych: %2$d</item>
     </plurals>
     <string name="show_tabs">Pokaż karty</string>
-    <string name="spaces_reorder">Zmień kolejność</string>
     <string name="spaces_color_none">Bez koloru</string>
     <string name="spaces_color_red">Czerwony</string>
     <string name="spaces_color_orange">Pomarańczowy</string>
@@ -81,17 +80,6 @@
     <string name="spaces_delete_title">Usunąć „%1$s”?</string>
     <string name="spaces_delete_detail">Jej konta trafią do: %1$s. Żadna poczta nie zostanie usunięta.</string>
     <string name="spaces_delete_confirm">Usuń przestrzeń</string>
-    <string name="settings_tab_spaces">Przestrzenie</string>
-    <string name="settings_spaces_lede">Oddziel pracę od życia prywatnego: przestrzeń grupuje twoje konta, a Skrzynki pokazują jedną naraz.</string>
-    <string name="settings_spaces_point_inbox">Własna skrzynka odbiorcza</string>
-    <string name="settings_spaces_point_inbox_detail">Skrzynki, Wszystkie odebrane, wyszukiwanie i menu Od pokazują tylko konta przestrzeni.</string>
-    <string name="settings_spaces_point_switch">Przełączanie w mgnieniu oka</string>
-    <string name="settings_spaces_point_switch_detail">Na dole ekranu albo przesunięciem w bok w Skrzynkach.</string>
-    <string name="settings_spaces_point_mute">Cisza po wyciszeniu</string>
-    <string name="settings_spaces_point_mute_detail">Wyciszona przestrzeń nie wysyła powiadomień i nie pokazuje plakietki, tylko szarą kropkę.</string>
-    <string name="settings_spaces_new_note">Wybierz jej konta przy tworzeniu. Pozostałe zostaną tam, gdzie są.</string>
-    <string name="settings_spaces_intro">Każda przestrzeń ma własną skrzynkę odbiorczą, wyszukiwanie i menu Od. Przełączaj na dole ekranu; przytrzymaj przestrzeń, aby otworzyć jej menu.</string>
-    <string name="settings_spaces_reorder_intro">Przeciągnij przestrzeń, aby zmienić jej miejsce w przełączniku.</string>
     <string name="settings_spaces_no_accounts">Brak kont</string>
     <plurals name="settings_spaces_count">
         <item quantity="one">%1$d konto</item>
@@ -100,11 +88,14 @@
         <item quantity="other">%1$d konta</item>
     </plurals>
     <string name="settings_spaces_muted">Wyciszona</string>
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
     <string name="settings_account_space_header">PRZESTRZEŃ</string>
     <string name="settings_account_space">Przestrzeń</string>
     <string name="settings_account_space_detail">Poczta tego konta jest widoczna tylko wtedy, gdy ta przestrzeń jest otwarta.</string>
     <string name="spaces_menu_badge_hide">Ukryj z plakietki</string>
     <string name="spaces_menu_badge_show">Pokaż na plakietce</string>
     <string name="settings_spaces_off_badge">Poza plakietką</string>
+    <string name="spaces_button_side">Przycisk przestrzeni</string>
+    <string name="spaces_button_left">Po lewej</string>
+    <string name="spaces_button_right">Po prawej</string>
+    <string name="moved_to_space">Przeniesiono do „%s”.</string>
 </resources>

@@ -113,9 +113,20 @@ class SpacesBarState(private val scope: CoroutineScope) {
         if (isOpen) reveal(index)
     }
 
+    /** The second tap of a double tap on the button lands on the row it opened: it is not one on "+" or a menu. */
+    internal var isSettled = true
+        private set
+    private var settleJob: Job? = null
+
     fun open() {
         foldJob?.cancel()
         if (!isOpen) {
+            isSettled = false
+            settleJob?.cancel()
+            settleJob = scope.launch {
+                delay(DoubleTap)
+                isSettled = true
+            }
             stopScroll()
             scroll = settled.centered(highlighted)
         }
@@ -251,7 +262,7 @@ class SpacesBarState(private val scope: CoroutineScope) {
                 val now = withFrameNanos { it }
                 val seconds = if (last == 0L) 0f else ((now - last) / 1e9f).coerceAtMost(0.1f)
                 last = now
-                if (!geometry.isAtEnd(finger.first)) isEdgeReached = true
+                if (!geometry.isAtButton(finger.first)) isEdgeReached = true
                 val scrolls = progress > EdgeScrollFrom && isEdgeReached
                 val speed = if (scrolls) geometry.edgeSpeed(finger.first, scroll, maxScroll) else 0f
                 if (speed != 0f) {
@@ -278,7 +289,7 @@ class SpacesBarState(private val scope: CoroutineScope) {
                 val isNew = target.index != highlighted
                 highlight(target.index)
                 // Until the row scrolls by itself, one cut off at the end the slide starts from comes in whole.
-                if (isNew && !isEdgeReached) glide(settled.showingEnd(target.index, scroll))
+                if (isNew && !isEdgeReached && !geometry.leads) glide(settled.showingEnd(target.index, scroll))
             }
             BarTarget.Add -> if (isAddReached) {
                 isOnAdd = true
@@ -311,7 +322,7 @@ class SpacesBarState(private val scope: CoroutineScope) {
     internal fun target(x: Float, y: Float): BarTarget = geometry.target(x, y, settled, scroll)
 
     /** Whether [x] is on the Spaces, not the tabs, as the bar is now. */
-    internal fun isOnSpaces(x: Float): Boolean = x >= geometry.spaces(progress).start
+    internal fun isOnSpaces(x: Float): Boolean = geometry.isOnSpaces(x, progress)
 
     private fun endSlide() {
         slideJob?.cancel()
@@ -343,6 +354,8 @@ class SpacesBarState(private val scope: CoroutineScope) {
         val Opening = spring(dampingRatio = 0.72f, stiffness = 305f, visibilityThreshold = 0.001f)
         val Glide = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 500f, visibilityThreshold = 0.001f)
         const val FoldDelay = 400L
+        /** Android's double tap, at the longest. */
+        const val DoubleTap = 400L
         /** How far back's gesture folds the bar before it is let go. */
         const val PeekDepth = 0.35f
         const val OutsideDrag = 0.35f

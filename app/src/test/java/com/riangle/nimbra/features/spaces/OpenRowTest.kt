@@ -6,7 +6,7 @@ import org.junit.Test
 /** The sidebar's row of Spaces: the phone's open row with no tabs beside it. */
 class OpenRowTest {
     private val geometry = SpacesBarGeometry.ofRow(296f)
-    private val row = SpacesRow(listOf(120f, 100f, 90f), geometry.view) { if (it == 0) 1f else 0f }
+    private val row = SpacesRow(listOf(120f, 100f, 90f), geometry.view, addAtEnd = true) { if (it == 0) 1f else 0f }
 
     private fun at(x: Float, y: Float = 31f) = geometry.target(SpacesBarGeometry.rowStart + x, y, row, scroll = 0f)
 

@@ -37,7 +37,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Settings › Backup, as the Mac's (iOS: BackupGroup): Export… writes the engine's backup file
+ * Settings › Backup and About › Backup, as the Mac's (iOS: BackupGroup): Export… writes the engine's backup file
  * where the person picks (the system's document picker), Import… reads one (the system's
  * picker), shows what it would do ([BackupReviewSheet]) and imports it once confirmed. The
  * footnote says what the file holds until one is used, then how it went.

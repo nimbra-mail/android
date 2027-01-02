@@ -72,6 +72,8 @@ val SpaceSwitcherGap = 12.dp
 /** What the Spaces UI shows over the screen: the New Space sheet, a Space's sheet, the delete confirm. */
 sealed interface SpaceEditing {
     data object New : SpaceEditing
+    /** A new one, with an account of another Space to go there. */
+    data class NewWith(val accountId: String) : SpaceEditing
     data class Edit(val spaceId: String) : SpaceEditing
     data class Delete(val spaceId: String) : SpaceEditing
 }
@@ -117,6 +119,7 @@ fun SpaceEditingHost(model: AppModel, state: AppState, editing: SpaceEditing?, s
     when (editing) {
         null -> Unit
         SpaceEditing.New -> SpaceSheet(model, state, spaceId = null, switches = switches, onDone = onDone)
+        is SpaceEditing.NewWith -> SpaceSheet(model, state, spaceId = null, switches = switches, moves = listOf(editing.accountId), onDone = onDone)
         is SpaceEditing.Edit -> SpaceSheet(model, state, spaceId = editing.spaceId, switches = false, onDone = onDone)
         is SpaceEditing.Delete -> {
             val space = state.spaces.firstOrNull { it.id == editing.spaceId }
@@ -205,8 +208,8 @@ private fun OpenRow(
         key(space.id) { animateFloatAsState(if (index == highlighted) 1f else 0f, Highlight, label = "space") }
     }
     val weight: (Int) -> Float = { weights.getOrNull(it)?.value ?: 0f }
-    val row = SpacesRow(named, geometry.view, weight)
-    val settled = SpacesRow(named, geometry.view) { if (it == highlighted) 1f else 0f }
+    val row = SpacesRow(named, geometry.view, addAtEnd = true, weight)
+    val settled = SpacesRow(named, geometry.view, addAtEnd = true) { if (it == highlighted) 1f else 0f }
     LaunchedEffect(shown, spaces.size, geometry) {
         val goal = (settled.centered(shown) * density).roundToInt()
         if (goal != scroll.value) scroll.animateScrollTo(goal)

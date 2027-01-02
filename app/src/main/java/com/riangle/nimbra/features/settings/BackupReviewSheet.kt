@@ -24,8 +24,7 @@ import com.riangle.nimbra.design.ListRow
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.PrimaryButton
-import com.riangle.nimbra.design.SheetLeading
-import com.riangle.nimbra.design.SheetNavBar
+import com.riangle.nimbra.design.SheetTitle
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.model.PendingBackupImport
 import com.riangle.nimbra.model.addedFiltersSentence
@@ -60,7 +59,7 @@ fun BackupReviewSheet(pending: PendingBackupImport, onDismiss: () -> Unit, onRep
         dragHandle = { BottomSheetDefaults.DragHandle(color = colors.textFaint) },
     ) {
         Column(Modifier.navigationBarsPadding()) {
-            SheetNavBar(stringResource(R.string.backup_review_title), SheetLeading.Close, { close {} })
+            SheetTitle(stringResource(R.string.backup_review_title))
             Column(
                 Modifier
                     .weight(1f, fill = false)

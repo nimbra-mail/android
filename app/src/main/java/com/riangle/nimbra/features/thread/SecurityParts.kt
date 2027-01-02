@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -43,8 +44,7 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.PillButton
 import com.riangle.nimbra.design.RowDivider
 import com.riangle.nimbra.design.SealChip
-import com.riangle.nimbra.design.SheetLeading
-import com.riangle.nimbra.design.SheetNavBar
+import com.riangle.nimbra.design.SheetTitle
 import com.riangle.nimbra.design.WarningCard
 import com.riangle.nimbra.design.color
 import com.riangle.nimbra.design.fill
@@ -138,8 +138,9 @@ fun SecuritySheet(model: AppModel, security: MessageSecurity, onDismiss: () -> U
         containerColor = colors.surfaceRaised,
         contentColor = colors.textPrimary,
         scrimColor = colors.scrim,
+        dragHandle = { BottomSheetDefaults.DragHandle(color = colors.textFaint) },
     ) {
-        SheetNavBar(stringResource(R.string.security), SheetLeading.Close, onDismiss)
+        SheetTitle(stringResource(R.string.security))
         Column(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,

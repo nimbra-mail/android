@@ -54,6 +54,8 @@ data class Toast(
         data class LabelCreated(val name: String) : What
         /** A thread moved to a label (Move to). */
         data class MovedToLabel(val name: String) : What
+        /** An account moved to another Space, in Settings. */
+        data class MovedToSpace(val name: String) : What
         /** A label deleted, or on an account with folders a folder; the mail it was on stays. */
         data class LabelDeleted(val folder: Boolean) : What
         /** An account turned off, by its address. */

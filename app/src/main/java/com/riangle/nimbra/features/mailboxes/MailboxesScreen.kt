@@ -351,33 +351,41 @@ private fun AccountSections(state: AppState, account: Account, actions: Mailboxe
         }
         SectionHeader(stringResource(R.string.mailbox_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
         MailboxCard(state, account, state.mailboxes(account.id, MailboxSection.MAILBOXES).map { it.mailbox }, actions)
-        // Gmail and JMAP have labels; an IMAP or Microsoft account folders, as the Mac calls them.
-        val hasLabels = account.kind.hasLabels
-        SectionHeader(stringResource(if (hasLabels) R.string.labels_of else R.string.folders_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
-        LabelsCard(state, account, actions, folds, edit)
-        val names = state.labels(account.id).map { it.name }
-        when {
-            names.any { '/' in it } ->
-                GroupFootnote(stringResource(if (hasLabels) R.string.labels_fold_footnote else R.string.folders_fold_footnote))
-            names.isNotEmpty() ->
-                GroupFootnote(stringResource(if (hasLabels) R.string.labels_hold_footnote else R.string.folders_hold_footnote))
-        }
-        val shared = state.sharedMailboxes(account.id)
-        if (shared.isNotEmpty()) {
-            SectionHeader(stringResource(R.string.shared_section), Modifier.padding(start = 4.dp, top = 10.dp))
-            for (mailbox in shared) key(mailbox.group) { SharedMailboxCard(state, account, mailbox, actions, folds) }
-        }
+        LabelSections(state, account, selected = null, actions.open, folds, edit)
+    }
+}
+
+/** An account's labels (folders on IMAP and Microsoft), then its shared mailboxes' folders; the one open is [selected]. */
+@Composable
+internal fun LabelSections(state: AppState, account: Account, selected: ListingKey?, open: (ListingKey) -> Unit, folds: MutableState<String>, edit: (LabelEdit) -> Unit) {
+    val name = account.displayName.uppercase()
+    // Gmail and JMAP have labels; an IMAP or Microsoft account folders, as the Mac calls them.
+    val hasLabels = account.kind.hasLabels
+    SectionHeader(stringResource(if (hasLabels) R.string.labels_of else R.string.folders_of, name), Modifier.padding(start = 4.dp, top = 10.dp))
+    LabelsCard(state, account, selected, open, folds, edit)
+    val names = state.labels(account.id).map { it.name }
+    when {
+        names.any { '/' in it } ->
+            GroupFootnote(stringResource(if (hasLabels) R.string.labels_fold_footnote else R.string.folders_fold_footnote))
+        names.isNotEmpty() ->
+            GroupFootnote(stringResource(if (hasLabels) R.string.labels_hold_footnote else R.string.folders_hold_footnote))
+    }
+    val shared = state.sharedMailboxes(account.id)
+    if (shared.isNotEmpty()) {
+        SectionHeader(stringResource(R.string.shared_section), Modifier.padding(start = 4.dp, top = 10.dp))
+        for (mailbox in shared) key(mailbox.group) { SharedMailboxCard(state, account, mailbox, selected, open, folds) }
     }
 }
 
 /** A shared mailbox: its name, its Inbox, Drafts, Sent… and its other folders as a tree with their folds. */
 @Composable
-private fun SharedMailboxCard(state: AppState, account: Account, mailbox: SharedMailbox, actions: MailboxesActions, folds: MutableState<String>) {
+private fun SharedMailboxCard(state: AppState, account: Account, mailbox: SharedMailbox, selected: ListingKey?, openFolder: (ListingKey) -> Unit, folds: MutableState<String>) {
     // Its folders fold apart from the account's own of the same name.
     val folding = account.id + "/" + mailbox.group
     val names = mailbox.folders.map { it.label.name }.toSet()
     val shown = mailbox.folders.filter { !LabelFolds.isHidden(it, folding, names, folds.value) }
-    fun open(id: String) = actions.open(ListingKey(account.id, Mailbox.Label(id)))
+    fun open(id: String) = openFolder(ListingKey(account.id, Mailbox.Label(id)))
+    fun isOpen(id: String) = selected == ListingKey(account.id, Mailbox.Label(id))
     Text(
         mailbox.name,
         style = NimbraTextStyle.SubheadMedium.style,
@@ -395,6 +403,7 @@ private fun SharedMailboxCard(state: AppState, account: Account, mailbox: Shared
                     onClick = { open(folder.id) },
                     count = state.count(folder, account.id),
                     divider = index > 0,
+                    isSelected = isOpen(folder.id),
                 )
             }
         }
@@ -408,6 +417,7 @@ private fun SharedMailboxCard(state: AppState, account: Account, mailbox: Shared
                     count = state.count(Mailbox.Label(node.id), account.id),
                     isFolded = LabelFolds.isFolded(node.label.name, folding, folds.value),
                     divider = index > 0 || mailbox.roles.isNotEmpty(),
+                    isSelected = isOpen(node.id),
                 )
             }
         }
@@ -419,7 +429,7 @@ private fun SharedMailboxCard(state: AppState, account: Account, mailbox: Shared
  * label inside…, Delete label…), then New label.
  */
 @Composable
-private fun LabelsCard(state: AppState, account: Account, actions: MailboxesActions, folds: MutableState<String>, edit: (LabelEdit) -> Unit) {
+private fun LabelsCard(state: AppState, account: Account, selected: ListingKey?, open: (ListingKey) -> Unit, folds: MutableState<String>, edit: (LabelEdit) -> Unit) {
     val colors = NimbraTheme.colors
     val labels = state.labels(account.id)
     val names = labels.map { it.name }.toSet()
@@ -428,15 +438,17 @@ private fun LabelsCard(state: AppState, account: Account, actions: MailboxesActi
         shown.forEachIndexed { index, node ->
             key(node.id) {
                 var menu by remember { mutableStateOf(false) }
+                val listing = ListingKey(account.id, Mailbox.Label(node.label.id))
                 Box {
                     LabelTreeRow(
                         node = node,
-                        onClick = { actions.open(ListingKey(account.id, Mailbox.Label(node.label.id))) },
+                        onClick = { open(listing) },
                         onLongClick = { menu = true },
                         fold = { folds.value = LabelFolds.toggled(node.label.name, account.id, folds.value) },
                         count = state.count(Mailbox.Label(node.label.id), account.id),
                         isFolded = LabelFolds.isFolded(node.label.name, account.id, folds.value),
                         divider = index > 0,
+                        isSelected = listing == selected,
                     )
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         LabelMenu(node.label, account) {

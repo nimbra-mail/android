@@ -73,6 +73,7 @@ import com.riangle.nimbra.model.isOlder
 import com.riangle.nimbra.model.notifiedThreadShown
 import com.riangle.nimbra.model.refreshMailbox
 import com.riangle.nimbra.model.selectionBeside
+import com.riangle.nimbra.model.setInboxFollowsMailboxes
 import com.riangle.nimbra.model.setInboxMergesAccounts
 import com.riangle.nimbra.model.threadKeys
 import com.riangle.nimbra.model.undoToast
@@ -125,7 +126,10 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
     val keys = LocalMailKeys.current
 
     // The tablet's Inbox is the account's; All inboxes is its own in the sidebar.
-    LaunchedEffect(Unit) { model.setInboxMergesAccounts(false) }
+    LaunchedEffect(Unit) {
+        model.setInboxFollowsMailboxes(false)
+        model.setInboxMergesAccounts(false)
+    }
     // A Space opened: its All inboxes or its account's Inbox, nothing of the last one's beside.
     LaunchedEffect(state.spaceLandings) {
         if (state.spaceLandings == 0) return@LaunchedEffect

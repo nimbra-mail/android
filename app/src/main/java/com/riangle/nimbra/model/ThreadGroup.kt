@@ -39,7 +39,7 @@ data class ThreadGroup(val title: Title, val threads: List<ThreadRow>) {
         }
 
         /**
-         * The Inbox's threads as it lists them: with Starred first on (Settings › Appearance)
+         * The Inbox's threads as it lists them: with Starred first on (Settings › Lists and swipes)
          * and a thread starred, the starred ones above the rest without groups, as the Mac
          * does; otherwise TODAY and EARLIER alone.
          */

@@ -15,7 +15,7 @@ import com.riangle.nimbra.engine.MailError
 import java.io.IOException
 import kotlinx.coroutines.flow.update
 
-// The keys and certificates themselves (Settings › an account › Security, Settings › Keys, and
+// The keys and certificates themselves (Settings › an account › Security, Settings › Privacy & Security › Keys, and
 // Add key under a message), as the Mac's settings_openpgp.rs, settings_smime.rs and
 // openpgp_keys.rs do. Secret keys live in the Keystore through the engine. A passphrase, a
 // password, a secret key and a backup are only ever passed on to the engine, or from it to the
@@ -141,7 +141,7 @@ suspend fun AppModel.exportKey(accountId: String, backup: Boolean, passphrase: S
 /** The file picked for a backup came back after its passphrase was gone. */
 fun AppModel.keyFileNotSaved() = _state.update { it.copy(alert = MailError.Worded(R.string.key_file_not_saved)) }
 
-// People's keys (Settings › Keys)
+// People's keys (Settings › Privacy & Security › Keys)
 
 private fun MailEngine.ownFingerprints(accounts: List<String>): Set<String> = accounts.mapNotNull { id ->
     try {

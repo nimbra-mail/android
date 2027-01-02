@@ -35,6 +35,7 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, o
         }
         is Toast.What.LabelCreated -> NimbraIcon.Tag to stringResource(R.string.label_created, what.name)
         is Toast.What.MovedToLabel -> NimbraIcon.Folder to stringResource(R.string.moved_to_label, what.name)
+        is Toast.What.MovedToSpace -> NimbraIcon.Layers to stringResource(R.string.moved_to_space, what.name)
         is Toast.What.AccountTurnedOff -> NimbraIcon.Power to stringResource(R.string.account_turned_off, what.email)
         is Toast.What.LabelDeleted -> NimbraIcon.Tag to stringResource(if (what.folder) R.string.folder_deleted else R.string.label_deleted)
         is Toast.What.Blocked -> NimbraIcon.Ban to stringResource(R.string.sender_blocked, what.name)

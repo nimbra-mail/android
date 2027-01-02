@@ -47,6 +47,7 @@ import com.riangle.nimbra.features.gatekeeper.KeepsTopForWaitingLine
 import com.riangle.nimbra.features.gatekeeper.waitingLine
 import com.riangle.nimbra.features.inbox.ChromeRow
 import com.riangle.nimbra.features.inbox.ListEnd
+import com.riangle.nimbra.features.inbox.OwnerTitle
 import com.riangle.nimbra.features.inbox.ThreadSwipes
 import com.riangle.nimbra.features.inbox.threadSections
 import com.riangle.nimbra.features.inboxzero.InboxZeroView
@@ -105,6 +106,8 @@ fun MailboxListScreen(
     onOpen: (ThreadRow) -> Unit,
     onSearch: () -> Unit,
     onBack: () -> Unit,
+    /** The phone's start of the top bar, whose bar names the folder and has Search: the title says whose mail it is. */
+    phoneLeading: (@Composable () -> Unit)? = null,
     onMarkAllRead: (() -> Unit)? = null,
     /** Asks for a label's name and place, or to confirm deleting it, while the edit is set (`LabelEditing`). */
     editLabels: (@Composable (edit: LabelEdit?, done: () -> Unit) -> Unit)? = null,
@@ -166,10 +169,12 @@ fun MailboxListScreen(
                 } else {
                     ChromeRow(
                         modifier = Modifier.padding(top = 6.dp),
-                        leading = { GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
-                        title = { NavTitle(title, subtitle = listSubtitle(state, key)) },
+                        leading = { phoneLeading?.invoke() ?: GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
+                        title = {
+                            if (phoneLeading != null) OwnerTitle(state, shared?.mailbox) else NavTitle(title, subtitle = listSubtitle(state, key))
+                        },
                         trailing = {
-                            GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch)
+                            if (phoneLeading == null) GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch)
                             val onSelect = if (selecting != null && threads.isNotEmpty()) ({ selecting.begin(key, null) }) else null
                             MoreMenu(state, key, label.takeIf { editLabels != null }, onMarkAllRead, onSelect) { labelEdit = it }
                         },

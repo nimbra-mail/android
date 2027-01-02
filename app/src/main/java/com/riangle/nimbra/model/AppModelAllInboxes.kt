@@ -41,8 +41,11 @@ val AppState.everyAccountMailboxes: List<Mailbox>
  * Kept across launches with the account and category (AppModelPlace).
  */
 fun AppModel.setShowsEveryAccount(shows: Boolean) {
+    val before = _state.value
     _state.update { it.copy(showsEveryAccount = shows) }
     keepPlace()
+    // The phone's Inbox shows the same.
+    if (before.inboxFollowsMailboxes && before.showsEveryAccount != shows && before.phase == Phase.SignedIn) showInbox()
 }
 
 /** Every account's [mailbox], from the device at once, then up to date. */

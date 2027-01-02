@@ -81,7 +81,7 @@ private suspend fun AppModel.preferencesKept() {
     notificationPreferencesChanged()
 }
 
-/** Settings › Appearance › Always load images from: [entries] no longer load by themselves. */
+/** Settings › Reading › Always load images from: [entries] no longer load by themselves. */
 fun AppModel.removeImagesFrom(entries: List<String>) {
     work.launch {
         val preferences = loadPreferences() ?: return@launch
@@ -203,13 +203,13 @@ fun AppModel.setThemeColors(colors: ThemeColors) {
     _state.update { it.copy(themeColors = colors) }
 }
 
-/** Settings › Swipe Actions, kept on this phone: every list's rows swipe so at once. */
+/** Settings › Lists and swipes, kept on this phone: every list's rows swipe so at once. */
 fun AppModel.setSwipes(swipes: Swipes) {
     device.settings.swipes = swipes
     _state.update { it.copy(swipes = swipes) }
 }
 
-/** Settings › Appearance › Inbox type, kept on this phone. */
+/** Settings › Lists and swipes › Starred first, kept on this phone. */
 fun AppModel.setInboxType(type: InboxType) {
     device.settings.inboxType = type
     _state.update { it.copy(inboxType = type) }
@@ -221,7 +221,13 @@ fun AppModel.setZeroLook(look: ZeroLook) {
     _state.update { it.copy(zeroLook = look) }
 }
 
-/** Settings › Appearance › Account colors, kept on this phone. */
+/** Settings › Appearance › Spaces button, kept on this phone: the bar moves it at once. */
+fun AppModel.setSpaceButtonSide(side: SpaceButtonSide) {
+    device.settings.spaceButtonSide = side
+    _state.update { it.copy(spaceButtonSide = side) }
+}
+
+/** Settings › Lists and swipes › Account colors, kept on this phone. */
 fun AppModel.setAccountColors(on: Boolean) {
     device.settings.accountColors = on
     _state.update { it.copy(accountColors = on) }

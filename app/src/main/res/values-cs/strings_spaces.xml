@@ -51,7 +51,6 @@
         <item quantity="other">Prostory, %1$s, nepřečtené v ostatních: %2$d</item>
     </plurals>
     <string name="show_tabs">Zobrazit karty</string>
-    <string name="spaces_reorder">Změnit pořadí</string>
     <string name="spaces_color_none">Bez barvy</string>
     <string name="spaces_color_red">Červená</string>
     <string name="spaces_color_orange">Oranžová</string>
@@ -81,17 +80,6 @@
     <string name="spaces_delete_title">Smazat „%1$s“?</string>
     <string name="spaces_delete_detail">Jeho účty se přesunou do: %1$s. Žádná pošta se nesmaže.</string>
     <string name="spaces_delete_confirm">Smazat prostor</string>
-    <string name="settings_tab_spaces">Prostory</string>
-    <string name="settings_spaces_lede">Odděl práci od soukromí: prostor seskupí tvé účty a Schránky ukazují vždy jen jeden.</string>
-    <string name="settings_spaces_point_inbox">Vlastní doručená pošta</string>
-    <string name="settings_spaces_point_inbox_detail">Schránky, Všechny doručené, hledání a nabídka Od ukazují jen účty daného prostoru.</string>
-    <string name="settings_spaces_point_switch">Přepnutí v mžiku</string>
-    <string name="settings_spaces_point_switch_detail">Dole na obrazovce, nebo přejetím do strany ve Schránkách.</string>
-    <string name="settings_spaces_point_mute">Ticho, když je ztlumený</string>
-    <string name="settings_spaces_point_mute_detail">Ztlumený prostor neposílá oznámení a neukazuje odznak, jen šedou tečku.</string>
-    <string name="settings_spaces_new_note">Účty mu vybereš při vytvoření. Ostatní zůstanou, kde jsou.</string>
-    <string name="settings_spaces_intro">Každý prostor má vlastní doručenou poštu, hledání a nabídku Od. Přepínej dole na obrazovce; podržením prostoru otevřeš jeho nabídku.</string>
-    <string name="settings_spaces_reorder_intro">Přetažením prostoru změníš jeho místo v přepínači.</string>
     <string name="settings_spaces_no_accounts">Žádné účty</string>
     <plurals name="settings_spaces_count">
         <item quantity="one">%1$d účet</item>
@@ -100,11 +88,14 @@
         <item quantity="other">%1$d účtů</item>
     </plurals>
     <string name="settings_spaces_muted">Ztlumeno</string>
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
     <string name="settings_account_space_header">PROSTOR</string>
     <string name="settings_account_space">Prostor</string>
     <string name="settings_account_space_detail">Pošta účtu se ukazuje, jen když je tento prostor otevřený.</string>
     <string name="spaces_menu_badge_hide">Skrýt z odznaku</string>
     <string name="spaces_menu_badge_show">Zobrazit v odznaku</string>
     <string name="settings_spaces_off_badge">Mimo odznak</string>
+    <string name="spaces_button_side">Tlačítko prostorů</string>
+    <string name="spaces_button_left">Vlevo</string>
+    <string name="spaces_button_right">Vpravo</string>
+    <string name="moved_to_space">Přesunuto do „%s“.</string>
 </resources>

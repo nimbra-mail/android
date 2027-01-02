@@ -11,7 +11,7 @@
     <string name="backup_imported">Importado desde «%1$s».</string>
     <string name="backup_imported_add_one">Importado desde «%1$s». Añade %2$s y vuelve a importar para recuperar sus firmas.</string>
     <string name="backup_imported_add_many">Importado desde «%1$s». Añade %2$s y vuelve a importar para recuperar sus firmas.</string>
-    <string name="backup_sign_in_to">Inicia sesión en %1$s en Ajustes › Cuentas.</string>
+    <string name="backup_sign_in_to">Inicia sesión en %1$s en Ajustes › Cuentas y espacios.</string>
     <string name="backup_review_title">¿Reemplazar tus ajustes?</string>
     <string name="backup_review_summary">Tus preferencias pasan a ser las de «%1$s».</string>
     <string name="backup_review_summary_accounts">Tus preferencias pasan a ser las de «%1$s», igual que las firmas, las direcciones y los colores de etiquetas de %2$s.</string>

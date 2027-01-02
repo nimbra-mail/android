@@ -24,7 +24,7 @@ import com.riangle.nimbra.model.signIn
 @Composable
 fun AddAccountSheet(model: AppModel, start: AddAccountStart, isSigningIn: Boolean, onClose: () -> Unit) {
     if (start != AddAccountStart.Providers) {
-        ImapSetupScreen(model, start == AddAccountStart.Gmail, isSigningIn, SheetLeading.Close, onLeave = onClose, onDone = onClose)
+        ImapSetupScreen(model, start == AddAccountStart.Gmail, isSigningIn, leading = null, onLeave = onClose, onDone = onClose)
         return
     }
     // The setup shown over the providers: another address, or Gmail.
@@ -47,7 +47,6 @@ fun AddAccountSheet(model: AppModel, start: AddAccountStart, isSigningIn: Boolea
         } else {
             AddAccountScreen(
                 isSigningIn = isSigningIn,
-                onClose = onClose,
                 onSignIn = { model.signIn(it) },
                 onOtherAddress = { setup = AddAccountStart.OtherAddress },
                 onGmail = { setup = AddAccountStart.Gmail },

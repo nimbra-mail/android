@@ -124,6 +124,11 @@ data class AppState(
      * iPhone's is); otherwise the account picked.
      */
     val inboxMergesAccounts: Boolean = false,
+    /**
+     * The Inbox shows what the mailboxes do, one account or all of them ([showAccount]): the
+     * phone's, set by its layout (AppModelShownAccount).
+     */
+    val inboxFollowsMailboxes: Boolean = false,
     /** The Inbox lists every thread, or only the unread ones (02 · Inbox · Unread). */
     val inboxFilter: InboxFilter = InboxFilter.All,
     /** The app's appearance: the system's, or always light or dark. */
@@ -215,13 +220,15 @@ data class AppState(
     val heldSends: List<HeldSend> = emptyList(),
     /** The colors picked in Settings › Appearance › Colors, on the side [appearance] picks. */
     val themeColors: ThemeColors = ThemeColors.Nimbra,
-    /** What a swipe on a thread's row does (Settings › Swipe Actions), kept on this phone. */
+    /** What a swipe on a thread's row does (Settings › Lists and swipes), kept on this phone. */
     val swipes: Swipes = Swipes.standard,
-    /** Settings › Appearance › Inbox type: Starred first puts the starred threads above the rest. */
+    /** Settings › Lists and swipes › Starred first: Starred first puts the starred threads above the rest. */
     val inboxType: InboxType = InboxType.Standard,
     /** Settings › Appearance › Inbox Zero: the sun and the moon, or Classic's headline. */
     val zeroLook: ZeroLook = ZeroLook.SunAndMoon,
-    /** Settings › Appearance › Account colors: rows of a list of several accounts wear their account's colour. */
+    /** Settings › Appearance › Spaces button: the side of the bar its round button is on. */
+    val spaceButtonSide: SpaceButtonSide = SpaceButtonSide.Right,
+    /** Settings › Lists and swipes › Account colors: rows of a list of several accounts wear their account's colour. */
     val accountColors: Boolean = false,
     /** 08 · Settings is up (the account menu or Mailboxes opened it), and where it opened. */
     val showsSettings: Boolean = false,
@@ -238,7 +245,7 @@ data class AppState(
     val accountKeys: Map<String, AccountKeys> = emptyMap(),
     /** Accounts whose keys the phone would not hand over, and why. */
     val keysRefused: Map<String, Words> = emptyMap(),
-    /** Other people's OpenPGP keys (Settings › Keys); null until read. */
+    /** Other people's OpenPGP keys (Settings › Privacy & Security › Keys); null until read. */
     val keyBook: List<KnownOpenPgpKey>? = null,
     /**
      * Accounts whose inbox is coming down for the first time: nothing kept on the device, and
@@ -293,7 +300,7 @@ data class AppState(
         accountId != null && mailboxes[accountId]?.any { it.section == MailboxSection.SPLIT } == true
 
     /** The Inbox tab lists every account's inbox merged, with more than one account in the Space shown. */
-    val isInboxMerged: Boolean get() = inboxMergesAccounts && spaceAccounts.size > 1
+    val isInboxMerged: Boolean get() = (if (inboxFollowsMailboxes) showsEveryAccount else inboxMergesAccounts) && spaceAccounts.size > 1
 
     /**
      * Whether the Inbox tab has the split inbox's chips: the account's, or merged, any
@@ -369,6 +376,7 @@ class AppModel(
             inboxType = device.settings.inboxType,
             zeroLook = device.settings.zeroLook,
             accountColors = device.settings.accountColors,
+            spaceButtonSide = device.settings.spaceButtonSide,
             settings = SettingsState(usageCounts = device.settings.usageCounts),
         ),
     )
@@ -521,6 +529,10 @@ class AppModel(
     internal val filesAsking = mutableMapOf<String, Job>()
     /** The launch put the last place back (AppModelPlace): from then on, changes are kept. */
     internal var isPlaceRestored = false
+    /** The phone's bar chose the account shown once this run (AppModelShownAccount). */
+    internal var hasFollowedMailboxes = false
+    /** The window is a phone's as the app opens: the inbox is every account's from its first frame ([start]). */
+    internal var opensOnPhone = false
     /**
      * Bumped each time the Space shown or its accounts change (`reloadAccounts`): an
      * every-account load started before keeps nothing it brings, so one Space's All inboxes
@@ -578,6 +590,7 @@ class AppModel(
             loadPreferences()
             loadTemplates()
             val signedIn = _state.value.allAccounts.isNotEmpty()
+            if (opensOnPhone) setInboxFollowsMailboxes(true)
             _state.update { it.copy(phase = if (signedIn) Phase.SignedIn else Phase.Welcome) }
             // Gmail's Send mail as addresses and JMAP identities, for From, while the inbox comes up.
             work.launch { refreshListedAliases() }

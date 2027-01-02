@@ -51,7 +51,6 @@
         <item quantity="other">Простори, %1$s, непрочитаних в інших: %2$d</item>
     </plurals>
     <string name="show_tabs">Показати вкладки</string>
-    <string name="spaces_reorder">Змінити порядок</string>
     <string name="spaces_color_none">Без кольору</string>
     <string name="spaces_color_red">Червоний</string>
     <string name="spaces_color_orange">Помаранчевий</string>
@@ -81,17 +80,6 @@
     <string name="spaces_delete_title">Видалити «%1$s»?</string>
     <string name="spaces_delete_detail">Його облікові записи перейдуть до «%1$s». Пошта не видаляється.</string>
     <string name="spaces_delete_confirm">Видалити простір</string>
-    <string name="settings_tab_spaces">Простори</string>
-    <string name="settings_spaces_lede">Розділіть роботу й особисте: простір групує ваші облікові записи, а «Поштові скриньки» показують по одному.</string>
-    <string name="settings_spaces_point_inbox">Власні вхідні</string>
-    <string name="settings_spaces_point_inbox_detail">«Поштові скриньки», «Усі вхідні», пошук і меню «Від» показують лише облікові записи простору.</string>
-    <string name="settings_spaces_point_switch">Миттєве перемикання</string>
-    <string name="settings_spaces_point_switch_detail">Унизу екрана або жестом убік у «Поштових скриньках».</string>
-    <string name="settings_spaces_point_mute">Тихо, коли без звуку</string>
-    <string name="settings_spaces_point_mute_detail">Простір без звуку не надсилає сповіщень і не показує значка, лише сіру крапку.</string>
-    <string name="settings_spaces_new_note">Виберіть його облікові записи під час створення. Решта залишаться як є.</string>
-    <string name="settings_spaces_intro">Кожен простір має власні вхідні, пошук і меню «Від». Перемикайтеся внизу екрана; натисніть і утримуйте простір, щоб відкрити його меню.</string>
-    <string name="settings_spaces_reorder_intro">Перетягніть простір, щоб змінити його місце в перемикачі.</string>
     <string name="settings_spaces_no_accounts">Немає облікових записів</string>
     <plurals name="settings_spaces_count">
         <item quantity="one">%1$d обліковий запис</item>
@@ -100,11 +88,14 @@
         <item quantity="other">%1$d облікового запису</item>
     </plurals>
     <string name="settings_spaces_muted">Без звуку</string>
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
     <string name="settings_account_space_header">ПРОСТІР</string>
     <string name="settings_account_space">Простір</string>
     <string name="settings_account_space_detail">Пошта облікового запису видна, лише поки відкрито цей простір.</string>
     <string name="spaces_menu_badge_hide">Сховати зі значка</string>
     <string name="spaces_menu_badge_show">Показувати на значку</string>
     <string name="settings_spaces_off_badge">Не на значку</string>
+    <string name="spaces_button_side">Кнопка просторів</string>
+    <string name="spaces_button_left">Ліворуч</string>
+    <string name="spaces_button_right">Праворуч</string>
+    <string name="moved_to_space">Переміщено в «%s».</string>
 </resources>

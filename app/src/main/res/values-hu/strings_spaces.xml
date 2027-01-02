@@ -45,7 +45,6 @@
         <item quantity="other">Terek, %1$s, %2$d olvasatlan a többiben</item>
     </plurals>
     <string name="show_tabs">Lapok megjelenítése</string>
-    <string name="spaces_reorder">Átrendezés</string>
     <string name="spaces_color_none">Nincs szín</string>
     <string name="spaces_color_red">Piros</string>
     <string name="spaces_color_orange">Narancs</string>
@@ -75,28 +74,20 @@
     <string name="spaces_delete_title">Törli ezt: „%1$s”?</string>
     <string name="spaces_delete_detail">A fiókjai ide kerülnek: %1$s. Egy levél sem törlődik.</string>
     <string name="spaces_delete_confirm">Tér törlése</string>
-    <string name="settings_tab_spaces">Terek</string>
-    <string name="settings_spaces_lede">Tartsa külön a munkát és a magánéletet: egy tér csoportosítja a fiókjait, és a Postafiókok egyszerre egyet mutat.</string>
-    <string name="settings_spaces_point_inbox">Saját beérkezett mappa</string>
-    <string name="settings_spaces_point_inbox_detail">A Postafiókok, az Összes bejövő, a keresés és a Feladó menü csak a tér fiókjait mutatja.</string>
-    <string name="settings_spaces_point_switch">Váltás egy pillanat alatt</string>
-    <string name="settings_spaces_point_switch_detail">A képernyő alján, vagy oldalra húzással a Postafiókokban.</string>
-    <string name="settings_spaces_point_mute">Csend némítva</string>
-    <string name="settings_spaces_point_mute_detail">Egy némított tér nem küld értesítést, és nem mutat jelvényt, csak egy szürke pöttyöt.</string>
-    <string name="settings_spaces_new_note">A fiókjait a létrehozásakor választhatja ki. A többi marad, ahol van.</string>
-    <string name="settings_spaces_intro">Minden térnek saját beérkezett mappája, keresése és Feladó menüje van. Váltson a képernyő alján; egy teret hosszan megérintve megnyílik a menüje.</string>
-    <string name="settings_spaces_reorder_intro">Húzzon egy teret, hogy megváltoztassa a helyét a térváltóban.</string>
     <string name="settings_spaces_no_accounts">Nincs fiók</string>
     <plurals name="settings_spaces_count">
         <item quantity="one">%1$d fiók</item>
         <item quantity="other">%1$d fiók</item>
     </plurals>
     <string name="settings_spaces_muted">Némítva</string>
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
     <string name="settings_account_space_header">TÉR</string>
     <string name="settings_account_space">Tér</string>
     <string name="settings_account_space_detail">A fiók levelei csak akkor látszanak, ha ez a tér nyitva van.</string>
     <string name="spaces_menu_badge_hide">Elrejtés a jelvényről</string>
     <string name="spaces_menu_badge_show">Megjelenítés a jelvényen</string>
     <string name="settings_spaces_off_badge">Nincs a jelvényen</string>
+    <string name="spaces_button_side">Terek gomb</string>
+    <string name="spaces_button_left">Bal</string>
+    <string name="spaces_button_right">Jobb</string>
+    <string name="moved_to_space">Áthelyezve ide: „%s”.</string>
 </resources>

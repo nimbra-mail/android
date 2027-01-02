@@ -12,7 +12,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.update
 
-// One row per message (Settings › Appearance › Group messages into conversations, off), as on
+// One row per message (Settings › Lists and swipes › Group messages into conversations, off), as on
 // the Mac. A row is then one email, with an id of its own that the engine takes wherever a
 // thread's goes: reading, answering, Done, Trash, labels and read are that email's alone;
 // Snooze and Remind me are its conversation's. The engine keeps none of these lists on the

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -24,27 +25,27 @@ import com.riangle.nimbra.design.SegmentedControl
 import com.riangle.nimbra.design.SheetLeading
 import com.riangle.nimbra.design.ThemeColors
 import com.riangle.nimbra.design.ThemeTile
-import com.riangle.nimbra.design.ToggleRow
 import com.riangle.nimbra.features.inboxzero.InboxZeroPicture
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.Appearance
-import com.riangle.nimbra.model.setAccountColors
-import com.riangle.nimbra.model.setAppearance
-import com.riangle.nimbra.model.InboxType
-import com.riangle.nimbra.model.setInboxType
-import com.riangle.nimbra.model.setPreference
+import com.riangle.nimbra.model.SpaceButtonSide
 import com.riangle.nimbra.model.ZeroLook
-import com.riangle.nimbra.model.setZeroLook
+import com.riangle.nimbra.model.avatarSources
+import com.riangle.nimbra.model.barHasAccounts
+import com.riangle.nimbra.model.isSelected
+import com.riangle.nimbra.model.setAppearance
+import com.riangle.nimbra.model.setPreference
+import com.riangle.nimbra.model.setSpaceButtonSide
 import com.riangle.nimbra.model.setThemeColors
+import com.riangle.nimbra.model.setZeroLook
 import com.riangle.nimbra.model.standardPreferences
 
 /**
  * 08 · Settings · Appearance (iOS: AppearanceSettingsView): the theme (the phone's, light or
  * dark, for the whole app) and its colors, what Inbox zero shows (the sun and the moon, or
- * Classic), the layout (the size of mail text, Inbox type, the order of a conversation, the
- * subject's line in a list, account colors, senders' pictures) and how mail is shown: its
- * original formatting, dark emails, remote images, and when a thread counts as read.
+ * Classic), and the layout: the size of mail text, the side of the bar's round button and
+ * senders' pictures. How lists and mail read is Lists and swipes' and Reading's.
  */
 @Composable
 fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPage) -> Unit, onBack: () -> Unit) {
@@ -96,32 +97,15 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
                 icon = NimbraIcon.Type,
                 divider = false,
             )
-            MenuRow(
-                stringResource(R.string.inbox_type),
-                selection = state.inboxType,
-                options = InboxType.entries.map { it to stringResource(it.label) },
-                onSelect = { model.setInboxType(it) },
-                icon = NimbraIcon.Star,
-            )
-            ToggleRow(
-                stringResource(R.string.group_conversations), preferences.conversations,
-                { on -> model.setPreference { it.copy(conversations = on) } }, icon = NimbraIcon.Mail,
-            )
-            ToggleRow(
-                stringResource(R.string.group_mail_by_sender), preferences.groupBySender,
-                { on -> model.setPreference { it.copy(groupBySender = on) } }, icon = NimbraIcon.Users,
-            )
-            ToggleRow(
-                stringResource(R.string.newest_message_first), preferences.newestFirst,
-                { on -> model.setPreference { it.copy(newestFirst = on) } }, icon = NimbraIcon.Sort,
-            )
-            ToggleRow(
-                stringResource(R.string.subject_own_line), preferences.subjectOwnLine,
-                { on -> model.setPreference { it.copy(subjectOwnLine = on) } }, icon = NimbraIcon.List,
-            )
-            // Only a list of several accounts has rows to tell apart.
-            if (state.accounts.size > 1) {
-                ToggleRow(stringResource(R.string.account_colors), state.accountColors, { model.setAccountColors(it) }, icon = NimbraIcon.Users)
+            // The phone's bar has the button: with Spaces, or accounts to choose from.
+            if (state.barHasAccounts) {
+                MenuRow(
+                    stringResource(R.string.spaces_button_side),
+                    selection = state.spaceButtonSide,
+                    options = SpaceButtonSide.entries.map { it to stringResource(it.label) },
+                    onSelect = { model.setSpaceButtonSide(it) },
+                    icon = NimbraIcon.Layers,
+                )
             }
             val sources = state.settings.avatarSources
             ListRow(stringResource(R.string.profile_pictures), icon = NimbraIcon.User, onClick = { open(SettingsPage.ProfilePictures) }) {
@@ -131,46 +115,5 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
         }
         // The size applies to the text of emails only: the rest of the app follows the phone's font size.
         GroupFootnote(stringResource(R.string.text_size_footnote))
-        GroupFootnote(stringResource(R.string.group_conversations_footnote))
-        GroupFootnote(stringResource(R.string.group_mail_by_sender_footnote))
-
-        SettingsHeader(stringResource(R.string.reading_header))
-        GroupCard {
-            ToggleRow(
-                stringResource(R.string.show_original_formatting), preferences.originalView,
-                { on -> model.setPreference { it.copy(originalView = on) } }, icon = NimbraIcon.Brush, divider = false,
-            )
-            ToggleRow(
-                stringResource(R.string.darken_emails), preferences.darkEmails,
-                { on -> model.setPreference { it.copy(darkEmails = on) } }, icon = NimbraIcon.Moon,
-            )
-            ToggleRow(
-                stringResource(R.string.load_remote_images), preferences.loadImages,
-                { on -> model.setPreference { it.copy(loadImages = on) } }, icon = NimbraIcon.Image,
-            )
-            ToggleRow(
-                stringResource(R.string.show_images_in_reader_mode), preferences.readerImages,
-                { on -> model.setPreference { it.copy(readerImages = on) } }, icon = NimbraIcon.News,
-            )
-            ListRow(stringResource(R.string.always_load_images_from), icon = NimbraIcon.Users, onClick = { open(SettingsPage.ImagesFrom) }) {
-                if (preferences.imagesFrom.isNotEmpty()) ListRowValue("%,d".format(preferences.imagesFrom.size))
-                ListRowChevron()
-            }
-            MenuRow(
-                stringResource(R.string.show_attachments),
-                selection = preferences.attachmentsAbove,
-                options = listOf(false to stringResource(R.string.attachments_below), true to stringResource(R.string.attachments_above)),
-                onSelect = { above -> model.setPreference { it.copy(attachmentsAbove = above) } },
-                icon = NimbraIcon.Clip,
-            )
-            MenuRow(
-                stringResource(R.string.mark_as_read_setting),
-                selection = preferences.markRead,
-                options = markReadChoices.map { it to stringResource(it.label) },
-                onSelect = { choice -> model.setPreference { it.copy(markRead = choice) } },
-                icon = NimbraIcon.Eye,
-            )
-        }
-        GroupFootnote(stringResource(R.string.reading_footnote))
     }
 }

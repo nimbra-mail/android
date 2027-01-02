@@ -45,7 +45,6 @@
         <item quantity="other">Ruimtes, %1$s, %2$d ongelezen in andere</item>
     </plurals>
     <string name="show_tabs">Toon tabbladen</string>
-    <string name="spaces_reorder">Herschik</string>
     <string name="spaces_color_none">Geen kleur</string>
     <string name="spaces_color_red">Rood</string>
     <string name="spaces_color_orange">Oranje</string>
@@ -75,28 +74,20 @@
     <string name="spaces_delete_title">“%1$s” verwijderen?</string>
     <string name="spaces_delete_detail">De accounts gaan naar %1$s. Er wordt geen e-mail verwijderd.</string>
     <string name="spaces_delete_confirm">Verwijder ruimte</string>
-    <string name="settings_tab_spaces">Ruimtes</string>
-    <string name="settings_spaces_lede">Houd werk en privé gescheiden: een ruimte groepeert je accounts en Mailboxen toont er één tegelijk.</string>
-    <string name="settings_spaces_point_inbox">Een eigen inbox</string>
-    <string name="settings_spaces_point_inbox_detail">Mailboxen, Alle inboxen, zoeken en het Van-menu tonen alleen de accounts van de ruimte.</string>
-    <string name="settings_spaces_point_switch">Wissel in een oogwenk</string>
-    <string name="settings_spaces_point_switch_detail">Onder aan het scherm, of door opzij te vegen in Mailboxen.</string>
-    <string name="settings_spaces_point_mute">Stil wanneer gedempt</string>
-    <string name="settings_spaces_point_mute_detail">Een gedempte ruimte stuurt geen meldingen en toont geen badge, alleen een grijze stip.</string>
-    <string name="settings_spaces_new_note">Kies de accounts wanneer je de ruimte maakt. De rest blijft zoals het is.</string>
-    <string name="settings_spaces_intro">Elke ruimte heeft een eigen inbox, zoekfunctie en Van-menu. Wissel onder aan het scherm; houd een ruimte ingedrukt voor het menu.</string>
-    <string name="settings_spaces_reorder_intro">Sleep een ruimte om de plek in de ruimtewisselaar te wijzigen.</string>
     <string name="settings_spaces_no_accounts">Geen accounts</string>
     <plurals name="settings_spaces_count">
         <item quantity="one">%1$d account</item>
         <item quantity="other">%1$d accounts</item>
     </plurals>
     <string name="settings_spaces_muted">Gedempt</string>
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
     <string name="settings_account_space_header">RUIMTE</string>
     <string name="settings_account_space">Ruimte</string>
     <string name="settings_account_space_detail">De e-mail ervan is alleen te zien als deze ruimte open is.</string>
     <string name="spaces_menu_badge_hide">Verbergen uit badge</string>
     <string name="spaces_menu_badge_show">Tonen in badge</string>
     <string name="settings_spaces_off_badge">Niet in badge</string>
+    <string name="spaces_button_side">Knop voor ruimtes</string>
+    <string name="spaces_button_left">Links</string>
+    <string name="spaces_button_right">Rechts</string>
+    <string name="moved_to_space">Verplaatst naar “%s”.</string>
 </resources>

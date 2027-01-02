@@ -11,7 +11,7 @@
     <string name="backup_imported">Importálva innen: „%1$s”.</string>
     <string name="backup_imported_add_one">Importálva innen: „%1$s”. Adja hozzá ezt: %2$s, majd importáljon újra, hogy visszakerüljenek az aláírásai.</string>
     <string name="backup_imported_add_many">Importálva innen: „%1$s”. Adja hozzá ezeket: %2$s, majd importáljon újra, hogy visszakerüljenek az aláírásaik.</string>
-    <string name="backup_sign_in_to">Jelentkezzen be a Beállítások › Fiókok részben: %1$s.</string>
+    <string name="backup_sign_in_to">Jelentkezzen be a Beállítások › Fiókok és terek részben: %1$s.</string>
     <string name="backup_review_title">Lecseréli a beállításait?</string>
     <string name="backup_review_summary">A beállításai a(z) „%1$s” fájlban lévők lesznek.</string>
     <string name="backup_review_summary_accounts">A beállításai a(z) „%1$s” fájlban lévők lesznek, és ezeknek az aláírásai, címei és címkeszínei is: %2$s.</string>

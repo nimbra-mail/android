@@ -34,6 +34,7 @@ import com.riangle.nimbra.design.PullToCheckBox
 import com.riangle.nimbra.design.ThreadRowView
 import com.riangle.nimbra.features.compose.SendLaterSheet
 import com.riangle.nimbra.features.inbox.ChromeRow
+import com.riangle.nimbra.features.inbox.OwnerTitle
 import com.riangle.nimbra.features.inbox.SectionHeaderRow
 import com.riangle.nimbra.features.inbox.rowActions
 import com.riangle.nimbra.features.inbox.text
@@ -72,6 +73,8 @@ fun ScheduledScreen(
     bottomInset: Dp,
     onSearch: (() -> Unit)?,
     onBack: () -> Unit,
+    /** The phone's start of the top bar, whose bar names the folder: the title says whose mail it is. */
+    phoneLeading: (@Composable () -> Unit)? = null,
     bar: (@Composable () -> Unit)? = null,
 ) {
     val items = state.scheduled(accountId)
@@ -91,8 +94,8 @@ fun ScheduledScreen(
         } else {
             ChromeRow(
                 modifier = Modifier.padding(top = 6.dp),
-                leading = { GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
-                title = { NavTitle(stringResource(R.string.mailbox_scheduled)) },
+                leading = { phoneLeading?.invoke() ?: GlassIconButton(NimbraIcon.Back, stringResource(R.string.back), onBack) },
+                title = { if (phoneLeading != null) OwnerTitle(state) else NavTitle(stringResource(R.string.mailbox_scheduled)) },
                 trailing = { if (onSearch != null) GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch) },
             )
         }

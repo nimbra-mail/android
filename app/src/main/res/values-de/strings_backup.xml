@@ -11,7 +11,7 @@
     <string name="backup_imported">Aus „%1$s“ importiert.</string>
     <string name="backup_imported_add_one">Aus „%1$s“ importiert. Füge %2$s hinzu und importiere dann erneut, um die zugehörigen Signaturen zurückzuholen.</string>
     <string name="backup_imported_add_many">Aus „%1$s“ importiert. Füge %2$s hinzu und importiere dann erneut, um die zugehörigen Signaturen zurückzuholen.</string>
-    <string name="backup_sign_in_to">Melde dich unter Einstellungen › Konten bei %1$s an.</string>
+    <string name="backup_sign_in_to">Melde dich unter Einstellungen › Konten und Bereiche bei %1$s an.</string>
     <string name="backup_review_title">Deine Einstellungen ersetzen?</string>
     <string name="backup_review_summary">Deine Einstellungen werden durch die in „%1$s“ ersetzt.</string>
     <string name="backup_review_summary_accounts">Deine Einstellungen werden durch die in „%1$s“ ersetzt, ebenso die Signaturen, Adressen und Labelfarben von %2$s.</string>

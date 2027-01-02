@@ -63,7 +63,7 @@ import com.riangle.nimbra.model.showFilters
 import com.riangle.nimbra.model.undoToast
 
 /**
- * Settings › Filters (iOS: FiltersView): each account's filters in a card, in words, with New
+ * Settings › Filters and blocking › Filters (iOS: FiltersView): each account's filters in a card, in words, with New
  * filter at its end. A tap changes one ([openForm]), a swipe deletes it, with Undo in the toast,
  * which shows here as Settings covers the tabs'.
  */

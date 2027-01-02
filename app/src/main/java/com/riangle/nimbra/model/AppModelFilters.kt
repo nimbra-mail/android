@@ -85,7 +85,7 @@ private suspend fun AppModel.putFilterBack(filter: MailFilter, accountId: String
 
 // The page
 
-/** Settings › Filters › New filter, for [accountId]. */
+/** Settings › Filters and blocking › Filters › New filter, for [accountId]. */
 fun AppModel.newFilter(accountId: String) = openFilter(accountId) { hasLabels, changed -> FilterForm(accountId, hasLabels, changed = changed) }
 
 fun AppModel.editFilter(accountId: String, filterId: String) {

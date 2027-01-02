@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -20,6 +19,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -44,6 +44,7 @@ import com.riangle.nimbra.design.LocalSenderPictures
 import com.riangle.nimbra.design.LocalSubjectOwnLine
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.SheetHandle
 import com.riangle.nimbra.design.engineColor
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.MailError
@@ -89,7 +90,8 @@ import kotlinx.coroutines.launch
 fun NimbraApp(model: AppModel) {
     val state by model.state.collectAsStateWithLifecycle()
     val window = rememberWindowShape()
-    // Settings › Appearance › Account colors: each account's colour for its rows in lists of
+    SideEffect { model.opensOnPhone = window.layout == AppLayout.Compact }
+    // Settings › Lists and swipes › Account colors: each account's colour for its rows in lists of
     // several accounts; none while it is off.
     val stripes = remember(state.accountColors, state.accounts) {
         if (!state.accountColors) {
@@ -253,10 +255,7 @@ private fun AddAccount(model: AppModel, start: AddAccountStart, isSigningIn: Boo
     ) {
         Box(Modifier.fillMaxSize().statusBarsPadding()) {
             AddAccountSheet(model, start, isSigningIn, close)
-            BottomSheetDefaults.DragHandle(
-                Modifier.align(Alignment.TopCenter).offset(y = (-16).dp),
-                color = NimbraTheme.colors.textFaint,
-            )
+            SheetHandle(close, Modifier.align(Alignment.TopCenter).offset(y = (-16).dp))
         }
     }
 }

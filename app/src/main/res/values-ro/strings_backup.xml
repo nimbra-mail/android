@@ -11,7 +11,7 @@
     <string name="backup_imported">Importat din „%1$s”.</string>
     <string name="backup_imported_add_one">Importat din „%1$s”. Adăugați %2$s, apoi importați din nou pentru a recupera semnăturile sale.</string>
     <string name="backup_imported_add_many">Importat din „%1$s”. Adăugați %2$s, apoi importați din nou pentru a recupera semnăturile lor.</string>
-    <string name="backup_sign_in_to">Conectați-vă la %1$s în Setări › Conturi.</string>
+    <string name="backup_sign_in_to">Conectați-vă la %1$s în Setări › Conturi și spații.</string>
     <string name="backup_review_title">Înlocuiți setările?</string>
     <string name="backup_review_summary">Preferințele dvs. devin cele din „%1$s”.</string>
     <string name="backup_review_summary_accounts">Preferințele dvs. devin cele din „%1$s”, la fel și semnăturile, adresele și culorile de etichete pentru %2$s.</string>

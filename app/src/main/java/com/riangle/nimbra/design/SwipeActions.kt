@@ -21,8 +21,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -50,9 +53,11 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -190,6 +195,10 @@ fun SwipeActionsRow(
     fullSwipeTrailing: Boolean = false,
     edgeInset: Float = SwipeMetrics.EDGE_INSET,
     announcesActions: Boolean = true,
+    /** Rests open on its leading (1) or trailing (-1) actions instead of shut: a preview's row. */
+    rest: Int = 0,
+    /** What a tap on a button does in place of running it. */
+    onTap: ((SwipeAction) -> Unit)? = null,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
@@ -218,19 +227,24 @@ fun SwipeActionsRow(
         isPastThreshold = false
         scope.launch { offset.animateTo(target, motion) }
     }
+    /** Where the row is at rest: shut, or open by as much as its buttons take. */
+    val resting = if (rest == 0) 0f else rest * SwipeMetrics.openDistance(actions(rest.toFloat()).size, edgeInset)
     fun close() {
-        settle(0f)
+        settle(resting)
         if (openRow.value == id) openRow.value = null
     }
     fun tap(action: SwipeAction) {
+        if (onTap != null) return onTap(action)
         close()
         action.run()
     }
 
     // Another row opened: this one closes.
     LaunchedEffect(openRow.value) {
-        if (openRow.value != id && offset.value != 0f && !isDragging) settle(0f)
+        if (openRow.value != id && offset.value != resting && !isDragging) settle(resting)
     }
+
+    if (rest != 0) LaunchedEffect(resting) { offset.animateTo(resting, motion) }
 
     val hasActions = leading.isNotEmpty() || trailing.isNotEmpty()
     val drag = rememberDraggableState { deltaPx ->
@@ -305,7 +319,7 @@ fun SwipeActionsRow(
         ) {
             content()
             // A tap on the open row closes it instead of opening the thread.
-            if (offset.value != 0f) {
+            if (offset.value != 0f && rest == 0) {
                 Box(
                     Modifier
                         .matchParentSize()
@@ -391,7 +405,15 @@ private fun SwipeButton(action: SwipeAction, width: Float, stretch: Float, isLea
         ) {
             Icon(action.icon, size = 20.dp, tint = colors.onAccent, modifier = Modifier.scale(0.5f + 0.5f * grown))
             if (labelShown > 0f) {
-                Text(action.title, style = NimbraTextStyle.Caption.style, color = colors.onAccent, maxLines = 1, softWrap = false, modifier = Modifier.alpha(labelShown))
+                // Smaller rather than cut, in large text or a long word.
+                BasicText(
+                    action.title,
+                    style = NimbraTextStyle.Caption.style.copy(color = colors.onAccent, textAlign = TextAlign.Center),
+                    maxLines = 1,
+                    softWrap = false,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 7.sp, maxFontSize = NimbraTextStyle.Caption.style.fontSize, stepSize = 0.5.sp),
+                    modifier = Modifier.requiredWidth((SwipeMetrics.BUTTON_WIDTH - 12).dp).alpha(labelShown),
+                )
             }
         }
         // Stretched: side by side, by the content.

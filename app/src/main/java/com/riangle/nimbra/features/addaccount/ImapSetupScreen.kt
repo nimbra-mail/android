@@ -77,6 +77,7 @@ import com.riangle.nimbra.design.PrimaryButton
 import com.riangle.nimbra.design.SectionHeader
 import com.riangle.nimbra.design.SheetLeading
 import com.riangle.nimbra.design.SheetNavBar
+import com.riangle.nimbra.design.SheetTitle
 import com.riangle.nimbra.design.outset
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.OAuthProvider
@@ -107,7 +108,8 @@ fun ImapSetupScreen(
     model: AppModel,
     gmail: Boolean,
     isSigningIn: Boolean,
-    leading: SheetLeading,
+    /** The bar's button; null on its own in the sheet, which the handle and Back close. */
+    leading: SheetLeading?,
     onLeave: () -> Unit,
     onDone: () -> Unit,
 ) {
@@ -178,9 +180,13 @@ fun ImapSetupScreen(
 
     Column(Modifier.fillMaxSize()) {
         val onServers = setup.step == ImapSetup.Step.Servers
-        SheetNavBar(stringResource(if (setup.gmail) R.string.provider_gmail else R.string.another_address), if (onServers) SheetLeading.Back else leading, {
-            if (onServers) setup.backToForm() else onLeave()
-        })
+        val title = stringResource(if (setup.gmail) R.string.provider_gmail else R.string.another_address)
+        val button = if (onServers) SheetLeading.Back else leading
+        if (button == null) {
+            SheetTitle(title, Modifier.padding(top = 8.dp, bottom = 4.dp))
+        } else {
+            SheetNavBar(title, button, { if (onServers) setup.backToForm() else onLeave() })
+        }
         // Signing in, then the first mail: no fields to look at meanwhile (kept up as the sheet
         // closes). A refusal brings the form back with what went wrong.
         Crossfade(

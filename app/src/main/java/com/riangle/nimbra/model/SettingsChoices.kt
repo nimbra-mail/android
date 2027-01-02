@@ -54,6 +54,20 @@ enum class FoldersChoice {
 }
 
 /**
+ * Which side of the bar the round button for the Spaces and accounts is on (Settings ›
+ * Appearance › Spaces button), for the thumb that reaches there. Kept on this phone.
+ */
+enum class SpaceButtonSide(val key: String) {
+    Left("left"),
+    Right("right");
+
+    companion object {
+        /** The side kept as [key]; the right for nothing kept or a value this version does not know. */
+        fun of(key: String?): SpaceButtonSide = entries.firstOrNull { it.key == key } ?: Right
+    }
+}
+
+/**
  * What Inbox zero shows (Settings › Appearance › Inbox Zero), as on the Mac (`ZeroLook`): the
  * sun or the moon where the clock puts it, or the Classic "Inbox zero." headline in the serif
  * under the starry sky, with the line of the day in its italic. Kept on this phone.

@@ -28,9 +28,9 @@ data class ReadingOptions(
     val readerImages: Boolean = true,
     /** How much larger than the reading size mail text is drawn (Settings › Text size). */
     val textScale: Float = 1f,
-    /** Newest message first in a conversation (Settings › Appearance). */
+    /** Newest message first in a conversation (Settings › Reading). */
     val newestFirst: Boolean = false,
-    /** A message's files show above its text, else below it (Settings › Appearance). */
+    /** A message's files show above its text, else below it (Settings › Reading). */
     val attachmentsAbove: Boolean = false,
     /** How long a thread stays open before it counts as read; null: only when the person says so. */
     val markReadAfterMs: Long? = 0,

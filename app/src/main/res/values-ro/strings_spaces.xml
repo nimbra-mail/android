@@ -48,7 +48,6 @@
         <item quantity="other">Spații, %1$s, necitite în celelalte: %2$d</item>
     </plurals>
     <string name="show_tabs">Afișează filele</string>
-    <string name="spaces_reorder">Reordonează</string>
     <string name="spaces_color_none">Fără culoare</string>
     <string name="spaces_color_red">Roșu</string>
     <string name="spaces_color_orange">Portocaliu</string>
@@ -78,17 +77,6 @@
     <string name="spaces_delete_title">Ștergeți „%1$s”?</string>
     <string name="spaces_delete_detail">Conturile lui trec în %1$s. Nu se șterge niciun mesaj.</string>
     <string name="spaces_delete_confirm">Șterge spațiul</string>
-    <string name="settings_tab_spaces">Spații</string>
-    <string name="settings_spaces_lede">Țineți separat munca de viața personală: un spațiu vă grupează conturile, iar Căsuțe poștale arată câte unul.</string>
-    <string name="settings_spaces_point_inbox">Propria căsuță de intrare</string>
-    <string name="settings_spaces_point_inbox_detail">Căsuțe poștale, Toate inboxurile, căutarea și meniul De la arată doar conturile spațiului.</string>
-    <string name="settings_spaces_point_switch">Comutare într-o clipă</string>
-    <string name="settings_spaces_point_switch_detail">În partea de jos a ecranului sau glisând lateral în Căsuțe poștale.</string>
-    <string name="settings_spaces_point_mute">Liniște fără sunet</string>
-    <string name="settings_spaces_point_mute_detail">Un spațiu fără sunet nu trimite notificări și nu arată insignă, doar un punct gri.</string>
-    <string name="settings_spaces_new_note">Alegeți-i conturile când îl creați. Celelalte rămân cum sunt.</string>
-    <string name="settings_spaces_intro">Fiecare spațiu are propria căsuță de intrare, căutare și meniu De la. Comutați din partea de jos a ecranului; atingeți lung un spațiu pentru meniul său.</string>
-    <string name="settings_spaces_reorder_intro">Trageți un spațiu pentru a-i schimba locul în comutator.</string>
     <string name="settings_spaces_no_accounts">Niciun cont</string>
     <plurals name="settings_spaces_count">
         <item quantity="one">%1$d cont</item>
@@ -96,11 +84,14 @@
         <item quantity="other">%1$d de conturi</item>
     </plurals>
     <string name="settings_spaces_muted">Fără sunet</string>
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
     <string name="settings_account_space_header">SPAȚIU</string>
     <string name="settings_account_space">Spațiu</string>
     <string name="settings_account_space_detail">Mesajele contului apar doar cât timp acest spațiu este deschis.</string>
     <string name="spaces_menu_badge_hide">Ascunde din insignă</string>
     <string name="spaces_menu_badge_show">Arată în insignă</string>
     <string name="settings_spaces_off_badge">Nu e în insignă</string>
+    <string name="spaces_button_side">Butonul pentru spații</string>
+    <string name="spaces_button_left">Stânga</string>
+    <string name="spaces_button_right">Dreapta</string>
+    <string name="moved_to_space">Mutată în „%s”.</string>
 </resources>

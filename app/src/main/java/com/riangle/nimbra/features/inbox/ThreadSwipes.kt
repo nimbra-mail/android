@@ -60,7 +60,7 @@ import com.riangle.nimbra.model.trash
 import kotlinx.coroutines.launch
 
 /**
- * The swipes on a thread's row, as chosen in Settings › Swipe Actions ([Swipes], iOS:
+ * The swipes on a thread's row, as chosen in Settings › Lists and swipes ([Swipes], iOS:
  * ThreadSwipes): Done to the right, Snooze then Trash to the left unless chosen; a full swipe
  * runs the outermost. Each reads for the mailbox listed ([Swipes.buttons]): Done as Move to
  * inbox in Done, Spam and Trash, Snooze in an inbox only, and in Trash, Trash as Delete

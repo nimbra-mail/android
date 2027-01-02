@@ -15,6 +15,7 @@ import com.riangle.nimbra.model.FoldersChoice
 import com.riangle.nimbra.model.InboxType
 import com.riangle.nimbra.model.SwipeChoice
 import com.riangle.nimbra.model.UndoSendDelay
+import com.riangle.nimbra.model.SpaceButtonSide
 import com.riangle.nimbra.model.ZeroLook
 import com.riangle.nimbra.model.isFastmail
 
@@ -56,6 +57,13 @@ val InboxType.label: Int
     get() = when (this) {
         InboxType.Standard -> R.string.inbox_type_default
         InboxType.StarredFirst -> R.string.inbox_type_starred_first
+    }
+
+@get:StringRes
+val SpaceButtonSide.label: Int
+    get() = when (this) {
+        SpaceButtonSide.Left -> R.string.spaces_button_left
+        SpaceButtonSide.Right -> R.string.spaces_button_right
     }
 
 @get:StringRes

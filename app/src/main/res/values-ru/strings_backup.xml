@@ -11,7 +11,7 @@
     <string name="backup_imported">Импортировано из «%1$s».</string>
     <string name="backup_imported_add_one">Импортировано из «%1$s». Добавьте %2$s, затем импортируйте снова, чтобы вернуть его подписи.</string>
     <string name="backup_imported_add_many">Импортировано из «%1$s». Добавьте %2$s, затем импортируйте снова, чтобы вернуть их подписи.</string>
-    <string name="backup_sign_in_to">Войдите в %1$s в разделе «Настройки › Аккаунты».</string>
+    <string name="backup_sign_in_to">Войдите в %1$s в разделе «Настройки › Аккаунты и пространства».</string>
     <string name="backup_review_title">Заменить настройки?</string>
     <string name="backup_review_summary">Ваши параметры будут заменены на те, что в «%1$s».</string>
     <string name="backup_review_summary_accounts">Ваши параметры будут заменены на те, что в «%1$s», как и подписи, адреса и цвета ярлыков для %2$s.</string>

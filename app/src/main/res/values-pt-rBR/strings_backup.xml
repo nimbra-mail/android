@@ -11,7 +11,7 @@
     <string name="backup_imported">Importado de “%1$s”.</string>
     <string name="backup_imported_add_one">Importado de “%1$s”. Adicione %2$s e importe de novo para recuperar as assinaturas dele.</string>
     <string name="backup_imported_add_many">Importado de “%1$s”. Adicione %2$s e importe de novo para recuperar as assinaturas deles.</string>
-    <string name="backup_sign_in_to">Entre em %1$s em Ajustes › Contas.</string>
+    <string name="backup_sign_in_to">Entre em %1$s em Ajustes › Contas e espaços.</string>
     <string name="backup_review_title">Substituir seus ajustes?</string>
     <string name="backup_review_summary">Suas preferências passam a ser as de “%1$s”.</string>
     <string name="backup_review_summary_accounts">Suas preferências passam a ser as de “%1$s”, assim como as assinaturas, os endereços e as cores dos marcadores de %2$s.</string>

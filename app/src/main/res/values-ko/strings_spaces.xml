@@ -42,7 +42,6 @@
         <item quantity="other">스페이스, %1$s, 다른 스페이스에 읽지 않음 %2$d개</item>
     </plurals>
     <string name="show_tabs">탭 보기</string>
-    <string name="spaces_reorder">순서 변경</string>
     <string name="spaces_color_none">색상 없음</string>
     <string name="spaces_color_red">빨간색</string>
     <string name="spaces_color_orange">주황색</string>
@@ -72,27 +71,19 @@
     <string name="spaces_delete_title">“%1$s”을(를) 삭제하겠습니까?</string>
     <string name="spaces_delete_detail">계정은 %1$s(으)로 이동합니다. 메일은 삭제되지 않습니다.</string>
     <string name="spaces_delete_confirm">스페이스 삭제</string>
-    <string name="settings_tab_spaces">스페이스</string>
-    <string name="settings_spaces_lede">일과 생활을 분리하세요. 스페이스로 계정을 묶으면 메일상자에는 한 번에 하나만 표시됩니다.</string>
-    <string name="settings_spaces_point_inbox">자체 받은편지함</string>
-    <string name="settings_spaces_point_inbox_detail">메일상자, 모든 받은 편지함, 검색, 보낸 사람 메뉴에 해당 스페이스의 계정만 표시됩니다.</string>
-    <string name="settings_spaces_point_switch">빠른 전환</string>
-    <string name="settings_spaces_point_switch_detail">화면 하단에서, 또는 메일상자를 옆으로 쓸어넘겨 전환하세요.</string>
-    <string name="settings_spaces_point_mute">무음일 때는 조용히</string>
-    <string name="settings_spaces_point_mute_detail">무음 스페이스는 알림을 보내지 않고 배지도 표시하지 않으며, 회색 점만 표시합니다.</string>
-    <string name="settings_spaces_new_note">만들 때 계정을 고르세요. 나머지는 그대로 유지됩니다.</string>
-    <string name="settings_spaces_intro">각 스페이스에는 자체 받은편지함, 검색, 보낸 사람 메뉴가 있습니다. 화면 하단에서 전환하고, 스페이스를 길게 누르면 메뉴가 열립니다.</string>
-    <string name="settings_spaces_reorder_intro">스페이스를 드래그해 전환기에서의 위치를 바꾸세요.</string>
     <string name="settings_spaces_no_accounts">계정 없음</string>
     <plurals name="settings_spaces_count">
         <item quantity="other">계정 %1$d개</item>
     </plurals>
     <string name="settings_spaces_muted">무음</string>
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
     <string name="settings_account_space_header">스페이스</string>
     <string name="settings_account_space">스페이스</string>
     <string name="settings_account_space_detail">이 스페이스가 열려 있을 때만 메일이 표시됩니다.</string>
     <string name="spaces_menu_badge_hide">배지에서 숨기기</string>
     <string name="spaces_menu_badge_show">배지에 표시</string>
     <string name="settings_spaces_off_badge">배지에서 제외됨</string>
+    <string name="spaces_button_side">스페이스 버튼</string>
+    <string name="spaces_button_left">왼쪽</string>
+    <string name="spaces_button_right">오른쪽</string>
+    <string name="moved_to_space">“%s”(으)로 이동했습니다.</string>
 </resources>

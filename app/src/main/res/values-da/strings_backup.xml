@@ -11,7 +11,7 @@
     <string name="backup_imported">Importeret fra “%1$s”.</string>
     <string name="backup_imported_add_one">Importeret fra “%1$s”. Tilføj %2$s, og importér igen for at få dens signaturer tilbage.</string>
     <string name="backup_imported_add_many">Importeret fra “%1$s”. Tilføj %2$s, og importér igen for at få deres signaturer tilbage.</string>
-    <string name="backup_sign_in_to">Log ind på %1$s i Indstillinger › Konti.</string>
+    <string name="backup_sign_in_to">Log ind på %1$s i Indstillinger › Konti og områder.</string>
     <string name="backup_review_title">Erstat dine indstillinger?</string>
     <string name="backup_review_summary">Dine præferencer bliver dem i “%1$s”.</string>
     <string name="backup_review_summary_accounts">Dine præferencer bliver dem i “%1$s”, og det samme gør signaturer, adresser og etiketfarver for %2$s.</string>

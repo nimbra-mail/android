@@ -11,7 +11,7 @@
     <string name="backup_imported">“%1$s”에서 가져왔습니다.</string>
     <string name="backup_imported_add_one">“%1$s”에서 가져왔습니다. 서명을 복원하려면 %2$s 주소를 추가한 다음 다시 가져오십시오.</string>
     <string name="backup_imported_add_many">“%1$s”에서 가져왔습니다. 서명을 복원하려면 %2$s 주소를 추가한 다음 다시 가져오십시오.</string>
-    <string name="backup_sign_in_to">설정 › 계정에서 %1$s에 로그인하십시오.</string>
+    <string name="backup_sign_in_to">설정 › 계정 및 스페이스에서 %1$s에 로그인하십시오.</string>
     <string name="backup_review_title">설정을 대치하겠습니까?</string>
     <string name="backup_review_summary">환경설정이 “%1$s”의 내용으로 바뀝니다.</string>
     <string name="backup_review_summary_accounts">환경설정이 “%1$s”의 내용으로 바뀌며, %2$s의 서명, 주소 및 라벨 색상도 바뀝니다.</string>

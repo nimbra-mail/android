@@ -54,6 +54,9 @@ import com.riangle.nimbra.model.source
 import com.riangle.nimbra.model.toggleLabelOn
 import kotlinx.coroutines.launch
 
+/** The labels the sheet shows without starting at half the screen. */
+private const val WHOLE_LABELS = 7
+
 /**
  * 15 · Labels (iOS: LabelsSheet): the account's labels with a check on the thread's, each
  * tapped on or off (`relabel`); or, to move it, the label it goes to (`moveToLabel`). New
@@ -81,11 +84,12 @@ fun LabelsSheet(
     onMoveToInbox: (() -> Unit)? = null,
 ) {
     val colors = NimbraTheme.colors
-    val sheet = rememberModalBottomSheetState()
     val scope = rememberCoroutineScope()
     var labelEdit by remember { mutableStateOf<LabelEdit?>(null) }
     val key = request.thread
     val labels = state.labelsFor(key)
+    // A few labels show whole; many start at half the screen and pull up.
+    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = labels.size <= WHOLE_LABELS)
     val shared = state.sharedGroup(key)
     // The labels every thread asked about has.
     val applied = request.threads.drop(1).fold(state.labelIds(key)) { all, thread -> all intersect state.labelIds(thread) }

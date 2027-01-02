@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Mailbox
+import com.riangle.nimbra.core.Space
 import com.riangle.nimbra.core.ThreadRow
 import com.riangle.nimbra.design.LoadingRows
 import com.riangle.nimbra.design.NimbraTextStyle
@@ -51,6 +52,7 @@ import com.riangle.nimbra.model.ThreadGroup
 import com.riangle.nimbra.model.isSelecting
 import com.riangle.nimbra.model.labelColor
 import com.riangle.nimbra.model.labelNames
+import com.riangle.nimbra.model.shownSpace
 import com.riangle.nimbra.model.waitingPeople
 
 /**
@@ -78,7 +80,7 @@ fun InboxScreen(
     bottomInset: Dp,
     reselections: Int,
     onShowInbox: (accountId: String?) -> Unit,
-    onSearch: () -> Unit,
+    onSearch: (() -> Unit)?,
     onFilter: (InboxFilter) -> Unit,
     onSplit: (InboxSplit?) -> Unit,
     onRefresh: suspend () -> Int?,
@@ -94,6 +96,8 @@ fun InboxScreen(
     showsInboxZero: Boolean = true,
     titleLeads: Boolean = false,
     onGatekeeper: ((accountId: String?) -> Unit)? = null,
+    /** How to fill the Space shown while it has no account, where nothing else on screen says it. */
+    emptySpace: (@Composable (Space) -> Unit)? = null,
 ) {
     val colors = NimbraTheme.colors
     val key = state.inboxKey
@@ -189,9 +193,10 @@ fun InboxScreen(
                     }
                     // Inbox zero is behind the list (above).
                     listing?.isListed == true -> Unit
-                    // An empty Space: nothing of another Space's (Mailboxes says how to fill it).
+                    // An empty Space: nothing of another Space's, and how to fill it here or in Mailboxes.
                     key == null && state.spaces.isNotEmpty() -> item(key = "empty-space") {
-                        Text(
+                        val space = state.shownSpace
+                        if (emptySpace != null && space != null) emptySpace(space) else Text(
                             stringResource(R.string.spaces_empty_list),
                             style = NimbraTextStyle.Footnote.style,
                             color = colors.textTertiary,

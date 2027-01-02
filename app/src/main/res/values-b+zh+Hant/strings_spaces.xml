@@ -42,7 +42,6 @@
         <item quantity="other">空間，%1$s，其他空間有 %2$d 封未讀</item>
     </plurals>
     <string name="show_tabs">顯示標籤頁</string>
-    <string name="spaces_reorder">重新排序</string>
     <string name="spaces_color_none">無顏色</string>
     <string name="spaces_color_red">紅色</string>
     <string name="spaces_color_orange">橙色</string>
@@ -72,27 +71,19 @@
     <string name="spaces_delete_title">要刪除「%1$s」嗎？</string>
     <string name="spaces_delete_detail">其帳號會移到「%1$s」。不會刪除任何郵件。</string>
     <string name="spaces_delete_confirm">刪除空間</string>
-    <string name="settings_tab_spaces">空間</string>
-    <string name="settings_spaces_lede">將工作與生活分開：空間會將你的帳號分組，信箱一次只顯示一個。</string>
-    <string name="settings_spaces_point_inbox">獨立的收件匣</string>
-    <string name="settings_spaces_point_inbox_detail">信箱、所有收件匣、搜尋和寄件者選單只會顯示該空間的帳號。</string>
-    <string name="settings_spaces_point_switch">快速切換</string>
-    <string name="settings_spaces_point_switch_detail">在螢幕底部，或在信箱中左右滑動。</string>
-    <string name="settings_spaces_point_mute">靜音時保持安靜</string>
-    <string name="settings_spaces_point_mute_detail">已靜音的空間不會傳送通知，也不會顯示標記，只會顯示一個灰點。</string>
-    <string name="settings_spaces_new_note">建立時選擇它的帳號。其餘帳號維持不變。</string>
-    <string name="settings_spaces_intro">每個空間都有自己的收件匣、搜尋和寄件者選單。在螢幕底部切換；長按空間可開啟其選單。</string>
-    <string name="settings_spaces_reorder_intro">拖移空間以變更它在切換器中的位置。</string>
     <string name="settings_spaces_no_accounts">沒有帳號</string>
     <plurals name="settings_spaces_count">
         <item quantity="other">%1$d 個帳號</item>
     </plurals>
     <string name="settings_spaces_muted">已靜音</string>
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
     <string name="settings_account_space_header">空間</string>
     <string name="settings_account_space">空間</string>
     <string name="settings_account_space_detail">只有打開此空間時才會顯示其郵件。</string>
     <string name="spaces_menu_badge_hide">從標記中隱藏</string>
     <string name="spaces_menu_badge_show">在標記中顯示</string>
     <string name="settings_spaces_off_badge">不計入標記</string>
+    <string name="spaces_button_side">空間按鈕</string>
+    <string name="spaces_button_left">左側</string>
+    <string name="spaces_button_right">右側</string>
+    <string name="moved_to_space">已移到「%s」。</string>
 </resources>

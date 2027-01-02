@@ -11,7 +11,7 @@
     <string name="backup_imported">Geïmporteerd uit “%1$s”.</string>
     <string name="backup_imported_add_one">Geïmporteerd uit “%1$s”. Voeg %2$s toe en importeer opnieuw om de handtekeningen ervan terug te halen.</string>
     <string name="backup_imported_add_many">Geïmporteerd uit “%1$s”. Voeg %2$s toe en importeer opnieuw om hun handtekeningen terug te halen.</string>
-    <string name="backup_sign_in_to">Log in bij %1$s in Instellingen › Accounts.</string>
+    <string name="backup_sign_in_to">Log in bij %1$s in Instellingen › Accounts en ruimtes.</string>
     <string name="backup_review_title">Je instellingen vervangen?</string>
     <string name="backup_review_summary">Je voorkeuren worden die uit “%1$s”.</string>
     <string name="backup_review_summary_accounts">Je voorkeuren worden die uit “%1$s”, en dat geldt ook voor de handtekeningen, adressen en labelkleuren van %2$s.</string>

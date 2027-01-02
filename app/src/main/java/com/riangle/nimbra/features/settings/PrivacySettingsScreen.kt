@@ -10,8 +10,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -38,6 +40,7 @@ import com.riangle.nimbra.design.GroupFootnote
 import com.riangle.nimbra.design.Icon
 import com.riangle.nimbra.design.ListRow
 import com.riangle.nimbra.design.ListRowChevron
+import com.riangle.nimbra.design.ListRowValue
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraSwitch
 import com.riangle.nimbra.design.NimbraTextStyle
@@ -45,6 +48,8 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.NoticeRow
 import com.riangle.nimbra.design.SheetLeading
 import com.riangle.nimbra.design.ToggleRow
+import com.riangle.nimbra.design.color
+import com.riangle.nimbra.design.text
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.ContactsState
@@ -56,7 +61,7 @@ import com.riangle.nimbra.model.setUsageCounts
 import com.riangle.nimbra.model.showContactsSettings
 
 /**
- * 08 · Settings · Privacy & Security (iOS: PrivacySettingsView), as on the Mac: Gatekeeper, the mail kept on
+ * 08 · Settings · Privacy & Security (iOS: PrivacySettingsView), as on the Mac: Gatekeeper, people's keys, the mail kept on
  * this phone and clearing it (a dialog asks first, and says what goes with it), Contacts with
  * its switch and, under it, what keeps it from working with the way to fix it, Anonymous usage
  * counts, then what Nimbra keeps and how.
@@ -76,6 +81,12 @@ fun PrivacySettingsScreen(model: AppModel, state: AppState, open: (SettingsPage)
     SettingsScreen(stringResource(R.string.privacy_and_security), SheetLeading.Back, onBack) {
         GroupCard {
             ListRow(stringResource(R.string.gatekeeper), icon = NimbraIcon.Shield, divider = false, onClick = { open(SettingsPage.Gatekeeper) }) { ListRowChevron() }
+            // People's OpenPGP keys.
+            ListRow(stringResource(R.string.keys), icon = NimbraIcon.Key, onClick = { open(SettingsPage.Keys) }) {
+                val keys = state.keyBook.orEmpty().size
+                if (keys > 0) ListRowValue("%,d".format(keys))
+                ListRowChevron()
+            }
         }
         SettingsHeader(stringResource(R.string.mail_on_this_phone_header))
         GroupCard {

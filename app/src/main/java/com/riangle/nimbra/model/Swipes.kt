@@ -3,7 +3,7 @@ package com.riangle.nimbra.model
 import com.riangle.nimbra.core.Mailbox
 
 /**
- * What a swipe on a thread's row does, as Settings › Swipe Actions offers it: the Mac's own
+ * What a swipe on a thread's row does, as Settings › Lists and swipes offers it: the Mac's own
  * swipe actions (iOS: Swipes.swift). [key] is how it is kept on this phone.
  */
 enum class SwipeChoice(val key: String) {
@@ -107,7 +107,7 @@ data class Swipes(val right: SwipeChoice, val left: SwipeChoice, val leftFull: S
 }
 
 /**
- * Inbox type (Settings › Appearance), as on the Mac: the Inbox as it comes, or its starred
+ * Starred first (Settings › Lists and swipes), as on the Mac: the Inbox as it comes, or its starred
  * threads in a section of their own above the rest (in each account's inbox, its split
  * categories and All inboxes). Kept on this phone. (iOS: SettingsChoices.swift.)
  */

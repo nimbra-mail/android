@@ -4,9 +4,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -22,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -39,21 +39,25 @@ import com.riangle.nimbra.design.NavTitle
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.features.spaces.shownAccountName
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.InboxFilter
 import com.riangle.nimbra.model.MailDate
+import com.riangle.nimbra.model.barHasAccounts
+import com.riangle.nimbra.model.shownSpace
 
 /**
  * The Inbox's top bar (02 · Inbox), as iOS's InboxToolbar: the account on the left (its
  * menu picks All inboxes or an account), "Inbox" over today's date in the middle (OFFLINE,
  * in amber, while offline), Search and More (All or Unread, Select, Mark all as read) on the
- * right. [onSelect] starts selecting in the list, where it can.
+ * right. [onSelect] starts selecting in the list, where it can. Without [onSearch] it is the
+ * phone's, whose bar has Search and names the folder: the title says whose mail it is.
  */
 @Composable
 fun InboxToolbar(
     state: AppState,
     onShowInbox: (accountId: String?) -> Unit,
-    onSearch: () -> Unit,
+    onSearch: (() -> Unit)?,
     onFilter: (InboxFilter) -> Unit,
     onAddAccount: (() -> Unit)?,
     onSettings: (() -> Unit)?,
@@ -66,8 +70,15 @@ fun InboxToolbar(
     ChromeRow(
         modifier = modifier,
         titleLeads = titleLeads,
-        leading = { AccountMenu(state, onShowInbox, onAddAccount, onSettings) },
+        leading = {
+            if (onSearch == null && onSettings != null) {
+                PhoneLeading(state, onAddAccount, onSettings)
+            } else {
+                AccountMenu(state, onShowInbox, onAddAccount, onSettings)
+            }
+        },
         title = {
+            if (onSearch == null) return@ChromeRow OwnerTitle(state)
             val connection = connectionOverline(state)
             if (connection != null) {
                 NavTitle(stringResource(R.string.inbox), subtitle = connection, subtitleColor = colors.accentAmber)
@@ -76,10 +87,38 @@ fun InboxToolbar(
             }
         },
         trailing = {
-            GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch)
+            if (onSearch != null) GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch)
             MoreMenu(state.inboxFilter, onFilter, onMarkAllRead, onSelect)
         },
     )
+}
+
+/**
+ * At the start of a phone's list: Settings where the bar's round button chooses the account;
+ * with one account and no Spaces its picture, whose menu has Add account and Settings.
+ */
+@Composable
+fun PhoneLeading(state: AppState, onAddAccount: (() -> Unit)?, onSettings: () -> Unit) {
+    if (state.barHasAccounts) {
+        GlassIconButton(NimbraIcon.Settings, stringResource(R.string.settings), onSettings)
+    } else {
+        AccountMenu(state, onShowInbox = {}, onAddAccount, onSettings)
+    }
+}
+
+/**
+ * A phone's list says whose mail it is, as the bar says which folder: the Space with the account
+ * under it, or the account over today's date without Spaces. A shared mailbox's folder has [shared],
+ * its mailbox, underneath; the connection's state, in amber, takes that line first.
+ */
+@Composable
+fun OwnerTitle(state: AppState, shared: String? = null) {
+    val space = state.shownSpace
+    val account = shownAccountName(state)
+    val connection = connectionOverline(state)
+    val under = connection ?: shared ?: if (space == null) MailDate.today() else account.ifEmpty { null }
+    val tint = if (connection != null) NimbraTheme.colors.accentAmber else NimbraTheme.colors.textTertiary
+    NavTitle(space?.name ?: account, subtitle = under, subtitleColor = tint)
 }
 
 /**
@@ -113,7 +152,7 @@ fun ChromeRow(
 ) {
     if (titleLeads) {
         Row(
-            modifier.fillMaxWidth().height(FloatingChrome.itemSize).padding(horizontal = FloatingChrome.margin),
+            modifier.fillMaxWidth().heightIn(min = FloatingChrome.itemSize).padding(horizontal = FloatingChrome.margin),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(FloatingChrome.itemGap),
         ) {
@@ -123,17 +162,27 @@ fun ChromeRow(
         }
         return
     }
-    Box(
-        modifier.fillMaxWidth().height(FloatingChrome.itemSize).padding(horizontal = FloatingChrome.margin),
-        contentAlignment = Alignment.Center,
-    ) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(FloatingChrome.itemGap)) {
-            leading()
-            Spacer(Modifier.weight(1f))
-            trailing()
-        }
-        Box(Modifier.padding(horizontal = FloatingChrome.itemSize * 2 + FloatingChrome.itemGap + FloatingChrome.titleGap)) {
-            title()
+    // The title stays in the middle, as wide as the buttons beside it leave.
+    Layout(
+        content = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(FloatingChrome.itemGap)) { leading() }
+            Box { title() }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(FloatingChrome.itemGap)) { trailing() }
+        },
+        modifier = modifier.fillMaxWidth().heightIn(min = FloatingChrome.itemSize).padding(horizontal = FloatingChrome.margin),
+    ) { (first, middle, last), constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val width = constraints.maxWidth
+        val before = first.measure(loose)
+        val after = last.measure(loose)
+        val beside = maxOf(before.width, after.width)
+        val taken = if (beside == 0) 0 else (beside + FloatingChrome.titleGap.roundToPx()) * 2
+        val words = middle.measure(loose.copy(maxWidth = (width - taken).coerceAtLeast(0)))
+        val height = maxOf(before.height, after.height, words.height, constraints.minHeight)
+        layout(width, height) {
+            before.placeRelative(0, (height - before.height) / 2)
+            words.placeRelative((width - words.width) / 2, (height - words.height) / 2)
+            after.placeRelative(width - after.width, (height - after.height) / 2)
         }
     }
 }

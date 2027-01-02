@@ -18,7 +18,7 @@ import kotlinx.serialization.json.putJsonObject
 
 /**
  * What the app keeps on this phone beside the engine's preferences (iOS: its `@AppStorage`
- * keys): the theme and its colors, the swipe actions, Inbox type and Inbox zero's look, the Contacts switch, Anonymous usage counts, where the
+ * keys): the theme and its colors, the swipe actions, Inbox type, Inbox zero's look and the Spaces button's side, the Contacts switch, Anonymous usage counts, where the
  * inbox was left (an account id and a category), and which accounts' inboxes were listed once. Nothing about mail. [preferences] null keeps it all in memory (the tests and previews).
  *
  * Every setting a person changes in Settings goes in Settings › Backup too: a new one here is
@@ -41,14 +41,14 @@ class DeviceSettings(
         get() = ThemeColors.of(string(THEME_COLORS))
         set(value) = put(preferences, THEME_COLORS, value.key)
 
-    /** Settings › Swipe Actions, each place under its own key ([Swipes.read]). */
+    /** Settings › Lists and swipes, each place under its own key ([Swipes.read]). */
     var swipes: Swipes
         get() = Swipes.read(::string)
         set(value) {
             for ((key, choice) in value.kept) put(preferences, key, choice)
         }
 
-    /** Settings › Appearance › Inbox type. */
+    /** Settings › Lists and swipes › Starred first. */
     var inboxType: InboxType
         get() = InboxType.of(string(INBOX_TYPE))
         set(value) = put(preferences, INBOX_TYPE, value.key)
@@ -59,13 +59,18 @@ class DeviceSettings(
         set(value) = put(preferences, ZERO_LOOK, value.key)
 
     /**
-     * Settings › Appearance › Account colors: a bar in its account's colour at the left of
+     * Settings › Lists and swipes › Account colors: a bar in its account's colour at the left of
      * each row of a list of several accounts. Off until turned on, so the calm list stays the
      * default.
      */
     var accountColors: Boolean
         get() = flag(preferences, ACCOUNT_COLORS, false)
         set(value) = put(preferences, ACCOUNT_COLORS, value)
+
+    /** Settings › Appearance › Spaces button: the side of the bar its round button is on. */
+    var spaceButtonSide: SpaceButtonSide
+        get() = SpaceButtonSide.of(string(SPACE_BUTTON_SIDE))
+        set(value) = put(preferences, SPACE_BUTTON_SIDE, value.key)
 
     /** Settings › Privacy & Security › Contacts: off until turned on. */
     var contactsOn: Boolean
@@ -159,6 +164,8 @@ class DeviceSettings(
         private const val ZERO_LOOK = "InboxZeroLook"
         /** iOS's `@AppStorage` key. */
         private const val ACCOUNT_COLORS = "AccountColors"
+        /** iOS's `@AppStorage` key. */
+        private const val SPACE_BUTTON_SIDE = "SpaceButtonSide"
         private const val PLACE_ACCOUNT = "place.account"
         private const val PLACE_SPLIT = "place.split"
         private const val PLACE_ALL_INBOXES = "place.allInboxes"
@@ -199,6 +206,8 @@ data class PhoneSettings(
     val inboxType: InboxType,
     val zeroLook: ZeroLook,
     val accountColors: Boolean,
+    /** Settings › Appearance › Spaces button. */
+    val spaceButtonSide: SpaceButtonSide,
     /**
      * Settings › Privacy & Security › Contacts. Imported on, it goes through the switch's own
      * way: Android is asked when it never was, and it stays off when access is refused.
@@ -217,6 +226,7 @@ data class PhoneSettings(
         put(Key.INBOX_TYPE, inboxType.key)
         put(Key.INBOX_ZERO, zeroLook.key)
         put(Key.ACCOUNT_COLORS, accountColors)
+        put(Key.SPACE_BUTTON_SIDE, spaceButtonSide.key)
         putJsonObject(Key.SWIPES) {
             put(Key.SWIPE_RIGHT, swipes.right.key)
             put(Key.SWIPE_LEFT, swipes.left.key)
@@ -243,6 +253,7 @@ data class PhoneSettings(
             inboxType = backup.text(Key.INBOX_TYPE)?.let { key -> InboxType.entries.firstOrNull { it.key == key } } ?: inboxType,
             zeroLook = backup.text(Key.INBOX_ZERO)?.let { key -> ZeroLook.entries.firstOrNull { it.key == key } } ?: zeroLook,
             accountColors = backup.flag(Key.ACCOUNT_COLORS) ?: accountColors,
+            spaceButtonSide = backup.text(Key.SPACE_BUTTON_SIDE)?.let { key -> SpaceButtonSide.entries.firstOrNull { it.key == key } } ?: spaceButtonSide,
             contacts = backup.flag(Key.CONTACTS) ?: contacts,
             usageCounts = backup.flag(Key.USAGE_COUNTS) ?: usageCounts,
             notificationButtons = buttons(backup[Key.NOTIFICATION_BUTTONS]) ?: notificationButtons,
@@ -257,6 +268,7 @@ data class PhoneSettings(
         const val INBOX_TYPE = "inboxType"
         const val INBOX_ZERO = "inboxZero"
         const val ACCOUNT_COLORS = "accountColors"
+        const val SPACE_BUTTON_SIDE = "spaceButtonSide"
         const val SWIPES = "swipes"
         const val SWIPE_RIGHT = "right"
         const val SWIPE_LEFT = "left"

@@ -45,7 +45,6 @@
         <item quantity="other">Områder, %1$s, %2$d uleste i andre</item>
     </plurals>
     <string name="show_tabs">Vis faner</string>
-    <string name="spaces_reorder">Endre rekkefølge</string>
     <string name="spaces_color_none">Ingen farge</string>
     <string name="spaces_color_red">Rød</string>
     <string name="spaces_color_orange">Oransje</string>
@@ -75,28 +74,20 @@
     <string name="spaces_delete_title">Vil du slette «%1$s»?</string>
     <string name="spaces_delete_detail">Kontoene flyttes til %1$s. Ingen e-post slettes.</string>
     <string name="spaces_delete_confirm">Slett område</string>
-    <string name="settings_tab_spaces">Områder</string>
-    <string name="settings_spaces_lede">Hold jobb og privatliv atskilt: Et område samler kontoene dine, og Postbokser viser ett om gangen.</string>
-    <string name="settings_spaces_point_inbox">Sin egen innboks</string>
-    <string name="settings_spaces_point_inbox_detail">Postbokser, Alle innbokser, søk og Fra-menyen viser bare områdets kontoer.</string>
-    <string name="settings_spaces_point_switch">Bytt på et øyeblikk</string>
-    <string name="settings_spaces_point_switch_detail">Nederst på skjermen, eller ved å sveipe til siden i Postbokser.</string>
-    <string name="settings_spaces_point_mute">Stille når det er dempet</string>
-    <string name="settings_spaces_point_mute_detail">Et dempet område sender ingen varsler og viser ikke noe merke, bare en grå prikk.</string>
-    <string name="settings_spaces_new_note">Velg kontoene når du oppretter det. Resten blir som de er.</string>
-    <string name="settings_spaces_intro">Hvert område har sin egen innboks, søk og Fra-meny. Bytt nederst på skjermen; trykk og hold på et område for å se menyen.</string>
-    <string name="settings_spaces_reorder_intro">Dra et område for å endre plassen det har i områdeveksleren.</string>
     <string name="settings_spaces_no_accounts">Ingen kontoer</string>
     <plurals name="settings_spaces_count">
         <item quantity="one">%1$d konto</item>
         <item quantity="other">%1$d kontoer</item>
     </plurals>
     <string name="settings_spaces_muted">Dempet</string>
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
     <string name="settings_account_space_header">OMRÅDE</string>
     <string name="settings_account_space">Område</string>
     <string name="settings_account_space_detail">E-posten vises bare mens dette området er åpent.</string>
     <string name="spaces_menu_badge_hide">Skjul fra merket</string>
     <string name="spaces_menu_badge_show">Vis i merket</string>
     <string name="settings_spaces_off_badge">Ikke i merket</string>
+    <string name="spaces_button_side">Områdeknapp</string>
+    <string name="spaces_button_left">Venstre</string>
+    <string name="spaces_button_right">Høyre</string>
+    <string name="moved_to_space">Flyttet til «%s».</string>
 </resources>

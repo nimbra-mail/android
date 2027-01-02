@@ -11,7 +11,7 @@
     <string name="backup_imported">Importato da «%1$s».</string>
     <string name="backup_imported_add_one">Importato da «%1$s». Aggiungi %2$s, poi importa di nuovo per recuperare le sue firme.</string>
     <string name="backup_imported_add_many">Importato da «%1$s». Aggiungi %2$s, poi importa di nuovo per recuperare le loro firme.</string>
-    <string name="backup_sign_in_to">Accedi a %1$s in Impostazioni › Account.</string>
+    <string name="backup_sign_in_to">Accedi a %1$s in Impostazioni › Account e spazi.</string>
     <string name="backup_review_title">Sostituire le tue impostazioni?</string>
     <string name="backup_review_summary">Le tue preferenze diventano quelle di «%1$s».</string>
     <string name="backup_review_summary_accounts">Le tue preferenze diventano quelle di «%1$s», e così le firme, gli indirizzi e i colori delle etichette di %2$s.</string>

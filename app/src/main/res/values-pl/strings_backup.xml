@@ -11,7 +11,7 @@
     <string name="backup_imported">Zaimportowano z „%1$s”.</string>
     <string name="backup_imported_add_one">Zaimportowano z „%1$s”. Dodaj %2$s, a potem zaimportuj ponownie, aby przywrócić jego podpisy.</string>
     <string name="backup_imported_add_many">Zaimportowano z „%1$s”. Dodaj %2$s, a potem zaimportuj ponownie, aby przywrócić ich podpisy.</string>
-    <string name="backup_sign_in_to">Zaloguj się do kont %1$s w Ustawienia › Konta.</string>
+    <string name="backup_sign_in_to">Zaloguj się do kont %1$s w Ustawienia › Konta i przestrzenie.</string>
     <string name="backup_review_title">Zastąpić ustawienia?</string>
     <string name="backup_review_summary">Twoje preferencje zostaną zastąpione tymi z „%1$s”.</string>
     <string name="backup_review_summary_accounts">Twoje preferencje zostaną zastąpione tymi z „%1$s”, podobnie jak podpisy, adresy i kolory etykiet kont %2$s.</string>

@@ -45,7 +45,6 @@
         <item quantity="other">Χώροι, %1$s, %2$d μη αναγνωσμένα σε άλλους</item>
     </plurals>
     <string name="show_tabs">Εμφάνιση καρτελών</string>
-    <string name="spaces_reorder">Αναδιάταξη</string>
     <string name="spaces_color_none">Χωρίς χρώμα</string>
     <string name="spaces_color_red">Κόκκινο</string>
     <string name="spaces_color_orange">Πορτοκαλί</string>
@@ -75,28 +74,20 @@
     <string name="spaces_delete_title">Διαγραφή «%1$s»;</string>
     <string name="spaces_delete_detail">Οι λογαριασμοί του μεταφέρονται στον χώρο %1$s. Κανένα μήνυμα δεν διαγράφεται.</string>
     <string name="spaces_delete_confirm">Διαγραφή χώρου</string>
-    <string name="settings_tab_spaces">Χώροι</string>
-    <string name="settings_spaces_lede">Κρατήστε χωριστά τη δουλειά και την προσωπική ζωή: ένας χώρος ομαδοποιεί τους λογαριασμούς σας και τα Γραμματοκιβώτια δείχνουν έναν κάθε φορά.</string>
-    <string name="settings_spaces_point_inbox">Δικά του εισερχόμενα</string>
-    <string name="settings_spaces_point_inbox_detail">Τα Γραμματοκιβώτια, τα «Όλα τα εισερχόμενα», η αναζήτηση και το μενού «Από» δείχνουν μόνο τους λογαριασμούς του χώρου.</string>
-    <string name="settings_spaces_point_switch">Αλλαγή σε μια στιγμή</string>
-    <string name="settings_spaces_point_switch_detail">Στο κάτω μέρος της οθόνης ή με σάρωση στο πλάι στα Γραμματοκιβώτια.</string>
-    <string name="settings_spaces_point_mute">Ησυχία σε σίγαση</string>
-    <string name="settings_spaces_point_mute_detail">Ένας χώρος σε σίγαση δεν στέλνει ειδοποιήσεις και δεν δείχνει σήμα, μόνο μια γκρι κουκκίδα.</string>
-    <string name="settings_spaces_new_note">Επιλέξτε τους λογαριασμούς του όταν τον δημιουργείτε. Οι υπόλοιποι μένουν όπως είναι.</string>
-    <string name="settings_spaces_intro">Κάθε χώρος έχει τα δικά του εισερχόμενα, αναζήτηση και μενού «Από». Αλλάξτε από το κάτω μέρος της οθόνης· πατήστε παρατεταμένα έναν χώρο για το μενού του.</string>
-    <string name="settings_spaces_reorder_intro">Σύρετε έναν χώρο για να αλλάξετε τη θέση του στον επιλογέα.</string>
     <string name="settings_spaces_no_accounts">Κανένας λογαριασμός</string>
     <plurals name="settings_spaces_count">
         <item quantity="one">%1$d λογαριασμός</item>
         <item quantity="other">%1$d λογαριασμοί</item>
     </plurals>
     <string name="settings_spaces_muted">Σε σίγαση</string>
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
     <string name="settings_account_space_header">ΧΩΡΟΣ</string>
     <string name="settings_account_space">Χώρος</string>
     <string name="settings_account_space_detail">Τα μηνύματα του λογαριασμού εμφανίζονται μόνο όσο αυτός ο χώρος είναι ανοιχτός.</string>
     <string name="spaces_menu_badge_hide">Απόκρυψη από το σήμα</string>
     <string name="spaces_menu_badge_show">Εμφάνιση στο σήμα</string>
     <string name="settings_spaces_off_badge">Εκτός σήματος</string>
+    <string name="spaces_button_side">Κουμπί χώρων</string>
+    <string name="spaces_button_left">Αριστερά</string>
+    <string name="spaces_button_right">Δεξιά</string>
+    <string name="moved_to_space">Μετακινήθηκε στο «%s».</string>
 </resources>

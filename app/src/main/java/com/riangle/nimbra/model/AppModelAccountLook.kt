@@ -75,7 +75,7 @@ fun AppModel.pickAccountColor(id: String, color: String?) {
 
 /**
  * The colour (`#rrggbb`) at the left of an account's rows in a list of several accounts
- * (Settings › Appearance › Account colors), as the Mac's `stripe_hex` gives it ([accountStripes]).
+ * (Settings › Lists and swipes › Account colors), as the Mac's `stripe_hex` gives it ([accountStripes]).
  * Null with one account, which has no rows to tell apart, and for an account no longer there.
  */
 fun AppModel.accountStripe(id: String): String? = accountStripes(_state.value.allAccounts)[id]

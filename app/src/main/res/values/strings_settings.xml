@@ -7,15 +7,12 @@
     <string name="setting_on">On</string>
     <string name="setting_off">Off</string>
     <string name="check_for_mail_footnote">Nimbra checks this often while it’s open. When it’s closed, Android decides when to check.</string>
-    <string name="composing_header">COMPOSING</string>
     <string name="send_new_messages_from">Send new messages from</string>
     <string name="undo_send">Undo send</string>
     <string name="quote_in_replies">Quote in replies</string>
     <string name="done_after_answer">Done after reply or forward</string>
     <string name="send_from_footnote">Used on All inboxes and for links from other apps. On a single account, its own address is used.</string>
-    <string name="app_header">APP</string>
     <string name="privacy_and_security">Privacy &amp; Security</string>
-    <string name="about">About</string>
     <string name="settings_footnote">Mail and sign-ins stay on this phone, encrypted.</string>
 
     <!-- Choices. -->
@@ -152,7 +149,6 @@
     <string name="account_colors">Account colors</string>
     <string name="profile_pictures">Profile Pictures</string>
     <string name="text_size_footnote">Text size is for the text of emails.</string>
-    <string name="reading_header">READING</string>
     <string name="show_original_formatting">Show original formatting</string>
     <string name="darken_emails">Darken emails in dark theme</string>
     <string name="load_remote_images">Load remote images</string>
@@ -212,7 +208,7 @@
     <string name="fact_only_needs">Only what it needs</string>
     <string name="fact_only_needs_detail">Nimbra asks to read, organize and send. Deleting forever asks once.</string>
     <string name="fact_shown_safely">Mail is shown safely</string>
-    <string name="fact_shown_safely_detail">Scripts never run and web links open outside Nimbra. Remote images, which can tell senders you opened their mail, are your choice in Settings › Appearance.</string>
+    <string name="fact_shown_safely_detail">Scripts never run and web links open outside Nimbra. Remote images, which can tell senders you opened their mail, are your choice in Settings › Reading.</string>
 
     <!-- 08 · Settings · About. -->
     <string name="version_and_engine">Version %1$s · Engine %2$s</string>
@@ -233,8 +229,7 @@
     <string name="swipe_choice_read">Read</string>
     <string name="swipe_choice_star">Star</string>
 
-    <!-- Appearance › Inbox type -->
-    <string name="inbox_type">Inbox type</string>
+    <!-- Lists and swipes › Starred first -->
     <string name="inbox_type_default">Default</string>
     <string name="inbox_type_starred_first">Starred first</string>
     <!-- Settings › Notifications › Notification sound (iOS: NotificationSoundOption). -->
@@ -252,7 +247,7 @@
     <string name="account_last_on">At least one account stays on</string>
     <string name="account_still_sending">A message from this account is still being sent. Turn it off again in a moment.</string>
     <!-- %1$s: the account's address -->
-    <string name="account_turned_off">Turned off %1$s. Turn it on again in Settings › Accounts.</string>
+    <string name="account_turned_off">Turned off %1$s. Turn it on again in Settings › Accounts and Spaces.</string>
     <string name="always_bcc">Always Bcc</string>
     <plurals name="address_count">
         <item quantity="one">%d address</item>
@@ -317,4 +312,40 @@
     <string name="show_attachments">Show attachments</string>
     <string name="attachments_below">Below message</string>
     <string name="attachments_above">Above message</string>
+    <string name="settings_accounts_and_spaces">Accounts and Spaces</string>
+    <string name="settings_account">Account</string>
+    <plurals name="settings_spaces_total">
+        <item quantity="one">%d Space</item>
+        <item quantity="other">%d Spaces</item>
+    </plurals>
+    <string name="settings_signed_out">Signed out</string>
+    <string name="settings_sign_in_again">Sign in again</string>
+    <string name="settings_lists">Lists and swipes</string>
+    <string name="settings_reading">Reading</string>
+    <string name="settings_composing">Composing</string>
+    <string name="settings_sorting">Filters and blocking</string>
+    <string name="settings_backup_and_about">Backup and About</string>
+    <string name="settings_undo_value">Undo: %s</string>
+    <string name="settings_split">Split into Spaces</string>
+    <string name="settings_split_detail">One inbox for each group of accounts</string>
+    <string name="settings_space_empty">No accounts. Drag one here.</string>
+    <string name="settings_spaces_reorder_hint">Drag a Space to change its place in the switcher, or drag an account into another Space to move it there.</string>
+    <string name="settings_space_bring">Move an account here</string>
+    <string name="settings_space_muted_note">A muted Space sends no notifications and shows no badge, only a grey dot.</string>
+    <string name="swipe_preview_hint">Tap an action to change it. Swipe an email to try it.</string>
+    <string name="swipe_preview_done">Done: the email leaves your inbox.</string>
+    <string name="swipe_preview_snooze">Snooze: you choose when the email comes back.</string>
+    <string name="swipe_preview_trash">Trash: the email moves to Trash.</string>
+    <string name="swipe_preview_read">Read: the email is marked as read, or as unread if it already was.</string>
+    <string name="swipe_preview_star">Star: the email is starred, or no longer is.</string>
+    <string name="swipe_preview_subject_1">Kitchen quote</string>
+    <string name="swipe_preview_subject_2">Thursday’s meeting</string>
+    <string name="swipe_preview_text_1">Here is the quote with your changes.</string>
+    <string name="swipe_preview_text_2">Could we meet an hour later?</string>
+    <string name="swipe_left_none_note">With no action, swiping left does nothing.</string>
+    <string name="swipe_left_same_note">Both places have the same action, so one button shows.</string>
+    <string name="discard_changes_title">Discard your changes?</string>
+    <string name="discard_changes">Discard</string>
+    <string name="signature_not_saved">The signature has not been saved.</string>
+    <string name="settings_notifications_header">NOTIFICATIONS</string>
 </resources>

@@ -11,7 +11,7 @@
     <string name="backup_imported">U importua nga “%1$s”.</string>
     <string name="backup_imported_add_one">U importua nga “%1$s”. Shtoni %2$s, pastaj importoni përsëri për të rikthyer nënshkrimet e saj.</string>
     <string name="backup_imported_add_many">U importua nga “%1$s”. Shtoni %2$s, pastaj importoni përsëri për të rikthyer nënshkrimet e tyre.</string>
-    <string name="backup_sign_in_to">Hyni në %1$s te Preferencat › Llogaritë.</string>
+    <string name="backup_sign_in_to">Hyni në %1$s te Preferencat › Llogaritë dhe hapësirat.</string>
     <string name="backup_review_title">Të zëvendësohen preferencat tuaja?</string>
     <string name="backup_review_summary">Preferencat tuaja bëhen ato në “%1$s”.</string>
     <string name="backup_review_summary_accounts">Preferencat tuaja bëhen ato në “%1$s”, po ashtu nënshkrimet, adresat dhe ngjyrat e etiketave të %2$s.</string>

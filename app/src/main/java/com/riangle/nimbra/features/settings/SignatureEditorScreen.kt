@@ -1,5 +1,6 @@
 package com.riangle.nimbra.features.settings
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,6 +25,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,6 +44,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
@@ -57,6 +60,7 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.SegmentedControl
 import com.riangle.nimbra.design.SheetLeading
 import com.riangle.nimbra.design.ToggleRow
+import com.riangle.nimbra.design.color
 import com.riangle.nimbra.design.glass
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.features.compose.ComposeEditor
@@ -69,6 +73,7 @@ import com.riangle.nimbra.model.SignatureHTML
 import com.riangle.nimbra.model.SignatureParts
 import com.riangle.nimbra.model.SignaturePicture
 import com.riangle.nimbra.model.SignaturePictures
+import com.riangle.nimbra.model.Words
 import com.riangle.nimbra.model.deleteSignature
 import com.riangle.nimbra.model.displayName
 import com.riangle.nimbra.model.functions
@@ -98,8 +103,8 @@ private const val NAME_LIMIT = 60
 
 /**
  * 08 · Settings · Signature (iOS: SignatureEditorView): its name, whether it is the account's
- * default, and its content as formatted text, as HTML, or previewed. Kept with Save; Back leaves
- * it as it was. A new signature ([signatureId] null) is added when it is kept.
+ * default, and its content as formatted text, as HTML, or previewed. Kept with Save; leaving
+ * by any other way (back, the arrow, the sheet dragged down) asks first when something changed. A new signature ([signatureId] null) is added when it is kept.
  *
  * Text is the composer's editor page (`ComposeEditor`, with its locked-down web view), so it
  * writes the same HTML a message does; HTML that page cannot keep (images, tables, lists) is
@@ -107,7 +112,7 @@ private const val NAME_LIMIT = 60
  * text, in a card under the editor ([SignaturePictureCard]).
  */
 @Composable
-fun SignatureEditorScreen(model: AppModel, state: AppState, accountId: String, signatureId: String?, isStart: Boolean, onBack: () -> Unit) {
+fun SignatureEditorScreen(model: AppModel, state: AppState, accountId: String, signatureId: String?, isStart: Boolean, guard: SheetGuard, closeSheet: () -> Unit, onBack: () -> Unit) {
     val colors = NimbraTheme.colors
     val scope = rememberCoroutineScope()
     val editor = remember { ComposeEditorModel() }
@@ -132,6 +137,10 @@ fun SignatureEditorScreen(model: AppModel, state: AppState, accountId: String, s
     var isSaving by remember { mutableStateOf(false) }
     var asksForLink by remember { mutableStateOf(false) }
     var typedLink by remember { mutableStateOf("") }
+    /** What there was to start with, once read. */
+    var original by rememberSaveable { mutableStateOf<List<String>?>(null) }
+    /** Asked before the changes are lost: what leaves once they may be. */
+    var leaving by remember { mutableStateOf<(() -> Unit)?>(null) }
     var confirmsDelete by remember { mutableStateOf(false) }
 
     fun showParts(parts: SignatureParts) {
@@ -177,6 +186,17 @@ fun SignatureEditorScreen(model: AppModel, state: AppState, accountId: String, s
         return picture?.let { SignaturePictures.html(written, it, model.functions) } ?: written
     }
 
+    val now = listOf(name, isDefault.toString(), currentHtml())
+    // Its picture is being read again: what is written is not known for a moment.
+    val isKnown = mode != SignatureEditorMode.Text || isRead
+    LaunchedEffect(isKnown, isLoaded) { if (isLoaded && isKnown && original == null) original = now }
+    val isChanged = original != null && isKnown && !isSaving && now != original
+    BackHandler(isChanged) { leaving = onBack }
+    DisposableEffect(isChanged) {
+        if (isChanged) guard.asks = { leaving = closeSheet }
+        onDispose { guard.asks = null }
+    }
+
     fun switchMode(to: SignatureEditorMode) {
         if (to == mode) return
         source = currentHtml()
@@ -190,13 +210,16 @@ fun SignatureEditorScreen(model: AppModel, state: AppState, accountId: String, s
         scope.launch {
             val kept = model.saveSignature(signatureId, accountId, name.trim(), currentHtml().trim(), isDefault)
             isSaving = false
-            if (kept != null) onBack()
+            if (kept != null) {
+                original = null
+                onBack()
+            }
         }
     }
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
-            EditorNavBar(stringResource(R.string.signature), isStart, onBack, save, enabled = !isSaving)
+            EditorNavBar(stringResource(R.string.signature), isStart, { if (isChanged) leaving = onBack else onBack() }, save, enabled = !isSaving)
             Column(
                 Modifier
                     .weight(1f)
@@ -322,6 +345,14 @@ fun SignatureEditorScreen(model: AppModel, state: AppState, accountId: String, s
             placeholder = stringResource(R.string.paste_or_type_a_link),
         )
     }
+    leaving?.let { leave ->
+        DiscardDialog(cancel = { leaving = null }) {
+            leaving = null
+            original = null
+            guard.asks = null
+            leave()
+        }
+    }
     if (confirmsDelete && signature != null) DeleteDialog(signature, { confirmsDelete = false }) {
         confirmsDelete = false
         scope.launch { if (model.deleteSignature(signature)) onBack() }
@@ -385,6 +416,24 @@ private fun SignatureFormattingBar(editor: ComposeEditorModel, addLink: () -> Un
         }
         Tool(NimbraIcon.Link, stringResource(R.string.link), isOn = false, onClick = addLink)
     }
+}
+
+/** Discard your changes?, before a signature that changed is left. */
+@Composable
+private fun DiscardDialog(cancel: () -> Unit, discard: () -> Unit) {
+    val colors = NimbraTheme.colors
+    AlertDialog(
+        onDismissRequest = cancel,
+        confirmButton = {
+            TextButton(discard) { Text(stringResource(R.string.discard_changes), style = NimbraTextStyle.BodyMedium.style, color = colors.accentRose) }
+        },
+        dismissButton = {
+            TextButton(cancel) { Text(stringResource(R.string.cancel), style = NimbraTextStyle.BodyMedium.style, color = colors.accent) }
+        },
+        title = { Text(stringResource(R.string.discard_changes_title), style = NimbraTextStyle.Headline.style, color = colors.textPrimary) },
+        text = { Text(stringResource(R.string.signature_not_saved), style = NimbraTextStyle.Subhead.style, color = colors.textSecondary) },
+        containerColor = colors.surfaceRaised,
+    )
 }
 
 /** Delete "Work"?: what stays as it is, confirmed first. */

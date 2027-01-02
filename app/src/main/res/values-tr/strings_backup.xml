@@ -11,7 +11,7 @@
     <string name="backup_imported">“%1$s” dosyasından içe aktarıldı.</string>
     <string name="backup_imported_add_one">“%1$s” dosyasından içe aktarıldı. İmzalarını geri getirmek için %2$s hesabını ekleyin, sonra yeniden içe aktarın.</string>
     <string name="backup_imported_add_many">“%1$s” dosyasından içe aktarıldı. İmzalarını geri getirmek için şu hesapları ekleyin, sonra yeniden içe aktarın: %2$s.</string>
-    <string name="backup_sign_in_to">Ayarlar › Hesaplar’da şu hesaplarda oturum açın: %1$s.</string>
+    <string name="backup_sign_in_to">Ayarlar › Hesaplar ve alanlar’da şu hesaplarda oturum açın: %1$s.</string>
     <string name="backup_review_title">Ayarlarınız değiştirilsin mi?</string>
     <string name="backup_review_summary">Tercihleriniz “%1$s” dosyasındakiler olur.</string>
     <string name="backup_review_summary_accounts">Tercihleriniz “%1$s” dosyasındakiler olur; şu hesapların imzaları, adresleri ve etiket renkleri de öyle: %2$s.</string>

@@ -9,9 +9,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,6 +22,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
@@ -30,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.BuildConfig
 import com.riangle.nimbra.R
 import com.riangle.nimbra.design.GroupCard
+import com.riangle.nimbra.design.GroupFootnote
 import com.riangle.nimbra.design.ListRow
 import com.riangle.nimbra.design.ListRowChevron
 import com.riangle.nimbra.design.ListRowValue
@@ -37,12 +41,15 @@ import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.SheetLeading
+import com.riangle.nimbra.design.color
 import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.coreVersion
+import java.io.File
 
-/** 08 · Settings · About (iOS: AboutView): the app and engine versions, the website, privacy and terms. */
+/** 08 · Settings · Backup and About (iOS: AboutView): the app and engine versions, the website, privacy and terms, then the settings backup. */
 @Composable
-fun AboutScreen(model: AppModel, onBack: () -> Unit) {
+fun AboutScreen(model: AppModel, state: AppState, onBack: () -> Unit) {
     val colors = NimbraTheme.colors
     val context = LocalContext.current
     val engine = remember(model) { model.coreVersion() }
@@ -52,7 +59,10 @@ fun AboutScreen(model: AppModel, onBack: () -> Unit) {
         } catch (_: ActivityNotFoundException) {
         }
     }
-    SettingsScreen(stringResource(R.string.about), SheetLeading.Back, onBack) {
+    val scroll = rememberScrollState()
+    // Debug builds can start at the end, for screenshots of Backup (`--es settingsAt bottom`).
+    LaunchedEffect(scroll.maxValue) { if (SettingsPage.startsAtBottom && scroll.maxValue > 0) scroll.scrollTo(scroll.maxValue) }
+    SettingsScreen(stringResource(R.string.settings_backup_and_about), SheetLeading.Back, onBack, scroll) {
         Column(
             Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp).semantics(mergeDescendants = true) {},
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -75,6 +85,8 @@ fun AboutScreen(model: AppModel, onBack: () -> Unit) {
             LinkRow(stringResource(R.string.privacy), NimbraIcon.Lock, "https://nimbra.me/privacy", open)
             LinkRow(stringResource(R.string.terms), NimbraIcon.File, "https://nimbra.me/terms", open)
         }
+        BackupGroup(model, state)
+        GroupFootnote(stringResource(R.string.settings_footnote))
     }
 }
 

@@ -11,7 +11,7 @@
     <string name="backup_imported">已從「%1$s」輸入。</string>
     <string name="backup_imported_add_one">已從「%1$s」輸入。請加入 %2$s，然後再次輸入以取回其簽名。</string>
     <string name="backup_imported_add_many">已從「%1$s」輸入。請加入 %2$s，然後再次輸入以取回其簽名。</string>
-    <string name="backup_sign_in_to">請在「設定 › 帳號」中登入 %1$s。</string>
+    <string name="backup_sign_in_to">請在「設定 › 帳號與空間」中登入 %1$s。</string>
     <string name="backup_review_title">要取代你的設定嗎？</string>
     <string name="backup_review_summary">你的偏好設定會變成「%1$s」中的設定。</string>
     <string name="backup_review_summary_accounts">你的偏好設定會變成「%1$s」中的設定，%2$s 的簽名、地址和標籤顏色也一樣。</string>

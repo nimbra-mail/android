@@ -86,11 +86,11 @@ import kotlinx.coroutines.launch
  * longest, Create or Save off while it is blank; a new one starts blank), its icon (the
  * letter to start), its colour (a new one starts on the first colour no Space wears), and the
  * accounts to move here, each with its Space's name: every account for a new Space, those in
- * other Spaces for one being edited. [spaceId] null makes one; [switches] shows it once made.
+ * other Spaces for one being edited, [moves] checked to start. [spaceId] null makes one; [switches] shows it once made.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SpaceSheet(model: AppModel, state: AppState, spaceId: String?, switches: Boolean, onDone: () -> Unit) {
+fun SpaceSheet(model: AppModel, state: AppState, spaceId: String?, switches: Boolean, moves: List<String> = emptyList(), onDone: () -> Unit) {
     val colors = NimbraTheme.colors
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
@@ -102,7 +102,7 @@ fun SpaceSheet(model: AppModel, state: AppState, spaceId: String?, switches: Boo
     var name by rememberSaveable { mutableStateOf(editing?.name.orEmpty()) }
     var icon by rememberSaveable { mutableStateOf(editing?.icon) }
     var color by rememberSaveable { mutableStateOf(if (editing != null) editing.color else state.freeSpaceColor(palette.map { it.hex })) }
-    var moving by rememberSaveable { mutableStateOf(listOf<String>()) }
+    var moving by rememberSaveable { mutableStateOf(moves) }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
 
@@ -205,7 +205,7 @@ fun SpaceSheet(model: AppModel, state: AppState, spaceId: String?, switches: Boo
  * one. Nothing for TalkBack, which reads the choices themselves.
  */
 @Composable
-private fun SpacePreview(icon: String?, name: String, color: String?, modifier: Modifier = Modifier) {
+internal fun SpacePreview(icon: String?, name: String, color: String?, modifier: Modifier = Modifier) {
     val colors = NimbraTheme.colors
     val tint by animateColorAsState(spaceColor(color), label = "preview")
     val inset = SpacesBarMeasures.inset * 2

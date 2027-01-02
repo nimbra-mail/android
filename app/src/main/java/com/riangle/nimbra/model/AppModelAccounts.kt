@@ -54,8 +54,13 @@ internal suspend fun AppModel.reloadAccounts() {
             activeSpace = spaces.active,
             spaceAccountIds = listedIds,
             spaceDefaultAccount = spaces.defaultAccount,
-            // All inboxes needs two accounts in the Space shown.
-            showsEveryAccount = state.showsEveryAccount && (!spacesOn || listed.size > 1),
+            showsEveryAccount = when {
+                // A second account: the phone's inbox lists both until one is picked. One left:
+                // its own mailboxes and labels, as the bar has nothing left to choose from.
+                state.inboxFollowsMailboxes -> listed.size > 1 && (state.showsEveryAccount || state.spaceAccounts.size < 2)
+                // All inboxes needs two accounts in the Space shown.
+                else -> state.showsEveryAccount && (!spacesOn || listed.size > 1)
+            },
             listings = state.listings.filterKeys { (it.isEveryAccount && it !in rescoped) || it.accountId in ids },
             signedOut = state.signedOut intersect known,
             // An account that is gone takes its filters with it, and the one being written.

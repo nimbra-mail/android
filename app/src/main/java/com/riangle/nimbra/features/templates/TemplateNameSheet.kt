@@ -14,6 +14,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -45,8 +46,7 @@ import com.riangle.nimbra.core.MailTemplate
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.PrimaryButton
-import com.riangle.nimbra.design.SheetLeading
-import com.riangle.nimbra.design.SheetNavBar
+import com.riangle.nimbra.design.SheetTitle
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.Composer
@@ -155,10 +155,10 @@ private fun NameSheet(
         containerColor = colors.surfaceRaised,
         contentColor = colors.textPrimary,
         scrimColor = colors.scrim,
-        dragHandle = null,
+        dragHandle = { BottomSheetDefaults.DragHandle(color = colors.textFaint) },
     ) {
-        Column(Modifier.fillMaxWidth().imePadding().verticalScroll(rememberScrollState()).padding(top = 10.dp, bottom = 16.dp)) {
-            SheetNavBar(title, SheetLeading.Close, close)
+        Column(Modifier.fillMaxWidth().imePadding().verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
+            SheetTitle(title)
             Column(Modifier.padding(horizontal = 20.dp)) {
                 if (detail != null) {
                     Text(detail, style = NimbraTextStyle.Subhead.style, color = colors.textSecondary, modifier = Modifier.padding(bottom = 14.dp))

@@ -64,11 +64,11 @@ import com.riangle.nimbra.model.shownSender
  */
 val LocalRowsAreNarrow = staticCompositionLocalOf { false }
 
-/** Settings › Appearance › Subject on its own line: the subject over two lines of the message, else beside its start. */
+/** Settings › Lists and swipes › Subject on its own line: the subject over two lines of the message, else beside its start. */
 val LocalSubjectOwnLine = staticCompositionLocalOf { true }
 
 /**
- * Settings › Appearance › Account colors: each account's colour for its rows in a list of
+ * Settings › Lists and swipes › Account colors: each account's colour for its rows in a list of
  * several accounts, by account id; empty while the switch is off or with one account.
  */
 val LocalAccountStripes = staticCompositionLocalOf<Map<String, Color>> { emptyMap() }

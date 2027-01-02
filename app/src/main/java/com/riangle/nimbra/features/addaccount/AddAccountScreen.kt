@@ -65,7 +65,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.riangle.nimbra.R
 import com.riangle.nimbra.design.Brand
-import com.riangle.nimbra.design.GlassIconButton
 import com.riangle.nimbra.design.Icon
 import com.riangle.nimbra.design.MicrosoftLogo
 import com.riangle.nimbra.design.NimbraIcon
@@ -80,7 +79,6 @@ import com.riangle.nimbra.engine.OAuthProvider
 @Composable
 fun AddAccountScreen(
     isSigningIn: Boolean,
-    onClose: () -> Unit,
     onSignIn: (OAuthProvider) -> Unit,
     onOtherAddress: () -> Unit,
     /**
@@ -101,7 +99,6 @@ fun AddAccountScreen(
         onSignIn(provider)
     }
 
-    // The close button sits over the page, which scrolls (and its glow shows) under it.
     Box(Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val visible = maxHeight
@@ -110,7 +107,7 @@ fun AddAccountScreen(
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
                     .heightIn(min = visible)
-                    .padding(start = 20.dp, end = 20.dp, top = CLOSE_BAR + 8.dp, bottom = 32.dp),
+                    .padding(start = 20.dp, end = 20.dp, top = 48.dp, bottom = 32.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
@@ -166,9 +163,6 @@ fun AddAccountScreen(
                     }
                 }
             }
-        }
-        Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
-            GlassIconButton(NimbraIcon.X, stringResource(R.string.close), onClose)
         }
     }
 }
@@ -374,7 +368,5 @@ private fun Modifier.arrival(arrived: Boolean, order: Int): Modifier {
 
 private val WIDTH = 440.dp
 
-/** The close button's bar: the button and the room above it. */
-private val CLOSE_BAR = 52.dp
 private val TILE_SIZE = 68.dp
 private val TILE_RADIUS = 20.dp

@@ -4,24 +4,27 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import com.riangle.nimbra.design.SheetLeading
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
@@ -30,23 +33,25 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.riangle.nimbra.app.regular.ComposeSheet
+import com.riangle.nimbra.core.Account
+import com.riangle.nimbra.core.Space
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.SheetLeading
+import com.riangle.nimbra.design.color
 import com.riangle.nimbra.features.blocking.BlockedSendersScreen
 import com.riangle.nimbra.features.filters.FilterFormScreen
 import com.riangle.nimbra.features.filters.FiltersScreen
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
-import com.riangle.nimbra.model.loadFilters
+import com.riangle.nimbra.model.Appearance
 import com.riangle.nimbra.model.SampleSecurity
 import com.riangle.nimbra.model.SettingsOpening
-import com.riangle.nimbra.model.addAccountFromSettings
 import com.riangle.nimbra.model.closeSettings
+import com.riangle.nimbra.model.loadFilters
 import com.riangle.nimbra.model.loadKeyBook
-import com.riangle.nimbra.model.sendNewMessagesFrom
-import com.riangle.nimbra.model.setPreference
-import com.riangle.nimbra.model.setSwipes
 import com.riangle.nimbra.model.settingsClosed
 import com.riangle.nimbra.model.showBlocked
+import com.riangle.nimbra.model.signIn
 import com.riangle.nimbra.model.unblockAddress
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -87,14 +92,20 @@ sealed interface SettingsPage {
     /** Privacy & Security › Gatekeeper: its switch for each account. */
     @Serializable data object Gatekeeper : SettingsPage
     @Serializable data object About : SettingsPage
-    /** Settings › Spaces. */
-    @Serializable data object Spaces : SettingsPage
+    /** Every account under its Space, in order, and one Space. */
+    @Serializable data object Accounts : SettingsPage
+    @Serializable data class Space(val id: String) : SettingsPage
+    /** Lists and swipes, Reading, Composing, and Filters and blocking. */
+    @Serializable data object Lists : SettingsPage
+    @Serializable data object Reading : SettingsPage
+    @Serializable data object Composing : SettingsPage
+    @Serializable data object Sorting : SettingsPage
 
     companion object {
         /**
          * Debug builds open a page of Settings at launch, for screenshots: `--es present settings
          * --es settings account|personal|signed-out|signature|addresses|addresses-imap|address|new-address|always-bcc|mailbox-behaviors|security|security-none|security-key|import-key|import-certificate|keys|key|key-changed|notifications|filters|
-         * appearance|profile-pictures|images-from|privacy|gatekeeper|about|spaces`
+         * appearance|profile-pictures|images-from|privacy|gatekeeper|about|accounts|lists|reading|composing|sorting`
          * (`signed-out`: the account with its own servers, its password refused).
          */
         fun atLaunch(name: String?, work: String, personal: String): List<SettingsPage> = when (name) {
@@ -112,20 +123,24 @@ sealed interface SettingsPage {
             "security-key" -> listOf(Account(work), Security(work), SecurityKey(work))
             "import-key" -> listOf(Account(personal), Security(personal), ImportKey(personal))
             "import-certificate" -> listOf(Account(personal), Security(personal), ImportCertificate(personal))
-            "keys" -> listOf(Keys)
-            "key" -> listOf(Keys, Key(SampleSecurity.JONAH_KEY))
-            "key-changed" -> listOf(Keys, Key(SampleSecurity.ANA_NEW_KEY))
+            "keys" -> listOf(Privacy, Keys)
+            "key" -> listOf(Privacy, Keys, Key(SampleSecurity.JONAH_KEY))
+            "key-changed" -> listOf(Privacy, Keys, Key(SampleSecurity.ANA_NEW_KEY))
             "signed-out" -> listOf(Account(personal))
             "notifications" -> listOf(Notifications)
-            "filters" -> listOf(Filters)
-            "blocked" -> listOf(BlockedSenders)
+            "filters" -> listOf(Sorting, Filters)
+            "blocked" -> listOf(Sorting, BlockedSenders)
             "appearance" -> listOf(Appearance)
             "profile-pictures" -> listOf(Appearance, ProfilePictures)
-            "images-from" -> listOf(Appearance, ImagesFrom)
+            "images-from" -> listOf(Reading, ImagesFrom)
             "privacy" -> listOf(Privacy)
             "gatekeeper" -> listOf(Privacy, Gatekeeper)
             "about" -> listOf(About)
-            "spaces" -> listOf(Spaces)
+            "spaces", "accounts" -> listOf(Accounts)
+            "lists" -> listOf(Lists)
+            "reading" -> listOf(Reading)
+            "composing" -> listOf(Composing)
+            "sorting" -> listOf(Sorting)
             else -> emptyList()
         }
 
@@ -140,6 +155,18 @@ sealed interface SettingsPage {
     }
 }
 
+/** What a page of Settings would lose if the sheet closed: while [asks] is set it stays open, and asks first. */
+class SheetGuard {
+    var asks: (() -> Unit)? = null
+
+    /** Whether closing is held back, once asked. */
+    fun stops(): Boolean {
+        val ask = asks ?: return false
+        ask()
+        return true
+    }
+}
+
 /**
  * 08 · Settings as a full-height sheet, opened from the account menu (Inbox, Mailboxes) or the
  * tablet's sidebar: its pages are pushed inside it, with predictive back between them. On a
@@ -150,19 +177,24 @@ sealed interface SettingsPage {
 @Composable
 fun SettingsSheet(model: AppModel, state: AppState, centred: Boolean = false, width: Float = 0f, height: Float = 0f) {
     val nav = rememberNavController()
+    val guard = remember { SheetGuard() }
     // Add account from Settings opens once the sheet has gone.
     DisposableEffect(Unit) { onDispose { model.settingsClosed() } }
     if (centred) {
         ComposeSheet(width, height) {
             Box(Modifier.fillMaxSize().background(NimbraTheme.colors.surfaceRaised).padding(top = 8.dp)) {
                 // Back on the first page closes it; NavHost's own goes back a page before.
-                BackHandler { model.closeSettings() }
-                SettingsNav(model, state, nav) { model.closeSettings() }
+                BackHandler { if (!guard.stops()) model.closeSettings() }
+                SettingsNav(model, state, nav, guard) { model.closeSettings() }
             }
         }
         return
     }
-    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheet = rememberModalBottomSheetState(
+        skipPartiallyExpanded = true,
+        // Dragged down or tapped outside with something to lose: it stays, and asks.
+        confirmValueChange = { it != SheetValue.Hidden || !guard.stops() },
+    )
     val scope = rememberCoroutineScope()
     val close: () -> Unit = {
         scope.launch { sheet.hide() }.invokeOnCompletion { model.closeSettings() }
@@ -175,14 +207,14 @@ fun SettingsSheet(model: AppModel, state: AppState, centred: Boolean = false, wi
         dragHandle = null,
     ) {
         Box(Modifier.fillMaxSize().statusBarsPadding()) {
-            SettingsNav(model, state, nav, close)
+            SettingsNav(model, state, nav, guard, close)
             BottomSheetDefaults.DragHandle(Modifier.align(Alignment.TopCenter).offset(y = (-16).dp), color = NimbraTheme.colors.textFaint)
         }
     }
 }
 
 @Composable
-private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController, close: () -> Unit) {
+private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController, guard: SheetGuard, close: () -> Unit) {
     // From the composer, Addresses or a new signature on their own, with Close.
     val start: SettingsPage = remember {
         when (val opening = state.settingsOpening) {
@@ -205,24 +237,14 @@ private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController
                 model.loadKeyBook()
                 model.loadFilters()
             }
-            SettingsView(
-                state,
-                SettingsActions(
-                    close = close,
-                    open = open,
-                    addAccount = { model.addAccountFromSettings() },
-                    sendFrom = { model.sendNewMessagesFrom(it) },
-                    setPreference = { model.setPreference(it) },
-                    setSwipes = { model.setSwipes(it) },
-                ),
-            ) { BackupGroup(model, state) }
+            SettingsView(state, open, signIn = { signInAgain(model, it, open) }, close = close)
         }
         composable<SettingsPage.Account> { entry ->
             AccountSettingsScreen(model, state, entry.toRoute<SettingsPage.Account>().id, open, back)
         }
         composable<SettingsPage.Signature> { entry ->
             val page = entry.toRoute<SettingsPage.Signature>()
-            SignatureEditorScreen(model, state, page.accountId, page.id, isStart(entry), back)
+            SignatureEditorScreen(model, state, page.accountId, page.id, isStart(entry), guard, close, back)
         }
         composable<SettingsPage.Addresses> { entry ->
             AddressesScreen(model, state, entry.toRoute<SettingsPage.Addresses>().accountId, isStart(entry), open, back)
@@ -271,8 +293,13 @@ private fun SettingsNav(model: AppModel, state: AppState, nav: NavHostController
         composable<SettingsPage.ImagesFrom> { ImagesFromScreen(model, state, back) }
         composable<SettingsPage.Privacy> { PrivacySettingsScreen(model, state, open, back) }
         composable<SettingsPage.Gatekeeper> { GatekeeperSettingsScreen(model, state, back) }
-        composable<SettingsPage.About> { AboutScreen(model, back) }
-        composable<SettingsPage.Spaces> { SpacesSettingsScreen(model, state, back) }
+        composable<SettingsPage.About> { AboutScreen(model, state, back) }
+        composable<SettingsPage.Accounts> { AccountsSettingsScreen(model, state, open, back) }
+        composable<SettingsPage.Space> { entry -> SpaceSettingsScreen(model, state, entry.toRoute<SettingsPage.Space>().id, back) }
+        composable<SettingsPage.Lists> { ListSettingsScreen(model, state, back) }
+        composable<SettingsPage.Reading> { ReadingSettingsScreen(model, state, open, back) }
+        composable<SettingsPage.Composing> { ComposingSettingsScreen(model, state, back) }
+        composable<SettingsPage.Sorting> { SortingSettingsScreen(state, open, back) }
     }
     // Once the graph is set: the pages a debug launch asked for.
     LaunchedEffect(Unit) {

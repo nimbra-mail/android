@@ -45,7 +45,6 @@
         <item quantity="other">Områder, %1$s, %2$d ulæste i andre</item>
     </plurals>
     <string name="show_tabs">Vis faner</string>
-    <string name="spaces_reorder">Omarranger</string>
     <string name="spaces_color_none">Ingen farve</string>
     <string name="spaces_color_red">Rød</string>
     <string name="spaces_color_orange">Orange</string>
@@ -75,28 +74,20 @@
     <string name="spaces_delete_title">Slet “%1$s”?</string>
     <string name="spaces_delete_detail">Dets konti flyttes til %1$s. Ingen mail slettes.</string>
     <string name="spaces_delete_confirm">Slet område</string>
-    <string name="settings_tab_spaces">Områder</string>
-    <string name="settings_spaces_lede">Hold arbejde og privatliv adskilt: Et område samler dine konti, og Postkasser viser ét ad gangen.</string>
-    <string name="settings_spaces_point_inbox">Sin egen indbakke</string>
-    <string name="settings_spaces_point_inbox_detail">Postkasser, Alle indbakker, søgning og menuen Fra viser kun områdets konti.</string>
-    <string name="settings_spaces_point_switch">Skift på et øjeblik</string>
-    <string name="settings_spaces_point_switch_detail">Nederst på skærmen, eller ved at stryge til siden i Postkasser.</string>
-    <string name="settings_spaces_point_mute">Stille, når det er lydløst</string>
-    <string name="settings_spaces_point_mute_detail">Et lydløst område sender ingen notifikationer og viser intet kendetegn, kun en grå prik.</string>
-    <string name="settings_spaces_new_note">Vælg dets konti, når du opretter det. Resten bliver, hvor de er.</string>
-    <string name="settings_spaces_intro">Hvert område har sin egen indbakke, søgning og Fra-menu. Skift nederst på skærmen; tryk og hold på et område for at se dets menu.</string>
-    <string name="settings_spaces_reorder_intro">Træk et område for at ændre dets plads i områdevælgeren.</string>
     <string name="settings_spaces_no_accounts">Ingen konti</string>
     <plurals name="settings_spaces_count">
         <item quantity="one">%1$d konto</item>
         <item quantity="other">%1$d konti</item>
     </plurals>
     <string name="settings_spaces_muted">Lydløs</string>
-    <string name="settings_spaces_count_muted">%1$s · %2$s</string>
     <string name="settings_account_space_header">OMRÅDE</string>
     <string name="settings_account_space">Område</string>
     <string name="settings_account_space_detail">Kontoens mail vises kun, mens dette område er åbent.</string>
     <string name="spaces_menu_badge_hide">Skjul fra kendetegn</string>
     <string name="spaces_menu_badge_show">Vis i kendetegn</string>
     <string name="settings_spaces_off_badge">Ikke i kendetegn</string>
+    <string name="spaces_button_side">Områdeknap</string>
+    <string name="spaces_button_left">Venstre</string>
+    <string name="spaces_button_right">Højre</string>
+    <string name="moved_to_space">Flyttet til “%s”.</string>
 </resources>

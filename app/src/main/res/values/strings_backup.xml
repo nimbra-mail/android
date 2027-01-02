@@ -12,7 +12,7 @@
     <string name="backup_imported">Imported from “%1$s”.</string>
     <string name="backup_imported_add_one">Imported from “%1$s”. Add %2$s, then import again to bring back its signatures.</string>
     <string name="backup_imported_add_many">Imported from “%1$s”. Add %2$s, then import again to bring back their signatures.</string>
-    <string name="backup_sign_in_to">Sign in to %1$s in Settings › Accounts.</string>
+    <string name="backup_sign_in_to">Sign in to %1$s in Settings › Accounts and Spaces.</string>
     <string name="backup_review_title">Replace your settings?</string>
     <string name="backup_review_summary">Your preferences become the ones in “%1$s”.</string>
     <string name="backup_review_summary_accounts">Your preferences become the ones in “%1$s”, and so do the signatures, addresses and label colors of %2$s.</string>
