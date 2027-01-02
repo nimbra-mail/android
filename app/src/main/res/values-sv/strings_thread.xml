@@ -143,4 +143,9 @@
         <item quantity="one">Visa %d bilaga till</item>
         <item quantity="other">Visa %d bilagor till</item>
     </plurals>
+    <string name="reply_all_count">Svara alla (%d)</string>
+    <string name="reply_options">Svara, alternativ</string>
+    <string name="call_number">Ring %s</string>
+    <string name="message_number">Skicka meddelande till %s</string>
+    <string name="copy_number">Kopiera nummer</string>
 </resources>

@@ -51,7 +51,8 @@ suspend fun AppModel.emptyBin(key: ListingKey): EmptyBinOutcome {
     val emptying = _state.value.binAccounts(key)
     // Shown: out of the list now, as nothing in it stays.
     updateListing(key) { listing -> listing.copy(threads = listing.threads.filter { (it.accountId ?: key.accountId) !in emptying }) }
-    show(Toast(Toast.What.EmptyingBin(spam), durationMs = null))
+    val running = Toast(Toast.What.EmptyingBin(spam), durationMs = null)
+    show(running)
     var deleted = 0
     var outcome: EmptyBinOutcome? = null
     for (account in emptying) {
@@ -74,7 +75,7 @@ suspend fun AppModel.emptyBin(key: ListingKey): EmptyBinOutcome {
     when (outcome) {
         null -> show(Toast(if (deleted == 0) Toast.What.BinAlreadyEmpty(spam) else Toast.What.BinEmptied(deleted, spam), durationMs = Toast.TELLING_MS))
         EmptyBinOutcome.Failed -> show(Toast(Toast.What.BinNotEmptied(spam), durationMs = Toast.TELLING_MS))
-        is EmptyBinOutcome.NeedsFullAccess -> dismissToast()
+        is EmptyBinOutcome.NeedsFullAccess -> if (_state.value.toast?.id == running.id) dismissToast()
         is EmptyBinOutcome.Emptied -> Unit
     }
     return outcome ?: EmptyBinOutcome.Emptied(deleted)

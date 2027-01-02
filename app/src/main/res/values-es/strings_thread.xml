@@ -152,4 +152,9 @@
         <item quantity="one">Mostrar %d adjunto más</item>
         <item quantity="other">Mostrar %d adjuntos más</item>
     </plurals>
+    <string name="reply_all_count">Responder a todos (%d)</string>
+    <string name="reply_options">Responder, opciones</string>
+    <string name="call_number">Llamar al %s</string>
+    <string name="message_number">Enviar mensaje al %s</string>
+    <string name="copy_number">Copiar número</string>
 </resources>

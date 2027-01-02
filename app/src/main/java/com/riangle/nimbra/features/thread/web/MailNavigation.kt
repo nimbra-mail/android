@@ -1,13 +1,14 @@
 package com.riangle.nimbra.features.thread.web
 
+import com.riangle.nimbra.features.thread.PhoneLink
 import com.riangle.nimbra.model.isNimbraLink
 import java.net.IDN
 import java.net.URL
 
 /**
  * Where the mail view may go: nowhere. Only the document Nimbra hands it loads (the view
- * never asks about that one); a link the person tapped to the web or to mail is handed to the
- * app (which shows the address first), and one to an email in Nimbra opens it; everything else the mail starts by itself (a meta
+ * never asks about that one); a link the person tapped to the web, to mail or to a phone number is
+ * handed to the app (which shows the address or the number first), and one to an email in Nimbra opens it; everything else the mail starts by itself (a meta
  * refresh needs no script, a frame, a form) is cancelled. As the Mac's `webview.rs` and the
  * iOS app's MailNavigation.
  */
@@ -19,9 +20,15 @@ sealed interface MailNavigation {
     companion object {
         /** [tapped]: the person tapped a link (the request has a gesture). */
         fun decide(url: String?, tapped: Boolean): MailNavigation =
-            if (url != null && tapped && (leavesApp(url) || isNimbraLink(url))) Open(url) else Cancel
+            if (url != null && tapped && opensWhenTapped(url)) Open(url) else Cancel
 
-        /** Only web and mail links may leave the app. */
+        /**
+         * The links a person may tap in mail: to the web, to mail, to a phone number (a plain
+         * one only, [PhoneLink]), or to another email of theirs (`nimbra:`), which never leaves the app.
+         */
+        fun opensWhenTapped(url: String): Boolean = leavesApp(url) || isNimbraLink(url) || PhoneLink.of(url) != null
+
+        /** Only web and mail links open as they are; a phone's is made again from its number. */
         fun leavesApp(url: String): Boolean = when (scheme(url)) {
             "http", "https" -> host(url).isNotEmpty()
             "mailto" -> true

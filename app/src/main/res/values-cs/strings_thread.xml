@@ -163,4 +163,9 @@
         <item quantity="many">Zobrazit %d další přílohy</item>
         <item quantity="other">Zobrazit %d dalších příloh</item>
     </plurals>
+    <string name="reply_all_count">Odpovědět všem (%d)</string>
+    <string name="reply_options">Odpovědět, možnosti</string>
+    <string name="call_number">Zavolat %s</string>
+    <string name="message_number">Napsat zprávu na %s</string>
+    <string name="copy_number">Kopírovat číslo</string>
 </resources>

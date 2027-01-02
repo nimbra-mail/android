@@ -127,4 +127,6 @@
     <string name="held_send_title">Ett schemalagt meddelande skickades inte</string>
     <string name="held_send_body">Öppna Nimbra för att se varför.</string>
     <string name="held_send_unreadable">Nimbra kan inte läsa utkastet på den här telefonen.</string>
+    <string name="typed_is_not_an_email_address">”%s” är ingen e-postadress.</string>
+    <string name="unsent_message_kept">Ditt osända meddelande finns kvar.</string>
 </resources>

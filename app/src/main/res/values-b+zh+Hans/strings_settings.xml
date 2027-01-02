@@ -272,4 +272,8 @@
     <string name="show_attachments">附件显示位置</string>
     <string name="attachments_below">邮件下方</string>
     <string name="attachments_above">邮件上方</string>
+    <string name="after_handling">处理邮件后</string>
+    <string name="after_handling_list">返回列表</string>
+    <string name="after_handling_next">打开下一封</string>
+    <string name="after_handling_footnote">在“完成”、“延后”、“移到废纸篓”或“报告垃圾邮件”之后。</string>
 </resources>

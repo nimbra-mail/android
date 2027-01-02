@@ -60,6 +60,7 @@ class PhoneSettingsBackupTest {
         setInboxType(InboxType.StarredFirst)
         setZeroLook(ZeroLook.Classic)
         setAccountColors(true)
+        setAfterHandling(AfterHandling.Next)
         setUsageCounts(false)
         setSystemContactsOn(true)
         setNotificationButton(NotificationButton.Done, false)
@@ -88,7 +89,7 @@ class PhoneSettingsBackupTest {
             Json.parseToJsonElement(
                 """{"appearance":"Dark","themeColors":"nord","inboxType":"starred-first","inboxZero":"classic","accountColors":true,
                 "swipes":{"right":"star","left":"read","leftFull":"none"},"contacts":true,"usageCounts":false,
-                "notificationButtons":["read","trash"],"notificationSound":"chord"}""",
+                "notificationButtons":["read","trash"],"notificationSound":"chord","afterHandling":"next"}""",
             ),
             app["android"],
         )
@@ -111,6 +112,8 @@ class PhoneSettingsBackupTest {
         assertEquals(InboxType.StarredFirst, state.inboxType)
         assertEquals(ZeroLook.Classic, state.zeroLook)
         assertTrue(state.accountColors)
+        assertEquals(AfterHandling.Next, state.afterHandling)
+        assertEquals(AfterHandling.Next, to.settings.afterHandling)
         assertFalse(state.settings.usageCounts)
         assertFalse(to.settings.usageCounts)
         assertEquals(listOf(NotificationButton.MarkRead, NotificationButton.Trash), state.notifications.buttons)
@@ -138,7 +141,7 @@ class PhoneSettingsBackupTest {
             backupWith(
                 """{"appearance":"Purple","themeColors":7,"inboxType":null,"inboxZero":["classic"],"accountColors":"false",
                 "swipes":{"right":"fling","left":true},"contacts":0,"usageCounts":"yes",
-                "notificationButtons":["done","explode"],"notificationSound":"siren","notifies":{"ana@example.org":"on","nobody@example.com":true}}""",
+                "notificationButtons":["done","explode"],"notificationSound":"siren","afterHandling":"explode","notifies":{"ana@example.org":"on","nobody@example.com":true}}""",
             ),
         )
         assertEquals(before, to.model.phoneSettings())
@@ -187,7 +190,7 @@ class PhoneSettingsBackupTest {
         val settings = PhoneSettings(
             Appearance.Light, ThemeColors.Meridian, Swipes(SwipeChoice.Trash, SwipeChoice.Done, SwipeChoice.Snooze), InboxType.StarredFirst,
             ZeroLook.Classic, accountColors = true, contacts = true, usageCounts = false,
-            notificationButtons = listOf(NotificationButton.Trash),
+            notificationButtons = listOf(NotificationButton.Trash), afterHandling = AfterHandling.Next,
         )
         val defaults = PhoneSettings(
             Appearance.System, ThemeColors.Nimbra, Swipes.standard, InboxType.Standard, ZeroLook.SunAndMoon,

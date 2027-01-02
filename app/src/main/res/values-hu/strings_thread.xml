@@ -143,4 +143,9 @@
         <item quantity="one">%d további melléklet megjelenítése</item>
         <item quantity="other">%d további melléklet megjelenítése</item>
     </plurals>
+    <string name="reply_all_count">Válasz mindenkinek (%d)</string>
+    <string name="reply_options">Válasz, lehetőségek</string>
+    <string name="call_number">%s hívása</string>
+    <string name="message_number">Üzenet küldése: %s</string>
+    <string name="copy_number">Szám másolása</string>
 </resources>

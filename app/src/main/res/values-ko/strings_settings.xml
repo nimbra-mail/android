@@ -272,4 +272,8 @@
     <string name="show_attachments">첨부파일 표시 위치</string>
     <string name="attachments_below">메시지 아래</string>
     <string name="attachments_above">메시지 위</string>
+    <string name="after_handling">이메일 처리 후</string>
+    <string name="after_handling_list">목록으로 돌아가기</string>
+    <string name="after_handling_next">다음 이메일 열기</string>
+    <string name="after_handling_footnote">‘완료’, ‘다시 알림’, ‘휴지통으로 이동’ 또는 ‘스팸 신고’ 후에 적용됩니다.</string>
 </resources>

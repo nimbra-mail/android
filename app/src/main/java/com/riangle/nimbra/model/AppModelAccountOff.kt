@@ -82,6 +82,7 @@ private suspend fun AppModel.putAwayComposers(id: String): Boolean {
             // Nothing waits between this look and its closing, so nothing typed falls between.
             draftSaves.remove(open.id)?.cancel()
             open.isClosed = true
+            forgetIfSaved(open)
             _state.update { it.copy(composer = null) }
             return true
         }

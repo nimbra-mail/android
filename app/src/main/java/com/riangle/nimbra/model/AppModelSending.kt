@@ -107,7 +107,7 @@ suspend fun AppModel.undoSend(id: Long): Boolean {
     val undone = engine(item.accountId) { send.undo() } ?: false
     if (!undone || _state.value.outbox.none { it.id == id }) return false
     _state.update { state -> state.copy(outbox = state.outbox.filter { it.id != id }) }
-    dismissToast()
+    if (_state.value.toast?.undoSend == id) dismissToast() else dropHeldSendToast(id)
     item.composer.isSending = false
     presentAgain(item.composer)
     return true
@@ -123,6 +123,7 @@ private suspend fun AppModel.deliver(id: Long) {
             toast = state.toast?.let { toast -> if (toast.undoSend == id) toast.copy(undoSend = null) else toast },
         )
     }
+    dropHeldSendToast(id)
     val send = item.send
     val outcome = engine(item.accountId) { send.deliver() } ?: SendOutcome.WaitingForConnection
     _state.update { state -> state.copy(outbox = state.outbox.filter { it.id != id }) }

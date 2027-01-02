@@ -46,7 +46,7 @@ Nimbra for Android is early, and matches [Nimbra for iOS](https://github.com/nim
 - **Threads that read well.** Earlier messages folded into one line each, the latest in full with its attachments, and HTML mail in a locked-down view with remote images only when you allow them.
 - **Gatekeeper.** The first mail from someone you don't know waits out of your inbox, without a notification, until you accept or block them, with Undo; turn it on for each account in Settings.
 - **Group mail by sender.** Turned on in Settings › Appearance, the conversations with one person or service share one row, to read, move or put away together.
-- **One tap for the usual.** Done, Snooze, Trash, Reply and Forward float at the bottom of every thread; swipe a row for Done, Snooze or Trash, or touch and hold it for the rest.
+- **One tap for the usual.** Done, Snooze, Trash, Reply and More float at the bottom of every thread, and arrows at the top go to the next one. When several people got the email, Reply asks whether to answer one or all. Swipe a row for Done, Snooze or Trash, or touch and hold it for the rest.
 - **Snooze and reminders.** Later today, tomorrow, this weekend or next week, or any date and time; **Only if nobody replies** makes it a reminder, and it comes back on time.
 - **Writing.** From any account or address, recipients as chips with suggestions, the signature under what you write, a formatting bar, attachments, Undo after Send, and Send later, with a Scheduled list of what is waiting.
 - **Templates.** Keep the messages you write often, pictures too, and add one from the composer's bar or start a new message from it in Mailboxes. Every account uses the same ones, and a settings backup carries them.

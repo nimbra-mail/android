@@ -322,7 +322,7 @@ internal fun listSubtitle(state: AppState, key: ListingKey): String? = when {
 }
 
 /** Inboxes by today and earlier, Snoozed and Reminders by when they come back, the rest by how long ago. */
-private fun groups(state: AppState, key: ListingKey, threads: List<ThreadRow>): List<ThreadGroup> {
+internal fun groups(state: AppState, key: ListingKey, threads: List<ThreadRow>): List<ThreadGroup> {
     fun woken(row: ThreadRow) = state.wakeTime(ThreadKey(row.accountId ?: key.accountId, row.id)) ?: row.timestampMs
     return when {
         key.mailbox == Mailbox.Snoozed || key.mailbox == Mailbox.Reminders ->

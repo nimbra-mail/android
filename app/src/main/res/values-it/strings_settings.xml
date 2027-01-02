@@ -275,4 +275,8 @@
     <string name="show_attachments">Mostra allegati</string>
     <string name="attachments_below">Sotto il messaggio</string>
     <string name="attachments_above">Sopra il messaggio</string>
+    <string name="after_handling">Dopo aver gestito un’email</string>
+    <string name="after_handling_list">Torna all’elenco</string>
+    <string name="after_handling_next">Apri la successiva</string>
+    <string name="after_handling_footnote">Dopo «Fatto», «Posticipa», «Sposta nel cestino» o «Segnala come spam».</string>
 </resources>

@@ -276,4 +276,8 @@
     <string name="show_attachments">Afișează atașamentele</string>
     <string name="attachments_below">Sub mesaj</string>
     <string name="attachments_above">Deasupra mesajului</string>
+    <string name="after_handling">După gestionarea unui e-mail</string>
+    <string name="after_handling_list">Înapoi la listă</string>
+    <string name="after_handling_next">Deschide următorul</string>
+    <string name="after_handling_footnote">După „Finalizat”, „Amână”, „Mută la coș” sau „Raportează ca spam”.</string>
 </resources>

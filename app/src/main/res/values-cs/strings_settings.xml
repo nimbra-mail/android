@@ -278,4 +278,8 @@
     <string name="show_attachments">Zobrazit přílohy</string>
     <string name="attachments_below">Pod zprávou</string>
     <string name="attachments_above">Nad zprávou</string>
+    <string name="after_handling">Po vyřízení e-mailu</string>
+    <string name="after_handling_list">Zpět na seznam</string>
+    <string name="after_handling_next">Otevřít další</string>
+    <string name="after_handling_footnote">Po akci „Hotovo“, „Odložit“, „Přesunout do koše“ nebo „Nahlásit spam“.</string>
 </resources>

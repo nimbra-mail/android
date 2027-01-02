@@ -275,4 +275,8 @@
     <string name="show_attachments">Mostrar adjuntos</string>
     <string name="attachments_below">Debajo del mensaje</string>
     <string name="attachments_above">Encima del mensaje</string>
+    <string name="after_handling">Después de gestionar un correo</string>
+    <string name="after_handling_list">Volver a la lista</string>
+    <string name="after_handling_next">Abrir el siguiente</string>
+    <string name="after_handling_footnote">Después de «Hecho», «Posponer», «Mover a la papelera» o «Marcar como spam».</string>
 </resources>

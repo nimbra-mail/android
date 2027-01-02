@@ -2,6 +2,7 @@ package com.riangle.nimbra.model
 
 import com.riangle.nimbra.core.LinkedMessage
 import com.riangle.nimbra.engine.MailError
+import java.net.URLEncoder
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -12,6 +13,53 @@ import kotlinx.coroutines.launch
 
 /** Whether an address is one of Nimbra's own links, read by this version or not. */
 fun isNimbraLink(url: String): Boolean = url.trim().substringBefore(':', "").equals("nimbra", ignoreCase = true)
+
+/**
+ * Opens a `mailto:` link another app handed over. One that started the app waits for its
+ * accounts to be listed; Settings, which would keep the new message from showing, closes.
+ */
+fun AppModel.openMailtoFromOutside(link: String) {
+    openingLink?.cancel()
+    openingLink = work.launch {
+        state.first { it.phase != Phase.Starting }
+        if (openMailto(link)) closeSettings()
+    }
+}
+
+/**
+ * [link] with what an app gave beside it: many put the addresses, the subject and the text in
+ * the intent's extras and hand over a bare `mailto:`. Addresses add up; the link's own subject
+ * and text come first. The engine still reads the whole and keeps what is valid.
+ */
+fun mailtoWith(
+    link: String,
+    to: List<String> = emptyList(),
+    cc: List<String> = emptyList(),
+    bcc: List<String> = emptyList(),
+    subject: String? = null,
+    text: String? = null,
+): String {
+    val base = link.substringBefore('#')
+    val query = base.substringAfter('?', "")
+    val named = query.split('&').filter { it.substringAfter('=', "").isNotEmpty() }.map { it.substringBefore('=').lowercase() }
+    fun encoded(value: String) = URLEncoder.encode(value, "UTF-8").replace("+", "%20")
+    val more = buildList {
+        for ((name, addresses) in listOf("to" to to, "cc" to cc, "bcc" to bcc)) {
+            addresses.filter { it.isNotBlank() }.forEach { add("$name=${encoded(it)}") }
+        }
+        if (!subject.isNullOrBlank() && "subject" !in named) add("subject=${encoded(subject)}")
+        if (!text.isNullOrBlank() && "body" !in named) add("body=${encoded(text).takeIf { it.length <= MAX_ENCODED } ?: encoded(text.take(MAX_TEXT))}")
+    }
+    if (more.isEmpty()) return link
+    val joint = if ('?' !in base) "?" else if (query.isEmpty() || query.endsWith('&')) "" else "&"
+    return base + joint + more.joinToString("&")
+}
+
+/** The longest the engine reads is 256 KB: room is left for the rest of the link. */
+private const val MAX_ENCODED = 220_000
+
+/** What is kept of a longer text: each character is up to nine once encoded. */
+private const val MAX_TEXT = 24_000
 
 /**
  * Opens the conversation of the email [link] names, from another app or a message: looked for

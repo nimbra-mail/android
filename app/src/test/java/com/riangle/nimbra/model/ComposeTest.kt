@@ -111,7 +111,39 @@ class ComposeTest {
         assertNull(composer.outgoing.from)
     }
 
+    // The cursor
+
+    @Test fun anEmptyReplyStartsInTheMessage() {
+        for (kind in listOf(Composer.Kind.Reply, Composer.Kind.ReplyAll)) {
+            val composer = composer(kind)
+            // With no one to send it to, To comes first.
+            assertFalse(composer.startsInMessage)
+            composer.to = listOf("mira@northwind.studio")
+            assertTrue(composer.startsInMessage)
+            // Back from Undo send.
+            composer.written = "<div>Thanks!</div>"
+            assertFalse(composer.startsInMessage)
+        }
+    }
+
+    @Test fun theOthersDoNot() {
+        for (kind in listOf(Composer.Kind.New, Composer.Kind.Forward, Composer.Kind.Draft)) {
+            val composer = composer(kind)
+            composer.to = listOf("mira@northwind.studio")
+            assertFalse(composer.startsInMessage)
+        }
+    }
+
     // Addresses
+
+    @Test fun whatIsNoAddressIsNamed() {
+        for ((typed, mistake) in listOf(
+            "" to null, "  " to null, "jo" to "jo", " jo " to "jo", "mira@northwind.studio" to null,
+            "Mira <mira@northwind.studio>" to null, "mira@northwind.studio, jo; ana" to "jo",
+        )) {
+            assertEquals(typed, mistake, Recipients.mistake(typed, Fixture::isAddress))
+        }
+    }
 
     @Test fun aCommaOrSemicolonFinishesAnAddress() {
         var found = Recipients.chipify("mira@northwind.studio, jo", emptyList(), all = false, Fixture::isAddress)

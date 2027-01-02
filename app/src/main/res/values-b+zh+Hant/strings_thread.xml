@@ -133,4 +133,9 @@
     <plurals name="more_files_label">
         <item quantity="other">顯示另外 %d 個附件</item>
     </plurals>
+    <string name="reply_all_count">全部回覆 (%d)</string>
+    <string name="reply_options">回覆，選項</string>
+    <string name="call_number">撥打 %s</string>
+    <string name="message_number">傳送訊息至 %s</string>
+    <string name="copy_number">拷貝號碼</string>
 </resources>

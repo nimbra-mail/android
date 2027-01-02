@@ -143,4 +143,9 @@
         <item quantity="one">%d ek daha göster</item>
         <item quantity="other">%d ek daha göster</item>
     </plurals>
+    <string name="reply_all_count">Tümünü yanıtla (%d)</string>
+    <string name="reply_options">Yanıtla, seçenekler</string>
+    <string name="call_number">Ara: %s</string>
+    <string name="message_number">Mesaj gönder: %s</string>
+    <string name="copy_number">Numarayı kopyala</string>
 </resources>

@@ -163,4 +163,9 @@
         <item quantity="many">Показать ещё %d вложений</item>
         <item quantity="other">Показать ещё %d вложения</item>
     </plurals>
+    <string name="reply_all_count">Ответить всем (%d)</string>
+    <string name="reply_options">Ответить, варианты</string>
+    <string name="call_number">Позвонить: %s</string>
+    <string name="message_number">Написать: %s</string>
+    <string name="copy_number">Скопировать номер</string>
 </resources>

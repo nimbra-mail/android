@@ -278,4 +278,8 @@
     <string name="show_attachments">Pokazuj załączniki</string>
     <string name="attachments_below">Pod wiadomością</string>
     <string name="attachments_above">Nad wiadomością</string>
+    <string name="after_handling">Po obsłużeniu e-maila</string>
+    <string name="after_handling_list">Powrót do listy</string>
+    <string name="after_handling_next">Otwórz następny</string>
+    <string name="after_handling_footnote">Po użyciu: „Gotowe”, „Odłóż”, „Przenieś do kosza” lub „Zgłoś spam”.</string>
 </resources>

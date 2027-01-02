@@ -275,4 +275,8 @@
     <string name="show_attachments">Afficher les pièces jointes</string>
     <string name="attachments_below">Sous le message</string>
     <string name="attachments_above">Au-dessus du message</string>
+    <string name="after_handling">Après avoir traité un e-mail</string>
+    <string name="after_handling_list">Retour à la liste</string>
+    <string name="after_handling_next">Ouvrir le suivant</string>
+    <string name="after_handling_footnote">Après « Terminé », « Reporter », « Placer dans la corbeille » ou « Signaler comme spam ».</string>
 </resources>

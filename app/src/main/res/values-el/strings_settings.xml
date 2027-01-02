@@ -274,4 +274,8 @@
     <string name="show_attachments">Εμφάνιση συνημμένων</string>
     <string name="attachments_below">Κάτω από το μήνυμα</string>
     <string name="attachments_above">Πάνω από το μήνυμα</string>
+    <string name="after_handling">Μετά τη διαχείριση ενός email</string>
+    <string name="after_handling_list">Επιστροφή στη λίστα</string>
+    <string name="after_handling_next">Άνοιγμα του επόμενου</string>
+    <string name="after_handling_footnote">Μετά από «Ολοκλήρωση», «Αναβολή», «Μετακίνηση στον Κάδο» ή «Αναφορά ως ανεπιθύμητου».</string>
 </resources>

@@ -119,4 +119,6 @@
     <string name="held_send_title">一封定时邮件未发送</string>
     <string name="held_send_body">打开 Nimbra 查看原因。</string>
     <string name="held_send_unreadable">Nimbra 无法在此手机上读取其草稿。</string>
+    <string name="typed_is_not_an_email_address">“%s”不是电子邮件地址。</string>
+    <string name="unsent_message_kept">你未发送的邮件已保留。</string>
 </resources>

@@ -29,11 +29,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -43,7 +41,6 @@ import com.riangle.nimbra.app.keyboard.ThreadKeys
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.design.AccountAvatar
 import com.riangle.nimbra.design.Brand
-import com.riangle.nimbra.design.FloatingChrome
 import com.riangle.nimbra.design.GlassIconButton
 import com.riangle.nimbra.design.Icon
 import com.riangle.nimbra.design.LoadingThread
@@ -52,9 +49,11 @@ import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.glass
 import com.riangle.nimbra.features.thread.LocalThreadLayout
+import com.riangle.nimbra.features.thread.StepArrows
 import com.riangle.nimbra.features.thread.ThreadColumnBar
 import com.riangle.nimbra.features.thread.ThreadLayout
 import com.riangle.nimbra.features.thread.ThreadScreen
+import com.riangle.nimbra.features.thread.ThreadSteps
 import com.riangle.nimbra.model.Answer
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
@@ -162,7 +161,7 @@ fun ThreadColumn(
                                     )
                                 }
                             },
-                            trailing = { PreviousNext(previous, next, onSelect) },
+                            trailing = { StepArrows(ThreadSteps(previous, next) { to, _ -> onSelect(to) }) },
                             bottom = if (isFullScreen) ({ QuickReply(model, state, shown) }) else null,
                         ),
                         snoozing = snoozing,
@@ -172,30 +171,6 @@ fun ThreadColumn(
                         onBack = back,
                     )
                 }
-            }
-        }
-    }
-}
-
-/** The previous and next thread, on one glass; each off at the list's end. */
-@Composable
-private fun PreviousNext(previous: ThreadKey?, next: ThreadKey?, onSelect: (ThreadKey) -> Unit) {
-    Row(Modifier.glass(CircleShape)) {
-        for ((icon, label, target) in listOf(
-            Triple(NimbraIcon.Up, R.string.previous_thread, previous),
-            Triple(NimbraIcon.Down, R.string.next_thread, next),
-        )) {
-            val name = stringResource(label)
-            Box(
-                Modifier
-                    .size(FloatingChrome.itemSize)
-                    .clip(CircleShape)
-                    .clickable(enabled = target != null, role = Role.Button) { target?.let(onSelect) }
-                    .semantics { contentDescription = name }
-                    .alpha(if (target != null) 1f else 0.4f),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(icon, size = FloatingChrome.glyphSize)
             }
         }
     }

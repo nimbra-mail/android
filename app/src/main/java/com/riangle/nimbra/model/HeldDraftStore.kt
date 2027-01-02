@@ -25,7 +25,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * A closed message that could not be saved to Drafts, as it is kept on this phone until it is:
+ * A message not saved to Drafts yet, open or closed, as it is kept on this phone until it is:
  * everything needed to go on writing it, or to save it as it asks. (iOS: HeldDraftStore.swift.)
  */
 @Serializable
@@ -64,6 +64,8 @@ class HeldDraft(
     val scheduledAt: Long? = null,
     val isOffSchedule: Boolean = false,
     val listedRecipients: Set<String> = emptySet(),
+    /** It was still being written: the next launch offers to open it. */
+    val wasOpen: Boolean = false,
 ) {
     @Serializable
     class Signature(val id: String?, val html: String, val saved: String?)
@@ -157,6 +159,7 @@ class HeldDraft(
                 protection = composer.protection?.let { Protection(it.sign, it.encrypt, it.scheme == SecurityScheme.SMIME) },
                 hasDefaults = composer.defaultsOf == composer.from,
                 wantsKey = composer.wantsKey,
+                wasOpen = !composer.isClosed,
             ).also { draft -> draft.bytes = files.map { it.bytes } }
         }
     }
@@ -172,6 +175,8 @@ class HeldDraftStore(
     private val folder: () -> File,
     private val secrets: () -> SecretStore,
     internal val dispatcher: CoroutineDispatcher = Dispatchers.IO,
+    /** Names their key among the secrets. */
+    private val service: String = "nimbra-$FOLDER",
 ) {
     /** What was read, and whether every one could be. */
     class Read(val drafts: List<HeldDraft>, val isWhole: Boolean)
@@ -215,7 +220,7 @@ class HeldDraftStore(
         val named = files.filter { it.name.endsWith(KIND) }.sortedBy { it.name }
         if (named.isEmpty()) return Read(emptyList(), true)
         val key = try {
-            secrets().get(SERVICE, KEY)
+            secrets().get(service, KEY)
         } catch (_: SecretException.NotFound) {
             named.forEach { it.delete() }
             return Read(emptyList(), true)
@@ -252,6 +257,9 @@ class HeldDraftStore(
         return draft
     }
 
+    /** Whether one is still there, readable now or not. Disk. */
+    fun isKept(id: String): Boolean = file(id).exists()
+
     /** Never waits for a write that is out. Disk. */
     fun remove(id: String) {
         file(id).delete()
@@ -261,16 +269,16 @@ class HeldDraftStore(
     fun clear() = synchronized(lock) {
         files().forEach { it.delete() }
         try {
-            secrets().delete(SERVICE, KEY)
+            secrets().delete(service, KEY)
         } catch (_: SecretException) {
             // There was none, or it opens nothing any more.
         }
     }
 
     private fun key(): ByteArray = try {
-        secrets().get(SERVICE, KEY)
+        secrets().get(service, KEY)
     } catch (_: SecretException.NotFound) {
-        ByteArray(KEY_BYTES).also(SecureRandom()::nextBytes).also { secrets().set(SERVICE, KEY, it) }
+        ByteArray(KEY_BYTES).also(SecureRandom()::nextBytes).also { secrets().set(service, KEY, it) }
     }
 
     private fun file(id: String) = File(folder(), id + KIND)
@@ -278,10 +286,11 @@ class HeldDraftStore(
     private fun files(): List<File> = folder().listFiles().orEmpty().toList()
 
     companion object {
-        /** The app's. Disk only once it is used. */
-        fun live(context: Context): HeldDraftStore {
+        /** The app's, or the sample mail's own ([demo]). Disk only once it is used. */
+        fun live(context: Context, demo: Boolean = false): HeldDraftStore {
             val app = context.applicationContext
-            return HeldDraftStore({ File(app.noBackupFilesDir, "held-drafts") }, { AppSecrets.of(app) })
+            val name = if (demo) "$FOLDER-demo" else FOLDER
+            return HeldDraftStore({ File(app.noBackupFilesDir, name) }, { AppSecrets.of(app) }, service = "nimbra-$name")
         }
 
         internal fun newId(): String = UUID.randomUUID().toString()
@@ -289,7 +298,7 @@ class HeldDraftStore(
         /** One for the process, as the files are: a screen made again has a store of its own. */
         private val lock = Any()
         private val json = Json { ignoreUnknownKeys = true }
-        private const val SERVICE = "nimbra-held-drafts"
+        private const val FOLDER = "held-drafts"
         private const val KEY = "key"
         private const val KIND = ".draft"
         private const val PART = ".part"

@@ -274,4 +274,8 @@
     <string name="show_attachments">Vis vedhæftede filer</string>
     <string name="attachments_below">Under beskeden</string>
     <string name="attachments_above">Over beskeden</string>
+    <string name="after_handling">Når en mail er håndteret</string>
+    <string name="after_handling_list">Tilbage til listen</string>
+    <string name="after_handling_next">Åbn den næste</string>
+    <string name="after_handling_footnote">Efter “Færdig”, “Udsæt”, “Flyt til papirkurv” eller “Rapportér spam”.</string>
 </resources>

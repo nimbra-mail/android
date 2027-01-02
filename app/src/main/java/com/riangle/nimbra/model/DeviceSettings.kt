@@ -18,7 +18,7 @@ import kotlinx.serialization.json.putJsonObject
 
 /**
  * What the app keeps on this phone beside the engine's preferences (iOS: its `@AppStorage`
- * keys): the theme and its colors, the swipe actions, Inbox type and Inbox zero's look, the Contacts switch, Anonymous usage counts, where the
+ * keys): the theme and its colors, the swipe actions, Inbox type and Inbox zero's look, what follows an email handled, the Contacts switch, Anonymous usage counts, where the
  * inbox was left (an account id and a category), and which accounts' inboxes were listed once. Nothing about mail. [preferences] null keeps it all in memory (the tests and previews).
  *
  * Every setting a person changes in Settings goes in Settings › Backup too: a new one here is
@@ -66,6 +66,11 @@ class DeviceSettings(
     var accountColors: Boolean
         get() = flag(preferences, ACCOUNT_COLORS, false)
         set(value) = put(preferences, ACCOUNT_COLORS, value)
+
+    /** Settings › Appearance › Reading › After handling an email. */
+    var afterHandling: AfterHandling
+        get() = AfterHandling.of(string(AFTER_HANDLING))
+        set(value) = put(preferences, AFTER_HANDLING, value.key)
 
     /** Settings › Privacy & Security › Contacts: off until turned on. */
     var contactsOn: Boolean
@@ -159,6 +164,8 @@ class DeviceSettings(
         private const val ZERO_LOOK = "InboxZeroLook"
         /** iOS's `@AppStorage` key. */
         private const val ACCOUNT_COLORS = "AccountColors"
+        /** iOS's `@AppStorage` key. */
+        private const val AFTER_HANDLING = "AfterHandling"
         private const val PLACE_ACCOUNT = "place.account"
         private const val PLACE_SPLIT = "place.split"
         private const val PLACE_ALL_INBOXES = "place.allInboxes"
@@ -209,6 +216,7 @@ data class PhoneSettings(
     val notificationButtons: List<NotificationButton>,
     /** Settings › Notifications › Notification sound. */
     val notificationSound: NotificationSound = NotificationSound.NimbraChime,
+    val afterHandling: AfterHandling = AfterHandling.List,
 ) {
     /** The `app.android` object. */
     fun encoded(): JsonObject = buildJsonObject {
@@ -226,6 +234,7 @@ data class PhoneSettings(
         put(Key.USAGE_COUNTS, usageCounts)
         putJsonArray(Key.NOTIFICATION_BUTTONS) { notificationButtons.forEach { add(JsonPrimitive(it.saved)) } }
         put(Key.NOTIFICATION_SOUND, notificationSound.saved)
+        put(Key.AFTER_HANDLING, afterHandling.key)
     }
 
     /**
@@ -247,6 +256,7 @@ data class PhoneSettings(
             usageCounts = backup.flag(Key.USAGE_COUNTS) ?: usageCounts,
             notificationButtons = buttons(backup[Key.NOTIFICATION_BUTTONS]) ?: notificationButtons,
             notificationSound = NotificationSound.known(backup.text(Key.NOTIFICATION_SOUND)) ?: notificationSound,
+            afterHandling = backup.text(Key.AFTER_HANDLING)?.let { key -> AfterHandling.entries.firstOrNull { it.key == key } } ?: afterHandling,
         )
     }
 
@@ -265,6 +275,7 @@ data class PhoneSettings(
         const val USAGE_COUNTS = UsageCounts.ON_KEY
         const val NOTIFICATION_BUTTONS = "notificationButtons"
         const val NOTIFICATION_SOUND = "notificationSound"
+        const val AFTER_HANDLING = "afterHandling"
         const val NOTIFIES = "notifies"
     }
 

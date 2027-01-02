@@ -133,4 +133,9 @@
     <plurals name="more_files_label">
         <item quantity="other">첨부파일 %d개 더 보기</item>
     </plurals>
+    <string name="reply_all_count">전체 답장 (%d)</string>
+    <string name="reply_options">답장, 옵션</string>
+    <string name="call_number">%s(으)로 전화 걸기</string>
+    <string name="message_number">%s(으)로 메시지 보내기</string>
+    <string name="copy_number">번호 복사</string>
 </resources>

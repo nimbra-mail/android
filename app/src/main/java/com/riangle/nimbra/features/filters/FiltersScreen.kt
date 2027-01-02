@@ -126,7 +126,7 @@ fun FiltersScreen(model: AppModel, state: AppState, openForm: () -> Unit, onBack
             contentKey = { it?.id },
             label = "toast",
         ) { toast ->
-            if (toast != null) ToastHost(toast, onUndo = { model.undoToast() }, onCancel = { model.cancelToast() })
+            if (toast != null) ToastHost(toast, onUndo = { model.undoToast(toast) }, onCancel = { model.cancelToast() })
         }
     }
 }

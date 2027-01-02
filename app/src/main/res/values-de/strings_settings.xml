@@ -274,4 +274,8 @@
     <string name="show_attachments">Anhänge anzeigen</string>
     <string name="attachments_below">Unter der Nachricht</string>
     <string name="attachments_above">Über der Nachricht</string>
+    <string name="after_handling">Nach dem Bearbeiten einer E-Mail</string>
+    <string name="after_handling_list">Zurück zur Liste</string>
+    <string name="after_handling_next">Die nächste öffnen</string>
+    <string name="after_handling_footnote">Nach „Erledigt“, „Zurückstellen“, „In den Papierkorb“ oder „Spam melden“.</string>
 </resources>

@@ -63,6 +63,10 @@ The relay must have FCM turned on (`FCM_*` in its README) and the Android Google
 
 Release builds count opens anonymously (README, "Telemetry") when they are made with the PostHog key: `NIMBRA_POSTHOG_KEY` from the environment or a Gradle property, else the line `NIMBRA_POSTHOG_KEY=phc_…` in `~/.config/nimbra/build.env`, as the iOS and Mac releases get it. Debug builds never send anything.
 
+## Default mail app
+
+Android has no permission or role to ask for: whoever uses the phone picks Nimbra when an app opens an email link, or in Android's own settings. The manifest declares what that takes, the `mailto:` links (`VIEW` and `SENDTO`) and `APP_EMAIL` for "Open your mail app" buttons.
+
 ## Working on the engine
 
 To build the app against your own copy of [nimbra-core](https://github.com/nimbra-mail/core) instead of the release, clone it next to this repo, build it for Android and switch to it. Building the engine needs rustup, the Android NDK (Android Studio's SDK Manager) and cargo-ndk:

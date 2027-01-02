@@ -59,7 +59,8 @@ import com.riangle.nimbra.model.enteredBackground
 import com.riangle.nimbra.model.enteredForeground
 import com.riangle.nimbra.model.finishSignIn
 import com.riangle.nimbra.model.isNimbraLink
-import com.riangle.nimbra.model.openMailto
+import com.riangle.nimbra.model.mailtoWith
+import com.riangle.nimbra.model.openMailtoFromOutside
 import com.riangle.nimbra.model.openMessageLink
 import com.riangle.nimbra.model.openNotification
 import com.riangle.nimbra.model.openSettings
@@ -154,21 +155,32 @@ class MainActivity : ComponentActivity() {
     /**
      * A link the app was opened with: a `mailto:` link writes a new message once an account is
      * there to write from; a `nimbra:` link opens the email it names; anything else is a sign-in page's answer.
+     * Reopened from Recents, Android hands over the same link again: it was already followed.
      */
     private fun take(intent: Intent) {
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
         val data = intent.data ?: return
         if (data.scheme.equals("mailto", ignoreCase = true)) {
-            val link = data.toString()
-            lifecycleScope.launch {
-                model.state.first { it.phase != Phase.Starting }
-                model.openMailto(link)
-            }
+            model.openMailtoFromOutside(mailto(data.toString(), intent))
         } else if (isNimbraLink(data.toString())) {
             model.openMessageLink(data.toString())
         } else {
             model.finishSignIn(data.toString())
         }
     }
+
+    /** The link with the intent's extras in it. Another app wrote them: any that cannot be read are left out. */
+    private fun mailto(link: String, intent: Intent): String = runCatching {
+        fun addresses(extra: String) = intent.getStringArrayExtra(extra).orEmpty().filterNotNull()
+        mailtoWith(
+            link,
+            to = addresses(Intent.EXTRA_EMAIL),
+            cc = addresses(Intent.EXTRA_CC),
+            bcc = addresses(Intent.EXTRA_BCC),
+            subject = intent.getStringExtra(Intent.EXTRA_SUBJECT),
+            text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString(),
+        )
+    }.getOrDefault(link)
 
     /** Back in front: what the outbox said while Nimbra was away. */
     override fun onStart() {
@@ -355,7 +367,8 @@ class MainActivity : ComponentActivity() {
                     } else {
                         Device.live(context)
                     },
-                    heldDraftStore = if (demo) null else HeldDraftStore.live(context),
+                    // `--ez keepDrafts true`: the demo keeps what is being written, as the app does.
+                    heldDraftStore = if (demo && !intent.getBooleanExtra(KEEP_DRAFTS, false)) null else HeldDraftStore.live(context, demo),
                 )
             }
         }
@@ -376,6 +389,9 @@ class MainActivity : ComponentActivity() {
 
         /** `--ez offline true`: the sample engine is offline (debug builds). */
         const val OFFLINE = "offline"
+
+        /** `--ez keepDrafts true` (with `--ez offline true`): a message being written is kept when Nimbra is closed (debug builds). */
+        const val KEEP_DRAFTS = "keepDrafts"
 
         /** `--ez firstSync true`: the sample inboxes start with nothing kept, and their first listing takes 8 s (debug builds). */
         const val FIRST_SYNC = "firstSync"

@@ -54,6 +54,21 @@ enum class FoldersChoice {
 }
 
 /**
+ * After handling an email (Settings › Appearance › Reading): where an open conversation goes
+ * once Done, Snooze, Move to trash or Report spam took it away (iOS: AfterHandling). Where the
+ * list always picks the next one beside it (a tablet's three columns), that stays. Kept on this phone.
+ */
+enum class AfterHandling(val key: String) {
+    List("list"),
+    /** The one below in the list it was opened from; back to the list after the last. */
+    Next("next");
+
+    companion object {
+        fun of(key: String?): AfterHandling = entries.firstOrNull { it.key == key } ?: List
+    }
+}
+
+/**
  * What Inbox zero shows (Settings › Appearance › Inbox Zero), as on the Mac (`ZeroLook`): the
  * sun or the moon where the clock puts it, or the Classic "Inbox zero." headline in the serif
  * under the starry sky, with the line of the day in its italic. Kept on this phone.

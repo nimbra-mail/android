@@ -240,7 +240,10 @@ fun AppModel.startUnsubscribe(to: String, subject: String, body: String, account
 suspend fun AppModel.catchUpOutbox(inBackground: Boolean = false) {
     // Signed in, or a background refresh's model, which lists the accounts without starting.
     if (_state.value.accounts.isEmpty()) return
-    if (!inBackground) restoreHeldDrafts()
+    if (!inBackground) {
+        restoreHeldDrafts()
+        offerKept()
+    }
     for (account in _state.value.accounts.map { it.id }) {
         saveHeldDrafts(account, inBackground)
         pickUpUnsent(account)

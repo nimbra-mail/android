@@ -1,7 +1,6 @@
 package com.riangle.nimbra.app.regular
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -10,7 +9,6 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -46,7 +44,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.app.FirstSyncHost
-import com.riangle.nimbra.app.ToastHost
+import com.riangle.nimbra.app.ToastStack
 import com.riangle.nimbra.app.WindowShape
 import com.riangle.nimbra.app.keyboard.LocalMailKeys
 import com.riangle.nimbra.design.NimbraTheme
@@ -56,7 +54,8 @@ import com.riangle.nimbra.features.inboxzero.InboxZeroView
 import com.riangle.nimbra.features.labels.LabelEditing
 import com.riangle.nimbra.features.search.SearchScreen
 import com.riangle.nimbra.features.selection.SelectionActionBarHeight
-import com.riangle.nimbra.features.thread.ThreadScreen
+import com.riangle.nimbra.features.thread.ReadingSource
+import com.riangle.nimbra.features.thread.ThreadReader
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.LabelEdit
@@ -64,7 +63,6 @@ import com.riangle.nimbra.model.ListChoice
 import com.riangle.nimbra.model.ListingKey
 import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.answerSender
-import com.riangle.nimbra.model.cancelToast
 import com.riangle.nimbra.model.closeSenderGroup
 import com.riangle.nimbra.model.endRelatedSearch
 import com.riangle.nimbra.model.hasLeft
@@ -75,7 +73,6 @@ import com.riangle.nimbra.model.refreshMailbox
 import com.riangle.nimbra.model.selectionBeside
 import com.riangle.nimbra.model.setInboxMergesAccounts
 import com.riangle.nimbra.model.threadKeys
-import com.riangle.nimbra.model.undoToast
 import com.riangle.nimbra.model.waiting
 
 /**
@@ -304,22 +301,14 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
         // Over the selection's actions at the list's foot while selecting.
         val noticeBottom = if (state.selection != null) 12.dp + SelectionActionBarHeight + 8.dp else 12.dp
         FirstSyncHost(state, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = noticeBottom).widthIn(max = 480.dp))
-        AnimatedContent(
-            targetState = state.toast,
-            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = noticeBottom).widthIn(max = 480.dp),
-            transitionSpec = { (slideInVertically { it } + fadeIn(tween(250))) togetherWith (slideOutVertically { it } + fadeOut(tween(200))) },
-            contentKey = { it?.id },
-            label = "toast",
-        ) { toast ->
-            if (toast != null) ToastHost(toast = toast, onUndo = { model.undoToast() }, onCancel = { model.cancelToast() })
-        }
+        ToastStack(model, state, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = noticeBottom).widthIn(max = 480.dp))
 
         // Search over the whole screen, a found thread over it.
         AnimatedVisibility(searching, enter = fadeIn(), exit = fadeOut()) {
             Box(Modifier.fillMaxSize().background(colors.bgList)) {
                 SearchScreen(model, state, everyAccount = state.showsEveryAccount, onOpen = { searchThread = it }, onBack = { searching = false })
                 searchThread?.let { found ->
-                    ThreadScreen(model, state, found) { searchThread = null }
+                    ThreadReader(model, state, found, ReadingSource.Search, select = { searchThread = it }) { searchThread = null }
                 }
             }
         }

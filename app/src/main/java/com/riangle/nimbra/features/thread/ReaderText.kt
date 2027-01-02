@@ -11,7 +11,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import com.riangle.nimbra.core.TextBlock
 import com.riangle.nimbra.features.thread.web.MailNavigation
-import com.riangle.nimbra.model.isNimbraLink
 
 /**
  * A reader block's text with its spans: bold, italic, code and links (iOS: ReaderText). The
@@ -33,9 +32,9 @@ object ReaderText {
                 fontFamily = if (span.code) codeFamily ?: FontFamily.Monospace else null,
             )
             if (span.bold || span.italic || span.code) builder.addStyle(style, start, end)
-            // Already limited to http, https and mailto by the engine; checked again here.
+            // Already limited by the engine to those it lets through; checked again here.
             val link = span.link
-            if (link != null && (MailNavigation.leavesApp(link) || isNimbraLink(link))) {
+            if (link != null && MailNavigation.opensWhenTapped(link)) {
                 builder.addLink(
                     LinkAnnotation.Clickable(
                         tag = link,

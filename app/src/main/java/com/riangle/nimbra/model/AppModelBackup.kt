@@ -98,6 +98,7 @@ internal fun AppModel.phoneSettings(): PhoneSettings = PhoneSettings(
     usageCounts = device.settings.usageCounts,
     notificationButtons = upkeep.store.buttons,
     notificationSound = upkeep.store.sound,
+    afterHandling = device.settings.afterHandling,
 )
 
 /**
@@ -112,6 +113,7 @@ internal fun AppModel.applyPhoneSettings(settings: PhoneSettings) {
     if (settings.inboxType != now.inboxType) setInboxType(settings.inboxType)
     if (settings.zeroLook != now.zeroLook) setZeroLook(settings.zeroLook)
     if (settings.accountColors != now.accountColors) setAccountColors(settings.accountColors)
+    if (settings.afterHandling != now.afterHandling) setAfterHandling(settings.afterHandling)
     if (settings.usageCounts != now.usageCounts) setUsageCounts(settings.usageCounts)
     for (button in NotificationButton.entries) {
         val on = button in settings.notificationButtons

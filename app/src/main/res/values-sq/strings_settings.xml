@@ -274,4 +274,8 @@
     <string name="show_attachments">Shfaq bashkëngjitjet</string>
     <string name="attachments_below">Poshtë mesazhit</string>
     <string name="attachments_above">Sipër mesazhit</string>
+    <string name="after_handling">Pasi trajtohet një email</string>
+    <string name="after_handling_list">Kthehu te lista</string>
+    <string name="after_handling_next">Hap tjetrin</string>
+    <string name="after_handling_footnote">Pas “Kryer”, “Shtyj”, “Zhvendos në kosh” ose “Raporto si spam”.</string>
 </resources>

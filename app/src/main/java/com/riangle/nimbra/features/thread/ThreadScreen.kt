@@ -5,7 +5,10 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.SystemClock
 import android.provider.CalendarContract
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -27,7 +30,6 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedButton
@@ -45,12 +47,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -76,7 +80,6 @@ import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.TabBarMeasures
 import com.riangle.nimbra.design.ThreadActionBar
-import com.riangle.nimbra.design.ThreadActionBarMeasures
 import com.riangle.nimbra.design.engineColor
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.MailError
@@ -88,7 +91,10 @@ import com.riangle.nimbra.features.mailboxes.title
 import com.riangle.nimbra.features.snooze.SnoozeSheet
 import com.riangle.nimbra.features.thread.web.MailNavigation
 import com.riangle.nimbra.model.Answer
+import com.riangle.nimbra.model.AfterHandling
 import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.ReplyChoices
+import com.riangle.nimbra.model.replyChoices
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.filterSource
 import com.riangle.nimbra.model.newFilterLike
@@ -166,9 +172,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * 03 · Thread: the subject beside Back in the header with Star and More, then the labels, who
- * is on it, earlier messages folded and the latest in full (it folds too), and the actions in a
- * floating glass bar. Opening it reads its messages and marks it read as Preferences say; links
+ * 03 · Thread: the subject beside Back in the header with the arrows and Star, then the labels, who
+ * is on it, earlier messages folded and the latest in full (it folds too), and the actions, with
+ * their names and More, in a floating glass bar. Opening it reads its messages and marks it read as Preferences say; links
  * show their address before they leave the app. Done, trashed or snoozed from here, it closes
  * ([onGone], else [onBack]). (iOS: ThreadView.)
  *
@@ -179,6 +185,9 @@ import kotlinx.coroutines.withContext
  * list on a tablet, [column] is its top bar instead (iOS: ThreadColumn's toolbar), the subject
  * leads the page, and [LocalThreadLayout] keeps the text to a readable width; [snoozing] is
  * the column's, for the keyboard's Snooze.
+ *
+ * [steps] are the conversations above and below, for the arrows and what follows one handled
+ * ([ThreadReader]); [arrival] is which way this one was reached from another.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -189,6 +198,8 @@ fun ThreadScreen(
     leading: (@Composable () -> Unit)? = null,
     column: ThreadColumnBar? = null,
     snoozing: MutableState<Boolean> = remember { mutableStateOf(false) },
+    steps: ThreadSteps? = null,
+    arrival: ThreadSteps.Direction? = null,
     onGone: (() -> Unit)? = null,
     onAnswer: ((accept: Boolean) -> Unit)? = null,
     onBack: () -> Unit,
@@ -209,6 +220,8 @@ fun ThreadScreen(
     // A tapped web link, waiting for the person to open it, and its whole address.
     var link by remember { mutableStateOf<LinkConfirmation?>(null) }
     var fullLink by remember { mutableStateOf<String?>(null) }
+    // A tapped phone number, waiting for the person to call or write to it.
+    var phone by remember { mutableStateOf<PhoneLink?>(null) }
     val accessibility = LocalDensity.current.fontScale >= ACCESSIBILITY_FONT_SCALE
     val availableHeight = LocalConfiguration.current.screenHeightDp.toFloat()
     var unsubscribePage by remember { mutableStateOf<String?>(null) }
@@ -229,6 +242,28 @@ fun ThreadScreen(
     // A calendar invitation's event, shown before it goes to the calendar app.
     var adding by remember { mutableStateOf<PendingInvite?>(null) }
 
+    // The one to open once this one has left its list, as Settings say; null, the list.
+    var following by remember { mutableStateOf<ThreadKey?>(null) }
+    // When it came up, for a second tap meant for the one before it.
+    val shownAt = remember { SystemClock.uptimeMillis() }
+    fun leave() {
+        left = true
+        following?.let { steps?.go?.invoke(it, ThreadSteps.Direction.Next) } ?: (onGone ?: onBack)()
+    }
+    // Done, Snooze, Move to trash or Report spam, then the next conversation when Settings say
+    // so. One kept by its list (Done, from a label) is handled all the same. [action] says
+    // whether it was made: refused, it does not go on by itself. In the app's own scope: the
+    // next one takes this screen's place before the action ends, and its Undo must still come.
+    fun handle(action: suspend () -> Boolean) {
+        // The second tap of a double tap on the one before, whose place this one just took.
+        if (SystemClock.uptimeMillis() - shownAt < DOUBLE_TAP_MS) return
+        // Before the action takes this one out of the list.
+        following = if (state.afterHandling == AfterHandling.Next) steps?.next else null
+        model.work.launch {
+            if (!action()) following = null else if (following != null && !left) leave()
+        }
+    }
+
     LaunchedEffect(key) { model.open(key) }
     // Opens on what is new, once: reading it does not fold it again.
     LaunchedEffect(key, opened?.messages.isNullOrEmpty()) {
@@ -243,14 +278,17 @@ fun ThreadScreen(
     LaunchedEffect(row == null) {
         if (row != null) wasShown = true
         else if (wasShown && !left) {
-            left = true
-            (onGone ?: onBack)()
+            leave()
         }
     }
 
     fun follow(url: String) {
         if (isNimbraLink(url)) {
             model.openMessageLink(url)
+            return
+        }
+        PhoneLink.of(url)?.let {
+            phone = it
             return
         }
         if (!MailNavigation.leavesApp(url)) return
@@ -273,29 +311,37 @@ fun ThreadScreen(
     val inTrash = state.outsideInbox(key) == Mailbox.Trash
     fun trashOrDelete() {
         // In Trash it is for good, so it asks first, as the menu does.
-        if (inTrash) deleting = true else scope.launch { model.trash(key) }
+        if (inTrash) deleting = true else handle { model.trash(key) != null }
     }
 
-    Box(Modifier.fillMaxSize().background(colors.bgList)) {
+    val more: @Composable (() -> Unit) -> Unit = { close ->
+        More(
+            model = model, state = state, key = key, thread = opened, close = close,
+            unsubscribe = { unsubscribe(it, model, key, ::follow) { page -> unsubscribePage = page } },
+            openInBrowser = { browse(context, it) },
+            delete = { deleting = true },
+            trash = { handle { model.trash(key) != null } },
+            reportSpam = { handle { model.reportSpam(key) != null } },
+            label = { labelling = LabelRequest(key, it) },
+            sortSender = { sortingSender = true },
+            blockSender = { if (asked != null && onAnswer != null) onAnswer(false) else model.blockSenderOf(key) },
+        )
+    }
+
+    // Reached from the one above or below, it comes in from that side.
+    val arrived = remember { Animatable(if (arrival == null) 1f else 0f) }
+    LaunchedEffect(Unit) { arrived.animateTo(1f, tween(ARRIVAL_MS)) }
+    val from = if (arrival == ThreadSteps.Direction.Previous) -ArrivalDistance else ArrivalDistance
+
+    // One reached from another says its subject, as nothing else tells TalkBack the page changed.
+    val announced = if (arrival != null && row != null) Modifier.semantics { paneTitle = subject } else Modifier
+    Box(Modifier.fillMaxSize().background(colors.bgList).then(announced)) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
-            val more: @Composable (() -> Unit) -> Unit = { close ->
-                More(
-                    model = model, state = state, key = key, thread = opened, close = close,
-                    unsubscribe = { unsubscribe(it, model, key, ::follow) { page -> unsubscribePage = page } },
-                    openInBrowser = { browse(context, it) },
-                    delete = { deleting = true },
-                    trash = { scope.launch { model.trash(key) } },
-                    reportSpam = { scope.launch { model.reportSpam(key) } },
-                    label = { labelling = LabelRequest(key, it) },
-                    sortSender = { sortingSender = true },
-                    blockSender = { if (asked != null && onAnswer != null) onAnswer(false) else model.blockSenderOf(key) },
-                )
-            }
             if (column != null) {
                 ColumnHeader(
                     bar = column,
                     actions = listOf(
-                        BarAction(NimbraIcon.Done, stringResource(R.string.done)) { scope.launch { model.markDoneFromThread(key) } },
+                        BarAction(NimbraIcon.Done, stringResource(R.string.done)) { handle { model.markDoneFromThread(key) != null } },
                         BarAction(NimbraIcon.Clock, stringResource(R.string.snooze)) { snoozing.value = true }.takeIf { state.canSnooze(key) },
                         BarAction(NimbraIcon.Reply, stringResource(R.string.reply)) { model.startAnswer(Answer.Reply, key) },
                         // Only once the latest message shows there is someone else to answer;
@@ -313,8 +359,8 @@ fun ThreadScreen(
                 starred = row?.starred == true,
                 onBack = onBack,
                 leading = leading,
+                steps = steps,
                 onStar = { scope.launch { model.toggleStar(key) } },
-                more = more,
             )
             // The text in a column of its own, as wide as the layout lets it be, centred.
             Column(
@@ -323,13 +369,17 @@ fun ThreadScreen(
             ) {
             Column(
                 Modifier
+                    .graphicsLayer {
+                        alpha = arrived.value
+                        translationY = (1f - arrived.value) * from.toPx()
+                    }
                     .then(layout.maxWidth?.let { Modifier.widthIn(max = it) } ?: Modifier)
                     .fillMaxWidth()
                     .padding(horizontal = layout.margin)
                     .padding(
                         top = layout.top,
                         bottom = 24.dp + when {
-                            layout.hasActionBar -> ThreadActionBarMeasures.height + TabBarMeasures.bottomGap
+                            layout.hasActionBar -> TabBarMeasures.height + TabBarMeasures.bottomGap
                             column?.bottom != null -> QuickReplyMeasures.height
                             else -> 0.dp
                         },
@@ -386,25 +436,37 @@ fun ThreadScreen(
             column.bottom?.let { bottom -> Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding()) { bottom() } }
         }
         if (row != null && layout.hasActionBar) {
+            val choices = state.replyChoices(key)
             ThreadActionBar(
-                actions = listOf(
-                    BarAction(NimbraIcon.Done, stringResource(R.string.done)) { scope.launch { model.markDoneFromThread(key) } },
+                actions = listOfNotNull(
+                    BarAction(NimbraIcon.Done, stringResource(R.string.done)) { handle { model.markDoneFromThread(key) != null } },
                     BarAction(NimbraIcon.Clock, stringResource(R.string.snooze)) { snoozing.value = true }.takeIf { state.canSnooze(key) },
-                    BarAction(NimbraIcon.Trash, stringResource(if (inTrash) R.string.delete_forever else R.string.move_to_trash), ::trashOrDelete),
-                    BarAction(NimbraIcon.Reply, stringResource(R.string.reply)) { model.startAnswer(Answer.Reply, key) },
-                    BarAction(NimbraIcon.Forward, stringResource(R.string.forward)) { model.startAnswer(Answer.Forward, key) },
-                ).filterNotNull(),
+                    BarAction(
+                        NimbraIcon.Trash, stringResource(if (inTrash) R.string.delete_forever else R.string.move_to_trash),
+                        name = stringResource(R.string.mailbox_trash), run = ::trashOrDelete,
+                    ),
+                    // The bar's main action. To several people it asks: only the one who wrote, or everyone.
+                    if (choices == null) {
+                        BarAction(NimbraIcon.Reply, stringResource(R.string.reply), isMain = true) { model.startAnswer(Answer.Reply, key) }
+                    } else {
+                        BarAction(
+                            NimbraIcon.ReplyAll, stringResource(R.string.reply_options), name = stringResource(R.string.reply), isMain = true,
+                            menu = { close -> ReplyMenu(choices, close) { model.startAnswer(it, key) } },
+                        )
+                    },
+                    BarAction(NimbraIcon.More, stringResource(R.string.more), menu = more),
+                ),
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    .padding(bottom = TabBarMeasures.bottomGap + (TabBarMeasures.height - ThreadActionBarMeasures.height) / 2),
+                    .padding(bottom = TabBarMeasures.bottomGap),
             )
         }
     }
 
     if (snoozing.value) {
         SnoozeSheet(subject = subject, functions = model.functions, onDismiss = { snoozing.value = false }) { untilMs, onlyIfNoReply ->
-            scope.launch { model.snooze(key, untilMs, onlyIfNoReply) }
+            handle { model.snooze(key, untilMs, onlyIfNoReply) != null }
         }
     }
     link?.let { confirmation ->
@@ -416,6 +478,7 @@ fun ThreadScreen(
             dismiss = { link = null },
         )
     }
+    phone?.let { number -> PhoneSheet(number) { phone = null } }
     adding?.let { pending ->
         AddToCalendarSheet(
             pending.invite,
@@ -431,7 +494,13 @@ fun ThreadScreen(
     }
     if (deleting) {
         DeleteForeverDialog(
-            confirm = { scope.launch { if (model.deleteForever(key) == DeleteOutcome.NeedsFullAccess) needsAccess = true } },
+            confirm = {
+                handle {
+                    val outcome = model.deleteForever(key)
+                    if (outcome == DeleteOutcome.NeedsFullAccess) needsAccess = true
+                    outcome == DeleteOutcome.Deleted
+                }
+            },
             dismiss = { deleting = false },
         )
     }
@@ -449,8 +518,8 @@ fun ThreadScreen(
 }
 
 /**
- * Back (or [leading] in its place), the subject on one line, Star and More: the header row,
- * as the owner asked for it.
+ * Back (or [leading] in its place), the subject on one line, the arrows to the conversations
+ * around it ([steps]) and Star: the header row. More is in the bar of actions.
  */
 @Composable
 private fun Header(
@@ -458,11 +527,10 @@ private fun Header(
     starred: Boolean,
     onBack: () -> Unit,
     leading: (@Composable () -> Unit)?,
+    steps: ThreadSteps?,
     onStar: () -> Unit,
-    more: @Composable (close: () -> Unit) -> Unit,
 ) {
     val colors = NimbraTheme.colors
-    var menu by remember { mutableStateOf(false) }
     Row(
         Modifier.fillMaxWidth().padding(horizontal = FloatingChrome.margin, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(FloatingChrome.itemGap),
@@ -477,6 +545,7 @@ private fun Header(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f).semantics { heading() },
         )
+        if (steps != null) StepArrows(steps)
         GlassIconButton(
             NimbraIcon.Star,
             stringResource(if (starred) R.string.unstar else R.string.star),
@@ -484,13 +553,24 @@ private fun Header(
             tint = if (starred) colors.accentAmber else colors.textPrimary,
             selected = starred,
         )
-        Box {
-            GlassIconButton(NimbraIcon.More, stringResource(R.string.more), { menu = true })
-            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = colors.surfaceRaised) {
-                more { menu = false }
-            }
-        }
     }
+}
+
+/** What Reply asks of a message that went to several people: who and how many each answer writes to. */
+@Composable
+private fun ReplyMenu(choices: ReplyChoices, close: () -> Unit, answer: (Answer) -> Unit) {
+    val colors = NimbraTheme.colors
+    @Composable
+    fun item(title: String, icon: NimbraIcon, choice: Answer) = DropdownMenuItem(
+        text = { Text(title, style = NimbraTextStyle.Body.style, color = colors.textPrimary) },
+        leadingIcon = { Icon(icon, size = 18.dp, tint = colors.textPrimary) },
+        onClick = {
+            close()
+            answer(choice)
+        },
+    )
+    item(choices.name?.let { stringResource(R.string.reply_to, it) } ?: stringResource(R.string.reply), NimbraIcon.Reply, Answer.Reply)
+    item(stringResource(R.string.reply_all_count, choices.count), NimbraIcon.ReplyAll, Answer.ReplyAll)
 }
 
 /** The More menu, as the iOS app's: answers, Mark as unread, the view, Unsubscribe, then where it goes. */
@@ -524,13 +604,14 @@ private fun More(
             },
         )
     }
-    // Not when the latest message has no one else to answer, nor beside the list when the
-    // column's bar shows it already.
-    val reachesOthers = state.replyAllReachesOthers(key)
-    if (reachesOthers == null || (reachesOthers && LocalThreadLayout.current.hasActionBar)) {
+    val hasActionBar = LocalThreadLayout.current.hasActionBar
+    // Until the latest message is read: then Reply offers it when it reaches anyone else (the
+    // column's bar has its own button).
+    if (state.replyAllReachesOthers(key) == null) {
         item(R.string.reply_all, NimbraIcon.ReplyAll) { model.startAnswer(Answer.ReplyAll, key) }
     }
-    // The latest message as it arrived, an .eml; Forward itself is in the action bar.
+    if (hasActionBar) item(R.string.forward, NimbraIcon.Forward) { model.startAnswer(Answer.Forward, key) }
+    // The latest message as it arrived, an .eml.
     item(R.string.forward_as_attachment, NimbraIcon.Clip) { model.startAnswer(Answer.ForwardAsAttachment, key) }
     item(R.string.mark_as_unread, NimbraIcon.Mail) { model.keepUnread(key) }
     // Mailboxes: Label (where labels are not folders), Move to, Star, Block sender.
@@ -540,8 +621,11 @@ private fun More(
     item(R.string.move_to, NimbraIcon.Folder) { label(LabelRequest.Mode.Move) }
     if (state.sortsSender(key)) item(R.string.always_show_in, NimbraIcon.Inbox, run = sortSender)
     if (state.filterSource(key) != null) item(R.string.filters_like_this, NimbraIcon.Sort) { model.newFilterLike(key) }
-    val starred = state.thread(key)?.starred == true
-    item(if (starred) R.string.remove_star else R.string.star, NimbraIcon.Star) { scope.launch { model.toggleStar(key) } }
+    // The phone's header has Star, and its bar Trash.
+    if (!hasActionBar) {
+        val starred = state.thread(key)?.starred == true
+        item(if (starred) R.string.remove_star else R.string.star, NimbraIcon.Star) { scope.launch { model.toggleStar(key) } }
+    }
     HorizontalDivider(color = colors.borderSubtle)
     if (state.isBlocked(key)) {
         item(R.string.unblock_sender, NimbraIcon.Ban) { model.unblockSenderOf(key) }
@@ -571,7 +655,9 @@ private fun More(
     val context = LocalContext.current
     item(R.string.copy_nimbra_link, NimbraIcon.Copy) { scope.launch { model.messageLink(key)?.let { copyLink(context, model, it) } } }
     state.gmailUrl(key)?.let { url -> item(R.string.open_in_gmail, NimbraIcon.Link) { openInBrowser(url) } }
-    if (outside == Mailbox.Trash) {
+    if (hasActionBar) {
+        // In the bar.
+    } else if (outside == Mailbox.Trash) {
         item(R.string.delete_forever, NimbraIcon.Trash, destructive = true, run = delete)
     } else {
         item(R.string.move_to_trash, NimbraIcon.Trash, destructive = true, run = trash)
@@ -750,6 +836,13 @@ private fun entries(shown: List<MailMessage>, hidden: List<MailMessage>): List<E
     }
     return entries
 }
+
+/** How long after one took another's place a tap is still the last one's: the second of a double tap. */
+private const val DOUBLE_TAP_MS = 400L
+
+/** A conversation reached from the one above or below, coming in. */
+private const val ARRIVAL_MS = 250
+private val ArrivalDistance = 48.dp
 
 /** The most messages a conversation lays out while folded (each mail view is a web view). */
 private const val PRELOADED_MESSAGES = 8

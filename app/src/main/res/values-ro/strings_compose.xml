@@ -135,4 +135,6 @@
     <string name="held_send_title">Un mesaj programat nu a fost trimis</string>
     <string name="held_send_body">Deschide Nimbra ca să vezi de ce.</string>
     <string name="held_send_unreadable">Nimbra nu poate citi ciorna lui pe acest telefon.</string>
+    <string name="typed_is_not_an_email_address">„%s” nu este o adresă de e-mail.</string>
+    <string name="unsent_message_kept">Mesajul dvs. netrimis a fost păstrat.</string>
 </resources>

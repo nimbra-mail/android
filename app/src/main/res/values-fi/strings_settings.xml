@@ -274,4 +274,8 @@
     <string name="show_attachments">Näytä liitteet</string>
     <string name="attachments_below">Viestin alla</string>
     <string name="attachments_above">Viestin yllä</string>
+    <string name="after_handling">Kun sähköposti on käsitelty</string>
+    <string name="after_handling_list">Takaisin luetteloon</string>
+    <string name="after_handling_next">Avaa seuraava</string>
+    <string name="after_handling_footnote">Toimintojen “Valmis”, “Torkuta”, “Siirrä roskakoriin” ja “Ilmoita roskapostiksi” jälkeen.</string>
 </resources>

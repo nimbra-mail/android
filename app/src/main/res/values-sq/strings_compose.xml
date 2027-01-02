@@ -127,4 +127,6 @@
     <string name="held_send_title">Një mesazh i planifikuar nuk u dërgua</string>
     <string name="held_send_body">Hapni Nimbra për të parë pse.</string>
     <string name="held_send_unreadable">Nimbra nuk mund ta lexojë draftin e tij në këtë telefon.</string>
+    <string name="typed_is_not_an_email_address">“%s” nuk është adresë email-i.</string>
+    <string name="unsent_message_kept">Mesazhi juaj i padërguar u ruajt.</string>
 </resources>

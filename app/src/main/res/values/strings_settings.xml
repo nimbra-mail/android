@@ -317,4 +317,8 @@
     <string name="show_attachments">Show attachments</string>
     <string name="attachments_below">Below message</string>
     <string name="attachments_above">Above message</string>
+    <string name="after_handling">After handling an email</string>
+    <string name="after_handling_list">Back to the list</string>
+    <string name="after_handling_next">Open the next one</string>
+    <string name="after_handling_footnote">After Done, Snooze, Move to trash or Report spam.</string>
 </resources>

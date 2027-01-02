@@ -127,4 +127,6 @@
     <string name="held_send_title">Ajastettua viestiä ei lähetetty</string>
     <string name="held_send_body">Avaa Nimbra nähdäksesi syyn.</string>
     <string name="held_send_unreadable">Nimbra ei pysty lukemaan sen luonnosta tällä puhelimella.</string>
+    <string name="typed_is_not_an_email_address">”%s” ei ole sähköpostiosoite.</string>
+    <string name="unsent_message_kept">Lähettämätön viestisi säilytettiin.</string>
 </resources>

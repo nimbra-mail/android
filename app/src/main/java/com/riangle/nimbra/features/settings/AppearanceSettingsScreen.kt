@@ -9,9 +9,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
+import com.riangle.nimbra.app.AppLayout
 import com.riangle.nimbra.design.GroupCard
 import com.riangle.nimbra.design.GroupFootnote
 import com.riangle.nimbra.design.ListRow
@@ -26,10 +28,12 @@ import com.riangle.nimbra.design.ThemeColors
 import com.riangle.nimbra.design.ThemeTile
 import com.riangle.nimbra.design.ToggleRow
 import com.riangle.nimbra.features.inboxzero.InboxZeroPicture
+import com.riangle.nimbra.model.AfterHandling
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.Appearance
 import com.riangle.nimbra.model.setAccountColors
+import com.riangle.nimbra.model.setAfterHandling
 import com.riangle.nimbra.model.setAppearance
 import com.riangle.nimbra.model.InboxType
 import com.riangle.nimbra.model.setInboxType
@@ -44,7 +48,8 @@ import com.riangle.nimbra.model.standardPreferences
  * dark, for the whole app) and its colors, what Inbox zero shows (the sun and the moon, or
  * Classic), the layout (the size of mail text, Inbox type, the order of a conversation, the
  * subject's line in a list, account colors, senders' pictures) and how mail is shown: its
- * original formatting, dark emails, remote images, and when a thread counts as read.
+ * original formatting, dark emails, remote images, when a thread counts as read, and what
+ * follows one handled.
  */
 @Composable
 fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPage) -> Unit, onBack: () -> Unit) {
@@ -172,5 +177,19 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
             )
         }
         GroupFootnote(stringResource(R.string.reading_footnote))
+        // On a screen always wide enough for three columns, the list picks the next one itself.
+        if (LocalConfiguration.current.smallestScreenWidthDp < AppLayout.REGULAR_WIDTH) {
+            GroupCard {
+                MenuRow(
+                    stringResource(R.string.after_handling),
+                    selection = state.afterHandling,
+                    options = AfterHandling.entries.map { it to stringResource(it.label) },
+                    onSelect = { model.setAfterHandling(it) },
+                    icon = NimbraIcon.Done,
+                    divider = false,
+                )
+            }
+            GroupFootnote(stringResource(R.string.after_handling_footnote))
+        }
     }
 }

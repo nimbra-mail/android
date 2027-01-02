@@ -40,6 +40,10 @@ object Recipients {
         return Found(chips, rest)
     }
 
+    /** The first thing typed in a field that is not an address, if any. */
+    fun mistake(text: String, isAddress: (String) -> Boolean): String? =
+        text.split(',', ';').map { it.trim() }.firstOrNull { it.isNotEmpty() && !isAddress(address(it)) }
+
     /** The bare address of "Name <address>", or the text itself. */
     fun address(text: String): String {
         val trimmed = text.trim()

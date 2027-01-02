@@ -73,7 +73,7 @@ class MailWebTest {
 
     // Where the mail view may go
 
-    @Test fun onlyTappedWebOrMailLinksLeave() {
+    @Test fun onlyTappedWebMailOrPhoneLinksLeave() {
         val web = "https://example.com/a"
         val mail = "mailto:a@example.com"
         assertEquals(MailNavigation.Open(web), MailNavigation.decide(web, tapped = true))
@@ -83,9 +83,14 @@ class MailWebTest {
         assertEquals(MailNavigation.Open(message), MailNavigation.decide(message, tapped = true))
         assertEquals(MailNavigation.Cancel, MailNavigation.decide(message, tapped = false))
         assertFalse(MailNavigation.leavesApp(message))
+        // A phone number too, and never by itself.
+        val phone = "tel:+33123456789"
+        assertEquals(MailNavigation.Open(phone), MailNavigation.decide(phone, tapped = true))
+        assertEquals(MailNavigation.Cancel, MailNavigation.decide(phone, tapped = false))
+        assertFalse(MailNavigation.leavesApp(phone))
         // What the mail starts by itself (a meta refresh, a frame) goes nowhere.
         assertEquals(MailNavigation.Cancel, MailNavigation.decide(web, tapped = false))
-        for (link in listOf("javascript:alert(1)", "file:///etc/hosts", "data:text/html,hi", "tel:123", "nimbra-image:https://a.example/x", "https://", "about:blank")) {
+        for (link in listOf("javascript:alert(1)", "file:///etc/hosts", "data:text/html,hi", "tel:*21*0123456789%23", "facetime:+33123456789", "nimbra-image:https://a.example/x", "https://", "about:blank")) {
             assertEquals(link, MailNavigation.Cancel, MailNavigation.decide(link, tapped = true))
         }
         assertEquals(MailNavigation.Cancel, MailNavigation.decide(null, tapped = true))

@@ -127,4 +127,6 @@
     <string name="held_send_title">Egy ütemezett üzenet nem lett elküldve</string>
     <string name="held_send_body">Nyisd meg a Nimbrát az okért.</string>
     <string name="held_send_unreadable">A Nimbra nem tudja elolvasni a piszkozatát ezen a telefonon.</string>
+    <string name="typed_is_not_an_email_address">A(z) „%s” nem e-mail-cím.</string>
+    <string name="unsent_message_kept">Az el nem küldött üzeneted megmaradt.</string>
 </resources>

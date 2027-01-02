@@ -15,6 +15,8 @@ data class Toast(
     val what: What,
     /** Undo, when there is one: the id of the undo the model keeps (`show`). */
     val undo: Long? = null,
+    /** Open, when that is its action instead: the id of what the model keeps for it (`show`). */
+    val open: Long? = null,
     /** How long it stays, in milliseconds; null keeps it until something replaces it. */
     val durationMs: Long? = 4_000,
     /** Undo send: the held message's [OutboxItem] id, which Undo takes back. */
@@ -122,6 +124,8 @@ data class Toast(
          * for [why]; [kept] on the phone, so quitting cannot lose it.
          */
         data class DraftHeld(val why: Words?, val kept: Boolean) : What
+        /** Nimbra was closed while a message was being written, and it is still here (Open). */
+        data object MessageKept : What
         /** A draft opened from Drafts is no longer there. */
         data object DraftGone : What
         /** Unsubscribe by mail while a message is being written. */

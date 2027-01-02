@@ -152,6 +152,11 @@ data class AppState(
     val readerImagesFlipped: Set<ThreadKey> = emptySet(),
     /** The toast over the tab bar or the thread's action bar (Undo). */
     val toast: Toast? = null,
+    /**
+     * The toasts of messages still in their undo time that a newer one took the place of, oldest
+     * first. Each comes back as [toast] when the newer one goes.
+     */
+    val heldSendToasts: List<Toast> = emptyList(),
     /** Threads picked in a list to act on together, while selecting (AppModelSelection). */
     val selection: ThreadSelection? = null,
     /** The last engine call could not reach a server. Cleared by the next that does. */
@@ -223,6 +228,8 @@ data class AppState(
     val zeroLook: ZeroLook = ZeroLook.SunAndMoon,
     /** Settings › Appearance › Account colors: rows of a list of several accounts wear their account's colour. */
     val accountColors: Boolean = false,
+    /** Where an open conversation goes once it is handled. Kept on this phone. */
+    val afterHandling: AfterHandling = AfterHandling.List,
     /** 08 · Settings is up (the account menu or Mailboxes opened it), and where it opened. */
     val showsSettings: Boolean = false,
     val settingsOpening: SettingsOpening = SettingsOpening.Home,
@@ -358,7 +365,7 @@ class AppModel(
     internal val upkeep: Upkeep = Upkeep(),
     /** What Settings keeps on the phone, its contacts and its image decoders. */
     internal val device: Device = Device(),
-    /** Where closed messages that could not be saved are kept; null keeps none (the demo, most tests). */
+    /** Where messages not saved yet are kept, closed or being written; null keeps none (the demo, most tests). */
     internal val heldDraftStore: HeldDraftStore? = null,
 ) : ViewModel() {
     internal val _state = MutableStateFlow(
@@ -369,6 +376,7 @@ class AppModel(
             inboxType = device.settings.inboxType,
             zeroLook = device.settings.zeroLook,
             accountColors = device.settings.accountColors,
+            afterHandling = device.settings.afterHandling,
             settings = SettingsState(usageCounts = device.settings.usageCounts),
         ),
     )
@@ -448,6 +456,8 @@ class AppModel(
     internal val readingScheduled = mutableSetOf<ScheduledKey>()
     /** Closed composers kept until they can be saved (AppModelHeldDrafts); on disk too. */
     internal val heldDrafts = mutableListOf<Composer>()
+    /** Those an earlier run was still writing, until one is offered ([offerKept]). */
+    internal val keptOpen = mutableListOf<Composer>()
     /** What earlier runs kept of them was read. */
     internal var areHeldDraftsRestored = false
     /**

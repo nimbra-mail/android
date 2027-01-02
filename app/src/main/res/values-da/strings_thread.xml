@@ -143,4 +143,9 @@
         <item quantity="one">Vis %d vedhæftet fil mere</item>
         <item quantity="other">Vis %d vedhæftede filer mere</item>
     </plurals>
+    <string name="reply_all_count">Svar alle (%d)</string>
+    <string name="reply_options">Svar, valgmuligheder</string>
+    <string name="call_number">Ring til %s</string>
+    <string name="message_number">Send besked til %s</string>
+    <string name="copy_number">Kopiér nummer</string>
 </resources>

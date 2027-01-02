@@ -143,4 +143,9 @@
         <item quantity="one">Shfaq edhe %d bashkëngjitje</item>
         <item quantity="other">Shfaq edhe %d bashkëngjitje</item>
     </plurals>
+    <string name="reply_all_count">Përgjigju të gjithëve (%d)</string>
+    <string name="reply_options">Përgjigju, mundësi</string>
+    <string name="call_number">Telefono %s</string>
+    <string name="message_number">Dërgo mesazh te %s</string>
+    <string name="copy_number">Kopjo numrin</string>
 </resources>

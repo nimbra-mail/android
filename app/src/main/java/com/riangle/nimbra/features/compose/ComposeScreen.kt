@@ -58,6 +58,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -173,8 +174,12 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
     val editor = remember(composer.id) { ComposeEditorModel() }
     val requesters = remember { Composer.Field.entries.associateWith { FocusRequester() } }
     val subjectFocus = remember { FocusRequester() }
+    /** The message's page was ready once: loaded again (a rotation, its process gone), it does not move the cursor. */
+    var hasOpened by rememberSaveable(composer.id) { mutableStateOf(false) }
     var focused by remember { mutableStateOf<Composer.Field?>(null) }
     var suggestions by remember { mutableStateOf(emptyList<Person>()) }
+    /** What was typed when `suggestions` were looked up: they trail the typing a little. */
+    var suggestionsQuery by remember { mutableStateOf("") }
     var isPickingFrom by remember { mutableStateOf(false) }
     var isClosing by remember { mutableStateOf(false) }
     var isPickingSignature by remember { mutableStateOf(false) }
@@ -272,11 +277,15 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
         editor.ready = {
             editor.load(composer.written, composer.quoted, focus = false)
             // Opened from Mailboxes › Templates: its text goes in, ready to go on after it.
-            composer.template?.let {
+            val template = composer.template
+            if (template != null) {
                 composer.template = null
-                editor.insertTemplate(it)
+                editor.insertTemplate(template)
+                editor.type()
+            } else if (!hasOpened && focused == null && !isSubjectFocused && composer.startsInMessage) {
                 editor.type()
             }
+            hasOpened = true
             scope.launch { showSignature() }
         }
         if (composer.template == null && composer.to.isEmpty() && composer.kind != Composer.Kind.Draft) requesters.getValue(Composer.Field.To).requestFocus()
@@ -293,11 +302,53 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
     LaunchedEffect(query, focused) {
         if (query.isBlank()) {
             suggestions = emptyList()
+            suggestionsQuery = ""
             return@LaunchedEffect
         }
         delay(120)
         suggestions = model.suggestions(query, composer)
+        suggestionsQuery = query.trim()
     }
+
+    fun pick(person: Person, field: Composer.Field) {
+        composer.add(person.address, field)
+        suggestions = emptyList()
+        suggestionsQuery = ""
+        model.composerChanged(composer)
+    }
+
+    fun leave(field: Composer.Field) {
+        when (field) {
+            Composer.Field.To -> if (composer.showsCcBcc) requesters.getValue(Composer.Field.Cc) else subjectFocus
+            Composer.Field.Cc -> requesters.getValue(Composer.Field.Bcc)
+            Composer.Field.Bcc -> subjectFocus
+        }.requestFocus()
+    }
+
+    /**
+     * The keyboard's Next, or Enter on a hardware one: a finished address becomes a chip, and a
+     * name being typed the highlighted suggestion, with the cursor still there for the next
+     * person. With neither, on to the next field.
+     */
+    fun finish(field: Composer.Field) {
+        composer.chipify(field, all = true)
+        val typed = composer.typing(field).trim()
+        if (typed.isEmpty()) return leave(field)
+        if (suggestionsQuery == typed) {
+            suggestions.firstOrNull()?.let { pick(it, field) } ?: leave(field)
+            return
+        }
+        // The list is still that of what was typed before: never pick someone from it, nor
+        // someone not shown yet. The one for what is typed now comes up, for Next to pick from.
+        scope.launch {
+            val found = model.suggestions(typed, composer)
+            if (focused != field || composer.typing(field).trim() != typed) return@launch
+            suggestions = found
+            suggestionsQuery = typed
+            if (found.isEmpty()) leave(field)
+        }
+    }
+
     LaunchedEffect(isPickingFrom) { if (isPickingFrom) model.refreshListedAliases() }
 
     PredictiveBackHandler(enabled = !isClosing) { progress ->
@@ -417,14 +468,7 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
                                             if (isFocused) focused = field else if (focused == field) focused = null
                                         },
                                         changed = { model.composerChanged(composer) },
-                                        submit = {
-                                            composer.chipify(field, all = true)
-                                            when (field) {
-                                                Composer.Field.To -> if (composer.showsCcBcc) requesters.getValue(Composer.Field.Cc).requestFocus() else subjectFocus.requestFocus()
-                                                Composer.Field.Cc -> requesters.getValue(Composer.Field.Bcc).requestFocus()
-                                                Composer.Field.Bcc -> subjectFocus.requestFocus()
-                                            }
-                                        },
+                                        submit = { finish(field) },
                                         showCcBcc = if (field == Composer.Field.To && !composer.showsCcBcc) {
                                             {
                                                 composer.showsCcBcc = true
@@ -508,11 +552,7 @@ fun ComposeScreen(model: AppModel, state: AppState, composer: Composer) {
                         .background(colors.surfaceRaised),
                 ) {
                     Box(Modifier.verticalScroll(rememberScrollState())) {
-                        SuggestionList(suggestions, composer.typing(suggestingIn), vouched = state::vouched, pick = { person ->
-                            composer.add(person.address, suggestingIn)
-                            suggestions = emptyList()
-                            model.composerChanged(composer)
-                        })
+                        SuggestionList(suggestions, composer.typing(suggestingIn), vouched = state::vouched, pick = { pick(it, suggestingIn) })
                     }
                     RowDivider(Modifier.align(Alignment.BottomStart))
                 }

@@ -71,6 +71,7 @@ enum class NimbraIcon(@DrawableRes val drawable: Int) {
     Next(R.drawable.ic_next),
     Pen(R.drawable.ic_pen),
     Pencil(R.drawable.ic_pencil),
+    Phone(R.drawable.ic_phone),
     Plus(R.drawable.ic_plus),
     Quote(R.drawable.ic_quote),
     Reload(R.drawable.ic_reload),

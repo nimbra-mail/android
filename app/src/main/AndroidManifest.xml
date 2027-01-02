@@ -14,6 +14,15 @@
     <queries>
         <!-- Whether the phone has contacts to give (Contacts is not available without). -->
         <provider android:authorities="com.android.contacts" />
+        <!-- Whether the device can call or text a number an email links to: many tablets cannot. -->
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>
     </queries>
 
     <application
@@ -35,6 +44,12 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- "Open your mail app" buttons, as after a sign-up that sends a link, offer Nimbra too. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.APP_EMAIL" />
             </intent-filter>
             <!-- Google's sign-in page comes back to the client id reversed. -->
             <intent-filter>

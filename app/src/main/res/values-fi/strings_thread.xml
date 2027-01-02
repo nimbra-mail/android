@@ -143,4 +143,9 @@
         <item quantity="one">Näytä %d liite lisää</item>
         <item quantity="other">Näytä %d liitettä lisää</item>
     </plurals>
+    <string name="reply_all_count">Vastaa kaikille (%d)</string>
+    <string name="reply_options">Vastaa, valinnat</string>
+    <string name="call_number">Soita %s</string>
+    <string name="message_number">Lähetä viesti: %s</string>
+    <string name="copy_number">Kopioi numero</string>
 </resources>

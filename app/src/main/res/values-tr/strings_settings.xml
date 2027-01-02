@@ -274,4 +274,8 @@
     <string name="show_attachments">Ekleri göster</string>
     <string name="attachments_below">Mesajın altında</string>
     <string name="attachments_above">Mesajın üstünde</string>
+    <string name="after_handling">Bir e-posta işlendikten sonra</string>
+    <string name="after_handling_list">Listeye dön</string>
+    <string name="after_handling_next">Sonrakini aç</string>
+    <string name="after_handling_footnote">“Bitti”, “Ertele”, “Çöp kutusuna taşı” veya “Spam bildir” işleminden sonra.</string>
 </resources>

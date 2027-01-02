@@ -13,6 +13,7 @@ import com.riangle.nimbra.model.defaultFrom
 import com.riangle.nimbra.model.endSelecting
 import com.riangle.nimbra.model.selectAll
 import com.riangle.nimbra.model.mailIsInFront
+import com.riangle.nimbra.model.newestUndoToast
 import com.riangle.nimbra.model.markRead
 import com.riangle.nimbra.model.markUnread
 import com.riangle.nimbra.model.replyAllReachesOthers
@@ -166,7 +167,7 @@ object MailCommands {
             MailCommand.Trash -> shown?.trash != null
             MailCommand.ReportSpam -> shown?.spam != null
             MailCommand.Star, MailCommand.ReadOrUnread -> shown?.let { state.thread(it.key) } != null
-            MailCommand.Undo -> inFront && state.toast?.hasUndo == true
+            MailCommand.Undo -> inFront && state.newestUndoToast != null
             MailCommand.NextThread -> shown?.next != null
             MailCommand.PreviousThread -> shown?.previous != null
             MailCommand.Search -> inFront && keys.search != null

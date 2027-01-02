@@ -9,6 +9,7 @@ import com.riangle.nimbra.core.MarkReadChoice
 import com.riangle.nimbra.core.TextSize
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.engine.OAuthProvider
+import com.riangle.nimbra.model.AfterHandling
 import com.riangle.nimbra.model.Appearance
 import com.riangle.nimbra.model.CheckInterval
 import com.riangle.nimbra.model.FoldersChoice
@@ -63,6 +64,13 @@ val ZeroLook.label: Int
     get() = when (this) {
         ZeroLook.SunAndMoon -> R.string.inbox_zero_sun_and_moon
         ZeroLook.Classic -> R.string.inbox_zero_classic
+    }
+
+@get:StringRes
+val AfterHandling.label: Int
+    get() = when (this) {
+        AfterHandling.List -> R.string.after_handling_list
+        AfterHandling.Next -> R.string.after_handling_next
     }
 
 @get:StringRes

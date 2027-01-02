@@ -54,6 +54,45 @@ class LinksTest {
         assertFalse(engine.base.calls.any { it.startsWith("act") || it.startsWith("apply") })
     }
 
+    @Test fun aMailtoLinkThatStartsTheAppWaitsForItToBeOpen() = runTest {
+        val model = FakeEngine.model(FakeEngine(listOf(gmail)), this)
+        model.openMailtoFromOutside("mailto:ben@example.com?subject=Lunch")
+        assertNull(model.state.value.composer)
+        model.openSettings()
+        model.start()
+        advanceUntilIdle()
+        val composer = model.state.value.composer!!
+        assertEquals(listOf("ben@example.com"), composer.to)
+        assertEquals("Lunch", composer.subject)
+        assertFalse(model.state.value.showsSettings)
+    }
+
+    @Test fun aLongTextGivenBesideALinkIsWhole() {
+        val text = "plain words ".repeat(5_000)
+        assertEquals(text, FakeFunctions().parseMailto(mailtoWith("mailto:", text = text))!!.body)
+        // Never past what the engine reads.
+        assertTrue(mailtoWith("mailto:", text = "\u65e5".repeat(60_000)).length < 256 * 1024)
+    }
+
+    @Test fun whatAnAppGivesBesideAMailtoLinkIsInTheMessage() {
+        val functions = FakeFunctions()
+        val bare = functions.parseMailto(
+            mailtoWith("mailto:", listOf("ana@example.com", "ben@example.com"), listOf("cy@example.com"), listOf("di@example.com"), "Lunch & tea", "Friday?\n1 + 1 = 2"),
+        )!!
+        assertEquals(listOf("cy@example.com"), bare.cc)
+        assertEquals(listOf("di@example.com"), bare.bcc)
+        assertEquals("Lunch & tea", bare.subject)
+        assertEquals("Friday?\n1 + 1 = 2", bare.body)
+        // The link's own subject and text come first.
+        assertEquals(
+            "mailto:ana@example.com?Subject=Hi&cc=cy%40example.com&body=Text",
+            mailtoWith("mailto:ana@example.com?Subject=Hi#top", cc = listOf("cy@example.com", " "), subject = "Lunch", text = "Text"),
+        )
+        assertEquals("mailto:?to=ana%40example.com&to=ben%40example.com", mailtoWith("mailto:", to = listOf("ana@example.com", "ben@example.com")))
+        // Nothing beside it: the link as it came.
+        assertEquals("mailto:ana@example.com", mailtoWith("mailto:ana@example.com", subject = ""))
+    }
+
     @Test fun aLinkNoAccountHasSaysSo() = runTest {
         val model = FakeEngine.model(Linked(FakeEngine(listOf(gmail))), this)
         model.start()

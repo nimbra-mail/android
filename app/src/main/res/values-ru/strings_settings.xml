@@ -278,4 +278,8 @@
     <string name="show_attachments">Показывать вложения</string>
     <string name="attachments_below">Под письмом</string>
     <string name="attachments_above">Над письмом</string>
+    <string name="after_handling">После обработки письма</string>
+    <string name="after_handling_list">Вернуться к списку</string>
+    <string name="after_handling_next">Открыть следующее</string>
+    <string name="after_handling_footnote">После действий: «Готово», «Отложить», «Переместить в корзину» или «Сообщить о спаме».</string>
 </resources>

@@ -13,6 +13,7 @@ import com.riangle.nimbra.model.FakeEngine.Companion.model
 import com.riangle.nimbra.model.FakeEngine.Companion.row
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -79,6 +80,101 @@ class SendingTest {
         assertSame(composer, model.state.value.composer)
         advanceTimeBy(20_000)
         assertEquals(0, engine.sends.single().deliveries)
+    }
+
+    // Undo send under another toast
+
+    private val Toast.isSending get() = what == Toast.What.Sending
+    private fun AppModel.whats() = state.value.windowToasts.map { it.what }
+
+    @Test fun anotherToastLeavesUndoSendUpForItsWholeTime() = runTest {
+        val (model, engine) = started()
+        model.toastSleep = { delay(it) }
+        val composer = writing(model)
+        model.work.launch { model.send(composer) }
+        val sending = model.state.value.toast!!
+
+        advanceTimeBy(2_000)
+        model.show(Toast(Toast.What.MovedToTrash)) {}
+        assertEquals(listOf(Toast.What.MovedToTrash, Toast.What.Sending), model.whats())
+        // A second one takes the first one's place, not the send's.
+        model.show(Toast(Toast.What.MarkedDone)) {}
+        assertEquals(listOf(Toast.What.MarkedDone, Toast.What.Sending), model.whats())
+
+        advanceTimeBy(4_001)
+        // The time it has left, not a new one.
+        assertEquals(listOf(sending), model.state.value.windowToasts)
+
+        model.undoToast(sending)
+        assertSame(composer, model.state.value.composer)
+        assertTrue(model.state.value.windowToasts.isEmpty())
+        advanceTimeBy(10_000)
+        assertEquals(0, engine.sends.single().deliveries)
+    }
+
+    @Test fun eachOfTwoToastsUndoesItsOwn() = runTest {
+        for (sendFirst in listOf(true, false)) {
+            val (model) = started()
+            val composer = writing(model)
+            model.work.launch { model.send(composer) }
+            val sending = model.state.value.toast!!
+            var undone = 0
+            model.show(Toast(Toast.What.MovedToTrash)) { undone += 1 }
+            val trash = model.state.value.toast!!
+            // The Undo key goes from the newest back.
+            assertEquals(trash, model.state.value.newestUndoToast)
+
+            model.undoToast(if (sendFirst) sending else trash)
+            assertEquals(listOf(if (sendFirst) trash else sending), model.state.value.windowToasts)
+            assertEquals(if (sendFirst) 0 else 1, undone)
+            model.undoToast()
+            assertTrue(model.state.value.windowToasts.isEmpty())
+            assertEquals(1, undone)
+            assertSame(composer, model.state.value.composer)
+        }
+    }
+
+    @Test fun twoSendsInARowCanBothBeTakenBack() = runTest {
+        val (model) = started()
+        val first = writing(model)
+        model.work.launch { model.send(first) }
+        val one = model.state.value.toast!!
+        advanceTimeBy(2_000)
+        val second = writing(model)
+        model.work.launch { model.send(second) }
+        val two = model.state.value.toast!!
+        assertEquals(listOf(two, one), model.state.value.windowToasts)
+
+        // Two at most: the first waits, and is back once there is room.
+        model.show(Toast(Toast.What.MovedToTrash)) {}
+        assertEquals(listOf(Toast.What.MovedToTrash, Toast.What.Sending), model.whats())
+        assertEquals(two, model.state.value.windowToasts.last())
+        model.undoToast(two)
+        assertSame(second, model.state.value.composer)
+        assertEquals(one, model.state.value.windowToasts.last())
+        model.dismissToast()
+        assertEquals(listOf(one), model.state.value.windowToasts)
+
+        model.undoToast()
+        assertSame(first, model.state.value.composer)
+        assertTrue(model.state.value.windowToasts.isEmpty())
+    }
+
+    @Test fun aMessageThatLeavesTakesItsUndoWithIt() = runTest {
+        val (model) = started()
+        model.work.launch { model.send(writing(model)) }
+        advanceTimeBy(4_000)
+        model.work.launch { model.send(writing(model)) }
+        val second = model.state.value.toast!!
+
+        advanceTimeBy(6_001)
+        // The second can still be taken back, under what is said of the first.
+        assertEquals(listOf(Toast.What.MessageSent(), Toast.What.Sending), model.whats())
+        assertEquals(second, model.state.value.windowToasts.last())
+
+        advanceTimeBy(4_001)
+        assertTrue(model.state.value.windowToasts.none { it.isSending })
+        assertTrue(model.state.value.windowToasts.none { it.hasUndo })
     }
 
     @Test fun undoIsTooLateOnceItIsDelivered() = runTest {

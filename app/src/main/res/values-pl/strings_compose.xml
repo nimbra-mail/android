@@ -143,4 +143,6 @@
     <string name="held_send_title">Zaplanowana wiadomość nie została wysłana</string>
     <string name="held_send_body">Otwórz Nimbrę, by poznać powód.</string>
     <string name="held_send_unreadable">Nimbra nie może odczytać jej szkicu na tym telefonie.</string>
+    <string name="typed_is_not_an_email_address">„%s” to nie jest adres e-mail.</string>
+    <string name="unsent_message_kept">Twoja niewysłana wiadomość została zachowana.</string>
 </resources>

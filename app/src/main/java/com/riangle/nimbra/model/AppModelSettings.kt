@@ -227,6 +227,12 @@ fun AppModel.setAccountColors(on: Boolean) {
     _state.update { it.copy(accountColors = on) }
 }
 
+/** Settings › Appearance › Reading › After handling an email, kept on this phone. */
+fun AppModel.setAfterHandling(choice: AfterHandling) {
+    device.settings.afterHandling = choice
+    _state.update { it.copy(afterHandling = choice) }
+}
+
 /** Settings › Privacy & Security › Anonymous usage counts. */
 fun AppModel.setUsageCounts(on: Boolean) {
     device.settings.usageCounts = on

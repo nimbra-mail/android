@@ -143,4 +143,9 @@
         <item quantity="one">Εμφάνιση %d ακόμη συνημμένου</item>
         <item quantity="other">Εμφάνιση %d ακόμη συνημμένων</item>
     </plurals>
+    <string name="reply_all_count">Απάντηση σε όλους (%d)</string>
+    <string name="reply_options">Απάντηση, επιλογές</string>
+    <string name="call_number">Κλήση %s</string>
+    <string name="message_number">Μήνυμα στο %s</string>
+    <string name="copy_number">Αντιγραφή αριθμού</string>
 </resources>

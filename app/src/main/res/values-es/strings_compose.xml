@@ -134,4 +134,6 @@
     <string name="held_send_title">No se ha enviado un mensaje programado</string>
     <string name="held_send_body">Abre Nimbra para ver por qué.</string>
     <string name="held_send_unreadable">Nimbra no puede leer su borrador en este teléfono.</string>
+    <string name="typed_is_not_an_email_address">«%s» no es una dirección de correo.</string>
+    <string name="unsent_message_kept">Se ha conservado tu mensaje sin enviar.</string>
 </resources>

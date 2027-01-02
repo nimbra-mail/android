@@ -275,4 +275,8 @@
     <string name="show_attachments">Mostrar anexos</string>
     <string name="attachments_below">Abaixo da mensagem</string>
     <string name="attachments_above">Acima da mensagem</string>
+    <string name="after_handling">Depois de tratar um e-mail</string>
+    <string name="after_handling_list">Voltar à lista</string>
+    <string name="after_handling_next">Abrir o próximo</string>
+    <string name="after_handling_footnote">Depois de “Concluir”, “Adiar”, “Mover para a lixeira” ou “Denunciar spam”.</string>
 </resources>

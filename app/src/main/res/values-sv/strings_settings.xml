@@ -274,4 +274,8 @@
     <string name="show_attachments">Visa bilagor</string>
     <string name="attachments_below">Under meddelandet</string>
     <string name="attachments_above">Ovanför meddelandet</string>
+    <string name="after_handling">När ett mejl har hanterats</string>
+    <string name="after_handling_list">Tillbaka till listan</string>
+    <string name="after_handling_next">Öppna nästa</string>
+    <string name="after_handling_footnote">Efter “Klart”, “Snooza”, “Flytta till papperskorgen” eller “Rapportera skräppost”.</string>
 </resources>

@@ -127,4 +127,6 @@
     <string name="held_send_title">En planlagt melding ble ikke sendt</string>
     <string name="held_send_body">Åpne Nimbra for å se hvorfor.</string>
     <string name="held_send_unreadable">Nimbra kan ikke lese utkastet på denne telefonen.</string>
+    <string name="typed_is_not_an_email_address">«%s» er ikke en e-postadresse.</string>
+    <string name="unsent_message_kept">Den usendte meldingen din er tatt vare på.</string>
 </resources>

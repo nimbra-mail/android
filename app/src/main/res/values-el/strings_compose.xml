@@ -127,4 +127,6 @@
     <string name="held_send_title">Ένα προγραμματισμένο μήνυμα δεν στάλθηκε</string>
     <string name="held_send_body">Ανοίξτε το Nimbra για να δείτε γιατί.</string>
     <string name="held_send_unreadable">Το Nimbra δεν μπορεί να διαβάσει το πρόχειρό του σε αυτό το τηλέφωνο.</string>
+    <string name="typed_is_not_an_email_address">Το «%s» δεν είναι διεύθυνση email.</string>
+    <string name="unsent_message_kept">Το μήνυμα που δεν στείλατε διατηρήθηκε.</string>
 </resources>

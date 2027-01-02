@@ -52,6 +52,7 @@ import com.riangle.nimbra.features.compose.ComposeScreen
 import com.riangle.nimbra.features.notifications.NotificationAskSheet
 import com.riangle.nimbra.features.filters.FilterSheet
 import com.riangle.nimbra.features.settings.SettingsSheet
+import com.riangle.nimbra.features.thread.web.WebEngineAhead
 import com.riangle.nimbra.features.welcome.WelcomeScreen
 import com.riangle.nimbra.model.AddAccountStart
 import com.riangle.nimbra.model.AppModel
@@ -155,6 +156,7 @@ fun NimbraApp(model: AppModel) {
     if (state.alert == null && state.composer == null) state.heldSends.firstOrNull()?.let { HeldSendDialog(it, model) }
     StayCurrent(model, state.phase, state.accountId, state.snoozes)
     KeepPictures(model, state)
+    WebEngineAhead(state.phase == Phase.SignedIn)
     FollowNetwork(model, state)
 }
 

@@ -119,4 +119,6 @@
     <string name="held_send_title">예약된 메시지가 전송되지 않았습니다</string>
     <string name="held_send_body">Nimbra를 열어 이유를 확인하세요.</string>
     <string name="held_send_unreadable">이 휴대전화에서 Nimbra가 초안을 읽을 수 없습니다.</string>
+    <string name="typed_is_not_an_email_address">“%s”은(는) 이메일 주소가 아닙니다.</string>
+    <string name="unsent_message_kept">보내지 않은 메시지가 보관되어 있습니다.</string>
 </resources>

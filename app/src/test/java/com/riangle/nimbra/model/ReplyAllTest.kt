@@ -70,4 +70,35 @@ class ReplyAllTest {
         val read = unread.copy(opened = mapOf(key to OpenedThread(row("t1"), listOf(mail(ben, to = listOf(Person("", "ana@example.org")), cc = listOf(ana))))))
         assertEquals(true, read.replyAllReachesOthers(key))
     }
+
+    // What Reply asks (iOS: ReadingOrderTests' replyAsksOnlyWhenItWentToSeveralPeople)
+
+    @Test fun eachAnswerReachesWhomTheEngineWritesTo() {
+        val toMe = mail(ana, to = listOf(me)).answerReach(own)
+        assertEquals(setOf("ana@example.com"), toMe.reply)
+        assertEquals(toMe.reply, toMe.all)
+        val toBoth = mail(ana, to = listOf(me, ben), cc = listOf(Person("", "Carla@example.com"))).answerReach(own)
+        assertEquals(setOf("ana@example.com"), toBoth.reply)
+        assertEquals(setOf("ana@example.com", "ben@example.com", "carla@example.com"), toBoth.all)
+        // The account's own message: Reply writes to everyone it was to.
+        val mine = mail(me, to = listOf(ana, ben), cc = listOf(Person("", "carla@example.com"))).answerReach(own)
+        assertEquals(2, mine.reply.size)
+        assertEquals(3, mine.all.size)
+    }
+
+    @Test fun replyAsksOnlyWhenItWentToSeveralPeople() {
+        val key = ThreadKey(imap.id, "t1")
+        val self = Person("", imap.email)
+        fun choices(message: MailMessage?) = AppState(
+            allAccounts = listOf(imap),
+            opened = mapOf(key to OpenedThread(row("t1"), listOfNotNull(message))),
+        ).replyChoices(key)
+        assertNull(choices(null))
+        assertNull(choices(mail(ana, to = listOf(self))))
+        assertEquals(ReplyChoices("Ana", 2), choices(mail(ana, to = listOf(self, ben))))
+        // From the Reply-To, by its own name.
+        assertEquals(ReplyChoices("Ben", 2), choices(mail(ana, to = listOf(self, ana), replyTo = ben)))
+        // Several people to answer: none is named.
+        assertEquals(ReplyChoices(null, 3), choices(mail(self, to = listOf(ana, ben), cc = listOf(Person("", "carla@example.com")))))
+    }
 }

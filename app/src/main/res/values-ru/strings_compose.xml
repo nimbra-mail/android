@@ -143,4 +143,6 @@
     <string name="held_send_title">Запланированное письмо не отправлено</string>
     <string name="held_send_body">Откройте Nimbra, чтобы узнать причину.</string>
     <string name="held_send_unreadable">Nimbra не может прочитать его черновик на этом телефоне.</string>
+    <string name="typed_is_not_an_email_address">«%s» не является адресом электронной почты.</string>
+    <string name="unsent_message_kept">Ваше неотправленное сообщение сохранено.</string>
 </resources>

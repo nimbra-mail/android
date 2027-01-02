@@ -34,6 +34,9 @@ fun AppModel.present(composer: Composer) {
     // One composer at a time: what was open is kept as a draft.
     if (open != null && open.id != composer.id) close(open)
     composer.isClosed = false
+    composer.isOffered = false
+    // On disk as closed, perhaps: written down again as open when Nimbra leaves the front.
+    composer.keptEdits = null
     _state.update { it.copy(composer = composer) }
 }
 
@@ -54,6 +57,7 @@ fun AppModel.close(composer: Composer) {
             if (composer.isDirty) saveDraft(composer)
             // A save still out finishes first, so Drafts lists what it saved.
             while (composer.isSaving) composeSleep(200)
+            forgetIfSaved(composer)
             // Not saved: it is kept until it can be, or comes back to be fixed (AppModelHeldDrafts).
             keepUnsaved(composer)
             tellNotScheduled(composer)
@@ -113,6 +117,8 @@ fun AppModel.composerChanged(composer: Composer) {
     dropStaleBlock(composer)
     // Its page's last words came after it closed: saved now, not after a pause.
     if (composer.isClosed) return close(composer)
+    // They came after Nimbra left the front, where Android may stop it at any time.
+    if (inBackground) work.launch { keepAsWritten(composer) }
     val pause = if (composer.files.isEmpty() && composer.kept.isEmpty()) 2_500L else 10_000L
     draftSaves.remove(composer.id)?.cancel()
     // A scheduled one must not go to someone taken out, whatever happens to Nimbra: at once.
@@ -130,6 +136,11 @@ fun AppModel.composerChanged(composer: Composer) {
  * engine encrypts it for its writer alone) or not at all, and the composer says why.
  */
 suspend fun AppModel.saveDraft(composer: Composer, explicit: Boolean = false) {
+    saveDraftNow(composer, explicit)
+    keepAfterSave(composer)
+}
+
+private suspend fun AppModel.saveDraftNow(composer: Composer, explicit: Boolean = false) {
     if (composer.isSending) return
     // Before all else, also a save still out: what is on the schedule goes to someone taken out.
     if (composer.hasLostRecipient) takeOffSchedule(composer)
@@ -189,8 +200,11 @@ suspend fun AppModel.saveDraft(composer: Composer, explicit: Boolean = false) {
                 loadScheduled(account)
             }
         }
+        // Changed since: what is on disk may name no draft, or another. Said there now, or a
+        // launch after this would save it as one more.
+        if (composer.heldAs != null && composer.isUnsaved) startKeeping(composer)
     }
-    if (composer.resave && !composer.isSending) saveDraft(composer)
+    if (composer.resave && !composer.isSending) saveDraftNow(composer)
 }
 
 /** A draft that cannot be protected as it asks: never saved with less. */

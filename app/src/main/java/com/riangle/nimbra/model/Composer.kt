@@ -18,6 +18,7 @@ import com.riangle.nimbra.core.SignatureInfo
 import com.riangle.nimbra.engine.EngineFunctions
 import com.riangle.nimbra.engine.MailError
 import java.util.concurrent.atomic.AtomicLong
+import kotlinx.coroutines.Deferred
 
 /**
  * A message being written: new, an answer, a saved draft or a `mailto:` link. Held by
@@ -196,6 +197,12 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
     internal var hasComeBack = false
     /** Names it among the messages kept on disk until they are saved ([HeldDraftStore]). */
     internal var heldAs: String? = null
+    /** The edits and the time of what was last written there, and that writing: one at a time, in order ([startKeeping]). */
+    internal var keptEdits: Int? = null
+    internal var keptAt: Long? = null
+    internal var keeping: Deferred<Boolean>? = null
+    /** A toast offers to open it ([offerKept]), until it is shown some other way. */
+    internal var isOffered = false
 
     /** Edits since it opened, and the last that was saved. */
     var edits by mutableIntStateOf(0)
@@ -217,6 +224,13 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
             listOf(typingTo, typingCc, typingBcc).any { it.isNotBlank() } ||
             subject.isNotBlank() ||
             files.any { !it.isOwnKey } || kept.isNotEmpty()
+
+    /**
+     * It opens with the cursor in the message: a reply that has who it goes to and nothing
+     * written yet. One that comes back with its words (Undo send) is there to be read first.
+     */
+    val startsInMessage: Boolean
+        get() = (kind == Kind.Reply || kind == Kind.ReplyAll) && to.isNotEmpty() && written.isEmpty()
 
     /** The account's public key goes with it. */
     val attachesKey: Boolean get() = files.any { it.isOwnKey } || kept.any(::isOwnKey)
@@ -406,6 +420,8 @@ class Composer(kind: Kind, from: String, internal val functions: EngineFunctions
             composer.subject = mailto.subject
             composer.written = if (mailto.body.isEmpty()) "" else functions.textToHtml(mailto.body)
             composer.text = mailto.body
+            // What it came with is in no draft yet: closed or left untouched, it is still to be saved.
+            if (composer.hasContent) composer.changed()
             return composer
         }
 

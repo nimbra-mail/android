@@ -203,6 +203,7 @@ object SampleData {
         <h1 style="font-size:24px;color:#1a1b25;margin:0 0 12px">Your payout is on its way</h1>
         <p>€24,180.00 arrives <b>Nov 22</b> in your account ending 4421.</p>
         <p><a href="https://example.com/payouts/po_1" style="display:inline-block;background:#635bff;color:#ffffff;padding:10px 18px;border-radius:6px;text-decoration:none">View payout</a></p>
+        <p>Questions? Call <a href="tel:+1-201-555-0123">+1 201-555-0123</a>.</p>
         <p style="color:#8792a2;font-size:13px">You get this because payout notices are on for your account.</p>
         </td></tr></table></body></html>
     """.trimIndent()
@@ -214,6 +215,7 @@ object SampleData {
         // "Nov 22" starts at byte 21: "€" is three bytes.
         TextBlock(BlockKind.Paragraph, 0u, "€24,180.00 arrives Nov 22 in your account ending 4421.", listOf(TextSpan(21u, 27u, true, false, false, null))),
         TextBlock(BlockKind.Paragraph, 0u, "View payout", listOf(TextSpan(0u, 11u, false, false, false, "https://example.com/payouts/po_1"))),
+        TextBlock(BlockKind.Paragraph, 0u, "Questions? Call +1 201-555-0123.", listOf(TextSpan(16u, 31u, false, false, false, "tel:+1-201-555-0123"))),
         TextBlock(BlockKind.Paragraph, 0u, "You get this because payout notices are on for your account.", emptyList()),
     )
 

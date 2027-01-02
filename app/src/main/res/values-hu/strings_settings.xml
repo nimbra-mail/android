@@ -274,4 +274,8 @@
     <string name="show_attachments">Mellékletek helye</string>
     <string name="attachments_below">Az üzenet alatt</string>
     <string name="attachments_above">Az üzenet fölött</string>
+    <string name="after_handling">E-mail kezelése után</string>
+    <string name="after_handling_list">Vissza a listához</string>
+    <string name="after_handling_next">A következő megnyitása</string>
+    <string name="after_handling_footnote">Ezek után: „Kész”, „Halasztás”, „Áthelyezés a Kukába” vagy „Spam bejelentése”.</string>
 </resources>

@@ -163,4 +163,9 @@
         <item quantity="many">Pokaż %d załączników więcej</item>
         <item quantity="other">Pokaż %d załącznika więcej</item>
     </plurals>
+    <string name="reply_all_count">Odpowiedz wszystkim (%d)</string>
+    <string name="reply_options">Odpowiedz, opcje</string>
+    <string name="call_number">Zadzwoń: %s</string>
+    <string name="message_number">Wyślij wiadomość: %s</string>
+    <string name="copy_number">Kopiuj numer</string>
 </resources>

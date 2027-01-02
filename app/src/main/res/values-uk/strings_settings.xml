@@ -278,4 +278,8 @@
     <string name="show_attachments">Показувати вкладення</string>
     <string name="attachments_below">Під листом</string>
     <string name="attachments_above">Над листом</string>
+    <string name="after_handling">Після обробки листа</string>
+    <string name="after_handling_list">Повернутися до списку</string>
+    <string name="after_handling_next">Відкрити наступний</string>
+    <string name="after_handling_footnote">Після дій: «Готово», «Відкласти», «Перемістити в кошик» або «Повідомити про спам».</string>
 </resources>

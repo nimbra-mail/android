@@ -272,4 +272,8 @@
     <string name="show_attachments">添付ファイルの表示位置</string>
     <string name="attachments_below">メッセージの下</string>
     <string name="attachments_above">メッセージの上</string>
+    <string name="after_handling">メールの処理後</string>
+    <string name="after_handling_list">リストに戻る</string>
+    <string name="after_handling_next">次のメールを開く</string>
+    <string name="after_handling_footnote">「完了」、「スヌーズ」、「ゴミ箱に入れる」、「迷惑メールとして報告」の後に適用されます。</string>
 </resources>

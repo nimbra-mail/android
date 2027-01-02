@@ -133,4 +133,9 @@
     <plurals name="more_files_label">
         <item quantity="other">添付ファイルをあと%d件表示</item>
     </plurals>
+    <string name="reply_all_count">全員に返信 (%d)</string>
+    <string name="reply_options">返信、オプション</string>
+    <string name="call_number">%sに発信</string>
+    <string name="message_number">%sにメッセージを送信</string>
+    <string name="copy_number">番号をコピー</string>
 </resources>

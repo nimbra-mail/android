@@ -82,6 +82,7 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, o
             NimbraIcon.Alert to stringResource(R.string.draft_not_saved_because, what.why.text()) +
                 if (what.kept) " " + whereNow(inDrafts = false) else ""
         }
+        Toast.What.MessageKept -> NimbraIcon.Draft to stringResource(R.string.unsent_message_kept)
         Toast.What.DraftGone -> NimbraIcon.Alert to stringResource(R.string.draft_gone)
         Toast.What.FinishWriting -> NimbraIcon.Alert to stringResource(R.string.finish_writing_first)
         is Toast.What.KeysAdded -> NimbraIcon.Key to pluralStringResource(R.plurals.keys_added, what.count, what.count)
@@ -113,7 +114,11 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, o
         text,
         modifier,
         iconTint = if (icon == NimbraIcon.WifiOff) NimbraTheme.colors.accentAmber else NimbraTheme.colors.textSecondary,
-        action = if (toast.hasUndo) stringResource(R.string.undo) else null,
+        action = when {
+            toast.hasUndo -> stringResource(R.string.undo)
+            toast.open != null -> stringResource(R.string.open)
+            else -> null
+        },
         onAction = onUndo,
         countdown = toast.countdown,
         cancel = if (toast.cancel != null) stringResource(R.string.cancel) else null,

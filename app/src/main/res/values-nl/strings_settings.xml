@@ -274,4 +274,8 @@
     <string name="show_attachments">Bijlagen tonen</string>
     <string name="attachments_below">Onder het bericht</string>
     <string name="attachments_above">Boven het bericht</string>
+    <string name="after_handling">Na het afhandelen van een e-mail</string>
+    <string name="after_handling_list">Terug naar de lijst</string>
+    <string name="after_handling_next">Open de volgende</string>
+    <string name="after_handling_footnote">Na “Klaar”, “Stel uit”, “Verplaats naar prullenmand” of “Spam melden”.</string>
 </resources>

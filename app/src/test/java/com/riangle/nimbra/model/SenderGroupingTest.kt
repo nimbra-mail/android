@@ -3,6 +3,7 @@ package com.riangle.nimbra.model
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.ThreadPage
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.features.thread.readingOrder
 import com.riangle.nimbra.model.FakeEngine.Companion.gmail
 import com.riangle.nimbra.model.FakeEngine.Companion.model
 import com.riangle.nimbra.model.FakeEngine.Companion.row
@@ -116,6 +117,34 @@ class SenderGroupingTest {
         engine.calls.clear()
         assertEquals(listOf("s2", "a", "s1"), entries(model))
         assertTrue(engine.calls.none { it.startsWith("senderGroups") })
+    }
+
+    /** The arrows of an open conversation: a group is stepped over, and gone through once open. */
+    @Test
+    fun goingToTheNextOneStepsOverGroups() = runTest {
+        val (model) = started()
+        fun order(list: ListChoice) = model.state.value.readingOrder(list).map { it.threadId }
+        assertEquals(listOf("a"), order(ListChoice.Listing(inbox)))
+        assertEquals(listOf("a"), order(ListChoice.Inbox))
+        model.openSenderGroup(ref)
+        assertEquals(listOf("s2", "s1"), order(ListChoice.Inbox))
+        model.closeSenderGroup(inbox)
+        model._state.update { it.copy(preferences = it.preferences?.copy(groupBySender = false)) }
+        assertEquals(listOf("s2", "a", "s1"), order(ListChoice.Inbox))
+    }
+
+    /** With Starred first, the arrows go as the Inbox is laid out, not as it was fetched. */
+    @Test
+    fun goingToTheNextOneFollowsStarredFirst() = runTest {
+        val (model) = started()
+        model._state.update { state ->
+            state.copy(
+                preferences = state.preferences?.copy(groupBySender = false),
+                listings = state.listings.mapValues { (_, listing) -> listing.copy(threads = listing.threads.map { it.copy(starred = it.id == "a") }) },
+            )
+        }
+        model.setInboxType(InboxType.StarredFirst)
+        assertEquals(listOf("a", "s2", "s1"), model.state.value.readingOrder(ListChoice.Inbox).map { it.threadId })
     }
 
     @Test

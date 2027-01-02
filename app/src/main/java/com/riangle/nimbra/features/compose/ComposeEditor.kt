@@ -241,8 +241,20 @@ class ComposeEditorModel {
 
     /** The focus and the keyboard, which a script alone does not bring. */
     fun type() {
-        focus()
         val view = webView ?: return
+        view.requestFocus()
+        // Once the page has the cursor somewhere to type: until then the keyboard has nothing to type in.
+        run("nimbra.focus()") { showKeyboard(view) }
+    }
+
+    /** The empty part of the page was tapped: the cursor goes to the end of the message, with the keyboard. */
+    private fun typeAtEnd() {
+        val view = webView ?: return
+        view.requestFocus()
+        run("nimbra.focusAtEnd()") { showKeyboard(view) }
+    }
+
+    private fun showKeyboard(view: WebView) {
         view.post { view.context.getSystemService(InputMethodManager::class.java).showSoftInput(view, 0) }
     }
 
@@ -262,13 +274,14 @@ class ComposeEditorModel {
         run("nimbra.words(${words.joinToString(", ") { js(it) }})")
     }
 
-    private fun run(script: String) {
+    private fun run(script: String, then: () -> Unit = {}) {
         val view = webView
         if (!isReady || view == null) {
             waiting += script
+            then()
             return
         }
-        view.evaluateJavascript(script, null)
+        view.evaluateJavascript(script) { then() }
     }
 
     private fun themeScript(theme: Map<String, String>) =
@@ -309,6 +322,7 @@ class ComposeEditorModel {
                 val y = message.optDouble("y", 0.0).toFloat()
                 signatureMenu(Rect(x, y, x + message.optDouble("w", 0.0).toFloat(), y + message.optDouble("h", 0.0).toFloat()))
             }
+            "tapped" -> typeAtEnd()
             "focus" -> focused()
         }
     }
