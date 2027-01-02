@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Brevlåda</string>
     <string name="mark_as_read">Markera som läst</string>
     <string name="check_for_new_mail">Hämta ny e-post</string>
+    <string name="mark_category_as_read">Markera %s som läst</string>
 </resources>

@@ -40,7 +40,6 @@
     <string name="delete_folder">Fshi dosjen</string>
     <string name="delete_label_gmail">Etiketa hiqet nga Gmail. Posta ku ishte mbetet ku është.</string>
     <string name="delete_label_jmap">Etiketa hiqet nga serveri juaj i postës. Posta ku ishte mbetet ku është.</string>
-    <string name="delete_folder_server">Dosja hiqet nga serveri juaj i postës. Posta që ishte në të mbetet ku është.</string>
     <string name="label_edit_ellipsis">Redakto…</string>
     <string name="new_label_inside">Etiketë e re brenda…</string>
     <string name="new_folder_inside">Dosje e re brenda…</string>
@@ -64,4 +63,12 @@
     <string name="sender_sorted">Mesazhet nga %1$s shkojnë tani te %2$s.</string>
     <string name="sender_sorted_gmail">Nimbra do t’i kërkojë Gmail-it t’i mbajë mesazhet nga %1$s te %2$s.</string>
     <string name="sender_sorted_automatic">Nimbra i rendit përsëri vetë mesazhet nga %1$s.</string>
+    <string name="delete_tag_server">Shenja hiqet nga posta në serverin tuaj të postës. Posta mbetet ku është.</string>
+    <string name="delete_label_proton">Etiketa hiqet nga Proton Mail. Posta ku ishte mbetet ku është.</string>
+    <string name="delete_folder_proton">Dosja hiqet nga Proton Mail. Posta që ka brenda mbetet te “E gjithë posta”.</string>
+    <string name="delete_folder_with_mail">Është një dosje në serverin e kësaj llogarie: fshihet bashkë me postën që ka brenda.</string>
+    <string name="delete_tag">Fshi shenjën</string>
+    <string name="delete_folder_and_mail">Fshi dosjen dhe postën</string>
+    <string name="tag_deleted">Shenja u fshi.</string>
+    <string name="folder_deleted_with_mail">Dosja u fshi.</string>
 </resources>

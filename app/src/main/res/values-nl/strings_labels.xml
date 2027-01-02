@@ -40,7 +40,6 @@
     <string name="delete_folder">Verwijder map</string>
     <string name="delete_label_gmail">Het label wordt uit Gmail verwijderd. De e-mail met dit label blijft waar die is.</string>
     <string name="delete_label_jmap">Het label wordt van je mailserver verwijderd. De e-mail met dit label blijft waar die is.</string>
-    <string name="delete_folder_server">De map wordt van je mailserver verwijderd. De e-mail die erin stond, blijft waar die is.</string>
     <string name="label_edit_ellipsis">Wijzig…</string>
     <string name="new_label_inside">Nieuw label hierin…</string>
     <string name="new_folder_inside">Nieuwe map hierin…</string>
@@ -64,4 +63,12 @@
     <string name="sender_sorted">E-mail van %1$s gaat nu naar %2$s.</string>
     <string name="sender_sorted_gmail">Nimbra vraagt Gmail om e-mail van %1$s in %2$s te zetten.</string>
     <string name="sender_sorted_automatic">Nimbra sorteert e-mail van %1$s weer zelf.</string>
+    <string name="delete_tag_server">De tag wordt van de e‑mail op je mailserver gehaald. De e‑mail blijft waar die is.</string>
+    <string name="delete_label_proton">Het label wordt uit Proton Mail verwijderd. De e‑mail met dit label blijft waar die is.</string>
+    <string name="delete_folder_proton">De map wordt uit Proton Mail verwijderd. De e‑mail erin blijft in “Alle e‑mail”.</string>
+    <string name="delete_folder_with_mail">Het is een map op de server van dit account: hij wordt verwijderd met de e‑mail erin.</string>
+    <string name="delete_tag">Verwijder tag</string>
+    <string name="delete_folder_and_mail">Verwijder map en e‑mail</string>
+    <string name="tag_deleted">Tag verwijderd.</string>
+    <string name="folder_deleted_with_mail">Map verwijderd.</string>
 </resources>

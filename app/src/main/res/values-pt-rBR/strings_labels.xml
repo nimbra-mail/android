@@ -42,7 +42,6 @@
     <string name="delete_folder">Excluir pasta</string>
     <string name="delete_label_gmail">O marcador é removido do Gmail. Os e-mails que o tinham ficam onde estão.</string>
     <string name="delete_label_jmap">O marcador é removido do seu servidor de e-mail. Os e-mails que o tinham ficam onde estão.</string>
-    <string name="delete_folder_server">A pasta é removida do seu servidor de e-mail. Os e-mails que estavam nela ficam onde estão.</string>
     <string name="label_edit_ellipsis">Editar…</string>
     <string name="new_label_inside">Novo marcador dentro…</string>
     <string name="new_folder_inside">Nova pasta dentro…</string>
@@ -66,4 +65,12 @@
     <string name="sender_sorted">Os e-mails de %1$s agora vão para %2$s.</string>
     <string name="sender_sorted_gmail">O Nimbra vai pedir ao Gmail que coloque os e-mails de %1$s em %2$s.</string>
     <string name="sender_sorted_automatic">O Nimbra voltou a organizar sozinho os e-mails de %1$s.</string>
+    <string name="delete_tag_server">A etiqueta é removida dos e‑mails no seu servidor de e‑mail. Os e‑mails ficam onde estão.</string>
+    <string name="delete_label_proton">O marcador é removido do Proton Mail. Os e‑mails que o tinham ficam onde estão.</string>
+    <string name="delete_folder_proton">A pasta é removida do Proton Mail. Os e‑mails nela ficam em “Todos os e‑mails”.</string>
+    <string name="delete_folder_with_mail">É uma pasta no servidor desta conta: ela é excluída com os e‑mails que contém.</string>
+    <string name="delete_tag">Excluir etiqueta</string>
+    <string name="delete_folder_and_mail">Excluir pasta e e‑mails</string>
+    <string name="tag_deleted">Etiqueta excluída.</string>
+    <string name="folder_deleted_with_mail">Pasta excluída.</string>
 </resources>

@@ -25,7 +25,7 @@ A debug build started with the extra `signedIn` opens on built-in sample mail in
 adb shell am start -n com.riangle.nimbra/.MainActivity --ez signedIn true
 ```
 
-Add `--es present add-account` to open on the add-account sheet (09 · Add account), or `--es present other-address` on Another address (10 · IMAP setup). `--es present inbox-zero` opens on an empty inbox (07 · Inbox zero), `notifications-ask` on 16 · Ask, and `notify` asks for notifications if they were never answered and posts one for the newest thread. The sample mail knows Fastmail's own domains and the well-known providers' servers, never touches the network, and refuses every sign-in.
+Add `--es present add-account` to open on the add-account sheet (09 · Add account), or `--es present other-address` on Another address (10 · IMAP setup). `--es present inbox-zero` opens on an empty inbox (07 · Inbox zero), `notifications-ask` on 16 · Ask, and `notify` asks for notifications if they were never answered and posts one for the newest thread. `--es signedOut all` has the server refuse the sample accounts (`first` and `one` keep their mail), for the list of accounts to sign in to. The sample mail knows Fastmail's own domains and the well-known providers' servers, never touches the network, and refuses every sign-in.
 
 The mail engine, [nimbra-core](https://github.com/nimbra-mail/core), comes from its GitHub release: the `nimbraCore` Gradle task downloads `NimbraCoreAndroid.zip` for the version in `gradle.properties` (`nimbra.core.version`), refuses it unless its SHA-256 matches `nimbra.core.sha256`, and adds its shared libraries and Kotlin bindings to the build. No Rust needed. To change the engine and the app together, see [Working on the engine](#working-on-the-engine).
 

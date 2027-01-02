@@ -37,12 +37,12 @@ import androidx.compose.ui.unit.dp
 
 /**
  * The kit's Toast, floating over the tab bar (iOS: ToastView): a glyph ([iconTint]: amber for
- * offline), a sentence in Subhead Medium and at most one action ([action], Undo), a 44 dp target
+ * offline), a sentence in Subhead Medium and at most one action ([action], Undo), a 48 dp target
  * in the accent. While its action has a time ([countdown], Undo send's window in ms since 1970),
  * a bar along its foot runs out with it. TalkBack reads it as it comes.
  *
  * While an action on many conversations goes out, a [ProgressRing] takes the glyph's place
- * ([progress], 0 to 1), and [cancel] (Cancel) stands before Undo, quieter than it (Figma:
+ * ([progress], 0 to 1), and [cancel] (Stop) stands before Undo, quieter than it (Figma:
  * Action queue · Toast). [isWorking]: a turning ring there, while something whose end is not known goes on.
  */
 @Composable
@@ -108,14 +108,14 @@ private fun ToastRow(
             modifier = Modifier.weight(1f, fill = false).padding(vertical = 12.dp),
         )
         if (cancel != null) {
-            // Cancel, quieter than Undo beside it.
+            // Stop, quieter than Undo beside it.
             Text(
                 cancel,
                 style = NimbraTextStyle.SubheadMedium.style,
                 color = colors.textSecondary,
                 maxLines = 1,
                 modifier = Modifier
-                    .heightIn(min = 44.dp)
+                    .heightIn(min = 48.dp)
                     .clip(CircleShape)
                     .clickable(role = Role.Button, onClick = onCancel)
                     .padding(horizontal = 12.dp, vertical = 12.dp),
@@ -128,7 +128,7 @@ private fun ToastRow(
                 color = colors.accent,
                 maxLines = 1,
                 modifier = Modifier
-                    .heightIn(min = 44.dp)
+                    .heightIn(min = 48.dp)
                     .clip(CircleShape)
                     .background(colors.surfaceSelected, CircleShape)
                     .clickable(role = Role.Button, onClick = onAction)

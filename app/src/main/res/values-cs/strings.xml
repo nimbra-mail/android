@@ -10,7 +10,7 @@
     <string name="private_by_default">Soukromé už od začátku. Žádné reklamy, žádné sledování.</string>
     <string name="inbox">Doručená pošta</string>
     <string name="yesterday">Včera</string>
-    <string name="unread">Nepřečtené</string>
+    <string name="unread">Nepřečteno</string>
     <string name="unknown_sender">Neznámý odesílatel</string>
     <string name="no_subject">(bez předmětu)</string>
     <string name="back">Zpět</string>

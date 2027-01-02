@@ -127,7 +127,6 @@
     <string name="mail_text_size">Rozmiar tekstu poczty</string>
     <string name="newest_message_first">Najnowsza wiadomość na górze</string>
     <string name="subject_own_line">Temat w osobnym wierszu</string>
-    <string name="account_colors">Kolory kont</string>
     <string name="profile_pictures">Zdjęcia profilowe</string>
     <string name="text_size_footnote">Rozmiar tekstu dotyczy treści wiadomości.</string>
     <string name="reading_header">CZYTANIE</string>
@@ -278,4 +277,5 @@
     <string name="show_attachments">Pokazuj załączniki</string>
     <string name="attachments_below">Pod wiadomością</string>
     <string name="attachments_above">Nad wiadomością</string>
+    <string name="account_names">Nazwy kont</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="select">Markera</string>
-    <string name="select_conversations">Markera konversationer</string>
+    <string name="select_conversations">Markera</string>
     <plurals name="selected_count">
         <item quantity="one">%d markerad</item>
         <item quantity="other">%d markerade</item>
@@ -152,4 +152,10 @@
         <item quantity="one">%d konversation</item>
         <item quantity="other">%d konversationer</item>
     </plurals>
+    <plurals name="bulk_marked_first_read">
+        <item quantity="one">Den första %d konversationen markerad som läst</item>
+        <item quantity="other">De första %d konversationerna markerade som lästa</item>
+    </plurals>
+    <string name="toast_stop">Stoppa</string>
+    <string name="toast_undo_all">Ångra</string>
 </resources>

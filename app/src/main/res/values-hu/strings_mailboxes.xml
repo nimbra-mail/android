@@ -35,8 +35,6 @@
     <string name="group_tomorrow">HOLNAP</string>
     <string name="group_this_week">EZEN A HÉTEN</string>
     <string name="group_next_week">JÖVŐ HÉTEN</string>
-    <string name="group_this_month">EBBEN A HÓNAPBAN</string>
-    <string name="group_earlier">KORÁBBAN</string>
     <string name="group_later">KÉSŐBB</string>
     <string name="nothing_in">Nincs semmi itt: %1$s</string>
     <string name="empty_snoozed">Halasszon el egy szálat, hogy későbbre félretegye.</string>
@@ -60,4 +58,6 @@
     <string name="category_other">Egyéb</string>
     <string name="inbox_categories_of">BEÉRKEZETT KATEGÓRIÁK · %1$s</string>
     <string name="messages_unavailable">Ezek a levelek nincsenek a telefonon, és a Nimbra most nem tudta lekérni őket.</string>
+    <string name="group_yesterday">TEGNAP</string>
+    <string name="group_last_week">MÚLT HÉTEN</string>
 </resources>

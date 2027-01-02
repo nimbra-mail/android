@@ -108,13 +108,13 @@ class ThreadSwipes(
     @Composable
     private fun action(kind: SwipeButtonKind, key: ThreadKey): SwipeAction = when (kind) {
         SwipeButtonKind.Done ->
-            SwipeAction("done", NimbraIcon.Done, stringResource(R.string.swipe_done), stringResource(R.string.swipe_mark_done), SwipeRole.Done) { done(key) }
+            SwipeAction("done", NimbraIcon.Done, stringResource(R.string.swipe_done), stringResource(R.string.swipe_mark_done), SwipeRole.Done, leaves = kind.leaves) { done(key) }
         SwipeButtonKind.MoveToInbox ->
-            SwipeAction("inbox", NimbraIcon.Inbox, stringResource(R.string.swipe_inbox), stringResource(R.string.row_move_to_inbox), SwipeRole.Done) { menu.moveToInbox(key) }
+            SwipeAction("inbox", NimbraIcon.Inbox, stringResource(R.string.swipe_inbox), stringResource(R.string.row_move_to_inbox), SwipeRole.Done, leaves = kind.leaves) { menu.moveToInbox(key) }
         SwipeButtonKind.Snooze ->
             SwipeAction("snooze", NimbraIcon.Clock, stringResource(R.string.swipe_snooze), stringResource(R.string.swipe_snooze_more), SwipeRole.Snooze) { snooze(key) }
         SwipeButtonKind.Trash ->
-            SwipeAction("trash", NimbraIcon.Trash, stringResource(R.string.swipe_trash), stringResource(R.string.move_to_trash), SwipeRole.Destructive) { trash(key) }
+            SwipeAction("trash", NimbraIcon.Trash, stringResource(R.string.swipe_trash), stringResource(R.string.move_to_trash), SwipeRole.Destructive, leaves = kind.leaves) { trash(key) }
         SwipeButtonKind.DeleteForever ->
             SwipeAction("delete", NimbraIcon.Trash, stringResource(R.string.swipe_delete), stringResource(R.string.delete_forever), SwipeRole.Destructive) { deleteForever(key) }
         SwipeButtonKind.Read ->
@@ -207,16 +207,17 @@ fun threadSwipes(model: AppModel, state: AppState): ThreadSwipes {
         ThreadSwipes(
             openRow = openRow,
             settings = settings,
-            done = { scope.launch { model.markDoneFromThread(it) } },
+            // In the model's own scope: a row on its way out of a list being left still runs its action.
+            done = { model.work.launch { model.markDoneFromThread(it) } },
             snooze = { snoozing = it },
-            trash = { scope.launch { model.trash(it) } },
+            trash = { model.work.launch { model.trash(it) } },
             deleteForever = { deleting = it },
             menu = ThreadRowActions(
                 markRead = { scope.launch { model.markRead(it) } },
                 markUnread = { scope.launch { model.markUnread(it) } },
                 toggleStar = { scope.launch { model.toggleStar(it) } },
                 markDone = { scope.launch { model.markDone(it) } },
-                moveToInbox = { scope.launch { model.moveToInbox(it) } },
+                moveToInbox = { model.work.launch { model.moveToInbox(it) } },
                 label = { labelling = it },
                 trash = { scope.launch { model.trash(it) } },
                 deleteForever = { deleting = it },

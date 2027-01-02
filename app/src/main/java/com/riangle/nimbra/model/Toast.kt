@@ -22,7 +22,7 @@ data class Toast(
     /** The time its action has (Undo send's window, in ms since 1970): the toast shows it running out. */
     val countdown: LongRange? = null,
     /**
-     * Cancel, before Undo, while an action on many conversations runs: the id of what the model
+     * Stop, before Undo, while an action on many conversations runs: the id of what the model
      * keeps for it (`show`). It stops what has not been sent yet; the toast stays up.
      */
     val cancel: Long? = null,
@@ -54,8 +54,8 @@ data class Toast(
         data class LabelCreated(val name: String) : What
         /** A thread moved to a label (Move to). */
         data class MovedToLabel(val name: String) : What
-        /** A label deleted, or on an account with folders a folder; the mail it was on stays. */
-        data class LabelDeleted(val folder: Boolean) : What
+        /** A label, tag or folder deleted, with what became of its mail. */
+        data class LabelDeleted(val deletion: LabelDeletion) : What
         /** An account turned off, by its address. */
         data class AccountTurnedOff(val email: String) : What
         /** A sender blocked, by their name or address. */
@@ -63,6 +63,10 @@ data class Toast(
         /** Gatekeeper: a new sender accepted, or blocked, by their name or address. */
         data class SenderAccepted(val name: String) : What
         data class SenderRefused(val name: String) : What
+        /** Gatekeeper: [count] senders answered in a row, with one Undo for all of them. */
+        data class SendersAnswered(val count: Int, val anyAccepted: Boolean) : What
+        /** Gatekeeper: Undo of a block, offline: they are still blocked. */
+        data object UnblockNeedsConnection : What
         /** Gatekeeper: Block, offline: they wait again. */
         data object BlockNeedsConnection : What
         /** A sender unblocked, by their name or address. */
@@ -172,7 +176,8 @@ data class Toast(
 
         /**
          * How [action] went: [made] made (an Undo: [undoing], all of it when [whole]), [stopped]
-         * stopped by Cancel before they went out, [failed] refused, the first for [reason].
+         * stopped by Stop before they went out, [failed] refused, the first for [reason].
+         * [onlyFirst]: Mark all as read stopped before the end of a long list.
          */
         data class BulkDone(
             val action: BulkAction,
@@ -182,6 +187,7 @@ data class Toast(
             val stopped: Int,
             val failed: Int,
             val reason: Words?,
+            val onlyFirst: Boolean = false,
         ) : What
 
         /** Many deleted for good: [deleted] deleted, [failed] refused, the first for [reason]. */

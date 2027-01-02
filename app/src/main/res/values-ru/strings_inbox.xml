@@ -23,4 +23,31 @@
     <string name="up_to_date">Новой почты нет</string>
     <string name="group_starred">ПОМЕЧЕННЫЕ</string>
     <string name="group_everything_else">ВСЁ ОСТАЛЬНОЕ</string>
+    <string name="reconnect_account">Подключите аккаунт снова</string>
+    <string name="reconnect_accounts">Подключите аккаунты снова</string>
+    <string name="reconnect_message">Войдите, чтобы получить почту.</string>
+    <string name="open_without_waiting">Открыть, не дожидаясь</string>
+    <string name="account_is_signed_out">%s: выполнен выход</string>
+    <plurals name="accounts_signed_out">
+        <item quantity="few">%d аккаунта без входа</item>
+        <item quantity="many">%d аккаунтов без входа</item>
+        <item quantity="one">%d аккаунт без входа</item>
+        <item quantity="other">%d аккаунта без входа</item>
+    </plurals>
+    <string name="signed_out_no_new_mail">Новая почта не приходит.</string>
+    <string name="signed_in">Вход выполнен</string>
+    <plurals name="strip_unread">
+        <item quantity="few">Непрочитанные: %d</item>
+        <item quantity="many">Непрочитанные: %d</item>
+        <item quantity="one">Непрочитанные: %d</item>
+        <item quantity="other">Непрочитанные: %d</item>
+    </plurals>
+    <plurals name="see_unread">
+        <item quantity="few">Показать непрочитанные: %d</item>
+        <item quantity="many">Показать непрочитанные: %d</item>
+        <item quantity="one">Показать непрочитанные: %d</item>
+        <item quantity="other">Показать непрочитанные: %d</item>
+    </plurals>
+    <string name="show_all_mail">Показать все</string>
+    <string name="next_category">Далее: %1$s %2$d</string>
 </resources>

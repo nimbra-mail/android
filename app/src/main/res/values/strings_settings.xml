@@ -149,7 +149,6 @@
     <string name="mail_text_size">Mail text size</string>
     <string name="newest_message_first">Newest message first</string>
     <string name="subject_own_line">Subject on its own line</string>
-    <string name="account_colors">Account colors</string>
     <string name="profile_pictures">Profile Pictures</string>
     <string name="text_size_footnote">Text size is for the text of emails.</string>
     <string name="reading_header">READING</string>
@@ -317,4 +316,5 @@
     <string name="show_attachments">Show attachments</string>
     <string name="attachments_below">Below message</string>
     <string name="attachments_above">Above message</string>
+    <string name="account_names">Account names</string>
 </resources>

@@ -35,8 +35,6 @@
     <string name="group_tomorrow">明日</string>
     <string name="group_this_week">今週</string>
     <string name="group_next_week">来週</string>
-    <string name="group_this_month">今月</string>
-    <string name="group_earlier">それ以前</string>
     <string name="group_later">それ以降</string>
     <string name="nothing_in">%1$sには何もありません</string>
     <string name="empty_snoozed">スレッドをスヌーズすると、後まで片付けておけます。</string>
@@ -59,4 +57,6 @@
     <string name="category_other">その他</string>
     <string name="inbox_categories_of">受信トレイのカテゴリ · %1$s</string>
     <string name="messages_unavailable">これらのメールはこのスマートフォンに保存されておらず、今は取得できませんでした。</string>
+    <string name="group_yesterday">昨日</string>
+    <string name="group_last_week">先週</string>
 </resources>

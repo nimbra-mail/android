@@ -19,4 +19,11 @@
     <string name="gatekeeper_blocked">%1$s заблокирован</string>
     <string name="gatekeeper_offline">Нет подключения. Чтобы заблокировать отправителя, нужно подключение.</string>
     <string name="gatekeeper_not_saved">Не удалось изменить эту настройку.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="few">Обработано %d отправителя</item>
+        <item quantity="many">Обработано %d отправителей</item>
+        <item quantity="one">Обработан %d отправитель</item>
+        <item quantity="other">Обработано %d отправителя</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Нет подключения. Чтобы отменить блокировку, нужно подключение.</string>
 </resources>

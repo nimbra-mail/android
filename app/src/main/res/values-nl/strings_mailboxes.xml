@@ -35,8 +35,6 @@
     <string name="group_tomorrow">MORGEN</string>
     <string name="group_this_week">DEZE WEEK</string>
     <string name="group_next_week">VOLGENDE WEEK</string>
-    <string name="group_this_month">DEZE MAAND</string>
-    <string name="group_earlier">EERDER</string>
     <string name="group_later">LATER</string>
     <string name="nothing_in">Niets in %1$s</string>
     <string name="empty_snoozed">Stel een gesprek uit om het tot later weg te leggen.</string>
@@ -60,4 +58,6 @@
     <string name="category_other">Overig</string>
     <string name="inbox_categories_of">INBOXCATEGORIEËN · %1$s</string>
     <string name="messages_unavailable">Deze e-mails worden niet op de telefoon bewaard en Nimbra kon ze nu niet ophalen.</string>
+    <string name="group_yesterday">GISTEREN</string>
+    <string name="group_last_week">VORIGE WEEK</string>
 </resources>

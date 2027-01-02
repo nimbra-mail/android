@@ -127,7 +127,6 @@
     <string name="mail_text_size">Levelek betűmérete</string>
     <string name="newest_message_first">Legújabb üzenet elöl</string>
     <string name="subject_own_line">Tárgy külön sorban</string>
-    <string name="account_colors">Fiókszínek</string>
     <string name="profile_pictures">Profilképek</string>
     <string name="text_size_footnote">A betűméret a levelek szövegére vonatkozik.</string>
     <string name="reading_header">OLVASÁS</string>
@@ -274,4 +273,5 @@
     <string name="show_attachments">Mellékletek helye</string>
     <string name="attachments_below">Az üzenet alatt</string>
     <string name="attachments_above">Az üzenet fölött</string>
+    <string name="account_names">Fióknevek</string>
 </resources>

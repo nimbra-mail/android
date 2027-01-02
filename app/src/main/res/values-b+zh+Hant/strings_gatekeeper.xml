@@ -16,4 +16,8 @@
     <string name="gatekeeper_blocked">已封鎖 %1$s</string>
     <string name="gatekeeper_offline">你已離線。封鎖寄件人需要網路連線。</string>
     <string name="gatekeeper_not_saved">無法更改此設定。</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="other">已處理 %d 位寄件人</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">你已離線。復原封鎖需要網路連線。</string>
 </resources>

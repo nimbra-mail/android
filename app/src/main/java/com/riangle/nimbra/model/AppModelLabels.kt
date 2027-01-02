@@ -1,5 +1,6 @@
 package com.riangle.nimbra.model
 
+import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MailboxSection
 import com.riangle.nimbra.core.NimbraException
@@ -31,10 +32,37 @@ fun AppState.labelIds(key: ThreadKey): Set<String> {
 
 /** The account's labels fetched again, then its list of mailboxes. Network. */
 suspend fun AppModel.refreshLabels(accountId: String) {
-    val (labels, boxes) = engine(accountId) { engine -> engine.labels(accountId) to engine.mailboxes(accountId) } ?: return
+    val passwordEmail = _state.value.account(accountId)?.takeIf { it.kind == AccountKind.IMAP }?.email
+    val (labels, boxes, onGmail) = engine(accountId) { engine ->
+        val labels = engine.labels(accountId)
+        val onGmail = passwordEmail != null && try {
+            LabelDeletion.isGmail(passwordEmail, engine.roleFolders(accountId))
+        } catch (_: Exception) {
+            // Not known: deleting a folder warns.
+            false
+        }
+        Triple(labels, engine.mailboxes(accountId), onGmail)
+    } ?: return
     reached(accountId)
     val shared = SharedFolder.of(labels)
-    _state.update { it.copy(mailboxes = it.mailboxes + (accountId to boxes), sharedFolders = it.sharedFolders + (accountId to shared)) }
+    val keeping = LabelDeletion.keepingMail(labels, onGmail)
+    _state.update {
+        it.copy(
+            mailboxes = it.mailboxes + (accountId to boxes),
+            sharedFolders = it.sharedFolders + (accountId to shared),
+            labelsKeepingMail = it.labelsKeepingMail + (accountId to keeping),
+        )
+    }
+}
+
+/**
+ * What deleting [label] does to the mail in it. A folder not known to keep its mail is said to
+ * take it along: the server deletes both.
+ */
+fun AppState.deletion(label: MailLabel, accountId: String): LabelDeletion = when (account(accountId)?.kind) {
+    AccountKind.GMAIL -> LabelDeletion.GmailLabel
+    AccountKind.JMAP -> LabelDeletion.ServerLabel
+    else -> labelsKeepingMail[accountId]?.get(label.id) ?: LabelDeletion.FolderWithMail
 }
 
 /**
@@ -73,8 +101,12 @@ suspend fun AppModel.renameLabel(label: MailLabel, name: String, accountId: Stri
     return true
 }
 
-/** Deletes a label; the mail it was on stays. One already gone counts as deleted. Network. */
+/**
+ * Deletes a label, and on some servers the mail in it ([LabelDeletion]). One already gone counts
+ * as deleted. Network.
+ */
 suspend fun AppModel.deleteLabel(label: MailLabel, accountId: String) {
+    val deletion = _state.value.deletion(label, accountId)
     engine(accountId, report = true) { engine ->
         try {
             engine.deleteLabel(accountId, label.id)
@@ -86,8 +118,7 @@ suspend fun AppModel.deleteLabel(label: MailLabel, accountId: String) {
     loadMailboxes(accountId)
     _state.update { it.copy(listings = it.listings - ListingKey(accountId, Mailbox.Label(label.id))) }
     changeRows(accountId) { row -> row.copy(labels = row.labels - label.id) }
-    val folder = _state.value.account(accountId)?.kind?.hasLabels == false
-    show(Toast(Toast.What.LabelDeleted(folder)))
+    show(Toast(Toast.What.LabelDeleted(deletion)))
 }
 
 /** Puts a label on a thread, or takes it off. Network. */

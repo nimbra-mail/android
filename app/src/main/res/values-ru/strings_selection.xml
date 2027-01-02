@@ -224,4 +224,12 @@
         <item quantity="many">%d цепочек</item>
         <item quantity="other">%d цепочки</item>
     </plurals>
+    <plurals name="bulk_marked_first_read">
+        <item quantity="few">Первые %d цепочки отмечены как прочитанные</item>
+        <item quantity="many">Первые %d цепочек отмечены как прочитанные</item>
+        <item quantity="one">Первая %d цепочка отмечена как прочитанная</item>
+        <item quantity="other">Первые %d цепочки отмечены как прочитанные</item>
+    </plurals>
+    <string name="toast_stop">Остановить</string>
+    <string name="toast_undo_all">Отменить всё</string>
 </resources>

@@ -17,4 +17,9 @@
     <string name="gatekeeper_blocked">%1$s blockiert</string>
     <string name="gatekeeper_offline">Du bist offline. Zum Blockieren brauchst du eine Verbindung.</string>
     <string name="gatekeeper_not_saved">Diese Einstellung konnte nicht geändert werden.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="one">%d Absender beantwortet</item>
+        <item quantity="other">%d Absender beantwortet</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Du bist offline. Um das Blockieren rückgängig zu machen, brauchst du eine Verbindung.</string>
 </resources>

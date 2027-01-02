@@ -142,6 +142,7 @@ internal suspend fun AppModel.refresh(key: ListingKey) {
             fileKeptCopies(key.accountId, checked = true)
         }
         val rows = keepingOutLeft(fetched.rows, key, fresh = true)
+        newerCounts -= key.accountId
         _state.update { state ->
             val listing = state.listings[key] ?: Listing()
             val fresh = listing.copy(
@@ -190,6 +191,7 @@ internal suspend fun AppModel.refreshBehindMessages(key: ListingKey) {
         upkeep.inboxCurrentSince[key.accountId] = started
         fileKeptCopies(key.accountId, checked = true)
     }
+    newerCounts -= key.accountId
     _state.update { state ->
         state.withCounts(key.accountId, fetched.second).copy(mailboxes = state.mailboxes + (key.accountId to fetched.first))
     }
@@ -233,7 +235,9 @@ internal suspend fun AppModel.loadMailboxes(accountId: String) {
 /** An account's counts as last fetched. Disk. */
 internal suspend fun AppModel.loadCachedCounts(accountId: String) {
     val counts = engine(accountId) { it.cachedCounts(accountId) } ?: return
-    _state.update { it.withCounts(accountId, counts) }
+    // Mark all as read lowered some since: what is kept is older.
+    val newer = newerCounts[accountId].orEmpty()
+    _state.update { it.withCounts(accountId, counts.filter { count -> count.labelId !in newer }) }
 }
 
 /** The account's labels' names, by id. */
@@ -245,8 +249,10 @@ fun AppState.labelNames(accountId: String): Map<String, String> =
 
 /** A row's labels the person made, by name, in the row's order (Inbox and the categories left out). */
 fun AppState.labelNames(row: ThreadRow, listingAccount: String): List<String> {
-    val names = labelNames(row.accountId ?: listingAccount)
-    return row.labels.mapNotNull { names[it] }
+    if (row.labels.isEmpty()) return emptyList()
+    // Looked up in place: every row asks as it comes into sight, and an account can have hundreds.
+    val boxes = mailboxes[row.accountId ?: listingAccount].orEmpty()
+    return row.labels.mapNotNull { id -> boxes.lastOrNull { it.name != null && (it.mailbox as? Mailbox.Label)?.id == id }?.name }
 }
 
 /**

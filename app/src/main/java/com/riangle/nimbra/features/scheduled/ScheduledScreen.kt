@@ -23,9 +23,10 @@ import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.ThreadRow
+import com.riangle.nimbra.design.AccountMark
 import com.riangle.nimbra.design.GlassIconButton
 import com.riangle.nimbra.design.LoadingRows
-import com.riangle.nimbra.design.LocalAccountStripes
+import com.riangle.nimbra.design.LocalAccountMarks
 import com.riangle.nimbra.features.inbox.LocalListInset
 import com.riangle.nimbra.design.NavTitle
 import com.riangle.nimbra.design.NimbraIcon
@@ -125,7 +126,7 @@ fun ScheduledScreen(
                                 row = row,
                                 draft = state.scheduledDrafts[item.key],
                                 isSending = item.key in state.sendingScheduled,
-                                stripe = if (accountId == null) LocalAccountStripes.current[item.accountId] else null,
+                                account = if (accountId == null) LocalAccountMarks.current[item.accountId] else null,
                                 onOpen = { model.openScheduledDraft(item.accountId, item.send.draftId) },
                                 menu = listOf(
                                     RowMenuItem(R.string.send_now, 0, icon = NimbraIcon.Send) {
@@ -159,7 +160,7 @@ private fun ScheduledRow(
     row: ThreadRow,
     draft: ScheduledDraft?,
     isSending: Boolean,
-    stripe: Color?,
+    account: AccountMark?,
     onOpen: () -> Unit,
     menu: List<RowMenuItem>,
 ) {
@@ -172,7 +173,7 @@ private fun ScheduledRow(
         ownCopies = true,
         onLongClick = { isOpen = true },
         actions = rowActions(menu, emptyList()),
-        stripe = stripe,
+        account = account,
         title = when {
             draft == null -> stringResource(R.string.scheduled_to_unknown)
             draft.people.isEmpty() -> stringResource(R.string.scheduled_to_nobody)

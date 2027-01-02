@@ -17,4 +17,9 @@
     <string name="gatekeeper_blocked">Engellendi: %1$s</string>
     <string name="gatekeeper_offline">Çevrimdışısın. Bir göndereni engellemek için bağlantı gerekir.</string>
     <string name="gatekeeper_not_saved">Bu ayar değiştirilemedi.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="one">%d gönderen yanıtlandı</item>
+        <item quantity="other">%d gönderen yanıtlandı</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Çevrimdışısın. Bir engellemeyi geri almak için bağlantı gerekir.</string>
 </resources>

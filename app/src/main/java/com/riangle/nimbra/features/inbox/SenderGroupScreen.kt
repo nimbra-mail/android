@@ -121,7 +121,7 @@ fun SenderGroupScreen(
             val shared = state.sharedFolder(key.accountId, key.mailbox)
             val mailbox = state.actsAs(key)
             threadSections(
-                groups = listOf(ThreadGroup(ThreadGroup.Title.Earlier, listed)),
+                groups = listOf(ThreadGroup(ThreadGroup.Title.Today, listed)),
                 headers = false,
                 onOpen = onOpen,
                 labels = { row -> state.labelNames(row, key.accountId) },

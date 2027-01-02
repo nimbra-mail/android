@@ -38,7 +38,6 @@
     <string name="delete_folder">폴더 삭제</string>
     <string name="delete_label_gmail">라벨이 Gmail에서 제거됩니다. 라벨이 붙은 메일은 그대로 남습니다.</string>
     <string name="delete_label_jmap">라벨이 메일 서버에서 제거됩니다. 라벨이 붙어 있던 메일은 그대로 있습니다.</string>
-    <string name="delete_folder_server">폴더가 메일 서버에서 제거됩니다. 안에 있던 메일은 그대로 있습니다.</string>
     <string name="label_edit_ellipsis">편집…</string>
     <string name="new_label_inside">하위 라벨 만들기…</string>
     <string name="new_folder_inside">하위 폴더 만들기…</string>
@@ -62,4 +61,12 @@
     <string name="sender_sorted">%1$s의 메일은 이제 %2$s(으)로 분류됩니다.</string>
     <string name="sender_sorted_gmail">%1$s의 메일을 %2$s(으)로 분류하도록 Nimbra가 Gmail에 요청합니다.</string>
     <string name="sender_sorted_automatic">%1$s의 메일을 다시 Nimbra가 자동으로 분류합니다.</string>
+    <string name="delete_tag_server">메일 서버의 메일에서 태그가 제거됩니다. 메일은 그대로 남습니다.</string>
+    <string name="delete_label_proton">라벨이 Proton Mail에서 제거됩니다. 라벨이 붙은 메일은 그대로 남습니다.</string>
+    <string name="delete_folder_proton">폴더가 Proton Mail에서 제거됩니다. 안에 있던 메일은 “전체 메일”에 남습니다.</string>
+    <string name="delete_folder_with_mail">이 계정 서버의 폴더이므로 안에 있는 메일과 함께 삭제됩니다.</string>
+    <string name="delete_tag">태그 삭제</string>
+    <string name="delete_folder_and_mail">폴더와 메일 삭제</string>
+    <string name="tag_deleted">태그가 삭제되었습니다.</string>
+    <string name="folder_deleted_with_mail">폴더가 삭제되었습니다.</string>
 </resources>

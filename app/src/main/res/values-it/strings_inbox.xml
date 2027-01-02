@@ -22,4 +22,28 @@
     <string name="up_to_date">Aggiornata</string>
     <string name="group_starred">SPECIALI</string>
     <string name="group_everything_else">TUTTO IL RESTO</string>
+    <string name="reconnect_account">Ricollega il tuo account</string>
+    <string name="reconnect_accounts">Ricollega i tuoi account</string>
+    <string name="reconnect_message">Accedi per ricevere la tua posta.</string>
+    <string name="open_without_waiting">Apri senza aspettare</string>
+    <string name="account_is_signed_out">%s è disconnesso</string>
+    <plurals name="accounts_signed_out">
+        <item quantity="many">%d di account disconnessi</item>
+        <item quantity="one">%d account disconnesso</item>
+        <item quantity="other">%d account disconnessi</item>
+    </plurals>
+    <string name="signed_out_no_new_mail">La nuova posta non arriva.</string>
+    <string name="signed_in">Accesso effettuato</string>
+    <plurals name="strip_unread">
+        <item quantity="many">%d da leggere</item>
+        <item quantity="one">%d da leggere</item>
+        <item quantity="other">%d da leggere</item>
+    </plurals>
+    <plurals name="see_unread">
+        <item quantity="many">Vedi %d da leggere</item>
+        <item quantity="one">Vedi %d da leggere</item>
+        <item quantity="other">Vedi %d da leggere</item>
+    </plurals>
+    <string name="show_all_mail">Mostra tutto</string>
+    <string name="next_category">Poi: %1$s %2$d</string>
 </resources>

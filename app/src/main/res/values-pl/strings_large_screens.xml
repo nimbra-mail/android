@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Skrzynka</string>
     <string name="mark_as_read">Oznaczaj jako przeczytane</string>
     <string name="check_for_new_mail">Sprawdzaj nową pocztę</string>
+    <string name="mark_category_as_read">Oznacz „%s” jako przeczytane</string>
 </resources>

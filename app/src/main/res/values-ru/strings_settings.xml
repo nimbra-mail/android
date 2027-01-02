@@ -127,7 +127,6 @@
     <string name="mail_text_size">Размер текста писем</string>
     <string name="newest_message_first">Сначала новые письма</string>
     <string name="subject_own_line">Тема на отдельной строке</string>
-    <string name="account_colors">Цвета аккаунтов</string>
     <string name="profile_pictures">Фото профилей</string>
     <string name="text_size_footnote">Размер текста применяется к тексту писем.</string>
     <string name="reading_header">ЧТЕНИЕ</string>
@@ -278,4 +277,5 @@
     <string name="show_attachments">Показывать вложения</string>
     <string name="attachments_below">Под письмом</string>
     <string name="attachments_above">Над письмом</string>
+    <string name="account_names">Названия аккаунтов</string>
 </resources>

@@ -42,7 +42,6 @@
     <string name="delete_folder">Elimina cartella</string>
     <string name="delete_label_gmail">L’etichetta viene rimossa da Gmail. La posta a cui era applicata resta dov’è.</string>
     <string name="delete_label_jmap">L’etichetta viene rimossa dal tuo server di posta. La posta a cui era applicata resta dov’è.</string>
-    <string name="delete_folder_server">La cartella viene rimossa dal tuo server di posta. La posta che conteneva resta dov’è.</string>
     <string name="label_edit_ellipsis">Modifica…</string>
     <string name="new_label_inside">Nuova etichetta all’interno…</string>
     <string name="new_folder_inside">Nuova cartella all’interno…</string>
@@ -66,4 +65,12 @@
     <string name="sender_sorted">La posta di %1$s ora va in %2$s.</string>
     <string name="sender_sorted_gmail">Nimbra chiederà a Gmail di tenere la posta di %1$s in %2$s.</string>
     <string name="sender_sorted_automatic">Nimbra ordina di nuovo da solo la posta di %1$s.</string>
+    <string name="delete_tag_server">Il tag viene rimosso dalla posta sul tuo server di posta. La posta resta dov’è.</string>
+    <string name="delete_label_proton">L’etichetta viene rimossa da Proton Mail. La posta a cui era applicata resta dov’è.</string>
+    <string name="delete_folder_proton">La cartella viene rimossa da Proton Mail. La posta che contiene resta in «Tutti i messaggi».</string>
+    <string name="delete_folder_with_mail">È una cartella sul server di questo account: viene eliminata insieme alla posta che contiene.</string>
+    <string name="delete_tag">Elimina tag</string>
+    <string name="delete_folder_and_mail">Elimina cartella e posta</string>
+    <string name="tag_deleted">Tag eliminato.</string>
+    <string name="folder_deleted_with_mail">Cartella eliminata.</string>
 </resources>

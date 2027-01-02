@@ -59,13 +59,13 @@ class DeviceSettings(
         set(value) = put(preferences, ZERO_LOOK, value.key)
 
     /**
-     * Settings › Appearance › Account colors: a bar in its account's colour at the left of
-     * each row of a list of several accounts. Off until turned on, so the calm list stays the
-     * default.
+     * Settings › Appearance › Account names: a line with the account's colour and name over
+     * each row of a list of several accounts. On unless turned off: a mixed list has nothing
+     * else to tell its accounts apart.
      */
-    var accountColors: Boolean
-        get() = flag(preferences, ACCOUNT_COLORS, false)
-        set(value) = put(preferences, ACCOUNT_COLORS, value)
+    var accountNames: Boolean
+        get() = flag(preferences, ACCOUNT_NAMES, true)
+        set(value) = put(preferences, ACCOUNT_NAMES, value)
 
     /** Settings › Privacy & Security › Contacts: off until turned on. */
     var contactsOn: Boolean
@@ -158,7 +158,7 @@ class DeviceSettings(
         private const val INBOX_TYPE = "InboxType"
         private const val ZERO_LOOK = "InboxZeroLook"
         /** iOS's `@AppStorage` key. */
-        private const val ACCOUNT_COLORS = "AccountColors"
+        private const val ACCOUNT_NAMES = "AccountNames"
         private const val PLACE_ACCOUNT = "place.account"
         private const val PLACE_SPLIT = "place.split"
         private const val PLACE_ALL_INBOXES = "place.allInboxes"
@@ -198,7 +198,7 @@ data class PhoneSettings(
     val swipes: Swipes,
     val inboxType: InboxType,
     val zeroLook: ZeroLook,
-    val accountColors: Boolean,
+    val accountNames: Boolean,
     /**
      * Settings › Privacy & Security › Contacts. Imported on, it goes through the switch's own
      * way: Android is asked when it never was, and it stays off when access is refused.
@@ -216,7 +216,7 @@ data class PhoneSettings(
         put(Key.THEME_COLORS, themeColors.key)
         put(Key.INBOX_TYPE, inboxType.key)
         put(Key.INBOX_ZERO, zeroLook.key)
-        put(Key.ACCOUNT_COLORS, accountColors)
+        put(Key.ACCOUNT_NAMES, accountNames)
         putJsonObject(Key.SWIPES) {
             put(Key.SWIPE_RIGHT, swipes.right.key)
             put(Key.SWIPE_LEFT, swipes.left.key)
@@ -242,7 +242,7 @@ data class PhoneSettings(
             swipes = Swipes(swipe(Key.SWIPE_RIGHT, swipes.right), swipe(Key.SWIPE_LEFT, swipes.left), swipe(Key.SWIPE_LEFT_FULL, swipes.leftFull)),
             inboxType = backup.text(Key.INBOX_TYPE)?.let { key -> InboxType.entries.firstOrNull { it.key == key } } ?: inboxType,
             zeroLook = backup.text(Key.INBOX_ZERO)?.let { key -> ZeroLook.entries.firstOrNull { it.key == key } } ?: zeroLook,
-            accountColors = backup.flag(Key.ACCOUNT_COLORS) ?: accountColors,
+            accountNames = backup.flag(Key.ACCOUNT_NAMES) ?: accountNames,
             contacts = backup.flag(Key.CONTACTS) ?: contacts,
             usageCounts = backup.flag(Key.USAGE_COUNTS) ?: usageCounts,
             notificationButtons = buttons(backup[Key.NOTIFICATION_BUTTONS]) ?: notificationButtons,
@@ -256,7 +256,7 @@ data class PhoneSettings(
         const val THEME_COLORS = DeviceSettings.THEME_COLORS
         const val INBOX_TYPE = "inboxType"
         const val INBOX_ZERO = "inboxZero"
-        const val ACCOUNT_COLORS = "accountColors"
+        const val ACCOUNT_NAMES = "accountNames"
         const val SWIPES = "swipes"
         const val SWIPE_RIGHT = "right"
         const val SWIPE_LEFT = "left"

@@ -44,7 +44,6 @@
     <string name="delete_folder">Удалить папку</string>
     <string name="delete_label_gmail">Ярлык будет удалён из Gmail. Письма с ним останутся на своих местах.</string>
     <string name="delete_label_jmap">Ярлык будет удалён с вашего почтового сервера. Письма, на которых он был, останутся на месте.</string>
-    <string name="delete_folder_server">Папка будет удалена с вашего почтового сервера. Письма, которые в ней были, останутся на месте.</string>
     <string name="label_edit_ellipsis">Изменить…</string>
     <string name="new_label_inside">Новый вложенный ярлык…</string>
     <string name="new_folder_inside">Новая вложенная папка…</string>
@@ -68,4 +67,12 @@
     <string name="sender_sorted">Письма от %1$s теперь попадают сюда: %2$s.</string>
     <string name="sender_sorted_gmail">Nimbra попросит Gmail помещать письма от %1$s сюда: %2$s.</string>
     <string name="sender_sorted_automatic">Nimbra снова сама сортирует письма от %1$s.</string>
+    <string name="delete_tag_server">Тег будет снят с писем на вашем почтовом сервере. Письма останутся на своих местах.</string>
+    <string name="delete_label_proton">Ярлык будет удалён из Proton Mail. Письма с ним останутся на своих местах.</string>
+    <string name="delete_folder_proton">Папка будет удалена из Proton Mail. Письма в ней останутся во «Всей почте».</string>
+    <string name="delete_folder_with_mail">Это папка на сервере этого аккаунта: она будет удалена вместе с почтой в ней.</string>
+    <string name="delete_tag">Удалить тег</string>
+    <string name="delete_folder_and_mail">Удалить папку и письма</string>
+    <string name="tag_deleted">Тег удалён.</string>
+    <string name="folder_deleted_with_mail">Папка удалена.</string>
 </resources>

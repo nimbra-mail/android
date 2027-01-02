@@ -116,7 +116,7 @@
     <string name="swipe_inbox">Inkorg</string>
     <string name="swipe_read">Läst</string>
     <string name="swipe_mark_read">Markera som läst</string>
-    <string name="swipe_unread">Olästa</string>
+    <string name="swipe_unread">Oläst</string>
     <string name="swipe_mark_unread">Markera som oläst</string>
     <string name="swipe_star">Stjärnmärk</string>
     <string name="swipe_unstar">Ingen stjärna</string>

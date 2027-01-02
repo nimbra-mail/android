@@ -18,4 +18,10 @@
     <string name="gatekeeper_blocked">Blocat: %1$s</string>
     <string name="gatekeeper_offline">Ești offline. Blocarea unui expeditor necesită o conexiune.</string>
     <string name="gatekeeper_not_saved">Această setare nu a putut fi modificată.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="few">%d expeditori rezolvați</item>
+        <item quantity="one">%d expeditor rezolvat</item>
+        <item quantity="other">%d de expeditori rezolvați</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Ești offline. Anularea unei blocări necesită o conexiune.</string>
 </resources>

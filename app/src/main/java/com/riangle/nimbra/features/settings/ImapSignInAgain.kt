@@ -58,10 +58,11 @@ import kotlinx.coroutines.launch
  * stopped working: a new password, checked with both servers (`updateImapPassword`), as
  * 10 · IMAP setup asks for it. A Fastmail account whose API token was revoked or expired takes
  * a new token instead, and another JMAP account its password or an API key (`updateJmapToken`
- * for both). A refused password or token keeps the old one and says so here.
+ * for both). A refused password or token keeps the old one and says so here. [isFirst]: its
+ * first sign-in on this phone (it came with imported settings), so nothing stopped working.
  */
 @Composable
-fun ImapSignInAgain(account: Account, model: AppModel, modifier: Modifier = Modifier) {
+fun ImapSignInAgain(account: Account, model: AppModel, modifier: Modifier = Modifier, isFirst: Boolean = false) {
     val colors = NimbraTheme.colors
     val scope = rememberCoroutineScope()
     val focus = LocalFocusManager.current
@@ -97,7 +98,7 @@ fun ImapSignInAgain(account: Account, model: AppModel, modifier: Modifier = Modi
     }
 
     Column(modifier.fillMaxWidth()) {
-        SectionHeader(stringResource(R.string.sign_in_again), Modifier.fillMaxWidth().padding(start = 4.dp, top = 10.dp, bottom = 8.dp))
+        if (!isFirst) SectionHeader(stringResource(R.string.sign_in_again), Modifier.fillMaxWidth().padding(start = 4.dp, top = 10.dp, bottom = 8.dp))
         GroupCard(Modifier.alpha(if (isChecking) 0.5f else 1f)) {
             FieldRow(
                 label = stringResource(if (isToken) R.string.imap_api_token else R.string.imap_password),
@@ -131,7 +132,7 @@ fun ImapSignInAgain(account: Account, model: AppModel, modifier: Modifier = Modi
                         NoticeRow(
                             icon = NimbraIcon.Key,
                             iconColor = colors.accent,
-                            text = stringResource(R.string.sign_in_again_token),
+                            text = stringResource(if (isFirst) R.string.imap_token_help else R.string.sign_in_again_token),
                             textColor = colors.textSecondary,
                             link = NoticeLink(
                                 stringResource(R.string.imap_make_token),
@@ -142,6 +143,8 @@ fun ImapSignInAgain(account: Account, model: AppModel, modifier: Modifier = Modi
                     }
                     GroupFootnote(stringResource(R.string.imap_token_footnote), Modifier.padding(top = 8.dp))
                 }
+                isFirst && account.kind == AccountKind.JMAP -> GroupFootnote(stringResource(R.string.imap_jmap_password_footnote))
+                isFirst -> GroupFootnote(stringResource(R.string.imap_password_footnote))
                 account.kind == AccountKind.JMAP -> GroupFootnote(stringResource(R.string.sign_in_again_jmap_footnote))
                 else -> GroupFootnote(stringResource(R.string.sign_in_again_footnote))
             }

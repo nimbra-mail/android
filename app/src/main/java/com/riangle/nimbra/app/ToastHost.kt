@@ -13,6 +13,7 @@ import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.ToastView
 import com.riangle.nimbra.design.text
+import com.riangle.nimbra.features.labels.done
 import com.riangle.nimbra.features.mailboxes.title
 import com.riangle.nimbra.features.selection.bulkRunning
 import com.riangle.nimbra.features.selection.bulkSummary
@@ -36,10 +37,13 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, o
         is Toast.What.LabelCreated -> NimbraIcon.Tag to stringResource(R.string.label_created, what.name)
         is Toast.What.MovedToLabel -> NimbraIcon.Folder to stringResource(R.string.moved_to_label, what.name)
         is Toast.What.AccountTurnedOff -> NimbraIcon.Power to stringResource(R.string.account_turned_off, what.email)
-        is Toast.What.LabelDeleted -> NimbraIcon.Tag to stringResource(if (what.folder) R.string.folder_deleted else R.string.label_deleted)
+        is Toast.What.LabelDeleted -> NimbraIcon.Tag to stringResource(what.deletion.done)
         is Toast.What.Blocked -> NimbraIcon.Ban to stringResource(R.string.sender_blocked, what.name)
         is Toast.What.SenderAccepted -> NimbraIcon.Check to stringResource(R.string.gatekeeper_accepted, what.name)
         is Toast.What.SenderRefused -> NimbraIcon.Ban to stringResource(R.string.gatekeeper_blocked, what.name)
+        is Toast.What.SendersAnswered -> (if (what.anyAccepted) NimbraIcon.Check else NimbraIcon.Ban) to
+            pluralStringResource(R.plurals.gatekeeper_answered, what.count, what.count)
+        Toast.What.UnblockNeedsConnection -> NimbraIcon.WifiOff to stringResource(R.string.gatekeeper_undo_offline)
         Toast.What.BlockNeedsConnection -> NimbraIcon.WifiOff to stringResource(R.string.gatekeeper_offline)
         is Toast.What.Unblocked -> NimbraIcon.Ban to stringResource(R.string.sender_unblocked, what.name)
         Toast.What.MarkedDone -> NimbraIcon.Done to stringResource(R.string.marked_done)
@@ -113,10 +117,12 @@ fun ToastHost(toast: Toast, onUndo: () -> Unit, modifier: Modifier = Modifier, o
         text,
         modifier,
         iconTint = if (icon == NimbraIcon.WifiOff) NimbraTheme.colors.accentAmber else NimbraTheme.colors.textSecondary,
-        action = if (toast.hasUndo) stringResource(R.string.undo) else null,
+        // While an action on many conversations runs, Undo stands beside Stop and has words of
+        // its own: several languages say "Cancel" and "Undo" with one word.
+        action = if (toast.hasUndo) stringResource(if (toast.progress != null) R.string.toast_undo_all else R.string.undo) else null,
         onAction = onUndo,
         countdown = toast.countdown,
-        cancel = if (toast.cancel != null) stringResource(R.string.cancel) else null,
+        cancel = if (toast.cancel != null) stringResource(R.string.toast_stop) else null,
         onCancel = onCancel,
         progress = toast.progress,
         isWorking = (toast.what as? Toast.What.FilterSaved)?.applying == true,

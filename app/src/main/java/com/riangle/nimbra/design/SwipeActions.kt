@@ -3,6 +3,7 @@ package com.riangle.nimbra.design
 import android.animation.ValueAnimator
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -25,8 +26,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -58,6 +61,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sign
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** What colour a swipe button is: what it does, the same on every list. */
@@ -93,6 +97,8 @@ data class SwipeAction(
     val title: String,
     val accessibilityName: String = title,
     val role: SwipeRole,
+    /** It takes the row out of its list: the row slides on out the way it was swiped, then the action runs. */
+    val leaves: Boolean = false,
     /** What the button, a full swipe and TalkBack's action run. */
     val run: () -> Unit,
 )
@@ -147,6 +153,14 @@ object SwipeMetrics {
         return (1 - 1 / (distance * 0.55f / d + 1)) * d
     }
 
+    /** How far a row leaving its list slides, so its button ends [edgeInset] from both edges. */
+    fun leaveDistance(width: Float, edgeInset: Float): Float = width + CONTENT_GAP - edgeInset
+
+    /** How long a leaving row slides out, in ms, before its action runs and the list closes its place. */
+    const val LEAVE_SLIDE = 200
+    /** A row still listed this long after its action (it was refused) comes back, in ms. */
+    const val COME_BACK = 1_000L
+
     /** Where a row goes when the finger lets go. */
     sealed interface Release {
         data object Close : Release
@@ -175,6 +189,10 @@ object SwipeMetrics {
  * width; let go under half way and it springs back. A full swipe runs the outermost action.
  * One row is open at a time ([openRow]); a tap on the open row closes it. The actions are
  * TalkBack's custom actions too.
+ *
+ * An action that takes the row out of its list ([SwipeAction.leaves]) carries it on out the way
+ * it was swiped, then runs; the list closes its place (`animateItem`). With animations off it
+ * runs at once.
  *
  * [leading] runs from the leading edge in (the outermost first); [trailing] from the content
  * out (the outermost last). [announcesActions] off: the row inside offers them to TalkBack
@@ -205,6 +223,9 @@ fun SwipeActionsRow(
     var isDragging by remember { mutableStateOf(false) }
     var width by remember { mutableFloatStateOf(0f) }
     var isPastThreshold by remember { mutableStateOf(false) }
+    // The action taking the row out of its list, from the moment it is chosen; and what is still to run.
+    var leaving by remember { mutableStateOf<String?>(null) }
+    val pending = remember { mutableStateOf<(() -> Unit)?>(null) }
     val stretch by animateFloatAsState(
         targetValue = if (isPastThreshold) 1f else 0f,
         animationSpec = if (reduceMotion) tween(150) else spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 700f),
@@ -218,18 +239,46 @@ fun SwipeActionsRow(
         isPastThreshold = false
         scope.launch { offset.animateTo(target, motion) }
     }
+    val isMoved by remember { derivedStateOf { offset.value != 0f } }
     fun close() {
         settle(0f)
         if (openRow.value == id) openRow.value = null
     }
-    fun tap(action: SwipeAction) {
-        close()
-        action.run()
+    fun runPending() {
+        val run = pending.value
+        pending.value = null
+        run?.invoke()
     }
+    /** Runs [action]: at once with the row springing back, or once the row is out. */
+    fun take(action: SwipeAction) {
+        if (leaving != null) return
+        if (!action.leaves || reduceMotion) {
+            close()
+            action.run()
+            return
+        }
+        haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+        val way = if (offset.value < 0) -1 else 1
+        leaving = action.id
+        pending.value = action.run
+        isPastThreshold = true
+        if (openRow.value == id) openRow.value = null
+        scope.launch { offset.animateTo(way * SwipeMetrics.leaveDistance(width, edgeInset), tween(SwipeMetrics.LEAVE_SLIDE, easing = LinearOutSlowInEasing)) }
+        scope.launch {
+            // Timed rather than after the slide, which waits while the app is in the background.
+            delay(SwipeMetrics.LEAVE_SLIDE.toLong())
+            runPending()
+            delay(SwipeMetrics.COME_BACK)
+            leaving = null
+            settle(0f)
+        }
+    }
+    // Gone before it was all out (another screen, scrolled away): what was chosen still happens.
+    DisposableEffect(Unit) { onDispose { runPending() } }
 
     // Another row opened: this one closes.
     LaunchedEffect(openRow.value) {
-        if (openRow.value != id && offset.value != 0f && !isDragging) settle(0f)
+        if (openRow.value != id && offset.value != 0f && !isDragging && leaving == null) settle(0f)
     }
 
     val hasActions = leading.isNotEmpty() || trailing.isNotEmpty()
@@ -264,12 +313,13 @@ fun SwipeActionsRow(
             },
     ) {
         SwipeButtons(
-            offset = offset.value,
-            stretch = stretch,
-            leading = leading,
-            trailing = trailing,
+            offset = { offset.value },
+            stretch = { stretch },
+            // A leaving row keeps only the button that takes it out.
+            leading = leading.filter { leaving == null || it.id == leaving },
+            trailing = trailing.filter { leaving == null || it.id == leaving },
             edgeInset = edgeInset,
-            tap = ::tap,
+            tap = ::take,
         )
         Box(
             Modifier
@@ -277,7 +327,7 @@ fun SwipeActionsRow(
                 .draggable(
                     state = drag,
                     orientation = Orientation.Horizontal,
-                    enabled = hasActions,
+                    enabled = hasActions && leaving == null,
                     onDragStarted = {
                         isDragging = true
                         origin = offset.value
@@ -286,13 +336,14 @@ fun SwipeActionsRow(
                     },
                     onDragStopped = { velocityPx ->
                         isDragging = false
+                        // Its action was chosen: the drag this ended has no say in it.
+                        if (leaving != null) return@draggable
                         val velocity = (if (rtl) -velocityPx else velocityPx) / density.density
                         val at = offset.value
                         when (val release = SwipeMetrics.release(at, velocity, actions(at).size, isPastThreshold, edgeInset)) {
                             SwipeMetrics.Release.Run -> {
                                 val action = if (at < 0) trailing.lastOrNull() else leading.firstOrNull()
-                                close()
-                                action?.run()
+                                if (action != null) take(action) else close()
                             }
                             is SwipeMetrics.Release.Open -> {
                                 settle(release.offset)
@@ -305,11 +356,11 @@ fun SwipeActionsRow(
         ) {
             content()
             // A tap on the open row closes it instead of opening the thread.
-            if (offset.value != 0f) {
+            if (isMoved) {
                 Box(
                     Modifier
                         .matchParentSize()
-                        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { close() }
+                        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { if (leaving == null) close() }
                         .clearAndSetSemantics {},
                 )
             }
@@ -320,19 +371,21 @@ fun SwipeActionsRow(
 /** The buttons behind a row for a given [offset] and [stretch] (0 to 1 as a full swipe stretches the outermost). */
 @Composable
 private fun BoxScope.SwipeButtons(
-    offset: Float,
-    stretch: Float,
+    offset: () -> Float,
+    stretch: () -> Float,
     leading: List<SwipeAction>,
     trailing: List<SwipeAction>,
     edgeInset: Float,
     tap: (SwipeAction) -> Unit,
 ) {
+    // Read here, so a drag draws the buttons again at each frame and not the row over them.
+    val offset = offset()
     val isLeading = offset > 0
     val actions = if (isLeading) leading else trailing
     val available = max(0f, abs(offset) - SwipeMetrics.CONTENT_GAP - edgeInset)
     if (available <= 0f || actions.isEmpty()) return
     val (width, gap) = SwipeMetrics.buttonSize(available, actions.size)
-    val progress = min(max(stretch, 0f), 1f)
+    val progress = min(max(stretch(), 0f), 1f)
     val alignment = if (isLeading) Alignment.CenterStart else Alignment.CenterEnd
     Box(
         Modifier

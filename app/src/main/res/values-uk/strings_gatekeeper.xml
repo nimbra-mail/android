@@ -19,4 +19,11 @@
     <string name="gatekeeper_blocked">%1$s заблоковано</string>
     <string name="gatekeeper_offline">Немає з’єднання. Щоб заблокувати відправника, потрібне з’єднання.</string>
     <string name="gatekeeper_not_saved">Не вдалося змінити це налаштування.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="few">Опрацьовано %d відправників</item>
+        <item quantity="many">Опрацьовано %d відправників</item>
+        <item quantity="one">Опрацьовано %d відправника</item>
+        <item quantity="other">Опрацьовано %d відправника</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Немає з’єднання. Щоб скасувати блокування, потрібне з’єднання.</string>
 </resources>

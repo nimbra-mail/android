@@ -42,7 +42,6 @@
     <string name="delete_folder">Supprimer le dossier</string>
     <string name="delete_label_gmail">Le libellé est retiré de Gmail. Les messages qui le portaient restent où ils sont.</string>
     <string name="delete_label_jmap">Le libellé est retiré de votre serveur de messagerie. Les messages qui le portaient restent où ils sont.</string>
-    <string name="delete_folder_server">Le dossier est retiré de votre serveur de messagerie. Les messages qu’il contenait restent où ils sont.</string>
     <string name="label_edit_ellipsis">Modifier…</string>
     <string name="new_label_inside">Nouveau libellé à l’intérieur…</string>
     <string name="new_folder_inside">Nouveau dossier à l’intérieur…</string>
@@ -66,4 +65,12 @@
     <string name="sender_sorted">Les e-mails de %1$s vont maintenant dans %2$s.</string>
     <string name="sender_sorted_gmail">Nimbra demandera à Gmail de ranger les e-mails de %1$s dans %2$s.</string>
     <string name="sender_sorted_automatic">Nimbra trie de nouveau lui-même les e-mails de %1$s.</string>
+    <string name="delete_tag_server">L’étiquette est retirée des messages sur votre serveur de messagerie. Les messages restent où ils sont.</string>
+    <string name="delete_label_proton">Le libellé est retiré de Proton Mail. Les messages qui le portaient restent où ils sont.</string>
+    <string name="delete_folder_proton">Le dossier est retiré de Proton Mail. Les messages qu’il contient restent dans « Tous les messages ».</string>
+    <string name="delete_folder_with_mail">C’est un dossier sur le serveur de ce compte : il est supprimé avec les messages qu’il contient.</string>
+    <string name="delete_tag">Supprimer l’étiquette</string>
+    <string name="delete_folder_and_mail">Supprimer le dossier et ses messages</string>
+    <string name="tag_deleted">Étiquette supprimée.</string>
+    <string name="folder_deleted_with_mail">Dossier supprimé.</string>
 </resources>

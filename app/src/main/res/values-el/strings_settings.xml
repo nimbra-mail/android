@@ -127,7 +127,6 @@
     <string name="mail_text_size">Μέγεθος κειμένου μηνυμάτων</string>
     <string name="newest_message_first">Πρώτα το νεότερο μήνυμα</string>
     <string name="subject_own_line">Θέμα σε δική του γραμμή</string>
-    <string name="account_colors">Χρώματα λογαριασμών</string>
     <string name="profile_pictures">Εικόνες προφίλ</string>
     <string name="text_size_footnote">Το μέγεθος κειμένου αφορά το κείμενο των email.</string>
     <string name="reading_header">ΑΝΑΓΝΩΣΗ</string>
@@ -274,4 +273,5 @@
     <string name="show_attachments">Εμφάνιση συνημμένων</string>
     <string name="attachments_below">Κάτω από το μήνυμα</string>
     <string name="attachments_above">Πάνω από το μήνυμα</string>
+    <string name="account_names">Ονόματα λογαριασμών</string>
 </resources>

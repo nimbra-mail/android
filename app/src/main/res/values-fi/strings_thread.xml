@@ -116,7 +116,7 @@
     <string name="swipe_inbox">Saapuneet</string>
     <string name="swipe_read">Luettu</string>
     <string name="swipe_mark_read">Merkitse luetuksi</string>
-    <string name="swipe_unread">Lukemattomat</string>
+    <string name="swipe_unread">Lukematon</string>
     <string name="swipe_mark_unread">Merkitse lukemattomaksi</string>
     <string name="swipe_star">Tähti</string>
     <string name="swipe_unstar">Poista tähti</string>

@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Schránka</string>
     <string name="mark_as_read">Označit jako přečtené</string>
     <string name="check_for_new_mail">Kontrolovat novou poštu</string>
+    <string name="mark_category_as_read">Označit „%s“ jako přečtené</string>
 </resources>

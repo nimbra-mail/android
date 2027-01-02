@@ -35,8 +35,6 @@
     <string name="group_tomorrow">MORGEN</string>
     <string name="group_this_week">DIESE WOCHE</string>
     <string name="group_next_week">NÄCHSTE WOCHE</string>
-    <string name="group_this_month">DIESEN MONAT</string>
-    <string name="group_earlier">FRÜHER</string>
     <string name="group_later">SPÄTER</string>
     <string name="nothing_in">Nichts in %1$s</string>
     <string name="empty_snoozed">Stelle eine Konversation zurück, um sie bis später wegzulegen.</string>
@@ -55,9 +53,11 @@
         <item quantity="other">%1$s und %2$d weitere</item>
     </plurals>
     <string name="category_people">Personen</string>
-    <string name="category_notifications">Benachrichtigungen</string>
+    <string name="category_notifications">Mitteilungen</string>
     <string name="category_newsletters">Newsletter</string>
     <string name="category_other">Sonstiges</string>
     <string name="inbox_categories_of">POSTEINGANGSKATEGORIEN · %1$s</string>
     <string name="messages_unavailable">Diese E-Mails werden nicht auf dem Smartphone gespeichert, und Nimbra konnte sie gerade nicht abrufen.</string>
+    <string name="group_yesterday">GESTERN</string>
+    <string name="group_last_week">LETZTE WOCHE</string>
 </resources>

@@ -40,7 +40,6 @@
     <string name="delete_folder">Διαγραφή φακέλου</string>
     <string name="delete_label_gmail">Η ετικέτα αφαιρείται από το Gmail. Τα μηνύματα που την είχαν μένουν εκεί που είναι.</string>
     <string name="delete_label_jmap">Η ετικέτα αφαιρείται από τον διακομιστή αλληλογραφίας σας. Τα μηνύματα που την είχαν μένουν εκεί που είναι.</string>
-    <string name="delete_folder_server">Ο φάκελος αφαιρείται από τον διακομιστή αλληλογραφίας σας. Τα μηνύματα που ήταν μέσα του μένουν εκεί που είναι.</string>
     <string name="label_edit_ellipsis">Επεξεργασία…</string>
     <string name="new_label_inside">Νέα ετικέτα μέσα…</string>
     <string name="new_folder_inside">Νέος φάκελος μέσα…</string>
@@ -64,4 +63,12 @@
     <string name="sender_sorted">Τα μηνύματα από %1$s πηγαίνουν πλέον εδώ: %2$s.</string>
     <string name="sender_sorted_gmail">Το Nimbra θα ζητήσει από το Gmail να βάζει τα μηνύματα από %1$s εδώ: %2$s.</string>
     <string name="sender_sorted_automatic">Το Nimbra ταξινομεί ξανά μόνο του τα μηνύματα από %1$s.</string>
+    <string name="delete_tag_server">Η σήμανση αφαιρείται από τα μηνύματα στον διακομιστή αλληλογραφίας σας. Τα μηνύματα μένουν εκεί που είναι.</string>
+    <string name="delete_label_proton">Η ετικέτα αφαιρείται από το Proton Mail. Τα μηνύματα που την είχαν μένουν εκεί που είναι.</string>
+    <string name="delete_folder_proton">Ο φάκελος αφαιρείται από το Proton Mail. Τα μηνύματα που περιέχει μένουν στα «Όλα τα μηνύματα».</string>
+    <string name="delete_folder_with_mail">Είναι φάκελος στον διακομιστή αυτού του λογαριασμού: διαγράφεται μαζί με τα μηνύματα που περιέχει.</string>
+    <string name="delete_tag">Διαγραφή σήμανσης</string>
+    <string name="delete_folder_and_mail">Διαγραφή φακέλου και μηνυμάτων</string>
+    <string name="tag_deleted">Η σήμανση διαγράφηκε.</string>
+    <string name="folder_deleted_with_mail">Ο φάκελος διαγράφηκε.</string>
 </resources>

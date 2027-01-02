@@ -536,5 +536,9 @@ suspend fun AppModel.undo(removal: Removal) {
             listings + (place.listing to listing.copy(threads = threads))
         })
     }
-    if (act(removal.key, removal.inverse) == null) remove(removal.key) else if (removal.waited) checkWaiting(removal.key.accountId)
+    if (act(removal.key, removal.inverse) == null) return remove(removal.key)
+    // Offline too: the engine keeps the counts as they are after the Undo.
+    loadCachedCounts(removal.key.accountId)
+    updateBadge()
+    if (removal.waited) checkWaiting(removal.key.accountId)
 }

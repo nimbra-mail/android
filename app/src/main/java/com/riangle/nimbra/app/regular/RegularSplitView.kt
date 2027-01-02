@@ -76,6 +76,7 @@ import com.riangle.nimbra.model.selectionBeside
 import com.riangle.nimbra.model.setInboxMergesAccounts
 import com.riangle.nimbra.model.threadKeys
 import com.riangle.nimbra.model.undoToast
+import com.riangle.nimbra.model.takesAnswerTap
 import com.riangle.nimbra.model.waiting
 
 /**
@@ -274,7 +275,8 @@ fun RegularSplitView(model: AppModel, state: AppState, window: WindowShape, onSe
                     back = { setFullScreen(false) },
                     keys = if (searching) null else keys,
                     onAnswer = (list as? ListChoice.Gatekeeper)?.let { shown ->
-                        { key, accept ->
+                        answered@{ key, accept ->
+                            if (!model.takesAnswerTap()) return@answered
                             model.answerSender(key, accept)
                             setFullScreen(false)
                             if (model.state.value.waiting(shown.accountId).isEmpty()) closeGatekeeper()

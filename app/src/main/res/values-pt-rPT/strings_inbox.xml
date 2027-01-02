@@ -22,4 +22,28 @@
     <string name="up_to_date">Tudo em dia</string>
     <string name="group_starred">COM ESTRELA</string>
     <string name="group_everything_else">TUDO O RESTO</string>
+    <string name="reconnect_account">Volte a ligar a sua conta</string>
+    <string name="reconnect_accounts">Volte a ligar as suas contas</string>
+    <string name="reconnect_message">Inicie sessão para receber o seu correio.</string>
+    <string name="open_without_waiting">Abrir sem esperar</string>
+    <string name="account_is_signed_out">%s: sessão terminada</string>
+    <plurals name="accounts_signed_out">
+        <item quantity="many">%d de contas com a sessão terminada</item>
+        <item quantity="one">%d conta com a sessão terminada</item>
+        <item quantity="other">%d contas com a sessão terminada</item>
+    </plurals>
+    <string name="signed_out_no_new_mail">O novo e‑mail não está a chegar.</string>
+    <string name="signed_in">Sessão iniciada</string>
+    <plurals name="strip_unread">
+        <item quantity="many">%d não lidas</item>
+        <item quantity="one">%d não lida</item>
+        <item quantity="other">%d não lidas</item>
+    </plurals>
+    <plurals name="see_unread">
+        <item quantity="many">Ver %d não lidas</item>
+        <item quantity="one">Ver %d não lida</item>
+        <item quantity="other">Ver %d não lidas</item>
+    </plurals>
+    <string name="show_all_mail">Mostrar tudo</string>
+    <string name="next_category">Seguinte: %1$s %2$d</string>
 </resources>

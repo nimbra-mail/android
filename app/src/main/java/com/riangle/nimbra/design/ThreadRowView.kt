@@ -26,8 +26,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
@@ -67,12 +65,6 @@ val LocalRowsAreNarrow = staticCompositionLocalOf { false }
 /** Settings › Appearance › Subject on its own line: the subject over two lines of the message, else beside its start. */
 val LocalSubjectOwnLine = staticCompositionLocalOf { true }
 
-/**
- * Settings › Appearance › Account colors: each account's colour for its rows in a list of
- * several accounts, by account id; empty while the switch is off or with one account.
- */
-val LocalAccountStripes = staticCompositionLocalOf<Map<String, Color>> { emptyMap() }
-
 /** The addresses each account sends from, by account id, for the rows that name the user "Me". */
 val LocalOwnAddresses = staticCompositionLocalOf<Map<String, List<String>>> { emptyMap() }
 
@@ -107,9 +99,9 @@ data class RowPill(val name: String, val dot: Color, val icon: NimbraIcon? = nul
  * null otherwise. Shift held as it is clicked (a tablet's mouse or keyboard) runs
  * [onShiftClick] instead of [onClick], when given.
  *
- * [stripe], in a list of several accounts with Account colors on, is the row's account's
- * colour: a bar down the row's left edge, its whole height, so one account's rows read as
- * one bar (iOS: ThreadRow's accountStripe).
+ * [account], in a list of several accounts with Account names on, is whose mail the row is: a
+ * line above the sender with its colour and name and the time ([RowAccountLine]). The message
+ * then takes one line, so the row stays about as tall (iOS: ThreadRow's namedAccount).
  *
  * [title] takes the names' place (Scheduled's "To: Ana"), the faces staying theirs. Without
  * [onClick] it is only shown (the mail a filter catches), on whatever is under it.
@@ -131,7 +123,7 @@ fun ThreadRowView(
     actions: List<CustomAccessibilityAction> = emptyList(),
     check: Boolean? = null,
     onShiftClick: (() -> Unit)? = null,
-    stripe: Color? = null,
+    account: AccountMark? = null,
     title: String? = null,
 ) {
     val colors = NimbraTheme.colors
@@ -150,6 +142,8 @@ fun ThreadRowView(
     val more = if (title == null) people?.more ?: 0 else 0
     val senderSaid = if (more > 0) pluralStringResource(R.plurals.row_more_people, more, sender, more) else sender
     val highlight = RoundedCornerShape(16.dp)
+    val shownTime = time ?: MailDate.short(row.timestampMs, stringResource(R.string.yesterday))
+    val drop = if (account == null) 0.dp else AccountLineAvatarDrop
     // Picked while selecting, else the thread shown beside the list.
     val selectedNow = check ?: isSelected
     // Whether Shift was held as the row was last pressed (a click says nothing of it).
@@ -157,14 +151,6 @@ fun ThreadRowView(
     Box(
         Modifier
             .fillMaxWidth()
-            // Over the row, picked or not; nothing for TalkBack to read.
-            .then(
-                if (stripe == null) Modifier
-                else Modifier.drawWithContent {
-                    drawContent()
-                    drawRect(stripe, size = Size(AccountStripeWidth.toPx(), size.height))
-                },
-            )
             .then(if (onClick == null) Modifier else Modifier.background(colors.bgList))
             .padding(horizontal = inset)
             // The phone's rows keep their square press.
@@ -187,7 +173,7 @@ fun ThreadRowView(
             },
     ) {
         if (row.unread) {
-            Box(Modifier.offset(x = 7.dp, y = 29.dp).size(7.dp).background(colors.accent, CircleShape))
+            Box(Modifier.offset(x = 7.dp, y = 29.dp + drop).size(7.dp).background(colors.accent, CircleShape))
         }
         Row(Modifier.padding(horizontal = 20.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             AnimatedVisibility(
@@ -196,10 +182,11 @@ fun ThreadRowView(
                 exit = shrinkHorizontally(tween(200), shrinkTowards = Alignment.Start) + fadeOut(tween(150)),
             ) {
                 // Centred on the avatar beside it.
-                SelectionCheck(check == true, Modifier.padding(top = (AvatarSize - SelectionCheckSize) / 2))
+                SelectionCheck(check == true, Modifier.padding(top = drop + (AvatarSize - SelectionCheckSize) / 2))
             }
-            RowFaces(row, if (title == null) sender else "", people, ownCopies)
+            Box(Modifier.padding(top = drop)) { RowFaces(row, if (title == null) sender else "", people, ownCopies) }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                if (account != null) RowAccountLine(account, shownTime)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     // The sender, the count and the pill take what the time leaves.
                     Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -226,11 +213,7 @@ fun ThreadRowView(
                             !draft && labels.isNotEmpty() -> LabelPill(labels.first(), dot = labelDot ?: colors.accent)
                         }
                     }
-                    Text(
-                        time ?: MailDate.short(row.timestampMs, stringResource(R.string.yesterday)),
-                        style = NimbraTextStyle.Footnote.style,
-                        color = colors.textTertiary,
-                    )
+                    if (account == null) Text(shownTime, style = NimbraTextStyle.Footnote.style, color = colors.textTertiary)
                 }
                 if (LocalSubjectOwnLine.current) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -246,7 +229,7 @@ fun ThreadRowView(
                             Icon(NimbraIcon.Clip, size = 14.dp, tint = colors.textTertiary)
                         }
                     }
-                    Text(snippet, style = NimbraTextStyle.Subhead.style, color = colors.textTertiary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(snippet, style = NimbraTextStyle.Subhead.style, color = colors.textTertiary, maxLines = if (account == null) 2 else 1, overflow = TextOverflow.Ellipsis)
                 } else {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
@@ -266,6 +249,7 @@ fun ThreadRowView(
                 }
             }
         }
+        if (account != null) RowAccountSaid(account, shownTime)
     }
 }
 
@@ -308,9 +292,6 @@ private val StackedFaceRing = 1.5.dp
 
 /** The avatar's size beside the check. */
 private val AvatarSize = 40.dp
-
-/** The account colour's bar at the row's left edge: narrower than the Mac's 4, beside the phone's edge. */
-internal val AccountStripeWidth = 3.dp
 
 /** Follows the presses on a row, keeping whether Shift was held at the last one. */
 private class ShiftHeld {

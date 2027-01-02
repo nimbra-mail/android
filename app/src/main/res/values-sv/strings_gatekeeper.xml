@@ -17,4 +17,9 @@
     <string name="gatekeeper_blocked">Blockerade %1$s</string>
     <string name="gatekeeper_offline">Du är offline. Att blockera en avsändare kräver en anslutning.</string>
     <string name="gatekeeper_not_saved">Inställningen kunde inte ändras.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="one">%d avsändare besvarad</item>
+        <item quantity="other">%d avsändare besvarade</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Du är offline. Att ångra en blockering kräver en anslutning.</string>
 </resources>

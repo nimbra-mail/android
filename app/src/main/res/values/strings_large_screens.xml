@@ -23,4 +23,5 @@
     <string name="keyboard_mailbox">Mailbox</string>
     <string name="mark_as_read">Mark as read</string>
     <string name="check_for_new_mail">Check for new mail</string>
+    <string name="mark_category_as_read">Mark %s as read</string>
 </resources>

@@ -221,10 +221,10 @@ fun AppModel.setZeroLook(look: ZeroLook) {
     _state.update { it.copy(zeroLook = look) }
 }
 
-/** Settings › Appearance › Account colors, kept on this phone. */
-fun AppModel.setAccountColors(on: Boolean) {
-    device.settings.accountColors = on
-    _state.update { it.copy(accountColors = on) }
+/** Settings › Appearance › Account names, kept on this phone. */
+fun AppModel.setAccountNames(on: Boolean) {
+    device.settings.accountNames = on
+    _state.update { it.copy(accountNames = on) }
 }
 
 /** Settings › Privacy & Security › Anonymous usage counts. */

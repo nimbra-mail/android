@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Postilaatikko</string>
     <string name="mark_as_read">Merkitse luetuksi</string>
     <string name="check_for_new_mail">Tarkista uudet viestit</string>
+    <string name="mark_category_as_read">Merkitse ”%s” luetuiksi</string>
 </resources>

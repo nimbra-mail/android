@@ -10,7 +10,7 @@
     <string name="private_by_default">Приватно за замовчуванням. Без реклами, без стеження.</string>
     <string name="inbox">Вхідні</string>
     <string name="yesterday">Учора</string>
-    <string name="unread">Непрочитані</string>
+    <string name="unread">Не прочитано</string>
     <string name="unknown_sender">Невідомий відправник</string>
     <string name="no_subject">(без теми)</string>
     <string name="back">Назад</string>

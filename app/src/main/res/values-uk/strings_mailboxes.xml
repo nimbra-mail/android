@@ -35,8 +35,6 @@
     <string name="group_tomorrow">ЗАВТРА</string>
     <string name="group_this_week">ЦЬОГО ТИЖНЯ</string>
     <string name="group_next_week">НАСТУПНОГО ТИЖНЯ</string>
-    <string name="group_this_month">ЦЬОГО МІСЯЦЯ</string>
-    <string name="group_earlier">РАНІШЕ</string>
     <string name="group_later">ПІЗНІШЕ</string>
     <string name="nothing_in">У «%1$s» порожньо</string>
     <string name="empty_snoozed">Відкладіть розмову, щоб прибрати її до слушного часу.</string>
@@ -62,4 +60,6 @@
     <string name="category_other">Інше</string>
     <string name="inbox_categories_of">КАТЕГОРІЇ ВХІДНИХ · %1$s</string>
     <string name="messages_unavailable">Ці листи не зберігаються на телефоні, і Nimbra зараз не змогла їх отримати.</string>
+    <string name="group_yesterday">УЧОРА</string>
+    <string name="group_last_week">МИНУЛОГО ТИЖНЯ</string>
 </resources>

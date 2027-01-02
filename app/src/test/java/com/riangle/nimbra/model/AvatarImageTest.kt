@@ -7,6 +7,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.abs
+import kotlin.math.hypot
 
 /**
  * Pictures are decoded to the size an avatar draws, never larger than they are, and a round
@@ -51,6 +52,32 @@ class AvatarImageTest {
         assertNull(AvatarImage.trimmedFrame(100, 100) { _, _ -> 0x00FFFFFF })
         // Too small to tell.
         assertNull(AvatarImage.trimmedFrame(6, 6, circleInSquare(6, 1)))
+    }
+
+    /** A name along the bottom of a 120 square, from edge to edge, on [ground]. */
+    private fun wordmark(ground: Int): (Int, Int) -> Int = { x, y -> if (x in 4 until 116 && y in 90 until 106) 0xFF34C759.toInt() else ground }
+
+    @Test fun aWordmarkTheCircleWouldCutIsShownWhole() {
+        for (ground in listOf(0xFFFFFFFF.toInt(), 0)) {
+            val fit = AvatarImage.fittingCircle(120, 120, wordmark(ground))!!
+            assertEquals(ground, fit.ground)
+            assertTrue(fit.side <= 240)
+            // Each corner of the name is inside the circle, whatever side the picture now has.
+            for (x in listOf(4, 116)) for (y in listOf(90, 106)) {
+                assertTrue(hypot(fit.x + x - fit.side / 2.0, fit.y + y - fit.side / 2.0) <= fit.side / 2.0)
+            }
+        }
+    }
+
+    @Test fun whatTheCircleDoesNotCutOrIsMadeToCutKeepsItsSize() {
+        // An app icon with clear corners fills the circle.
+        assertNull(AvatarImage.fittingCircle(120, 120) { x, y -> if (x in 2 until 118 && y in 2 until 118) 0xFF34C759.toInt() else 0 })
+        // A small mark in the middle is whole already.
+        assertNull(AvatarImage.fittingCircle(120, 120, circleInSquare(120, 40)))
+        // A photo: its edge is not one color.
+        assertNull(AvatarImage.fittingCircle(100, 100) { x, _ -> 0xFF000000.toInt() or (x * 2 shl 16) })
+        // A long wordmark would be too small to read.
+        assertNull(AvatarImage.fittingCircle(300, 60) { x, y -> if (x in 4 until 296 && y in 20 until 40) 0xFF34C759.toInt() else -1 })
     }
 
     @Test fun aSmallPngOrJpegGoesAsItIsAndNothingElseDoes() {

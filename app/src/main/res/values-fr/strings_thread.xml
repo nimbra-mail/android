@@ -123,7 +123,7 @@
     <string name="swipe_inbox">Boîte de réception</string>
     <string name="swipe_read">Lu</string>
     <string name="swipe_mark_read">Marquer comme lu</string>
-    <string name="swipe_unread">Non lus</string>
+    <string name="swipe_unread">Non lu</string>
     <string name="swipe_mark_unread">Marquer comme non lu</string>
     <string name="swipe_star">Suivre</string>
     <string name="swipe_unstar">Ne plus suivre</string>

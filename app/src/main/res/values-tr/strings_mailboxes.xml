@@ -35,8 +35,6 @@
     <string name="group_tomorrow">YARIN</string>
     <string name="group_this_week">BU HAFTA</string>
     <string name="group_next_week">GELECEK HAFTA</string>
-    <string name="group_this_month">BU AY</string>
-    <string name="group_earlier">DAHA ÖNCE</string>
     <string name="group_later">DAHA SONRA</string>
     <string name="nothing_in">%1$s içinde hiçbir şey yok</string>
     <string name="empty_snoozed">Bir görüşmeyi daha sonraya kaldırmak için erteleyin.</string>
@@ -60,4 +58,6 @@
     <string name="category_other">Diğer</string>
     <string name="inbox_categories_of">GELEN KUTUSU KATEGORİLERİ · %1$s</string>
     <string name="messages_unavailable">Bu e-postalar telefonda saklanmaz ve Nimbra şu anda onları alamadı.</string>
+    <string name="group_yesterday">DÜN</string>
+    <string name="group_last_week">GEÇEN HAFTA</string>
 </resources>

@@ -130,7 +130,7 @@
     <string name="swipe_inbox">Вхідні</string>
     <string name="swipe_read">Прочитане</string>
     <string name="swipe_mark_read">Позначити прочитаним</string>
-    <string name="swipe_unread">Непрочитані</string>
+    <string name="swipe_unread">Не прочитано</string>
     <string name="swipe_mark_unread">Позначити непрочитаним</string>
     <string name="swipe_star">Позначити зірочкою</string>
     <string name="swipe_unstar">Без зірочки</string>

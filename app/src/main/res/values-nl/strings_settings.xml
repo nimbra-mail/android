@@ -127,7 +127,6 @@
     <string name="mail_text_size">Tekstgrootte van e-mail</string>
     <string name="newest_message_first">Nieuwste bericht eerst</string>
     <string name="subject_own_line">Onderwerp op eigen regel</string>
-    <string name="account_colors">Accountkleuren</string>
     <string name="profile_pictures">Profielfoto’s</string>
     <string name="text_size_footnote">Tekstgrootte geldt voor de tekst van e-mails.</string>
     <string name="reading_header">LEZEN</string>
@@ -274,4 +273,5 @@
     <string name="show_attachments">Bijlagen tonen</string>
     <string name="attachments_below">Onder het bericht</string>
     <string name="attachments_above">Boven het bericht</string>
+    <string name="account_names">Accountnamen</string>
 </resources>

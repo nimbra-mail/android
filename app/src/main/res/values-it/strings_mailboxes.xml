@@ -35,8 +35,6 @@
     <string name="group_tomorrow">DOMANI</string>
     <string name="group_this_week">QUESTA SETTIMANA</string>
     <string name="group_next_week">SETTIMANA PROSSIMA</string>
-    <string name="group_this_month">QUESTO MESE</string>
-    <string name="group_earlier">PRECEDENTI</string>
     <string name="group_later">PIÙ AVANTI</string>
     <string name="nothing_in">Niente in %1$s</string>
     <string name="empty_snoozed">Posticipa una conversazione per metterla da parte fino a più tardi.</string>
@@ -60,4 +58,6 @@
     <string name="category_other">Altro</string>
     <string name="inbox_categories_of">CATEGORIE DELLA POSTA IN ARRIVO · %1$s</string>
     <string name="messages_unavailable">Queste email non sono conservate sul telefono e Nimbra non è riuscito a recuperarle ora.</string>
+    <string name="group_yesterday">IERI</string>
+    <string name="group_last_week">SETTIMANA SCORSA</string>
 </resources>

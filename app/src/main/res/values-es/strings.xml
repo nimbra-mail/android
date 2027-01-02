@@ -10,7 +10,7 @@
     <string name="private_by_default">Privado por defecto. Sin anuncios ni rastreo.</string>
     <string name="inbox">Recibidos</string>
     <string name="yesterday">Ayer</string>
-    <string name="unread">No leídos</string>
+    <string name="unread">No leído</string>
     <string name="unknown_sender">Remitente desconocido</string>
     <string name="no_subject">(sin asunto)</string>
     <string name="back">Atrás</string>

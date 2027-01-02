@@ -40,7 +40,6 @@
     <string name="delete_folder">Klasörü sil</string>
     <string name="delete_label_gmail">Etiket Gmail’den kaldırılır. Etiketin olduğu postalar yerinde kalır.</string>
     <string name="delete_label_jmap">Etiket posta sunucunuzdan kaldırılır. Etiketin olduğu postalar yerinde kalır.</string>
-    <string name="delete_folder_server">Klasör posta sunucunuzdan kaldırılır. İçindeki postalar yerinde kalır.</string>
     <string name="label_edit_ellipsis">Düzenle…</string>
     <string name="new_label_inside">İçinde yeni etiket…</string>
     <string name="new_folder_inside">İçinde yeni klasör…</string>
@@ -64,4 +63,12 @@
     <string name="sender_sorted">%1$s postaları artık buraya gider: %2$s.</string>
     <string name="sender_sorted_gmail">Nimbra, Gmail’den %1$s postalarını burada tutmasını isteyecek: %2$s.</string>
     <string name="sender_sorted_automatic">Nimbra, %1$s postalarını yeniden kendisi sıralıyor.</string>
+    <string name="delete_tag_server">İşaret, posta sunucunuzdaki postalardan kaldırılır. Postalar yerinde kalır.</string>
+    <string name="delete_label_proton">Etiket Proton Mail’den kaldırılır. Etiketin olduğu postalar yerinde kalır.</string>
+    <string name="delete_folder_proton">Klasör Proton Mail’den kaldırılır. İçindeki postalar “Tüm Postalar”da kalır.</string>
+    <string name="delete_folder_with_mail">Bu, hesabın sunucusundaki bir klasör: içindeki postalarla birlikte silinir.</string>
+    <string name="delete_tag">İşareti sil</string>
+    <string name="delete_folder_and_mail">Klasörü ve postaları sil</string>
+    <string name="tag_deleted">İşaret silindi.</string>
+    <string name="folder_deleted_with_mail">Klasör silindi.</string>
 </resources>

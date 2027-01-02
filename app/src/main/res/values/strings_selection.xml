@@ -174,4 +174,10 @@
         <item quantity="one">%d conversation</item>
         <item quantity="other">%d conversations</item>
     </plurals>
+    <plurals name="bulk_marked_first_read">
+        <item quantity="one">Marked the first %d as read</item>
+        <item quantity="other">Marked the first %d as read</item>
+    </plurals>
+    <string name="toast_stop">Stop</string>
+    <string name="toast_undo_all">Undo</string>
 </resources>

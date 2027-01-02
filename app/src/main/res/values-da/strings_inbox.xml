@@ -21,4 +21,25 @@
     <string name="up_to_date">Opdateret</string>
     <string name="group_starred">STJERNEMARKERET</string>
     <string name="group_everything_else">ALT ANDET</string>
+    <string name="reconnect_account">Forbind din konto igen</string>
+    <string name="reconnect_accounts">Forbind dine konti igen</string>
+    <string name="reconnect_message">Log ind for at få din mail.</string>
+    <string name="open_without_waiting">Åbn uden at vente</string>
+    <string name="account_is_signed_out">%s er logget ud</string>
+    <plurals name="accounts_signed_out">
+        <item quantity="one">%d konto er logget ud</item>
+        <item quantity="other">%d konti er logget ud</item>
+    </plurals>
+    <string name="signed_out_no_new_mail">Der kommer ikke ny mail.</string>
+    <string name="signed_in">Logget ind</string>
+    <plurals name="strip_unread">
+        <item quantity="one">%d ulæst</item>
+        <item quantity="other">%d ulæste</item>
+    </plurals>
+    <plurals name="see_unread">
+        <item quantity="one">Vis %d ulæst</item>
+        <item quantity="other">Vis %d ulæste</item>
+    </plurals>
+    <string name="show_all_mail">Vis alle</string>
+    <string name="next_category">Næste: %1$s %2$d</string>
 </resources>

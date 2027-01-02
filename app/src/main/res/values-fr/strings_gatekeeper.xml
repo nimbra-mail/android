@@ -18,4 +18,10 @@
     <string name="gatekeeper_blocked">%1$s bloqué</string>
     <string name="gatekeeper_offline">Vous êtes hors ligne. Bloquer un expéditeur demande une connexion.</string>
     <string name="gatekeeper_not_saved">Ce réglage n’a pas pu être modifié.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="many">%d expéditeurs traités</item>
+        <item quantity="one">%d expéditeur traité</item>
+        <item quantity="other">%d expéditeurs traités</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Vous êtes hors ligne. Annuler un blocage demande une connexion.</string>
 </resources>

@@ -10,7 +10,7 @@
     <string name="private_by_default">Privat som standard. Ingen reklam, ingen spårning.</string>
     <string name="inbox">Inkorg</string>
     <string name="yesterday">I går</string>
-    <string name="unread">Olästa</string>
+    <string name="unread">Oläst</string>
     <string name="unknown_sender">Okänd avsändare</string>
     <string name="no_subject">(inget ämne)</string>
     <string name="back">Bakåt</string>

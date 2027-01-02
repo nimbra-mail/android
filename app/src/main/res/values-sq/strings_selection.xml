@@ -152,4 +152,10 @@
         <item quantity="one">%d bisedë</item>
         <item quantity="other">%d biseda</item>
     </plurals>
+    <plurals name="bulk_marked_first_read">
+        <item quantity="one">Biseda e parë (%d) u shënua si e lexuar</item>
+        <item quantity="other">%d bisedat e para u shënuan si të lexuara</item>
+    </plurals>
+    <string name="toast_stop">Ndalo</string>
+    <string name="toast_undo_all">Zhbëj</string>
 </resources>

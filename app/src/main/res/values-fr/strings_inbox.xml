@@ -22,4 +22,28 @@
     <string name="up_to_date">À jour</string>
     <string name="group_starred">SUIVIS</string>
     <string name="group_everything_else">TOUT LE RESTE</string>
+    <string name="reconnect_account">Reconnectez votre compte</string>
+    <string name="reconnect_accounts">Reconnectez vos comptes</string>
+    <string name="reconnect_message">Connectez-vous pour recevoir vos messages.</string>
+    <string name="open_without_waiting">Ouvrir sans attendre</string>
+    <string name="account_is_signed_out">%s est déconnecté</string>
+    <plurals name="accounts_signed_out">
+        <item quantity="many">%d de comptes déconnectés</item>
+        <item quantity="one">%d compte déconnecté</item>
+        <item quantity="other">%d comptes déconnectés</item>
+    </plurals>
+    <string name="signed_out_no_new_mail">Le nouveau courrier n’arrive pas.</string>
+    <string name="signed_in">Connecté</string>
+    <plurals name="strip_unread">
+        <item quantity="many">%d non lus</item>
+        <item quantity="one">%d non lu</item>
+        <item quantity="other">%d non lus</item>
+    </plurals>
+    <plurals name="see_unread">
+        <item quantity="many">Voir les %d non lus</item>
+        <item quantity="one">Voir le non lu</item>
+        <item quantity="other">Voir les %d non lus</item>
+    </plurals>
+    <string name="show_all_mail">Tout afficher</string>
+    <string name="next_category">Ensuite : %1$s %2$d</string>
 </resources>

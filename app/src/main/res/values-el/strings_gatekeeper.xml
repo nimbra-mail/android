@@ -17,4 +17,9 @@
     <string name="gatekeeper_blocked">Αποκλείστηκε: %1$s</string>
     <string name="gatekeeper_offline">Είστε εκτός σύνδεσης. Ο αποκλεισμός αποστολέα χρειάζεται σύνδεση.</string>
     <string name="gatekeeper_not_saved">Δεν ήταν δυνατή η αλλαγή αυτής της ρύθμισης.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="one">Απαντήσατε για %d αποστολέα</item>
+        <item quantity="other">Απαντήσατε για %d αποστολείς</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Είστε εκτός σύνδεσης. Η αναίρεση ενός αποκλεισμού χρειάζεται σύνδεση.</string>
 </resources>

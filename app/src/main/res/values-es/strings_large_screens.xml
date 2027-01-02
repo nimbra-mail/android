@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Buzón</string>
     <string name="mark_as_read">Marcar como leído</string>
     <string name="check_for_new_mail">Comprobar correo nuevo</string>
+    <string name="mark_category_as_read">Marcar “%s” como leído</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="select">Kijelölés</string>
-    <string name="select_conversations">Beszélgetések kijelölése</string>
+    <string name="select_conversations">Kijelölés</string>
     <plurals name="selected_count">
         <item quantity="one">%d kijelölve</item>
         <item quantity="other">%d kijelölve</item>
@@ -152,4 +152,10 @@
         <item quantity="one">%d beszélgetés</item>
         <item quantity="other">%d beszélgetés</item>
     </plurals>
+    <plurals name="bulk_marked_first_read">
+        <item quantity="one">Az első %d beszélgetés olvasottnak jelölve</item>
+        <item quantity="other">Az első %d beszélgetés olvasottnak jelölve</item>
+    </plurals>
+    <string name="toast_stop">Leállítás</string>
+    <string name="toast_undo_all">Visszavonás</string>
 </resources>

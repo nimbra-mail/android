@@ -156,6 +156,55 @@ class GatekeeperTest {
         assertEquals(setOf("n1", "a"), model.inboxIds?.toSet())
     }
 
+    @Test fun aSecondTapDoesNotAnswerForTheNextPerson() = runTest {
+        val model = started(engine(), this)
+        var now = 1_000L
+        model.now = { now }
+        assertTrue(model.takesAnswerTap())
+        now += 300
+        assertFalse(model.takesAnswerTap())
+        // Ignored, it does not hold the buttons longer.
+        now += 150
+        assertTrue(model.takesAnswerTap())
+    }
+
+    @Test fun answersInARowShareANoticeWhoseUndoTakesAllBack() = runTest {
+        val engine = engine(from("nora", "n1"), from("hotel", "h1"))
+        val model = started(engine, this)
+        model.answerSender(ThreadKey("i1", "n1"), accept = true)
+        model.answerSender(ThreadKey("i1", "h1"), accept = false)
+        assertEquals(Toast.What.SendersAnswered(2, anyAccepted = true), model.state.value.toast?.what)
+        model.undoToast()
+        assertEquals(setOf("n1", "h1"), model.waits.toSet())
+        assertEquals(listOf("a"), model.inboxIds)
+        assertNull(model.state.value.toast)
+        // Taken back, they are not counted with the next.
+        model.answerSender(ThreadKey("i1", "h1"), accept = false)
+        assertEquals(Toast.What.SenderRefused("hotel"), model.state.value.toast?.what)
+    }
+
+    @Test fun anAnswerAfterTheNoticeIsGoneHasItsOwn() = runTest {
+        val model = started(engine(from("nora", "n1"), from("hotel", "h1")), this)
+        model.answerSender(ThreadKey("i1", "n1"), accept = true)
+        model.dismissToast()
+        model.answerSender(ThreadKey("i1", "h1"), accept = false)
+        assertEquals(Toast.What.SenderRefused("hotel"), model.state.value.toast?.what)
+    }
+
+    @Test fun undoOfSeveralOfflineTakesBackWhatItCanAndOffersTheRestAgain() = runTest {
+        val engine = engine(from("nora", "n1"), from("hotel", "h1"))
+        val model = started(engine, this)
+        model.answerSender(ThreadKey("i1", "h1"), accept = false)
+        model.answerSender(ThreadKey("i1", "n1"), accept = true)
+        // The block's Undo fails; the other goes through.
+        engine.fail("undoSenderAnswer", NimbraException.Offline())
+        model.undoToast()
+        assertEquals(listOf("n1"), model.waits)
+        assertEquals(Toast.What.UnblockNeedsConnection, model.state.value.toast?.what)
+        model.undoToast()
+        assertEquals(setOf("n1", "h1"), model.waits.toSet())
+    }
+
     @Test fun whatWasReadBeforeAnAnswerDoesNotBringThemBack() = runTest {
         val engine = engine(from("nora", "n1"), from("hotel", "h1"))
         val model = started(engine, this)

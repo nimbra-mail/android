@@ -35,8 +35,6 @@
     <string name="group_tomorrow">ZÍTRA</string>
     <string name="group_this_week">TENTO TÝDEN</string>
     <string name="group_next_week">PŘÍŠTÍ TÝDEN</string>
-    <string name="group_this_month">TENTO MĚSÍC</string>
-    <string name="group_earlier">DŘÍVE</string>
     <string name="group_later">POZDĚJI</string>
     <string name="nothing_in">Ve složce %1$s nic není</string>
     <string name="empty_snoozed">Odlož vlákno a odklidíš ho na později.</string>
@@ -62,4 +60,6 @@
     <string name="category_other">Ostatní</string>
     <string name="inbox_categories_of">KATEGORIE DORUČENÉ POŠTY · %1$s</string>
     <string name="messages_unavailable">Tyto e-maily v telefonu uložené nejsou a Nimbra je teď nemohla získat.</string>
+    <string name="group_yesterday">VČERA</string>
+    <string name="group_last_week">MINULÝ TÝDEN</string>
 </resources>

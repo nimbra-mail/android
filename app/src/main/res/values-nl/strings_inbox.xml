@@ -21,4 +21,25 @@
     <string name="up_to_date">Bijgewerkt</string>
     <string name="group_starred">MET STER</string>
     <string name="group_everything_else">AL HET ANDERE</string>
+    <string name="reconnect_account">Verbind je account opnieuw</string>
+    <string name="reconnect_accounts">Verbind je accounts opnieuw</string>
+    <string name="reconnect_message">Log in om je mail te ontvangen.</string>
+    <string name="open_without_waiting">Open zonder te wachten</string>
+    <string name="account_is_signed_out">%s is uitgelogd</string>
+    <plurals name="accounts_signed_out">
+        <item quantity="one">%d account uitgelogd</item>
+        <item quantity="other">%d accounts uitgelogd</item>
+    </plurals>
+    <string name="signed_out_no_new_mail">Nieuwe e‑mail komt niet binnen.</string>
+    <string name="signed_in">Ingelogd</string>
+    <plurals name="strip_unread">
+        <item quantity="one">%d ongelezen</item>
+        <item quantity="other">%d ongelezen</item>
+    </plurals>
+    <plurals name="see_unread">
+        <item quantity="one">Toon %d ongelezen</item>
+        <item quantity="other">Toon %d ongelezen</item>
+    </plurals>
+    <string name="show_all_mail">Toon alles</string>
+    <string name="next_category">Volgende: %1$s %2$d</string>
 </resources>

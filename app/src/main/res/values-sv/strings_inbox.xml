@@ -21,4 +21,25 @@
     <string name="up_to_date">Uppdaterad</string>
     <string name="group_starred">STJÄRNMÄRKT</string>
     <string name="group_everything_else">ALLT ANNAT</string>
+    <string name="reconnect_account">Återanslut ditt konto</string>
+    <string name="reconnect_accounts">Återanslut dina konton</string>
+    <string name="reconnect_message">Logga in för att få din e-post.</string>
+    <string name="open_without_waiting">Öppna utan att vänta</string>
+    <string name="account_is_signed_out">%s är utloggat</string>
+    <plurals name="accounts_signed_out">
+        <item quantity="one">%d konto är utloggat</item>
+        <item quantity="other">%d konton är utloggade</item>
+    </plurals>
+    <string name="signed_out_no_new_mail">Ny e‑post kommer inte fram.</string>
+    <string name="signed_in">Inloggad</string>
+    <plurals name="strip_unread">
+        <item quantity="one">%d oläst</item>
+        <item quantity="other">%d olästa</item>
+    </plurals>
+    <plurals name="see_unread">
+        <item quantity="one">Visa %d oläst</item>
+        <item quantity="other">Visa %d olästa</item>
+    </plurals>
+    <string name="show_all_mail">Visa alla</string>
+    <string name="next_category">Nästa: %1$s %2$d</string>
 </resources>

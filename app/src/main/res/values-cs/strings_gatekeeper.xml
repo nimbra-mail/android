@@ -19,4 +19,11 @@
     <string name="gatekeeper_blocked">Zablokováno: %1$s</string>
     <string name="gatekeeper_offline">Jste offline. Zablokování odesílatele vyžaduje připojení.</string>
     <string name="gatekeeper_not_saved">Toto nastavení se nepodařilo změnit.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="few">Vyřízeni %d odesílatelé</item>
+        <item quantity="many">Vyřízeno %d odesílatele</item>
+        <item quantity="one">Vyřízen %d odesílatel</item>
+        <item quantity="other">Vyřízeno %d odesílatelů</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Jste offline. Zrušení blokování vyžaduje připojení.</string>
 </resources>

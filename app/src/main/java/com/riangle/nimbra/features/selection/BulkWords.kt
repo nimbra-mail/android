@@ -82,6 +82,7 @@ fun bulkSummary(what: Toast.What.BulkDone): String {
     val words = mutableListOf<String>()
     if (what.made > 0) {
         words += when {
+            what.onlyFirst -> pluralStringResource(R.plurals.bulk_marked_first_read, what.made, what.made)
             !what.undoing -> finished(what.action, what.made)
             what.whole -> stringResource(R.string.bulk_undone)
             else -> pluralStringResource(R.plurals.bulk_undone_count, what.made, what.made)

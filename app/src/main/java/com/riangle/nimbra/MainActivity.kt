@@ -55,6 +55,7 @@ import com.riangle.nimbra.model.SampleEngine
 import com.riangle.nimbra.model.SampleSpaces
 import com.riangle.nimbra.model.Upkeep
 import com.riangle.nimbra.model.addAccount
+import com.riangle.nimbra.model.demoSignedOut
 import com.riangle.nimbra.model.enteredBackground
 import com.riangle.nimbra.model.enteredForeground
 import com.riangle.nimbra.model.finishSignIn
@@ -115,6 +116,7 @@ class MainActivity : ComponentActivity() {
             intent?.let(::take)
             presentAtLaunch()?.let { model.addAccount(it) }
             presentSettingsAtLaunch()
+            showSignedOutDemo()
             NotificationResponder.opened(intent)?.let { model.openNotification(it.id, it.subject) }
             if (demo) model.notificationsDemo(intent.getStringExtra(PRESENT))
             composeAtLaunch()
@@ -234,6 +236,23 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** The sample accounts `--es signedOut` has the server refuse. */
+    private fun signedOutDemo(): Set<String> = when (intent.getStringExtra(SIGNED_OUT)) {
+        "all" -> SampleData.spaced.map { it.id }.toSet()
+        "first", "one" -> setOf(SampleData.personal.id)
+        else -> emptySet()
+    }
+
+    /** `--es signedOut`: the app knows from the start, and with `first` the Inbox's list is up. */
+    private fun showSignedOutDemo() {
+        val ids = if (demo) signedOutDemo() else emptySet()
+        if (ids.isEmpty()) return
+        lifecycleScope.launch {
+            model.state.first { it.phase == Phase.SignedIn }
+            model.demoSignedOut(ids, reconnecting = intent.getStringExtra(SIGNED_OUT) == "first")
+        }
+    }
+
     /** Back in front: a sign-in page that sent no answer (onNewIntent comes first) was closed. */
     override fun onResume() {
         super.onResume()
@@ -300,7 +319,10 @@ class MainActivity : ComponentActivity() {
                     open = {
                         if (demo) {
                             val offline = intent.getBooleanExtra(OFFLINE, false)
-                            val firstSync = intent.getBooleanExtra(FIRST_SYNC, false)
+                            // `--es signedOut all` (nothing kept), `first` (one of them just signed in to) or
+                            // `one` (the others' mail is there): `showSignedOutDemo`.
+                            val signedOut = signedOutDemo()
+                            val firstSync = intent.getBooleanExtra(FIRST_SYNC, false) || intent.getStringExtra(SIGNED_OUT) == "all"
                             // `--es readerImages off` (none in reader mode), `--ez badgeAllFolders true`
                             // (the badge counts all folders), `--es draftState sent` (a draft gone was sent elsewhere),
                             // `--ez groupBySender true` (mail grouped by sender).
@@ -330,7 +352,7 @@ class MainActivity : ComponentActivity() {
                                 if (zero) {
                                     SampleEngine(items = emptyList(), accounts = accounts, offline = offline, preferences = preferences, draftsSentElsewhere = sentElsewhere, spaceKeeper = spaces)
                                 } else {
-                                    SampleEngine(accounts = accounts, offline = offline, firstSync = firstSync, preferences = preferences, draftsSentElsewhere = sentElsewhere, spaceKeeper = spaces)
+                                    SampleEngine(accounts = accounts, offline = offline, firstSync = firstSync, signedOut = signedOut, preferences = preferences, draftsSentElsewhere = sentElsewhere, spaceKeeper = spaces)
                                 },
                                 OAuthConfig.bundled,
                                 functions = SampleEngine.functions,
@@ -345,7 +367,7 @@ class MainActivity : ComponentActivity() {
                         // `--es contacts on|denied|failed`: the demo's Contacts as Settings shows it.
                         Device.live(context, demo = true).let { live ->
                             // `--ez firstSync true`: no inbox was ever listed on this phone.
-                            if (intent.getBooleanExtra(FIRST_SYNC, false)) {
+                            if (intent.getBooleanExtra(FIRST_SYNC, false) || intent.getStringExtra(SIGNED_OUT) == "all") {
                                 SampleData.accounts.forEach { live.settings.setLoadedOnce(it.id, false) }
                             }
                             val contacts = SampleContactSource.Demo.of(intent.getStringExtra(CONTACTS))
@@ -379,6 +401,9 @@ class MainActivity : ComponentActivity() {
 
         /** `--ez firstSync true`: the sample inboxes start with nothing kept, and their first listing takes 8 s (debug builds). */
         const val FIRST_SYNC = "firstSync"
+
+        /** `--es signedOut all|first|one`: sample accounts the server refuses, the last two with the mail kept (debug builds). */
+        const val SIGNED_OUT = "signedOut"
 
         /** `--es settings appearance`: the page of Settings `present settings` opens on. */
         const val SETTINGS = "settings"

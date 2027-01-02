@@ -111,6 +111,11 @@ data class AppState(
     val mailboxes: Map<String, List<MailboxEntry>> = emptyMap(),
     /** The folders of the shared mailboxes each account opens, once listed by its server (SharedMailboxes). */
     val sharedFolders: Map<String, List<SharedFolder>> = emptyMap(),
+    /**
+     * The tags and Proton Mail labels and folders of accounts with folders, by id, as last listed
+     * (`refreshLabels`): deleting one keeps its mail.
+     */
+    val labelsKeepingMail: Map<String, Map<String, LabelDeletion>> = emptyMap(),
     /** Unread threads per account, by label id ("INBOX", "CATEGORY_PERSONAL"). */
     val unread: Map<String, Map<String, Int>> = emptyMap(),
     /** Total threads per account, by label id ("DRAFT" for Drafts' count). */
@@ -170,6 +175,11 @@ data class AppState(
     val lastShown: ListingKey? = null,
     /** Accounts whose sign-in is gone. */
     val signedOut: Set<String> = emptySet(),
+    /**
+     * The accounts the Inbox lists to sign in to, from the first sign-in started there until
+     * the last one is done or the mail is opened without it (`SignInList`).
+     */
+    val reconnecting: List<String> = emptyList(),
     /** A sign-in is under way (the provider's page, then the engine finishing it). */
     val isSigningIn: Boolean = false,
     /** The alert, while it is up (what the person did that failed). Dismissing it clears it. */
@@ -222,7 +232,7 @@ data class AppState(
     /** Settings › Appearance › Inbox Zero: the sun and the moon, or Classic's headline. */
     val zeroLook: ZeroLook = ZeroLook.SunAndMoon,
     /** Settings › Appearance › Account colors: rows of a list of several accounts wear their account's colour. */
-    val accountColors: Boolean = false,
+    val accountNames: Boolean = true,
     /** 08 · Settings is up (the account menu or Mailboxes opened it), and where it opened. */
     val showsSettings: Boolean = false,
     val settingsOpening: SettingsOpening = SettingsOpening.Home,
@@ -296,7 +306,7 @@ data class AppState(
     val isInboxMerged: Boolean get() = inboxMergesAccounts && spaceAccounts.size > 1
 
     /**
-     * Whether the Inbox tab has the split inbox's chips: the account's, or merged, any
+     * Whether the Inbox tab has the split inbox's category strip: the account's, or merged, any
      * account's (a category then lists every Gmail account's).
      */
     val inboxHasSplit: Boolean
@@ -368,7 +378,7 @@ class AppModel(
             swipes = device.settings.swipes,
             inboxType = device.settings.inboxType,
             zeroLook = device.settings.zeroLook,
-            accountColors = device.settings.accountColors,
+            accountNames = device.settings.accountNames,
             settings = SettingsState(usageCounts = device.settings.usageCounts),
         ),
     )
@@ -429,6 +439,13 @@ class AppModel(
     internal val bulkUndoAsked = mutableSetOf<Long>()
     /** Threads sent to the server in one call, at most (the engine's advice: a few hundred). */
     internal var bulkBatchSize = 100
+    /** Lists being marked as read (AppModelMarkAllRead). */
+    internal val markingAllRead = mutableSetOf<ListingKey>()
+    /**
+     * Labels whose unread count here is newer than the one kept on the device, by account,
+     * until the next check for mail (AppModelMarkAllRead).
+     */
+    internal val newerCounts = mutableMapOf<String, MutableSet<String>>()
 
     /** Whether TalkBack (or another screen reader) is on: toasts with Undo stay longer. */
     var screenReaderOn: () -> Boolean = { false }
@@ -478,6 +495,10 @@ class AppModel(
     internal val pendingAnswers = mutableMapOf<WaitingSender, PendingAnswer>()
     /** The last answer or Undo about each sender: the next one waits for it. */
     internal val answerTurns = mutableMapOf<WaitingSender, Job>()
+    /** The answers the toast up speaks for, by its id: one given meanwhile joins them. */
+    internal var answerNotice: Pair<Long, List<Answered>>? = null
+    /** When the last answer was tapped, in ms: a second tap right after it is not one ([takesAnswerTap]). */
+    internal var lastAnswerTap: Long? = null
     /** Each account's last switch in Settings: the next one waits for it. */
     internal val gatekeeperSwitches = mutableMapOf<String, Job>()
     /** Bumped as an answer, an Undo or a switch starts and ends: who waits, read before, is read again. */
@@ -576,12 +597,13 @@ class AppModel(
             restoreSplit(place)
             // How the lists read (conversations, or one row per message) before the first is listed.
             loadPreferences()
-            loadTemplates()
             val signedIn = _state.value.allAccounts.isNotEmpty()
             _state.update { it.copy(phase = if (signedIn) Phase.SignedIn else Phase.Welcome) }
             // Gmail's Send mail as addresses and JMAP identities, for From, while the inbox comes up.
             work.launch { refreshListedAliases() }
             if (signedIn) showInbox()
+            // Wanted once a message is written: the inbox does not wait for them.
+            loadTemplates()
         }
     }
 
@@ -617,11 +639,11 @@ class AppModel(
             } else {
                 state.signedOut
             }
-            state.copy(signedOut = signedOut, alert = if (report) error else state.alert)
+            state.withSignedOut(signedOut).copy(alert = if (report) error else state.alert)
         }
     }
 
     /** A call got through to the server: the account is online and signed in. */
     internal fun reached(accountId: String) =
-        _state.update { it.copy(isOffline = false, isOfflineConfirmed = false, signedOut = it.signedOut - accountId) }
+        _state.update { it.withSignedOut(it.signedOut - accountId).copy(isOffline = false, isOfflineConfirmed = false) }
 }

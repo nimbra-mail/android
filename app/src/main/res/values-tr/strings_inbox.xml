@@ -21,4 +21,25 @@
     <string name="up_to_date">Güncel</string>
     <string name="group_starred">YILDIZLI</string>
     <string name="group_everything_else">DİĞER HER ŞEY</string>
+    <string name="reconnect_account">Hesabınızı yeniden bağlayın</string>
+    <string name="reconnect_accounts">Hesaplarınızı yeniden bağlayın</string>
+    <string name="reconnect_message">E-postalarınızı almak için oturum açın.</string>
+    <string name="open_without_waiting">Beklemeden aç</string>
+    <string name="account_is_signed_out">%s oturumu kapalı</string>
+    <plurals name="accounts_signed_out">
+        <item quantity="one">%d hesabın oturumu kapalı</item>
+        <item quantity="other">%d hesabın oturumu kapalı</item>
+    </plurals>
+    <string name="signed_out_no_new_mail">Yeni postalar gelmiyor.</string>
+    <string name="signed_in">Oturum açıldı</string>
+    <plurals name="strip_unread">
+        <item quantity="one">%d okunmamış</item>
+        <item quantity="other">%d okunmamış</item>
+    </plurals>
+    <plurals name="see_unread">
+        <item quantity="one">%d okunmamışı göster</item>
+        <item quantity="other">%d okunmamışı göster</item>
+    </plurals>
+    <string name="show_all_mail">Tümünü göster</string>
+    <string name="next_category">Sırada: %1$s %2$d</string>
 </resources>

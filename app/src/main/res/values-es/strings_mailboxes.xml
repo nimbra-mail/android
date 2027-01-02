@@ -35,8 +35,6 @@
     <string name="group_tomorrow">MAÑANA</string>
     <string name="group_this_week">ESTA SEMANA</string>
     <string name="group_next_week">LA PRÓXIMA SEMANA</string>
-    <string name="group_this_month">ESTE MES</string>
-    <string name="group_earlier">ANTERIORES</string>
     <string name="group_later">MÁS ADELANTE</string>
     <string name="nothing_in">Nada en %1$s</string>
     <string name="empty_snoozed">Pospón una conversación para apartarla hasta más tarde.</string>
@@ -60,4 +58,6 @@
     <string name="category_other">Otros</string>
     <string name="inbox_categories_of">CATEGORÍAS DE LA BANDEJA DE ENTRADA · %1$s</string>
     <string name="messages_unavailable">Estos correos no se guardan en este teléfono y Nimbra no ha podido obtenerlos ahora.</string>
+    <string name="group_yesterday">AYER</string>
+    <string name="group_last_week">LA SEMANA PASADA</string>
 </resources>

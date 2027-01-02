@@ -35,8 +35,6 @@
     <string name="group_tomorrow">HUOMENNA</string>
     <string name="group_this_week">TÄLLÄ VIIKOLLA</string>
     <string name="group_next_week">ENSI VIIKOLLA</string>
-    <string name="group_this_month">TÄSSÄ KUUSSA</string>
-    <string name="group_earlier">AIEMMIN</string>
     <string name="group_later">MYÖHEMMIN</string>
     <string name="nothing_in">%1$s on tyhjä</string>
     <string name="empty_snoozed">Torkuta keskustelu siirtääksesi sen syrjään myöhemmäksi.</string>
@@ -60,4 +58,6 @@
     <string name="category_other">Muut</string>
     <string name="inbox_categories_of">SAAPUNEIDEN LUOKAT · %1$s</string>
     <string name="messages_unavailable">Näitä viestejä ei säilytetä puhelimessa, eikä Nimbra saanut niitä haettua nyt.</string>
+    <string name="group_yesterday">EILEN</string>
+    <string name="group_last_week">VIIME VIIKOLLA</string>
 </resources>

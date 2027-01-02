@@ -16,4 +16,8 @@
     <string name="gatekeeper_blocked">%1$sをブロックしました</string>
     <string name="gatekeeper_offline">オフラインです。送信者をブロックするには、接続が必要です。</string>
     <string name="gatekeeper_not_saved">この設定を変更できませんでした。</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="other">送信者%d人に対応しました</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">オフラインです。ブロックを取り消すには、接続が必要です。</string>
 </resources>

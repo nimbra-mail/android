@@ -40,7 +40,6 @@
     <string name="delete_folder">Ordner löschen</string>
     <string name="delete_label_gmail">Das Label wird aus Gmail entfernt. Die E-Mails damit bleiben, wo sie sind.</string>
     <string name="delete_label_jmap">Das Label wird von deinem Mailserver entfernt. Die E-Mails damit bleiben, wo sie sind.</string>
-    <string name="delete_folder_server">Der Ordner wird von deinem Mailserver entfernt. Die E-Mails darin bleiben, wo sie sind.</string>
     <string name="label_edit_ellipsis">Bearbeiten …</string>
     <string name="new_label_inside">Neues Label darin …</string>
     <string name="new_folder_inside">Neuer Ordner darin …</string>
@@ -64,4 +63,12 @@
     <string name="sender_sorted">E-Mails von %1$s kommen jetzt in: %2$s.</string>
     <string name="sender_sorted_gmail">Nimbra bittet Gmail, E-Mails von %1$s hier einzuordnen: %2$s.</string>
     <string name="sender_sorted_automatic">Nimbra sortiert E-Mails von %1$s wieder selbst.</string>
+    <string name="delete_tag_server">Das Schlagwort wird auf deinem Mailserver von den E‑Mails entfernt. Die E‑Mails bleiben, wo sie sind.</string>
+    <string name="delete_label_proton">Das Label wird aus Proton Mail entfernt. Die E‑Mails damit bleiben, wo sie sind.</string>
+    <string name="delete_folder_proton">Der Ordner wird aus Proton Mail entfernt. Die E‑Mails darin bleiben in „Alle E‑Mails“.</string>
+    <string name="delete_folder_with_mail">Das ist ein Ordner auf dem Server dieses Kontos: Er wird mit den E‑Mails darin gelöscht.</string>
+    <string name="delete_tag">Schlagwort löschen</string>
+    <string name="delete_folder_and_mail">Ordner und E‑Mails löschen</string>
+    <string name="tag_deleted">Schlagwort gelöscht.</string>
+    <string name="folder_deleted_with_mail">Ordner gelöscht.</string>
 </resources>

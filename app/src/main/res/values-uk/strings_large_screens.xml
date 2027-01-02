@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Скринька</string>
     <string name="mark_as_read">Позначити прочитаним</string>
     <string name="check_for_new_mail">Перевіряти нову пошту</string>
+    <string name="mark_category_as_read">Позначити «%s» прочитаними</string>
 </resources>

@@ -116,7 +116,7 @@
     <string name="swipe_inbox">Indbakke</string>
     <string name="swipe_read">Læst</string>
     <string name="swipe_mark_read">Marker som læst</string>
-    <string name="swipe_unread">Ulæste</string>
+    <string name="swipe_unread">Ulæst</string>
     <string name="swipe_mark_unread">Marker som ulæst</string>
     <string name="swipe_star">Stjernemarker</string>
     <string name="swipe_unstar">Fjern stjerne</string>

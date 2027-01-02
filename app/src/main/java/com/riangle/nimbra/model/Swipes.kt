@@ -29,7 +29,12 @@ enum class SwipeChoice(val key: String) {
  * A button behind a swiped row, as the row shows it: a choice read for the mailbox it is in
  * and the thread's state.
  */
-enum class SwipeButtonKind { Done, MoveToInbox, Snooze, Trash, DeleteForever, Read, Unread, Star, Unstar }
+enum class SwipeButtonKind {
+    Done, MoveToInbox, Snooze, Trash, DeleteForever, Read, Unread, Star, Unstar;
+
+    /** It takes the thread out of the list at once: the row leaves the way it was swiped. The two that ask first stay. */
+    val leaves: Boolean get() = this == Done || this == MoveToInbox || this == Trash
+}
 
 /**
  * The swipes' actions, as on the Mac. Right: one button, which a full swipe runs. Left: the

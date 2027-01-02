@@ -127,7 +127,6 @@
     <string name="mail_text_size">Madhësia e tekstit të postës</string>
     <string name="newest_message_first">Mesazhi më i ri i pari</string>
     <string name="subject_own_line">Subjekti në rresht më vete</string>
-    <string name="account_colors">Ngjyrat e llogarive</string>
     <string name="profile_pictures">Fotot e profilit</string>
     <string name="text_size_footnote">Madhësia e tekstit vlen për tekstin e emaileve.</string>
     <string name="reading_header">LEXIMI</string>
@@ -274,4 +273,5 @@
     <string name="show_attachments">Shfaq bashkëngjitjet</string>
     <string name="attachments_below">Poshtë mesazhit</string>
     <string name="attachments_above">Sipër mesazhit</string>
+    <string name="account_names">Emrat e llogarive</string>
 </resources>

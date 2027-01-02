@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Boîte aux lettres</string>
     <string name="mark_as_read">Marquer comme lu</string>
     <string name="check_for_new_mail">Relever le courrier</string>
+    <string name="mark_category_as_read">Marquer « %s » comme lu</string>
 </resources>

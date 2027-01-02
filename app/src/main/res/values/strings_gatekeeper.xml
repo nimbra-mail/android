@@ -31,4 +31,9 @@
     <string name="gatekeeper_offline">You\'re offline. Blocking a sender needs a connection.</string>
     <!-- The Gatekeeper switch or an answer could not be kept. -->
     <string name="gatekeeper_not_saved">This setting could not be changed.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="one">%d sender answered</item>
+        <item quantity="other">%d senders answered</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">You’re offline. Undoing a block needs a connection.</string>
 </resources>

@@ -35,8 +35,6 @@
     <string name="group_tomorrow">I MORGEN</string>
     <string name="group_this_week">DENNE UKEN</string>
     <string name="group_next_week">NESTE UKE</string>
-    <string name="group_this_month">DENNE MÅNEDEN</string>
-    <string name="group_earlier">TIDLIGERE</string>
     <string name="group_later">SENERE</string>
     <string name="nothing_in">Ingenting i %1$s</string>
     <string name="empty_snoozed">Slumre en samtale for å legge den bort til senere.</string>
@@ -55,9 +53,11 @@
         <item quantity="other">%1$s og %2$d til</item>
     </plurals>
     <string name="category_people">Personer</string>
-    <string name="category_notifications">Varsler</string>
+    <string name="category_notifications">Varslinger</string>
     <string name="category_newsletters">Nyhetsbrev</string>
     <string name="category_other">Annet</string>
     <string name="inbox_categories_of">INNBOKSKATEGORIER · %1$s</string>
     <string name="messages_unavailable">Disse e-postene lagres ikke på telefonen, og Nimbra kunne ikke hente dem nå.</string>
+    <string name="group_yesterday">I GÅR</string>
+    <string name="group_last_week">FORRIGE UKE</string>
 </resources>

@@ -143,6 +143,19 @@ class CategoriesTest {
         assertEquals(9, model.state.value.count(Mailbox.Inbox, "g1"))
     }
 
+    @Test fun onceReadTheNextBoxWithUnreadMailIsOffered() = runTest {
+        val engine = FakeEngine(listOf(gmail))
+        engine.counts["g1"] = listOf(LabelCount("CATEGORY_PERSONAL", 0u, 3u), LabelCount("CATEGORY_UPDATES", 0u, 2u), LabelCount("CATEGORY_PROMOTIONS", 5u, 5u))
+        val model = FakeEngine.model(engine, this)
+        model.start()
+        advanceUntilIdle()
+        model.setCategoryStyle("g1", CategoryStyle.CATEGORIES)
+        advanceUntilIdle()
+        // Notifications has none: past it.
+        assertEquals(InboxSplit.PROMOTIONS, model.state.value.copy(split = InboxSplit.PRIMARY).nextUnreadSplit)
+        assertNull(model.state.value.copy(split = InboxSplit.PROMOTIONS).nextUnreadSplit)
+    }
+
     @Test fun anAccountRemovedLeavesNoChoiceBehind() = runTest {
         val engine = FakeEngine(listOf(gmail, imap))
         val model = FakeEngine.model(engine, this)

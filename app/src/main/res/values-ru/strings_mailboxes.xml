@@ -35,8 +35,6 @@
     <string name="group_tomorrow">ЗАВТРА</string>
     <string name="group_this_week">НА ЭТОЙ НЕДЕЛЕ</string>
     <string name="group_next_week">НА СЛЕДУЮЩЕЙ НЕДЕЛЕ</string>
-    <string name="group_this_month">В ЭТОМ МЕСЯЦЕ</string>
-    <string name="group_earlier">РАНЕЕ</string>
     <string name="group_later">ПОЗЖЕ</string>
     <string name="nothing_in">Пусто: %1$s</string>
     <string name="empty_snoozed">Отложите цепочку, чтобы убрать её до более удобного времени.</string>
@@ -62,4 +60,6 @@
     <string name="category_other">Другое</string>
     <string name="inbox_categories_of">КАТЕГОРИИ ВХОДЯЩИХ · %1$s</string>
     <string name="messages_unavailable">Эти письма не хранятся на телефоне, и Nimbra сейчас не смогла их получить.</string>
+    <string name="group_yesterday">ВЧЕРА</string>
+    <string name="group_last_week">НА ПРОШЛОЙ НЕДЕЛЕ</string>
 </resources>

@@ -35,8 +35,6 @@
     <string name="group_tomorrow">AMANHÃ</string>
     <string name="group_this_week">ESTA SEMANA</string>
     <string name="group_next_week">PRÓXIMA SEMANA</string>
-    <string name="group_this_month">ESTE MÊS</string>
-    <string name="group_earlier">ANTERIORES</string>
     <string name="group_later">MAIS TARDE</string>
     <string name="nothing_in">Nada em %1$s</string>
     <string name="empty_snoozed">Adie uma conversa para a pôr de lado até mais tarde.</string>
@@ -60,4 +58,6 @@
     <string name="category_other">Outros</string>
     <string name="inbox_categories_of">CATEGORIAS DA CAIXA DE ENTRADA · %1$s</string>
     <string name="messages_unavailable">Estes e-mails não ficam guardados neste telemóvel, e o Nimbra não conseguiu obtê-los agora.</string>
+    <string name="group_yesterday">ONTEM</string>
+    <string name="group_last_week">SEMANA PASSADA</string>
 </resources>

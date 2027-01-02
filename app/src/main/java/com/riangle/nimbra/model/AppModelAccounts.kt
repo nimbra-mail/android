@@ -46,7 +46,9 @@ internal suspend fun AppModel.reloadAccounts() {
         val scopeChanged = spacesOn && (state.activeSpace != spaces.active || state.spaceAccountIds.toSet() != listedIds.toSet())
         changedScope = scopeChanged
         rescoped = if (scopeChanged) state.listings.keys.filter { it.isEveryAccount }.toSet() else emptySet()
-        state.copy(
+        state.withSignedOut(state.signedOut intersect known).copy(
+            // Another Space's accounts are not those the Inbox listed to sign in to.
+            reconnecting = if (scopeChanged) emptyList() else state.reconnecting.filter { it in known },
             allAccounts = all,
             accountId = shown,
             split = if (shown == state.accountId) state.split else null,
@@ -57,7 +59,6 @@ internal suspend fun AppModel.reloadAccounts() {
             // All inboxes needs two accounts in the Space shown.
             showsEveryAccount = state.showsEveryAccount && (!spacesOn || listed.size > 1),
             listings = state.listings.filterKeys { (it.isEveryAccount && it !in rescoped) || it.accountId in ids },
-            signedOut = state.signedOut intersect known,
             // An account that is gone takes its filters with it, and the one being written.
             filters = state.filters.filterKeys { it in known },
             filterForm = state.filterForm?.takeIf { it.accountId in ids },
@@ -75,6 +76,8 @@ internal suspend fun AppModel.reloadAccounts() {
 
 /** Shows another account's inbox (its whole Inbox): from the device at once, then up to date. */
 fun AppModel.selectAccount(accountId: String) {
+    // Picked while the list of accounts to sign in to is up, the one shown too: its mail.
+    stopReconnecting()
     val state = _state.value
     if (accountId == state.accountId || state.accounts.none { it.id == accountId }) return
     _state.update { it.copy(accountId = accountId, split = null) }
@@ -158,6 +161,7 @@ internal fun AppModel.putAwayAccount(id: String) = _state.update { state ->
         },
         mailboxes = state.mailboxes - id,
         sharedFolders = state.sharedFolders - id,
+        labelsKeepingMail = state.labelsKeepingMail - id,
         unread = state.unread - id,
         totals = state.totals - id,
         snoozes = state.snoozes - id,
@@ -270,6 +274,7 @@ fun AppModel.finishSignIn(callback: String) {
 fun AppModel.showInboxOf(accountId: String?) {
     val state = _state.value
     if (accountId != null && state.accounts.none { it.id == accountId }) return
+    stopReconnecting()
     _state.update {
         if (accountId == null) {
             it.copy(inboxMergesAccounts = true)
@@ -381,7 +386,9 @@ private fun AppModel.opened(): EngineHost = host ?: throw MailError.Worded(R.str
 
 /** A new account (or one signed in again): listed, shown, and brought up to date. */
 private suspend fun AppModel.accountAdded(added: Account) {
-    _state.update { it.copy(signedOut = it.signedOut - added.id) }
+    _state.update { it.withSignedOut(it.signedOut - added.id) }
+    // Another account than those listed to sign in to: its inbox shows, not their list.
+    if (added.id !in _state.value.reconnecting) stopReconnecting()
     reloadAccounts()
     _state.update { state ->
         state.copy(

@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Căsuță poștală</string>
     <string name="mark_as_read">Marchează ca citit</string>
     <string name="check_for_new_mail">Verifică mesajele noi</string>
+    <string name="mark_category_as_read">Marchează „%s” ca citit</string>
 </resources>

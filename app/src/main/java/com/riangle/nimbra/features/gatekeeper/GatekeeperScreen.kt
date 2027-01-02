@@ -7,11 +7,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -51,6 +53,7 @@ import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.answerSender
 import com.riangle.nimbra.model.checkWaiting
 import com.riangle.nimbra.model.showGatekeeper
+import com.riangle.nimbra.model.takesAnswerTap
 import com.riangle.nimbra.model.waiting
 import com.riangle.nimbra.model.waitingKey
 import com.riangle.nimbra.model.waitingName
@@ -75,6 +78,7 @@ fun GatekeeperScreen(
     val rows = state.waiting(accountId)
     LaunchedEffect(accountId) { model.showGatekeeper(accountId) }
     fun answer(row: ThreadRow, accept: Boolean) {
+        if (!model.takesAnswerTap()) return
         if (model.answerSender(row.waitingKey, accept) && model.state.value.waiting(accountId).isEmpty()) onBack()
     }
     Column(Modifier.fillMaxSize().background(colors.bgList).statusBarsPadding()) {
@@ -166,6 +170,8 @@ private fun WaitingRow(row: ThreadRow, onOpen: () -> Unit, onAnswer: (accept: Bo
             }
         }
         AnswerButton(NimbraIcon.Ban, stringResource(R.string.gatekeeper_block), name, colors.accentRose) { onAnswer(false) }
+        // Apart, so that a finger between them answers nothing.
+        Spacer(Modifier.width(8.dp))
         AnswerButton(NimbraIcon.Check, stringResource(R.string.gatekeeper_accept), name, colors.accent) { onAnswer(true) }
     }
 }

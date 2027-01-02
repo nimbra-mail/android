@@ -116,4 +116,9 @@
     <plurals name="conversations_count">
         <item quantity="other">%d 個對話</item>
     </plurals>
+    <plurals name="bulk_marked_first_read">
+        <item quantity="other">已將前 %d 個標示為已讀</item>
+    </plurals>
+    <string name="toast_stop">停止</string>
+    <string name="toast_undo_all">還原</string>
 </resources>

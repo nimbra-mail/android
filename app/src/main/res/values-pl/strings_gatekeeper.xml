@@ -19,4 +19,11 @@
     <string name="gatekeeper_blocked">Zablokowano: %1$s</string>
     <string name="gatekeeper_offline">Jesteś offline. Zablokowanie nadawcy wymaga połączenia.</string>
     <string name="gatekeeper_not_saved">Nie udało się zmienić tego ustawienia.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="few">Rozpatrzono %d nadawców</item>
+        <item quantity="many">Rozpatrzono %d nadawców</item>
+        <item quantity="one">Rozpatrzono %d nadawcę</item>
+        <item quantity="other">Rozpatrzono %d nadawcy</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Jesteś offline. Cofnięcie blokady wymaga połączenia.</string>
 </resources>

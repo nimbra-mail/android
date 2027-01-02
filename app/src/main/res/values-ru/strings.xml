@@ -10,7 +10,7 @@
     <string name="private_by_default">Конфиденциально по умолчанию. Без рекламы и слежки.</string>
     <string name="inbox">Входящие</string>
     <string name="yesterday">Вчера</string>
-    <string name="unread">Непрочитанные</string>
+    <string name="unread">Не прочитано</string>
     <string name="unknown_sender">Неизвестный отправитель</string>
     <string name="no_subject">(без темы)</string>
     <string name="back">Назад</string>

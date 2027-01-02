@@ -18,4 +18,10 @@
     <string name="gatekeeper_blocked">%1$s bloccato</string>
     <string name="gatekeeper_offline">Sei offline. Per bloccare un mittente serve una connessione.</string>
     <string name="gatekeeper_not_saved">Non è stato possibile modificare questa impostazione.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="many">%d mittenti gestiti</item>
+        <item quantity="one">%d mittente gestito</item>
+        <item quantity="other">%d mittenti gestiti</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Sei offline. Per annullare un blocco serve una connessione.</string>
 </resources>

@@ -112,6 +112,8 @@ class SampleEngine(
      */
     firstSync: Boolean = false,
     private val firstSyncHoldMs: Long = 8_000,
+    /** Accounts whose sign-in the demo has the server refuse (`--es signedOut all`, `first` or `one`). */
+    private val signedOut: Set<String> = emptySet(),
     /** The colours an account or label can take: the engine's palette, asked only when one is picked. */
     private val palette: () -> List<PaletteColor> = { functions.colorPalette() },
     /**
@@ -585,6 +587,7 @@ class SampleEngine(
     }
 
     override fun refreshMailbox(accountId: String, mailbox: Mailbox): ThreadPage {
+        refuseSignedOut(listOf(accountId))
         if (mailbox.isInboxLike) syncFirst(listOf(accountId))
         // While mail is grouped a sample inbox leaves a page unloaded, so a group's count ends in "+".
         val more = mailbox.isInboxLike && synchronized(lock) { preferences.groupBySender }
@@ -677,7 +680,13 @@ class SampleEngine(
         listedAccounts().flatMap { account -> cachedThreads(account.id, Mailbox.Inbox).map { it.copy(accountId = account.id) } }
             .sortedByDescending { it.timestampMs }
 
+    /** As the engine: refused only when every one of [accountIds] is signed out. */
+    private fun refuseSignedOut(accountIds: List<String>) {
+        if (accountIds.isNotEmpty() && signedOut.containsAll(accountIds)) throw NimbraException.SignedOut(accountIds.first())
+    }
+
     override fun allInboxes(perAccount: UInt): AllInboxesPage {
+        refuseSignedOut(listedAccounts().map { it.id })
         syncFirst(listedAccounts().map { it.id })
         return page(cachedAllInboxes())
     }
@@ -693,6 +702,7 @@ class SampleEngine(
     }
 
     override fun everyMailbox(mailbox: Mailbox, perAccount: UInt): AllInboxesPage {
+        refuseSignedOut(listedAccounts().map { it.id })
         if (InboxSplit.of(mailbox) != null) syncFirst(listedAccounts().map { it.id })
         return page(cachedEveryMailbox(mailbox))
     }
@@ -1098,7 +1108,10 @@ class SampleEngine(
     }
 
     /** The sample accounts list their aliases again, as Gmail would. */
-    override fun refreshAliases(accountId: String): List<Alias> = account(accountId).aliases
+    override fun refreshAliases(accountId: String): List<Alias> {
+        refuseSignedOut(listOf(accountId))
+        return account(accountId).aliases
+    }
 
     override fun startAnswer(accountId: String, threadId: String, kind: AnswerKind, dateText: String): DraftStart {
         val one = if (isMessageRow(threadId)) synchronized(lock) { messages.one(threadId, samples(accountId)) } else null
@@ -1491,6 +1504,7 @@ class SampleEngine(
     /** Nothing new arrives in the sample mail. */
     override fun checkForChanges(accountId: String, cursor: String?): SyncResult {
         account(accountId)
+        refuseSignedOut(listOf(accountId))
         // A muted account's or Space's new mail sends no notification, as the engine's does not.
         val notify = notifiesAccount(accountId)
         return SyncResult("sample", emptyList(), emptyList(), emptyList(), 0u, notify = notify, expired = false)

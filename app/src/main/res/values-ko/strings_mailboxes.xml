@@ -35,8 +35,6 @@
     <string name="group_tomorrow">내일</string>
     <string name="group_this_week">이번 주</string>
     <string name="group_next_week">다음 주</string>
-    <string name="group_this_month">이번 달</string>
-    <string name="group_earlier">이전</string>
     <string name="group_later">나중에</string>
     <string name="nothing_in">%1$s에 항목 없음</string>
     <string name="empty_snoozed">대화를 다시 알림으로 설정하면 나중까지 치워 둘 수 있습니다.</string>
@@ -59,4 +57,6 @@
     <string name="category_other">기타</string>
     <string name="inbox_categories_of">받은편지함 카테고리 · %1$s</string>
     <string name="messages_unavailable">이 메일은 휴대전화에 보관되지 않으며, 지금 가져올 수 없었습니다.</string>
+    <string name="group_yesterday">어제</string>
+    <string name="group_last_week">지난주</string>
 </resources>

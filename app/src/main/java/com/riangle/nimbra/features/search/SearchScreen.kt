@@ -42,7 +42,7 @@ import com.riangle.nimbra.R
 import com.riangle.nimbra.core.AccountKind
 import com.riangle.nimbra.design.GlassIconButton
 import com.riangle.nimbra.design.GroupCard
-import com.riangle.nimbra.design.LocalAccountStripes
+import com.riangle.nimbra.design.LocalAccountMarks
 import com.riangle.nimbra.design.NavTitle
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
@@ -221,7 +221,7 @@ private fun LazyListScope.results(
             ThreadRowView(
                 row = row,
                 onClick = { onOpen(ThreadKey(account, row.id)) },
-                stripe = if (state.searchedAccounts.size > 1) LocalAccountStripes.current[account] else null,
+                account = if (state.searchedAccounts.size > 1) LocalAccountMarks.current[account] else null,
                 labels = labels,
                 labelDot = labels.firstOrNull()?.let { engineColor(state.labelColor(it, account)) },
                 pill = when {

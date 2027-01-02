@@ -130,7 +130,7 @@
     <string name="swipe_inbox">Doručená pošta</string>
     <string name="swipe_read">Přečtené</string>
     <string name="swipe_mark_read">Označit jako přečtené</string>
-    <string name="swipe_unread">Nepřečtené</string>
+    <string name="swipe_unread">Nepřečteno</string>
     <string name="swipe_mark_unread">Označit jako nepřečtené</string>
     <string name="swipe_star">Označit hvězdičkou</string>
     <string name="swipe_unstar">Bez hvězdičky</string>

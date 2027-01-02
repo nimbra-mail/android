@@ -127,7 +127,6 @@
     <string name="mail_text_size">Tekststørrelse i mail</string>
     <string name="newest_message_first">Nyeste besked først</string>
     <string name="subject_own_line">Emne på sin egen linje</string>
-    <string name="account_colors">Kontofarver</string>
     <string name="profile_pictures">Profilbilleder</string>
     <string name="text_size_footnote">Tekststørrelsen gælder teksten i mails.</string>
     <string name="reading_header">LÆSNING</string>
@@ -274,4 +273,5 @@
     <string name="show_attachments">Vis vedhæftede filer</string>
     <string name="attachments_below">Under beskeden</string>
     <string name="attachments_above">Over beskeden</string>
+    <string name="account_names">Kontonavne</string>
 </resources>

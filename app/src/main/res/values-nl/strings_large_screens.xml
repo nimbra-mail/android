@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Postbus</string>
     <string name="mark_as_read">Markeer als gelezen</string>
     <string name="check_for_new_mail">Haal nieuwe e-mail op</string>
+    <string name="mark_category_as_read">Markeer %s als gelezen</string>
 </resources>

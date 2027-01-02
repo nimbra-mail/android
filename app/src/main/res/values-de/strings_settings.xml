@@ -127,7 +127,6 @@
     <string name="mail_text_size">Textgröße der E-Mails</string>
     <string name="newest_message_first">Neueste Nachricht zuerst</string>
     <string name="subject_own_line">Betreff in eigener Zeile</string>
-    <string name="account_colors">Kontofarben</string>
     <string name="profile_pictures">Profilbilder</string>
     <string name="text_size_footnote">Die Textgröße gilt für den Text von E-Mails.</string>
     <string name="reading_header">LESEN</string>
@@ -274,4 +273,5 @@
     <string name="show_attachments">Anhänge anzeigen</string>
     <string name="attachments_below">Unter der Nachricht</string>
     <string name="attachments_above">Über der Nachricht</string>
+    <string name="account_names">Kontonamen</string>
 </resources>

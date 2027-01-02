@@ -224,4 +224,12 @@
         <item quantity="many">%d розмов</item>
         <item quantity="other">%d розмови</item>
     </plurals>
+    <plurals name="bulk_marked_first_read">
+        <item quantity="few">Перші %d розмови позначено прочитаними</item>
+        <item quantity="many">Перші %d розмов позначено прочитаними</item>
+        <item quantity="one">Першу %d розмову позначено прочитаною</item>
+        <item quantity="other">Перші %d розмови позначено прочитаними</item>
+    </plurals>
+    <string name="toast_stop">Зупинити</string>
+    <string name="toast_undo_all">Скасувати все</string>
 </resources>

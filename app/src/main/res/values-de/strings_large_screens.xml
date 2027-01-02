@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Postfach</string>
     <string name="mark_as_read">Als gelesen markieren</string>
     <string name="check_for_new_mail">Nach neuen E-Mails sehen</string>
+    <string name="mark_category_as_read">%s als gelesen markieren</string>
 </resources>

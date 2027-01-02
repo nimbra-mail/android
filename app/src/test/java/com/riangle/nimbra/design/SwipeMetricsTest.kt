@@ -1,6 +1,7 @@
 package com.riangle.nimbra.design
 
 import com.riangle.nimbra.features.inbox.ThreadSwipes
+import com.riangle.nimbra.model.SwipeButtonKind
 import com.riangle.nimbra.model.ThreadKey
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -53,6 +54,19 @@ class SwipeMetricsTest {
         assertEquals(SwipeMetrics.Release.Close, SwipeMetrics.release(-100f, 1_000f, 2, false, inset))
         assertEquals(SwipeMetrics.Release.Open(92f), SwipeMetrics.release(60f, 0f, 1, false, inset))
         assertEquals(SwipeMetrics.Release.Run, SwipeMetrics.release(-300f, 0f, 2, true, inset))
+    }
+
+    @Test fun aLeavingRowsButtonEndsInsetFromBothEdges() {
+        val out = SwipeMetrics.leaveDistance(402f, inset)
+        // The button takes what is out, less the gap to the content and its own edge's inset.
+        assertEquals(402 - 2 * inset, out - SwipeMetrics.CONTENT_GAP - inset)
+    }
+
+    @Test fun onlyWhatTakesTheThreadOutMakesTheRowLeave() {
+        assertEquals(
+            setOf(SwipeButtonKind.Done, SwipeButtonKind.MoveToInbox, SwipeButtonKind.Trash),
+            SwipeButtonKind.entries.filter { it.leaves }.toSet(),
+        )
     }
 
     @Test fun eachThreadHasItsOwnRowKey() {

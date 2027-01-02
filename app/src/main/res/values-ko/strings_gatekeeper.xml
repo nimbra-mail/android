@@ -16,4 +16,8 @@
     <string name="gatekeeper_blocked">%1$s 차단됨</string>
     <string name="gatekeeper_offline">오프라인입니다. 발신자를 차단하려면 연결이 필요합니다.</string>
     <string name="gatekeeper_not_saved">이 설정을 변경할 수 없습니다.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="other">발신자 %d명을 처리했습니다</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">오프라인입니다. 차단을 취소하려면 연결이 필요합니다.</string>
 </resources>

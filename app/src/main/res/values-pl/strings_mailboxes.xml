@@ -35,8 +35,6 @@
     <string name="group_tomorrow">JUTRO</string>
     <string name="group_this_week">W TYM TYGODNIU</string>
     <string name="group_next_week">W PRZYSZŁYM TYGODNIU</string>
-    <string name="group_this_month">W TYM MIESIĄCU</string>
-    <string name="group_earlier">WCZEŚNIEJ</string>
     <string name="group_later">PÓŹNIEJ</string>
     <string name="nothing_in">%1$s: pusto</string>
     <string name="empty_snoozed">Odłóż wątek, aby schować go na później.</string>
@@ -62,4 +60,6 @@
     <string name="category_other">Inne</string>
     <string name="inbox_categories_of">KATEGORIE ODEBRANYCH · %1$s</string>
     <string name="messages_unavailable">Te wiadomości nie są przechowywane w telefonie, a Nimbra nie mogło ich teraz pobrać.</string>
+    <string name="group_yesterday">WCZORAJ</string>
+    <string name="group_last_week">W ZESZŁYM TYGODNIU</string>
 </resources>

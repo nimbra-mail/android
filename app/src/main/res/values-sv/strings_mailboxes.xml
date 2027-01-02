@@ -35,8 +35,6 @@
     <string name="group_tomorrow">I MORGON</string>
     <string name="group_this_week">DEN HÄR VECKAN</string>
     <string name="group_next_week">NÄSTA VECKA</string>
-    <string name="group_this_month">DEN HÄR MÅNADEN</string>
-    <string name="group_earlier">TIDIGARE</string>
     <string name="group_later">SENARE</string>
     <string name="nothing_in">Inget i %1$s</string>
     <string name="empty_snoozed">Snooza en konversation för att lägga undan den till senare.</string>
@@ -55,9 +53,11 @@
         <item quantity="other">%1$s och %2$d till</item>
     </plurals>
     <string name="category_people">Personer</string>
-    <string name="category_notifications">Aviseringar</string>
+    <string name="category_notifications">Notiser</string>
     <string name="category_newsletters">Nyhetsbrev</string>
     <string name="category_other">Övrigt</string>
     <string name="inbox_categories_of">INKORGSKATEGORIER · %1$s</string>
     <string name="messages_unavailable">De här mejlen sparas inte på telefonen, och Nimbra kunde inte hämta dem nu.</string>
+    <string name="group_yesterday">I GÅR</string>
+    <string name="group_last_week">FÖRRA VECKAN</string>
 </resources>

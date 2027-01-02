@@ -127,7 +127,6 @@
     <string name="mail_text_size">Viestien tekstin koko</string>
     <string name="newest_message_first">Uusin viesti ensin</string>
     <string name="subject_own_line">Aihe omalla rivillään</string>
-    <string name="account_colors">Tilien värit</string>
     <string name="profile_pictures">Profiilikuvat</string>
     <string name="text_size_footnote">Tekstin koko koskee viestien tekstiä.</string>
     <string name="reading_header">LUKEMINEN</string>
@@ -274,4 +273,5 @@
     <string name="show_attachments">Näytä liitteet</string>
     <string name="attachments_below">Viestin alla</string>
     <string name="attachments_above">Viestin yllä</string>
+    <string name="account_names">Tilien nimet</string>
 </resources>

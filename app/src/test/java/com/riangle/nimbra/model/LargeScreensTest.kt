@@ -76,7 +76,7 @@ class LargeScreensTest {
 
         model.markAllRead(ListChoice.Inbox)
         assertTrue(model.state.value.threads(ListChoice.Inbox).none { it.unread })
-        assertEquals(2, engine.calls.count { it.startsWith("apply") && "MARK_READ" in it })
+        assertEquals(listOf("applyMany a,c MARK_READ"), engine.calls.filter { it.startsWith("apply") })
     }
 
     @Test fun theThreadShownStaysWhileItIsListed() {

@@ -108,6 +108,7 @@ import com.riangle.nimbra.model.shownSpace
 import com.riangle.nimbra.model.startCompose
 import com.riangle.nimbra.model.switchSpaceBy
 import com.riangle.nimbra.model.undoToast
+import com.riangle.nimbra.model.takesAnswerTap
 import com.riangle.nimbra.model.waiting
 import kotlinx.serialization.Serializable
 
@@ -215,6 +216,7 @@ fun MainTabs(model: AppModel, state: AppState) {
             navigation<InboxTab>(startDestination = InboxRoute) {
                 composable<InboxRoute> {
                     InboxScreen(
+                        model = model,
                         state = state,
                         bottomInset = bottomInset,
                         reselections = reselections[AppTab.Inbox] ?: 0,
@@ -247,7 +249,8 @@ fun MainTabs(model: AppModel, state: AppState) {
                     ThreadScreen(
                         model, state, ThreadKey(route.accountId, route.threadId),
                         // Answered: back to the others, or to the inbox after the last.
-                        onAnswer = { accept ->
+                        onAnswer = answered@{ accept ->
+                            if (!model.takesAnswerTap()) return@answered
                             model.answerSender(ThreadKey(route.accountId, route.threadId), accept)
                             if (model.state.value.waiting(route.listed).isEmpty()) nav.popBackStack<GatekeeperRoute>(inclusive = true)
                             else nav.popBackStack<GatekeeperRoute>(inclusive = false)
@@ -296,6 +299,7 @@ fun MainTabs(model: AppModel, state: AppState) {
                     val mailbox = mailboxOf(route.mailbox) ?: return@composable
                     val key = ListingKey(route.accountId, mailbox)
                     MailboxListScreen(
+                        model = model,
                         state = state,
                         key = key,
                         bottomInset = bottomInset,
@@ -332,7 +336,8 @@ fun MainTabs(model: AppModel, state: AppState) {
                     ThreadScreen(
                         model, state, ThreadKey(route.accountId, route.threadId),
                         // Answered: back to the others, or to the inbox after the last.
-                        onAnswer = { accept ->
+                        onAnswer = answered@{ accept ->
+                            if (!model.takesAnswerTap()) return@answered
                             model.answerSender(ThreadKey(route.accountId, route.threadId), accept)
                             if (model.state.value.waiting(route.listed).isEmpty()) nav.popBackStack<MailboxesGatekeeperRoute>(inclusive = true)
                             else nav.popBackStack<MailboxesGatekeeperRoute>(inclusive = false)

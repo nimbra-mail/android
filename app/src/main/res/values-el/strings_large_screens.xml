@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Γραμματοκιβώτιο</string>
     <string name="mark_as_read">Σήμανση ως αναγνωσμένου</string>
     <string name="check_for_new_mail">Έλεγχος για νέα μηνύματα</string>
+    <string name="mark_category_as_read">Σήμανση «%s» ως αναγνωσμένων</string>
 </resources>

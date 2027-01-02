@@ -10,7 +10,7 @@
     <string name="private_by_default">Yksityinen oletuksena. Ei mainoksia, ei seurantaa.</string>
     <string name="inbox">Saapuneet</string>
     <string name="yesterday">Eilen</string>
-    <string name="unread">Lukemattomat</string>
+    <string name="unread">Lukematon</string>
     <string name="unknown_sender">Tuntematon lähettäjä</string>
     <string name="no_subject">(ei aihetta)</string>
     <string name="back">Takaisin</string>

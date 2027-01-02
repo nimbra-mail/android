@@ -127,7 +127,6 @@
     <string name="mail_text_size">메일 텍스트 크기</string>
     <string name="newest_message_first">최신 메시지 먼저</string>
     <string name="subject_own_line">제목을 별도의 줄에 표시</string>
-    <string name="account_colors">계정 색상</string>
     <string name="profile_pictures">프로필 사진</string>
     <string name="text_size_footnote">텍스트 크기는 메일 본문에 적용됩니다.</string>
     <string name="reading_header">읽기</string>
@@ -272,4 +271,5 @@
     <string name="show_attachments">첨부파일 표시 위치</string>
     <string name="attachments_below">메시지 아래</string>
     <string name="attachments_above">메시지 위</string>
+    <string name="account_names">계정 이름</string>
 </resources>

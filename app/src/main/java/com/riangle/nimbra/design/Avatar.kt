@@ -1,7 +1,7 @@
 package com.riangle.nimbra.design
 
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.snap
+import android.provider.Settings
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -12,11 +12,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -49,43 +53,54 @@ fun Avatar(
     val picked = LocalAvatarColors.current
     LaunchedEffect(picked, colorAddress) { picked?.show(colorAddress) }
     val color = engineColor(picked?.of(colorAddress))
-    val resolver = LocalContext.current.contentResolver
-    val animates = remember(resolver) {
-        android.provider.Settings.Global.getFloat(resolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
-    }
+    // Only a picture that comes once the letters are drawn fades in: most are there at first, or
+    // never come, and a list draws an avatar for every row scrolled by.
+    val lettersFirst = remember { image == null }
     Box(modifier.size(size).clearAndSetSemantics {}) {
-        // On whether there is a picture, not on the image itself.
-        Crossfade(targetState = image != null, animationSpec = if (animates) tween(200) else snap(), label = "avatar") { pictured ->
-            val picture = image
-            if (pictured && picture != null) {
-                // The picture with no tone behind it; a logo with clear parts sits on white, as it was drawn to.
-                Image(
-                    bitmap = picture,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .size(size)
-                        .clip(CircleShape)
-                        .background(colors.onAccent, CircleShape)
-                        .border(size / 28, colors.onAccent.copy(alpha = 0.18f), CircleShape),
+        val fade = if (lettersFirst && image != null) fadeIn() else null
+        val covered by remember(fade) { derivedStateOf { fade == null || fade.value >= 1f } }
+        if (image == null || !covered) {
+            Box(
+                Modifier
+                    .size(size)
+                    .background(color?.let(::pickedGradient) ?: Tone.of(key).gradient, CircleShape)
+                    .border(size / 28, colors.onAccent.copy(alpha = 0.18f), CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = initials(name, address),
+                    style = NimbraTextStyle.Sender.style.merge(
+                        (initialsSize ?: (size.value * 0.36f)).let { TextStyle(fontSize = it.sp, letterSpacing = 0.sp, lineHeight = it.sp) },
+                    ),
+                    color = colors.onAccent,
                 )
-            } else {
-                Box(
-                    Modifier
-                        .size(size)
-                        .background(color?.let(::pickedGradient) ?: Tone.of(key).gradient, CircleShape)
-                        .border(size / 28, colors.onAccent.copy(alpha = 0.18f), CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = initials(name, address),
-                        style = NimbraTextStyle.Sender.style.merge(
-                            (initialsSize ?: (size.value * 0.36f)).let { TextStyle(fontSize = it.sp, letterSpacing = 0.sp, lineHeight = it.sp) },
-                        ),
-                        color = colors.onAccent,
-                    )
-                }
             }
         }
+        if (image != null) {
+            // The picture with no tone behind it; a logo with clear parts sits on white, as it was drawn to.
+            Image(
+                bitmap = image,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .then(if (fade == null) Modifier else Modifier.graphicsLayer { alpha = fade.value })
+                    .size(size)
+                    .clip(CircleShape)
+                    .background(colors.onAccent, CircleShape)
+                    .border(size / 28, colors.onAccent.copy(alpha = 0.18f), CircleShape),
+            )
+        }
     }
+}
+
+/** From nothing to whole once, or at once where the phone's animations are off. */
+@Composable
+private fun fadeIn(): State<Float> {
+    val resolver = LocalContext.current.contentResolver
+    val shown = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        val animates = Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
+        if (animates) shown.animateTo(1f, tween(200)) else shown.snapTo(1f)
+    }
+    return shown.asState()
 }

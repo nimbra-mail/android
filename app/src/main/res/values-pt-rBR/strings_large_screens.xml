@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Caixa de correio</string>
     <string name="mark_as_read">Marcar como lida</string>
     <string name="check_for_new_mail">Verificar novos e-mails</string>
+    <string name="mark_category_as_read">Marcar “%s” como lido</string>
 </resources>

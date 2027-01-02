@@ -64,18 +64,19 @@ fun GlassIconButton(
     modifier: Modifier = Modifier,
     tint: Color = NimbraTheme.colors.textPrimary,
     selected: Boolean? = null,
+    enabled: Boolean = true,
 ) {
     Box(
         modifier
             .size(FloatingChrome.itemSize)
             .glass()
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics {
                 contentDescription = label
                 if (selected != null) this.selected = selected
             },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, size = FloatingChrome.glyphSize, tint = tint)
+        Icon(icon, size = FloatingChrome.glyphSize, tint = if (enabled) tint else tint.copy(alpha = 0.38f))
     }
 }

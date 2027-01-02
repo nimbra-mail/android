@@ -127,7 +127,6 @@
     <string name="mail_text_size">郵件文字大小</string>
     <string name="newest_message_first">最新郵件優先</string>
     <string name="subject_own_line">主旨獨立一行</string>
-    <string name="account_colors">帳號顏色</string>
     <string name="profile_pictures">個人資料圖片</string>
     <string name="text_size_footnote">文字大小適用於郵件內文。</string>
     <string name="reading_header">閱讀</string>
@@ -272,4 +271,5 @@
     <string name="show_attachments">附件顯示位置</string>
     <string name="attachments_below">郵件下方</string>
     <string name="attachments_above">郵件上方</string>
+    <string name="account_names">帳號名稱</string>
 </resources>

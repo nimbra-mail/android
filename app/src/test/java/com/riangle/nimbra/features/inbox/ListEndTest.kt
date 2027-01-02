@@ -15,6 +15,9 @@ import com.riangle.nimbra.model.loadMoreListing
 import com.riangle.nimbra.model.show
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -29,6 +32,7 @@ class ListEndTest {
     private val scrolls = MutableStateFlow(0)
     /** A filter shows none of the rows. */
     private var hidesAll = false
+    private var started: AppModel? = null
 
     /**
      * Trash with its end on screen, 10 conversations a page. [senders]: how many people a page
@@ -51,6 +55,10 @@ class ListEndTest {
         val model = model(engine, this).also { it.start() }
         model.show(trash)
         backgroundScope.launch { watch(model) }
+        backgroundScope.launch {
+            countRetries(flowOf(false), model.state.map { it.isOffline }.distinctUntilChanged()) { scrolls.value++ }
+        }
+        started = model
         settle()
         return engine
     }
@@ -85,6 +93,15 @@ class ListEndTest {
         val engine = atTheEnd(pages = 8, senders = 5)
         assertEquals(1, asked(engine))
         scrolls.value++
+        settle()
+        assertEquals(2, asked(engine))
+    }
+
+    @Test
+    fun aPageThatFailedIsAskedForAgainOnceBackOnline() = runTest {
+        val engine = atTheEnd(pages = 1, senders = null, firstFails = true, grouped = false)
+        assertEquals(1, asked(engine))
+        started!!.reached("g1")
         settle()
         assertEquals(2, asked(engine))
     }

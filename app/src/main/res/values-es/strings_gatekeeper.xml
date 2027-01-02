@@ -18,4 +18,10 @@
     <string name="gatekeeper_blocked">Se bloqueó a %1$s</string>
     <string name="gatekeeper_offline">No tienes conexión. Para bloquear a un remitente hace falta conexión.</string>
     <string name="gatekeeper_not_saved">No se pudo cambiar este ajuste.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="many">%d remitentes respondidos</item>
+        <item quantity="one">%d remitente respondido</item>
+        <item quantity="other">%d remitentes respondidos</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">No tienes conexión. Para deshacer un bloqueo hace falta conexión.</string>
 </resources>

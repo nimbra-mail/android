@@ -152,4 +152,10 @@
         <item quantity="one">%d görüşme</item>
         <item quantity="other">%d görüşme</item>
     </plurals>
+    <plurals name="bulk_marked_first_read">
+        <item quantity="one">İlk %d görüşme okundu olarak işaretlendi</item>
+        <item quantity="other">İlk %d görüşme okundu olarak işaretlendi</item>
+    </plurals>
+    <string name="toast_stop">Durdur</string>
+    <string name="toast_undo_all">Geri al</string>
 </resources>

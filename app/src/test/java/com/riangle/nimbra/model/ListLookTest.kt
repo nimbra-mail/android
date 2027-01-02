@@ -19,7 +19,7 @@ import org.junit.Test
 
 /**
  * The list's look (Settings › Appearance), as on the Mac: each row of a list of several
- * accounts marked with its account's colour (iOS: ListLookTests).
+ * accounts names its account, in its colour (iOS: ListLookTests).
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ListLookTest {
@@ -29,15 +29,15 @@ class ListLookTest {
         device = Device(settings = settings),
     ).also { it.start() }
 
-    @Test fun theCalmListIsTheDefault() {
-        assertFalse(DeviceSettings().accountColors)
-        assertFalse(AppState().accountColors)
+    @Test fun aMixedListNamesItsAccountsByDefault() {
+        assertTrue(DeviceSettings().accountNames)
+        assertTrue(AppState().accountNames)
     }
 
     @Test fun theSwitchIsKeptOnThisPhone() = runTest {
         val settings = DeviceSettings()
-        model(listOf(gmail, imap), this, settings).setAccountColors(true)
-        assertTrue(model(listOf(gmail, imap), this, settings).state.value.accountColors)
+        model(listOf(gmail, imap), this, settings).setAccountNames(false)
+        assertFalse(model(listOf(gmail, imap), this, settings).state.value.accountNames)
     }
 
     @Test fun anAccountsChosenColourMarksItsRows() = runTest {
@@ -49,8 +49,14 @@ class ListLookTest {
         val ids = (1..5).map { "a$it" }
         val accounts = ids.map { Account(id = it, email = "$it@example.org", kind = AccountKind.IMAP, isDefault = it == "a1", aliases = emptyList()) }
         val model = model(accounts, this)
-        // Red, blue, yellow, green, purple.
-        assertEquals(listOf("#fb4c2f", "#4a86e8", "#fad165", "#16a766", "#a479e2"), ids.map { model.accountStripe(it) })
+        // Blue, orange, green, purple, teal: never red first.
+        assertEquals(listOf("#4a86e8", "#ffad47", "#16a766", "#a479e2", "#2da2bb"), ids.map { model.accountStripe(it) })
+    }
+
+    @Test fun twoAccountsOfOneNameShowTheirAddresses() = runTest {
+        val twin = gmail.copy(id = "g2", email = "second@${gmail.domain}")
+        val state = model(listOf(gmail, twin, imap), this).state.value
+        assertEquals(listOf(gmail.email, twin.email, imap.displayName), listOf(gmail, twin, imap).map { state.distinctName(it) })
     }
 
     // Against the tests' copy of the engine's palette: no engine library is loaded here.

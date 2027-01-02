@@ -54,3 +54,6 @@ val AppState.inboxSplits: List<InboxSplit>
 
 /** The category shown, while the inbox shown still has it; null: the whole inbox. */
 val AppState.shownSplit: InboxSplit? get() = split?.takeIf { it in inboxSplits }
+
+/** The box to read after the one shown: the first other category with unread mail. */
+val AppState.nextUnreadSplit: InboxSplit? get() = inboxSplits.firstOrNull { it != shownSplit && unreadCount(it) > 0 }

@@ -116,4 +116,9 @@
     <plurals name="conversations_count">
         <item quantity="other">대화 %d개</item>
     </plurals>
+    <plurals name="bulk_marked_first_read">
+        <item quantity="other">처음 %d개를 읽음으로 표시했습니다</item>
+    </plurals>
+    <string name="toast_stop">중지</string>
+    <string name="toast_undo_all">실행 취소</string>
 </resources>

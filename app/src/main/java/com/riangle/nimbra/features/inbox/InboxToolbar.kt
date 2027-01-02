@@ -42,6 +42,7 @@ import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.InboxFilter
 import com.riangle.nimbra.model.MailDate
+import com.riangle.nimbra.model.hasUnread
 
 /**
  * The Inbox's top bar (02 · Inbox), as iOS's InboxToolbar: the account on the left (its
@@ -77,7 +78,8 @@ fun InboxToolbar(
         },
         trailing = {
             GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch)
-            MoreMenu(state.inboxFilter, onFilter, onMarkAllRead, onSelect)
+            val key = state.inboxKey
+            MoreMenu(state.inboxFilter, onFilter, onMarkAllRead?.takeIf { key != null && state.hasUnread(key) }, markAllReadText(key), onSelect)
         },
     )
 }
@@ -187,9 +189,15 @@ fun AccountGlyph(state: AppState, modifier: Modifier = Modifier) {
     AccountAvatar(state.account, modifier.size(FloatingChrome.itemSize).clip(CircleShape), size = FloatingChrome.itemSize, initialsSize = 13.5f)
 }
 
-/** More: All or Unread, as the list's filter, then Select and Mark all as read. */
+/** More: All or Unread, as the list's filter, then Select and Mark all as read (worded [markAllRead]) while something is unread. */
 @Composable
-private fun MoreMenu(filter: InboxFilter, onFilter: (InboxFilter) -> Unit, onMarkAllRead: (() -> Unit)?, onSelect: (() -> Unit)?) {
+private fun MoreMenu(
+    filter: InboxFilter,
+    onFilter: (InboxFilter) -> Unit,
+    onMarkAllRead: (() -> Unit)?,
+    markAllRead: String,
+    onSelect: (() -> Unit)?,
+) {
     var open by remember { mutableStateOf(false) }
     Box {
         GlassIconButton(NimbraIcon.More, stringResource(R.string.more), onClick = { open = true })
@@ -214,7 +222,7 @@ private fun MoreMenu(filter: InboxFilter, onFilter: (InboxFilter) -> Unit, onMar
                 }
             }
             if (onMarkAllRead != null) {
-                MenuText(stringResource(R.string.mark_all_as_read)) {
+                MenuText(markAllRead) {
                     open = false
                     onMarkAllRead()
                 }

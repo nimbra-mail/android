@@ -44,7 +44,6 @@
     <string name="delete_folder">Usuń folder</string>
     <string name="delete_label_gmail">Etykieta zostanie usunięta z Gmaila. Poczta, na której była, zostanie tam, gdzie jest.</string>
     <string name="delete_label_jmap">Etykieta zostanie usunięta z twojego serwera poczty. Poczta, na której była, zostanie tam, gdzie jest.</string>
-    <string name="delete_folder_server">Folder zostanie usunięty z twojego serwera poczty. Poczta, która w nim była, zostanie tam, gdzie jest.</string>
     <string name="label_edit_ellipsis">Edytuj…</string>
     <string name="new_label_inside">Nowa etykieta w środku…</string>
     <string name="new_folder_inside">Nowy folder w środku…</string>
@@ -68,4 +67,12 @@
     <string name="sender_sorted">Poczta od %1$s trafia teraz tutaj: %2$s.</string>
     <string name="sender_sorted_gmail">Nimbra poprosi Gmaila, by umieszczał pocztę od %1$s tutaj: %2$s.</string>
     <string name="sender_sorted_automatic">Nimbra znowu samo sortuje pocztę od %1$s.</string>
+    <string name="delete_tag_server">Znacznik zostanie usunięty z poczty na twoim serwerze poczty. Poczta zostanie tam, gdzie jest.</string>
+    <string name="delete_label_proton">Etykieta zostanie usunięta z Proton Maila. Poczta, na której była, zostanie tam, gdzie jest.</string>
+    <string name="delete_folder_proton">Folder zostanie usunięty z Proton Maila. Poczta, która w nim jest, zostanie w „Wszystkich wiadomościach”.</string>
+    <string name="delete_folder_with_mail">To folder na serwerze tego konta: zostanie usunięty razem z pocztą, która w nim jest.</string>
+    <string name="delete_tag">Usuń znacznik</string>
+    <string name="delete_folder_and_mail">Usuń folder i pocztę</string>
+    <string name="tag_deleted">Usunięto znacznik.</string>
+    <string name="folder_deleted_with_mail">Usunięto folder.</string>
 </resources>

@@ -45,7 +45,6 @@
     <string name="delete_folder">Delete folder</string>
     <string name="delete_label_gmail">The label is removed from Gmail. The mail it was on stays where it is.</string>
     <string name="delete_label_jmap">The label is removed from your mail server. The mail it was on stays where it is.</string>
-    <string name="delete_folder_server">The folder is removed from your mail server. The mail it was on stays where it is.</string>
 
     <!-- 06 · Mailboxes' labels (iOS: MailboxesView, LabelTreeRow) -->
     <string name="label_edit_ellipsis">Edit…</string>
@@ -74,4 +73,12 @@
     <string name="sender_sorted">Mail from %1$s now goes to %2$s.</string>
     <string name="sender_sorted_gmail">Nimbra will ask Gmail to keep mail from %1$s in %2$s.</string>
     <string name="sender_sorted_automatic">Nimbra sorts mail from %1$s by itself again.</string>
+    <string name="delete_tag_server">The tag is removed from the mail on your mail server. The mail stays where it is.</string>
+    <string name="delete_label_proton">The label is removed from Proton Mail. The mail it was on stays where it is.</string>
+    <string name="delete_folder_proton">The folder is removed from Proton Mail. The mail in it stays in All Mail.</string>
+    <string name="delete_folder_with_mail">It is a folder on this account’s server: it is deleted with the mail in it.</string>
+    <string name="delete_tag">Delete tag</string>
+    <string name="delete_folder_and_mail">Delete folder and mail</string>
+    <string name="tag_deleted">Tag deleted.</string>
+    <string name="folder_deleted_with_mail">Folder deleted.</string>
 </resources>

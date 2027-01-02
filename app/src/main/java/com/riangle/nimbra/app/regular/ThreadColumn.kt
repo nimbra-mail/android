@@ -63,6 +63,7 @@ import com.riangle.nimbra.model.ThreadKey
 import com.riangle.nimbra.model.canReportSpam
 import com.riangle.nimbra.model.canSnooze
 import com.riangle.nimbra.model.isLoading
+import com.riangle.nimbra.model.listsAccountsToSignIn
 import com.riangle.nimbra.model.markDoneFromThread
 import com.riangle.nimbra.model.neighbours
 import com.riangle.nimbra.model.outsideInbox
@@ -139,7 +140,7 @@ fun ThreadColumn(
         ) { shown ->
             if (shown == null) {
                 // While the list beside it first loads, a thread's shape; else nothing.
-                if (state.isLoading(list)) {
+                if (state.isLoading(list) && !state.listsAccountsToSignIn(list)) {
                     LoadingThread(stringResource(R.string.loading_mail), Modifier.statusBarsPadding())
                 }
                 return@AnimatedContent

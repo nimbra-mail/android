@@ -17,4 +17,9 @@
     <string name="gatekeeper_blocked">%1$s geblokkeerd</string>
     <string name="gatekeeper_offline">Je bent offline. Een afzender blokkeren vraagt om een verbinding.</string>
     <string name="gatekeeper_not_saved">Deze instelling kon niet worden gewijzigd.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="one">%d afzender beantwoord</item>
+        <item quantity="other">%d afzenders beantwoord</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Je bent offline. Een blokkering ongedaan maken vraagt om een verbinding.</string>
 </resources>

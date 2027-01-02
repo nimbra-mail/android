@@ -130,7 +130,7 @@
     <string name="swipe_inbox">Odebrane</string>
     <string name="swipe_read">Przeczytane</string>
     <string name="swipe_mark_read">Oznaczaj jako przeczytane</string>
-    <string name="swipe_unread">Nieprzeczytane</string>
+    <string name="swipe_unread">Nieprzeczytany</string>
     <string name="swipe_mark_unread">Oznacz jako nieprzeczytane</string>
     <string name="swipe_star">Gwiazdka</string>
     <string name="swipe_unstar">Usuń gwiazdkę</string>

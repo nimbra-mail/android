@@ -17,4 +17,9 @@
     <string name="gatekeeper_blocked">Letiltva: %1$s</string>
     <string name="gatekeeper_offline">Offline vagy. A feladó letiltásához kapcsolat kell.</string>
     <string name="gatekeeper_not_saved">Ezt a beállítást nem sikerült módosítani.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="one">%d feladó elbírálva</item>
+        <item quantity="other">%d feladó elbírálva</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Offline vagy. A letiltás visszavonásához kapcsolat kell.</string>
 </resources>

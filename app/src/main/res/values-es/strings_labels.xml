@@ -42,7 +42,6 @@
     <string name="delete_folder">Eliminar carpeta</string>
     <string name="delete_label_gmail">La etiqueta se quita de Gmail. El correo que la tenía se queda donde está.</string>
     <string name="delete_label_jmap">La etiqueta se quita de tu servidor de correo. El correo que la tenía se queda donde está.</string>
-    <string name="delete_folder_server">La carpeta se quita de tu servidor de correo. El correo que tenía se queda donde está.</string>
     <string name="label_edit_ellipsis">Editar…</string>
     <string name="new_label_inside">Nueva etiqueta dentro…</string>
     <string name="new_folder_inside">Nueva carpeta dentro…</string>
@@ -66,4 +65,12 @@
     <string name="sender_sorted">El correo de %1$s va ahora a %2$s.</string>
     <string name="sender_sorted_gmail">Nimbra pedirá a Gmail que ponga el correo de %1$s en %2$s.</string>
     <string name="sender_sorted_automatic">Nimbra vuelve a clasificar por sí solo el correo de %1$s.</string>
+    <string name="delete_tag_server">La marca se quita del correo en tu servidor de correo. El correo se queda donde está.</string>
+    <string name="delete_label_proton">La etiqueta se quita de Proton Mail. El correo que la tenía se queda donde está.</string>
+    <string name="delete_folder_proton">La carpeta se quita de Proton Mail. El correo que contiene se queda en «Todo el correo».</string>
+    <string name="delete_folder_with_mail">Es una carpeta en el servidor de esta cuenta: se elimina junto con el correo que contiene.</string>
+    <string name="delete_tag">Eliminar marca</string>
+    <string name="delete_folder_and_mail">Eliminar carpeta y correo</string>
+    <string name="tag_deleted">Marca eliminada.</string>
+    <string name="folder_deleted_with_mail">Carpeta eliminada.</string>
 </resources>

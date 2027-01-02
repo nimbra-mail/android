@@ -17,4 +17,9 @@
     <string name="gatekeeper_blocked">Blokkerte %1$s</string>
     <string name="gatekeeper_offline">Du er frakoblet. Å blokkere en avsender krever tilkobling.</string>
     <string name="gatekeeper_not_saved">Innstillingen kunne ikke endres.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="one">%d avsender besvart</item>
+        <item quantity="other">%d avsendere besvart</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Du er frakoblet. Å angre en blokkering krever tilkobling.</string>
 </resources>

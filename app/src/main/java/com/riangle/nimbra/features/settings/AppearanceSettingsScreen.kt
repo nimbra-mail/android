@@ -29,7 +29,7 @@ import com.riangle.nimbra.features.inboxzero.InboxZeroPicture
 import com.riangle.nimbra.model.AppModel
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.Appearance
-import com.riangle.nimbra.model.setAccountColors
+import com.riangle.nimbra.model.setAccountNames
 import com.riangle.nimbra.model.setAppearance
 import com.riangle.nimbra.model.InboxType
 import com.riangle.nimbra.model.setInboxType
@@ -121,7 +121,7 @@ fun AppearanceSettingsScreen(model: AppModel, state: AppState, open: (SettingsPa
             )
             // Only a list of several accounts has rows to tell apart.
             if (state.accounts.size > 1) {
-                ToggleRow(stringResource(R.string.account_colors), state.accountColors, { model.setAccountColors(it) }, icon = NimbraIcon.Users)
+                ToggleRow(stringResource(R.string.account_names), state.accountNames, { model.setAccountNames(it) }, icon = NimbraIcon.Users)
             }
             val sources = state.settings.avatarSources
             ListRow(stringResource(R.string.profile_pictures), icon = NimbraIcon.User, onClick = { open(SettingsPage.ProfilePictures) }) {

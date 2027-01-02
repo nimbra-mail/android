@@ -123,7 +123,7 @@
     <string name="swipe_inbox">Recibidos</string>
     <string name="swipe_read">Leído</string>
     <string name="swipe_mark_read">Marcar como leído</string>
-    <string name="swipe_unread">No leídos</string>
+    <string name="swipe_unread">No leído</string>
     <string name="swipe_mark_unread">Marcar como no leído</string>
     <string name="swipe_star">Destacar</string>
     <string name="swipe_unstar">Quitar estrella</string>

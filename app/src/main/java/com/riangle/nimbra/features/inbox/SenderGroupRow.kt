@@ -19,8 +19,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -32,12 +30,14 @@ import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Authenticity
 import com.riangle.nimbra.core.ThreadRow
-import com.riangle.nimbra.design.AccountStripeWidth
+import com.riangle.nimbra.design.AccountLineAvatarDrop
 import com.riangle.nimbra.design.Icon
-import com.riangle.nimbra.design.LocalAccountStripes
+import com.riangle.nimbra.design.LocalAccountMarks
 import com.riangle.nimbra.design.NimbraIcon
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
+import com.riangle.nimbra.design.RowAccountLine
+import com.riangle.nimbra.design.RowAccountSaid
 import com.riangle.nimbra.design.SenderAvatar
 import com.riangle.nimbra.features.mailboxes.RowMenuItem
 import com.riangle.nimbra.features.mailboxes.ThreadRowMenu
@@ -65,25 +65,21 @@ internal fun SenderGroupRow(
     val more = state.hasOlderMail(ref)
     val person = groupPerson(ref.sender, threads)
     val unread = threads.any { it.unread }
-    val unreadText = stringResource(R.string.unread)
+    val unreadText = stringResource(R.string.filter_unread)
     val opens = stringResource(R.string.group_opens_list)
     val count = "${threads.size}" + if (more) "+" else ""
     val spoken = if (more) stringResource(R.string.group_or_more, threads.size) else count
-    val account = threads.map { it.accountId ?: ref.key.accountId }.toSet().singleOrNull()
-    val stripe = if (ref.key.isEveryAccount) LocalAccountStripes.current[account] else null
+    // As a conversation's row, when all the group's mail is of one account.
+    val only = threads.map { it.accountId ?: ref.key.accountId }.toSet().singleOrNull()
+    val account = if (ref.key.isEveryAccount) LocalAccountMarks.current[only] else null
+    val time = MailDate.short(newest.timestampMs, stringResource(R.string.yesterday))
+    val drop = if (account == null) 0.dp else AccountLineAvatarDrop
     val inset = LocalListInset.current
     var menuOpen by remember { mutableStateOf(false) }
     val actions = rowActions(items, emptyList())
     Box(
         Modifier
             .fillMaxWidth()
-            .then(
-                if (stripe == null) Modifier
-                else Modifier.drawWithContent {
-                    drawContent()
-                    drawRect(stripe, size = Size(AccountStripeWidth.toPx(), size.height))
-                },
-            )
             .background(colors.bgList)
             .padding(horizontal = inset)
             .then(
@@ -99,24 +95,28 @@ internal fun SenderGroupRow(
                 if (actions.isNotEmpty()) customActions = actions
             },
     ) {
-        if (unread) Box(Modifier.offset(x = 7.dp, y = 29.dp).size(7.dp).background(colors.accent, CircleShape))
+        if (unread) Box(Modifier.offset(x = 7.dp, y = 29.dp + drop).size(7.dp).background(colors.accent, CircleShape))
         Row(Modifier.padding(horizontal = 20.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             val vouched = newest.senderAddress.equals(ref.sender, ignoreCase = true)
-            SenderAvatar(person.name, person.address, authenticity = if (vouched) newest.authenticity else Authenticity.UNKNOWN)
+            Box(Modifier.padding(top = drop)) {
+                SenderAvatar(person.name, person.address, authenticity = if (vouched) newest.authenticity else Authenticity.UNKNOWN)
+            }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                if (account != null) RowAccountLine(account, time)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(person.name, style = NimbraTextStyle.Sender.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                         Text(count, style = NimbraTextStyle.Caption.style, color = colors.textTertiary, modifier = Modifier.clearAndSetSemantics { contentDescription = spoken })
                         Icon(NimbraIcon.Next, size = 14.dp, tint = colors.textTertiary)
                     }
-                    Text(MailDate.short(newest.timestampMs, stringResource(R.string.yesterday)), style = NimbraTextStyle.Footnote.style, color = colors.textTertiary)
+                    if (account == null) Text(time, style = NimbraTextStyle.Footnote.style, color = colors.textTertiary)
                 }
                 val none = stringResource(R.string.no_subject)
                 Text(newest.subject.ifEmpty { none }, style = NimbraTextStyle.SubheadMedium.style, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(threads[1].subject.ifEmpty { none }, style = NimbraTextStyle.Subhead.style, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
+        if (account != null) RowAccountSaid(account, time)
         if (items.isNotEmpty()) ThreadRowMenu(menuOpen, { menuOpen = false }, items)
     }
 }

@@ -51,7 +51,7 @@ val Mailbox.icon: NimbraIcon
     }
 
 /** An inbox category's glyph, or the inbox's own (null). */
-private val InboxSplit?.icon: NimbraIcon
+internal val InboxSplit?.icon: NimbraIcon
     get() = when (this) {
         null -> NimbraIcon.Inbox
         InboxSplit.IMPORTANT -> NimbraIcon.Zap

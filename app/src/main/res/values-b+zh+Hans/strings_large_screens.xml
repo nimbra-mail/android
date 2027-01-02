@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">邮箱</string>
     <string name="mark_as_read">标记为已读</string>
     <string name="check_for_new_mail">检查新邮件</string>
+    <string name="mark_category_as_read">将“%s”标记为已读</string>
 </resources>

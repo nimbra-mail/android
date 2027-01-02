@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Kutia postare</string>
     <string name="mark_as_read">Shëno si të lexuar</string>
     <string name="check_for_new_mail">Kontrollo për postë të re</string>
+    <string name="mark_category_as_read">Shëno “%s” si të lexuara</string>
 </resources>

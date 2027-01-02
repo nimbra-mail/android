@@ -7,6 +7,7 @@ import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.engine.MailError
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 
 // Gatekeeper (iOS: AppModel+Gatekeeper.swift; the engine's `screener.rs`): the first mail from
@@ -150,16 +151,27 @@ fun AppModel.answerSender(key: ThreadKey, accept: Boolean): Boolean {
     return true
 }
 
+/** How long the next person is safe from a second tap, as they move under the same button, in ms. */
+private const val SECOND_TAP_MS = 400L
+
+/** Whether a tap on Accept or Block counts: not right after another. */
+fun AppModel.takesAnswerTap(): Boolean {
+    val at = now()
+    if (lastAnswerTap?.let { at - it in 0 until SECOND_TAP_MS } == true) return false
+    lastAnswerTap = at
+    return true
+}
+
 /** An answer given, for its Undo. */
-private class Answered(val sender: WaitingSender, val name: String, val accept: Boolean, val rows: List<ThreadRow>)
+internal class Answered(val sender: WaitingSender, val name: String, val accept: Boolean, val rows: List<ThreadRow>)
 
 /** A sender's answers and Undos one after another, [pending] shown at once; [work] settles it once the engine is done. */
-private fun AppModel.inTurn(sender: WaitingSender, pending: PendingAnswer, work: suspend (settle: () -> Unit) -> Unit) {
+private fun AppModel.inTurn(sender: WaitingSender, pending: PendingAnswer, work: suspend (settle: () -> Unit) -> Unit): Job {
     pendingAnswers[sender] = pending
     gatekeeperGeneration++
     _state.update { it.copy(waitingMail = withPending(it.waitingMail)) }
     val before = answerTurns[sender]
-    answerTurns[sender] = this.work.launch {
+    val turn = this.work.launch {
         before?.join()
         work {
             // A later answer about the same person keeps its own.
@@ -167,6 +179,8 @@ private fun AppModel.inTurn(sender: WaitingSender, pending: PendingAnswer, work:
             gatekeeperGeneration++
         }
     }
+    answerTurns[sender] = turn
+    return turn
 }
 
 private suspend fun AppModel.give(answer: Answered, settle: () -> Unit) {
@@ -193,7 +207,7 @@ private suspend fun AppModel.give(answer: Answered, settle: () -> Unit) {
         reached(account)
         loadBlocked(account)
     }
-    offerUndo(answer)
+    say(answer)
     recount(account, relists = answer.accept)
     if (answer.accept) {
         // The account's filters left their mail alone while it waited. Network.
@@ -202,26 +216,46 @@ private suspend fun AppModel.give(answer: Answered, settle: () -> Unit) {
     }
 }
 
-private fun AppModel.offerUndo(answer: Answered) {
-    val what = if (answer.accept) Toast.What.SenderAccepted(answer.name) else Toast.What.SenderRefused(answer.name)
+/**
+ * The toast for an answer, with Undo. While the one for the answers before it is up, one toast
+ * speaks for all of them, and its Undo takes them all back.
+ */
+private fun AppModel.say(answer: Answered) {
+    val before = answerNotice?.takeIf { it.first == _state.value.toast?.id }?.second.orEmpty()
+    val answers = before + answer
+    val what = when {
+        answers.size > 1 -> Toast.What.SendersAnswered(answers.size, anyAccepted = answers.any { it.accept })
+        answer.accept -> Toast.What.SenderAccepted(answer.name)
+        else -> Toast.What.SenderRefused(answer.name)
+    }
     // Six seconds, as Block sender's.
-    show(Toast(what, durationMs = 6_000)) { undo(answer) }
+    val notice = Toast(what, durationMs = 6_000)
+    show(notice) { undo(answers) }
+    answerNotice = notice.id to answers
 }
 
-/** Undo: the sender waits for an answer again, and accepted mail leaves the inbox. Offline a block cannot be undone, so Undo is offered again. */
-private fun AppModel.undo(answer: Answered) = inTurn(answer.sender, PendingAnswer(answer.rows)) { settle ->
-    val (account, address) = answer.sender
-    val refused = refusal { it.undoSenderAnswer(account, address) }
-    settle()
-    if (refused != null) {
-        loadWaiting()
-        handle(refused, account, report = true)
-        if (refused == MailError.Offline) offerUndo(answer)
-        return@inTurn
-    }
-    loadWaiting()
-    if (!answer.accept) loadBlocked(account)
-    recount(account, relists = true)
+/**
+ * Undo: the senders wait for an answer again, and accepted mail leaves the inbox. A block cannot
+ * be undone offline, so Undo is offered again for those, for when the connection is back.
+ */
+private suspend fun AppModel.undo(answers: List<Answered>) {
+    val offline = mutableListOf<Answered>()
+    answers.map { answer ->
+        inTurn(answer.sender, PendingAnswer(answer.rows)) { settle ->
+            val (account, address) = answer.sender
+            val refused = refusal { it.undoSenderAnswer(account, address) }
+            settle()
+            loadWaiting()
+            if (refused != null) {
+                handle(refused, account, report = true)
+                if (refused == MailError.Offline) offline += answer
+                return@inTurn
+            }
+            if (!answer.accept) loadBlocked(account)
+            recount(account, relists = true)
+        }
+    }.joinAll()
+    if (offline.isNotEmpty()) show(Toast(Toast.What.UnblockNeedsConnection, durationMs = Toast.TELLING_MS)) { undo(offline) }
 }
 
 /** The inbox (when it changed), the counts and the badge after an answer. Disk. */

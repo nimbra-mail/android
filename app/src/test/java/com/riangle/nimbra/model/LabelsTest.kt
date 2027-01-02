@@ -1,8 +1,13 @@
 package com.riangle.nimbra.model
 
+import com.riangle.nimbra.core.Account
+import com.riangle.nimbra.core.AccountKind
+import com.riangle.nimbra.core.FolderRole
 import com.riangle.nimbra.core.Label
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.NimbraException
+import com.riangle.nimbra.core.ProtonPlace
+import com.riangle.nimbra.core.RoleFolder
 import com.riangle.nimbra.engine.MailEngine
 import com.riangle.nimbra.model.FakeEngine.Companion.gmail
 import com.riangle.nimbra.model.FakeEngine.Companion.imap
@@ -58,7 +63,51 @@ class LabelsTest {
         // Already gone counts as deleted: the list and the threads forget it.
         assertNull(model.state.value.alert)
         assertNull(model.state.value.listings[travel])
-        assertEquals(Toast.What.LabelDeleted(folder = false), model.state.value.toast?.what)
+        assertEquals(Toast.What.LabelDeleted(LabelDeletion.GmailLabel), model.state.value.toast?.what)
+    }
+
+    @Test fun deletingAFolderSaysWhatHappensToItsMail() = runTest {
+        val microsoft = Account("o1", "ana@outlook.com", AccountKind.MICROSOFT, false, emptyList())
+        val engine = AreaEngine(FakeEngine(listOf(gmail, imap, microsoft)))
+        engine.labelLists["i1"] = mutableListOf(
+            Label("f1", "Travel"),
+            Label("p1", "Folders/Work", proton = ProtonPlace.FOLDERS),
+            Label("p2", "Labels/Home", proton = ProtonPlace.LABELS),
+            Label("k1", "Urgent", tag = true),
+        )
+        val model = AreaEngine.model(engine, this)
+        fun deletion(id: String, accountId: String) = model.state.value.deletion(MailLabel(id, id, 0), accountId)
+
+        // Before its server has listed them, the one that warns.
+        assertEquals(LabelDeletion.FolderWithMail, deletion("k1", "i1"))
+        model.refreshLabels("i1")
+        assertEquals(LabelDeletion.FolderWithMail, deletion("f1", "i1"))
+        assertEquals(LabelDeletion.ProtonFolder, deletion("p1", "i1"))
+        assertEquals(LabelDeletion.ProtonLabel, deletion("p2", "i1"))
+        assertEquals(LabelDeletion.Tag, deletion("k1", "i1"))
+        assertEquals(LabelDeletion.FolderWithMail, deletion("L1", "o1"))
+        assertEquals(LabelDeletion.GmailLabel, deletion("L1", "g1"))
+
+        model.deleteLabel(MailLabel("f1", "Travel", 0), "i1")
+        assertEquals(Toast.What.LabelDeleted(LabelDeletion.FolderWithMail), model.state.value.toast?.what)
+    }
+
+    @Test fun aGmailAccountWithAnAppPasswordKeepsTheMailOfItsLabels() = runTest {
+        val engine = AreaEngine(FakeEngine(listOf(imap.copy(email = "Ana@Gmail.com"))))
+        val model = AreaEngine.model(engine, this)
+        val travel = MailLabel("L1", "Travel", 0)
+        model.refreshLabels("i1")
+        assertEquals(LabelDeletion.GmailLabel, model.state.value.deletion(travel, "i1"))
+
+        // A Gmail address read from another server, which has its own Trash: it warns.
+        engine.base.roles = listOf(RoleFolder(FolderRole.TRASH, null, "t", "Trash"))
+        model.refreshLabels("i1")
+        assertEquals(LabelDeletion.FolderWithMail, model.state.value.deletion(travel, "i1"))
+        // Not known: it warns too.
+        engine.base.roles = emptyList()
+        engine.base.fail("roleFolders", NimbraException.Offline())
+        model.refreshLabels("i1")
+        assertEquals(LabelDeletion.FolderWithMail, model.state.value.deletion(travel, "i1"))
     }
 
     @Test fun aRenamedFolderTakesItsThreadsToItsNewId() = runTest {

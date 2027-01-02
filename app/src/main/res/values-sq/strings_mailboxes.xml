@@ -35,8 +35,6 @@
     <string name="group_tomorrow">NESËR</string>
     <string name="group_this_week">KËTË JAVË</string>
     <string name="group_next_week">JAVËN E ARDHSHME</string>
-    <string name="group_this_month">KËTË MUAJ</string>
-    <string name="group_earlier">MË PARË</string>
     <string name="group_later">MË VONË</string>
     <string name="nothing_in">Asgjë te %1$s</string>
     <string name="empty_snoozed">Shtyni një bisedë për ta lënë mënjanë për më vonë.</string>
@@ -55,9 +53,11 @@
         <item quantity="other">%1$s dhe %2$d të tjerë</item>
     </plurals>
     <string name="category_people">Njerëz</string>
-    <string name="category_notifications">Njoftime</string>
+    <string name="category_notifications">Njoftimet</string>
     <string name="category_newsletters">Buletine</string>
     <string name="category_other">Të tjera</string>
     <string name="inbox_categories_of">KATEGORITË E KUTISË HYRËSE · %1$s</string>
     <string name="messages_unavailable">Këto mesazhe nuk ruhen në telefon dhe Nimbra nuk mundi t’i marrë tani.</string>
+    <string name="group_yesterday">DJE</string>
+    <string name="group_last_week">JAVËN E KALUAR</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="select">Seleziona</string>
-    <string name="select_conversations">Seleziona conversazioni</string>
+    <string name="select_conversations">Seleziona</string>
     <plurals name="selected_count">
         <item quantity="one">%d selezionata</item>
         <item quantity="many">%d selezionate</item>
@@ -188,4 +188,11 @@
         <item quantity="many">%d conversazioni</item>
         <item quantity="other">%d conversazioni</item>
     </plurals>
+    <plurals name="bulk_marked_first_read">
+        <item quantity="many">Segnate come lette le prime %d conversazioni</item>
+        <item quantity="one">Segnata come letta la prima %d conversazione</item>
+        <item quantity="other">Segnate come lette le prime %d conversazioni</item>
+    </plurals>
+    <string name="toast_stop">Interrompi</string>
+    <string name="toast_undo_all">Annulla tutto</string>
 </resources>

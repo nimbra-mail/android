@@ -20,4 +20,22 @@
     <string name="up_to_date">已是最新</string>
     <string name="group_starred">已加星标</string>
     <string name="group_everything_else">其他所有</string>
+    <string name="reconnect_account">重新连接你的账户</string>
+    <string name="reconnect_accounts">重新连接你的账户</string>
+    <string name="reconnect_message">登录后即可接收邮件。</string>
+    <string name="open_without_waiting">立即打开</string>
+    <string name="account_is_signed_out">%s 已退出登录</string>
+    <plurals name="accounts_signed_out">
+        <item quantity="other">%d 个账户已退出登录</item>
+    </plurals>
+    <string name="signed_out_no_new_mail">无法收到新邮件。</string>
+    <string name="signed_in">已登录</string>
+    <plurals name="strip_unread">
+        <item quantity="other">%d 封未读</item>
+    </plurals>
+    <plurals name="see_unread">
+        <item quantity="other">查看 %d 封未读</item>
+    </plurals>
+    <string name="show_all_mail">显示全部</string>
+    <string name="next_category">接下来：%1$s %2$d</string>
 </resources>

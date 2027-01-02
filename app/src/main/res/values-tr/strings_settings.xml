@@ -127,7 +127,6 @@
     <string name="mail_text_size">Posta metin boyutu</string>
     <string name="newest_message_first">Önce en yeni ileti</string>
     <string name="subject_own_line">Konu ayrı satırda</string>
-    <string name="account_colors">Hesap renkleri</string>
     <string name="profile_pictures">Profil Resimleri</string>
     <string name="text_size_footnote">Metin boyutu e-postaların metni içindir.</string>
     <string name="reading_header">OKUMA</string>
@@ -274,4 +273,5 @@
     <string name="show_attachments">Ekleri göster</string>
     <string name="attachments_below">Mesajın altında</string>
     <string name="attachments_above">Mesajın üstünde</string>
+    <string name="account_names">Hesap adları</string>
 </resources>

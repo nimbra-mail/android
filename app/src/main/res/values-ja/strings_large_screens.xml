@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">メールボックス</string>
     <string name="mark_as_read">既読にする</string>
     <string name="check_for_new_mail">新着メールを確認</string>
+    <string name="mark_category_as_read">「%s」を既読にする</string>
 </resources>

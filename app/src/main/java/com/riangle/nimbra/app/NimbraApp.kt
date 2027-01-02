@@ -36,8 +36,10 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.riangle.nimbra.R
 import com.riangle.nimbra.app.regular.ComposeSheet
 import com.riangle.nimbra.core.SnoozedThread
+import com.riangle.nimbra.design.AccountMark
+import com.riangle.nimbra.design.LocalAccessibilityOn
 import com.riangle.nimbra.design.LocalAccountPhotos
-import com.riangle.nimbra.design.LocalAccountStripes
+import com.riangle.nimbra.design.LocalAccountMarks
 import com.riangle.nimbra.design.LocalAvatarColors
 import com.riangle.nimbra.design.LocalOwnAddresses
 import com.riangle.nimbra.design.LocalSenderPictures
@@ -45,6 +47,7 @@ import com.riangle.nimbra.design.LocalSubjectOwnLine
 import com.riangle.nimbra.design.NimbraTextStyle
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.design.engineColor
+import com.riangle.nimbra.design.rememberAccessibilityOn
 import com.riangle.nimbra.design.text
 import com.riangle.nimbra.engine.MailError
 import com.riangle.nimbra.features.addaccount.AddAccountSheet
@@ -62,6 +65,7 @@ import com.riangle.nimbra.model.accountStripes
 import com.riangle.nimbra.model.addAccount
 import com.riangle.nimbra.model.closeAddAccount
 import com.riangle.nimbra.model.dismissAlert
+import com.riangle.nimbra.model.distinctName
 import com.riangle.nimbra.model.followNetwork
 import com.riangle.nimbra.model.keepSystemContactsCurrent
 import com.riangle.nimbra.model.learnContacts
@@ -89,24 +93,21 @@ import kotlinx.coroutines.launch
 fun NimbraApp(model: AppModel) {
     val state by model.state.collectAsStateWithLifecycle()
     val window = rememberWindowShape()
-    // Settings › Appearance › Account colors: each account's colour for its rows in lists of
-    // several accounts; none while it is off.
-    val stripes = remember(state.accountColors, state.accounts) {
-        if (!state.accountColors) {
-            emptyMap()
-        } else {
-            accountStripes(state.accounts)
-                .mapNotNull { (id, hex) -> engineColor(hex)?.let { id to it } }
-                .toMap()
-        }
+    // Settings › Appearance › Account names: each account's name and colour for its rows in
+    // lists of several accounts; none while it is off.
+    val marks = remember(state.accountNames, state.accounts, state.spaces, state.activeSpace) {
+        val stripes = accountStripes(state.accounts)
+        if (!state.accountNames || stripes.isEmpty()) emptyMap()
+        else state.accounts.associate { it.id to AccountMark(state.distinctName(it), engineColor(stripes[it.id])) }
     }
 
     CompositionLocalProvider(
+        LocalAccessibilityOn provides rememberAccessibilityOn().value,
         LocalSenderPictures provides model.pictures,
         LocalAvatarColors provides model.avatarColors,
         LocalAccountPhotos provides state.accountPictures.photos,
         LocalSubjectOwnLine provides (state.preferences?.subjectOwnLine ?: true),
-        LocalAccountStripes provides stripes,
+        LocalAccountMarks provides marks,
         LocalOwnAddresses provides remember(state.allAccounts) { state.ownAddressesByAccount },
     ) {
         Box(Modifier.fillMaxSize().background(NimbraTheme.colors.bgList)) {

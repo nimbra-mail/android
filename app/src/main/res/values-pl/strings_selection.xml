@@ -224,4 +224,12 @@
         <item quantity="many">%d wątków</item>
         <item quantity="other">%d wątku</item>
     </plurals>
+    <plurals name="bulk_marked_first_read">
+        <item quantity="few">Oznaczono pierwsze %d wątki jako przeczytane</item>
+        <item quantity="many">Oznaczono pierwszych %d wątków jako przeczytane</item>
+        <item quantity="one">Oznaczono pierwszy %d wątek jako przeczytany</item>
+        <item quantity="other">Oznaczono pierwsze %d wątku jako przeczytane</item>
+    </plurals>
+    <string name="toast_stop">Zatrzymaj</string>
+    <string name="toast_undo_all">Cofnij</string>
 </resources>

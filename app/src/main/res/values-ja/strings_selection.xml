@@ -116,4 +116,9 @@
     <plurals name="conversations_count">
         <item quantity="other">%d件の会話</item>
     </plurals>
+    <plurals name="bulk_marked_first_read">
+        <item quantity="other">最初の%d件を既読にしました</item>
+    </plurals>
+    <string name="toast_stop">停止</string>
+    <string name="toast_undo_all">取り消す</string>
 </resources>

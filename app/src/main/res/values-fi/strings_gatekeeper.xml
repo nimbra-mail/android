@@ -17,4 +17,9 @@
     <string name="gatekeeper_blocked">Estetty: %1$s</string>
     <string name="gatekeeper_offline">Olet offline-tilassa. Lähettäjän estäminen vaatii yhteyden.</string>
     <string name="gatekeeper_not_saved">Asetusta ei voitu muuttaa.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="one">%d lähettäjä käsitelty</item>
+        <item quantity="other">%d lähettäjää käsitelty</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Olet offline-tilassa. Eston kumoaminen vaatii yhteyden.</string>
 </resources>

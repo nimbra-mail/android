@@ -10,7 +10,7 @@
     <string name="private_by_default">Privat som standard. Ingen reklamer, ingen sporing.</string>
     <string name="inbox">Indbakke</string>
     <string name="yesterday">I går</string>
-    <string name="unread">Ulæste</string>
+    <string name="unread">Ulæst</string>
     <string name="unknown_sender">Ukendt afsender</string>
     <string name="no_subject">(intet emne)</string>
     <string name="back">Tilbage</string>

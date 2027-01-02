@@ -21,4 +21,25 @@
     <string name="up_to_date">Naprakész</string>
     <string name="group_starred">CSILLAGOZOTT</string>
     <string name="group_everything_else">MINDEN MÁS</string>
+    <string name="reconnect_account">Csatlakoztassa újra a fiókját</string>
+    <string name="reconnect_accounts">Csatlakoztassa újra a fiókjait</string>
+    <string name="reconnect_message">Jelentkezzen be a levelei letöltéséhez.</string>
+    <string name="open_without_waiting">Megnyitás várakozás nélkül</string>
+    <string name="account_is_signed_out">%s kijelentkezve</string>
+    <plurals name="accounts_signed_out">
+        <item quantity="one">%d fiók kijelentkezve</item>
+        <item quantity="other">%d fiók kijelentkezve</item>
+    </plurals>
+    <string name="signed_out_no_new_mail">Az új levelek nem érkeznek meg.</string>
+    <string name="signed_in">Bejelentkezve</string>
+    <plurals name="strip_unread">
+        <item quantity="one">%d olvasatlan</item>
+        <item quantity="other">%d olvasatlan</item>
+    </plurals>
+    <plurals name="see_unread">
+        <item quantity="one">%d olvasatlan megnyitása</item>
+        <item quantity="other">%d olvasatlan megnyitása</item>
+    </plurals>
+    <string name="show_all_mail">Összes megjelenítése</string>
+    <string name="next_category">Következő: %1$s %2$d</string>
 </resources>

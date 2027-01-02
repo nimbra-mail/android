@@ -6,7 +6,9 @@ import com.riangle.nimbra.background.NotificationButton
 import com.riangle.nimbra.background.NotificationId
 import com.riangle.nimbra.background.NotificationPermission
 import com.riangle.nimbra.background.NotificationResponder
+import com.riangle.nimbra.core.ActionOutcome
 import com.riangle.nimbra.core.EncryptionState
+import com.riangle.nimbra.core.LabelCount
 import com.riangle.nimbra.core.MailThread
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.MessageSecurity
@@ -390,6 +392,62 @@ class NotificationsTest {
         model.setNotifies(false, "g1")
         assertTrue(model.state.value.notifies("g1"))
         assertNotNull(model.state.value.alert)
+    }
+
+    /**
+     * Three unread in the inbox, one marked done: what Undo starts from. The engine counts the
+     * inbox again when the server takes a change, not when it waits offline.
+     */
+    private suspend fun threeUnreadThenDone(scope: TestScope, outcome: ActionOutcome = ActionOutcome.DONE): Undoing {
+        val engine = NotifyEngine(FakeEngine(listOf(imap)))
+        engine.base.cached[ListingKey("i1", Mailbox.Inbox)] = listOf("a", "b", "c").map { FakeEngine.row(it, unread = true) }
+        count(3, engine)
+        val (model, notifier) = signedIn(engine, scope)
+        model.updateBadge()
+        assertEquals(3, model.state.value.inboxUnread("i1"))
+        if (outcome == ActionOutcome.DONE) count(2, engine)
+        engine.base.outcome = outcome
+        return Undoing(model, engine, notifier, model.markDoneFromThread(ThreadKey("i1", "a"))!!)
+    }
+
+    private data class Undoing(val model: AppModel, val engine: NotifyEngine, val notifier: FakeNotifier, val removal: Removal)
+
+    private fun count(unread: Int, engine: NotifyEngine) {
+        engine.base.counts["i1"] = listOf(LabelCount("INBOX", unread.toUInt(), unread.toUInt()))
+        engine.badge = unread.toUInt()
+    }
+
+    @Test fun undoOfDoneCountsTheThreadAgain() = runTest {
+        val (model, engine, notifier, removal) = threeUnreadThenDone(this)
+        assertEquals(2, model.state.value.inboxUnread("i1"))
+        count(3, engine)
+        model.undo(removal)
+        assertEquals(3, model.state.value.inboxUnread("i1"))
+        assertEquals(3, notifier.badge)
+    }
+
+    @Test fun undoOfflineCountsTheThreadAgain() = runTest {
+        val (model, engine, notifier, removal) = threeUnreadThenDone(this)
+        engine.base.outcome = ActionOutcome.QUEUED
+        // The engine counts back an Undo that waits.
+        count(3, engine)
+        model.undo(removal)
+        assertEquals(3, model.state.value.inboxUnread("i1"))
+        assertEquals(3, notifier.badge)
+    }
+
+    @Test fun undoOfADoneThatNeverWentOutLeavesTheCount() = runTest {
+        val (model, _, _, removal) = threeUnreadThenDone(this, ActionOutcome.QUEUED)
+        assertEquals(3, model.state.value.inboxUnread("i1"))
+        model.undo(removal)
+        assertEquals(3, model.state.value.inboxUnread("i1"))
+    }
+
+    @Test fun aRefusedUndoLeavesTheCount() = runTest {
+        val (model, engine, _, removal) = threeUnreadThenDone(this)
+        engine.fail("apply", NimbraException.Failed("No."))
+        model.undo(removal)
+        assertEquals(2, model.state.value.inboxUnread("i1"))
     }
 
     @Test fun removingAnAccountForgetsItsNotifications() = runTest {

@@ -17,4 +17,9 @@
     <string name="gatekeeper_blocked">U bllokua %1$s</string>
     <string name="gatekeeper_offline">Je jashtë linje. Bllokimi i një dërguesi kërkon lidhje.</string>
     <string name="gatekeeper_not_saved">Ky cilësim nuk u ndryshua dot.</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="one">%d dërgues u trajtua</item>
+        <item quantity="other">%d dërgues u trajtuan</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">Je jashtë linje. Zhbërja e një bllokimi kërkon lidhje.</string>
 </resources>

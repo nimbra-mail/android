@@ -38,7 +38,6 @@
     <string name="delete_folder">フォルダを削除</string>
     <string name="delete_label_gmail">ラベルはGmailから削除されます。ラベルが付いていたメールはそのまま残ります。</string>
     <string name="delete_label_jmap">ラベルはメールサーバーから削除されます。ラベルが付いていたメールはそのまま残ります。</string>
-    <string name="delete_folder_server">フォルダはメールサーバーから削除されます。中にあったメールはそのまま残ります。</string>
     <string name="label_edit_ellipsis">編集…</string>
     <string name="new_label_inside">中に新規ラベル…</string>
     <string name="new_folder_inside">中に新規フォルダ…</string>
@@ -62,4 +61,12 @@
     <string name="sender_sorted">%1$sからのメールは今後「%2$s」に入ります。</string>
     <string name="sender_sorted_gmail">%1$sからのメールを「%2$s」に入れるよう、NimbraがGmailに依頼します。</string>
     <string name="sender_sorted_automatic">%1$sからのメールは、再びNimbraが自動で振り分けます。</string>
+    <string name="delete_tag_server">タグはメールサーバー上のメールから外されます。メールはそのまま残ります。</string>
+    <string name="delete_label_proton">ラベルはProton Mailから削除されます。ラベルが付いていたメールはそのまま残ります。</string>
+    <string name="delete_folder_proton">フォルダはProton Mailから削除されます。中のメールは「すべてのメール」に残ります。</string>
+    <string name="delete_folder_with_mail">このアカウントのサーバー上のフォルダです。中のメールも一緒に削除されます。</string>
+    <string name="delete_tag">タグを削除</string>
+    <string name="delete_folder_and_mail">フォルダとメールを削除</string>
+    <string name="tag_deleted">タグを削除しました。</string>
+    <string name="folder_deleted_with_mail">フォルダを削除しました。</string>
 </resources>

@@ -35,8 +35,6 @@
     <string name="group_tomorrow">MÂINE</string>
     <string name="group_this_week">SĂPTĂMÂNA ACEASTA</string>
     <string name="group_next_week">SĂPTĂMÂNA VIITOARE</string>
-    <string name="group_this_month">LUNA ACEASTA</string>
-    <string name="group_earlier">MAI DEVREME</string>
     <string name="group_later">MAI TÂRZIU</string>
     <string name="nothing_in">Nimic în %1$s</string>
     <string name="empty_snoozed">Amânați o conversație pentru a o lăsa deoparte pentru mai târziu.</string>
@@ -61,4 +59,6 @@
     <string name="category_other">Altele</string>
     <string name="inbox_categories_of">CATEGORIILE CĂSUȚEI DE INTRARE · %1$s</string>
     <string name="messages_unavailable">Aceste e-mailuri nu sunt păstrate pe telefon, iar Nimbra nu le-a putut prelua acum.</string>
+    <string name="group_yesterday">IERI</string>
+    <string name="group_last_week">SĂPTĂMÂNA TRECUTĂ</string>
 </resources>

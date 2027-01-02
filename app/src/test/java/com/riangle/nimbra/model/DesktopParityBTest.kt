@@ -104,14 +104,14 @@ class StarredFirstTest {
     @Test fun starredFirstPutsTheStarredAboveTheRestWithoutGroups() {
         val layout = ThreadGroup.inbox(threads, starredFirst = true, now = now, zone = zone)
         assertEquals(listOf("b", "d"), layout.starred?.map { it.id })
-        assertEquals(listOf(ThreadGroup.Title.Today, ThreadGroup.Title.Earlier), layout.groups.map { it.title })
+        assertEquals(listOf(ThreadGroup.Title.Today, ThreadGroup.Title.ThisWeek), layout.groups.map { it.title })
         assertEquals(listOf(listOf("a"), listOf("c")), layout.groups.map { group -> group.threads.map { it.id } })
     }
 
     @Test fun offOrWithNothingStarredItIsThePlainList() {
         val off = ThreadGroup.inbox(threads, starredFirst = false, now = now, zone = zone)
         assertNull(off.starred)
-        assertEquals(listOf(listOf("a", "b"), listOf("c", "d")), off.groups.map { group -> group.threads.map { it.id } })
+        assertEquals(listOf(listOf("a", "b"), listOf("c"), listOf("d")), off.groups.map { group -> group.threads.map { it.id } })
         val none = ThreadGroup.inbox(threads.filter { !it.starred }, starredFirst = true, now = now, zone = zone)
         assertNull(none.starred)
         assertEquals(listOf(listOf("a"), listOf("c")), none.groups.map { group -> group.threads.map { it.id } })

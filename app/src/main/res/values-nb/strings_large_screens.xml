@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Postboks</string>
     <string name="mark_as_read">Marker som lest</string>
     <string name="check_for_new_mail">Se etter ny e-post</string>
+    <string name="mark_category_as_read">Merk %s som lest</string>
 </resources>

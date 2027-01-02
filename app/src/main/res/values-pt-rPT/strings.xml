@@ -10,7 +10,7 @@
     <string name="private_by_default">Privado por predefinição. Sem anúncios, sem rastreio.</string>
     <string name="inbox">Caixa de entrada</string>
     <string name="yesterday">Ontem</string>
-    <string name="unread">Não lidas</string>
+    <string name="unread">Não lida</string>
     <string name="unknown_sender">Remetente desconhecido</string>
     <string name="no_subject">(sem assunto)</string>
     <string name="back">Voltar</string>

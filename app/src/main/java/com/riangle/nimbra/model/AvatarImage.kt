@@ -11,10 +11,15 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
+import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.ceil
+import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
+import kotlin.math.sin
 
 /**
  * What the app does with pictures' bytes (iOS: `AvatarImage`, `AccountPicture`,
@@ -43,13 +48,19 @@ interface Images {
 /**
  * A picture's bytes as an image ready to draw at an avatar's size: decoded a power of two
  * smaller first, so a large picture is never decoded whole, then scaled to the size. A logo
- * drawn as a circle inside a square of one color loses the square ([trimmedFrame]).
+ * drawn as a circle inside a square of one color loses the square ([trimmedFrame]), and one an
+ * avatar's circle would cut is drawn smaller, whole ([fittingCircle]).
  */
 object AvatarImage {
     /** The most of a side a frame may take: past it, what is inside is a mark on a background, not a round logo in a square. */
     const val MAX_FRAME = 0.15
     /** How far a channel may stray (of 255) and still be the frame's color (JPEG noise). */
     const val TOLERANCE = 24
+
+    /** How much wider than the mark the circle it is fitted in is, so it does not touch it. */
+    const val MARK_ROOM = 1.06
+    /** The most a picture is made smaller to fit: past it (a long wordmark) the mark would be too small to read. */
+    const val MOST_SHRUNK = 2.0
 
     /** The phone's decoders. */
     val Live: Images = object : Images {
@@ -68,10 +79,22 @@ object AvatarImage {
         return min(longest, ceil(pixels.toDouble() * longest / shortest).toInt()).coerceAtLeast(1)
     }
 
-    /** The bitmap whose shorter side is [pixels] (or less), upright, its frame trimmed. Null for bytes that are not an image. */
+    /** The bitmap whose shorter side is [pixels] (or less), upright, fitted in the circle or its frame trimmed. Null for bytes that are not an image. */
     fun decoded(bytes: ByteArray, pixels: Int): Bitmap? {
         val bitmap = scaled(bytes, longestSide = null, pixels = pixels) ?: return null
-        val crop = trimmedFrame(bitmap.width, bitmap.height) { x, y -> bitmap.getPixel(x, y) } ?: return bitmap
+        val width = bitmap.width
+        val pixelsRead = IntArray(width * bitmap.height)
+        bitmap.getPixels(pixelsRead, 0, width, 0, 0, width, bitmap.height)
+        val pixel = { x: Int, y: Int -> pixelsRead[y * width + x] }
+        fittingCircle(width, bitmap.height, pixel)?.let { fit ->
+            return Bitmap.createBitmap(fit.side, fit.side, Bitmap.Config.ARGB_8888).also { fitted ->
+                Canvas(fitted).apply {
+                    if (fit.ground ushr 24 == 255) drawColor(fit.ground)
+                    drawBitmap(bitmap, fit.x.toFloat(), fit.y.toFloat(), null)
+                }
+            }
+        }
+        val crop = trimmedFrame(width, bitmap.height, pixel) ?: return bitmap
         return Bitmap.createBitmap(bitmap, crop.x, crop.y, crop.side, crop.side)
     }
 
@@ -114,6 +137,60 @@ object AvatarImage {
         0
     }
 
+    private fun channels(color: Int) = intArrayOf(color ushr 24, (color shr 16) and 0xFF, (color shr 8) and 0xFF, color and 0xFF)
+
+    /**
+     * A mark on a plain background (a wordmark on white) whose ends an avatar's circle would
+     * cut off: a larger square of its background to draw it in, so the whole mark shows. Null
+     * when nothing would be cut, when the edge is not one color or clear all round (a photo),
+     * or when the picture fills the circle's edge (an app icon, made to be cut). [pixel] gives
+     * a pixel as ARGB.
+     */
+    fun fittingCircle(width: Int, height: Int, pixel: (x: Int, y: Int) -> Int): Fitting? {
+        if (width < 8 || height < 8) return null
+        val ground = pixel(0, 0)
+        val isClear = ground ushr 24 == 0
+        if (!isClear && ground ushr 24 != 255) return null
+        val expected = channels(ground)
+        fun isGround(x: Int, y: Int): Boolean {
+            val color = pixel(x, y)
+            // Clear is clear, whatever color it would have had.
+            if (isClear) return color ushr 24 <= TOLERANCE
+            val found = channels(color)
+            return (0..3).all { abs(found[it] - expected[it]) <= TOLERANCE }
+        }
+        for (x in 0 until width) if (!isGround(x, 0) || !isGround(x, height - 1)) return null
+        for (y in 0 until height) if (!isGround(0, y) || !isGround(width - 1, y)) return null
+
+        val middleX = width / 2.0
+        val middleY = height / 2.0
+        val radius = min(width, height) / 2.0
+        val steps = 180
+        val onGround = (0 until steps).count { step ->
+            val angle = step * 2 * PI / steps
+            isGround((middleX + cos(angle) * (radius - 1)).toInt(), (middleY + sin(angle) * (radius - 1)).toInt())
+        }
+        if (onGround * 2 <= steps) return null
+
+        val mark = mutableListOf<Pair<Double, Double>>()
+        for (y in 0 until height) {
+            // Only a row's two ends can be the farthest from the middle.
+            val first = (0 until width).firstOrNull { !isGround(it, y) } ?: continue
+            val last = (width - 1 downTo first).first { !isGround(it, y) }
+            mark += first + 0.5 to y + 0.5
+            mark += last + 0.5 to y + 0.5
+        }
+        if (mark.none { (x, y) -> hypot(x - middleX, y - middleY) > radius }) return null
+        val markX = (mark.minOf { it.first } + mark.maxOf { it.first }) / 2
+        val markY = (mark.minOf { it.second } + mark.maxOf { it.second }) / 2
+        val side = ceil(2 * mark.maxOf { (x, y) -> hypot(x - markX, y - markY) } * MARK_ROOM).toInt()
+        if (side > min(width, height) * MOST_SHRUNK) return null
+        return Fitting(side, (side / 2.0 - markX).roundToInt(), (side / 2.0 - markY).roundToInt(), ground)
+    }
+
+    /** A square of [side] pixels in the color [ground] (ARGB, or clear), and where the picture's top left corner goes in it. */
+    data class Fitting(val side: Int, val x: Int, val y: Int, val ground: Int)
+
     /**
      * A logo drawn as a circle inside a slightly larger square of one color (GitHub's white
      * circle on black) shows that color as an uneven rim once cut round: the square inside the
@@ -125,7 +202,6 @@ object AvatarImage {
         if (width < 8 || height < 8) return null
         val frame = pixel(0, 0)
         if (frame ushr 24 != 255) return null
-        fun channels(color: Int) = intArrayOf(color ushr 24, (color shr 16) and 0xFF, (color shr 8) and 0xFF, color and 0xFF)
         val expected = channels(frame)
         fun isFrame(x: Int, y: Int): Boolean {
             val found = channels(pixel(x, y))

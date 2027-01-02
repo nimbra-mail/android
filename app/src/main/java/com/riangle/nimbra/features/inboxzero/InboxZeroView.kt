@@ -74,7 +74,7 @@ import kotlinx.coroutines.withContext
  * into place (still with animations off).
  *
  * [pull]: how far the list over it is pulled down (pull to refresh); the sun, the moon or the
- * headline comes down with it, so the chips never reach it; the sky and the day's line stay.
+ * headline comes down with it, so the category strip never reaches it; the sky and the day's line stay.
  * [leadingInset]: what covers the screen's leading side (the tablet's sidebar); the words
  * center on the rest. [layout]: by the screen's size, or a foldable's open screen.
  */

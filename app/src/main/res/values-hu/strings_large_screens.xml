@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Postafiók</string>
     <string name="mark_as_read">Megjelölés olvasottként</string>
     <string name="check_for_new_mail">Új levelek ellenőrzése</string>
+    <string name="mark_category_as_read">„%s” megjelölése olvasottként</string>
 </resources>

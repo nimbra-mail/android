@@ -38,7 +38,6 @@
     <string name="delete_folder">删除文件夹</string>
     <string name="delete_label_gmail">该标签将从 Gmail 中移除。带有该标签的邮件会保留在原处。</string>
     <string name="delete_label_jmap">该标签将从你的邮件服务器上移除。带有该标签的邮件仍在原处。</string>
-    <string name="delete_folder_server">该文件夹将从你的邮件服务器上移除。其中的邮件仍在原处。</string>
     <string name="label_edit_ellipsis">编辑…</string>
     <string name="new_label_inside">在其中新建标签…</string>
     <string name="new_folder_inside">在其中新建文件夹…</string>
@@ -62,4 +61,12 @@
     <string name="sender_sorted">%1$s 的邮件现在归入“%2$s”。</string>
     <string name="sender_sorted_gmail">Nimbra 会请 Gmail 将 %1$s 的邮件归入“%2$s”。</string>
     <string name="sender_sorted_automatic">Nimbra 会重新自动分类 %1$s 的邮件。</string>
+    <string name="delete_tag_server">该标记将从你邮件服务器上的邮件中移除。邮件会保留在原处。</string>
+    <string name="delete_label_proton">该标签将从 Proton Mail 中移除。带有该标签的邮件会保留在原处。</string>
+    <string name="delete_folder_proton">该文件夹将从 Proton Mail 中移除。其中的邮件会保留在“所有邮件”中。</string>
+    <string name="delete_folder_with_mail">这是此账户服务器上的文件夹：它将连同其中的邮件一起删除。</string>
+    <string name="delete_tag">删除标记</string>
+    <string name="delete_folder_and_mail">删除文件夹和邮件</string>
+    <string name="tag_deleted">标记已删除。</string>
+    <string name="folder_deleted_with_mail">文件夹已删除。</string>
 </resources>

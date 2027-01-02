@@ -30,6 +30,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
+import java.time.Month
 import java.time.ZoneOffset
 import java.util.Locale
 import java.util.concurrent.CountDownLatch
@@ -248,21 +249,34 @@ class MailboxesTest {
     // Groups and routes
 
     @Test fun listsGroupAsTheFramesDo() {
-        // Thursday, November 26, 2026, 9:41.
+        // Thursday, November 26, 2026, 9:41, in weeks from Monday.
         val now = Instant.parse("2026-11-26T09:41:00Z")
         fun day(days: Long) = row("d$days", seconds = now.plusSeconds(days * 86_400).epochSecond)
-        fun group(rows: List<com.riangle.nimbra.core.ThreadRow>, kind: ThreadGroup.Kind) =
-            ThreadGroup.group(rows, kind, now = now, zone = ZoneOffset.UTC, locale = Locale.US)
+        fun group(rows: List<com.riangle.nimbra.core.ThreadRow>, kind: ThreadGroup.Kind, at: Instant = now) =
+            ThreadGroup.group(rows, kind, now = at, zone = ZoneOffset.UTC, locale = Locale.UK)
 
-        val past = group(listOf(day(0), day(-2), day(-23), day(-40)), ThreadGroup.Kind.Past)
-        assertEquals(listOf(ThreadGroup.Title.ThisWeek, ThreadGroup.Title.ThisMonth, ThreadGroup.Title.Earlier), past.map { it.title })
-        assertEquals(listOf("d0", "d-2"), past[0].threads.map { it.id })
+        // The first from a sender whose clock runs fast.
+        val past = group(listOf(1L, 0, -1, -3, -4, -10, -11, -40, -400, -800).map(::day), ThreadGroup.Kind.Past)
+        assertEquals(
+            listOf(
+                ThreadGroup.Title.Today to listOf("d1", "d0"),
+                ThreadGroup.Title.Yesterday to listOf("d-1"),
+                ThreadGroup.Title.ThisWeek to listOf("d-3"),
+                ThreadGroup.Title.LastWeek to listOf("d-4", "d-10"),
+                ThreadGroup.Title.InMonth(Month.NOVEMBER) to listOf("d-11"),
+                ThreadGroup.Title.InMonth(Month.OCTOBER) to listOf("d-40"),
+                ThreadGroup.Title.InYear(2025) to listOf("d-400"),
+                ThreadGroup.Title.InYear(2024) to listOf("d-800"),
+            ),
+            past.map { group -> group.title to group.threads.map { it.id } },
+        )
+
+        // Early in January, last week can be last year's; what is older goes under that year.
+        val overNewYear = group(listOf(day(32), day(24)), ThreadGroup.Kind.Past, at = Instant.parse("2027-01-05T09:00:00Z"))
+        assertEquals(listOf(ThreadGroup.Title.LastWeek, ThreadGroup.Title.InYear(2026)), overNewYear.map { it.title })
 
         val upcoming = group(listOf(day(1), day(4), day(20)), ThreadGroup.Kind.Upcoming)
         assertEquals(listOf(ThreadGroup.Title.Tomorrow, ThreadGroup.Title.NextWeek, ThreadGroup.Title.Later), upcoming.map { it.title })
-
-        val inbox = group(listOf(day(0), day(-1)), ThreadGroup.Kind.Inbox)
-        assertEquals(listOf(ThreadGroup.Title.Today, ThreadGroup.Title.Earlier), inbox.map { it.title })
     }
 
     @Test fun everyMailboxHasARoute() {

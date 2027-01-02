@@ -42,7 +42,6 @@
     <string name="delete_folder">Șterge dosarul</string>
     <string name="delete_label_gmail">Eticheta este eliminată din Gmail. Mesajele care o aveau rămân unde sunt.</string>
     <string name="delete_label_jmap">Eticheta este eliminată de pe serverul de e-mail. E-mailurile care o aveau rămân unde sunt.</string>
-    <string name="delete_folder_server">Dosarul este eliminat de pe serverul de e-mail. E-mailurile din el rămân unde sunt.</string>
     <string name="label_edit_ellipsis">Editează…</string>
     <string name="new_label_inside">Etichetă nouă în interior…</string>
     <string name="new_folder_inside">Dosar nou în interior…</string>
@@ -66,4 +65,12 @@
     <string name="sender_sorted">E-mailurile de la %1$s ajung acum în %2$s.</string>
     <string name="sender_sorted_gmail">Nimbra îi va cere Gmail să pună e-mailurile de la %1$s în %2$s.</string>
     <string name="sender_sorted_automatic">Nimbra sortează din nou singur e-mailurile de la %1$s.</string>
+    <string name="delete_tag_server">Marcajul este eliminat de pe mesaje, pe serverul de e‑mail. Mesajele rămân unde sunt.</string>
+    <string name="delete_label_proton">Eticheta este eliminată din Proton Mail. Mesajele care o aveau rămân unde sunt.</string>
+    <string name="delete_folder_proton">Dosarul este eliminat din Proton Mail. Mesajele din el rămân în „Toate mesajele”.</string>
+    <string name="delete_folder_with_mail">Este un dosar de pe serverul acestui cont: se șterge împreună cu mesajele din el.</string>
+    <string name="delete_tag">Șterge marcajul</string>
+    <string name="delete_folder_and_mail">Șterge dosarul și mesajele</string>
+    <string name="tag_deleted">Marcaj șters.</string>
+    <string name="folder_deleted_with_mail">Dosar șters.</string>
 </resources>

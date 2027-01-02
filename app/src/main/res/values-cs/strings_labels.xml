@@ -44,7 +44,6 @@
     <string name="delete_folder">Smazat složku</string>
     <string name="delete_label_gmail">Štítek se z Gmailu odstraní. Pošta, která ho měla, zůstane, kde je.</string>
     <string name="delete_label_jmap">Štítek se odstraní z tvého poštovního serveru. Pošta, která ho měla, zůstane, kde je.</string>
-    <string name="delete_folder_server">Složka se odstraní z tvého poštovního serveru. Pošta, která v ní byla, zůstane, kde je.</string>
     <string name="label_edit_ellipsis">Upravit…</string>
     <string name="new_label_inside">Nový vnořený štítek…</string>
     <string name="new_folder_inside">Nová podsložka…</string>
@@ -68,4 +67,12 @@
     <string name="sender_sorted">Pošta od %1$s teď patří do %2$s.</string>
     <string name="sender_sorted_gmail">Nimbra požádá Gmail, aby poštu od %1$s řadil do %2$s.</string>
     <string name="sender_sorted_automatic">Nimbra poštu od %1$s znovu třídí sama.</string>
+    <string name="delete_tag_server">Značka se odstraní z pošty na tvém poštovním serveru. Pošta zůstane, kde je.</string>
+    <string name="delete_label_proton">Štítek se z Proton Mailu odstraní. Pošta, která ho měla, zůstane, kde je.</string>
+    <string name="delete_folder_proton">Složka se z Proton Mailu odstraní. Pošta, která v ní je, zůstane ve složce „Všechny zprávy“.</string>
+    <string name="delete_folder_with_mail">Je to složka na serveru tohoto účtu: smaže se i s poštou, která v ní je.</string>
+    <string name="delete_tag">Smazat značku</string>
+    <string name="delete_folder_and_mail">Smazat složku i poštu</string>
+    <string name="tag_deleted">Značka smazána.</string>
+    <string name="folder_deleted_with_mail">Složka smazána.</string>
 </resources>

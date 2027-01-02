@@ -40,7 +40,6 @@
     <string name="delete_folder">Mappa törlése</string>
     <string name="delete_label_gmail">A címke törlődik a Gmailből. A levelek, amelyeken rajta volt, a helyükön maradnak.</string>
     <string name="delete_label_jmap">A címke törlődik a levelezőszerverről. A levelek, amelyeken rajta volt, a helyükön maradnak.</string>
-    <string name="delete_folder_server">A mappa törlődik a levelezőszerverről. A levelek, amelyek benne voltak, a helyükön maradnak.</string>
     <string name="label_edit_ellipsis">Szerkesztés…</string>
     <string name="new_label_inside">Új címke ezen belül…</string>
     <string name="new_folder_inside">Új mappa ezen belül…</string>
@@ -64,4 +63,12 @@
     <string name="sender_sorted">%1$s levelei mostantól ide kerülnek: %2$s.</string>
     <string name="sender_sorted_gmail">A Nimbra megkéri a Gmailt, hogy %1$s leveleit ide sorolja: %2$s.</string>
     <string name="sender_sorted_automatic">A Nimbra újra magától rendezi %1$s leveleit.</string>
+    <string name="delete_tag_server">A kulcsszó lekerül a levelekről a levelezőszerveren. A levelek a helyükön maradnak.</string>
+    <string name="delete_label_proton">A címke törlődik a Proton Mailből. A levelek, amelyeken rajta volt, a helyükön maradnak.</string>
+    <string name="delete_folder_proton">A mappa törlődik a Proton Mailből. A benne lévő levelek az „Összes levél” mappában maradnak.</string>
+    <string name="delete_folder_with_mail">Ez egy mappa a fiók szerverén: a benne lévő levelekkel együtt törlődik.</string>
+    <string name="delete_tag">Kulcsszó törlése</string>
+    <string name="delete_folder_and_mail">Mappa és levelek törlése</string>
+    <string name="tag_deleted">Kulcsszó törölve.</string>
+    <string name="folder_deleted_with_mail">Mappa törölve.</string>
 </resources>

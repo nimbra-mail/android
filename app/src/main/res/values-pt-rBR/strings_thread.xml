@@ -123,7 +123,7 @@
     <string name="swipe_inbox">Caixa de Entrada</string>
     <string name="swipe_read">Lida</string>
     <string name="swipe_mark_read">Marcar como lida</string>
-    <string name="swipe_unread">Não lidas</string>
+    <string name="swipe_unread">Não lida</string>
     <string name="swipe_mark_unread">Marcar como não lida</string>
     <string name="swipe_star">Estrela</string>
     <string name="swipe_unstar">Remover estrela</string>

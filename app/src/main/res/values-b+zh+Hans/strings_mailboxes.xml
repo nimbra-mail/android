@@ -35,8 +35,6 @@
     <string name="group_tomorrow">明天</string>
     <string name="group_this_week">本周</string>
     <string name="group_next_week">下周</string>
-    <string name="group_this_month">本月</string>
-    <string name="group_earlier">更早</string>
     <string name="group_later">以后</string>
     <string name="nothing_in">%1$s中没有内容</string>
     <string name="empty_snoozed">延后对话，把它暂时放到一边。</string>
@@ -59,4 +57,6 @@
     <string name="category_other">其他</string>
     <string name="inbox_categories_of">收件箱类别 · %1$s</string>
     <string name="messages_unavailable">这些邮件不保存在手机上，Nimbra 目前无法获取。</string>
+    <string name="group_yesterday">昨天</string>
+    <string name="group_last_week">上周</string>
 </resources>

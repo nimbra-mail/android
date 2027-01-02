@@ -40,7 +40,6 @@
     <string name="delete_folder">Radera mapp</string>
     <string name="delete_label_gmail">Etiketten tas bort från Gmail. E-posten som hade den ligger kvar där den är.</string>
     <string name="delete_label_jmap">Etiketten tas bort från din e-postserver. E-posten som hade den ligger kvar där den är.</string>
-    <string name="delete_folder_server">Mappen tas bort från din e-postserver. E-posten som låg i den ligger kvar där den är.</string>
     <string name="label_edit_ellipsis">Redigera…</string>
     <string name="new_label_inside">Ny etikett i den…</string>
     <string name="new_folder_inside">Ny mapp i den…</string>
@@ -64,4 +63,12 @@
     <string name="sender_sorted">E-post från %1$s hamnar nu i %2$s.</string>
     <string name="sender_sorted_gmail">Nimbra ber Gmail att lägga e-post från %1$s i %2$s.</string>
     <string name="sender_sorted_automatic">Nimbra sorterar åter e-post från %1$s själv.</string>
+    <string name="delete_tag_server">Taggen tas bort från e‑posten på din e‑postserver. E‑posten ligger kvar där den är.</string>
+    <string name="delete_label_proton">Etiketten tas bort från Proton Mail. E‑posten som hade den ligger kvar där den är.</string>
+    <string name="delete_folder_proton">Mappen tas bort från Proton Mail. E‑posten i den ligger kvar i ”All post”.</string>
+    <string name="delete_folder_with_mail">Det är en mapp på kontots server: den raderas tillsammans med e‑posten i den.</string>
+    <string name="delete_tag">Radera tagg</string>
+    <string name="delete_folder_and_mail">Radera mapp och e‑post</string>
+    <string name="tag_deleted">Taggen raderades.</string>
+    <string name="folder_deleted_with_mail">Mappen raderades.</string>
 </resources>

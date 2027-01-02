@@ -35,8 +35,6 @@
     <string name="group_tomorrow">I MORGEN</string>
     <string name="group_this_week">DENNE UGE</string>
     <string name="group_next_week">NÆSTE UGE</string>
-    <string name="group_this_month">DENNE MÅNED</string>
-    <string name="group_earlier">TIDLIGERE</string>
     <string name="group_later">SENERE</string>
     <string name="nothing_in">Intet i %1$s</string>
     <string name="empty_snoozed">Udsæt en samtale for at lægge den væk til senere.</string>
@@ -60,4 +58,6 @@
     <string name="category_other">Andet</string>
     <string name="inbox_categories_of">INDBAKKEKATEGORIER · %1$s</string>
     <string name="messages_unavailable">Disse mails gemmes ikke på telefonen, og Nimbra kunne ikke hente dem nu.</string>
+    <string name="group_yesterday">I GÅR</string>
+    <string name="group_last_week">SIDSTE UGE</string>
 </resources>

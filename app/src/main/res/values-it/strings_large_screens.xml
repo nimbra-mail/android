@@ -16,4 +16,5 @@
     <string name="keyboard_mailbox">Casella</string>
     <string name="mark_as_read">Segna come letto</string>
     <string name="check_for_new_mail">Controlla nuova posta</string>
+    <string name="mark_category_as_read">Segna “%s” come letto</string>
 </resources>

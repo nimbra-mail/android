@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 // Actions on many conversations at once (a selection), as one job, the owner's design for the
 // Mac's action queue: the rows change or leave at once; the server is told a batch at a time
 // (`applyMany`, `relabelMany`), one account's batch after another, while the toast shows how
-// far it is. Cancel stops only what has not gone out: those are put back here and nothing is
+// far it is. Stop ends only what has not gone out: those are put back here and nothing is
 // sent for them, never an inverse change. Undo reverses everything that went out (queued
 // offline included) as one inverse job. A thread the server refused is put back, and the toast
 // says how many and why. Jobs run one after another, so an Undo never overtakes what it
@@ -43,13 +43,13 @@ suspend fun AppModel.undoBulk(result: BulkResult): BulkResult? {
     return enqueue(inverse, result.went, undoing = result.action)
 }
 
-/** Cancel: the job sends nothing more; what has not gone out is put back as it stops. */
+/** Stop: the job sends nothing more; what has not gone out is put back as it stops. */
 fun AppModel.cancelBulk(job: Long) {
     if (job !in bulkRuns) return
     bulkStops += job
 }
 
-/** Undo tapped while the job runs: it stops as Cancel would, then all it made is undone. */
+/** Undo tapped while the job runs: it stops as Stop would, then all it made is undone. */
 private suspend fun AppModel.undoWhileRunning(job: Long) {
     val run = bulkRuns[job] ?: return
     bulkStops += job
@@ -96,7 +96,22 @@ private suspend fun AppModel.enqueue(action: BulkAction, items: List<BulkItem>, 
     return result
 }
 
-private suspend fun AppModel.perform(job: Long, action: BulkAction, items: List<BulkItem>, undoing: BulkAction?, toast: Long): BulkResult {
+/**
+ * [action] on [items] in its turn among the jobs, with nothing said of it: for work that shows
+ * its own toast. [job] in `bulkStops` stops it.
+ */
+internal suspend fun AppModel.runQuietly(action: BulkAction, items: List<BulkItem>, job: Long): BulkResult {
+    val previous = bulkTail
+    val run = work.async(start = CoroutineStart.LAZY) {
+        previous?.join()
+        perform(job, action, items, undoing = null, toast = null)
+    }
+    bulkTail = run
+    run.start()
+    return run.await()
+}
+
+private suspend fun AppModel.perform(job: Long, action: BulkAction, items: List<BulkItem>, undoing: BulkAction?, toast: Long?): BulkResult {
     val went = mutableListOf<BulkItem>()
     val failed = mutableListOf<Pair<BulkItem, Words>>()
     val stopped = mutableListOf<BulkItem>()
@@ -449,4 +464,4 @@ private fun AppModel.takeOut(ids: Set<ThreadKey>, picks: (ListingKey) -> Boolean
     for ((key, listings) in from) noteLeft(key, listings)
 }
 
-private val bulkIds = AtomicLong()
+internal val bulkIds = AtomicLong()

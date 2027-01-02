@@ -21,4 +21,25 @@
     <string name="up_to_date">Oppdatert</string>
     <string name="group_starred">STJERNEMERKET</string>
     <string name="group_everything_else">ALT ANNET</string>
+    <string name="reconnect_account">Koble til kontoen din igjen</string>
+    <string name="reconnect_accounts">Koble til kontoene dine igjen</string>
+    <string name="reconnect_message">Logg på for å få e-posten din.</string>
+    <string name="open_without_waiting">Åpne uten å vente</string>
+    <string name="account_is_signed_out">%s er logget av</string>
+    <plurals name="accounts_signed_out">
+        <item quantity="one">%d konto er logget av</item>
+        <item quantity="other">%d kontoer er logget av</item>
+    </plurals>
+    <string name="signed_out_no_new_mail">Ny e‑post kommer ikke inn.</string>
+    <string name="signed_in">Logget på</string>
+    <plurals name="strip_unread">
+        <item quantity="one">%d ulest</item>
+        <item quantity="other">%d uleste</item>
+    </plurals>
+    <plurals name="see_unread">
+        <item quantity="one">Vis %d ulest</item>
+        <item quantity="other">Vis %d uleste</item>
+    </plurals>
+    <string name="show_all_mail">Vis alle</string>
+    <string name="next_category">Neste: %1$s %2$d</string>
 </resources>

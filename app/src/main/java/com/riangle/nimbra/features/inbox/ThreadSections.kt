@@ -1,15 +1,18 @@
 package com.riangle.nimbra.features.inbox
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.res.stringResource
@@ -17,7 +20,8 @@ import androidx.compose.ui.unit.dp
 import com.riangle.nimbra.R
 import com.riangle.nimbra.core.Mailbox
 import com.riangle.nimbra.core.ThreadRow
-import com.riangle.nimbra.design.LocalAccountStripes
+import com.riangle.nimbra.design.LocalAccessibilityOn
+import com.riangle.nimbra.design.LocalAccountMarks
 import com.riangle.nimbra.design.RowPill
 import com.riangle.nimbra.design.SectionHeader
 import com.riangle.nimbra.design.SwipeAction
@@ -27,12 +31,12 @@ import com.riangle.nimbra.design.engineColor
 import com.riangle.nimbra.features.mailboxes.RowMenuItem
 import com.riangle.nimbra.features.mailboxes.ThreadRowMenu
 import com.riangle.nimbra.features.selection.RowSelecting
+import com.riangle.nimbra.model.MailDate
 import com.riangle.nimbra.model.ThreadGroup
 import com.riangle.nimbra.model.ThreadKey
 
 /**
- * Threads under their overlines (TODAY and EARLIER in an inbox, and as [groups] has them in
- * the other mailboxes), each row opening its thread. With [starred] (the Inbox with Starred
+ * Threads under their overlines (TODAY, YESTERDAY and so on, as [groups] has them), each row opening its thread. With [starred] (the Inbox with Starred
  * first), those under STARRED above the groups, which go under EVERYTHING ELSE. [labels]
  * names a row's own labels ([labelColors] gives a label's colour by its name and account),
  * [pill] and [time] are what a list puts on its rows instead. With
@@ -66,10 +70,20 @@ fun LazyListScope.threadSections(
     /** The group standing at a conversation, in its place (`senderGroupRows`). */
     groupRow: ((ThreadRow) -> (@Composable () -> Unit)?)? = null,
     headers: Boolean = true,
+    /** Across from the first heading, in the room of a button. */
+    besideFirst: (@Composable () -> Unit)? = null,
 ) {
+    fun header(key: String, isFirst: Boolean, title: @Composable () -> String) = item(key = key, contentType = "header") {
+        val beside = besideFirst.takeIf { isFirst }
+        Row(Modifier.animateItem().then(if (beside == null) Modifier else Modifier.heightIn(min = 48.dp).padding(end = 8.dp)), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) { SectionHeaderRow(title()) }
+            beside?.invoke()
+        }
+    }
+
     fun rows(threads: List<ThreadRow>) = items(threads, key = { "${it.accountId}/${it.id}" }, contentType = { "row" }) { row ->
         groupRow?.invoke(row)?.let {
-            it()
+            Box(Modifier.animateItem()) { it() }
             return@items
         }
         // Beside the thread (tablet, foldable): the thread shown there is highlighted.
@@ -80,11 +94,14 @@ fun LazyListScope.threadSections(
         val swiped = if (selecting == null) swipes?.row(row, key, mailbox, canSnooze) else null
         val leading = swiped?.leading.orEmpty()
         val trailing = swiped?.trailing.orEmpty()
-        val items = if (selecting == null) menu?.invoke(row, key).orEmpty() else emptyList()
+        val hasMenu = menu != null && selecting == null
         var menuOpen by remember { mutableStateOf(false) }
-        val actions = rowActions(items, leading + trailing)
+        var menuUsed by remember { mutableStateOf(false) }
+        // Built once it is wanted: its choices look the thread up in every list, too much for each row scrolled by.
+        val items = if (hasMenu && (menuUsed || LocalAccessibilityOn.current)) menu.invoke(row, key) else emptyList()
+        val actions = if (LocalAccessibilityOn.current) rowActions(items, leading + trailing) else emptyList()
         val shownLabels = labels(row)
-        val stripe = if (listsEveryAccount) LocalAccountStripes.current[key.accountId] else null
+        val account = if (listsEveryAccount) LocalAccountMarks.current[key.accountId] else null
         val view = @Composable {
             Box {
                 ThreadRowView(
@@ -99,13 +116,16 @@ fun LazyListScope.threadSections(
                     isSelected = selection?.let { it.selected == key },
                     inset = inset,
                     ownCopies = ownCopies,
-                    onLongClick = if (items.isEmpty()) null else ({ menuOpen = true }),
+                    onLongClick = if (!hasMenu) null else ({
+                        menuUsed = true
+                        menuOpen = true
+                    }),
                     actions = actions,
                     check = selecting?.let { key in it.picked },
                     onShiftClick = selecting?.let { { it.extend(key) } },
-                    stripe = stripe,
+                    account = account,
                 )
-                if (items.isNotEmpty()) ThreadRowMenu(menuOpen, { menuOpen = false }, items)
+                if (menuUsed && items.isNotEmpty()) ThreadRowMenu(menuOpen, { menuOpen = false }, items)
             }
         }
         if (swipes == null || swiped == null) {
@@ -127,16 +147,14 @@ fun LazyListScope.threadSections(
     }
 
     if (starred != null) {
-        item(key = "header-starred", contentType = "header") { SectionHeaderRow(R.string.group_starred) }
+        header("header-starred", isFirst = true) { stringResource(R.string.group_starred) }
         rows(starred)
         if (groups.isNotEmpty()) {
-            item(key = "header-everything-else", contentType = "header") { SectionHeaderRow(R.string.group_everything_else) }
+            header("header-everything-else", isFirst = false) { stringResource(R.string.group_everything_else) }
         }
     }
     for (group in groups) {
-        if (headers) item(key = "header-${group.title}", contentType = "header") {
-            SectionHeaderRow(group.title.text())
-        }
+        if (headers) header("header-${group.title}", isFirst = starred == null && group === groups.first()) { group.title.text() }
         rows(group.threads)
     }
 }
@@ -163,17 +181,21 @@ internal fun rowActions(items: List<RowMenuItem>, swipes: List<SwipeAction>): Li
 }
 
 @Composable
-internal fun SectionHeaderRow(@StringRes title: Int) {
-    SectionHeader(stringResource(title), Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 6.dp))
+internal fun SectionHeaderRow(title: String) {
+    SectionHeader(title, Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 6.dp))
 }
 
 /** The overline's words. */
-fun ThreadGroup.Title.text(): Int = when (this) {
-    ThreadGroup.Title.Today -> R.string.group_today
-    ThreadGroup.Title.Tomorrow -> R.string.group_tomorrow
-    ThreadGroup.Title.ThisWeek -> R.string.group_this_week
-    ThreadGroup.Title.NextWeek -> R.string.group_next_week
-    ThreadGroup.Title.ThisMonth -> R.string.group_this_month
-    ThreadGroup.Title.Earlier -> R.string.group_earlier
-    ThreadGroup.Title.Later -> R.string.group_later
+@Composable
+@ReadOnlyComposable
+fun ThreadGroup.Title.text(): String = when (this) {
+    ThreadGroup.Title.Today -> stringResource(R.string.group_today)
+    ThreadGroup.Title.Yesterday -> stringResource(R.string.group_yesterday)
+    ThreadGroup.Title.Tomorrow -> stringResource(R.string.group_tomorrow)
+    ThreadGroup.Title.ThisWeek -> stringResource(R.string.group_this_week)
+    ThreadGroup.Title.LastWeek -> stringResource(R.string.group_last_week)
+    ThreadGroup.Title.NextWeek -> stringResource(R.string.group_next_week)
+    ThreadGroup.Title.Later -> stringResource(R.string.group_later)
+    is ThreadGroup.Title.InMonth -> MailDate.month(month)
+    is ThreadGroup.Title.InYear -> MailDate.year(year)
 }

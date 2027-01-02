@@ -21,4 +21,25 @@
     <string name="up_to_date">Auf dem neuesten Stand</string>
     <string name="group_starred">MARKIERT</string>
     <string name="group_everything_else">ALLES ANDERE</string>
+    <string name="reconnect_account">Verbinde dein Konto wieder</string>
+    <string name="reconnect_accounts">Verbinde deine Konten wieder</string>
+    <string name="reconnect_message">Melde dich an, um deine E-Mails zu erhalten.</string>
+    <string name="open_without_waiting">Öffnen, ohne zu warten</string>
+    <string name="account_is_signed_out">%s ist abgemeldet</string>
+    <plurals name="accounts_signed_out">
+        <item quantity="one">%d Konto abgemeldet</item>
+        <item quantity="other">%d Konten abgemeldet</item>
+    </plurals>
+    <string name="signed_out_no_new_mail">Neue E‑Mails kommen nicht an.</string>
+    <string name="signed_in">Angemeldet</string>
+    <plurals name="strip_unread">
+        <item quantity="one">%d ungelesen</item>
+        <item quantity="other">%d ungelesen</item>
+    </plurals>
+    <plurals name="see_unread">
+        <item quantity="one">%d ungelesene anzeigen</item>
+        <item quantity="other">%d ungelesene anzeigen</item>
+    </plurals>
+    <string name="show_all_mail">Alle anzeigen</string>
+    <string name="next_category">Weiter: %1$s %2$d</string>
 </resources>

@@ -22,8 +22,10 @@ import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -47,7 +49,11 @@ import com.riangle.nimbra.features.gatekeeper.KeepsTopForWaitingLine
 import com.riangle.nimbra.features.gatekeeper.waitingLine
 import com.riangle.nimbra.features.inbox.ChromeRow
 import com.riangle.nimbra.features.inbox.ListEnd
+import com.riangle.nimbra.features.inbox.SignInList
+import com.riangle.nimbra.features.inbox.SignInSheet
 import com.riangle.nimbra.features.inbox.ThreadSwipes
+import com.riangle.nimbra.features.inbox.markAllReadText
+import com.riangle.nimbra.features.inbox.signedOutCard
 import com.riangle.nimbra.features.inbox.threadSections
 import com.riangle.nimbra.features.inboxzero.InboxZeroView
 import com.riangle.nimbra.features.selection.SelectionHeaderRow
@@ -55,10 +61,13 @@ import com.riangle.nimbra.features.selection.SelectsThreads
 import com.riangle.nimbra.features.selection.rowSelecting
 import com.riangle.nimbra.features.inbox.SenderGroupScreen
 import com.riangle.nimbra.features.inbox.senderGroupRows
+import com.riangle.nimbra.model.AppModel
+import com.riangle.nimbra.model.accountsToSignIn
 import com.riangle.nimbra.model.entries
 import com.riangle.nimbra.model.groupsBySender
 import com.riangle.nimbra.model.AppState
 import com.riangle.nimbra.model.LabelEdit
+import com.riangle.nimbra.model.ListEntry
 import com.riangle.nimbra.model.ListingKey
 import com.riangle.nimbra.model.MailDate
 import com.riangle.nimbra.model.MailLabel
@@ -68,14 +77,17 @@ import com.riangle.nimbra.model.actsAs
 import com.riangle.nimbra.model.binOf
 import com.riangle.nimbra.model.displayName
 import com.riangle.nimbra.model.hasLabels
-import com.riangle.nimbra.model.isInboxLike
+import com.riangle.nimbra.model.hasUnread
 import com.riangle.nimbra.model.isSelecting
 import com.riangle.nimbra.model.labelColor
 import com.riangle.nimbra.model.labelNames
 import com.riangle.nimbra.model.labels
+import com.riangle.nimbra.model.refreshMailbox
 import com.riangle.nimbra.model.sharedFolder
+import com.riangle.nimbra.model.signedOutAccounts
 import com.riangle.nimbra.model.waitingPeople
 import com.riangle.nimbra.model.wakeTime
+import java.time.LocalDate
 import kotlinx.coroutines.delay
 
 /**
@@ -96,6 +108,7 @@ import kotlinx.coroutines.delay
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MailboxListScreen(
+    model: AppModel,
     state: AppState,
     key: ListingKey,
     bottomInset: Dp,
@@ -123,7 +136,9 @@ fun MailboxListScreen(
     // An open group takes the list's place.
     val group = state.openGroup?.takeIf { it.key == key }
     if (group != null && swipes != null) return SenderGroupScreen(state, group, bottomInset, onOpen, swipes)
-    val entries = state.entries(key, threads)
+    // Worked out again when the mail changes, not at each of the state's other changes.
+    val entries = if (state.groupsBySender) state.entries(key, threads) else remember(threads) { threads.map(ListEntry::Conversation) }
+    val groups = remember(entries, key, state.snoozes, LocalDate.now()) { groups(state, key, entries.map { it.thread }) }
     val groupRows = senderGroupRows(state, key, entries, swipes)
     val title = listTitle(state, key)
     val pill = pill(key.mailbox)
@@ -151,6 +166,18 @@ fun MailboxListScreen(
     LaunchedEffect(label != null) {
         if (label != null) hadLabel = true else if (hadLabel) onBack()
     }
+    // Nothing to show until they are signed in to: they are listed in the mail's place.
+    val toSignIn = state.accountsToSignIn(key)
+    val signedOut = state.signedOutAccounts(key)
+    val warned = if (key.mailbox == Mailbox.Inbox && toSignIn.isEmpty() && !isSelecting) signedOut else emptyList()
+    var signsIn by rememberSaveable { mutableStateOf<ArrayList<String>?>(null) }
+    signsIn?.let { ids -> SignInSheet(model, state, ids) { signsIn = null } }
+    // An account signed in to from here: its mail comes in (a sign-in refreshes inboxes only).
+    var signedOutBefore by remember(key) { mutableIntStateOf(signedOut.size) }
+    LaunchedEffect(signedOut.size) {
+        if (signedOut.size < signedOutBefore && key.mailbox != Mailbox.Inbox) model.refreshMailbox(key)
+        signedOutBefore = signedOut.size
+    }
     // All inboxes, or an account's Inbox, empty: Inbox zero behind the list, as the Inbox tab shows it.
     val isZero = key.mailbox == Mailbox.Inbox && threads.isEmpty() && listing?.isListed == true
     val pull = rememberPullToRefreshState()
@@ -171,7 +198,7 @@ fun MailboxListScreen(
                         trailing = {
                             GlassIconButton(NimbraIcon.Search, stringResource(R.string.search), onSearch)
                             val onSelect = if (selecting != null && threads.isNotEmpty()) ({ selecting.begin(key, null) }) else null
-                            MoreMenu(state, key, label.takeIf { editLabels != null }, onMarkAllRead, onSelect) { labelEdit = it }
+                            MoreMenu(state, key, label.takeIf { editLabels != null }, onMarkAllRead?.takeIf { state.hasUnread(key) }, onSelect) { labelEdit = it }
                         },
                     )
                 }
@@ -179,7 +206,9 @@ fun MailboxListScreen(
         }
         PullToCheckBox(onCheck = onRefresh, modifier = Modifier.weight(1f), state = pull) {
             KeepsTopForWaitingLine(list, onGatekeeper != null && !isSelecting && state.waitingPeople(key).isNotEmpty())
+            KeepsTopForWaitingLine(list, warned.isNotEmpty())
             LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(top = 8.dp, bottom = bottomInset)) {
+                signedOutCard(warned) { signsIn = ArrayList(it) }
                 if (key.mailbox == Mailbox.Inbox && !isSelecting && onGatekeeper != null) waitingLine(state, key, onGatekeeper, overSky = isZero)
                 when {
                     threads.isNotEmpty() -> {
@@ -189,7 +218,7 @@ fun MailboxListScreen(
                             }
                         }
                         threadSections(
-                            groups = groups(state, key, entries.map { it.thread }),
+                            groups = groups,
                             groupRow = groupRows,
                             onOpen = onOpen,
                             labels = { row -> state.labelNames(row, key.accountId).filter { it != ownLabel } },
@@ -211,7 +240,7 @@ fun MailboxListScreen(
                         )
                         if (listing?.nextPage != null) {
                             item(key = "more") {
-                                ListEnd(key, listing, entries.size, state.groupsBySender, list, onLoadMore, Modifier.padding(vertical = 16.dp))
+                                ListEnd(key, listing, entries.size, state.groupsBySender, list, state.isOffline, onLoadMore, Modifier.padding(vertical = 16.dp))
                             }
                         }
                     }
@@ -220,6 +249,7 @@ fun MailboxListScreen(
                     listing?.isListed == true -> item(key = "empty") {
                         EmptyMailboxView(key.mailbox, title, Modifier.padding(top = 200.dp))
                     }
+                    toSignIn.isNotEmpty() -> item(key = "sign-in") { SignInList(model, state, toSignIn, Modifier.animateItem()) }
                     listing?.isUnavailable == true -> item(key = "unavailable") { MessagesUnavailable(onRefresh) }
                     else -> item(key = "loading") { LoadingRows(stringResource(R.string.loading_mail)) }
                 }
@@ -231,8 +261,9 @@ fun MailboxListScreen(
 }
 
 /**
- * A list's More menu: Select ([onSelect]) and Mark all as read, then in a label's list Edit…
- * and Delete label… (folder, on IMAP and Microsoft accounts). Nothing when it would be empty.
+ * A list's More menu: Select ([onSelect]) and Mark all as read (while something is unread),
+ * then in a label's list Edit… and Delete label… (folder, on IMAP and Microsoft accounts).
+ * Disabled when it would be empty.
  */
 @Composable
 private fun MoreMenu(
@@ -243,11 +274,10 @@ private fun MoreMenu(
     onSelect: (() -> Unit)?,
     edit: (LabelEdit) -> Unit,
 ) {
-    if (label == null && onMarkAllRead == null && onSelect == null) return
     val colors = NimbraTheme.colors
     var open by remember { mutableStateOf(false) }
     Box {
-        GlassIconButton(NimbraIcon.More, stringResource(R.string.more), { open = true })
+        GlassIconButton(NimbraIcon.More, stringResource(R.string.more), { open = true }, enabled = label != null || onMarkAllRead != null || onSelect != null)
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = colors.surfaceRaised) {
             if (onSelect != null) {
                 DropdownMenuItem(
@@ -260,7 +290,7 @@ private fun MoreMenu(
             }
             if (onMarkAllRead != null) {
                 DropdownMenuItem(
-                    text = { Text(stringResource(R.string.mark_all_as_read), style = NimbraTextStyle.Body.style, color = colors.textPrimary) },
+                    text = { Text(markAllReadText(key), style = NimbraTextStyle.Body.style, color = colors.textPrimary) },
                     onClick = {
                         open = false
                         onMarkAllRead()
@@ -321,13 +351,12 @@ internal fun listSubtitle(state: AppState, key: ListingKey): String? = when {
     else -> state.sharedFolder(key.accountId, key.mailbox)?.mailbox ?: state.account(key.accountId)?.displayName
 }
 
-/** Inboxes by today and earlier, Snoozed and Reminders by when they come back, the rest by how long ago. */
+/** Snoozed and Reminders by when they come back, the rest by how long ago. */
 private fun groups(state: AppState, key: ListingKey, threads: List<ThreadRow>): List<ThreadGroup> {
     fun woken(row: ThreadRow) = state.wakeTime(ThreadKey(row.accountId ?: key.accountId, row.id)) ?: row.timestampMs
     return when {
         key.mailbox == Mailbox.Snoozed || key.mailbox == Mailbox.Reminders ->
             ThreadGroup.group(threads.sortedBy(::woken), ThreadGroup.Kind.Upcoming, date = ::woken)
-        state.actsAs(key).isInboxLike -> ThreadGroup.group(threads, ThreadGroup.Kind.Inbox)
         else -> ThreadGroup.group(threads, ThreadGroup.Kind.Past)
     }
 }

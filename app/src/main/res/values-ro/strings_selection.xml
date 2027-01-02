@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="select">Selectează</string>
-    <string name="select_conversations">Selectați conversații</string>
+    <string name="select_conversations">Selectează</string>
     <plurals name="selected_count">
         <item quantity="one">%d selectată</item>
         <item quantity="few">%d selectate</item>
@@ -188,4 +188,11 @@
         <item quantity="few">%d conversații</item>
         <item quantity="other">%d de conversații</item>
     </plurals>
+    <plurals name="bulk_marked_first_read">
+        <item quantity="few">Primele %d conversații au fost marcate ca citite</item>
+        <item quantity="one">Prima conversație (%d) a fost marcată ca citită</item>
+        <item quantity="other">Primele %d de conversații au fost marcate ca citite</item>
+    </plurals>
+    <string name="toast_stop">Oprește</string>
+    <string name="toast_undo_all">Anulează tot</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="select">Επιλογή</string>
-    <string name="select_conversations">Επιλογή συζητήσεων</string>
+    <string name="select_conversations">Επιλογή</string>
     <plurals name="selected_count">
         <item quantity="one">%d επιλεγμένη</item>
         <item quantity="other">%d επιλεγμένες</item>
@@ -152,4 +152,10 @@
         <item quantity="one">%d συζήτηση</item>
         <item quantity="other">%d συζητήσεις</item>
     </plurals>
+    <plurals name="bulk_marked_first_read">
+        <item quantity="one">Η πρώτη %d συζήτηση σημάνθηκε ως αναγνωσμένη</item>
+        <item quantity="other">Οι πρώτες %d συζητήσεις σημάνθηκαν ως αναγνωσμένες</item>
+    </plurals>
+    <string name="toast_stop">Διακοπή</string>
+    <string name="toast_undo_all">Αναίρεση</string>
 </resources>

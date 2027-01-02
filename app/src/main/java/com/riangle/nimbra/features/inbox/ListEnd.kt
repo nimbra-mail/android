@@ -17,15 +17,18 @@ import androidx.compose.ui.Modifier
 import com.riangle.nimbra.design.NimbraTheme
 import com.riangle.nimbra.model.Listing
 import com.riangle.nimbra.model.ListingKey
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.launch
 
 /**
  * The foot of a list with more to load: the next page comes while it is on screen, one after
  * another as long as they bring rows ([rows] is how many the list has). A page that brings
- * none, all of it in groups ([grouped]), is the last until a scroll. (iOS: ListEnd.swift.)
+ * none, all of it in groups ([grouped]), is the last until a scroll. One that did not come
+ * [offline] is asked for again once the connection is back. (iOS: ListEnd.swift.)
  */
 @Composable
 internal fun ListEnd(
@@ -34,13 +37,14 @@ internal fun ListEnd(
     rows: Int,
     grouped: Boolean,
     list: LazyListState,
+    offline: Boolean,
     onLoadMore: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var scrolls by remember(key) { mutableIntStateOf(0) }
+    val isOffline by rememberUpdatedState(offline)
     LaunchedEffect(key, list) {
-        // The scroll that brought it on screen is not counted.
-        snapshotFlow { list.isScrollInProgress }.drop(1).collect { if (it) scrolls++ }
+        countRetries(snapshotFlow { list.isScrollInProgress }, snapshotFlow { isOffline }) { scrolls++ }
     }
     val place by rememberUpdatedState(listing.endPlace(rows, scrolls, grouped))
     val load by rememberUpdatedState(onLoadMore)
@@ -50,8 +54,16 @@ internal fun ListEnd(
     }
 }
 
+/** Calls [again] at each scroll, and each time the connection comes back, once the end is on screen. */
+internal suspend fun countRetries(scrolling: Flow<Boolean>, offline: Flow<Boolean>, again: () -> Unit): Unit = coroutineScope {
+    // The scroll that brought it on screen is not counted.
+    launch { scrolling.drop(1).collect { if (it) again() } }
+    launch { offline.drop(1).collect { if (!it) again() } }
+}
+
 /**
- * What a page is asked for at, once each: the rows above, and the scrolls since the end showed.
+ * What a page is asked for at, once each: the rows above, and the scrolls since the end showed
+ * (the connection coming back counts as one).
  * Without groups, the page and how much is loaded too: one the Unread filter hides all of
  * brings no row, and the next one may.
  */

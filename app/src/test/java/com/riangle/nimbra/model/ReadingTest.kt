@@ -567,7 +567,7 @@ class ReadingTest {
         assertEquals(Toast.What.MovedToTrash, model.state.value.toast?.what)
         model.undoToast()
         assertEquals(listOf("t1"), model.state.value.inboxListing?.threads?.map { it.id })
-        assertEquals("apply t1 UNTRASH", engine.calls.last())
+        assertEquals("apply t1 UNTRASH", engine.calls.last { it.startsWith("apply") })
         assertNull(model.state.value.toast)
 
         // Done's Undo is Move to Inbox; refused, the thread leaves again.

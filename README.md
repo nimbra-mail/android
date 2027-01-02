@@ -42,7 +42,7 @@
 Nimbra for Android is early, and matches [Nimbra for iOS](https://github.com/nimbra-mail/ios) feature for feature, on the same mail engine as the Mac app.
 
 - **Your accounts.** Gmail and Google Workspace, Outlook.com and Microsoft 365 through their own sign-in pages, and any other address with its IMAP and SMTP servers, found for you or typed in, or JMAP (Fastmail and others). Several at once, in the order you choose, with All inboxes.
-- **Split inbox.** Any account's inbox divided into People, Notifications and Newsletters, or Important and Other, as chips with their unread counts, or left whole, and threads under Today and Earlier.
+- **Split inbox.** Any account's inbox divided into People, Notifications and Newsletters, or Important and Other, side by side over the list with their unread counts, or left whole, and threads grouped by when they came: Today, Yesterday, This week, Last week, then by month and year.
 - **Threads that read well.** Earlier messages folded into one line each, the latest in full with its attachments, and HTML mail in a locked-down view with remote images only when you allow them.
 - **Gatekeeper.** The first mail from someone you don't know waits out of your inbox, without a notification, until you accept or block them, with Undo; turn it on for each account in Settings.
 - **Group mail by sender.** Turned on in Settings › Appearance, the conversations with one person or service share one row, to read, move or put away together.

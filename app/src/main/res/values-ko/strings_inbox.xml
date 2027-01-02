@@ -20,4 +20,22 @@
     <string name="up_to_date">최신 상태</string>
     <string name="group_starred">별표 표시됨</string>
     <string name="group_everything_else">그 외 모두</string>
+    <string name="reconnect_account">계정을 다시 연결하세요</string>
+    <string name="reconnect_accounts">계정을 다시 연결하세요</string>
+    <string name="reconnect_message">로그인하면 메일을 받습니다.</string>
+    <string name="open_without_waiting">기다리지 않고 열기</string>
+    <string name="account_is_signed_out">%s 계정이 로그아웃됨</string>
+    <plurals name="accounts_signed_out">
+        <item quantity="other">계정 %d개 로그아웃됨</item>
+    </plurals>
+    <string name="signed_out_no_new_mail">새 메일이 도착하지 않습니다.</string>
+    <string name="signed_in">로그인됨</string>
+    <plurals name="strip_unread">
+        <item quantity="other">읽지 않음 %d개</item>
+    </plurals>
+    <plurals name="see_unread">
+        <item quantity="other">읽지 않은 메일 %d개 보기</item>
+    </plurals>
+    <string name="show_all_mail">모두 보기</string>
+    <string name="next_category">다음: %1$s %2$d</string>
 </resources>

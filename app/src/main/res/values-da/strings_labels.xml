@@ -40,7 +40,6 @@
     <string name="delete_folder">Slet mappe</string>
     <string name="delete_label_gmail">Etiketten fjernes fra Gmail. Mailen, den sad på, bliver, hvor den er.</string>
     <string name="delete_label_jmap">Etiketten fjernes fra din mailserver. Mailen, den sad på, bliver, hvor den er.</string>
-    <string name="delete_folder_server">Mappen fjernes fra din mailserver. Mailen, der lå i den, bliver, hvor den er.</string>
     <string name="label_edit_ellipsis">Rediger…</string>
     <string name="new_label_inside">Ny etiket heri…</string>
     <string name="new_folder_inside">Ny mappe heri…</string>
@@ -64,4 +63,12 @@
     <string name="sender_sorted">Mail fra %1$s kommer nu i %2$s.</string>
     <string name="sender_sorted_gmail">Nimbra beder Gmail om at have mail fra %1$s i %2$s.</string>
     <string name="sender_sorted_automatic">Nimbra sorterer igen selv mail fra %1$s.</string>
+    <string name="delete_tag_server">Tagget fjernes fra mailen på din mailserver. Mailen bliver, hvor den er.</string>
+    <string name="delete_label_proton">Etiketten fjernes fra Proton Mail. Mailen, den sad på, bliver, hvor den er.</string>
+    <string name="delete_folder_proton">Mappen fjernes fra Proton Mail. Mailen i den bliver i “Alle mails”.</string>
+    <string name="delete_folder_with_mail">Det er en mappe på kontoens server: den slettes sammen med mailen i den.</string>
+    <string name="delete_tag">Slet tag</string>
+    <string name="delete_folder_and_mail">Slet mappe og mail</string>
+    <string name="tag_deleted">Tagget er slettet.</string>
+    <string name="folder_deleted_with_mail">Mappen er slettet.</string>
 </resources>

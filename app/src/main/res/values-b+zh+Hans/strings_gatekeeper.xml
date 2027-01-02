@@ -16,4 +16,8 @@
     <string name="gatekeeper_blocked">已阻止 %1$s</string>
     <string name="gatekeeper_offline">你已离线。阻止发件人需要网络连接。</string>
     <string name="gatekeeper_not_saved">无法更改此设置。</string>
+    <plurals name="gatekeeper_answered">
+        <item quantity="other">已处理 %d 位发件人</item>
+    </plurals>
+    <string name="gatekeeper_undo_offline">你已离线。撤销阻止需要网络连接。</string>
 </resources>

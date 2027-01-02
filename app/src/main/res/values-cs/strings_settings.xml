@@ -127,7 +127,6 @@
     <string name="mail_text_size">Velikost textu pošty</string>
     <string name="newest_message_first">Nejnovější zpráva nahoře</string>
     <string name="subject_own_line">Předmět na samostatném řádku</string>
-    <string name="account_colors">Barvy účtů</string>
     <string name="profile_pictures">Profilové obrázky</string>
     <string name="text_size_footnote">Velikost textu platí pro text e-mailů.</string>
     <string name="reading_header">ČTENÍ</string>
@@ -278,4 +277,5 @@
     <string name="show_attachments">Zobrazit přílohy</string>
     <string name="attachments_below">Pod zprávou</string>
     <string name="attachments_above">Nad zprávou</string>
+    <string name="account_names">Názvy účtů</string>
 </resources>

@@ -101,7 +101,7 @@ class NotifyEngine(val base: FakeEngine) : MailEngine by base {
 
     override fun apply(accountId: String, threadId: String, action: ThreadAction): ActionOutcome {
         record("apply $threadId $action", "apply")
-        return ActionOutcome.DONE
+        return base.outcome
     }
 
     override fun readThread(accountId: String, threadId: String): MailThread {
@@ -221,7 +221,7 @@ fun notifyingModel(
     dispatcher: CoroutineDispatcher = Dispatchers.Unconfined,
     network: NetworkPath = NetworkPath.Always,
 ) = AppModel(
-    open = { EngineHost(engine, OAuthConfig.make("", "", "x"), dispatcher, sleep = {}) },
+    open = { EngineHost(engine, OAuthConfig.make("", "", "x"), dispatcher, functions = AreaEngine.functions, sleep = {}) },
     scope = TestScope(UnconfinedTestDispatcher(scope.testScheduler)),
     upkeep = Upkeep(notifier, NotificationStore(), scheduler, now = now, sleep = { kotlinx.coroutines.delay(it) }, network = network),
 )
